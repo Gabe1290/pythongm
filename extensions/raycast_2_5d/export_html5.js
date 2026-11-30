@@ -1293,6 +1293,17 @@ function raycastClimbAfter(game) {
     camera.raycast_ceiling_z = ceilingAt(camera.x + off[0], camera.y + off[1]);
     let cur = room._raycastEyeFloor;
     let vz = room._raycastEyeVz || 0;
+    // The ride rule (climbing.py, elevators G1): the floor moved under a
+    // standing camera (a lift) -- carry the view with it instead of easing.
+    const cellKey = Math.floor((camera.x + off[0]) / cellSize) + ',' + Math.floor((camera.y + off[1]) / cellSize);
+    const ridePrev = room._raycastRidePrev;
+    if (typeof cur === 'number' && ridePrev) {
+        const prevNow = heights.get(ridePrev[0]) || 0;
+        if (target !== ridePrev[1] && prevNow === target && Math.abs(target - ridePrev[1]) <= maxStep) {
+            cur += target - ridePrev[1];
+        }
+    }
+    room._raycastRidePrev = [cellKey, target];
     if (typeof cur !== 'number') { cur = target; vz = 0; }
     else if (cur < target) { cur = Math.min(target, cur + RAYCAST_CLIMB_SPEED); vz = 0; }
     else if (cur > target) {

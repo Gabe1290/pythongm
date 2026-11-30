@@ -141,7 +141,9 @@ Destroy Instance. That is part of what the sample teaches.
   and the three perf levels (scripted random walks, 200-400 frames each). Planned as: Tests: a platform going down and up at 1 and
   3 px/frame, where the eye equals the floor every frame; stepping onto a step and walking off a
   ledge still ease exactly as before. Frame-identity proof on raycast_5/6/7 + perf levels.
-- [ ] **E2. Ride rule, HTML5** (`export_html5.js`). Same cases, run in Chromium against the desktop
+- [x] **E2. Ride rule, HTML5** (`export_html5.js`). Done 2026-11-30: `raycastClimbAfter`, same three
+  conditions; `tests/test_html5_raycast_ride_rule.py` (structural + headless Chromium, -1/-3/+3 px a
+  step: the view equals the floor every step; fails without the rule). Planned as: Same cases, run in Chromium against the desktop
   numbers (to 1e-12, as the stairs parity tests).
 - [ ] **E3. Ride rule, Kivy** (`export_kivy.py` `SCENE_CODE`). Stub harness + a real-Kivy subprocess
   run (`tests/_real_kivy_game.py`).
