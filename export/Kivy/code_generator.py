@@ -1067,17 +1067,22 @@ class ActionCodeGenerator:
                 condition = _resolve_instance_names(
                     params.get('condition', params.get('expression', 'True')))
 
-            then_actions = params.get('then_actions', [])
-            if then_actions:
+            then_actions = params.get('then_actions') or []
+            else_actions = params.get('else_actions') or []
+            # Branches when EITHER list is non-empty, like the desktop runtime and HTML5: an
+            # If with an empty THEN and a real ELSE used to fall through to the flat guard
+            # below, which dropped the else and left a bare `if ...:` (an IndentationError
+            # that broke the whole object file -- found by raycast_8's lift, 2026-11-30).
+            if then_actions or else_actions:
                 self.add_line(f"if {condition}:")
                 self.push_indent()
+                self.add_line("pass")
                 for nested_action in then_actions:
                     if isinstance(nested_action, dict):
                         self.process_action(nested_action, event_type)
                 self.pop_indent()
 
                 # Process else_actions if present
-                else_actions = params.get('else_actions', [])
                 if else_actions:
                     self.add_line("else:")
                     self.push_indent()
