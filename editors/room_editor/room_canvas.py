@@ -5,8 +5,8 @@ Handles drawing and interaction with room instances
 """
 
 from pathlib import Path
-from PySide6.QtWidgets import QWidget
-from PySide6.QtCore import Qt, Signal, QRect, QPoint
+from PySide6.QtWidgets import QWidget, QToolTip
+from PySide6.QtCore import Qt, Signal, QRect, QPoint, QEvent
 from PySide6.QtGui import QPainter, QColor, QPen, QBrush, QPixmap, QUndoStack
 
 from editors.room_undo_commands import (
@@ -438,6 +438,39 @@ class RoomCanvas(QWidget):
         # instances unclickable (L12).
         return QRect(instance.x - ox, instance.y - oy,
                      round(width * abs(scale_x)), round(height * abs(scale_y)))
+
+    def hover_tooltip_at(self, pos):
+        """The hover tooltip for pos: (text, rect) or None.
+
+        text names the object under the mouse; when several instances are
+        stacked there (raycast levels stack invisible markers on walls and
+        steps), every name is listed, topmost first. rect is the topmost
+        instance's footprint, so the tip closes when the mouse leaves it.
+        Nothing is shown while a drag, paint, erase or rubber-band gesture
+        is in progress.
+        """
+        if (self.dragging or self.painting_mode or self.erasing_mode
+                or self.rubber_band_selecting or self.tile_painting_mode
+                or self.tile_erasing_mode):
+            return None
+        pile = self.find_instances_at(pos)
+        if not pile:
+            return None
+        text = "\n".join(str(inst.object_name) for inst in pile)
+        return text, self._instance_footprint(pile[0])
+
+    def event(self, event):
+        """Show the hovered object's name as a tooltip."""
+        if event.type() == QEvent.ToolTip:
+            tip = self.hover_tooltip_at(event.pos())
+            if tip is None:
+                QToolTip.hideText()
+                event.ignore()
+            else:
+                text, rect = tip
+                QToolTip.showText(event.globalPos(), text, self, rect)
+            return True
+        return super().event(event)
 
     def find_instances_in_rect(self, rect):
         """Find all instances within a rectangle"""

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Room editor: hover over an instance to see its object's name.** Where several instances are
+  stacked at that spot, the tooltip lists them all, topmost first.
+
 ### Changed
 - **The downloaded IDE now starts simple:** the Beginner edition, every extension switched off, and a
   sample list with only the beginner samples that need no extension. Extensions are switched on in
