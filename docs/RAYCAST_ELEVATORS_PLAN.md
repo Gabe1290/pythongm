@@ -126,13 +126,19 @@ Destroy Instance. That is part of what the sample teaches.
     HTML5 and Kivy run 60 logic steps a second (movement is scaled to match, step-counted logic is
     not). So on the exports the lift is twice as fast (about 1 s per storey) and leaves after 1 s.
     Not changed (it is not lift-specific); stated in the sample's guide.
-  - HTML5 has no `not` problem to worry about, but the sample avoids `not` anyway (an If with an
-    empty THEN and an ELSE). On desktop, HTML5 (headless Chromium)
+  - Whether HTML5's expression evaluator handles `not` was NOT checked (the "rides again every 2 s"
+    symptom turned out to be the G2 gap above); the sample avoids `not` anyway, using an If with an
+    empty THEN and an ELSE. On desktop, HTML5 (headless Chromium)
   and Kivy (stub harness + real Kivy): (a) a Step-event Set Floor Height reading a global moves a
   floor and the view; (b) destroy/re-create (or move) of a solid door updates the walls; (c) Go to
   Room Seamlessly into a room whose cabin height comes from a global draws an identical first
   frame (G2); (d) measure the G1 lag on each target. Settles G2/G3 and how big G1 is.
-- [ ] **E1. Ride rule, desktop** (`climbing.py`). Tests: a platform going down and up at 1 and
+- [x] **E1. Ride rule, desktop** (`climbing.py`). Done 2026-11-30. The rule as built: if the floor
+  under the camera changed, equals what the cell it stood on last frame is NOW, and moved by at most
+  `max_step`, the view is shifted by the same amount (a settled view lands exactly on the floor, and
+  one still easing onto a step keeps its offset). The `max_step` limit keeps a step destroyed under
+  you a fall. `tests/test_raycast_ride_rule.py`; old-vs-new frame hashes identical on raycast_5/6/7
+  and the three perf levels (scripted random walks, 200-400 frames each). Planned as: Tests: a platform going down and up at 1 and
   3 px/frame, where the eye equals the floor every frame; stepping onto a step and walking off a
   ledge still ease exactly as before. Frame-identity proof on raycast_5/6/7 + perf levels.
 - [ ] **E2. Ride rule, HTML5** (`export_html5.js`). Same cases, run in Chromium against the desktop

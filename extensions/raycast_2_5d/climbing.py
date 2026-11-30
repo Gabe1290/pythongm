@@ -134,6 +134,21 @@ def after_collision(game_runner):
                                         camera.x + offx, camera.y + offy)
     cur = st.get("eye_floor")
     vz = st.get("eye_vz", 0.0)
+    # The ride rule (docs/RAYCAST_ELEVATORS_PLAN.md, G1): when the floor under
+    # the camera changed but equals what the cell it stood on last frame is
+    # NOW, the floor moved (a lift), not the camera -- carry the view with it
+    # instead of easing, or a floor going down makes the view bob behind it.
+    # Stepping onto a step or off a ledge compares two different cells, so it
+    # still eases exactly as before; so does a floor that jumps by more than
+    # max_step in one frame (a step destroyed under you: you fall).
+    cell = (int((camera.x + offx) // cell_size), int((camera.y + offy) // cell_size))
+    prev = st.get("ride_prev")
+    if cur is not None and prev is not None:
+        prev_cell, prev_target = prev
+        if (target != prev_target and heights.get(prev_cell, 0.0) == target
+                and abs(target - prev_target) <= max_step):
+            cur += target - prev_target
+    st["ride_prev"] = (cell, target)
     if cur is None:
         cur, vz = target, 0.0                  # first frame in this room: no easing
     elif cur < target:
