@@ -1360,6 +1360,14 @@ function raycastArrivalAfter(game) {
     if (typeof arrival.eyeFloor === 'number') {
         room._raycastEyeFloor = arrival.eyeFloor;
         room._raycastEyeVz = arrival.eyeVz;
+        // The ride rule's memory (climbing.py, elevators G1): a lift moving on the
+        // very first step in the new room is still ridden, not eased.
+        if (typeof arrival.rideTarget === 'number') {
+            const cs = room.raycastCamera.cell_size || 32;
+            const off = raycastCentreOffset(camera);
+            room._raycastRidePrev = [Math.floor((camera.x + off[0]) / cs) + ','
+                                     + Math.floor((camera.y + off[1]) / cs), arrival.rideTarget];
+        }
     }
 }
 registerFrameUpdate(raycastArrivalAfter, 'after_collision');
@@ -1657,6 +1665,7 @@ registerExtensionAction('go_to_room_seamlessly', function(obj, params, game) {
                         dx: camera.x - marker.x, dy: camera.y - marker.y,
                         facing: camera.facing_angle, hspeed: camera.hspeed, vspeed: camera.vspeed,
                         eyeFloor: room._raycastEyeFloor, eyeVz: room._raycastEyeVz || 0,
+                        rideTarget: room._raycastRidePrev ? room._raycastRidePrev[1] : null,
                         snapshot: snap,
                     };
                 }

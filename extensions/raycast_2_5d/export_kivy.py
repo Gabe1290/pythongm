@@ -58,7 +58,8 @@ SCENE_CODE = '''\n    def _ext_init__raycast_2_5d(self):
                        'hspeed': getattr(camera, 'hspeed', 0.0),
                        'vspeed': getattr(camera, 'vspeed', 0.0),
                        'keys': dict(getattr(self, 'keys_pressed', None) or {}),
-                       'eye_floor': self._raycast_eye_floor, 'eye_vz': self._raycast_eye_vz}
+                       'eye_floor': self._raycast_eye_floor, 'eye_vz': self._raycast_eye_vz,
+                       'ride_target': (getattr(self, '_raycast_ride_prev', None) or (None, None))[1]}
         app._raycast_arrival = arrival
         goto_room(room_name, 'none')
 
@@ -104,6 +105,14 @@ SCENE_CODE = '''\n    def _ext_init__raycast_2_5d(self):
         if arrival['eye_floor'] is not None:
             self._raycast_eye_floor = arrival['eye_floor']
             self._raycast_eye_vz = arrival['eye_vz']
+            # The ride rule's memory (climbing.py, elevators G1): a lift moving on the
+            # very first frame in the new room is still ridden, not eased.
+            if arrival.get('ride_target') is not None:
+                cs = int((self.raycast_camera or {}).get('cell_size', 32))
+                iw = float(getattr(camera, 'image_width', 0) or 0)
+                self._raycast_ride_prev = ((int((float(camera.x) + iw / 2.0) // cs),
+                                            int((self.room_height - float(camera.y) - ih / 2.0) // cs)),
+                                           arrival['ride_target'])
 
     def _ext_overlay__raycast_2_5d(self):
         # Claim the frame when the raycast camera is enabled; the scene then

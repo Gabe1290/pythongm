@@ -167,7 +167,15 @@ Destroy Instance. That is part of what the sample teaches.
   drawn (pixel-identical frame at the jump, as raycast_7), the view equals the cabin floor every
   frame of the ride, and the doors never close on the player.
 - [x] **E6. Controls (D3).** Keys and the automatic departure. Tests for both paths.
-- [ ] **E7. Exports.** HTML5: a ride driven in headless Chromium, with no errors and the same jump
+- [x] **E7. Exports.** Done 2026-11-30. Found: in HTML5 and Kivy the cabin can move on the very
+  first step in the new room, before the ride rule has any memory of "last frame's floor", so the
+  view lagged 0.4 px on that one step of a descent. The arrival now carries the ride rule's memory
+  (`ride_target`) on all three targets, like it carries the view height. Tests:
+  `tests/test_html5_raycast_8_lift.py` (headless Chromium: a 0->2->0 ride, the view equals the cabin
+  floor every step, the doors open; the automatic departure fires once) and
+  `tests/test_kivy_raycast_8_lift.py` (every generated file compiles; real Kivy, worker
+  `tests/_real_kivy_lift.py`: a ride up and a ride down across two real scenes, the view equals the
+  cabin floor every frame -- the descent fails without the arrival fix). Planned as: HTML5: a ride driven in headless Chromium, with no errors and the same jump
   picture. Kivy: export compiles; a real-Kivy run of one ride.
 - [ ] **E8. Guides and wiring.** `README.md` + `README.fr.md` (proper accents), CREDITS, Welcome-tab
   entry "2.5 D — Level 8" with the same seven translations as Level 7, smoke list, QA checklist

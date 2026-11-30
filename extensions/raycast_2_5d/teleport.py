@@ -88,6 +88,9 @@ def request(executor, instance, parameters):
             # every frame, and "no key" would set it to 0).
             "keys": set(getattr(camera, "keys_pressed", None) or ()),
             "eye_floor": st.get("eye_floor"), "eye_vz": st.get("eye_vz", 0.0),
+            # The floor under the camera last frame (climbing's ride rule, elevators G1): a lift
+            # that moves on the very first frame in the new room is still ridden, not eased.
+            "ride_target": (st.get("ride_prev") or (None, None))[1],
         }
     setattr(runner, ARRIVAL_ATTR, arrival)
     instance.goto_room_target = target
@@ -125,3 +128,10 @@ def after_collision(game_runner):
         st = raycast_state(room)
         st["eye_floor"] = arrival["eye_floor"]       # climbing keeps easing from here
         st["eye_vz"] = arrival["eye_vz"]
+        if arrival.get("ride_target") is not None:
+            from .climbing import _centre_offset
+            cfg = peek_camera(room) or {}
+            cs = int(cfg.get("cell_size", 32))
+            offx, offy = _centre_offset(room, camera)
+            st["ride_prev"] = (int((camera.x + offx) // cs), int((camera.y + offy) // cs)), \
+                arrival["ride_target"]
