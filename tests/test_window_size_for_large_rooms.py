@@ -33,9 +33,10 @@ from runtime.game_runner import GameRunner  # noqa: E402
 
 
 class _Room:
-    def __init__(self, width, height):
+    def __init__(self, width, height, views_enabled=True):
         self.width = width
         self.height = height
+        self.views_enabled = views_enabled
 
 
 def _runner(settings):
@@ -65,6 +66,14 @@ class TestWindowSizeRule:
         assert r._window_size_for(_Room(2400, 480)) == (800, 480)
         assert r._window_size_for(_Room(640, 900)) == (640, 600)
 
+    def test_a_large_room_without_views_keeps_its_own_size(self):
+        """Without a view nothing scrolls, so clamping would hide part of
+        the room: a 1024x768 room added to maze_1 (480x480 declared) showed
+        only its top-left corner."""
+        r = _runner({"window_width": 480, "window_height": 480})
+        assert r._window_size_for(
+            _Room(1024, 768, views_enabled=False)) == (1024, 768)
+
     @pytest.mark.parametrize("settings", [
         {},                                             # nothing declared
         {"window_width": 0, "window_height": 0},        # zero
@@ -93,7 +102,9 @@ class TestTheSamplesAreUnaffectedExceptViews:
         out = []
         for room_file in sorted((path / "rooms").glob("*.json")):
             room = json.loads(room_file.read_text(encoding="utf-8"))
-            got = r._window_size_for(_Room(room["width"], room["height"]))
+            views = bool(room.get("views_enabled", room.get("enable_views")))
+            got = r._window_size_for(
+                _Room(room["width"], room["height"], views_enabled=views))
             out.append((room_file.stem, (room["width"], room["height"]), got))
         return out
 

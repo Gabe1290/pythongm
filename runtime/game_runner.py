@@ -660,8 +660,15 @@ class GameRunner(InputMixin, CollisionMixin):
         the declared window keeps the previous behaviour exactly -- which is
         why raycast_* (640x480 declared, 480x480 rooms) and maze_2/maze_3
         (rooms of differing heights) are unaffected.
+
+        Only a room with views enabled is clamped: without a view nothing
+        scrolls, so a smaller window just hides part of the room (a 1024x768
+        room added to maze_1, which declares 480x480, showed only its top-left
+        corner).
         """
         width, height = room.width, room.height
+        if not getattr(room, 'views_enabled', False):
+            return width, height
         settings = (self.project_data or {}).get('settings') or {}
         declared_w = settings.get('window_width')
         declared_h = settings.get('window_height')
