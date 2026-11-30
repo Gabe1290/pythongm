@@ -149,17 +149,24 @@ Destroy Instance. That is part of what the sample teaches.
   `tests/test_kivy_raycast_ride_rule.py` drives the real generated scene code under the stub harness
   with the desktop test's cases (fails without the rule). Planned as: Stub harness + a real-Kivy subprocess
   run (`tests/_real_kivy_game.py`).
-- [ ] **E4. Sample, part 1: the shaft and a lift you can call.** Generator
+- [x] **E4-E6 landed together** (2026-11-30): the E0 draft of the generator already had calling,
+  riding and the controls, so they were tested and committed as one unit
+  (`tests/test_raycast_8_sample.py`, 10 tests in the real GameRunner). Found while testing: `obj_wall`
+  had been given raycast_7's 64-px brick texture as its sprite (for per-wall textures), which made
+  every wall a 64-px collision box and pushed the player 20 px; walls now use a 32 x 32 brick drawn
+  by the generator. A cabin floor at height 0 is not a raised floor, so it also runs Set Floor
+  Texture to show steel at ground level.
+- [x] **E4. Sample, part 1: the shaft and a lift you can call.** Generator
   `tools/gen_raycast_8_lift.py`, based on `gen_raycast_7_building.py` (import its layout rather than
   copy it). Adds the shaft at the same cells in all three rooms, the cabin, the doors, the lift
   controller and the call triggers. Tests: the cabin and shaft are identical in all rooms; calling
   from each storey brings the cabin and opens the doors there; no walkable cell is more than a
   step from its neighbour *when the doors are open*.
-- [ ] **E5. Sample, part 2: riding.** Doors close, seamless jump, move, doors open; G4 doorway guard.
+- [x] **E5. Sample, part 2: riding.** Doors close, seamless jump, move, doors open; G4 doorway guard.
   Tests in the real GameRunner: every ride (0→1, 0→2, 2→0, …) changes room with the same picture
   drawn (pixel-identical frame at the jump, as raycast_7), the view equals the cabin floor every
   frame of the ride, and the doors never close on the player.
-- [ ] **E6. Controls (D3).** Keys and the automatic departure. Tests for both paths.
+- [x] **E6. Controls (D3).** Keys and the automatic departure. Tests for both paths.
 - [ ] **E7. Exports.** HTML5: a ride driven in headless Chromium, with no errors and the same jump
   picture. Kivy: export compiles; a real-Kivy run of one ride.
 - [ ] **E8. Guides and wiring.** `README.md` + `README.fr.md` (proper accents), CREDITS, Welcome-tab

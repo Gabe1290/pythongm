@@ -1,0 +1,24 @@
+{
+  "name": "obj_floor_1",
+  "asset_type": "object",
+  "sprite": "spr_floor_1",
+  "visible": true,
+  "solid": false,
+  "persistent": false,
+  "depth": 0,
+  "parent": "",
+  "events": {
+    "create": {
+      "actions": [
+        {
+          "action": "set_floor_height",
+          "parameters": {
+            "height": "64",
+            "top_texture": "spr_tiles",
+            "side_texture": "spr_brick"
+          }
+        }
+      ]
+    }
+  }
+}

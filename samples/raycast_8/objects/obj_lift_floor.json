@@ -1,0 +1,42 @@
+{
+  "name": "obj_lift_floor",
+  "asset_type": "object",
+  "sprite": "spr_lift_floor",
+  "visible": true,
+  "solid": false,
+  "persistent": false,
+  "depth": 0,
+  "parent": "",
+  "events": {
+    "create": {
+      "actions": [
+        {
+          "action": "set_floor_height",
+          "parameters": {
+            "height": "global.lift_z",
+            "top_texture": "spr_lift_floor",
+            "side_texture": "spr_lift_door"
+          }
+        },
+        {
+          "action": "set_floor_texture",
+          "parameters": {
+            "texture": "spr_lift_floor"
+          }
+        }
+      ]
+    },
+    "step": {
+      "actions": [
+        {
+          "action": "set_floor_height",
+          "parameters": {
+            "height": "global.lift_z",
+            "top_texture": "spr_lift_floor",
+            "side_texture": "spr_lift_door"
+          }
+        }
+      ]
+    }
+  }
+}

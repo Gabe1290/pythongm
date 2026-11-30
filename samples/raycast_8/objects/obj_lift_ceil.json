@@ -1,0 +1,34 @@
+{
+  "name": "obj_lift_ceil",
+  "asset_type": "object",
+  "sprite": "spr_ceil",
+  "visible": false,
+  "solid": false,
+  "persistent": false,
+  "depth": 0,
+  "parent": "",
+  "events": {
+    "create": {
+      "actions": [
+        {
+          "action": "set_ceiling_height",
+          "parameters": {
+            "height": "global.lift_z + 96",
+            "texture": ""
+          }
+        }
+      ]
+    },
+    "step": {
+      "actions": [
+        {
+          "action": "set_ceiling_height",
+          "parameters": {
+            "height": "global.lift_z + 96",
+            "texture": ""
+          }
+        }
+      ]
+    }
+  }
+}

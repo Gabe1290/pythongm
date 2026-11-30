@@ -1,0 +1,52 @@
+{
+  "name": "obj_lift_door_0",
+  "asset_type": "object",
+  "sprite": "spr_lift_door",
+  "visible": true,
+  "solid": true,
+  "persistent": false,
+  "depth": 0,
+  "parent": "",
+  "events": {
+    "create": {
+      "actions": [
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "global.lift_z == 0 and global.lift_target == 0",
+            "then_actions": [
+              {
+                "action": "destroy_instance",
+                "parameters": {
+                  "target": "self"
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        }
+      ]
+    },
+    "step": {
+      "actions": [
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "global.lift_z == 0 and global.lift_target == 0",
+            "then_actions": [
+              {
+                "action": "destroy_instance",
+                "parameters": {
+                  "target": "self"
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        }
+      ]
+    }
+  }
+}

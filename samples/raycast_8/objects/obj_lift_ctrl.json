@@ -1,0 +1,54 @@
+{
+  "name": "obj_lift_ctrl",
+  "asset_type": "object",
+  "sprite": "spr_marker",
+  "visible": false,
+  "solid": false,
+  "persistent": false,
+  "depth": 0,
+  "parent": "",
+  "events": {
+    "step": {
+      "actions": [
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "global.lift_z < global.lift_target",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_z",
+                  "value": "1",
+                  "scope": "global",
+                  "relative": true
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        },
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "global.lift_z > global.lift_target",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_z",
+                  "value": "-1",
+                  "scope": "global",
+                  "relative": true
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        }
+      ]
+    }
+  }
+}

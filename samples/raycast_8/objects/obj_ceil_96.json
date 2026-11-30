@@ -1,0 +1,23 @@
+{
+  "name": "obj_ceil_96",
+  "asset_type": "object",
+  "sprite": "spr_ceil",
+  "visible": false,
+  "solid": false,
+  "persistent": false,
+  "depth": 0,
+  "parent": "",
+  "events": {
+    "create": {
+      "actions": [
+        {
+          "action": "set_ceiling_height",
+          "parameters": {
+            "height": "96",
+            "texture": ""
+          }
+        }
+      ]
+    }
+  }
+}

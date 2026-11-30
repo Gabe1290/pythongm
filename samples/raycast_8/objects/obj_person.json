@@ -1,0 +1,736 @@
+{
+  "name": "obj_person",
+  "asset_type": "object",
+  "sprite": "spr_person",
+  "visible": true,
+  "solid": false,
+  "persistent": false,
+  "depth": 0,
+  "parent": "",
+  "events": {
+    "create": {
+      "actions": [
+        {
+          "action": "enable_raycast_view",
+          "parameters": {
+            "camera_object": "",
+            "fov": "66",
+            "cell_size": "32",
+            "render_distance": "20",
+            "wall_texture": "",
+            "sky_texture": "",
+            "floor_texture": "spr_floor",
+            "ceiling_texture": "spr_ceiling",
+            "wall_color": "#993333",
+            "floor_color": "#464632",
+            "ceiling_color": "#87CEEB",
+            "wall_height": "7",
+            "max_step": "12"
+          }
+        },
+        {
+          "action": "set_facing_angle",
+          "parameters": {
+            "angle": "0",
+            "relative": false
+          }
+        },
+        {
+          "action": "set_variable",
+          "parameters": {
+            "variable": "cabin_wait",
+            "value": "0",
+            "scope": "self",
+            "relative": false
+          }
+        }
+      ]
+    },
+    "keyboard": {
+      "up": {
+        "actions": [
+          {
+            "action": "set_direction_speed",
+            "parameters": {
+              "direction": "facing_angle",
+              "speed": "3"
+            }
+          }
+        ]
+      },
+      "down": {
+        "actions": [
+          {
+            "action": "set_direction_speed",
+            "parameters": {
+              "direction": "facing_angle+180",
+              "speed": "3"
+            }
+          }
+        ]
+      },
+      "left": {
+        "actions": [
+          {
+            "action": "set_facing_angle",
+            "parameters": {
+              "angle": "3",
+              "relative": true
+            }
+          }
+        ]
+      },
+      "right": {
+        "actions": [
+          {
+            "action": "set_facing_angle",
+            "parameters": {
+              "angle": "-3",
+              "relative": true
+            }
+          }
+        ]
+      },
+      "nokey": {
+        "actions": [
+          {
+            "action": "set_direction_speed",
+            "parameters": {
+              "direction": "0",
+              "speed": "0"
+            }
+          }
+        ]
+      }
+    },
+    "collision_with_obj_wall": {
+      "actions": [],
+      "target_object": "obj_wall"
+    },
+    "collision_with_obj_gate_up_a": {
+      "actions": [
+        {
+          "action": "go_to_room_seamlessly",
+          "parameters": {
+            "room": "room1",
+            "marker": "obj_marker_a"
+          }
+        }
+      ],
+      "target_object": "obj_gate_up_a"
+    },
+    "collision_with_obj_gate_down_a": {
+      "actions": [
+        {
+          "action": "go_to_room_seamlessly",
+          "parameters": {
+            "room": "room0",
+            "marker": "obj_marker_a"
+          }
+        }
+      ],
+      "target_object": "obj_gate_down_a"
+    },
+    "collision_with_obj_gate_up_b": {
+      "actions": [
+        {
+          "action": "go_to_room_seamlessly",
+          "parameters": {
+            "room": "room2",
+            "marker": "obj_marker_b"
+          }
+        }
+      ],
+      "target_object": "obj_gate_up_b"
+    },
+    "collision_with_obj_gate_down_b": {
+      "actions": [
+        {
+          "action": "go_to_room_seamlessly",
+          "parameters": {
+            "room": "room1",
+            "marker": "obj_marker_b"
+          }
+        }
+      ],
+      "target_object": "obj_gate_down_b"
+    },
+    "collision_with_obj_goal": {
+      "actions": [
+        {
+          "action": "show_message",
+          "parameters": {
+            "message": "You reached the second floor!",
+            "message_translations": {
+              "fr": "Tu es arrivé au deuxième étage !"
+            }
+          }
+        },
+        {
+          "action": "restart_game",
+          "parameters": {}
+        }
+      ],
+      "target_object": "obj_goal"
+    },
+    "game_start": {
+      "actions": [
+        {
+          "action": "set_variable",
+          "parameters": {
+            "variable": "lift_z",
+            "value": "0",
+            "scope": "global",
+            "relative": false
+          }
+        },
+        {
+          "action": "set_variable",
+          "parameters": {
+            "variable": "lift_target",
+            "value": "0",
+            "scope": "global",
+            "relative": false
+          }
+        },
+        {
+          "action": "set_variable",
+          "parameters": {
+            "variable": "lift_dir",
+            "value": "1",
+            "scope": "global",
+            "relative": false
+          }
+        },
+        {
+          "action": "set_variable",
+          "parameters": {
+            "variable": "lift_rode",
+            "value": "0",
+            "scope": "global",
+            "relative": false
+          }
+        }
+      ]
+    },
+    "step": {
+      "actions": [
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "self.x >= 224 and self.x <= 272 and self.y >= 224 and self.y <= 272 and global.lift_z == global.lift_target and global.lift_rode == 0",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "cabin_wait",
+                  "value": "1",
+                  "scope": "self",
+                  "relative": true
+                }
+              }
+            ],
+            "else_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "cabin_wait",
+                  "value": "0",
+                  "scope": "self",
+                  "relative": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "global.lift_z == global.lift_target",
+            "then_actions": [
+              {
+                "action": "if_condition",
+                "parameters": {
+                  "condition_type": "expression",
+                  "expression": "self.x >= 224 and self.x <= 272 and self.y >= 224 and self.y <= 272",
+                  "then_actions": [],
+                  "else_actions": [
+                    {
+                      "action": "set_variable",
+                      "parameters": {
+                        "variable": "lift_rode",
+                        "value": "0",
+                        "scope": "global",
+                        "relative": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        },
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "self.cabin_wait >= 60 and global.lift_target == 0",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "cabin_wait",
+                  "value": "0",
+                  "scope": "self",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_rode",
+                  "value": "1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_dir",
+                  "value": "1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_target",
+                  "value": "64",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "go_to_room_seamlessly",
+                "parameters": {
+                  "room": "room1",
+                  "marker": "obj_lift_marker"
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        },
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "self.cabin_wait >= 60 and global.lift_target == 128",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "cabin_wait",
+                  "value": "0",
+                  "scope": "self",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_rode",
+                  "value": "1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_dir",
+                  "value": "-1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_target",
+                  "value": "64",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "go_to_room_seamlessly",
+                "parameters": {
+                  "room": "room1",
+                  "marker": "obj_lift_marker"
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        },
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "self.cabin_wait >= 60 and global.lift_target == 64 and global.lift_dir == 1",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "cabin_wait",
+                  "value": "0",
+                  "scope": "self",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_rode",
+                  "value": "1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_dir",
+                  "value": "-1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_target",
+                  "value": "128",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "go_to_room_seamlessly",
+                "parameters": {
+                  "room": "room2",
+                  "marker": "obj_lift_marker"
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        },
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "self.cabin_wait >= 60 and global.lift_target == 64 and global.lift_dir == -1",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "cabin_wait",
+                  "value": "0",
+                  "scope": "self",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_rode",
+                  "value": "1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_dir",
+                  "value": "1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_target",
+                  "value": "0",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "go_to_room_seamlessly",
+                "parameters": {
+                  "room": "room0",
+                  "marker": "obj_lift_marker"
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        }
+      ]
+    },
+    "keyboard_press": {
+      "0": {
+        "actions": [
+          {
+            "action": "if_condition",
+            "parameters": {
+              "condition_type": "expression",
+              "expression": "self.x >= 224 and self.x <= 272 and self.y >= 224 and self.y <= 272 and global.lift_z == global.lift_target and global.lift_target != 0",
+              "then_actions": [
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "cabin_wait",
+                    "value": "0",
+                    "scope": "self",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "lift_rode",
+                    "value": "1",
+                    "scope": "global",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "lift_dir",
+                    "value": "1",
+                    "scope": "global",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "lift_target",
+                    "value": "0",
+                    "scope": "global",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "go_to_room_seamlessly",
+                  "parameters": {
+                    "room": "room0",
+                    "marker": "obj_lift_marker"
+                  }
+                }
+              ],
+              "else_actions": []
+            }
+          }
+        ]
+      },
+      "1": {
+        "actions": [
+          {
+            "action": "if_condition",
+            "parameters": {
+              "condition_type": "expression",
+              "expression": "self.x >= 224 and self.x <= 272 and self.y >= 224 and self.y <= 272 and global.lift_z == global.lift_target and global.lift_target != 64",
+              "then_actions": [
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "cabin_wait",
+                    "value": "0",
+                    "scope": "self",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "lift_rode",
+                    "value": "1",
+                    "scope": "global",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "lift_dir",
+                    "value": "(64 - global.lift_target) / 64",
+                    "scope": "global",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "lift_target",
+                    "value": "64",
+                    "scope": "global",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "go_to_room_seamlessly",
+                  "parameters": {
+                    "room": "room1",
+                    "marker": "obj_lift_marker"
+                  }
+                }
+              ],
+              "else_actions": []
+            }
+          }
+        ]
+      },
+      "2": {
+        "actions": [
+          {
+            "action": "if_condition",
+            "parameters": {
+              "condition_type": "expression",
+              "expression": "self.x >= 224 and self.x <= 272 and self.y >= 224 and self.y <= 272 and global.lift_z == global.lift_target and global.lift_target != 128",
+              "then_actions": [
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "cabin_wait",
+                    "value": "0",
+                    "scope": "self",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "lift_rode",
+                    "value": "1",
+                    "scope": "global",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "lift_dir",
+                    "value": "-1",
+                    "scope": "global",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "set_variable",
+                  "parameters": {
+                    "variable": "lift_target",
+                    "value": "128",
+                    "scope": "global",
+                    "relative": false
+                  }
+                },
+                {
+                  "action": "go_to_room_seamlessly",
+                  "parameters": {
+                    "room": "room2",
+                    "marker": "obj_lift_marker"
+                  }
+                }
+              ],
+              "else_actions": []
+            }
+          }
+        ]
+      }
+    },
+    "collision_with_obj_lift_call_0": {
+      "actions": [
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "global.lift_z == global.lift_target and global.lift_target != 0",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_target",
+                  "value": "0",
+                  "scope": "global",
+                  "relative": false
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        }
+      ],
+      "target_object": "obj_lift_call_0"
+    },
+    "collision_with_obj_lift_call_1": {
+      "actions": [
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "global.lift_z == global.lift_target and global.lift_target != 64",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_target",
+                  "value": "64",
+                  "scope": "global",
+                  "relative": false
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        }
+      ],
+      "target_object": "obj_lift_call_1"
+    },
+    "collision_with_obj_lift_call_2": {
+      "actions": [
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "global.lift_z == global.lift_target and global.lift_target != 128",
+            "then_actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "lift_target",
+                  "value": "128",
+                  "scope": "global",
+                  "relative": false
+                }
+              }
+            ],
+            "else_actions": []
+          }
+        }
+      ],
+      "target_object": "obj_lift_call_2"
+    }
+  }
+}
