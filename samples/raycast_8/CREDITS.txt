@@ -1,0 +1,25 @@
+Sprite art in this sample — License notice
+==========================================
+
+This sample reuses art from earlier samples, unchanged:
+
+  sprites/spr_person.png                 (from raycast_4) -- CC0 1.0, created by
+                                            the pygm2 author; see
+                                            ../raycast_4/CREDITS.txt
+  sprites/spr_floor.png, spr_ceiling.png (from raycast_4)
+  sprites/spr_goal.png                   (from raycast_1)
+
+The latter came in via the GameMaker 8.x .gmk import and their provenance is
+not yet documented -- see "Maze samples" in ../../docs/ASSET_LICENSES.md.
+
+sprites/spr_brick.png (the walls, drawn in the style of the earlier samples'
+brick texture), spr_lift_door.png, spr_lift_floor.png, spr_tiles.png and
+spr_planks.png are drawn pixel by pixel by tools/gen_raycast_8_lift.py and
+tools/gen_raycast_7_building.py -- not derived from any licensed artwork file,
+no license notice needed.
+
+sprites/spr_wall.png, spr_ceil.png, spr_marker.png, spr_gate.png,
+spr_floor_1.png, spr_floor_2.png and spr_step_*.png are trivial generated
+placeholders (a flat coloured square with a darker border). They are never
+drawn in the first-person view; they only show where things are in the room
+editor.

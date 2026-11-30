@@ -27,7 +27,7 @@ sky, and billboard sprites for pickups and monsters. The game's *logic*
 | `hud.py` | The minimap + DOOM-bar geometry builders (`build_minimap_commands`, `build_doom_hud_commands`), the single source the exports mirror. |
 | `state.py` | The per-room state helper — all raycast state lives under `room.extension_state["raycast"]`. |
 | `heights.py` | Stairs: the floor-height map built every frame from the step instances (`set_floor_height`), and the vertical model (eye height, wall height, texture tile). No pygame. |
-| `climbing.py` | Stairs: the climbing rule (`max_step`, sliding along ledges, eased view height, and the view never rising above a low ceiling) as two frame hooks (`PLUGIN_FRAME_UPDATES`). No pygame. |
+| `climbing.py` | Stairs: the climbing rule (`max_step`, sliding along ledges, eased view height, the view riding a moving floor, and the view never rising above a low ceiling) as two frame hooks (`PLUGIN_FRAME_UPDATES`). No pygame. |
 | `teleport.py` | **Go to Room Seamlessly**: the pending arrival and the `after_collision` hook that applies it before the new room's first frame is drawn. No pygame. |
 | `export_html5.js` | The **HTML5** port of the renderer + actions, injected into the exported `engine.js` (Stage C). |
 | `export_kivy.py` | The **Kivy** port: `SCENE_CODE` (renderer), `BASE_OBJECT_CODE` (`_draw_minimap`), and `ACTION_CODEGEN` (the action codegen), injected into the Kivy export. |
@@ -108,6 +108,20 @@ The HTML5 and Kivy ports follow the same structure and are pinned by
 `tests/test_html5_raycast_stairs.py` and `tests/test_kivy_raycast_stairs.py`.
 The design, the decisions and the proofs are in
 `docs/RAYCAST_STAIRS_PLAN.md`; the `raycast_5` sample is built around it.
+
+## Moving floors (lifts)
+
+A step whose height changes while the game runs (Set Floor Height re-run in a
+Step event, reading a variable) is a moving floor: the height maps follow it
+on all three targets. The view **rides** it: when the floor under the camera
+changed, equals what the cell it stood on last frame is now, and moved by at
+most `max_step`, the view is shifted by the same amount instead of easing
+(`climbing.after_collision`, the "ride rule"). Stepping onto a step or off a
+ledge still eases, and a step destroyed under you is still a fall. Go to Room
+Seamlessly carries the rule's memory across rooms, so a cabin that moves on
+the first frame in the new room is ridden too. Pinned by
+`tests/test_raycast_ride_rule.py` and its HTML5 / Kivy twins; the `raycast_8`
+sample (a lift) is built on it. Plan: `docs/RAYCAST_ELEVATORS_PLAN.md`.
 
 ## Floor textures by area
 

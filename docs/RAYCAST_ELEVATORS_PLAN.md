@@ -1,7 +1,7 @@
 # Elevators in the 2.5D view — plan
 
 Written 2026-11-30, after `raycast_7` ("The Building", three storeys joined by stairs). **The owner
-confirmed every recommendation (D1-D5 = option a) the same day.** Work it unit by unit, one commit
+confirmed every recommendation (D1-D5 = option a) the same day; all units E0-E8 were done that day.** Work it unit by unit, one commit
 each; the checkboxes below are the resume state.
 
 ## Goal
@@ -177,7 +177,9 @@ Destroy Instance. That is part of what the sample teaches.
   `tests/_real_kivy_lift.py`: a ride up and a ride down across two real scenes, the view equals the
   cabin floor every frame -- the descent fails without the arrival fix). Planned as: HTML5: a ride driven in headless Chromium, with no errors and the same jump
   picture. Kivy: export compiles; a real-Kivy run of one ride.
-- [ ] **E8. Guides and wiring.** `README.md` + `README.fr.md` (proper accents), CREDITS, Welcome-tab
+- [x] **E8. Guides and wiring.** Done 2026-11-30 (no "ding" sound: left optional). **The plan is
+  complete.** Still needs human eyes and ears: how the ride feels on desktop, in a browser and on a
+  phone (QA checklist item). Planned as: `README.md` + `README.fr.md` (proper accents), CREDITS, Welcome-tab
   entry "2.5 D — Level 8" with the same seven translations as Level 7, smoke list, QA checklist
   item, a note in `extensions/raycast_2_5d/README.md` that the ride rule exists. Optional: a
   generated "ding" sound (CC0, written by the generator).

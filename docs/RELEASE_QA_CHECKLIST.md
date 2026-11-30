@@ -536,6 +536,13 @@ game genre, each adding the events/actions the previous didn't need:
   floor's ceiling is lower than the second's; walking back down returns to the storey below; the flags
   in the middle of the second floor end the game. Also in a browser and on an Android phone -- nobody
   has played this in either yet (the HTML5 climb was only driven headless).
+- L [ ] M [ ] W [ ] **raycast_8** (the lift) -- the steel doors in the middle of the ground floor are
+  open at the start; inside, **2** takes you to the second floor: the doors close, the cabin rises
+  for about 4 s, the view rises with it **without any jitter or bob** (that, and going down with **0**,
+  are the things to judge), the doors open onto the wooden floor. Waiting 2 s in the cabin sends it to
+  the next storey on its own, once. Taking the stairs to the first floor and stepping in front of the
+  doors calls the cabin up. Also in a browser and on an Android phone (no number keys there: the
+  automatic departure is the only way; the lift is twice as fast on both) -- nobody has tried either.
 
 ---
 
