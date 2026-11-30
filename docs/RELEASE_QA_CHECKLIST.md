@@ -548,6 +548,12 @@ game genre, each adding the events/actions the previous didn't need:
   climbs exactly the same way** -- walk up the south face as the sample starts you, then walk around
   the outside and climb the east, west or north face instead and it should feel identical, not like a
   "back door" into the structure. Nobody has played this on desktop, in a browser or on a phone yet.
+- L [ ] M [ ] W [ ] **raycast_10** (the mesa) -- a free-standing elevated platform with a staircase at
+  each short end and open floor all round it; holding Up the whole way should carry you smoothly up
+  the west stairs, across the flat top, and down the east stairs to the flag, with **no jitter or bob**
+  at either transition (that is the thing to judge). Walking up to the mesa's north or south edge
+  instead should stop you dead, exactly like hitting a wall, even though nothing is drawn there.
+  Nobody has played this on desktop, in a browser or on a phone yet.
 
 ---
 

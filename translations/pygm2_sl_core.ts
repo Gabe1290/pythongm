@@ -3315,6 +3315,10 @@ Izvoženi datoteki doda približno 15-20 MB. Zdaj je enkrat potreben internet za
             <source>2.5 D — Level 9</source>
             <translation>2.5 D — Stopnja 9</translation>
         </message>
+        <message>
+            <source>2.5 D — Level 10</source>
+            <translation>2.5 D — Stopnja 10</translation>
+        </message>
 
         <message>
             <source>2.5 D — Level 3</source>
