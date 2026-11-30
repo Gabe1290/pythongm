@@ -5125,12 +5125,48 @@ class Game {
         this.running = true;
 
         if (this.currentRoom) {
-            this.canvas.width = this.currentRoom.width;
-            this.canvas.height = this.currentRoom.height;
-            console.log(`📐 Canvas initialized to: ${this.currentRoom.width}x${this.currentRoom.height}`);
+            this._sizeCanvasForRoom(this.currentRoom);
+            console.log(`📐 Canvas initialized to: ${this.canvas.width}x${this.canvas.height}`);
         }
 
         this.gameLoop();
+    }
+
+    // Window size for a room: the same rule as the desktop runtime's
+    // GameRunner._window_size_for. A room is shown at its own size; only a
+    // room with views enabled is clamped (per axis, only downwards) to the
+    // project's declared window, because only there does a camera scroll
+    // through the rest of it.
+    _windowSizeFor(room) {
+        let w = room.width;
+        let h = room.height;
+        if (room.viewsEnabled) {
+            const s = (this.gameData && this.gameData.settings) || {};
+            const dw = s.window_width;
+            const dh = s.window_height;
+            if (typeof dw === 'number' && isFinite(dw) && dw > 0 && dw < w) w = Math.floor(dw);
+            if (typeof dh === 'number' && isFinite(dh) && dh > 0 && dh < h) h = Math.floor(dh);
+        }
+        return [w, h];
+    }
+
+    // Size the canvas to a room, and the page around it: the canvas CSS
+    // keeps the room's shape (aspect-ratio) and is capped at its real pixel
+    // size. The page template is written for the first room only, so a
+    // room of another size would otherwise be stretched or shrunk.
+    _sizeCanvasForRoom(room) {
+        const [w, h] = this._windowSizeFor(room);
+        this.canvas.width = w;
+        this.canvas.height = h;
+        if (this.canvas.style) {
+            this.canvas.style.aspectRatio = w + ' / ' + h;
+        }
+        if (typeof document !== 'undefined') {
+            for (const id of ['gameWrapper', 'touchControls']) {
+                const el = document.getElementById(id);
+                if (el && el.style) el.style.maxWidth = w + 'px';
+            }
+        }
     }
 
     // One logic step: input, extension per-step hooks, then the room. Exactly
@@ -5400,9 +5436,8 @@ class Game {
             // the reuse branch, which skips buildRoom entirely).
             this.currentRoom._pendingRoomStart = true;
 
-            // Resize canvas
-            this.canvas.width = this.currentRoom.width;
-            this.canvas.height = this.currentRoom.height;
+            // Resize canvas (room size, or the declared window for a views room)
+            this._sizeCanvasForRoom(this.currentRoom);
 
             console.log(`📍 Changed to room: ${roomName}`);
         } else {

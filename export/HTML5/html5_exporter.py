@@ -216,6 +216,24 @@ class HTML5Exporter:
 
     EXTENSION_JS_MARKER = "// __PYGM_EXTENSION_JS__"
 
+
+    @staticmethod
+    def _first_room_window_size(project_data):
+        """Canvas size for the first room (see runtime/window_size.py)."""
+        from runtime.window_size import room_views_enabled, window_size_for
+        settings = project_data.get('settings') or {}
+        rooms = (project_data.get('assets') or {}).get('rooms') or {}
+        if not rooms:
+            return (settings.get('window_width') or 1024,
+                    settings.get('window_height') or 768)
+        first_room = next(iter(rooms.values())) or {}
+        try:
+            width = int(first_room.get('width') or 1024)
+            height = int(first_room.get('height') or 768)
+        except (TypeError, ValueError):
+            width, height = 1024, 768
+        return window_size_for(width, height,
+                               room_views_enabled(first_room), settings)
     def __init__(self):
         # export()'s outer try/except is intentionally broad (catches and
         # logs any failure, returns False) — this preserves a specific,
@@ -380,21 +398,11 @@ class HTML5Exporter:
                 sounds_data = self.encode_sounds(project_path, project_data, assets_dir)
                 logger.info(f"  Encoded {len(sounds_data)} sounds")
 
-                # Get window size from settings or room dimensions
-                settings = project_data.get('settings', {})
-                width = settings.get('window_width')
-                height = settings.get('window_height')
-
-                # If no settings, use first room dimensions
-                if not width or not height:
-                    rooms = project_data.get('assets', {}).get('rooms', {})
-                    if rooms:
-                        first_room = next(iter(rooms.values()))
-                        width = first_room.get('width', 1024)
-                        height = first_room.get('height', 768)
-                    else:
-                        width = settings.get('window_width', 1024)
-                        height = settings.get('window_height', 768)
+                # Page/canvas size: the first room's window size, by the same
+                # rule as the desktop runtime (room size; a views room is
+                # clamped to the declared window). engine.js re-applies it
+                # on every room change.
+                width, height = self._first_room_window_size(project_data)
 
                 logger.info(f"  Canvas size: {width}x{height}")
 

@@ -381,10 +381,13 @@ class KivyExporter:
             vraw = room_data.get('views', {})
             if isinstance(vraw, dict):
                 v0 = vraw.get('view_0', {}) or {}
-            room_width = int(settings.get('window_width')
-                             or v0.get('port_w') or room_width)
-            room_height = int(settings.get('window_height')
-                              or v0.get('port_h') or room_height)
+            # Clamped only downwards, like the desktop runtime
+            # (runtime/window_size.py): a views room smaller than the
+            # declared window keeps its own size.
+            room_width = min(room_width, int(settings.get('window_width')
+                             or v0.get('port_w') or room_width))
+            room_height = min(room_height, int(settings.get('window_height')
+                              or v0.get('port_h') or room_height))
 
         # Generate imports for all rooms
         room_imports = []
@@ -2074,8 +2077,11 @@ if __name__ == '__main__':
         # window settings; fall back to view 0's port, then the room size.
         settings = self.project_data.get('settings', {})
         v0 = views_list[0]
-        window_width = int(settings.get('window_width') or v0['port_w'] or width)
-        window_height = int(settings.get('window_height') or v0['port_h'] or height)
+        # Clamped only downwards, like the desktop runtime
+        # (runtime/window_size.py): a views room smaller than the declared
+        # window keeps its own size.
+        window_width = min(int(width), int(settings.get('window_width') or v0['port_w'] or width))
+        window_height = min(int(height), int(settings.get('window_height') or v0['port_h'] or height))
 
         # Import ALL project objects (not just room-placed ones) so
         # create_instance can dynamically create any object type (e.g., obj_box_store)

@@ -86,7 +86,9 @@ def test_change_room_immediate_still_has_the_original_switch_logic():
     assert "this.rooms[roomName] = this.buildRoom(roomName);" in body
     assert "this._visitedRooms.add(roomName);" in body
     assert "this.currentRoom._pendingRoomStart = true;" in body
-    assert "this.canvas.width = this.currentRoom.width;" in body
+    # The canvas resize now goes through the shared window-size rule
+    # (room size; a views room clamped to the declared window).
+    assert "this._sizeCanvasForRoom(this.currentRoom);" in body
 
 
 def test_render_fade_transition_method_exists_and_is_called_from_game_loop():

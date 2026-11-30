@@ -666,17 +666,10 @@ class GameRunner(InputMixin, CollisionMixin):
         room added to maze_1, which declares 480x480, showed only its top-left
         corner).
         """
-        width, height = room.width, room.height
-        if not getattr(room, 'views_enabled', False):
-            return width, height
+        from runtime.window_size import window_size_for
         settings = (self.project_data or {}).get('settings') or {}
-        declared_w = settings.get('window_width')
-        declared_h = settings.get('window_height')
-        if isinstance(declared_w, (int, float)) and 0 < declared_w < width:
-            width = int(declared_w)
-        if isinstance(declared_h, (int, float)) and 0 < declared_h < height:
-            height = int(declared_h)
-        return width, height
+        return window_size_for(room.width, room.height,
+                               getattr(room, 'views_enabled', False), settings)
 
     @staticmethod
     def _frame_budget() -> int:
