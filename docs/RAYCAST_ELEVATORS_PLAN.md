@@ -1,8 +1,8 @@
 # Elevators in the 2.5D view — plan
 
-Written 2026-11-30, after `raycast_7` ("The Building", three storeys joined by stairs). Status:
-**plan only, nothing built.** Work it unit by unit, one commit each; the checkboxes below are the
-resume state.
+Written 2026-11-30, after `raycast_7` ("The Building", three storeys joined by stairs). **The owner
+confirmed every recommendation (D1-D5 = option a) the same day.** Work it unit by unit, one commit
+each; the checkboxes below are the resume state.
 
 ## Goal
 
@@ -99,7 +99,35 @@ Destroy Instance. That is part of what the sample teaches.
 
 ## Units (one commit each, full checks after each)
 
-- [ ] **E0. Spike (throwaway, findings written back here).** On desktop, HTML5 (headless Chromium)
+- [x] **E0. Spike (throwaway, findings written back here).** Done 2026-11-30, with a draft of the
+  E4 generator (`tools/gen_raycast_8_lift.py`) as the test bed. Findings:
+  - **Moving floor: works on all three targets** with no engine change. A Step-event Set Floor
+    Height of `global.lift_z` moves the cabin floor. Desktop: the view rides it exactly going up at
+    1 px/frame. Real Kivy (a scene with a stand-in app holding the globals): the cabin height follows
+    `lift_z` frame by frame and the doors remove themselves on arrival.
+  - **G1 confirmed, and measured:** going down at 1 px/frame the view lags 0.4 / 0.2 / 0 px in a
+    repeating pattern, on desktop and in HTML5 alike (the same easing code). The cabin walls are
+    close, so that is a jitter of several pixels on screen. E1-E3 are needed.
+  - **G2: desktop is right** (the arrival frame is pixel-identical to the last frame of the old
+    room, up and down, when the player faces away from the doors). **HTML5: a jump fired from a Step
+    event runs one Step in the new room BEFORE the player is moved to the arrival**, at the room's
+    authored start. That cleared a "has ridden" flag, and the lift then left again every 2 s. Fixed
+    in the sample, not the engine: the flag is only cleared while the lift is idle, which it never
+    is in that first Step. A key-fired jump has no such gap.
+  - **G3, the doors: destroy-self is enough.** Each door destroys itself when the lift is idle at its
+    storey; rooms are rebuilt on every visit and the ride leaves the room at once, so a door never
+    has to close again. That also removes G4: no door ever closes on the player.
+  - **Door look:** with the camera's Wall Texture blank, each wall draws its OWN sprite (also in
+    the stairs/ceiling drawing mode), so the doors are steel and the walls brick. Step and floor
+    sides then need an explicit side texture.
+  - **Bug found and fixed (`fc690106`):** the Kivy code generator dropped the ELSE of an If whose
+    THEN is empty and left a bare `if ...:` in the file, so the exported game could not start.
+  - **Steps per second differ by target, for every sample:** desktop runs the room's speed (30),
+    HTML5 and Kivy run 60 logic steps a second (movement is scaled to match, step-counted logic is
+    not). So on the exports the lift is twice as fast (about 1 s per storey) and leaves after 1 s.
+    Not changed (it is not lift-specific); stated in the sample's guide.
+  - HTML5 has no `not` problem to worry about, but the sample avoids `not` anyway (an If with an
+    empty THEN and an ELSE). On desktop, HTML5 (headless Chromium)
   and Kivy (stub harness + real Kivy): (a) a Step-event Set Floor Height reading a global moves a
   floor and the view; (b) destroy/re-create (or move) of a solid door updates the walls; (c) Go to
   Room Seamlessly into a room whose cabin height comes from a global draws an identical first
