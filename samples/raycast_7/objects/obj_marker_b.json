@@ -1,0 +1,11 @@
+{
+  "name": "obj_marker_b",
+  "asset_type": "object",
+  "sprite": "spr_marker",
+  "visible": false,
+  "solid": false,
+  "persistent": false,
+  "depth": 0,
+  "parent": "",
+  "events": {}
+}

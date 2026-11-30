@@ -529,6 +529,13 @@ game genre, each adding the events/actions the previous didn't need:
   round after it and the hall behind you is the low-ceilinged one (the space under the gallery), and
   walking back west brings you to the first hall; the flags end the game. Also in a browser and on an
   Android phone -- nobody has played this on a phone yet.
+- L [ ] M [ ] W [ ] **raycast_7** (the building) -- three storeys at their real heights (ground,
+  first floor 64 px up, second floor 128 px up), each its own room. Climbing either staircase with the
+  arrow held, **you cannot tell where the room changes** and the view keeps rising step by step (the
+  thing to judge); each storey has its own floor (grey slabs / stone tiles / planks) and the first
+  floor's ceiling is lower than the second's; walking back down returns to the storey below; the flags
+  in the middle of the second floor end the game. Also in a browser and on an Android phone -- nobody
+  has played this in either yet (the HTML5 climb was only driven headless).
 
 ---
 
