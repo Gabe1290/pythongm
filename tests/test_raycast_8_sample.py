@@ -188,6 +188,14 @@ def test_riding_up_and_down_with_the_storey_keys():
     assert trace[-1]["room"] == "room0" and trace[-1]["lift_z"] == 0 and trace[-1]["doors"] == 0
 
 
+@pytest.mark.parametrize("key", [pygame.K_2, pygame.K_KP2])
+def test_the_top_row_and_the_number_pad_both_pick_a_storey(key):
+    """A user found the storey keys "did nothing": they used the number pad (numpad_2 to the
+    engine), which the cabin did not listen for. Both now ride."""
+    trace, _ = _play([(3, _stand(*IN_CABIN, 90)), (6, _key(key))], 12)
+    assert [(a["room"], b["room"]) for a, b in _jumps(trace)] == [("room0", "room2")]
+
+
 def test_calling_the_lift_to_a_storey_reached_by_the_stairs():
     """Up stairwell A to the first floor (the lift stays on the ground floor), then onto the landing:
     the lift comes up behind closed doors, the doors open, and after 2 s in the cabin it leaves for

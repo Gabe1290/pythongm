@@ -77,6 +77,10 @@ for _c in "abcdefghijklmnopqrstuvwxyz":
     _KIVY_KEY_MAP[_c] = str(ord(_c))        # 'a' -> 97 ... 'z' -> 122
 for _d in "0123456789":
     _KIVY_KEY_MAP[_d] = str(ord(_d))        # '0' -> 48 ... '9' -> 57
+    # The number pad (the desktop's numpad_0 .. numpad_9): Kivy's own codes,
+    # Keyboard.keycodes['numpad0'] = 256 ... 'numpad9' = 265. Unmapped, a
+    # numpad key event compiled to `if key == 0:` and never fired.
+    _KIVY_KEY_MAP[f"numpad_{_d}"] = str(256 + int(_d))
 
 
 class KivyExporter:

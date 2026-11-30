@@ -147,9 +147,14 @@ def _person():
     ]}
     # The storey keys. Going to the middle storey keeps going the same way next time.
     dirs = {0: "1", 1: f"({Z[1]} - global.lift_target) / {Z[1]}", 2: "-1"}
-    ev["keyboard_press"] = {str(s): {"actions": [
-        _if(f"{in_cabin_expr()} and {IDLE} and global.lift_target != {Z[s]}", _ride(s, dirs[s]))]}
-        for s in STOREYS}
+    # Both the top-row digits and the number pad (numpad_N on desktop and Kivy; a browser reports
+    # a number-pad 2 as "2" already). Without NumLock the number pad sends ARROWS: nothing to do.
+    ev["keyboard_press"] = {}
+    for s in STOREYS:
+        for key in (str(s), f"numpad_{s}"):
+            ev["keyboard_press"][key] = {"actions": [
+                _if(f"{in_cabin_expr()} and {IDLE} and global.lift_target != {Z[s]}",
+                    _ride(s, dirs[s]))]}
     for s in STOREYS:
         gate = f"obj_lift_call_{s}"
         ev[f"collision_with_{gate}"] = {"actions": [

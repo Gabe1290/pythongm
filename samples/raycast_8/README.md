@@ -14,14 +14,17 @@ The lift is built only from actions you already know: **Set Floor Height**,
 |---|---|
 | **↑** / **↓** | Walk forward / backward |
 | **←** / **→** | Turn left / right |
-| **0** / **1** / **2** | In the cabin: go to the ground / first / second floor |
+| **0** / **1** / **2** | In the cabin, doors open: go to the ground / first / second floor (top row, or the number pad with Num Lock on) |
 
 You start on the ground floor. The lift is in the middle of the building,
 its steel doors facing south. When the cabin is on another storey, step on
 the landing in front of the doors to **call** it: it comes behind the closed
-doors and the doors open. Inside, press **0**, **1** or **2**, or just wait
-2 seconds: the lift then leaves for the next storey on its own (going up,
-and down from the top). After a ride, step out and back in to ride again.
+doors and the doors open. Walk all the way in, then press **0**, **1** or
+**2** while the doors are still open (keys do nothing during a ride), or just
+wait 2 seconds: the lift then leaves for the next storey on its own (going up,
+and down from the top). After an automatic ride, step out and back in for the
+next one; the keys work straight away. On the number pad, Num Lock must be on:
+without it, its 2 is the Down arrow and walks you out of the cabin.
 
 The **flags** on the second floor end the game. The stairs still work too.
 

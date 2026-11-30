@@ -15,15 +15,20 @@ Room Seamlessly** et **Destroy Instance**. Aucune action spéciale « ascenseur 
 |---|---|
 | **↑** / **↓** | Avancer / reculer |
 | **←** / **→** | Tourner à gauche / à droite |
-| **0** / **1** / **2** | Dans la cabine : aller au rez-de-chaussée / au premier / au deuxième étage |
+| **0** / **1** / **2** | Dans la cabine, portes ouvertes : aller au rez-de-chaussée / au premier / au deuxième étage (rangée du haut, ou pavé numérique avec Verr. Num activé) |
 
 Tu commences au rez-de-chaussée. L'ascenseur est au milieu de l'immeuble, ses
 portes en acier tournées vers le sud. Quand la cabine est à un autre étage,
 avance sur le palier devant les portes pour l'**appeler** : elle arrive
-derrière les portes fermées, puis les portes s'ouvrent. Dans la cabine, appuie
-sur **0**, **1** ou **2**, ou attends simplement 2 secondes : l'ascenseur part
+derrière les portes fermées, puis les portes s'ouvrent. Entre complètement,
+puis appuie sur **0**, **1** ou **2** pendant que les portes sont encore
+ouvertes (les touches ne font rien pendant un trajet), ou attends simplement
+2 secondes : l'ascenseur part
 alors tout seul vers l'étage suivant (vers le haut, puis vers le bas depuis le
-dernier étage). Après un trajet, sors et entre à nouveau pour repartir.
+dernier étage). Après un trajet automatique, sors et entre à nouveau pour le
+suivant ; les touches, elles, fonctionnent tout de suite. Sur le pavé
+numérique, Verr. Num doit être activé : sinon, son 2 est la flèche vers le bas
+et te fait sortir de la cabine.
 
 Les **drapeaux** du deuxième étage terminent la partie. Les escaliers
 fonctionnent toujours.

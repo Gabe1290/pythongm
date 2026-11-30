@@ -52,6 +52,16 @@ def test_the_lift_actions_are_translated(game):
     assert "self.scene._raycast_go_seamless('room2', 'obj_lift_marker')" in person
 
 
+def test_the_number_pad_keys_have_their_kivy_codes(game):
+    """numpad_N (the desktop's name) is Kivy keycode 256 + N; unmapped, it compiled to the dead
+    `if key == 0:`."""
+    person = (game / "objects" / "obj_person.py").read_text(encoding="utf-8")
+    for n in (0, 1, 2):
+        assert f"key == {256 + n}:  # numpad_{n}" in person
+        assert f"key == {48 + n}:  # {n}" in person
+    assert "key == 0:" not in person
+
+
 def _cls(game, room):
     text = (game / "scenes" / f"{room}.py").read_text(encoding="utf-8")
     return next(line.split("class ")[1].split("(")[0] for line in text.splitlines()
