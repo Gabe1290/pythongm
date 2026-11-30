@@ -145,7 +145,9 @@ Destroy Instance. That is part of what the sample teaches.
   conditions; `tests/test_html5_raycast_ride_rule.py` (structural + headless Chromium, -1/-3/+3 px a
   step: the view equals the floor every step; fails without the rule). Planned as: Same cases, run in Chromium against the desktop
   numbers (to 1e-12, as the stairs parity tests).
-- [ ] **E3. Ride rule, Kivy** (`export_kivy.py` `SCENE_CODE`). Stub harness + a real-Kivy subprocess
+- [x] **E3. Ride rule, Kivy** (`export_kivy.py` `SCENE_CODE`). Done 2026-11-30;
+  `tests/test_kivy_raycast_ride_rule.py` drives the real generated scene code under the stub harness
+  with the desktop test's cases (fails without the rule). Planned as: Stub harness + a real-Kivy subprocess
   run (`tests/_real_kivy_game.py`).
 - [ ] **E4. Sample, part 1: the shaft and a lift you can call.** Generator
   `tools/gen_raycast_8_lift.py`, based on `gen_raycast_7_building.py` (import its layout rather than

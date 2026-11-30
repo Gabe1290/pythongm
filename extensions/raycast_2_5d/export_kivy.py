@@ -1604,6 +1604,19 @@ SCENE_CODE = '''\n    def _ext_init__raycast_2_5d(self):
         camera.raycast_ceiling_z = ceiling_at(camera, float(camera.x), float(camera.y))
         cur = self._raycast_eye_floor
         vz = self._raycast_eye_vz
+        # The ride rule (climbing.py, elevators G1): the floor moved under a
+        # standing camera (a lift) -- carry the view with it instead of easing.
+        iw = float(getattr(camera, 'image_width', 0) or 0)
+        ih = float(getattr(camera, 'image_height', 0) or 0)
+        cell = (int((float(camera.x) + iw / 2.0) // cell_size),
+                int((room_h - float(camera.y) - ih / 2.0) // cell_size))
+        ride_prev = getattr(self, '_raycast_ride_prev', None)
+        if cur is not None and ride_prev is not None:
+            prev_cell, prev_target = ride_prev
+            if (target != prev_target and heights.get(prev_cell, 0.0) == target
+                    and abs(target - prev_target) <= max_step):
+                cur += target - prev_target
+        self._raycast_ride_prev = (cell, target)
         if cur is None:
             cur, vz = target, 0.0
         elif cur < target:
