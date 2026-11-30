@@ -3319,6 +3319,10 @@ Die exportierte Datei wird dadurch etwa 15-20 MB größer. Jetzt wird einmalig I
             <source>2.5 D — Level 10</source>
             <translation>2.5 D — Level 10</translation>
         </message>
+        <message>
+            <source>2.5 D — Level 11</source>
+            <translation>2.5 D — Level 11</translation>
+        </message>
 
         <message>
             <source>2.5 D — Level 3</source>

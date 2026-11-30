@@ -10450,6 +10450,10 @@ Voulez-vous quand même enregistrer ?</translation>
             <source>2.5 D — Level 10</source>
             <translation>2.5 D — Niveau 10</translation>
         </message>
+        <message>
+            <source>2.5 D — Level 11</source>
+            <translation>2.5 D — Niveau 11</translation>
+        </message>
 
         <message>
             <source>2.5 D — Level 3</source>

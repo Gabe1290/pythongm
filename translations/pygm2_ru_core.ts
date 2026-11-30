@@ -3319,6 +3319,10 @@ Adds about 15-20 MB to the exported file. Needs internet once now, to download a
             <source>2.5 D — Level 10</source>
             <translation>2.5 D — Уровень 10</translation>
         </message>
+        <message>
+            <source>2.5 D — Level 11</source>
+            <translation>2.5 D — Уровень 11</translation>
+        </message>
 
         <message>
             <source>2.5 D — Level 3</source>

@@ -554,6 +554,12 @@ game genre, each adding the events/actions the previous didn't need:
   at either transition (that is the thing to judge). Walking up to the mesa's north or south edge
   instead should stop you dead, exactly like hitting a wall, even though nothing is drawn there.
   Nobody has played this on desktop, in a browser or on a phone yet.
+- L [ ] M [ ] W [ ] **raycast_11** (the switchback) -- a free-standing dog-leg staircase: climb lane
+  A, turn right on a landing wide enough to stop and turn on, cross the open gap above lane B, turn
+  right again, and climb lane B to the flag; the thing to judge is that the landing crossing feels
+  solid underfoot (no jitter, no falling through) and that walking into the gap between the two
+  lanes instead of following the stairs just drops you back to the ground, not through geometry.
+  Nobody has played this on desktop, in a browser or on a phone yet.
 
 ---
 

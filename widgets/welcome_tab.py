@@ -60,6 +60,7 @@ SAMPLE_PROJECTS: List[Tuple[str, str]] = [
     ("samples/raycast_8", "2.5 D — Level 8"),
     ("samples/raycast_9", "2.5 D — Level 9"),
     ("samples/raycast_10", "2.5 D — Level 10"),
+    ("samples/raycast_11", "2.5 D — Level 11"),
     # multiplayer_lan_1 ("LAN Multiplayer — Demo") is intentionally NOT
     # listed: it has no in-game networking UI and only connects when
     # launched from a terminal with run_game.py --net-host / --net-client,

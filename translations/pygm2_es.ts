@@ -9929,6 +9929,10 @@ Do you want to save anyway?</source>
             <source>2.5 D — Level 10</source>
             <translation>2.5 D — Nivel 10</translation>
         </message>
+        <message>
+            <source>2.5 D — Level 11</source>
+            <translation>2.5 D — Nivel 11</translation>
+        </message>
 
         <message>
             <source>2.5 D — Level 3</source>
