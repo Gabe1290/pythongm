@@ -543,6 +543,11 @@ game genre, each adding the events/actions the previous didn't need:
   the next storey on its own, once. Taking the stairs to the first floor and stepping in front of the
   doors calls the cabin up. Also in a browser and on an Android phone (no number keys there: the
   automatic departure is the only way; the lift is twice as fast on both) -- nobody has tried either.
+- L [ ] M [ ] W [ ] **raycast_9** (open stairs) -- a free-standing step pyramid in the open middle of
+  the room, with no walls anywhere near it; the thing to judge is that **every one of its four sides
+  climbs exactly the same way** -- walk up the south face as the sample starts you, then walk around
+  the outside and climb the east, west or north face instead and it should feel identical, not like a
+  "back door" into the structure. Nobody has played this on desktop, in a browser or on a phone yet.
 
 ---
 
