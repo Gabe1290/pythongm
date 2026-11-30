@@ -560,6 +560,11 @@ game genre, each adding the events/actions the previous didn't need:
   solid underfoot (no jitter, no falling through) and that walking into the gap between the two
   lanes instead of following the stairs just drops you back to the ground, not through geometry.
   Nobody has played this on desktop, in a browser or on a phone yet.
+- L [ ] M [ ] W [ ] **raycast_12** (five flights) -- the same free-standing switchback as raycast_11,
+  chained five times: climb, turn, cross, turn, climb, repeated four times over. The thing to judge
+  is that all five climbs and four crossings feel identical in weight and timing -- none of the later,
+  higher flights should feel different from the first. Nobody has played this on desktop, in a
+  browser or on a phone yet.
 
 ---
 
