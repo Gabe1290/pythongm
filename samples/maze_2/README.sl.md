@@ -72,7 +72,7 @@ je enako oblikovan nabor zvokov dejansko predvajan.)
 | `obj_door` | Zaklenjena izhodna vrata (samo room2); odprejo se, ko izginejo vsi bomboni | step |
 | `obj_goal` | Izhod stopnje; napreduje v naslednjo sobo ali konča igro | collision_with_obj_person |
 | `controller_start` | Nadzornik naslovnega zaslona; čaka, da igralec začne | create, keyboard_press (PRESLEDNICA) |
-| `controller_main` | Nadzornik HUD-a znotraj labirinta; izrisuje točke | draw |
+| `controller_main` | Nadzornik HUD-a znotraj labirinta; izrisuje točke; N / P skočita v naslednjo / prejšnjo sobo | draw, keyboard_press (N, P) |
 
 ## Viri
 

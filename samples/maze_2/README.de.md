@@ -73,7 +73,7 @@ abgespielt wird.)
 | `obj_door` | Verschlossenes Ausgangstor (nur room2); öffnet sich, sobald alle Bonbons weg sind | step |
 | `obj_goal` | Levelausgang; führt zum nächsten Raum oder beendet das Spiel | collision_with_obj_person |
 | `controller_start` | Titelbildschirm-Controller; wartet darauf, dass der Spieler beginnt | create, keyboard_press (LEERTASTE) |
-| `controller_main` | HUD-Controller im Labyrinth; zeichnet die Punktzahl | draw |
+| `controller_main` | HUD-Controller im Labyrinth; zeichnet die Punktzahl; N / P springen zum nächsten / vorherigen Raum | draw, keyboard_press (N, P) |
 
 ## Assets
 

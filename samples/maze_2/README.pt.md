@@ -72,7 +72,7 @@ na prática apesar de carregar recursos de áudio. (Em contraste com
 | `obj_door` | Portão de saída trancado (apenas room2); abre quando todos os doces desaparecem | step |
 | `obj_goal` | Saída do nível; avança para a próxima sala ou termina o jogo | collision_with_obj_person |
 | `controller_start` | Controlador de tela de título; espera o jogador começar | create, keyboard_press (ESPAÇO) |
-| `controller_main` | Controlador de HUD dentro do labirinto; desenha a pontuação | draw |
+| `controller_main` | Controlador de HUD dentro do labirinto; desenha a pontuação; N / P vão para a sala seguinte / anterior | draw, keyboard_press (N, P) |
 
 ## Recursos
 

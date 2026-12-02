@@ -21,6 +21,26 @@
           }
         }
       ]
+    },
+    "keyboard_press": {
+      "N": {
+        "actions": [
+          {
+            "action": "next_room",
+            "parameters": {}
+          }
+        ],
+        "key_code": 110
+      },
+      "P": {
+        "actions": [
+          {
+            "action": "previous_room",
+            "parameters": {}
+          }
+        ],
+        "key_code": 112
+      }
     }
   },
   "imported": true,

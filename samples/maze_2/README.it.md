@@ -76,7 +76,7 @@ riprodotto.)
 | `obj_door` | Cancello di uscita chiuso a chiave (solo room2); si apre quando tutte le caramelle sono sparite | step |
 | `obj_goal` | Uscita del livello; avanza alla stanza successiva o termina il gioco | collision_with_obj_person |
 | `controller_start` | Controller della schermata del titolo; attende che il giocatore inizi | create, keyboard_press (SPAZIO) |
-| `controller_main` | Controller HUD nel labirinto; disegna il punteggio | draw |
+| `controller_main` | Controller HUD nel labirinto; disegna il punteggio; N / P passano alla stanza successiva / precedente | draw, keyboard_press (N, P) |
 
 ## Risorse
 

@@ -68,7 +68,7 @@ même ensemble de sons est bel et bien joué.)
 | `obj_door` | Porte de sortie verrouillée (salle 2 uniquement) ; s'ouvre quand tous les bonbons ont disparu | `step` |
 | `obj_goal` | Sortie du niveau ; fait passer à la salle suivante ou termine la partie | `collision_with_obj_person` |
 | `controller_start` | Contrôleur de l'écran titre ; attend que le joueur commence | `create`, `keyboard_press` (ESPACE) |
-| `controller_main` | Contrôleur d'affichage dans le labyrinthe ; dessine le score | `draw` |
+| `controller_main` | Contrôleur d'affichage dans le labyrinthe ; dessine le score ; N / P passent à la salle suivante / précédente | `draw`, `keyboard_press` (N, P) |
 
 ## Ressources
 

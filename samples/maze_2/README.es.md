@@ -74,7 +74,7 @@ contraste con `maze_3`, donde el mismo conjunto de sonidos sí se reproduce.)
 | `obj_door` | Puerta de salida cerrada con llave (solo room2); se abre cuando todos los caramelos han desaparecido | step |
 | `obj_goal` | Salida del nivel; avanza a la siguiente sala o termina el juego | collision_with_obj_person |
 | `controller_start` | Controlador de pantalla de título; espera a que el jugador empiece | create, keyboard_press (ESPACIO) |
-| `controller_main` | Controlador HUD dentro del laberinto; dibuja la puntuación | draw |
+| `controller_main` | Controlador HUD dentro del laberinto; dibuja la puntuación; N / P saltan a la sala siguiente / anterior | draw, keyboard_press (N, P) |
 
 ## Recursos
 

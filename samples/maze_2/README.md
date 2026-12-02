@@ -67,7 +67,7 @@ game is silent in practice despite carrying audio assets. (Contrast with
 | `obj_door` | Locked exit gate (room2 only); opens once all candies are gone | step |
 | `obj_goal` | Level exit; advances to the next room or ends the game | collision_with_obj_person |
 | `controller_start` | Title-screen controller; waits for the player to begin | create, keyboard_press (SPACE) |
-| `controller_main` | In-maze HUD controller; draws the score | draw |
+| `controller_main` | In-maze HUD controller; draws the score; N / P jump to the next / previous room | draw, keyboard_press (N, P) |
 
 ## Assets
 

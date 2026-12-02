@@ -80,6 +80,14 @@ def test_maze_1_p_goes_to_previous_room():
     assert rooms[58] == "room0"
 
 
+def test_maze_2_n_and_p_change_room():
+    rooms = _rooms_after_keys(
+        "maze_2", {5: pygame.K_SPACE, 20: pygame.K_n, 40: pygame.K_p}, 60)
+    assert rooms[18] == "room1"
+    assert rooms[38] == "room2"
+    assert rooms[58] == "room1"
+
+
 def test_change_room_clears_left_instances_but_not_carried_ones():
     runner = GameRunner(str(SAMPLES / "maze_4" / "project.json"))
     names = runner.get_room_list()
