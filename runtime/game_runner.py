@@ -1541,6 +1541,20 @@ class GameRunner(InputMixin, CollisionMixin):
                 # Trigger room_end event in the current room before leaving
                 self.trigger_room_end_event()
 
+                # Forget the held keys of every instance staying behind. A
+                # key held while leaving (the N that changed the room) has
+                # its KEYUP delivered to the NEW room only, so a persistent
+                # room re-entered later would still "hold" it and fire its
+                # keyboard event at once -- maze_4's P went back a room and
+                # the stale N sent the player straight forward again.
+                # Carried (persistent) instances keep theirs: they go on
+                # receiving key events in the new room.
+                for instance in self.current_room.instances:
+                    if instance not in persistent_instances:
+                        keys = getattr(instance, 'keys_pressed', None)
+                        if keys:
+                            keys.clear()
+
             logger.debug(f"🚪 Changing to room: {room_name}")
 
             # A room rebuilds fresh from its authored layout every time it's

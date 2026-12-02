@@ -132,7 +132,7 @@
                   "parameters": {}
                 },
                 {
-                  "action": "next_room",
+                  "action": "previous_room",
                   "parameters": {
                     "transition": "0"
                   }
