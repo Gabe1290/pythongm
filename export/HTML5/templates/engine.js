@@ -1466,6 +1466,19 @@ class GameObject {
     }
 
     handleKeyboardEvent(key, eventData, game) {
+        // `anykey` -- fires regardless of which key, independently of the
+        // specific-key match below (desktop's runtime/input_handler.py fires
+        // both from the same keypress, not one or the other), mirroring
+        // desktop's keyboard_press/keyboard/keyboard_release anykey support.
+        // Without this a "press any key to continue" controller (several
+        // bundled samples, e.g. maze_4's controller_start) never advances in
+        // the HTML5 export.
+        if (eventData.anykey && eventData.anykey.actions) {
+            this.executeActions(eventData.anykey.actions, game);
+        } else if (eventData.ANYKEY && eventData.ANYKEY.actions) {
+            this.executeActions(eventData.ANYKEY.actions, game);
+        }
+
         // Map browser keys to event key names (both formats)
         const keyMap = {
             'ArrowLeft': ['LEFT', 'left'],
