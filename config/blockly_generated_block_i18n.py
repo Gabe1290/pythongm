@@ -358,10 +358,33 @@ def get_translated_action_description(action_name: str, language: str, fallback:
     return _panel_name("core.action_description", action_name, language) or fallback
 
 
+def _extension_name(kind: str, english: str, language: str):
+    """An extension's own English-keyed name (PLUGIN_UI_TRANSLATIONS), for a translated workspace."""
+    if language not in BLOCKLY_WORKSPACE_LANGUAGES:
+        return None
+    try:
+        from core.ui_names import _lookup
+    except ImportError:
+        return None
+    return _lookup(kind, english, language)
+
+
 def get_translated_param_label(label: str, language: str) -> str:
     """Translated inline field label for a generated block's parameter: this table, then the panel's
-    label (for a translated workspace), else the original English `label`."""
+    label (for a translated workspace; core's, then the extension's), else the original English
+    `label`."""
     if language == "en":
         return label
     return (PARAM_LABEL_TRANSLATIONS.get(language, {}).get(label)
-            or _panel_name("core.param", label, language) or label)
+            or _panel_name("core.param", label, language)
+            or _extension_name("param", label, language) or label)
+
+
+def get_translated_choice_label(value, language: str) -> str:
+    """How a generated block's drop-down shows ``value`` (the block still stores ``value``): the
+    panel's choice name (core's, then the extension's) for a translated workspace, else ``value``."""
+    text = str(value)
+    if language == "en":
+        return text
+    return (_panel_name("core.choice", text, language)
+            or _extension_name("choice", text, language) or text)

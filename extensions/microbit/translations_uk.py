@@ -119,3 +119,24 @@ EVENTS = {
     "microbit_radio_received": "Радіоповідомлення отримано",
     "microbit_sound_done": "Звук завершено",
 }
+
+# The labels of its drop-down values (the block still stores the English value).
+CHOICES = {
+    "ab": "A+B",
+    "logo": "логотип",
+    "shake": "струшування",
+    "face up": "екраном догори",
+    "face down": "екраном донизу",
+    "freefall": "вільне падіння",
+    "accelerometer x": "акселерометр x",
+    "accelerometer y": "акселерометр y",
+    "accelerometer z": "акселерометр z",
+    "acceleration strength": "сила прискорення",
+    "compass heading": "напрямок компаса",
+    "light level": "рівень освітлення",
+    "temperature": "температура",
+    "sound level": "рівень звуку",
+    "pin 0 analog": "пін 0 аналоговий",
+    "pin 1 analog": "пін 1 аналоговий",
+    "pin 2 analog": "пін 2 аналоговий",
+}

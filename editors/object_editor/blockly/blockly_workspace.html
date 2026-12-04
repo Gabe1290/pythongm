@@ -586,11 +586,11 @@
         };
 
         function _assetCustomLabel() {
-            return (window.BLOCKLY_LANG === 'fr') ? '✏ Nom personnalisé...' : '✏ Custom name...';
+            return blockText('✏ Custom name...');
         }
 
         function _assetEmptyLabel() {
-            return (window.BLOCKLY_LANG === 'fr') ? '(aucun)' : '(none)';
+            return blockText('(none)');
         }
 
         /**
@@ -1009,12 +1009,12 @@
                 this.appendDummyInput()
                     .appendField(getBlockMessage('event_mouse_prefix', window.BLOCKLY_LANG) || "When mouse")
                     .appendField(new Blockly.FieldDropdown([
-                        ["Left Button Pressed", "left_press"],
-                        ["Left Button Released", "left_release"],
-                        ["Right Button Pressed", "right_press"],
-                        ["Right Button Released", "right_release"],
-                        ["Mouse Enters", "enter"],
-                        ["Mouse Leaves", "leave"]
+                        [blockText("Left Button Pressed"), "left_press"],
+                        [blockText("Left Button Released"), "left_release"],
+                        [blockText("Right Button Pressed"), "right_press"],
+                        [blockText("Right Button Released"), "right_release"],
+                        [blockText("Mouse Enters"), "enter"],
+                        [blockText("Mouse Leaves"), "leave"]
                     ]), "BUTTON");
                 this.appendStatementInput("DO")
                     .setCheck(null);
@@ -1211,10 +1211,10 @@
                 this.appendDummyInput()
                     .appendField(getBlockMessage('grid_move_prefix', window.BLOCKLY_LANG) || "Move grid")
                     .appendField(new Blockly.FieldDropdown([
-                        ["right", "right"],
-                        ["left", "left"],
-                        ["up", "up"],
-                        ["down", "down"]
+                        [blockText("right"), "right"],
+                        [blockText("left"), "left"],
+                        [blockText("up"), "up"],
+                        [blockText("down"), "down"]
                     ]), "DIRECTION");
                 this.appendValueInput("GRID_SIZE")
                     .setCheck("Number")
@@ -1294,7 +1294,7 @@
                 // false regardless of what was authored.
                 this.appendDummyInput()
                     .appendField(new Blockly.FieldCheckbox("FALSE"), "RELATIVE")
-                    .appendField(getBlockMessage('move_jump_to_relative', window.BLOCKLY_LANG) || "relative");
+                    .appendField(getBlockMessage('move_jump_to_relative', window.BLOCKLY_LANG) || blockText("relative"));
                 this.setInputsInline(true);
                 this.setPreviousStatement(true, null);
                 this.setNextStatement(true, null);
@@ -1447,19 +1447,19 @@
                     .appendField(createAssetField('objects', '', [[_assetEmptyLabel(), '']]), "OBJECT_TYPE")
                     .appendField(getBlockMessage('if_can_push_direction', window.BLOCKLY_LANG) || "in direction")
                     .appendField(new Blockly.FieldDropdown([
-                        ["facing", "facing"]
+                        [blockText("facing"), "facing"]
                     ]), "DIRECTION");
                 this.appendDummyInput()
                     .appendField(getBlockMessage('if_can_push_then', window.BLOCKLY_LANG) || "then")
                     .appendField(new Blockly.FieldDropdown([
-                        ["push and move", "push_and_move"],
-                        ["none", "none"]
+                        [blockText("push and move"), "push_and_move"],
+                        [blockText("none"), "none"]
                     ]), "THEN_ACTION");
                 this.appendDummyInput()
                     .appendField(getBlockMessage('if_can_push_else', window.BLOCKLY_LANG) || "else")
                     .appendField(new Blockly.FieldDropdown([
-                        ["stop movement", "stop_movement"],
-                        ["none", "none"]
+                        [blockText("stop movement"), "stop_movement"],
+                        [blockText("none"), "none"]
                     ]), "ELSE_ACTION");
                 this.setPreviousStatement(true, null);
                 this.setNextStatement(true, null);
@@ -1695,13 +1695,13 @@
         Blockly.Blocks['execute_code'] = {
             init: function() {
                 this.appendDummyInput()
-                    .appendField(getBlockMessage('execute_code_prefix', window.BLOCKLY_LANG) || "Execute Python code:");
+                    .appendField(getBlockMessage('execute_code_prefix', window.BLOCKLY_LANG) || blockText("Execute Python code:"));
                 this.appendDummyInput()
                     .appendField(new Blockly.FieldTextInput("# code here"), "CODE");
                 this.setPreviousStatement(true, null);
                 this.setNextStatement(true, null);
                 this.setColour("#4A90D9");  // Blue color for code blocks
-                this.setTooltip(getBlockMessage('execute_code_tooltip', window.BLOCKLY_LANG) || "Execute custom Python code");
+                this.setTooltip(getBlockMessage('execute_code_tooltip', window.BLOCKLY_LANG) || blockText("Execute custom Python code"));
             }
         };
 
@@ -3781,7 +3781,12 @@
                                     var fieldName = param.name.toUpperCase();
 
                                     if (param.param_type === 'choice' && param.choices) {
-                                        var options = param.choices.map(function(c) { return [String(c), String(c)]; });
+                                        // choice_labels: the values as shown in the IDE language
+                                        // (the block still stores the value itself).
+                                        var labels = param.choice_labels || [];
+                                        var options = param.choices.map(function(c, ci) {
+                                            return [String(labels[ci] || c), String(c)];
+                                        });
                                         var input = this.appendDummyInput();
                                         if (!firstDone) {
                                             input.appendField(label);
@@ -3821,7 +3826,7 @@
                                         }
                                         var assetDefault = String(param.default_value || '');
                                         var assetExtra = assetDefault
-                                            ? [[assetDefault, assetDefault]]
+                                            ? [[param.default_label || assetDefault, assetDefault]]
                                             : [[_assetEmptyLabel(), '']];
                                         input.appendField(param.display_name + ':')
                                              .appendField(createAssetField(

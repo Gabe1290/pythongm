@@ -17,7 +17,7 @@ from events.event_types import EVENT_TYPES  # noqa: E402
 from events.plugin_loader import load_all_plugins  # noqa: E402
 from extensions.microbit.translations import PLUGIN_GENERATED_BLOCK_TRANSLATIONS as T  # noqa: E402
 
-LANGUAGES = ["fr", "de", "es", "it", "pt", "ru", "uk", "sl", "ja", "zh"]
+LANGUAGES = ["fr", "de", "es", "it", "pt", "ru", "uk", "sl", "ja", "zh", "pl"]
 # words that are the same in the language on purpose (cognates / units / names)
 SAME = {"de": {"X (0-4)", "Y (0-4)", "Tempo (bpm)", "Text", "Variable", "Sensor"},
         "es": {"X (0-4)", "Y (0-4)", "Tempo (bpm)", "Sensor", "Variable"},
@@ -28,6 +28,7 @@ SAME = {"de": {"X (0-4)", "Y (0-4)", "Tempo (bpm)", "Text", "Variable", "Sensor"
         "sl": {"X (0-4)", "Y (0-4)"},
         "ja": {"X (0-4)", "Y (0-4)"},
         "zh": {"X (0-4)", "Y (0-4)"},
+        "pl": {"X (0-4)", "Y (0-4)", "Tempo (bpm)"},
         "fr": {"Image", "Message", "Variable", "X (0-4)", "Y (0-4)", "Tempo (bpm)"}}
 
 
@@ -85,7 +86,7 @@ def test_identifiers_a_student_types_survive_translation(lang):
 
 # characters each language's text must contain somewhere (proof the accents / script were not lost)
 SCRIPT = {"fr": "éèêàçùî", "de": "äöüß", "es": "áéíóñ¿", "it": "àèéìòù", "pt": "çãõáéê",
-          "ru": "абвгдежз", "uk": "абвгдежіїє", "sl": "čšž", "ja": "あいうえおアイウエオ", "zh": "的是不了"}
+          "ru": "абвгдежз", "uk": "абвгдежіїє", "sl": "čšž", "pl": "ąćęłńóśźż", "ja": "あいうえおアイウエオ", "zh": "的是不了"}
 
 
 @pytest.mark.parametrize("lang", LANGUAGES)
@@ -132,4 +133,5 @@ def test_the_multiplayer_extensions_have_german_event_labels_too():
     import importlib
     for folder in ("multiplayer_lan", "multiplayer_files"):
         events = importlib.import_module(f"extensions.{folder}").PLUGIN_GENERATED_BLOCK_TRANSLATIONS["events"]
-        assert events and all(set(LANGUAGES) <= set(v) for v in events.values()), folder
+        # the ten languages these tables were written for (Polish came to micro:bit later)
+        assert events and all(set(LANGUAGES) - {"pl"} <= set(v) for v in events.values()), folder

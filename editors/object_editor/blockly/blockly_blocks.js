@@ -282,14 +282,14 @@ Blockly.Blocks['move_free'] = {
         // No setCheck("Number"): an authored expression ("direction+90")
         // loads as a text block (audit B4), which a Number-only input refuses.
         this.appendValueInput("DIRECTION")
-            .appendField("Move at direction");
+            .appendField(blockText("Move at direction"));
         this.appendValueInput("SPEED")
-            .appendField("with speed");
+            .appendField(blockText("with speed"));
         this.setInputsInline(true);
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#4C97FF");
-        this.setTooltip("Move at an exact direction (0=right, 90=up, 180=left, 270=down) with the given speed");
+        this.setTooltip(blockText("Move at an exact direction (0=right, 90=up, 180=left, 270=down) with the given speed"));
     }
 };
 
@@ -298,11 +298,11 @@ Blockly.Blocks['set_speed'] = {
     init: function() {
         this.appendValueInput("SPEED")
             .setCheck("Number")
-            .appendField("Set speed to");
+            .appendField(blockText("Set speed to"));
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#4C97FF");
-        this.setTooltip("Change movement speed magnitude while keeping the current direction");
+        this.setTooltip(blockText("Change movement speed magnitude while keeping the current direction"));
     }
 };
 
@@ -311,12 +311,12 @@ Blockly.Blocks['set_direction'] = {
     init: function() {
         this.appendValueInput("DIRECTION")
             .setCheck("Number")
-            .appendField("Set direction to")
-            .appendField(new Blockly.FieldLabel("(degrees)"));
+            .appendField(blockText("Set direction to"))
+            .appendField(new Blockly.FieldLabel(blockText("(degrees)")));
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#4C97FF");
-        this.setTooltip("Change direction angle (0=right, 90=up, 180=left, 270=down) while keeping the current speed");
+        this.setTooltip(blockText("Change direction angle (0=right, 90=up, 180=left, 270=down) while keeping the current speed"));
     }
 };
 
@@ -816,11 +816,11 @@ Blockly.Blocks['instance_create'] = {
 Blockly.Blocks['exit_event'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("Exit event");
+            .appendField(blockText("Exit event"));
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#FFAB19");
-        this.setTooltip("Stop running the rest of this event's actions");
+        this.setTooltip(blockText("Stop running the rest of this event's actions"));
     }
 };
 
@@ -897,59 +897,59 @@ function ifConditionObjectField(extra) {
 Blockly.Blocks['if_condition'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("If")
-            .appendField(new Blockly.FieldDropdown(IF_CONDITION_TYPES, this.validateConditionType.bind(this)), "CONDITION_TYPE");
+            .appendField(getBlockMessage('test_expression_if', window.BLOCKLY_LANG) || blockText("If"))
+            .appendField(new Blockly.FieldDropdown(blockOptions(IF_CONDITION_TYPES), this.validateConditionType.bind(this)), "CONDITION_TYPE");
 
         this.appendDummyInput("INSTANCE_COUNT_GROUP")
-            .appendField("count of")
+            .appendField(blockText("count of"))
             .appendField(ifConditionObjectField([]), "OBJECT_NAME")
             .appendField(new Blockly.FieldDropdown(IF_CONDITION_COMPARE_OPS), "OPERATOR")
             .appendField(new Blockly.FieldNumber(0, 0), "VALUE");
 
         this.appendDummyInput("VARIABLE_COMPARE_GROUP")
-            .appendField("variable")
+            .appendField(blockText("variable"))
             .appendField(new Blockly.FieldTextInput("score"), "VAR_NAME")
             .appendField(new Blockly.FieldDropdown(IF_CONDITION_COMPARE_OPS), "VAR_OPERATOR")
             .appendField(new Blockly.FieldTextInput("0"), "VAR_VALUE");
 
         this.appendDummyInput("POSITION_CHECK_GROUP")
             .appendField(new Blockly.FieldDropdown([
-                ["x position", "x position"], ["y position", "y position"]
+                [blockText("x position"), "x position"], [blockText("y position"), "y position"]
             ]), "POS_CHECK_TYPE")
             .appendField(new Blockly.FieldDropdown(IF_CONDITION_COMPARE_OPS), "POS_OPERATOR")
             .appendField(new Blockly.FieldNumber(0), "POS_VALUE");
 
         this.appendDummyInput("COLLISION_CHECK_GROUP")
-            .appendField("with")
-            .appendField(ifConditionObjectField([["any", "any"], ["solid", "solid"], ["all", "all"]]), "COLLISION_OBJECT")
-            .appendField("offset x:")
+            .appendField(blockText("with"))
+            .appendField(ifConditionObjectField(blockOptions([["any", "any"], ["solid", "solid"], ["all", "all"]])), "COLLISION_OBJECT")
+            .appendField(blockText("offset x:"))
             .appendField(new Blockly.FieldNumber(0), "COLLISION_OFFSET_X")
-            .appendField("y:")
+            .appendField(blockText("y:"))
             .appendField(new Blockly.FieldNumber(0), "COLLISION_OFFSET_Y");
 
         this.appendDummyInput("KEY_PRESSED_GROUP")
-            .appendField(new Blockly.FieldDropdown(IF_CONDITION_KEYS), "KEY_CHECK");
+            .appendField(new Blockly.FieldDropdown(blockOptions(IF_CONDITION_KEYS)), "KEY_CHECK");
 
         this.appendDummyInput("MOUSE_CHECK_GROUP")
-            .appendField(new Blockly.FieldDropdown(IF_CONDITION_MOUSE_CHECKS), "MOUSE_CHECK_FIELD");
+            .appendField(new Blockly.FieldDropdown(blockOptions(IF_CONDITION_MOUSE_CHECKS)), "MOUSE_CHECK_FIELD");
 
         this.appendDummyInput("RANDOM_CHANCE_GROUP")
             .appendField(new Blockly.FieldNumber(50, 0, 100), "CHANCE")
-            .appendField("% chance");
+            .appendField(blockText("% chance"));
 
         this.appendDummyInput("EXPRESSION_GROUP")
             .appendField(new Blockly.FieldTextInput("self.hp <= 0"), "EXPRESSION");
 
         this.appendStatementInput("DO")
             .setCheck(null)
-            .appendField("then");
+            .appendField(getBlockMessage('test_expression_then', window.BLOCKLY_LANG) || blockText("then"));
         this.appendStatementInput("ELSE")
             .setCheck(null)
-            .appendField("else");
+            .appendField(getBlockMessage('test_expression_else', window.BLOCKLY_LANG) || blockText("else"));
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#FFAB19");
-        this.setTooltip("Check a condition and run the then actions, otherwise the else actions");
+        this.setTooltip(blockText("Check a condition and run the then actions, otherwise the else actions"));
         // Show only the default type's group (mirrors 'set_sprite' above,
         // which hides its non-default input the same way at the end of init).
         this.updateShape_("instance_count");
@@ -973,14 +973,14 @@ Blockly.Blocks['set_variable'] = {
     init: function() {
         this.appendValueInput("VALUE")
             .setCheck(null)
-            .appendField("Set variable")
+            .appendField(blockText("Set variable"))
             .appendField(new Blockly.FieldTextInput("score"), "VARIABLE")
-            .appendField("to");
+            .appendField(blockText("to"));
         this.setInputsInline(true);
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#FFAB19");
-        this.setTooltip("Set a custom variable. Use 'self.name' for instance-level, 'global.name' for game-wide.");
+        this.setTooltip(blockText("Set a custom variable. Use 'self.name' for instance-level, 'global.name' for game-wide."));
     }
 };
 
@@ -991,7 +991,7 @@ Blockly.Blocks['test_variable'] = {
     init: function() {
         this.appendValueInput("VALUE")
             .setCheck(null)
-            .appendField("If variable")
+            .appendField(blockText("If variable"))
             .appendField(new Blockly.FieldTextInput("score"), "VARIABLE")
             .appendField(new Blockly.FieldDropdown([
                 ["==", "equal"], ["!=", "not_equal"], ["<", "less"],
@@ -999,15 +999,15 @@ Blockly.Blocks['test_variable'] = {
             ]), "OPERATION");
         this.appendStatementInput("DO")
             .setCheck(null)
-            .appendField("then");
+            .appendField(getBlockMessage('test_expression_then', window.BLOCKLY_LANG) || blockText("then"));
         this.appendStatementInput("ELSE")
             .setCheck(null)
-            .appendField("else");
+            .appendField(getBlockMessage('test_expression_else', window.BLOCKLY_LANG) || blockText("else"));
         this.setInputsInline(true);
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#FFAB19");
-        this.setTooltip("Compare a variable against a value and run nested actions when the comparison holds, otherwise run the else actions");
+        this.setTooltip(blockText("Compare a variable against a value and run nested actions when the comparison holds, otherwise run the else actions"));
     }
 };
 
@@ -1075,45 +1075,45 @@ Blockly.Blocks['room_goto'] = {
 Blockly.Blocks['room_goto_previous'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("Go to previous room");
+            .appendField(getBlockMessage('room_goto_previous', window.BLOCKLY_LANG) || blockText("Go to previous room"));
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#FFAB19");
-        this.setTooltip("Go to the previous room");
+        this.setTooltip(getBlockMessage('room_goto_previous_tooltip', window.BLOCKLY_LANG) || blockText("Go to the previous room"));
     }
 };
 
 Blockly.Blocks['room_if_next_exists'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("If next room exists");
+            .appendField(getBlockMessage('room_if_next_exists', window.BLOCKLY_LANG) || blockText("If next room exists"));
         this.appendStatementInput("DO")
             .setCheck(null)
-            .appendField("then");
+            .appendField(getBlockMessage('test_expression_then', window.BLOCKLY_LANG) || blockText("then"));
         this.appendStatementInput("ELSE")
             .setCheck(null)
-            .appendField("else");
+            .appendField(getBlockMessage('test_expression_else', window.BLOCKLY_LANG) || blockText("else"));
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#FFAB19");
-        this.setTooltip("Execute the then actions if there is a next room, otherwise the else actions");
+        this.setTooltip(getBlockMessage('room_if_next_exists_tooltip', window.BLOCKLY_LANG) || blockText("Execute the then actions if there is a next room, otherwise the else actions"));
     }
 };
 
 Blockly.Blocks['room_if_previous_exists'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("If previous room exists");
+            .appendField(getBlockMessage('room_if_previous_exists', window.BLOCKLY_LANG) || blockText("If previous room exists"));
         this.appendStatementInput("DO")
             .setCheck(null)
-            .appendField("then");
+            .appendField(getBlockMessage('test_expression_then', window.BLOCKLY_LANG) || blockText("then"));
         this.appendStatementInput("ELSE")
             .setCheck(null)
-            .appendField("else");
+            .appendField(getBlockMessage('test_expression_else', window.BLOCKLY_LANG) || blockText("else"));
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
         this.setColour("#FFAB19");
-        this.setTooltip("Execute the then actions if there is a previous room, otherwise the else actions");
+        this.setTooltip(getBlockMessage('room_if_previous_exists_tooltip', window.BLOCKLY_LANG) || blockText("Execute the then actions if there is a previous room, otherwise the else actions"));
     }
 };
 
@@ -1278,154 +1278,154 @@ Blockly.Blocks['execute_code'] = {
 Blockly.Blocks['event_thymio_button_forward'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When Thymio button Forward pressed");
+            .appendField(blockText("When Thymio button Forward pressed"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when the forward button is pressed");
+        this.setTooltip(blockText("Runs when the forward button is pressed"));
     }
 };
 
 Blockly.Blocks['event_thymio_button_backward'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When Thymio button Backward pressed");
+            .appendField(blockText("When Thymio button Backward pressed"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when the backward button is pressed");
+        this.setTooltip(blockText("Runs when the backward button is pressed"));
     }
 };
 
 Blockly.Blocks['event_thymio_button_left'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When Thymio button Left pressed");
+            .appendField(blockText("When Thymio button Left pressed"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when the left button is pressed");
+        this.setTooltip(blockText("Runs when the left button is pressed"));
     }
 };
 
 Blockly.Blocks['event_thymio_button_right'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When Thymio button Right pressed");
+            .appendField(blockText("When Thymio button Right pressed"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when the right button is pressed");
+        this.setTooltip(blockText("Runs when the right button is pressed"));
     }
 };
 
 Blockly.Blocks['event_thymio_button_center'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When Thymio button Center pressed");
+            .appendField(blockText("When Thymio button Center pressed"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when the center button is pressed");
+        this.setTooltip(blockText("Runs when the center button is pressed"));
     }
 };
 
 Blockly.Blocks['event_thymio_any_button'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When any Thymio button changes");
+            .appendField(blockText("When any Thymio button changes"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when any button state changes");
+        this.setTooltip(blockText("Runs when any button state changes"));
     }
 };
 
 Blockly.Blocks['event_thymio_proximity_update'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When proximity sensors update");
+            .appendField(blockText("When proximity sensors update"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when proximity sensors update (10 Hz)");
+        this.setTooltip(blockText("Runs when proximity sensors update (10 Hz)"));
     }
 };
 
 Blockly.Blocks['event_thymio_ground_update'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When ground sensors update");
+            .appendField(blockText("When ground sensors update"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when ground sensors update (10 Hz)");
+        this.setTooltip(blockText("Runs when ground sensors update (10 Hz)"));
     }
 };
 
 Blockly.Blocks['event_thymio_timer_0'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When Thymio timer 0 triggers");
+            .appendField(blockText("When Thymio timer 0 triggers"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when timer 0 period expires");
+        this.setTooltip(blockText("Runs when timer 0 period expires"));
     }
 };
 
 Blockly.Blocks['event_thymio_timer_1'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When Thymio timer 1 triggers");
+            .appendField(blockText("When Thymio timer 1 triggers"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when timer 1 period expires");
+        this.setTooltip(blockText("Runs when timer 1 period expires"));
     }
 };
 
 Blockly.Blocks['event_thymio_tap'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When Thymio is tapped/shaken");
+            .appendField(blockText("When Thymio is tapped/shaken"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when accelerometer detects a tap or shock");
+        this.setTooltip(blockText("Runs when accelerometer detects a tap or shock"));
     }
 };
 
 Blockly.Blocks['event_thymio_sound_detected'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When sound detected");
+            .appendField(blockText("When sound detected"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when microphone detects sound above threshold");
+        this.setTooltip(blockText("Runs when microphone detects sound above threshold"));
     }
 };
 
 Blockly.Blocks['event_thymio_sound_finished'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When sound playback finishes");
+            .appendField(blockText("When sound playback finishes"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when sound playback completes");
+        this.setTooltip(blockText("Runs when sound playback completes"));
     }
 };
 
 Blockly.Blocks['event_thymio_message_received'] = {
     init: function() {
         this.appendDummyInput()
-            .appendField("When message received");
+            .appendField(blockText("When message received"));
         this.appendStatementInput("DO")
             .setCheck(null);
         this.setColour("#FF6B6B");
-        this.setTooltip("Runs when IR communication receives message from another Thymio");
+        this.setTooltip(blockText("Runs when IR communication receives message from another Thymio"));
     }
 };
 

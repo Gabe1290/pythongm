@@ -46,7 +46,7 @@ from .state import attach_simulator
 from .actions import PLUGIN_ACTIONS, MICROBIT_TAB
 from .handlers import PluginExecutor
 from .events import MICROBIT_EVENT_TYPES
-from .translations import PLUGIN_GENERATED_BLOCK_TRANSLATIONS
+from .translations import PLUGIN_GENERATED_BLOCK_TRANSLATIONS, CHOICE_TRANSLATIONS
 
 # The same names for the events panel and the action dialog (core.ui_names, docs/OPEN_WORK_2026-11-22.md
 # U2): actions keyed by action KEY, like core's tables ("Stop Sound" is also a core action), and the
@@ -59,6 +59,8 @@ PLUGIN_UI_TRANSLATIONS = {
     "param": {label: {lang: table[label] for lang, table in PLUGIN_GENERATED_BLOCK_TRANSLATIONS["params"].items()
                       if label in table}
               for label in {k for table in PLUGIN_GENERATED_BLOCK_TRANSLATIONS["params"].values() for k in table}},
+    # drop-down values (gestures, sensors, buttons); the block still stores the English value
+    "choice": CHOICE_TRANSLATIONS,
 }
 
 register_action_tabs(MICROBIT_TAB)

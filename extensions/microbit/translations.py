@@ -130,7 +130,28 @@ _EVENTS_FR = {
     "microbit_sound_done": "Son terminé",
 }
 
-from . import translations_de, translations_es, translations_it, translations_pt, translations_ru, translations_uk, translations_sl, translations_ja, translations_zh
+# The labels of its drop-down values (the block still stores the English value).
+_CHOICES_FR = {
+    "ab": "A+B",
+    "logo": "logo",
+    "shake": "secousse",
+    "face up": "écran vers le haut",
+    "face down": "écran vers le bas",
+    "freefall": "chute libre",
+    "accelerometer x": "accéléromètre x",
+    "accelerometer y": "accéléromètre y",
+    "accelerometer z": "accéléromètre z",
+    "acceleration strength": "force de l'accélération",
+    "compass heading": "cap de la boussole",
+    "light level": "niveau de lumière",
+    "temperature": "température",
+    "sound level": "niveau sonore",
+    "pin 0 analog": "broche 0 analogique",
+    "pin 1 analog": "broche 1 analogique",
+    "pin 2 analog": "broche 2 analogique",
+}
+
+from . import translations_de, translations_es, translations_pl, translations_it, translations_pt, translations_ru, translations_uk, translations_sl, translations_ja, translations_zh
 
 # language -> (actions {name: (label, tooltip)}, params {english: translated}, events {name: label}).
 # One module per further language (translations_<lang>.py, same three tables), added here.
@@ -145,7 +166,14 @@ _LANGUAGES = {
     "pt": (translations_pt.ACTIONS, translations_pt.PARAMS, translations_pt.EVENTS),
     "it": (translations_it.ACTIONS, translations_it.PARAMS, translations_it.EVENTS),
     "es": (translations_es.ACTIONS, translations_es.PARAMS, translations_es.EVENTS),
+    "pl": (translations_pl.ACTIONS, translations_pl.PARAMS, translations_pl.EVENTS),
 }
+
+# language -> {English drop-down value: label}; languages without a CHOICES table show the values.
+_CHOICES = {"fr": _CHOICES_FR}
+for _lang, _module in (("de", translations_de), ("it", translations_it), ("ru", translations_ru),
+                       ("uk", translations_uk), ("pl", translations_pl)):
+    _CHOICES[_lang] = _module.CHOICES
 
 PLUGIN_GENERATED_BLOCK_TRANSLATIONS = {
     "events": {name: {lang: events[name] for lang, (_, _, events) in _LANGUAGES.items() if name in events}
@@ -157,3 +185,7 @@ PLUGIN_GENERATED_BLOCK_TRANSLATIONS = {
     },
     "params": {lang: dict(params) for lang, (_, params, _) in _LANGUAGES.items()},
 }
+
+# {English value: {lang: label}}, registered as the "choice" kind of core.ui_names.
+CHOICE_TRANSLATIONS = {value: {lang: table[value] for lang, table in _CHOICES.items() if value in table}
+                       for value in _CHOICES_FR}

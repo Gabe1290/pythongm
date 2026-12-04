@@ -42,6 +42,7 @@ languages); the sample is `samples/microbit_1/`.
 | `translations_ja.py` | The same, in Japanese. |
 | `translations_sl.py` | The same, in Slovenian. |
 | `translations_uk.py` | The same, in Ukrainian. |
+| `translations_pl.py` | The same, in Polish, plus the labels of its drop-down values (each language module has a `CHOICES` table). |
 | `translations_ru.py` | The same, in Russian. |
 | `translations_pt.py` | The same, in Portuguese. |
 | `translations_it.py` | The same, in Italian. |

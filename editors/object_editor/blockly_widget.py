@@ -438,6 +438,7 @@ class BlocklyWidget(QWidget):
                 get_translated_action_display_name,
                 get_translated_action_description,
                 get_translated_param_label,
+                get_translated_choice_label,
             )
 
             current_lang = get_language_manager().get_current_language() or 'en'
@@ -452,8 +453,15 @@ class BlocklyWidget(QWidget):
                         'param_type': p.param_type,
                         'default_value': p.default_value,
                     }
+                    if isinstance(p.default_value, str) and p.default_value:
+                        # How a generated asset drop-down shows its default
+                        # ("all" -> "tous"); the block still stores the value.
+                        param_dict['default_label'] = get_translated_choice_label(
+                            p.default_value, current_lang)
                     if hasattr(p, 'choices') and p.choices:
                         param_dict['choices'] = p.choices
+                        param_dict['choice_labels'] = [
+                            get_translated_choice_label(c, current_lang) for c in p.choices]
                     params.append(param_dict)
 
                 action_defs.append({

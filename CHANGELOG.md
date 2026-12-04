@@ -30,6 +30,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   edited, and undoing that edit brings back the original list. Undo right after opening can no longer
   remove the blocks themselves. In the Events list, a condition holding nested actions now shows how
   many its then and else branches contain.
+- **Many Blockly blocks were still in English** in French (about 180 texts) and in German, Polish,
+  Italian, Ukrainian and Russian (100–140 each): the mouse and Thymio events, the If block's
+  conditions, keys and "then/else", Move at direction, Set variable, the room blocks, the key names
+  "Any Key"/"No Key"/"Shift", the drop-down values of generated blocks (comparisons, "all",
+  materials, micro:bit gestures and sensors) and "(none)"/"Custom name..." outside French. They are
+  now translated, micro:bit's blocks are translated into Polish, and a test renders every block in
+  these six languages and fails on any English text left.
 - **maze_1's goal now reads the way it plays:** "if a next room exists, go to it, else restart the
   game" (the N and P debug keys likewise). It used to rely on the engine handling a next-room request
   before a restart in the same frame, and it carried a leftover Set Health action.
