@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Room editor: hover over an instance to see its object's name.** Where several instances are
   stacked at that spot, the tooltip lists them all, topmost first.
 
+### Fixed
+- **Blockly showed GameMaker-style conditions wrongly.** In the action list a question guards only the
+  next action (and an Else the one after it). Blockly drew such a question as an empty "if / then /
+  else" block with the guarded actions stacked after it, so the blocks said something the game does
+  not do. They now appear inside the block's then and else slots. Nothing changes in how the game runs;
+  conditions Blockly cannot show exactly this way are left as before.
+- **maze_1's goal now reads the way it plays:** "if a next room exists, go to it, else restart the
+  game" (the N and P debug keys likewise). It used to rely on the engine handling a next-room request
+  before a restart in the same frame, and it carried a leftover Set Health action.
+
 ### Changed
 - **The downloaded IDE now starts simple:** the Beginner edition, every extension switched off, and a
   sample list with only the beginner samples that need no extension. Extensions are switched on in

@@ -643,7 +643,26 @@ DYNAMIC_BLOCK_DEFS = [
          {"name": "max_distance", "display_name": "Max Distance", "param_type": "number", "default_value": 1000},
          {"name": "object", "display_name": "Object", "param_type": "object", "default_value": "all"},
      ]},
+    # samples/maze_1's goal (the folded-goal case): a generated block in the IDE.
+    {"name": "restart_game", "display_name": "Restart Game",
+     "description": "", "category": "Game", "icon": "", "parameters": []},
 ]
+
+
+def _maze_1_goal_keys_folded():
+    """samples/maze_1's goal N/P keys, folded the way BlocklyWidget folds
+    flat GameMaker lists before loading them (flat_conditionals.py). The
+    collision event runs the same list; it is left out because this fixture's
+    object dropdown is empty."""
+    import json
+    from editors.object_editor.flat_conditionals import fold_events
+    from pathlib import Path
+    goal = json.loads((Path(__file__).resolve().parent.parent / "samples" / "maze_1"
+                       / "objects" / "obj_goal.json").read_text(encoding="utf-8"))
+    return fold_events({"keyboard_press": goal["events"]["keyboard_press"]})
+
+
+CASES["maze_1_goal_keys_folded"] = _maze_1_goal_keys_folded()
 
 
 @pytest.fixture(scope="module")
@@ -954,6 +973,20 @@ class TestB2ConditionsPreserveNestedActions:
         params = _params(round_tripped, "if_previous_room_exists_with_else")
         assert params["then_actions"] == [{"action": "previous_room", "parameters": {}}]
         assert params["else_actions"] == [{"action": "restart_room", "parameters": {}}]
+
+
+    def test_maze_1_goal_shows_as_one_if_else_block(self, round_tripped):
+        """The folded maze_1 goal loads into the real page and comes back
+        unchanged: one if/else block per key, nothing stacked after it."""
+        from editors.object_editor.blockly_roundtrip import diff_events
+        before = CASES["maze_1_goal_keys_folded"]
+        after = round_tripped["maze_1_goal_keys_folded"]
+        assert diff_events(before, after) == []
+        for key, move in (("n", "next_room"), ("p", "previous_room")):
+            actions = after["keyboard_press"][key]["actions"]
+            assert len(actions) == 1
+            assert [a["action"] for a in actions[0]["parameters"]["then_actions"]] == [move]
+            assert [a["action"] for a in actions[0]["parameters"]["else_actions"]] == ["restart_game"]
 
 
 class TestB2ConditionTypesBeyondInstanceCount:

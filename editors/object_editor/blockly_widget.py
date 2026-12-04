@@ -18,6 +18,7 @@ from PySide6.QtGui import QCloseEvent
 
 from core.logger import get_logger
 from editors.object_editor.blockly_roundtrip import diff_events, summarize_issues
+from editors.object_editor.flat_conditionals import fold_events
 logger = get_logger(__name__)
 
 try:
@@ -731,9 +732,16 @@ class BlocklyWidget(QWidget):
         # Debug: Log the events data being sent
         logger.debug(f"Loading events data: {json.dumps(events_data, indent=2)}")
 
+        # Blockly only reads nested if/else: fold GameMaker-style flat
+        # questions (a question guarding the next action, an optional Else)
+        # into that form first, so the blocks show what the game really does.
+        # self.events_data keeps the object's real events; the fold is
+        # equivalent, so the round-trip check below compares against it.
+        shown = fold_events(events_data)
+
         # Convert events data to JSON and send to Blockly
         self._loading = True
-        events_json = json.dumps(events_data)
+        events_json = json.dumps(shown)
         # Escape for JavaScript string - must escape backslashes first, then quotes
         escaped_json = events_json.replace("\\", "\\\\").replace("'", "\\'").replace("\n", "\\n").replace("\r", "\\r")
 
@@ -744,7 +752,7 @@ class BlocklyWidget(QWidget):
                 self.update_status(self.tr("Loaded {0} events as blocks").format(result))
             else:
                 self.update_status(self.tr("Loaded {0} events - some may not have block equivalents").format(len(events_data)))
-            self._check_round_trip_safety(events_data)
+            self._check_round_trip_safety(shown)
 
         # Check if blocklyApi is available before calling
         check_and_load_script = f"""
