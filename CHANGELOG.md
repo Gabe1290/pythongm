@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **maze_1's goal now reads the way it plays:** "if a next room exists, go to it, else restart the
   game" (the N and P debug keys likewise). It used to rely on the engine handling a next-room request
   before a restart in the same frame, and it carried a leftover Set Health action.
+- **A Set Lives or Set Health with no value** (GameMaker imports have them) means 3 lives / full health
+  everywhere now. Blockly loaded it as 0 and wrote that 0 into the project on its next save, so the
+  action started emptying the health bar; the HTML5 export also read it as 0.
 
 ### Changed
 - **The downloaded IDE now starts simple:** the Beginner edition, every extension switched off, and a

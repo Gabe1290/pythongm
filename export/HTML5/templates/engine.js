@@ -2934,10 +2934,14 @@ class GameObject {
 
             case 'set_lives': {
                 const oldLives = game.lives;
+                // A missing value means the action's default (3), as on
+                // desktop and in the Kivy export (events/action_types.py).
+                const livesValue = (params.value === undefined || params.value === null
+                    || params.value === '') ? 3 : (parseFloat(params.value) || 0);
                 if (params.relative) {
-                    game.lives += parseFloat(params.value) || 0;
+                    game.lives += livesValue;
                 } else {
-                    game.lives = parseFloat(params.value) || 0;
+                    game.lives = livesValue;
                 }
                 console.log(`❤️ Lives: ${game.lives}`);
                 // IDE-runtime semantics: when lives cross from >0 to <=0,
@@ -2955,10 +2959,14 @@ class GameObject {
 
             case 'set_health': {
                 const oldHealth = game.health;
+                // A missing value means the action's default (100), as on
+                // desktop and in the Kivy export (events/action_types.py).
+                const healthValue = (params.value === undefined || params.value === null
+                    || params.value === '') ? 100 : (parseFloat(params.value) || 0);
                 if (params.relative) {
-                    game.health += parseFloat(params.value) || 0;
+                    game.health += healthValue;
                 } else {
-                    game.health = parseFloat(params.value) || 0;
+                    game.health = healthValue;
                 }
                 game.health = Math.max(0, Math.min(100, game.health));
                 console.log(`💚 Health: ${game.health}`);

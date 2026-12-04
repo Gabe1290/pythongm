@@ -2830,7 +2830,14 @@
                 case 'lives_add':
                 case 'health_set':
                 case 'health_add':
-                    connectNumberBlock('VALUE', paramOr(params.value, 0));
+                    // A missing value means the action's own default (the
+                    // runtime's and events/action_types.py's): 0 score,
+                    // 3 lives, 100 health. Loading it as 0 wrote a real 0
+                    // into the project the next time Blockly saved, so a
+                    // GameMaker-imported Set Health started killing the
+                    // player (samples/maze_1).
+                    connectNumberBlock('VALUE', paramOr(params.value,
+                        {lives_set: 3, lives_add: 3, health_set: 100, health_add: 100}[blockType] || 0));
                     break;
 
                 case 'draw_score':

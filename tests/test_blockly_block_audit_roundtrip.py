@@ -663,6 +663,15 @@ def _maze_1_goal_keys_folded():
 
 
 CASES["maze_1_goal_keys_folded"] = _maze_1_goal_keys_folded()
+# A Set Score/Lives/Health with no value (GameMaker imports have these) must
+# load with the action's own default -- 0 / 3 / 100, as the runtime uses --
+# or the next Blockly save writes a different number into the project.
+CASES["score_lives_health_without_value"] = {"create": {"actions": [
+    {"action": "set_score", "parameters": {}},
+    {"action": "set_lives", "parameters": {}},
+    {"action": "set_health", "parameters": {}},
+    {"action": "set_health", "parameters": {"relative": True}},
+]}}
 
 
 @pytest.fixture(scope="module")
@@ -987,6 +996,17 @@ class TestB2ConditionsPreserveNestedActions:
             assert len(actions) == 1
             assert [a["action"] for a in actions[0]["parameters"]["then_actions"]] == [move]
             assert [a["action"] for a in actions[0]["parameters"]["else_actions"]] == ["restart_game"]
+
+
+    def test_missing_score_lives_health_values_keep_the_action_defaults(self, round_tripped):
+        from events.action_types import ACTION_TYPES
+        actions = round_tripped["score_lives_health_without_value"]["create"]["actions"]
+        got = [(a["action"], float(a["parameters"]["value"])) for a in actions]
+        expected = [(name, float(ACTION_TYPES[name].parameters[0].default_value))
+                    for name in ("set_score", "set_lives", "set_health", "set_health")]
+        assert all(ACTION_TYPES[n].parameters[0].name == "value" for n, _ in expected)
+        assert got == expected == [("set_score", 0.0), ("set_lives", 3.0),
+                                   ("set_health", 100.0), ("set_health", 100.0)]
 
 
 class TestB2ConditionTypesBeyondInstanceCount:
