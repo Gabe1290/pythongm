@@ -4313,6 +4313,16 @@ Faites plutôt un clic droit sur {1} et ajoutez l'action à cet endroit.</transl
         <source>Arrow</source>
         <translation>Flèche</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Then</source>
+        <translation>Alors</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Else</source>
+        <translation>Sinon</translation>
+    </message>
 </context>
 <context>
     <name>ObjectPalette</name>

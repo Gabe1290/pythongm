@@ -1662,6 +1662,16 @@ Right-click on {1} and add the action there instead.</source>
         <source>Add Key…</source>
         <translation>Добавить клавишу…</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Then</source>
+        <translation>Тогда</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Else</source>
+        <translation>Иначе</translation>
+    </message>
 </context>
 <context>
     <name>ObjectPalette</name>

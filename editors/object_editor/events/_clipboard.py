@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QTreeWidgetItem, QTreeWidgetItemIterator
 from PySide6.QtCore import Qt
 
 from core.logger import get_logger
+from ._nested import branch_of
 
 logger = get_logger(__name__)
 
@@ -85,6 +86,10 @@ class ClipboardMixin:
         when the node can't accept actions directly (e.g. keyboard/alarm
         containers).
         """
+        if branch_of(event_item) is not None:
+            # A question's then/else row: paste into that branch.
+            return self._branch_actions_list(event_item)
+
         parent = event_item.parent()
         if parent is None:
             event_name = event_item.data(0, Qt.UserRole)

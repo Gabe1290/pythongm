@@ -4633,6 +4633,16 @@ Clique com o botão direito em {1} e adicione a ação lá.</translation>
         <source>Add Key…</source>
         <translation>Adicionar tecla…</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Then</source>
+        <translation>Então</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Else</source>
+        <translation>Senão</translation>
+    </message>
 </context>
 <context>
     <name>AssetTreeWidget</name>

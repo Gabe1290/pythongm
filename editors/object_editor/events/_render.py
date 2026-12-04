@@ -17,6 +17,7 @@ from events.event_types import get_event_type
 from core.ui_names import action_label, event_label
 
 from ._action_lookup import get_action_type
+from ._nested import BRANCH_ROLE, nested_branches, branch_list, branch_of
 from ..object_actions_formatter import ActionParametersFormatter
 
 
@@ -76,6 +77,37 @@ class RenderMixin:
                 action_item.setText(1, ActionParametersFormatter.format_action_parameters(action_name, params))
 
         action_item.setData(0, Qt.UserRole, action_data)
+        self._add_nested_branch_items(action_item, action_data)
+
+    def _add_nested_branch_items(self, action_item, action_data):
+        """Show a question's nested then/else actions under it: one
+        "Then" / "Else" row per non-empty branch, its actions inside (to
+        any depth)."""
+        for where, key, is_else in nested_branches(action_data):
+            branch_item = QTreeWidgetItem(action_item)
+            label = self.tr("Else") if is_else else self.tr("Then")
+            branch_item.setText(0, f"↳ {label}")
+            font = branch_item.font(0)
+            font.setItalic(True)
+            branch_item.setFont(0, font)
+            branch_item.setForeground(0, QBrush(QColor(110, 110, 110)))
+            branch_item.setData(0, BRANCH_ROLE, (where, key))
+            for child in branch_list(action_data, where, key) or []:
+                if isinstance(child, dict):
+                    self._set_action_item_text(QTreeWidgetItem(branch_item), child)
+
+    def _expand_nested_branches(self):
+        """Open every question's branches (their event stays as it was), so
+        nested actions are in view whenever the event is."""
+        def walk(item):
+            if branch_of(item) is not None:
+                item.setExpanded(True)
+                item.parent().setExpanded(True)
+            for i in range(item.childCount()):
+                walk(item.child(i))
+
+        for i in range(self.events_tree.topLevelItemCount()):
+            walk(self.events_tree.topLevelItem(i))
 
     def _collect_expanded_keys(self):
         """Return the set of Qt.UserRole keys for currently-expanded tree items.
@@ -262,3 +294,4 @@ class RenderMixin:
 
         self.events_tree.collapseAll()
         self._restore_expanded_keys(expanded_keys)
+        self._expand_nested_branches()

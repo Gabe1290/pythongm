@@ -1662,6 +1662,16 @@ Klicken Sie stattdessen mit der rechten Maustaste auf {1} und fügen Sie die Akt
         <source>Add Key…</source>
         <translation>Taste hinzufügen…</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Then</source>
+        <translation>Dann</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Else</source>
+        <translation>Sonst</translation>
+    </message>
 </context>
 <context>
     <name>ObjectPalette</name>

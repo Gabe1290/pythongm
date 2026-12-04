@@ -26,6 +26,8 @@ from events.action_types import get_actions_by_category
 from core.ui_names import action_label, category_label
 from core.ide_extension_points import apply_add_action_menu_contributions
 
+from ._nested import branch_of
+
 
 def build_context_menu(panel, position):
     """Build and exec the events-tree context menu for *panel* at *position*."""
@@ -175,10 +177,13 @@ def build_context_menu(panel, position):
             remove_action = menu.addAction(panel.tr("Remove Action"))
             remove_action.triggered.connect(lambda: panel.remove_action(item))
 
-    # Level 3: Action item (child of either regular event or keyboard sub-event)
+    # Level 3: Action item (child of either regular event or keyboard sub-event,
+    # or of a question's then/else row), or a then/else row itself
     else:
         action_data = item.data(0, Qt.UserRole)
-        if action_data and isinstance(action_data, dict):
+        if branch_of(item) is not None:
+            panel._add_event_paste_menu(menu, item)
+        elif action_data and isinstance(action_data, dict):
             edit_action = menu.addAction(panel.tr("Edit Action"))
             edit_action.triggered.connect(lambda: panel.edit_action(item))
 

@@ -20,6 +20,7 @@ from events.conditional_editor import create_action_dialog
 from core.logger import get_logger
 
 from ._action_lookup import get_action_type
+from ._nested import branch_of, branch_list, is_nested_action_item
 
 logger = get_logger(__name__)
 
@@ -164,6 +165,15 @@ class ActionCrudMixin:
         if dialog.exec() == QDialog.Accepted:
             new_params = dialog.get_parameter_values()
 
+            if is_nested_action_item(action_item):
+                actions, index = self._locate_action_list(action_item)
+                if actions is None:
+                    return
+                actions[index]["parameters"] = new_params
+                self.refresh_events_display()
+                self.events_modified.emit()
+                return
+
             # Locate the action in self.current_events_data (not the tree copy)
             parent_item = action_item.parent()
             if not parent_item:
@@ -205,6 +215,22 @@ class ActionCrudMixin:
 
     def remove_action(self, action_item: QTreeWidgetItem):
         """Remove an action from an event"""
+        if is_nested_action_item(action_item):
+            actions, index = self._locate_action_list(action_item)
+            if actions is None:
+                return
+            reply = QMessageBox.question(
+                self,
+                self.tr("Remove Action"),
+                self.tr("Are you sure you want to remove this action?"),
+                QMessageBox.Yes | QMessageBox.No
+            )
+            if reply == QMessageBox.Yes:
+                actions.pop(index)
+                self.refresh_events_display()
+                self.events_modified.emit()
+            return
+
         parent_item = action_item.parent()
         if not parent_item:
             return
@@ -275,6 +301,15 @@ class ActionCrudMixin:
         if not parent_item:
             return None, None
 
+        if branch_of(parent_item) is not None:
+            # Inside a question's then/else branch: find the question, then
+            # its branch list.
+            actions = self._branch_actions_list(parent_item)
+            action_index = parent_item.indexOfChild(action_item)
+            if actions is not None and 0 <= action_index < len(actions):
+                return actions, action_index
+            return None, None
+
         grandparent_item = parent_item.parent()
         action_index = parent_item.indexOfChild(action_item)
 
@@ -300,6 +335,16 @@ class ActionCrudMixin:
                 and 0 <= action_index < len(event_data["actions"])):
             return event_data["actions"], action_index
         return None, None
+
+    def _branch_actions_list(self, branch_item: QTreeWidgetItem):
+        """The real then/else list behind a branch row, or None."""
+        branch = branch_of(branch_item)
+        if branch is None:
+            return None
+        owners, owner_index = self._locate_action_list(branch_item.parent())
+        if owners is None:
+            return None
+        return branch_list(owners[owner_index], *branch)
 
     def add_action_to_collision_event(self, collision_event: str, action_name: str):
         """Add an action to a collision event"""

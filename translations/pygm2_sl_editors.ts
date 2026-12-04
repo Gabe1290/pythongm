@@ -1662,6 +1662,16 @@ Namesto tega desno kliknite {1} in dejanje dodajte tam.</translation>
         <source>Add Key…</source>
         <translation>Dodaj tipko…</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Then</source>
+        <translation>Potem</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Else</source>
+        <translation>Sicer</translation>
+    </message>
 </context>
 <context>
     <name>ObjectPalette</name>

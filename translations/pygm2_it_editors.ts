@@ -1662,6 +1662,16 @@ Fai invece clic destro su {1} e aggiungi lì l'azione.</translation>
         <source>Add Key…</source>
         <translation>Aggiungi tasto…</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Then</source>
+        <translation>Allora</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Else</source>
+        <translation>Altrimenti</translation>
+    </message>
 </context>
 <context>
     <name>ObjectPalette</name>

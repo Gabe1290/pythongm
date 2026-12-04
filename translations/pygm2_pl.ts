@@ -6430,6 +6430,16 @@ Kliknij prawym przyciskiem na {1} i dodaj tam akcję.</translation>
         <source>Arrow</source>
         <translation>Strzałka</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Then</source>
+        <translation>Wtedy</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Else</source>
+        <translation>W przeciwnym razie</translation>
+    </message>
 </context>
 <context>
     <name>RoomEditor</name>

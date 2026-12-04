@@ -31,6 +31,7 @@ from ._event_crud import EventCrudMixin
 from ._action_crud import ActionCrudMixin
 from ._render import RenderMixin
 from ._clipboard import ClipboardMixin
+from ._nested import is_nested_action_item
 
 
 class ObjectEventsPanel(EventCrudMixin, ActionCrudMixin, RenderMixin, ClipboardMixin, QWidget):
@@ -348,6 +349,22 @@ class ObjectEventsPanel(EventCrudMixin, ActionCrudMixin, RenderMixin, ClipboardM
             event.ignore()
             return
 
+        if is_nested_action_item(source_item):
+            # Reorder inside a question's then/else branch.
+            actions, source_index = self._locate_action_list(source_item)
+            target_index = source_parent.indexOfChild(target_item)
+            if actions is None or source_index == target_index:
+                event.ignore()
+                return
+            action = actions.pop(source_index)
+            if source_index < target_index:
+                target_index -= 1
+            actions.insert(target_index, action)
+            self.refresh_events_display()
+            self.events_modified.emit()
+            event.accept()
+            return
+
         # Get the event/sub-event path
         event_path = self.get_event_path(source_parent)
         if not event_path:
@@ -460,6 +477,10 @@ class ObjectEventsPanel(EventCrudMixin, ActionCrudMixin, RenderMixin, ClipboardM
         if current_index <= 0:
             return  # Already at top
 
+        if is_nested_action_item(current_item):
+            self._move_nested_action(current_item, -1)
+            return
+
         # Get event path BEFORE any modifications
         event_path = self.get_event_path(parent_item)
         if not event_path:
@@ -490,6 +511,10 @@ class ObjectEventsPanel(EventCrudMixin, ActionCrudMixin, RenderMixin, ClipboardM
         current_index = parent_item.indexOfChild(current_item)
         if current_index >= parent_item.childCount() - 1:
             return  # Already at bottom
+
+        if is_nested_action_item(current_item):
+            self._move_nested_action(current_item, +1)
+            return
 
         # Get event path BEFORE any modifications
         event_path = self.get_event_path(parent_item)
@@ -537,6 +562,33 @@ class ObjectEventsPanel(EventCrudMixin, ActionCrudMixin, RenderMixin, ClipboardM
                     logger.debug(f"Swapped actions in {event_name}/{sub_key}: {index1} <-> {index2}")
                     self.refresh_events_display()
                     self.events_modified.emit()
+
+    def _move_nested_action(self, item, delta):
+        """Move an action inside a then/else branch by *delta* places and
+        keep it selected."""
+        actions, index = self._locate_action_list(item)
+        target = index + delta if actions is not None else -1
+        if not (0 <= target < len(actions or [])):
+            return
+        # Where the moved row will be after the rebuild: same ancestors,
+        # new position among its siblings.
+        path = []
+        node = item
+        while node is not None:
+            parent = node.parent()
+            path.insert(0, parent.indexOfChild(node) if parent
+                        else self.events_tree.indexOfTopLevelItem(node))
+            node = parent
+        path[-1] = target
+        actions[index], actions[target] = actions[target], actions[index]
+        self.refresh_events_display()
+        self.events_modified.emit()
+        node = self.events_tree.topLevelItem(path[0])
+        for i in path[1:]:
+            node = node.child(i) if node is not None else None
+        if node is not None:
+            self.events_tree.setCurrentItem(node)
+            self.events_tree.scrollToItem(node)
 
     def reselect_action_after_move(self, event_path, action_index):
         """Re-select an action item after the tree has been refreshed"""
@@ -636,7 +688,9 @@ class ObjectEventsPanel(EventCrudMixin, ActionCrudMixin, RenderMixin, ClipboardM
         self.refresh_events_display()
 
         # Collapse all by default - only show event names, not actions
+        # (a question's then/else rows stay open, shown with their event)
         self.events_tree.collapseAll()
+        self._expand_nested_branches()
 
         logger.debug(f"Events display refreshed, tree should now show {len(events_data)} events")
 

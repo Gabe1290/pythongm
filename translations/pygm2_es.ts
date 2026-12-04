@@ -4049,6 +4049,16 @@ Haga clic derecho en {1} y añada la acción allí.</translation>
         <source>Add Key…</source>
         <translation>Añadir tecla…</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Then</source>
+        <translation>Entonces</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Else</source>
+        <translation>Si no</translation>
+    </message>
 </context>
 <context>
     <name>ObjectPalette</name>

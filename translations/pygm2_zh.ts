@@ -4633,6 +4633,16 @@ Right-click on {1} and add the action there instead.</source>
         <source>Add Key…</source>
         <translation>添加按键…</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Then</source>
+        <translation>那么</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="88"/>
+        <source>Else</source>
+        <translation>否则</translation>
+    </message>
 </context>
 <context>
     <name>AssetTreeWidget</name>

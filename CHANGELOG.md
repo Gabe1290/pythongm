@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Room editor: hover over an instance to see its object's name.** Where several instances are
   stacked at that spot, the tooltip lists them all, topmost first.
 
+- **The Events list shows a condition's nested actions.** Under a condition that holds its actions
+  inside itself (as Blockly writes it), a "Then" and an "Else" row list them, to any depth. Edit,
+  Remove, Copy/Paste and Move Up/Down work on those rows, and you can paste onto a "Then"/"Else" row.
+
 - **Blockly's Move block looks like a compass:** a clean 3×3 grid of direction boxes (centre = stop)
   with the arrows around it, instead of an arrow squeezed in front of every box.
 
