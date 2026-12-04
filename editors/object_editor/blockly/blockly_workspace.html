@@ -4012,7 +4012,14 @@
                 var previous = window.__pygmLoadingSaved;
                 window.__pygmLoadingSaved = true;
                 try { return fn.apply(this, arguments); }
-                finally { window.__pygmLoadingSaved = previous; }
+                finally {
+                    window.__pygmLoadingSaved = previous;
+                    // Blockly delivers a load's change events on a later
+                    // tick (already queued, so this runs after them): drop
+                    // them from the undo history, or Undo right after
+                    // opening an object would take its blocks away.
+                    setTimeout(function() { workspace.clearUndo(); }, 0);
+                }
             };
         }
         loadEventsData = whileLoadingSaved(loadEventsData);

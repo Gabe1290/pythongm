@@ -199,6 +199,13 @@ class BlocklyWidget(QWidget):
     detach_requested = Signal()  # Emitted when user wants to detach the editor
     config_changed = Signal(object)  # Emitted when Blockly config changes (passes BlocklyConfig)
 
+    # Load-echo state (see __init__); class defaults too, for instances a
+    # test builds without running __init__.
+    _loaded_events = None
+    _baseline = None
+    _baseline_pending = False
+    _early_change = None
+
     def __init__(self, parent=None):
         super().__init__(parent)
 
@@ -207,6 +214,15 @@ class BlocklyWidget(QWidget):
         self._page_ready = False
         self._pending_events_data = None
         self._pending_workspace_xml = None
+        # What Blockly generates for the workspace exactly as loaded, before
+        # any edit (set by _check_round_trip_safety). Blockly reports its own
+        # load as a change a moment after it finishes; a change equal to
+        # this baseline is not an edit, so the object's real events stay as
+        # they are (the blocks may show them folded into nested if/else).
+        self._loaded_events = None
+        self._baseline = None
+        self._baseline_pending = False
+        self._early_change = None
         # Set by _check_round_trip_safety whenever Blockly can't reproduce
         # the object's real events exactly (docs/BLOCKLY_BLOCK_AUDIT_2026-10-08.md,
         # U0) -- the JS page is locked in that case, so editing here is a
@@ -515,24 +531,40 @@ class BlocklyWidget(QWidget):
             return
 
         try:
-            self.events_data = json.loads(code_json)
-            event_keys = list(self.events_data.keys())
-            logger.debug(f"[Blockly→Python] on_blocks_changed: received {len(self.events_data)} events: {event_keys}")
-            self.blocks_modified.emit()
-            self._auto_apply_timer.start()
-            # Keep the saved-XML cache current with the user's edits (audit M16)
-            self._refresh_cached_xml()
-            # Same pattern for this workspace's own exported custom blocks
-            # (docs/BLOCKLY_SCRATCH_PARITY_PLAN.md, 2026-10-22 follow-up) --
-            # a renamed/added/removed "My Blocks" definition should be
-            # reflected the next time this object is saved.
-            self._refresh_cached_custom_blocks_export()
-            self.update_status(self.tr("Blocks updated - {0} events").format(len(self.events_data)))
+            parsed = json.loads(code_json)
         except json.JSONDecodeError as e:
             # Keep self.events_data at the last successful parse so a transient
             # mid-edit failure doesn't propagate broken state to the events panel.
             logger.error(f"Error parsing blocks JSON: {e}")
             logger.error(f"  Raw JSON was: {code_json[:500]}")
+            return
+        if self._baseline_pending:
+            # The load's own echo, or an edit made before the baseline is
+            # known: decide once it is (see _check_round_trip_safety).
+            self._early_change = code_json
+            return
+        if self._baseline is not None and parsed == self._baseline:
+            # The workspace is back to (or still at) what was loaded: keep
+            # the object's real events, and undo any edit pushed meanwhile.
+            if self.events_data is not self._loaded_events:
+                self.events_data = self._loaded_events
+                self.blocks_modified.emit()
+                self._auto_apply_timer.start()
+                self._refresh_cached_xml()
+            return
+        self.events_data = parsed
+        event_keys = list(self.events_data.keys())
+        logger.debug(f"[Blockly→Python] on_blocks_changed: received {len(self.events_data)} events: {event_keys}")
+        self.blocks_modified.emit()
+        self._auto_apply_timer.start()
+        # Keep the saved-XML cache current with the user's edits (audit M16)
+        self._refresh_cached_xml()
+        # Same pattern for this workspace's own exported custom blocks
+        # (docs/BLOCKLY_SCRATCH_PARITY_PLAN.md, 2026-10-22 follow-up) --
+        # a renamed/added/removed "My Blocks" definition should be
+        # reflected the next time this object is saved.
+        self._refresh_cached_custom_blocks_export()
+        self.update_status(self.tr("Blocks updated - {0} events").format(len(self.events_data)))
 
     def _do_auto_apply(self):
         """Push the current blocks to the events panel (debounce timer fired)"""
@@ -738,6 +770,10 @@ class BlocklyWidget(QWidget):
         # self.events_data keeps the object's real events; the fold is
         # equivalent, so the round-trip check below compares against it.
         shown = fold_events(events_data)
+        self._loaded_events = events_data
+        self._baseline = None
+        self._baseline_pending = True
+        self._early_change = None
 
         # Convert events data to JSON and send to Blockly
         self._loading = True
@@ -791,6 +827,16 @@ class BlocklyWidget(QWidget):
             f"window.blocklyApi && window.blocklyApi.setLocked({'true' if locked else 'false'}, {payload})"
         )
 
+    def _set_baseline(self, after: Dict[str, Any]):
+        """Record what Blockly generates for the workspace as loaded, then
+        handle any change that arrived before it was known (normally the
+        load's own echo, which is then dropped)."""
+        self._baseline = after
+        self._baseline_pending = False
+        early, self._early_change = self._early_change, None
+        if early is not None:
+            self.on_blocks_changed(early)
+
     def _check_round_trip_safety(self, events_data: Dict[str, Any]):
         """After syncing real events into Blockly, ask the page to generate
         code right away and diff it against what was just loaded. If Blockly
@@ -809,6 +855,7 @@ class BlocklyWidget(QWidget):
             except (TypeError, ValueError):
                 logger.debug(f"_check_round_trip_safety: could not parse getCode() result: {result!r}")
                 after = {}
+            self._set_baseline(after)
             issues = diff_events(events_data, after)
             if issues:
                 lost = summarize_issues(issues)

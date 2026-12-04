@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   else" block with the guarded actions stacked after it, so the blocks said something the game does
   not do. They now appear inside the block's then and else slots. Nothing changes in how the game runs;
   conditions Blockly cannot show exactly this way are left as before.
+- **Just opening the Blockly tab no longer changes an object's events.** Blockly sent its freshly
+  loaded blocks back as if they were an edit, so the Events list switched to the nested if/else form
+  (shown as one action, its branches hidden). The events now change only when the blocks are really
+  edited, and undoing that edit brings back the original list. Undo right after opening can no longer
+  remove the blocks themselves. In the Events list, a condition holding nested actions now shows how
+  many its then and else branches contain.
 - **maze_1's goal now reads the way it plays:** "if a next room exists, go to it, else restart the
   game" (the N and P debug keys likewise). It used to rely on the engine handling a next-room request
   before a restart in the same frame, and it carried a leftover Set Health action.

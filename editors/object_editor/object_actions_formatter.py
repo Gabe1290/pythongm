@@ -163,6 +163,14 @@ class ActionParametersFormatter:
 
                 param_list.append(f"{labels.get(k, k)}={_value(v, lang)}")
 
+            # A question with nested branches (as Blockly writes it): say
+            # how many actions each branch holds, or the row looks empty.
+            then_list = params.get("then_actions")
+            else_list = params.get("else_actions")
+            if (isinstance(then_list, list) and then_list) or (isinstance(else_list, list) and else_list):
+                param_list.append(_Qt.translate("ActionParametersFormatter", "then: {0}, else: {1}").format(
+                    len(then_list or []), len(else_list or [])))
+
             # Show a compact indicator if translations exist
             translations = params.get("message_translations")
             if translations and isinstance(translations, dict):
