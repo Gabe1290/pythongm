@@ -30,8 +30,7 @@ sprites, sem imagem de fundo e sem tiles no nível da sala.
   próxima sala (se houver alguma); pressionar `P` pula para a sala
   anterior (se houver alguma) — mesma lógica de avanço/reinício que
   tocar no objetivo.
-- Nenhum rastreamento de vidas/pontuação/saúde é usado nesta amostra
-  (a saúde é reiniciada via `set_health` ao avançar de sala, mas nunca exibida).
+- Nenhum rastreamento de vidas/pontuação/saúde é usado nesta amostra.
 
 ## Estrutura do projeto
 

@@ -34,8 +34,7 @@ nessuna immagine di sfondo e nessuna tessera a livello di stanza.
   precedente (se presente) — stessa logica di avanzamento/riavvio del
   toccare l'obiettivo.
 - Nessun tracciamento di vite/punteggio/salute è usato in questo
-  esempio (la salute viene reimpostata tramite `set_health`
-  all'avanzamento di stanza, ma mai mostrata).
+  esempio.
 
 ## Struttura del progetto
 

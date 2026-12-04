@@ -31,8 +31,7 @@ sin imagen de fondo y sin teselas a nivel de sala.
 - **Atajos de depuración:** presionar `N` sobre el objetivo salta a la
   siguiente sala (si hay alguna); presionar `P` salta a la sala
   anterior (si hay alguna) — misma lógica de avance/reinicio que tocar el objetivo.
-- No se usa seguimiento de vidas/puntuación/salud en esta muestra (la
-  salud se reinicia vía `set_health` al avanzar de sala, pero nunca se muestra).
+- No se usa seguimiento de vidas/puntuación/salud en esta muestra.
 
 ## Estructura del proyecto
 

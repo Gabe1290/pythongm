@@ -33,8 +33,7 @@ Sprites, kein Hintergrundbild und keine Kacheln auf Raumebene.
   vorhanden) — dieselbe Weiterschalt-/Neustart-Logik wie das Berühren
   des Ziels.
 - In diesem Beispiel wird keine Verfolgung von Leben/Punkten/Gesundheit
-  verwendet (Gesundheit wird bei Raumwechsel über `set_health`
-  zurückgesetzt, aber nie angezeigt).
+  verwendet.
 
 ## Projektstruktur
 

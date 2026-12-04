@@ -31,9 +31,7 @@ brez slike ozadja in brez ploščic na ravni sobe.
   naslednjo sobo (če obstaja); pritisk na `P` skoči v prejšnjo sobo
   (če obstaja) — enaka logika napredovanja/ponovnega zagona kot dotik
   cilja.
-- V tem vzorcu se ne uporablja sledenje življenjem/točkam/zdravju
-  (zdravje se ponastavi prek `set_health` ob napredovanju sobe, a
-  nikoli ni prikazano).
+- V tem vzorcu se ne uporablja sledenje življenjem/točkam/zdravju.
 
 ## Struktura projekta
 

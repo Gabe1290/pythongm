@@ -27,8 +27,7 @@ background image and no room-level tiles.
 - **Debug shortcuts:** pressing `N` on the goal jumps to the next room (if
   any); pressing `P` jumps to the previous room (if any) — same
   advance/restart logic as touching the goal.
-- No lives/score/health tracking is used in this sample (health is reset via
-  `set_health` on room advance, but never displayed).
+- No lives/score/health tracking is used in this sample.
 
 ## Project structure
 

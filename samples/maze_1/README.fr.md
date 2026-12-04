@@ -29,8 +29,7 @@ aucune image d'arrière-plan, aucune tuile au niveau de la salle.
 - **Raccourcis de test :** appuyer sur `N` sur l'arrivée saute à la salle
   suivante (s'il y en a une) ; `P` revient à la précédente — même logique que
   toucher l'arrivée.
-- Cet exemple ne gère ni vies, ni score, ni santé (la santé est réinitialisée par
-  `set_health` au changement de salle, mais n'est jamais affichée).
+- Cet exemple ne gère ni vies, ni score, ni santé.
 
 ## Structure du projet
 
