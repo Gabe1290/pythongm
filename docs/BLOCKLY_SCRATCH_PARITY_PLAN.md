@@ -98,6 +98,13 @@ are untouched (including the two colliding values), and confirms no
 core block still carries a stale pre-recolor color. Full suite: 6376
 passed, 0 failed.
 
+**Correction (2026-12-04):** that recolour changed only `blockly_blocks.js`,
+but `blockly_workspace.html` redefines 67 of those blocks and its definitions
+are the ones Blockly uses, so on screen they kept their old colours (a user
+saw a brown "Go to next room" beside an orange "Go to previous room"). The
+page's definitions now carry the same group colours, and
+`test_the_page_defined_blocks_have_their_group_colour_too` checks them.
+
 ---
 
 ### Current state (verified by reading the code, not assumed)

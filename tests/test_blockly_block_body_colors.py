@@ -146,6 +146,36 @@ def test_every_core_blocks_body_colour_matches_its_group_colour():
     assert mismatches == [], mismatches
 
 
+def _page_block_colors():
+    """{block_type: colour} for the blocks blockly_workspace.html defines itself.
+    Those definitions run after blockly_blocks.js, so for a block defined in
+    both, the PAGE's is the one on screen."""
+    src = WORKSPACE_HTML.read_text(encoding="utf-8")
+    starts = [(m.start(), m.group(1))
+              for m in re.finditer(r"Blockly\.Blocks\['([a-zA-Z0-9_]+)'\]\s*=\s*\{", src)]
+    colors = {}
+    for i, (pos, name) in enumerate(starts):
+        span = src[pos:starts[i + 1][0] if i + 1 < len(starts) else len(src)]
+        m = re.search(r'setColour\("(#[0-9A-Fa-f]+)"\)', span)
+        if m and name not in colors:
+            colors[name] = m.group(1)
+    return colors
+
+
+def test_the_page_defined_blocks_have_their_group_colour_too():
+    """The recolour above only changed blockly_blocks.js; the page redefines 67
+    of those blocks and kept their old colours, so on screen "Go to next room"
+    stayed brown beside an orange "Go to previous room" (fixed 2026-12-04)."""
+    group_of = _group_of_block()
+    colors = _page_block_colors()
+    assert "room_goto_next" in colors and "event_create" in colors
+    mismatches = [(block, group_of[block], color, GROUP_COLORS[group_of[block]])
+                  for block, color in colors.items()
+                  if block in group_of and color.upper() != GROUP_COLORS[group_of[block]].upper()]
+    assert mismatches == [], mismatches
+    assert colors["room_goto_next"] == _block_body_colors()["room_goto_previous"] == "#FFAB19"
+
+
 def test_thymio_blocks_were_left_untouched():
     """Confirms the recolor was scoped correctly -- Thymio's own block
     colors (a separate, untouched category set) are unaffected, including

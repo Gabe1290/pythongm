@@ -37,6 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   materials, micro:bit gestures and sensors) and "(none)"/"Custom name..." outside French. They are
   now translated, micro:bit's blocks are translated into Polish, and a test renders every block in
   these six languages and fails on any English text left.
+- **Blockly blocks now all have their drawer's colour.** The earlier Scratch-style recolour had only
+  reached a few blocks: 67 hand-written blocks kept an older colour, so in "Control" the "Go to next
+  room" block was brown beside an orange "Go to previous room". Movement blocks are now the same blue,
+  score/lives/health the Variables orange, instance blocks light blue, value blocks green, events
+  yellow — the colour of the drawer they come from, like every generated block already was.
 - **maze_1's goal now reads the way it plays:** "if a next room exists, go to it, else restart the
   game" (the N and P debug keys likewise). It used to rely on the engine handling a next-room request
   before a restart in the same frame, and it carried a leftover Set Health action.
