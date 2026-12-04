@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Room editor: hover over an instance to see its object's name.** Where several instances are
   stacked at that spot, the tooltip lists them all, topmost first.
 
+- **Blockly's Move block looks like a compass:** a clean 3×3 grid of direction boxes (centre = stop)
+  with the arrows around it, instead of an arrow squeezed in front of every box.
+
 ### Fixed
 - **Blockly showed GameMaker-style conditions wrongly.** In the action list a question guards only the
   next action (and an Else the one after it). Blockly drew such a question as an empty "if / then /

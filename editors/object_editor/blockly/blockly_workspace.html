@@ -1071,6 +1071,31 @@
             }
         };
 
+        // move_direction's compass layout (see the block below). The Geras
+        // renderer the workspace uses puts more space between two checkboxes
+        // than between two images, so the ↑/↓ rows cannot simply mirror a
+        // grid row: this spacer width centres those arrows on the middle
+        // column (measured in Chromium; pinned by
+        // tests/test_blockly_move_direction_layout.py, which fails if a
+        // Blockly or renderer change moves them off centre).
+        var MOVE_DIRECTION_PAD = 13;
+
+        // A white arrow image, `angle` degrees clockwise from "up", centred in
+        // a width x height box; angle null gives a blank spacer of that size.
+        function moveDirectionArrow(angle, width, height) {
+            var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + width +
+                "' height='" + height + "'>";
+            if (angle !== null) {
+                svg += "<g transform='translate(" + (width / 2) + " " + (height / 2) +
+                    ") rotate(" + angle + ")'><path d='M0 6 L0 -6 M-4 -2 L0 -6 L4 -2'" +
+                    " stroke='white' stroke-width='2' fill='none'" +
+                    " stroke-linecap='round' stroke-linejoin='round'/></g>";
+            }
+            svg += "</svg>";
+            return new Blockly.FieldImage('data:image/svg+xml,' + encodeURIComponent(svg),
+                                          width, height, '');
+        }
+
         Blockly.Blocks['move_direction'] = {
             init: function() {
                 // docs/BLOCKLY_BLOCK_AUDIT_2026-10-08.md B5: no type check on
@@ -1082,19 +1107,39 @@
                 // stop), like the action-list editor's picker; several ticks
                 // make a random patrol. Was a single 4-way drop-down, which
                 // collapsed every multi-direction patrol into one direction.
-                var arrows = {DIR_UL: '\u2196', DIR_U: '\u2191', DIR_UR: '\u2197',
-                              DIR_L: '\u2190', DIR_STOP: '\u25A0', DIR_R: '\u2192',
-                              DIR_DL: '\u2199', DIR_D: '\u2193', DIR_DR: '\u2198'};
+                // Layout: the arrows sit AROUND a plain 3x3 grid of boxes
+                // (centre box = stop), like a compass:
+                //          \u2191
+                //     \u2196 \u25A1 \u25A1 \u25A1 \u2197
+                //     \u2190 \u25A1 \u2713 \u25A1 \u2192
+                //     \u2199 \u25A1 \u25A1 \u25A1 \u2198
+                //          \u2193
+                // Blockly lays fields out left to right with a fixed gap and
+                // has no grid, so the columns line up only if every row has
+                // the same fields at the same widths: the arrows are images of
+                // fixed size (a text arrow's width depends on the glyph) and
+                // the top/bottom rows use blank images as spacers.
+                var SIDE = 16, BOX = 24, TALL = 14;
                 this.appendDummyInput()
                     .appendField(getBlockMessage('move_direction_prefix', window.BLOCKLY_LANG) || "Move");
+                this.appendDummyInput('DIR_TOP')
+                    .appendField(moveDirectionArrow(null, SIDE, TALL))
+                    .appendField(moveDirectionArrow(null, MOVE_DIRECTION_PAD, TALL))
+                    .appendField(moveDirectionArrow(0, BOX, TALL), 'ARROW_U');
+                var sides = [[315, 45], [270, 90], [225, 135]];   // \u2196\u2197 \u2190\u2192 \u2199\u2198
                 for (var row = 0; row < 3; row++) {
                     var line = this.appendDummyInput('DIR_ROW' + row);
+                    line.appendField(moveDirectionArrow(sides[row][0], SIDE, SIDE));
                     for (var col = 0; col < 3; col++) {
                         var name = MOVE_DIRECTION_FIELDS[row * 3 + col][0];
-                        line.appendField(arrows[name])
-                            .appendField(new Blockly.FieldCheckbox(name === 'DIR_R' ? 'TRUE' : 'FALSE'), name);
+                        line.appendField(new Blockly.FieldCheckbox(name === 'DIR_R' ? 'TRUE' : 'FALSE'), name);
                     }
+                    line.appendField(moveDirectionArrow(sides[row][1], SIDE, SIDE));
                 }
+                var bottom = this.appendDummyInput('DIR_BOTTOM')
+                    .appendField(moveDirectionArrow(null, SIDE, TALL))
+                    .appendField(moveDirectionArrow(null, MOVE_DIRECTION_PAD, TALL))
+                    .appendField(moveDirectionArrow(180, BOX, TALL), 'ARROW_D');
                 // Hidden legacy field: workspaces saved before B13 store the
                 // old drop-down as <field name="DIRECTION">up</field>. Loading
                 // sets this field, and its validator ticks the matching box,
@@ -1105,7 +1150,9 @@
                     if (value && src) setMoveDirections(src, [value]);
                     return '';
                 });
-                this.appendDummyInput('DIR_LEGACY').appendField(legacy, 'DIRECTION');
+                // On the bottom arrow row: an input of its own drew an empty
+                // band under the grid even with its only field hidden.
+                bottom.appendField(legacy, 'DIRECTION');
                 legacy.setVisible(false);
                 // start_moving_direction's real "direction_expr" parameter
                 // (an arbitrary angle/expression, e.g. "45" or
