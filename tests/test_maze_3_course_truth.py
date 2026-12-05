@@ -465,3 +465,79 @@ def test_l3_the_goal_message_is_shown_in_the_games_language():
         seen["dialogs"] = r.shown_dialogs
     play(room="room5", frames=30, at={4: french, 6: put_on("obj_person", "obj_goal")})
     assert "FÉLICITATIONS" in str(seen["dialogs"][0][1])
+
+
+# ------------------------------------------------------------------ lesson 4: doors
+
+from _maze3 import remove_all  # noqa: E402
+
+
+def test_l4_the_doors_step_event():
+    obj = objects()["obj_door"]
+    assert obj["parent"] == "wall_corner" and obj["solid"] is True
+    acts = obj["events"]["step"]["actions"]
+    assert [a["action"] for a in acts] == ["test_instance_count", "start_block", "play_sound",
+                                           "destroy_instance", "end_block"]
+    assert acts[0]["parameters"] == {"object": "obj_diamond", "number": "0", "operation": "equal"}
+    assert set(obj["events"]) == {"step"}
+
+
+def test_l4_level_2_has_20_sweets_and_a_door_in_front_of_the_flag():
+    room = _room("room2")
+    things = [(i["object_name"], i["x"], i["y"]) for i in room["instances"]]
+    assert sum(1 for n, _, _ in things if n == "obj_diamond") == 20
+    assert ("obj_door", 32, 64) in things and ("obj_goal", 32, 32) in things
+
+
+def _keep_one_sweet(r):
+    for inst in [i for i in r.current_room.instances if i.object_name == "obj_diamond"][1:]:
+        r.current_room.instances.remove(inst)
+
+
+def test_l4_the_door_stays_while_a_sweet_is_left_and_goes_with_the_last_one():
+    log = play(room="room2", frames=30, at={4: _keep_one_sweet, 15: remove_all("obj_diamond")},
+               watch=lambda r: (count(r, "obj_diamond"), count(r, "obj_door")))
+    assert log[10] == (1, 1)
+    assert log[-1] == (0, 0)
+
+
+def test_l4_the_door_is_a_wall_for_the_cat():
+    log = play(room="room2", frames=40, at={3: put("obj_person", 32, 96)}, keys={10: pygame.K_UP}, hold=20,
+               watch=lambda r: (CAT(r), r.current_room.name))
+    assert log[-1] == ((32, 96), "room2")       # stopped under the door, the flag out of reach
+
+
+def test_l4_without_the_block_the_door_vanishes_at_once(tmp_path):
+    def no_block(objs):
+        acts = objs["obj_door"]["events"]["step"]["actions"]
+        objs["obj_door"]["events"]["step"]["actions"] = [a for a in acts
+                                                         if a["action"] not in ("start_block", "end_block")]
+        return ["obj_door"]
+    log = play(room="room2", frames=12, watch=lambda r: (count(r, "obj_diamond"), count(r, "obj_door")),
+               project=copy_sample(tmp_path, no_block))
+    assert log[-1] == (20, 0)                   # the question now guards only Play Sound
+
+
+def test_l4_modify_the_door_opens_with_ten_sweets_left(tmp_path):
+    def half(objs):
+        objs["obj_door"]["events"]["step"]["actions"][0]["parameters"].update(number="10", operation="less_equal")
+        return ["obj_door"]
+
+    def keep(n):
+        def step(r):
+            for inst in [i for i in r.current_room.instances if i.object_name == "obj_diamond"][n:]:
+                r.current_room.instances.remove(inst)
+        return step
+    log = play(room="room2", frames=30, at={4: keep(11), 15: keep(10)},
+               watch=lambda r: (count(r, "obj_diamond"), count(r, "obj_door")), project=copy_sample(tmp_path, half))
+    assert log[10] == (11, 1) and log[-1] == (10, 0)
+
+
+def test_l4_level_3s_four_doors_open_together():
+    log = play(room="room3", frames=25, at={10: remove_all("obj_diamond")},
+               watch=lambda r: count(r, "obj_door"))
+    assert log[8] == 4 and log[-1] == 0
+
+
+def test_l4_the_game_runs_30_steps_a_second():
+    assert play(frames=3, watch=lambda r: r.fps)[-1] == 30

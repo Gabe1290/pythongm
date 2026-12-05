@@ -24,6 +24,8 @@ TAUGHT = {
                               "show_message", "show_highscore", "restart_game", "set_draw_font", "set_draw_color",
                               "draw_score", "draw_text", "draw_lives", "set_lives", "restart_room",
                               "if_previous_room_exists"]),
+    "04_level2_doors": (["step"],
+                        ["test_instance_count", "start_block", "end_block", "play_sound", "destroy_instance"]),
 }
 
 # lesson folder -> Events-panel wordings the lesson quotes, as (English source, argument):

@@ -13,7 +13,7 @@
           "action": "test_instance_count",
           "parameters": {
             "object": "obj_diamond",
-            "count": "0",
+            "number": "0",
             "operation": "equal"
           }
         },

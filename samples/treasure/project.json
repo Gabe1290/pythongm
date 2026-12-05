@@ -312,7 +312,7 @@
                 "action": "test_instance_count",
                 "parameters": {
                   "object": "point",
-                  "count": "0",
+                  "number": "0",
                   "operation": "equal"
                 }
               },
