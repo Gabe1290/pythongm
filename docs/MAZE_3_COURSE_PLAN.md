@@ -150,15 +150,15 @@ Per lesson: `student`, `worksheet`, `answer_key`, `teacher` × `en`, `fr`
 `tests/test_teacher_resources.py` requires every `docs/handouts/NN_*`
 folder to match an in-app tutorial (`Tutorials/NN_*`) and reads its page
 count from `Tutorials/index.json`. A sample-based course has no in-app
-tutorial. Plan: a course folder `docs/handouts/maze_3_course/` holding
-`NN_slug/` lesson folders plus `course_overview.{en,fr}.md`; teach
+tutorial. Done in U1: a course folder `docs/handouts/courses/maze_3/` holding
+`NN_slug/` lesson folders plus `course.json` and `overview.{en,fr}.md`; teach
 `build_teacher_wiki.py` and the tests about it (same four kinds, same
 EN/FR parity and accent checks, wiki freshness, landing-page entry, no
 in-app page-count check).
 
-## Open questions (recommendation first)
+## Questions (all answered yes by the owner, 2026-12-05)
 
-1. **Rename `obj trigger` → `obj_trigger`?** It is the only maze_3 object
+1. **Rename `obj trigger` → `obj_trigger`?** *Done in U1.* It is the only maze_3 object
    with a space in its name; students copy names into actions and
    expressions. *Recommend yes*, before the lessons quote it (sample +
    guides + tests updated).
@@ -170,7 +170,7 @@ in-app page-count check).
 ## Units (one commit + push each)
 
 - [x] U0 — this plan committed (`0d685bc9`).
-- [x] U1 — course infrastructure: `docs/handouts/maze_3_course/`, builder +
+- [x] U1 (`413f4efe`) — course infrastructure: `docs/handouts/courses/maze_3/`, builder +
       tests for sample-based courses, empty landing entry. (+ open question 1
       if accepted.)
 - [ ] U2 — screenshot generator (game frames per level, event-panel images
