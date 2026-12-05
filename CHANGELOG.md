@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with the arrows around it, instead of an arrow squeezed in front of every box.
 
 ### Fixed
+- **HTML5 and Android/iOS exports now draw a room's background layers** (GameMaker's 8 per-room
+  backgrounds), as the game does in the IDE: tiled, stretched, offset or scrolling, and in front of
+  the objects when marked foreground. Before, exports showed only the room's single background
+  picture, so maze_2's and maze_3's start screens lost their bricks, maze_4's title screen showed
+  a stretched texture and maze_2's levels a different picture. The HTML5 export also now reads every
+  room setting from the room files, not just the objects placed in them.
 - **Next Room in the last room (or Previous Room in the first) no longer fails silently.** It still
   does nothing, but the game window now shows a notice for a few seconds naming the room, the object
   that asked, and the test that avoids it ("Check first with *If Next Room Exists*"), in the game's

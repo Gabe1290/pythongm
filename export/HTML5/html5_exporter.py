@@ -13,6 +13,7 @@ from typing import Dict, Optional
 
 from core.logger import get_logger
 from export.message_localizer import resolve_translations
+from utils.project_file_merge import merge_room_file
 from runtime.room_notice import room_end_notices_for_export
 logger = get_logger(__name__)
 
@@ -602,10 +603,14 @@ class HTML5Exporter:
                 try:
                     with open(room_file, 'r', encoding='utf-8') as f:
                         external_room_data = json.load(f)
-                    # Merge instances from external file
-                    if 'instances' in external_room_data:
-                        room_data['instances'] = external_room_data['instances']
-                        logger.debug(f"  Loaded {len(room_data['instances'])} instances for room: {room_name}")
+                    # The same merge the desktop runtime and the Kivy export
+                    # use: instances AND the room's own properties (background
+                    # layers, views, tiles...). Merging only the instances
+                    # dropped e.g. maze_4's background layers, which live only
+                    # in its room files.
+                    count = merge_room_file(room_data, external_room_data)
+                    if count is not None:
+                        logger.debug(f"  Loaded {count} instances for room: {room_name}")
                 except Exception as e:
                     logger.warning(f"  Failed to load room file {room_file}: {e}")
 

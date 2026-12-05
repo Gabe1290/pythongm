@@ -2281,6 +2281,11 @@ if __name__ == '__main__':
         # repeating a background IMAGE, a different feature).
         tiles_repr = self._tiles_repr(room_data)
 
+        bg_layers = self._bg_layers(room_data)
+        bg_layers_repr = repr(bg_layers)
+        if bg_layers:
+            bg_image = ''   # the layers replace the single image (desktop: _bg_layers_active)
+
         # Generate background image loading code (if background image is set).
         # Emitted as the body of _draw_bg_image(self) (8-space method indent) so
         # the same instructions can render into either the legacy canvas.before
@@ -2353,6 +2358,12 @@ except ImportError:
 # GameMaker's (y down from the top-left); _draw_tiles flips them.
 ROOM_TILES = {tiles_repr}
 
+# The room's visible background layers (GameMaker's 8 slots, desktop
+# GameRoom.bg_layers): (background_name, x, y, tile_h, tile_v, stretch,
+# hspeed, vspeed, foreground), in slot order. When there are any they replace
+# the single background image. x/y are GameMaker's (y down); flipped on draw.
+ROOM_BG_LAYERS = {bg_layers_repr}
+
 # Import object types
 {import_lines}
 
@@ -2410,6 +2421,13 @@ class {class_name}(Widget):
         self._bg_scroll_x = 0.0
         self._bg_scroll_y = 0.0
         self._bg_visible = False
+        # Background layers (ROOM_BG_LAYERS): one group behind the instances,
+        # one in front; redrawn only when a layer scrolls.
+        self._bg_layers_group = InstructionGroup()
+        self._fg_layers_group = InstructionGroup()
+        self._bg_layer_scroll = [[0.0, 0.0] for _ in ROOM_BG_LAYERS]
+        self._bg_layer_textures = {{}}
+        self._bg_layers_scroll = any(l[6] or l[7] for l in ROOM_BG_LAYERS)
 
         # Camera / views (GameMaker-style large-level scrolling + multi-view).
         # view_x/view_y hold the live camera position in Kivy space (y-up).
@@ -2489,6 +2507,7 @@ class {class_name}(Widget):
             self._fbo_clear = ClearColor({bg_r:.3f}, {bg_g:.3f}, {bg_b:.3f}, 1)
             ClearBuffers()
             self._draw_bg_image()
+            self._fbo.add(self._bg_layers_group)
             # Captured dynamically (not a hardcoded index) so a room WITH
             # a baked background image (which adds its own instructions
             # above) still repositions _bg_image_group to the correct
@@ -2498,6 +2517,8 @@ class {class_name}(Widget):
             # After the background groups, before the instances: the desktop
             # engine's order is colour, image, tiles, instances.
             self._draw_tiles()
+        self._fbo.add(self._fg_layers_group)   # stays last: over the instances
+        self._rebuild_bg_layers()
         self.canvas.add(self._fbo)
         self._view_group = InstructionGroup()
         self.canvas.add(self._view_group)
@@ -2517,10 +2538,14 @@ class {class_name}(Widget):
             self._bg_color_instr = Color({bg_r:.3f}, {bg_g:.3f}, {bg_b:.3f}, 1)
             self.bg_rect = Rectangle(pos=(0, 0), size=(self.room_width, self.room_height))
             self._draw_bg_image()
+            self.canvas.before.add(self._bg_layers_group)
             self.canvas.before.add(self._bg_image_group)
             self._draw_tiles()
+        # Foreground layers: after the instances (children), inside the camera.
+        self.canvas.after.add(self._fg_layers_group)
         with self.canvas.after:
             PopMatrix()
+        self._rebuild_bg_layers()
 
     def _draw_bg_image(self):
         """Draw the room background image (if any) into the active canvas/Fbo.
@@ -2728,6 +2753,67 @@ class {class_name}(Widget):
         else:
             self._bg_image_group.add(Rectangle(
                 texture=tex, pos=(0, 0), size=(self.room_width, self.room_height)))
+
+    def _bg_layer_texture(self, name):
+        if name not in self._bg_layer_textures:
+            path = BACKGROUND_PATHS.get(name, '')
+            image = load_image(path) if path else None
+            self._bg_layer_textures[name] = image.texture if image else None
+        return self._bg_layer_textures[name]
+
+    def _rebuild_bg_layers(self):
+        """Redraw the background layers into their two groups. Mirrors the
+        desktop runtime's GameRoom._render_bg_layers in GameMaker coordinates
+        (y down), flipping each picture against room_height at the end: a
+        tiled or scrolling layer starts one picture before its offset so a
+        partial tile covers the edge; otherwise it is drawn once at (x, y),
+        stretched to the room if asked."""
+        self._bg_layers_group.clear()
+        self._fg_layers_group.clear()
+        rw, rh = self.room_width, self.room_height
+        for i, (name, lx, ly, tile_h, tile_v, stretch, hspeed, vspeed, fg) in enumerate(ROOM_BG_LAYERS):
+            tex = self._bg_layer_texture(name)
+            if tex is None:
+                continue
+            group = self._fg_layers_group if fg else self._bg_layers_group
+            group.add(Color(1, 1, 1, 1))
+            iw, ih = tex.size
+            do_tile_h = tile_h or hspeed != 0
+            do_tile_v = tile_v or vspeed != 0
+            if do_tile_h or do_tile_v:
+                scroll = self._bg_layer_scroll[i]
+                ox = int(scroll[0]) + lx if do_tile_h else lx
+                oy = int(scroll[1]) + ly if do_tile_v else ly
+                x = ox - iw if do_tile_h else lx
+                step_x = iw if do_tile_h else rw
+                step_y = ih if do_tile_v else rh
+                while x < rw:
+                    y = oy - ih if do_tile_v else ly
+                    while y < rh:
+                        group.add(Rectangle(texture=tex, pos=(x, rh - y - ih), size=(iw, ih)))
+                        y += step_y
+                    x += step_x
+            elif stretch:
+                group.add(Rectangle(texture=tex, pos=(lx, rh - ly - rh), size=(rw, rh)))
+            else:
+                group.add(Rectangle(texture=tex, pos=(lx, rh - ly - ih), size=(iw, ih)))
+
+    def _advance_bg_layer_scroll(self, dt):
+        """One step of each scrolling layer, scaled by room_speed like
+        _advance_bg_scroll below."""
+        if not self._bg_layers_scroll:
+            return
+        speed_factor = dt * self.room_speed if dt > 0 else 1.0
+        for i, layer in enumerate(ROOM_BG_LAYERS):
+            hspeed, vspeed = layer[6], layer[7]
+            tex = self._bg_layer_texture(layer[0])
+            if (not hspeed and not vspeed) or tex is None:
+                continue
+            iw, ih = tex.size
+            scroll = self._bg_layer_scroll[i]
+            scroll[0] = (scroll[0] + hspeed * speed_factor) % max(1, iw)
+            scroll[1] = (scroll[1] + vspeed * speed_factor) % max(1, ih)
+        self._rebuild_bg_layers()
 
     def _advance_bg_scroll(self, dt):
         """Advance the dynamic background's scroll offset one tick, scaled
@@ -2992,6 +3078,7 @@ class {class_name}(Widget):
         # hspeed/vspeed) — a no-op unless both are zero or no background is
         # currently set.
         self._advance_bg_scroll(dt)
+        self._advance_bg_layer_scroll(dt)
 
         # Snapshot the instance list so that room switches or instance
         # creation/destruction during callbacks don't mutate the list
@@ -3405,13 +3492,39 @@ class {class_name}(Widget):
             bg_g=g,
             bg_b=b,
             bg_image_body=bg_image_body,
-            tiles_repr=tiles_repr
+            tiles_repr=tiles_repr,
+            bg_layers_repr=bg_layers_repr
         )
         code_formatted = self._inject_extension_scene_code(code_formatted)
 
         output_file = (self.output_path / "game" / "scenes" /
                        f"{self._get_room_module_name(room_name)}.py")
         output_file.write_text(code_formatted, encoding="utf-8")
+
+    def _bg_layers(self, room_data):
+        """The room's VISIBLE background layers with an exported picture, as
+        ROOM_BG_LAYERS tuples (see the scene template). Hidden slots -- a
+        GameMaker import carries all 8 -- are left out, so a room with none
+        visible keeps its single background image, as on desktop."""
+        known = self.project_data.get('assets', {}).get('backgrounds', {})
+        layers = []
+        for layer in room_data.get('backgrounds') or []:
+            if not isinstance(layer, dict) or not layer.get('visible'):
+                continue
+            name = layer.get('background_image') or ''
+            if name not in known:
+                continue
+
+            def num(key):
+                try:
+                    return float(layer.get(key) or 0)
+                except (TypeError, ValueError):
+                    return 0.0
+            layers.append((name, int(num('x')), int(num('y')),
+                           bool(layer.get('tile_h')), bool(layer.get('tile_v')),
+                           bool(layer.get('stretch')), num('hspeed'), num('vspeed'),
+                           bool(layer.get('foreground'))))
+        return layers
 
     @staticmethod
     def _tiles_repr(room_data: dict) -> str:

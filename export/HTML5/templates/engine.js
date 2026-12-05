@@ -4254,6 +4254,13 @@ class GameRoom {
         this.dynamicBgScrollX = 0;
         this.dynamicBgScrollY = 0;
 
+        // The room's background layers (up to 8, GameMaker style): the
+        // desktop runtime's GameRoom.bg_layers. When any is visible they
+        // replace the single background image; foreground layers draw over
+        // the instances. Each scrolls by its own hspeed/vspeed.
+        this.bgLayers = Array.isArray(data.backgrounds) ? data.backgrounds : [];
+        this.bgLayerScroll = this.bgLayers.map(() => [0, 0]);
+
         // GameMaker-style 8-view camera system (mirrors the desktop runtime's
         // GameRoom in game_runner.py). When enabled, the room can be larger
         // than the window and the renderer scrolls/clips per view.
@@ -4354,6 +4361,7 @@ class GameRoom {
 
     step(game) {
         this._advanceDynamicBgScroll();
+        this._advanceBgLayerScroll();
 
         // 0. Pending create events fire BEFORE any step event touches the
         // instance (IDE-runtime order: create runs at room load). Firing
@@ -4563,7 +4571,10 @@ class GameRoom {
     // Room contents in ROOM coordinates (the caller applies any camera
     // translate/clip). Background image + depth-sorted instance draws.
     _renderContents(ctx) {
-        if (this.backgroundSprite && this.backgroundSprite.complete) {
+        const layersActive = this._bgLayersActive();
+        if (layersActive) {
+            this._drawBgLayers(ctx, false);
+        } else if (this.backgroundSprite && this.backgroundSprite.complete) {
             if (this.tileHorizontal || this.tileVertical) {
                 const imgWidth = this.backgroundSprite.width;
                 const imgHeight = this.backgroundSprite.height;
@@ -4597,7 +4608,73 @@ class GameRoom {
         const sortedInstances = [...this.instances].sort((a, b) => b.depth - a.depth);
         sortedInstances.forEach(inst => inst.onDraw(ctx));
 
+        if (layersActive) this._drawBgLayers(ctx, true);
+
         if (this.dynamicBgForeground) this._drawDynamicBackground(ctx);
+    }
+
+    // Any background layer visible? A GameMaker import carries all 8 slots,
+    // usually all hidden; only a visible one replaces the single background
+    // (desktop: GameRoom._bg_layers_active).
+    _bgLayersActive() {
+        return this.bgLayers.some(layer => layer && layer.visible);
+    }
+
+    _bgLayerImage(layer) {
+        const sprites = this._gameRef ? this._gameRef.sprites : null;
+        const img = (sprites && layer && layer.background_image) ? sprites[layer.background_image] : null;
+        return (img && img.complete && img.width) ? img : null;
+    }
+
+    // The desktop runtime's GameRoom._render_bg_layers, step for step:
+    // a tiled or scrolling layer starts one image before its offset so a
+    // partial tile covers the edge; otherwise it is drawn once at (x, y),
+    // stretched to the room if asked.
+    _drawBgLayers(ctx, foreground) {
+        this.bgLayers.forEach((layer, i) => {
+            if (!layer || !layer.visible || !!layer.foreground !== foreground) return;
+            const img = this._bgLayerImage(layer);
+            if (!img) return;
+            const iw = img.width, ih = img.height;
+            const lx = Number(layer.x) || 0, ly = Number(layer.y) || 0;
+            const hspeed = Number(layer.hspeed) || 0, vspeed = Number(layer.vspeed) || 0;
+            const doTileH = !!layer.tile_h || hspeed !== 0;
+            const doTileV = !!layer.tile_v || vspeed !== 0;
+            const scroll = this.bgLayerScroll[i] || [0, 0];
+            if (doTileH || doTileV) {
+                const ox = doTileH ? Math.floor(scroll[0]) + lx : lx;
+                const oy = doTileV ? Math.floor(scroll[1]) + ly : ly;
+                const sx = doTileH ? ox - iw : lx;
+                const sy = doTileV ? oy - ih : ly;
+                const stepX = doTileH ? iw : this.width;
+                const stepY = doTileV ? ih : this.height;
+                for (let x = sx; x < this.width; x += stepX) {
+                    for (let y = sy; y < this.height; y += stepY) {
+                        ctx.drawImage(img, x, y);
+                    }
+                }
+            } else if (layer.stretch) {
+                ctx.drawImage(img, lx, ly, this.width, this.height);
+            } else {
+                ctx.drawImage(img, lx, ly);
+            }
+        });
+    }
+
+    // One step of each layer's scroll, scaled by roomSpeed/60 like the
+    // set_background scroll above.
+    _advanceBgLayerScroll() {
+        const factor = this.roomSpeed / 60;
+        this.bgLayers.forEach((layer, i) => {
+            if (!layer || !layer.visible) return;
+            const hspeed = Number(layer.hspeed) || 0, vspeed = Number(layer.vspeed) || 0;
+            if (hspeed === 0 && vspeed === 0) return;
+            const img = this._bgLayerImage(layer);
+            if (!img) return;
+            const scroll = this.bgLayerScroll[i] || (this.bgLayerScroll[i] = [0, 0]);
+            scroll[0] = ((scroll[0] + hspeed * factor) % img.width + img.width) % img.width;
+            scroll[1] = ((scroll[1] + vspeed * factor) % img.height + img.height) % img.height;
+        });
     }
 
     // set_background's dynamic image, tiled the same way as the baked
