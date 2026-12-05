@@ -1226,8 +1226,8 @@
         "modified": "2026-06-05T18:15:06.063034",
         "parent": ""
       },
-      "obj trigger": {
-        "name": "obj trigger",
+      "obj_trigger": {
+        "name": "obj_trigger",
         "asset_type": "object",
         "sprite": "sprite_trigger",
         "visible": true,

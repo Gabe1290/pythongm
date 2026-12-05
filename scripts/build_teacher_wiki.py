@@ -3,7 +3,11 @@
 
 Source of truth: docs/handouts/<NN_slug>/{student,teacher,worksheet}.<en|fr>.md
 (plus optional images and hand-edited .odt drafts alongside), and the course
-overview docs/handouts/course_overview.<lang>.md. answer_key.<lang>.md is
+overview docs/handouts/course_overview.<lang>.md. Courses built on a sample
+(docs/handouts/courses/<course>/<NN_slug>/, see scripts/handout_dirs.py) are
+published the same way, with the lesson id "<course>_<NN_slug>", plus one page
+per course (Course-<course>[_fr].md, from its overview.<lang>.md) and a
+section on the landing page. answer_key.<lang>.md is
 ALSO generated (by scripts/extract_worksheet_answer_keys.py, called below) --
 it is a slice of teacher.<lang>.md's own "Worksheet Answer Key" section, not
 a second hand-authored source; edit the teacher guide, not this file.
@@ -34,6 +38,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hand_exported import hand_exported_stems, is_hand_exported  # noqa: E402
+from handout_dirs import all_lesson_dirs, course_dirs, course_lesson_dirs, course_meta  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "docs", "handouts")
@@ -57,6 +62,10 @@ CALLOUT = {"en": {"TIP": "Tip", "INFO": "Info", "DONE": "Done"},
 
 def stem(kind, nn_slug, lang):
     return f"{KINDS[kind][0]}-{nn_slug.replace('_', '-')}{LANGS[lang]}"
+
+
+def course_stem(course, lang):
+    return f"Course-{course.replace('_', '-')}{LANGS[lang]}"
 
 
 def convert(md, lang, img_dir_rel):
@@ -188,8 +197,7 @@ def build(make_pdf=True):
     catalogue = {}  # nn_slug -> {lang: {kind: (stem, title)}}
     _refresh_answer_keys()
     _build_solutions()
-    for d in sorted(glob.glob(os.path.join(SRC, "[0-9][0-9]_*"))):
-        nn_slug = os.path.basename(d)
+    for nn_slug, d in all_lesson_dirs(SRC):
         for src in sorted(glob.glob(os.path.join(d, "*.md"))):
             kind, lang, _ = os.path.basename(src).split(".")
             if kind not in KINDS or lang not in LANGS:
@@ -223,27 +231,78 @@ def build(make_pdf=True):
                 f"{first}\n\n{banner}\n{dl}{ak_link}\n---\n{rest}")
             catalogue.setdefault(nn_slug, {}).setdefault(lang, {})[kind] = (name, title_of(md))
     for lang in LANGS:
+        for course, path in course_dirs(SRC):
+            write_course_page(lang, course, path, catalogue)
         write_landing(lang, catalogue)
     return catalogue
+
+
+def _lesson_rows(lang, ids, catalogue, label_of):
+    hdr = ["Lesson" if label_of else "Tutorial", "Student handout", "Worksheet", "Answer key", "Teacher guide"] \
+        if lang == "en" else \
+        ["Leçon" if label_of else "Tutoriel", "Fiche élève", "Feuille d'exercices", "Corrigé", "Guide de l'enseignant"]
+    rows = [f"| {' | '.join(hdr)} |", "|---|---|---|---|---|"]
+    for nn_slug in ids:
+        kinds = catalogue.get(nn_slug, {}).get(lang, {})
+        if not kinds:
+            continue
+        cells = [f"[{KINDS[k][1 if lang == 'en' else 2]}]({kinds[k][0]})" if k in kinds else "—"
+                 for k in ("student", "worksheet", "answer_key", "teacher")]
+        label = label_of(nn_slug, kinds) if label_of else nn_slug.replace('_', ' ', 1).replace('_', ' ')
+        rows.append(f"| {label} | " + " | ".join(cells) + " |")
+    return rows
+
+
+def _course_lesson_label(nn_slug, kinds):
+    """A course lesson row is labelled with its student handout's title."""
+    return kinds.get("student", (None, ""))[1] or nn_slug
+
+
+def write_course_page(lang, course, path, catalogue):
+    """wiki/Course-<course>[_fr].md: the course overview + its lesson table."""
+    for im in glob.glob(os.path.join(path, "*.png")):
+        dst = os.path.join(WIKI, "images", "handouts", course)
+        os.makedirs(dst, exist_ok=True)
+        shutil.copy(im, dst)
+    open(os.path.join(WIKI, course_stem(course, lang) + ".md"), "w", encoding="utf-8", newline="\n").write(
+        course_page_text(lang, course, path, catalogue))
+
+
+def course_page_text(lang, course, path, catalogue):
+    ov = os.path.join(path, f"overview.{lang}.md")
+    meta = course_meta(path)
+    head = open(ov, encoding="utf-8").read() if os.path.exists(ov) else \
+        f"# {meta.get('title', {}).get(lang, course)}\n"
+    body = convert(head, lang, f"images/handouts/{course}")
+    title, _, rest = body.partition("\n")
+    home, home_l, res, res_l = HOME[lang]
+    ids = [lid for lid, _ in course_lesson_dirs(course, path)]
+    rows = _lesson_rows(lang, ids, catalogue, _course_lesson_label)
+    text = f"{title}\n\n*[{home_l}]({home}) | [{res_l}]({res})*\n\n---\n{rest}"
+    if len(rows) > 2:
+        text += "\n## " + ("Published lessons" if lang == "en" else "Leçons publiées") + "\n\n" + "\n".join(rows) + "\n"
+    return text
 
 
 def write_landing(lang, catalogue):
     ov = os.path.join(SRC, f"course_overview.{lang}.md")
     head = open(ov, encoding="utf-8").read() if os.path.exists(ov) else f"# {HOME[lang][3]}\n"
-    hdr = ["Tutorial", "Student handout", "Worksheet", "Answer key", "Teacher guide"] if lang == "en" else \
-          ["Tutoriel", "Fiche élève", "Feuille d'exercices", "Corrigé", "Guide de l'enseignant"]
-    rows = [f"| {' | '.join(hdr)} |", "|---|---|---|---|---|"]
-    for nn_slug in sorted(catalogue):
-        kinds = catalogue[nn_slug].get(lang, {})
-        if not kinds:
-            continue
-        cells = [f"[{KINDS[k][1 if lang == 'en' else 2]}]({kinds[k][0]})" if k in kinds else "—"
-                 for k in ("student", "worksheet", "answer_key", "teacher")]
-        rows.append(f"| {nn_slug.replace('_', ' ', 1).replace('_', ' ')} | " + " | ".join(cells) + " |")
+    course_ids = {lid for course, path in course_dirs(SRC) for lid, _ in course_lesson_dirs(course, path)}
+    rows = _lesson_rows(lang, [i for i in sorted(catalogue) if i not in course_ids], catalogue, None)
     title, _, rest = head.partition("\n")
     home, home_l = HOME[lang][0], HOME[lang][1]
     text = f"{title}\n\n*[{home_l}]({home})*\n\n---\n{rest}\n\n## " + \
            ("All resources" if lang == "en" else "Toutes les ressources") + "\n\n" + "\n".join(rows) + "\n"
+    for course, path in course_dirs(SRC):
+        meta = course_meta(path)
+        name = meta.get("title", {}).get(lang, course)
+        intro = ("A course built on the sample" if lang == "en" else "Un cours construit sur l'exemple")
+        colon = ":" if lang == "en" else "\u00a0:"   # French puts a (no-break) space before a colon
+        text += f"\n## {name}\n\n{intro} `{meta.get('sample', '')}`{colon} [{name}]({course_stem(course, lang)})\n"
+        ids = [lid for lid, _ in course_lesson_dirs(course, path)]
+        crow = _lesson_rows(lang, ids, catalogue, _course_lesson_label)
+        if len(crow) > 2:
+            text += "\n" + "\n".join(crow) + "\n"
     open(os.path.join(WIKI, HOME[lang][2] + ".md"), "w", encoding="utf-8", newline="\n").write(text)
 
 

@@ -44,7 +44,7 @@ conjunto incluido pero silencioso de `maze_2` — realmente conectados:
   y matan al contacto — `monster_all` rebota en los muros en
   cualquiera de las 4 direcciones, `monster_lr`/`monster_ud`
   patrullan un solo eje e invierten al chocar con un muro. Room4
-  también oculta una placa `obj trigger` que, al tocarla, arma una
+  también oculta una placa `obj_trigger` que, al tocarla, arma una
   `obj_bomb` cercana convirtiéndola en `obj_explosion` — su explosión
   de 16 fotogramas destruye cualquier instancia no sólida (incluyendo
   al jugador) dentro de un radio de 64px.
@@ -72,7 +72,7 @@ conjunto incluido pero silencioso de `maze_2` — realmente conectados:
 | `rooms/room3.json` | Laberinto 3 — 105 instancias (+16 diamantes, 4 puertas cerradas con llave, los 3 arquetipos de monstruos, 6 monstruos en total) |
 | `rooms/room4.json` | Laberinto 4 — 95 instancias (+14 diamantes, 1 puerta, 4 `monster_lr`, 2 pares trampa/bomba) |
 | `rooms/room5.json` | Laberinto 5 — 99 instancias (4 bloques empujables, 3 agujeros, 2 objetivos, 2 `monster_lr` — sin diamantes ni puerta) |
-| `objects/*.json` | 17 definiciones de objetos — verificadas contra las copias incrustadas de `project.json` e idénticas (sin obsolescencia). Nota: `objects/obj trigger.json` tiene un espacio literal en el nombre del archivo |
+| `objects/*.json` | 17 definiciones de objetos — verificadas contra las copias incrustadas de `project.json` e idénticas (sin obsolescencia) |
 | `sprites/` | 16 sprites + metadatos (ver Recursos) |
 | `sounds/` | 8 archivos de sonido, todos referenciados por al menos un objeto |
 | `backgrounds/` | 2 fondos (`background_start.png`, el título (la misma pantalla de inicio que maze_2), sobre `background_tiles.png`, el ladrillo en mosaico bajo el título y en todos los niveles) |
@@ -113,7 +113,7 @@ conjunto incluido pero silencioso de `maze_2` — realmente conectados:
 | `monster_all` | Rebota en los muros en cualquiera de las 4 direcciones | create, collision_with_wall_corner |
 | `monster_lr` | Patrulla izquierda-derecha, invierte al contacto con un muro | create, collision_with_wall_corner |
 | `monster_ud` | Patrulla arriba-abajo, invierte al contacto con un muro | create, collision_with_wall_corner |
-| `obj trigger` | Placa oculta; al tocarla reproduce el sonido de explosión, transforma la `obj_bomb` emparejada en `obj_explosion`, se autodestruye | collision_with_obj_person |
+| `obj_trigger` | Placa oculta; al tocarla reproduce el sonido de explosión, transforma la `obj_bomb` emparejada en `obj_explosion`, se autodestruye | collision_with_obj_person |
 | `obj_bomb` | Marcador de posición inerte que representa una bomba armada hasta que un disparador se active | (ninguno) |
 | `obj_explosion` | Explosión de 16 fotogramas; al aparecer destruye instancias no sólidas dentro de 64px, se autodestruye al final de la animación | create, animation_end |
 

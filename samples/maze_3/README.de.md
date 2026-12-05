@@ -44,7 +44,7 @@ mitgeliefertem, aber stummem Satz — tatsächlich verdrahtet: 11
   3–5 und töten bei Kontakt — `monster_all` prallt in beliebiger von 4
   Richtungen von Wänden ab, `monster_lr`/`monster_ud` patrouillieren
   auf einer einzelnen Achse und drehen bei einem Wandtreffer um. Room4
-  versteckt außerdem eine `obj trigger`-Platte, die, einmal berührt,
+  versteckt außerdem eine `obj_trigger`-Platte, die, einmal berührt,
   eine nahe `obj_bomb` in eine `obj_explosion` verwandelt — deren
   16-Frame-Explosion zerstört jede nicht-feste Instanz (einschließlich
   des Spielers) in einem Radius von 64px.
@@ -72,7 +72,7 @@ mitgeliefertem, aber stummem Satz — tatsächlich verdrahtet: 11
 | `rooms/room3.json` | Labyrinth 3 — 105 Instanzen (+16 Diamanten, 4 verschlossene Türen, alle 3 Monster-Archetypen, 6 Monster insgesamt) |
 | `rooms/room4.json` | Labyrinth 4 — 95 Instanzen (+14 Diamanten, 1 Tür, 4 `monster_lr`, 2 Trigger-/Bomben-Paare) |
 | `rooms/room5.json` | Labyrinth 5 — 99 Instanzen (4 schiebbare Kisten, 3 Löcher, 2 Ziele, 2 `monster_lr` — keine Diamanten oder Tür) |
-| `objects/*.json` | 17 Objektdefinitionen — gegen die eingebetteten Kopien in `project.json` geprüft und identisch (keine Veralterung). Hinweis: `objects/obj trigger.json` hat ein Leerzeichen im Dateinamen |
+| `objects/*.json` | 17 Objektdefinitionen — gegen die eingebetteten Kopien in `project.json` geprüft und identisch (keine Veralterung) |
 | `sprites/` | 16 Sprites + Metadaten (siehe Assets) |
 | `sounds/` | 8 Sounddateien, alle von mindestens einem Objekt referenziert |
 | `backgrounds/` | 2 Hintergründe (`background_start.png`, der Titel (derselbe Startbildschirm wie in maze_2), über `background_tiles.png`, der Ziegelkachel unter dem Titel und in allen Levels) |
@@ -113,7 +113,7 @@ mitgeliefertem, aber stummem Satz — tatsächlich verdrahtet: 11
 | `monster_all` | Prallt in beliebiger von 4 Richtungen von Wänden ab | create, collision_with_wall_corner |
 | `monster_lr` | Patrouilliert links-rechts, dreht bei Wandkontakt um | create, collision_with_wall_corner |
 | `monster_ud` | Patrouilliert hoch-runter, dreht bei Wandkontakt um | create, collision_with_wall_corner |
-| `obj trigger` | Versteckte Platte; spielt bei Berührung den Explosionssound, verwandelt die gepaarte `obj_bomb` in `obj_explosion`, zerstört sich selbst | collision_with_obj_person |
+| `obj_trigger` | Versteckte Platte; spielt bei Berührung den Explosionssound, verwandelt die gepaarte `obj_bomb` in `obj_explosion`, zerstört sich selbst | collision_with_obj_person |
 | `obj_bomb` | Inerter Platzhalter, der eine scharfe Bombe darstellt, bis ein Trigger auslöst | (keine) |
 | `obj_explosion` | 16-Frame-Explosion; zerstört beim Erscheinen nicht-feste Instanzen innerhalb von 64px, zerstört sich selbst am Ende der Animation | create, animation_end |
 

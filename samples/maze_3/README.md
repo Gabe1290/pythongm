@@ -38,7 +38,7 @@ set — genuinely wired up: 11 `play_sound`/`play_music` call sites across
 - **Hazards:** three monster archetypes patrol rooms 3–5 and kill on
   contact — `monster_all` bounces off walls in any of 4 directions,
   `monster_lr`/`monster_ud` patrol a single axis and reverse on a wall hit.
-  Room4 also hides an `obj trigger` plate that, once touched, arms a nearby
+  Room4 also hides an `obj_trigger` plate that, once touched, arms a nearby
   `obj_bomb` into an `obj_explosion` — its 16-frame blast destroys any
   non-solid instance (including the player) within a 64px radius.
 - **Lose condition:** touching a monster costs a life (`sound_dead` +
@@ -62,7 +62,7 @@ set — genuinely wired up: 11 `play_sound`/`play_music` call sites across
 | `rooms/room3.json` | Maze 3 — 105 instances (+16 diamonds, 4 locked doors, all 3 monster archetypes, 6 monsters total) |
 | `rooms/room4.json` | Maze 4 — 95 instances (+14 diamonds, 1 door, 4 `monster_lr`, 2 trigger/bomb trap pairs) |
 | `rooms/room5.json` | Maze 5 — 99 instances (4 pushable blocks, 3 holes, 2 goals, 2 `monster_lr` — no diamonds or door) |
-| `objects/*.json` | 17 object definitions — checked against `project.json`'s embedded copies and identical (no staleness). Note: `objects/obj trigger.json` has a literal space in its filename |
+| `objects/*.json` | 17 object definitions — checked against `project.json`'s embedded copies and identical (no staleness) |
 | `sprites/` | 16 sprites + metadata (see Assets) |
 | `sounds/` | 8 sound files, all referenced from at least one object |
 | `backgrounds/` | 2 backgrounds (`background_start.png`, the title (the same start screen as maze_2), over `background_tiles.png`, the brick tile under the title and every level) |
@@ -103,7 +103,7 @@ set — genuinely wired up: 11 `play_sound`/`play_music` call sites across
 | `monster_all` | Bounces off walls in any of 4 directions | create, collision_with_wall_corner |
 | `monster_lr` | Patrols left-right, reverses on wall contact | create, collision_with_wall_corner |
 | `monster_ud` | Patrols up-down, reverses on wall contact | create, collision_with_wall_corner |
-| `obj trigger` | Hidden plate; on touch plays the explosion sound, morphs the paired `obj_bomb` into `obj_explosion`, self-destroys | collision_with_obj_person |
+| `obj_trigger` | Hidden plate; on touch plays the explosion sound, morphs the paired `obj_bomb` into `obj_explosion`, self-destroys | collision_with_obj_person |
 | `obj_bomb` | Inert placeholder standing in for an armed bomb until a trigger fires | (none) |
 | `obj_explosion` | 16-frame blast; on spawn destroys non-solid instances within 64px, self-destroys at animation end | create, animation_end |
 

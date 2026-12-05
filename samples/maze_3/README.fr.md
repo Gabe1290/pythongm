@@ -41,7 +41,7 @@ mais muet de `maze_2` — réellement utilisés : 11 appels à `play_sound` /
 - **Dangers :** trois types de monstres patrouillent dans les salles 3 à 5 et
   tuent au contact — `monster_all` rebondit sur les murs dans les 4 directions,
   `monster_lr` et `monster_ud` patrouillent sur un seul axe et font demi-tour
-  contre un mur. La salle 4 cache aussi une plaque `obj trigger` qui, une fois
+  contre un mur. La salle 4 cache aussi une plaque `obj_trigger` qui, une fois
   touchée, transforme une `obj_bomb` voisine en `obj_explosion` : son explosion
   de 16 images détruit toute instance non solide (y compris le joueur) dans un
   rayon de 64 px.
@@ -68,7 +68,7 @@ mais muet de `maze_2` — réellement utilisés : 11 appels à `play_sound` /
 | `rooms/room3.json` | Labyrinthe 3 — 105 instances (+16 diamants, 4 portes verrouillées, les 3 types de monstres, 6 monstres au total) |
 | `rooms/room4.json` | Labyrinthe 4 — 95 instances (+14 diamants, 1 porte, 4 `monster_lr`, 2 paires plaque/bombe) |
 | `rooms/room5.json` | Labyrinthe 5 — 99 instances (4 caisses poussables, 3 trous, 2 arrivées, 2 `monster_lr` — ni diamants ni porte) |
-| `objects/*.json` | 17 définitions d'objets — comparées aux copies intégrées dans `project.json` et identiques (aucun décalage). À noter : le nom de fichier `objects/obj trigger.json` contient une espace |
+| `objects/*.json` | 17 définitions d'objets — comparées aux copies intégrées dans `project.json` et identiques (aucun décalage) |
 | `sprites/` | 16 sprites et leurs métadonnées (voir « Ressources ») |
 | `sounds/` | 8 fichiers sonores, tous référencés par au moins un objet |
 | `backgrounds/` | 2 arrière-plans (`background_start.png`, le titre (le même écran de départ que maze_2), sur `background_tiles.png`, la brique en mosaïque sous le titre et dans tous les niveaux) |
@@ -109,7 +109,7 @@ mais muet de `maze_2` — réellement utilisés : 11 appels à `play_sound` /
 | `monster_all` | Rebondit sur les murs dans les 4 directions | `create`, `collision_with_wall_corner` |
 | `monster_lr` | Patrouille de gauche à droite, fait demi-tour au contact d'un mur | `create`, `collision_with_wall_corner` |
 | `monster_ud` | Patrouille de haut en bas, fait demi-tour au contact d'un mur | `create`, `collision_with_wall_corner` |
-| `obj trigger` | Plaque cachée ; au contact, joue le son d'explosion, transforme l'`obj_bomb` associée en `obj_explosion` et se détruit | `collision_with_obj_person` |
+| `obj_trigger` | Plaque cachée ; au contact, joue le son d'explosion, transforme l'`obj_bomb` associée en `obj_explosion` et se détruit | `collision_with_obj_person` |
 | `obj_bomb` | Objet inerte qui tient lieu de bombe armée jusqu'au déclenchement | (aucun) |
 | `obj_explosion` | Explosion de 16 images ; à l'apparition, détruit les instances non solides dans un rayon de 64 px, puis se détruit en fin d'animation | `create`, `animation_end` |
 

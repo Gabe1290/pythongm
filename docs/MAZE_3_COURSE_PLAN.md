@@ -170,7 +170,7 @@ in-app page-count check).
 ## Units (one commit + push each)
 
 - [x] U0 — this plan committed (`0d685bc9`).
-- [ ] U1 — course infrastructure: `docs/handouts/maze_3_course/`, builder +
+- [x] U1 — course infrastructure: `docs/handouts/maze_3_course/`, builder +
       tests for sample-based courses, empty landing entry. (+ open question 1
       if accepted.)
 - [ ] U2 — screenshot generator (game frames per level, event-panel images

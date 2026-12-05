@@ -18,9 +18,12 @@ also calls it automatically before building the wiki pages, so a plain
 
 Usage:  python scripts/extract_worksheet_answer_keys.py
 """
-import glob
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from handout_dirs import all_lesson_dirs  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "docs", "handouts")
@@ -92,7 +95,7 @@ def build_answer_key_md(nn_dir, lang):
 
 def build(write=True):
     written = []
-    for d in sorted(glob.glob(os.path.join(SRC, "[0-9][0-9]_*"))):
+    for _id, d in all_lesson_dirs(SRC):   # tutorials and course lessons
         for lang in ("en", "fr"):
             md = build_answer_key_md(d, lang)
             if md is None:

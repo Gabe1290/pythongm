@@ -514,7 +514,7 @@
       "visible": true
     },
     {
-      "object_name": "obj trigger",
+      "object_name": "obj_trigger",
       "x": 416,
       "y": 416,
       "rotation": 0,
@@ -856,7 +856,7 @@
       "visible": true
     },
     {
-      "object_name": "obj trigger",
+      "object_name": "obj_trigger",
       "x": 96,
       "y": 416,
       "rotation": 0,

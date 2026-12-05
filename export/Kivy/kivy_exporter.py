@@ -6576,9 +6576,9 @@ game development environment for Python.
     def _get_object_class_name(self, obj_name: str) -> str:
         """Convert object name to a valid PascalCase class identifier.
 
-        Sanitizes first: maze_3 ships an object named "obj trigger" (space,
-        from the GMK import) which used to emit `class Obj trigger` — a
-        SyntaxError that made the whole maze_3 Kivy export unimportable.
+        Sanitizes first: a GMK import can name an object "obj trigger" (maze_3
+        did until 2026-12-05), which used to emit `class Obj trigger` — a
+        SyntaxError that made the whole Kivy export unimportable.
         """
         cls = ''.join(
             word.capitalize()

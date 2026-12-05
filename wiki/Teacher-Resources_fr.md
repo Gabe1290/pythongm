@@ -58,3 +58,7 @@ Chaque guide se termine par une grille à quatre niveaux pour le projet terminé
 | 14 raycast hud minimap | [Fiche élève](Student-Handout-14-raycast-hud-minimap_fr) | [Feuille d'exercices](Worksheet-14-raycast-hud-minimap_fr) | [Corrigé](Answer-Key-14-raycast-hud-minimap_fr) | [Guide de l'enseignant](Teacher-Guide-14-raycast-hud-minimap_fr) |
 | 15 fruit fusion | [Fiche élève](Student-Handout-15-fruit-fusion_fr) | [Feuille d'exercices](Worksheet-15-fruit-fusion_fr) | [Corrigé](Answer-Key-15-fruit-fusion_fr) | [Guide de l'enseignant](Teacher-Guide-15-fruit-fusion_fr) |
 | 16 fruit basket | [Fiche élève](Student-Handout-16-fruit-basket_fr) | [Feuille d'exercices](Worksheet-16-fruit-basket_fr) | [Corrigé](Answer-Key-16-fruit-basket_fr) | [Guide de l'enseignant](Teacher-Guide-16-fruit-basket_fr) |
+
+## Labyrinthe 3, niveau par niveau
+
+Un cours construit sur l'exemple `maze_3` : [Labyrinthe 3, niveau par niveau](Course-maze-3_fr)

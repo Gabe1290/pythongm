@@ -47,7 +47,7 @@ di chiamata `play_sound`/`play_music` su `sound_background` (musica),
   uccidono al contatto — `monster_all` rimbalza sui muri in una
   qualsiasi delle 4 direzioni, `monster_lr`/`monster_ud` pattugliano
   un singolo asse e invertono al colpo con un muro. Room4 nasconde
-  anche una piastra `obj trigger` che, una volta toccata, arma una
+  anche una piastra `obj_trigger` che, una volta toccata, arma una
   vicina `obj_bomb` trasformandola in `obj_explosion` — la sua
   esplosione di 16 frame distrugge ogni istanza non solida (incluso il
   giocatore) entro un raggio di 64px.
@@ -75,7 +75,7 @@ di chiamata `play_sound`/`play_music` su `sound_background` (musica),
 | `rooms/room3.json` | Labirinto 3 — 105 istanze (+16 diamanti, 4 porte chiuse a chiave, tutti e 3 gli archetipi di mostri, 6 mostri in totale) |
 | `rooms/room4.json` | Labirinto 4 — 95 istanze (+14 diamanti, 1 porta, 4 `monster_lr`, 2 coppie trigger/bomba) |
 | `rooms/room5.json` | Labirinto 5 — 99 istanze (4 blocchi spingibili, 3 buchi, 2 obiettivi, 2 `monster_lr` — nessun diamante o porta) |
-| `objects/*.json` | 17 definizioni di oggetti — verificate rispetto alle copie incorporate di `project.json` e identiche (nessuna obsolescenza). Nota: `objects/obj trigger.json` ha uno spazio letterale nel nome del file |
+| `objects/*.json` | 17 definizioni di oggetti — verificate rispetto alle copie incorporate di `project.json` e identiche (nessuna obsolescenza) |
 | `sprites/` | 16 sprite + metadati (vedi Risorse) |
 | `sounds/` | 8 file audio, tutti referenziati da almeno un oggetto |
 | `backgrounds/` | 2 sfondi (`background_start.png`, il titolo (la stessa schermata iniziale di maze_2), sopra `background_tiles.png`, il mattone ripetuto sotto il titolo e in tutti i livelli) |
@@ -116,7 +116,7 @@ di chiamata `play_sound`/`play_music` su `sound_background` (musica),
 | `monster_all` | Rimbalza sui muri in una qualsiasi delle 4 direzioni | create, collision_with_wall_corner |
 | `monster_lr` | Pattuglia sinistra-destra, inverte al contatto con un muro | create, collision_with_wall_corner |
 | `monster_ud` | Pattuglia su-giù, inverte al contatto con un muro | create, collision_with_wall_corner |
-| `obj trigger` | Piastra nascosta; al tocco riproduce il suono di esplosione, trasforma la `obj_bomb` accoppiata in `obj_explosion`, si autodistrugge | collision_with_obj_person |
+| `obj_trigger` | Piastra nascosta; al tocco riproduce il suono di esplosione, trasforma la `obj_bomb` accoppiata in `obj_explosion`, si autodistrugge | collision_with_obj_person |
 | `obj_bomb` | Segnaposto inerte che rappresenta una bomba armata fino a quando un trigger si attiva | (nessuno) |
 | `obj_explosion` | Esplosione di 16 frame; alla comparsa distrugge le istanze non solide entro 64px, si autodistrugge alla fine dell'animazione | create, animation_end |
 

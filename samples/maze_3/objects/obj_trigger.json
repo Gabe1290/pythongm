@@ -1,5 +1,5 @@
 {
-  "name": "obj trigger",
+  "name": "obj_trigger",
   "asset_type": "object",
   "sprite": "sprite_trigger",
   "visible": true,

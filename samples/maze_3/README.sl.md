@@ -42,7 +42,7 @@ klica `play_sound`/`play_music` prek `sound_background` (glasba),
 - **Nevarnosti:** trije arhetipi pošasti patruljirajo sobe 3–5 in
   ubijejo ob stiku — `monster_all` odbija od zidov v katero koli od 4
   smeri, `monster_lr`/`monster_ud` patruljirata eno os in se obrneta
-  ob udarcu v zid. Room4 skriva tudi ploščo `obj trigger`, ki ob
+  ob udarcu v zid. Room4 skriva tudi ploščo `obj_trigger`, ki ob
   dotiku sproži bližnji `obj_bomb` v `obj_explosion` — njegov
   16-sličični izbruh uniči vsako netrdno instanco (vključno z
   igralcem) v radiju 64px.
@@ -69,7 +69,7 @@ klica `play_sound`/`play_music` prek `sound_background` (glasba),
 | `rooms/room3.json` | Labirint 3 — 105 instanc (+16 diamantov, 4 zaklenjena vrata, vsi 3 arhetipi pošasti, skupno 6 pošasti) |
 | `rooms/room4.json` | Labirint 4 — 95 instanc (+14 diamantov, 1 vrata, 4 `monster_lr`, 2 para ploščic/bomb pasti) |
 | `rooms/room5.json` | Labirint 5 — 99 instanc (4 premakljivi bloki, 3 luknje, 2 cilja, 2 `monster_lr` — brez diamantov ali vrat) |
-| `objects/*.json` | 17 definicij objektov — preverjene glede na vgrajene kopije v `project.json` in identične (brez zastarelosti). Opomba: `objects/obj trigger.json` ima v imenu datoteke dobeseden presledek |
+| `objects/*.json` | 17 definicij objektov — preverjene glede na vgrajene kopije v `project.json` in identične (brez zastarelosti) |
 | `sprites/` | 16 sprite-ov + metapodatki (glejte Vire) |
 | `sounds/` | 8 zvočnih datotek, vse referencirane iz vsaj enega objekta |
 | `backgrounds/` | 2 ozadji (`background_start.png`, naslov (isti začetni zaslon kot v maze_2), nad `background_tiles.png`, opečno ploščico pod naslovom in na vseh stopnjah) |
@@ -110,7 +110,7 @@ klica `play_sound`/`play_music` prek `sound_background` (glasba),
 | `monster_all` | Odbija od zidov v katero koli od 4 smeri | create, collision_with_wall_corner |
 | `monster_lr` | Patruljira levo-desno, obrne se ob stiku z zidom | create, collision_with_wall_corner |
 | `monster_ud` | Patruljira gor-dol, obrne se ob stiku z zidom | create, collision_with_wall_corner |
-| `obj trigger` | Skrita ploščica; ob dotiku predvaja zvok eksplozije, spremeni parni `obj_bomb` v `obj_explosion`, se sama uniči | collision_with_obj_person |
+| `obj_trigger` | Skrita ploščica; ob dotiku predvaja zvok eksplozije, spremeni parni `obj_bomb` v `obj_explosion`, se sama uniči | collision_with_obj_person |
 | `obj_bomb` | Neaktiven ograjnik za oboroženo bombo, dokler se ne sproži sprožilec | (nič) |
 | `obj_explosion` | 16-sličični izbruh; ob pojavitvi uniči netrdne instance v radiju 64px, se sam uniči ob koncu animacije | create, animation_end |
 

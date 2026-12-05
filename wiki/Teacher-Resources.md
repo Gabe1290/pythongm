@@ -58,3 +58,7 @@ Each teacher guide ends with a four-level rubric for the finished project and an
 | 14 raycast hud minimap | [Student handout](Student-Handout-14-raycast-hud-minimap) | [Worksheet](Worksheet-14-raycast-hud-minimap) | [Answer key](Answer-Key-14-raycast-hud-minimap) | [Teacher guide](Teacher-Guide-14-raycast-hud-minimap) |
 | 15 fruit fusion | [Student handout](Student-Handout-15-fruit-fusion) | [Worksheet](Worksheet-15-fruit-fusion) | [Answer key](Answer-Key-15-fruit-fusion) | [Teacher guide](Teacher-Guide-15-fruit-fusion) |
 | 16 fruit basket | [Student handout](Student-Handout-16-fruit-basket) | [Worksheet](Worksheet-16-fruit-basket) | [Answer key](Answer-Key-16-fruit-basket) | [Teacher guide](Teacher-Guide-16-fruit-basket) |
+
+## Maze 3, level by level
+
+A course built on the sample `maze_3`: [Maze 3, level by level](Course-maze-3)

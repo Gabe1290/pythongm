@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Teacher resources can now hold courses built on a sample** (`docs/handouts/courses/<course>/`):
+  lessons get the same student handout, worksheet, answer key and teacher guide in EN/FR, a course
+  page on the wiki and a section on the Teacher Resources page. First course: *Maze 3, level by
+  level* (overview only; lessons follow, see `docs/MAZE_3_COURSE_PLAN.md`).
+
 - **Room editor: hover over an instance to see its object's name.** Where several instances are
   stacked at that spot, the tooltip lists them all, topmost first.
 
@@ -67,6 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   action started emptying the health bar; the HTML5 export also read it as 0.
 
 ### Changed
+- **maze_3's `obj trigger` is now `obj_trigger`** (no space in an object name students copy into
+  actions); guides updated.
 - **maze_3 and maze_4 look like maze_2:** maze_2's start screen (the "Maze Game / PyGameMaker"
   title over tiled bricks, centred in maze_4's larger rooms) and its brick tile under every level.
   Their `background_main` is removed. Their start logic is unchanged (maze_4's old title also
