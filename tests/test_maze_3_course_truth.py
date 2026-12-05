@@ -220,3 +220,98 @@ def test_l1_modify_move_hide_and_swap_the_layers(tmp_path):
     swapped = _start_frame(_edit_start_layers(tmp_path / "c", swap))
     bricks_only = _start_frame(_edit_start_layers(tmp_path / "d", lambda l: l[1].update(visible=False)))
     assert pygame.image.tostring(swapped, "RGB") == pygame.image.tostring(bricks_only, "RGB")
+
+
+# ------------------------------------------------------------------ lesson 2: grid, walls, parents
+
+from _maze3 import copy_sample, pos  # noqa: E402
+
+CAT = pos("obj_person")
+
+
+def test_l2_the_cats_events():
+    ev = objects()["obj_person"]["events"]
+    for key, direction in (("left", "left"), ("right", "right"), ("up", "up"), ("down", "down"), ("nokey", "stop")):
+        acts = ev["keyboard"][key]["actions"]
+        assert acts[0] == {"action": "test_alignment", "parameters": {"hsnap": "32", "vsnap": "32"}}
+        assert acts[1]["action"] == "start_moving_direction"
+        assert acts[1]["parameters"]["directions"] == direction
+        if direction != "stop":
+            assert acts[1]["parameters"]["speed"] == "4"
+    assert [a["action"] for a in ev["collision_with_wall_corner"]["actions"]] == \
+        ["start_moving_direction", "snap_to_grid"]
+    assert "collision_with_wall_horizontal" not in ev and "collision_with_wall_vertical" not in ev
+
+
+def test_l2_the_cat_starts_bottom_left_with_walls_left_and_above():
+    assert play(room="room1", frames=5, watch=CAT)[-1] == (32, 416)
+    assert play(room="room1", frames=40, keys={10: pygame.K_LEFT}, hold=20, watch=CAT)[-1] == (32, 416)
+    assert play(room="room1", frames=40, keys={10: pygame.K_UP}, hold=20, watch=CAT)[-1] == (32, 416)
+
+
+def test_l2_a_short_tap_moves_exactly_one_cell():
+    log = play(room="room1", frames=40, keys={10: pygame.K_RIGHT}, hold=3, watch=CAT)
+    assert log[-1] == (64, 416)
+    steps = [x for x, _ in [p for p in log if p] if 32 < x < 64]
+    assert steps == sorted(steps) and all(b - a == 4 for a, b in zip(steps, steps[1:]))   # 4 pixels a step
+
+
+def test_l2_turning_waits_for_the_next_cell():
+    log = play(room="room1", frames=80, keys={10: pygame.K_RIGHT, 40: pygame.K_UP}, hold=30, watch=CAT)
+    assert log[38] == (144, 416)          # Up pressed between two cells...
+    assert log[41] == (156, 416)          # ...the cat keeps going right...
+    assert log[50] == (160, 384)          # ...and turns up at x 160, the next cell
+    assert all(p[0] == 160 for p in log[45:])
+
+
+def test_l2_without_its_parent_a_horizontal_wall_stops_nothing(tmp_path):
+    def no_parent(objs):
+        objs["wall_horizontal"]["parent"] = ""
+        return ["wall_horizontal"]
+    project = copy_sample(tmp_path, no_parent)
+    log = play(room="room1", frames=60, keys={10: pygame.K_UP}, hold=40, watch=CAT, project=project)
+    assert log[-1][1] < 416               # walked up through the wall above the start
+
+
+def _right_speed(tmp_path, speed):
+    def edit(objs):
+        objs["obj_person"]["events"]["keyboard"]["right"]["actions"][1]["parameters"]["speed"] = speed
+        return ["obj_person"]
+    return copy_sample(tmp_path, edit)
+
+
+def test_l2_modify_speed_8_still_stops_on_a_cell(tmp_path):
+    log = play(room="room1", frames=60, keys={10: pygame.K_RIGHT}, hold=3, watch=CAT,
+               project=_right_speed(tmp_path, "8"))
+    assert log[-1] == (64, 416)
+
+
+def test_l2_modify_speed_5_glides_five_cells(tmp_path):
+    log = play(room="room1", frames=90, keys={10: pygame.K_RIGHT}, hold=3, watch=CAT,
+               project=_right_speed(tmp_path, "5"))
+    assert log[-1] == (192, 416)          # 160 pixels: the first multiple of both 5 and 32
+
+
+def test_l2_challenge_a_sweet_with_the_parent_wall_corner(tmp_path):
+    """Answer key, lesson 2 *Invent*: the sweets are still eaten (not solid, and
+    their own collision event destroys them), but the cat's wall event now runs
+    at each one: it stops for one step there, then the held key moves it on."""
+    from _maze3 import put
+
+    def walk(project):
+        return play(room="room1", frames=60, at={3: put("obj_person", 224, 96)}, keys={10: pygame.K_LEFT},
+                    hold=40, watch=lambda r: (CAT(r), count(r, "obj_diamond"), r.score), project=project)
+
+    def diamond_child(objs):
+        objs["obj_diamond"]["parent"] = "wall_corner"
+        return ["obj_diamond"]
+    normal, child = walk(SAMPLE), walk(copy_sample(tmp_path, diamond_child))
+    assert normal[-1] == child[-1] == ((160, 96), 2, 10)       # both sweets eaten, same place
+    stops = lambda log: sum(1 for a, b in zip(log, log[1:]) if a[0] == b[0] and b[0][0] > 160)
+    assert stops(child[10:]) > stops(normal[10:])               # one-step pauses at the sweets
+
+
+def test_l2_speed_16_stays_on_the_grid(tmp_path):
+    log = play(room="room1", frames=40, keys={10: pygame.K_RIGHT}, hold=1, watch=CAT,
+               project=_right_speed(tmp_path, "16"))
+    assert log[-1] == (64, 416)           # 2 steps per square, still stops on one

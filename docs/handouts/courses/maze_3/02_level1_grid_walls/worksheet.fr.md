@@ -1,0 +1,56 @@
+# Labyrinthe 3 — Leçon 2 : Se déplacer sur une grille, murs et parents — Feuille d'exercices
+
+Nom : ______________________________   Date : ______________
+
+Fais cette feuille avec Labyrinthe — Niveau 3 ouvert devant toi.
+
+## Partie A : Les mots
+
+Relie chaque mot à ce qu'il veut dire. Écris la lettre à côté du numéro.
+
+1. Touche maintenue ____
+2. Action question ____
+3. Parent ____
+4. Solide ____
+
+- **A.** Un objet dont les événements fonctionnent aussi pour ses enfants
+- **B.** Qu'on ne peut pas traverser quand un autre objet le touche
+- **C.** Décide si l'action suivante s'exécute
+- **D.** Un événement qui s'exécute à chaque étape tant que la touche est enfoncée
+
+## Partie B : Quel événement ?
+
+Écris l'objet et l'événement qui fait chaque chose.
+
+1. Fait partir le chat vers la gauche : ______________________
+2. Arrête le chat quand tu lâches toutes les touches : ______________________
+3. Arrête le chat devant un mur horizontal : ______________________
+4. Remet le chat exactement sur sa case après qu'il a touché un mur : ______________________
+
+## Partie C : Réfléchis
+
+1. Le chat avance à la vitesse 4 et une case mesure 32 pixels. Tu passes la vitesse à 16. Combien d'étapes faut-il pour traverser une case, et le chat s'arrête-t-il toujours sur les cases ? Pourquoi ?
+
+[[notes:3]]
+
+2. À la vitesse 5, un appui sur Droite fait avancer le chat de cinq cases. Explique pourquoi.
+
+[[notes:3]]
+
+3. Tu ajoutes une nouvelle sorte de mur, `wall_stone`, et le chat le traverse. Donne deux choses que tu vérifierais.
+
+[[notes:3]]
+
+## Partie D : Essaie
+
+- [ ] Je trouve *Tester l'alignement sur la grille* dans les quatre flèches et dans **<Aucune touche>**
+- [ ] J'ai tourné à la première ouverture du couloir du bas et vu le chat attendre la case
+- [ ] J'ai essayé les vitesses 8 et 5 et vu la différence
+- [ ] J'ai enlevé le parent de `wall_horizontal` et traversé un mur
+- [ ] J'ai tout remis comme avant
+
+## Partie E : Bilan
+
+1. Ce qu'un objet parent m'évite de faire : ______________________________________
+2. Un bug que j'ai provoqué exprès, et comment je l'ai corrigé : ______________________________________
+3. Un autre jeu où une grille serait utile : ______________________________________

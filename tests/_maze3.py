@@ -129,3 +129,11 @@ def copy_sample(dest, edit=None):
                 json.dumps(project["assets"]["objects"][name], indent=2), encoding="utf-8")
         (dest / "project.json").write_text(json.dumps(project, indent=2), encoding="utf-8")
     return dest
+
+
+def pos(name):
+    """A watch: (x, y) of the first ``name`` instance, or None while there is none."""
+    def watch(runner):
+        found = instances(runner, name)
+        return (found[0].x, found[0].y) if found else None
+    return watch
