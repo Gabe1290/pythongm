@@ -180,7 +180,7 @@ in-app page-count check).
       generator needs (`fonts-dejavu-extra`); run the PDF generator on the
       course's `.md` files on a machine that has them, then rebuild.
 - [x] U4 — lesson 2 (level 1a): grid, walls, parents (+ ODT; PDFs pending as U3).
-- [ ] U5 — lesson 3 (level 1b).
+- [x] U5 — lesson 3 (level 1b): score, goal, controller (+ ODT; PDFs pending as U3).
 - [ ] U6 — lesson 4 (level 2).
 - [ ] U7 — lesson 5 (level 3).
 - [ ] U8 — lesson 6 (level 4).

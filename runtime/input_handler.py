@@ -463,6 +463,19 @@ class InputMixin:
         # Get objects data for solid checks
         objects_data = self._objects_data
 
+        # Restart Game wins over every other room change queued in the same
+        # frame (GameMaker: game_restart takes precedence). Without this, the
+        # per-instance order below decided: maze_3's R key on the last life
+        # queued Restart Game (No More Lives) and Restart Room on the SAME
+        # object, Restart Room was checked first, and the game went on in the
+        # same level with 0 lives.
+        if any(inst.restart_game_flag for inst in self.current_room.instances):
+            for inst in self.current_room.instances:
+                inst.restart_game_flag = False
+            logger.debug("🔄 Restarting game...")
+            self.restart_game()
+            return
+
         # Combined pass: check room transition flags AND apply physics
         # If any transition flag is set, we return immediately (physics is skipped for that frame)
         for instance in self.current_room.instances:

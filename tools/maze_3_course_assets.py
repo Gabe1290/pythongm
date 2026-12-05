@@ -79,8 +79,10 @@ def game_frame(out_png, room, frames, setup=None):
     frame ``frames`` frames after entering."""
     os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
     os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+    import random
     import pygame
     from runtime.game_runner import GameRunner
+    random.seed(3)          # monsters start in random directions: same picture every run
     runner = GameRunner(str(SAMPLE / "project.json"))
     runner.language = "en"
     for name in ("show_message_dialog", "show_highscore_dialog", "process_pending_messages"):
@@ -136,14 +138,22 @@ def event_images(jobs):
         tree.expandAll()
         for col in range(tree.columnCount()):
             tree.resizeColumnToContents(col)
-        width = max(520, sum(tree.columnWidth(c) for c in range(tree.columnCount())) + 40)
-        rows, it = 0, tree.topLevelItem(0)
-        while it is not None:
-            rows += 1
-            it = tree.itemBelow(it)
-        row_h = tree.sizeHintForRow(0) if tree.topLevelItemCount() else 20
-        tree.setFixedSize(width, rows * row_h + tree.header().height() + 8)
+        from PySide6.QtCore import Qt
+        tree.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        tree.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        widths = [max(tree.sizeHintForColumn(c), tree.header().sectionSizeHint(c)) + 24
+                  for c in range(tree.columnCount())]
+        for c, w in enumerate(widths):
+            tree.setColumnWidth(c, w)
+        width = max(520, sum(widths) + 8)
+        tree.setFixedSize(width, 2000)          # tall enough to lay every row out
         tree.show()
+        app.processEvents()
+        last, it = None, tree.topLevelItem(0)
+        while it is not None:                   # the last visible row
+            last, it = it, tree.itemBelow(it)
+        bottom = tree.visualItemRect(last).bottom() if last else 0
+        tree.setFixedSize(width, bottom + tree.header().height() + 10)
         app.processEvents()
         tree.grab().save(str(out))
         tree.hide()

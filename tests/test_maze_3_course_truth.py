@@ -315,3 +315,153 @@ def test_l2_speed_16_stays_on_the_grid(tmp_path):
     log = play(room="room1", frames=40, keys={10: pygame.K_RIGHT}, hold=1, watch=CAT,
                project=_right_speed(tmp_path, "16"))
     assert log[-1] == (64, 416)           # 2 steps per square, still stops on one
+
+
+# ------------------------------------------------------------------ lesson 3: score, goal, controller
+
+from _maze3 import put  # noqa: E402
+
+
+def test_l3_the_sweet_scores_in_its_destroy_event():
+    ev = objects()["obj_diamond"]["events"]
+    assert [a["action"] for a in ev["collision_with_obj_person"]["actions"]] == ["destroy_instance"]
+    assert ev["destroy"]["actions"][0] == {"action": "set_score", "parameters": {"value": "5", "relative": True}}
+    assert ev["destroy"]["actions"][1]["action"] == "play_sound"
+
+
+def test_l3_eating_two_sweets_scores_10():
+    log = play(room="room1", frames=60, at={3: put("obj_person", 224, 96)}, keys={10: pygame.K_LEFT}, hold=40,
+               watch=lambda r: (count(r, "obj_diamond"), r.score))
+    assert log[5] == (4, 0) and log[-1] == (2, 10)
+
+
+def test_l3_a_sweet_destroyed_by_a_blast_also_scores():
+    """Why the score is in the Destroy event: whatever removes a sweet scores it
+    (level 4's explosion destroys four sweets: +20)."""
+    log = play(room="room4", frames=30, at={3: put_on("obj_person", "obj_trigger")},
+               watch=lambda r: (count(r, "obj_diamond"), r.score))
+    assert log[2] == (14, 0) and log[-1] == (10, 20)
+
+
+def test_l3_the_goal_in_level_1_goes_to_level_2():
+    log = play(room="room1", frames=40, at={3: put("obj_person", 32, 64)}, keys={10: pygame.K_UP}, hold=10,
+               watch=lambda r: r.current_room.name)
+    assert log[5] == "room1" and log[-1] == "room2"
+
+
+def test_l3_the_goal_in_the_last_level_congratulates_scores_and_restarts():
+    seen = {}
+
+    def note(r):
+        seen.setdefault("dialogs", r.shown_dialogs)
+    log = play(room="room5", frames=30, at={4: note, 6: put_on("obj_person", "obj_goal")},
+               watch=lambda r: (r.current_room.name, r.score))
+    kinds = [k for k, _ in seen["dialogs"]]
+    assert kinds == ["message", "highscore"]
+    assert "CONGRATULATIONS" in str(seen["dialogs"][0][1])
+    assert log[-1] == ("room_start", 0)            # restarted: the start room set the score back to 0
+    assert max(score for _, score in log) == 100   # +100 before the restart
+
+
+def test_l3_the_controllers_events():
+    ev = objects()["controller_main"]["events"]
+    draw = [(a["action"], a["parameters"]) for a in ev["draw"]["actions"]]
+    assert [a for a, _ in draw] == ["set_draw_font", "set_draw_color", "draw_score", "draw_text", "draw_lives"]
+    assert draw[2][1]["x"] == "8" and draw[2][1]["y"] == "488"
+    assert draw[4][1]["sprite"] == "sprite_person" and draw[4][1]["scale"] == "0.7"
+    assert [a["action"] for a in ev["no_more_lives"]["actions"]] == ["show_highscore", "restart_game"]
+    assert [a["action"] for a in ev["keyboard"]["r"]["actions"]] == ["play_sound", "set_lives", "restart_room"]
+    assert objects()["controller_main"].get("visible") is True and not objects()["controller_main"].get("sprite")
+
+
+def test_l3_losing_the_last_life_shows_the_scores_and_restarts():
+    seen = {}
+
+    def last_life(r):
+        r.lives = 1
+        seen["dialogs"] = r.shown_dialogs
+    log = play(room="room1", frames=40, at={5: last_life}, keys={10: pygame.K_r}, hold=2,
+               watch=lambda r: (r.current_room.name, r.lives))
+    assert [k for k, _ in seen["dialogs"]] == ["highscore"]
+    assert log[-1] == ("room_start", 3)
+
+
+def test_l3_p_in_level_1_goes_back_to_the_title_and_keeps_the_score():
+    """room_start is persistent: going back to it does not create its controller
+    again, so the score and lives stay (Restart Game, by contrast, rebuilds it)."""
+    assert _room("room_start")["persistent"] is True
+
+    def some_points(r):
+        r.score = 30
+    log = play(room="room1", frames=40, at={5: some_points}, keys={10: pygame.K_p}, hold=2,
+               watch=lambda r: (r.current_room.name, r.score))
+    assert log[8] == ("room1", 30) and log[-1] == ("room_start", 30)
+
+
+def test_l3_modify_n_without_the_check_shows_the_notice(tmp_path):
+    def unguarded(objs):
+        objs["controller_main"]["events"]["keyboard_press"]["N"]["actions"] = [{"action": "next_room",
+                                                                                "parameters": {}}]
+        return ["controller_main"]
+    project = copy_sample(tmp_path, unguarded)
+    log = play(room="room5", frames=30, keys={10: pygame.K_n}, hold=2, project=project,
+               watch=lambda r: (r.current_room.name, getattr(r, "_runtime_notice", None)))
+    assert log[-1][0] == "room5"
+    assert log[-1][1][0] == 'Next Room: "room5" is the last room, so nothing happens (controller_main)'
+    plain = play(room="room5", frames=30, keys={10: pygame.K_n}, hold=2,
+                 watch=lambda r: getattr(r, "_runtime_notice", None))
+    assert plain[-1] is None                      # with the check: nothing, and no notice
+
+
+def test_l3_modify_sweets_worth_10(tmp_path):
+    def ten(objs):
+        objs["obj_diamond"]["events"]["destroy"]["actions"][0]["parameters"]["value"] = "10"
+        return ["obj_diamond"]
+    log = play(room="room1", frames=60, at={3: put("obj_person", 224, 96)}, keys={10: pygame.K_LEFT}, hold=40,
+               watch=lambda r: r.score, project=copy_sample(tmp_path, ten))
+    assert log[-1] == 20
+
+
+def _hud_white_pixels(project):
+    shots = []
+    play(room="room1", frames=6, project=project, watch=lambda r: shots.append(r.screen.copy()))
+    frame = shots[-1]
+    return sum(1 for x in range(0, 480, 2) for y in range(482, 512, 2) if frame.get_at((x, y))[:3] == (255, 255, 255))
+
+
+def test_l3_an_invisible_controller_draws_no_hud(tmp_path):
+    def hide(objs):
+        objs["controller_main"]["visible"] = False
+        return ["controller_main"]
+    assert _hud_white_pixels(SAMPLE) > 20                      # "Score: 0" and "Lives:" in white
+    assert _hud_white_pixels(copy_sample(tmp_path, hide)) == 0
+
+
+def test_l3_worksheet_p_from_level_3_rebuilds_level_2_and_keeps_the_score():
+    def forty(r):
+        r.score = 40
+    log = play(room="room3", frames=50, at={5: forty}, keys={10: pygame.K_p, 30: pygame.K_SPACE}, hold=2,
+               watch=lambda r: (r.current_room.name, r.score, count(r, "obj_diamond")))
+    assert log[25] == ("room2", 40, 20)         # level 2, all 20 sweets back, score kept
+    assert log[-1] == ("room2", 40, 20)         # Space does nothing in a level
+
+
+def test_l3_worksheet_score_in_the_collision_misses_the_blast(tmp_path):
+    def moved(objs):
+        ev = objs["obj_diamond"]["events"]
+        ev["collision_with_obj_person"]["actions"].insert(0, ev["destroy"]["actions"].pop(0))
+        return ["obj_diamond"]
+    log = play(room="room4", frames=30, at={3: put_on("obj_person", "obj_trigger")},
+               watch=lambda r: (count(r, "obj_diamond"), r.score), project=copy_sample(tmp_path, moved))
+    assert log[-1] == (10, 0)                   # four sweets blown away, no points
+
+
+def test_l3_the_goal_message_is_shown_in_the_games_language():
+    from runtime.game_runner import GameRunner
+    seen = {}
+
+    def french(r):
+        r.language = "fr"
+        seen["dialogs"] = r.shown_dialogs
+    play(room="room5", frames=30, at={4: french, 6: put_on("obj_person", "obj_goal")})
+    assert "FÉLICITATIONS" in str(seen["dialogs"][0][1])

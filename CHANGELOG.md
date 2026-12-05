@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Teacher resources can now hold courses built on a sample** (`docs/handouts/courses/<course>/`):
   lessons get the same student handout, worksheet, answer key and teacher guide in EN/FR, a course
   page on the wiki and a section on the Teacher Resources page. First course: *Maze 3, level by
-  level* (`docs/MAZE_3_COURSE_PLAN.md`), lessons 1 (the start room) and 2 (grid, walls, parents) published.
+  level* (`docs/MAZE_3_COURSE_PLAN.md`), lessons 1 (the start room), 2 (grid, walls, parents) and 3 (score, goal,
+  controller) published.
 
 - **Room editor: hover over an instance to see its object's name.** Where several instances are
   stacked at that spot, the tooltip lists them all, topmost first.
@@ -24,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with the arrows around it, instead of an arrow squeezed in front of every box.
 
 ### Fixed
+- **Losing the last life now always restarts the game.** When one object asked for both
+  *Restart Room* and *Restart Game* in the same step (maze_3's R key on the last life: No More Lives
+  restarts the game, then the key restarts the room), the room restart won and the game went on in
+  the same level with 0 lives. *Restart Game* now takes priority, as in GameMaker.
 - **maze_3, maze_4 and treasure: the background music loops again** and no longer plays twice
   after Restart Game: they used *Play Sound* with an imported `loop` setting the action ignores
   (the 5-minute track played once, and a restart started a second copy over the first); they now

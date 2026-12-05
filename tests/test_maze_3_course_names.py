@@ -19,6 +19,11 @@ TAUGHT = {
                       ["set_score", "set_window_caption", "set_lives", "play_music", "next_room", "restart_game"]),
     "02_level1_grid_walls": (["keyboard"],
                              ["test_alignment", "start_moving_direction", "snap_to_grid"]),
+    "03_level1_score_goal": (["destroy", "draw", "no_more_lives", "keyboard_press"],
+                             ["destroy_instance", "set_score", "play_sound", "if_next_room_exists", "next_room",
+                              "show_message", "show_highscore", "restart_game", "set_draw_font", "set_draw_color",
+                              "draw_score", "draw_text", "draw_lives", "set_lives", "restart_room",
+                              "if_previous_room_exists"]),
 }
 
 # lesson folder -> Events-panel wordings the lesson quotes, as (English source, argument):
@@ -26,6 +31,7 @@ TAUGHT = {
 PANEL = {
     "02_level1_grid_walls": [("\U0001f4a5 Collision with {0}", "wall_corner"), ("Right Arrow", None),
                              ("Left Arrow", None), ("<No Key>", None)],
+    "03_level1_score_goal": [("\U0001f4a5 Collision with {0}", "obj_person")],
 }
 
 
