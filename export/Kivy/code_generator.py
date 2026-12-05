@@ -1735,10 +1735,10 @@ class ActionCodeGenerator:
 
         # ROOM ACTIONS
         elif action_type == 'next_room' or action_type == 'room_goto_next':
-            return "from main import goto_next_room; goto_next_room()"
+            return "from main import goto_next_room; goto_next_room(self.object_name)"
 
         elif action_type == 'previous_room' or action_type == 'room_goto_previous':
-            return "from main import goto_previous_room; goto_previous_room()"
+            return "from main import goto_previous_room; goto_previous_room(self.object_name)"
 
         elif action_type == 'goto_room' or action_type == 'room_goto':
             room_name = params.get('room', params.get('room_name', ''))

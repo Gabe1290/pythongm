@@ -1618,8 +1618,8 @@ class TestKivyExporterMultipleRooms:
         main_file = kivy_exporter_multi_room.output_path / "game" / "main.py"
         content = main_file.read_text()
 
-        assert 'def goto_next_room()' in content
-        assert 'def goto_previous_room()' in content
+        assert 'def goto_next_room(requester=None)' in content
+        assert 'def goto_previous_room(requester=None)' in content
         assert 'def goto_room(' in content
         assert 'def next_room_exists()' in content
         assert 'def previous_room_exists()' in content

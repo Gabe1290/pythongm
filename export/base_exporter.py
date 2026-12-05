@@ -326,7 +326,8 @@ class BaseKivyExporter(QObject):
             kivy_output = build_dir  # Export directly to build directory
 
             # Create the exporter and run it
-            exporter = KivyExporter(self.project_data, project_dir, kivy_output)
+            exporter = KivyExporter(self.project_data, project_dir, kivy_output,
+                                    language=(self.export_settings or {}).get('language', 'en'))
             success = exporter.export()
 
             if not success:

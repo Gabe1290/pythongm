@@ -410,7 +410,8 @@ class AndroidExporter(BaseKivyExporter):
             else:
                 project_dir = self.project_path.parent
 
-            exporter = KivyExporter(self.project_data, project_dir, build_dir)
+            exporter = KivyExporter(self.project_data, project_dir, build_dir,
+                                    language=(self.export_settings or {}).get('language', 'en'))
             success = exporter.export()
 
             if not success:

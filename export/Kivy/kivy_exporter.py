@@ -9,6 +9,8 @@ from pathlib import Path
 from typing import Dict, List, Any
 
 from core.logger import get_logger
+from runtime.room_notice import NOTICE_SECONDS, room_end_notices_for_export
+
 logger = get_logger(__name__)
 
 from export.Kivy.code_generator import (
@@ -86,8 +88,13 @@ for _d in "0123456789":
 class KivyExporter:
     """Export PyGameMaker projects to Kivy format"""
 
-    def __init__(self, project_data: Dict[str, Any], project_path: Path, output_path: Path):
+    def __init__(self, project_data: Dict[str, Any], project_path: Path, output_path: Path,
+                 language: str = 'en'):
         self.project_data = project_data
+        # The export language. The callers already bake authored translations
+        # into project_data; this is for text the engine itself shows (the
+        # Next/Previous Room notice).
+        self.language = language or 'en'
         self.project_path = Path(project_path)
         self.output_path = Path(output_path)
         self.grid_size = 32  # Default grid size for snapping
@@ -579,6 +586,10 @@ NEEDS_MAP_BUTTON = {needs_map_button}
 ROOM_ORDER = [{room_list_str}]
 ROOM_CLASSES = {{{room_mapping_str}}}
 ROOM_META = {{{room_meta_str}}}
+# The notice when Next/Previous Room has nowhere to go, in the export
+# language (runtime/room_notice.py; the room is written %ROOM%).
+RUNTIME_NOTICES = {runtime_notices_repr}
+RUNTIME_NOTICE_SECONDS = {runtime_notice_seconds}
 PROJECT_META = {project_meta_repr}
 
 # Crash logger - writes to file so we can diagnose Android crashes
@@ -745,20 +756,21 @@ def show_video_file(path):
 
 _room_transition_pending = False
 
-def goto_next_room():
-    """Go to the next room in the room order"""
+def goto_next_room(requester=None):
+    """Go to the next room in the room order (requester: the object asking,
+    named in the notice shown when there is no next room)"""
     global _room_transition_pending
     if _game_app and not _room_transition_pending:
         _room_transition_pending = True
-        _game_app.goto_next_room()
+        _game_app.goto_next_room(requester)
 
 
-def goto_previous_room():
+def goto_previous_room(requester=None):
     """Go to the previous room in the room order"""
     global _room_transition_pending
     if _game_app and not _room_transition_pending:
         _room_transition_pending = True
-        _game_app.goto_previous_room()
+        _game_app.goto_previous_room(requester)
 
 
 def goto_room(room_name, transition='none'):
@@ -1294,6 +1306,59 @@ class _MsgOverlay(Widget):
 _FADE_FRAMES = 15
 
 
+class _NoticeOverlay(Widget):
+    """Bottom-of-screen runtime notice (GameApp.show_runtime_notice): a dark
+    bar with wrapped text. Reused; hidden by clearing its text and alpha.
+    Never takes touches."""
+
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        self.size_hint = (1, None)
+        self.pos_hint = {{'x': 0, 'y': 0}}
+        self.height = 0
+        with self.canvas:
+            self._bg = Color(0.08, 0.08, 0.08, 0)
+            self._rect = Rectangle(pos=self.pos, size=self.size)
+            self._edge_color = Color(1, 0.78, 0.24, 0)
+            self._edge = Rectangle(pos=self.pos, size=(0, 0))
+        self._label = Label(text='', markup=True, font_size='14sp',
+                            halign='left', valign='top', color=(0.92, 0.92, 0.92, 1),
+                            size_hint=(None, None))
+        self.add_widget(self._label)
+        self.bind(pos=self._layout, size=self._layout)
+
+    def _layout(self, *args):
+        self._rect.pos = self.pos
+        self._rect.size = self.size
+        self._edge.pos = (self.x, self.top - 2)
+        self._edge.size = (self.width, 2)
+        self._label.pos = (self.x + 8, self.y + 8)
+
+    def show(self, lines):
+        from kivy.utils import escape_markup
+        text = '[color=ffec96]' + escape_markup(lines[0]) + '[/color]'
+        for line in lines[1:]:
+            text += '\\n' + escape_markup(line)
+        width = max(self.parent.width if self.parent else Window.width, 40)
+        self._label.text_size = (width - 16, None)
+        self._label.text = text
+        self._label.texture_update()
+        self._label.size = self._label.texture_size
+        self.height = self._label.texture_size[1] + 16
+        self._bg.a = 0.85
+        self._edge_color.a = 1
+        self._layout()
+
+    def hide(self):
+        self._label.text = ''
+        self._bg.a = 0
+        self._edge_color.a = 0
+        self.height = 0
+
+    def on_touch_down(self, touch):
+        return False
+
+
 class _FadeOverlay(Widget):
     """Full-screen black overlay for the room-transition fade. Pre-created
     and reused (same "always exists, only Color.a changes" pattern as
@@ -1484,20 +1549,67 @@ class GameApp(App):
         self._destroyed_memory.clear()
         self._switch_to_room(0)
 
-    def goto_next_room(self):
+    def goto_next_room(self, requester=None):
         """Switch to the next room"""
         next_index = self.current_room_index + 1
         if next_index < len(ROOM_ORDER):
             self._switch_to_room(next_index)
         else:
-            show_message("Already at last room")
+            self._room_end_notice('next', requester)
 
-    def goto_previous_room(self):
+    def goto_previous_room(self, requester=None):
         """Switch to the previous room"""
         if self.current_room_index > 0:
             self._switch_to_room(self.current_room_index - 1)
         else:
-            show_message("Already at first room")
+            self._room_end_notice('previous', requester)
+
+    def _room_end_notice(self, direction, requester=None):
+        """Next Room in the last room (Previous Room in the first) does
+        nothing, as on desktop -- and says so at the bottom of the screen
+        for a few seconds (desktop: GameRunner.show_room_end_notice; text
+        baked in the export language from runtime/room_notice.py). It used
+        to open a modal English popup and leave _room_transition_pending set
+        for good, which then silently blocked every later room change and
+        every If Next/Previous Room Exists test."""
+        global _room_transition_pending
+        _room_transition_pending = False   # no switch is coming
+        lines = list(RUNTIME_NOTICES.get(direction, []))
+        if not lines:
+            return
+        lines[0] = lines[0].replace('%ROOM%', ROOM_ORDER[self.current_room_index])
+        if requester:
+            lines[0] += ' (' + str(requester) + ')'
+        self.show_runtime_notice(lines)
+
+    def show_runtime_notice(self, lines):
+        """Show lines at the bottom of the screen for RUNTIME_NOTICE_SECONDS,
+        without pausing the game or taking touches. Asking again (even every
+        frame) keeps the one notice up."""
+        key = '\\n'.join(lines)
+        if key != getattr(self, '_notice_key', None):
+            _log('Runtime notice: ' + ' '.join(lines))
+        self._notice_key = key
+        overlay = getattr(self, '_notice_overlay', None)
+        if overlay is None:
+            overlay = self._notice_overlay = _NoticeOverlay()
+        container = getattr(self, 'root_layout', None)
+        if container is not None:
+            if overlay in container.children:
+                container.remove_widget(overlay)
+            container.add_widget(overlay)   # on top of the current scene
+        overlay.show(lines)
+        event = getattr(self, '_notice_event', None)
+        if event is not None:
+            Clock.unschedule(event)
+        self._notice_event = Clock.schedule_once(self._hide_runtime_notice, RUNTIME_NOTICE_SECONDS)
+
+    def _hide_runtime_notice(self, dt=None):
+        self._notice_event = None
+        self._notice_key = None
+        overlay = getattr(self, '_notice_overlay', None)
+        if overlay is not None:
+            overlay.hide()
 
     def goto_room(self, room_name, transition='none'):
         """Switch to a specific room by name"""
@@ -1766,7 +1878,9 @@ if __name__ == '__main__':
             project_name=project_name_literal,
             first_room_class=first_room_class,
             needs_dpad=self._project_uses_keyboard(),
-            needs_map_button=self._project_binds_key('m')
+            needs_map_button=self._project_binds_key('m'),
+            runtime_notices_repr=repr(room_end_notices_for_export(self.language)),
+            runtime_notice_seconds=repr(NOTICE_SECONDS),
         )
 
         output_file = self.output_path / "game" / "main.py"

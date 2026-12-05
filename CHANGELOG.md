@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   does nothing, but the game window now shows a notice for a few seconds naming the room, the object
   that asked, and the test that avoids it ("Check first with *If Next Room Exists*"), in the game's
   language; it is also logged as a warning. It used to go only to a debug log no student sees.
+  The HTML5 and Android/iOS (Kivy) exports show the same notice in the export language.
+- **Android/iOS exports: one Next Room too many no longer blocks every later room change.** The
+  exported game opened a modal English popup and left a "room change pending" flag set, so from
+  then on Next/Previous Room and *If Next/Previous Room Exists* (e.g. maze_3's goal) silently did
+  nothing for the rest of the game.
 - **maze_3's N / P debug keys check first** with *If Next / Previous Room Exists*, like its goal,
   so they are a correct example (the guides say so in all nine languages).
 - **Blockly showed GameMaker-style conditions wrongly.** In the action list a question guards only the

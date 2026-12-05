@@ -13,6 +13,7 @@ from typing import Dict, Optional
 
 from core.logger import get_logger
 from export.message_localizer import resolve_translations
+from runtime.room_notice import room_end_notices_for_export
 logger = get_logger(__name__)
 
 
@@ -361,6 +362,12 @@ class HTML5Exporter:
                 # see export/message_localizer.py.
                 project_data = resolve_translations(
                     project_data, export_settings.get('language', 'en'))
+
+                # The notice shown when Next/Previous Room has nowhere to go,
+                # in the export language (engine.js showRoomEndNotice; same
+                # text as the desktop runtime, runtime/room_notice.py).
+                project_data['runtime_notices'] = room_end_notices_for_export(
+                    export_settings.get('language', 'en'))
 
                 # A nameless (malformed/hand-edited) project.json must not
                 # KeyError the whole export — default to 'game' (finding #4).

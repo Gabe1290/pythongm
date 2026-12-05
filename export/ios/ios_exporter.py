@@ -398,7 +398,8 @@ class iOSExporter(QObject):
             project_dir = (self.project_path if self.project_path.is_dir()
                            else self.project_path.parent)
 
-            exporter = KivyExporter(self.project_data, project_dir, build_dir)
+            exporter = KivyExporter(self.project_data, project_dir, build_dir,
+                                    language=(self.export_settings or {}).get('language', 'en'))
             if not exporter.export():
                 logger.error("KivyExporter.export() returned False")
                 return False

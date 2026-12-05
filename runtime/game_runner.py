@@ -43,12 +43,8 @@ from events.plugin_loader import load_all_plugins
 from runtime import extension_hooks
 from config.blockly_translations import get_runtime_translation
 
-# English text of the runtime notices (translations: RUNTIME_TRANSLATIONS).
-RUNTIME_NOTICE_ENGLISH = {
-    'ROOM_END_NEXT': '{action}: "{room}" is the last room, so nothing happens',
-    'ROOM_END_PREVIOUS': '{action}: "{room}" is the first room, so nothing happens',
-    'ROOM_END_HINT': 'Check first with "{test}".',
-}
+from runtime.room_notice import (  # noqa: E402
+    ROOM_END_ENGLISH as RUNTIME_NOTICE_ENGLISH, NOTICE_FRAMES, room_end_notice_lines)
 from core.logger import get_logger
 logger = get_logger(__name__)
 
@@ -1426,34 +1422,16 @@ class GameRunner(InputMixin, CollisionMixin):
             logger.debug(f"❌ Current room '{self.current_room.name}' not in room list")
 
     # How long a runtime notice stays on screen, in frames (about 3 s at 60 fps).
-    RUNTIME_NOTICE_FRAMES = 180
+    RUNTIME_NOTICE_FRAMES = NOTICE_FRAMES
 
     def show_room_end_notice(self, direction: str, room_name: str, requester=None):
         """Next Room in the last room / Previous Room in the first one does
         nothing, as before -- but says so on screen instead of only in a debug
         log, and names the test that avoids it (GameMaker stops with an error
-        here; a student must see that the request went nowhere)."""
-        from core.ui_names import _lookup
-        lang = self.language or "en"
-        if direction == "next":
-            action_key, test_key = "next_room", "if_next_room_exists"
-            action_en, test_en = "Next Room", "If Next Room Exists"
-            template = 'ROOM_END_NEXT'
-        else:
-            action_key, test_key = "previous_room", "if_previous_room_exists"
-            action_en, test_en = "Previous Room", "If Previous Room Exists"
-            template = 'ROOM_END_PREVIOUS'
-        sentence = get_runtime_translation(template, lang)
-        if sentence == template:
-            sentence = RUNTIME_NOTICE_ENGLISH[template]
-        hint = get_runtime_translation('ROOM_END_HINT', lang)
-        if hint == 'ROOM_END_HINT':
-            hint = RUNTIME_NOTICE_ENGLISH['ROOM_END_HINT']
-        main = sentence.format(action=_lookup("core.action", action_key, lang) or action_en,
-                               room=room_name)
-        if requester:
-            main += f" ({requester})"
-        self.show_runtime_notice([main, hint.format(test=_lookup("core.action", test_key, lang) or test_en)])
+        here; a student must see that the request went nowhere). Text:
+        runtime/room_notice.py, shared with the HTML5 and Kivy exports."""
+        self.show_runtime_notice(room_end_notice_lines(direction, room_name, requester,
+                                                       self.language or "en"))
 
     def show_runtime_notice(self, lines):
         """Show ``lines`` at the bottom of the game window for a few seconds,

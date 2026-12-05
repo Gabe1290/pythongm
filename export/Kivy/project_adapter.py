@@ -273,8 +273,8 @@ def export_with_adapter(project_manager, output_path):
         if param_count == 2:
             # My earlier version: __init__(self, project_data, output_path)
             exporter = KivyExporter(adapted_project, str(output_path))
-        elif param_count == 3:
-            # Your uploaded version: __init__(self, project_data, project_path, output_path)
+        elif param_count >= 3:
+            # __init__(self, project_data, project_path, output_path[, language])
             exporter = KivyExporter(adapted_project, str(project_path), str(output_path))
         else:
             raise ValueError(f"Unexpected KivyExporter signature with {param_count} parameters")

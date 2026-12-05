@@ -180,6 +180,9 @@ const ENGINE_TRANSLATIONS = {
 };
 
 // Get translated text (falls back to English)
+// How long a runtime notice (Game.showRuntimeNotice) stays on screen.
+const RUNTIME_NOTICE_MS = 3000;
+
 function getTranslation(key, language = 'en') {
     const lang = ENGINE_TRANSLATIONS[language] || ENGINE_TRANSLATIONS['en'];
     return lang[key] || ENGINE_TRANSLATIONS['en'][key] || key;
@@ -2762,7 +2765,7 @@ class GameObject {
                     const nextRoomName = roomNamesNext[currentIndexNext + 1];
                     game.changeRoom(nextRoomName);
                 } else {
-                    console.log('Already at last room');
+                    game.showRoomEndNotice('next', this.name);
                 }
                 break;
 
@@ -2774,7 +2777,7 @@ class GameObject {
                     const prevRoomName = roomNamesPrev[currentIndexPrev - 1];
                     game.changeRoom(prevRoomName);
                 } else {
-                    console.log('Already at first room');
+                    game.showRoomEndNotice('previous', this.name);
                 }
                 break;
 
@@ -5250,6 +5253,8 @@ class Game {
 
         this._renderFadeTransition();
 
+        this._renderRuntimeNotice();
+
         if (this.paused) {
             this.ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
             this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
@@ -5275,6 +5280,77 @@ class Game {
         }
 
         requestAnimationFrame((t) => this.gameLoop(t));
+    }
+
+    // Next Room in the last room (Previous Room in the first) does nothing,
+    // as on desktop -- and says so for a few seconds at the bottom of the
+    // canvas, like desktop's GameRunner.show_room_end_notice. The text, in
+    // the export language, comes from gameData.runtime_notices (baked by the
+    // exporter from runtime/room_notice.py); the room is written %ROOM%.
+    showRoomEndNotice(direction, requester) {
+        const notices = (this.gameData && this.gameData.runtime_notices) || {};
+        const lines = (notices[direction] || []).slice();
+        if (!lines.length) return;
+        const room = this.currentRoom ? this.currentRoom.name : '';
+        lines[0] = lines[0].split('%ROOM%').join(room) + (requester ? ' (' + requester + ')' : '');
+        this.showRuntimeNotice(lines);
+    }
+
+    // Shown for RUNTIME_NOTICE_MS; asking again (even every frame) keeps the
+    // one notice up -- it never stacks, blocks or pauses the game.
+    showRuntimeNotice(lines) {
+        const key = lines.join('\n');
+        if (!this._runtimeNotice || this._runtimeNotice.key !== key) {
+            console.warn('Runtime notice: ' + lines.join(' '));
+        }
+        this._runtimeNotice = { key: key, lines: lines, until: Date.now() + RUNTIME_NOTICE_MS };
+    }
+
+    _wrapNoticeLine(line, maxWidth) {
+        const pieces = [];
+        let current = '';
+        for (const word of line.split(' ')) {
+            const candidate = current ? current + ' ' + word : word;
+            if (current && this.ctx.measureText(candidate).width > maxWidth) {
+                pieces.push(current);
+                current = word;
+            } else {
+                current = candidate;
+            }
+        }
+        pieces.push(current);
+        return pieces;
+    }
+
+    _renderRuntimeNotice() {
+        const n = this._runtimeNotice;
+        if (!n) return;
+        if (Date.now() >= n.until) {
+            this._runtimeNotice = null;
+            return;
+        }
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.font = '15px Arial';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        const pad = 8, lineH = 18, w = this.canvas.width;
+        const rows = [];
+        n.lines.forEach((line, i) => {
+            this._wrapNoticeLine(line, w - 2 * pad).forEach(part => rows.push([part, i === 0]));
+        });
+        const h = rows.length * lineH + 2 * pad;
+        const top = this.canvas.height - h;
+        ctx.fillStyle = 'rgba(20, 20, 20, 0.85)';
+        ctx.fillRect(0, top, w, h);
+        ctx.fillStyle = 'rgb(255, 200, 60)';
+        ctx.fillRect(0, top, w, 2);
+        rows.forEach(([text, first], k) => {
+            ctx.fillStyle = first ? 'rgb(255, 236, 150)' : 'rgb(235, 235, 235)';
+            ctx.fillText(text, pad, top + pad + k * lineH);
+        });
+        ctx.restore();
     }
 
     _renderFadeTransition() {
