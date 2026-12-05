@@ -541,3 +541,124 @@ def test_l4_level_3s_four_doors_open_together():
 
 def test_l4_the_game_runs_30_steps_a_second():
     assert play(frames=3, watch=lambda r: r.fps)[-1] == 30
+
+
+# ------------------------------------------------------------------ lesson 5: monsters
+
+import random  # noqa: E402
+
+from _maze3 import instances  # noqa: E402
+
+
+def test_l5_the_three_monsters():
+    objs = objects()
+    expect = {"monster_lr": (["left", "right"], ["reverse_horizontal"]),
+              "monster_ud": (["down", "up"], ["reverse_vertical"]),
+              "monster_all": (["down", "left", "right", "up"],
+                              ["set_direction_speed", "check_empty", "exit_event", "set_direction_speed",
+                               "check_empty", "exit_event", "set_direction_speed"])}
+    for name, (dirs, wall) in expect.items():
+        obj = objs[name]
+        assert not obj.get("parent") and not obj.get("solid")
+        create = obj["events"]["create"]["actions"]
+        assert create == [{"action": "start_moving_direction", "parameters": {"directions": dirs, "speed": "32/6"}}]
+        assert [a["action"] for a in obj["events"]["collision_with_wall_corner"]["actions"]] == wall
+    chain = objs["monster_all"]["events"]["collision_with_wall_corner"]["actions"]
+    assert [a["parameters"].get("direction") for a in chain if a["action"] == "set_direction_speed"] == \
+        ["direction+90", "direction+180", "direction-90"]
+    assert all(a["parameters"] == {"x": "hspeed", "y": "vspeed", "objects": "solid", "relative": True}
+               for a in chain if a["action"] == "check_empty")
+
+
+def _speeds(name):
+    return lambda r: [(round(m.hspeed, 2), round(m.vspeed, 2)) for m in instances(r, name)]
+
+
+def test_l5_start_directions_are_random_within_each_kind():
+    seen = {"monster_all": set(), "monster_lr": set(), "monster_ud": set()}
+    for seed in range(12):
+        random.seed(seed)
+        for name in seen:
+            seen[name] |= set(play(room="room3", frames=4, watch=_speeds(name))[-1])
+    s = round(32 / 6, 2)
+    assert seen["monster_lr"] == {(-s, 0), (s, 0)}
+    assert seen["monster_ud"] == {(0, -s), (0, s)}
+    assert seen["monster_all"] == {(-s, 0), (s, 0), (0, -s), (0, s)}
+
+
+def _one_monster(name, x, y, hspeed, vspeed):
+    def setup(r):
+        keep = instances(r, name)[0]
+        keep.x, keep.y, keep.hspeed, keep.vspeed = x, y, hspeed, vspeed
+        for other in instances(r, "monster_all") + instances(r, "monster_lr") + instances(r, "monster_ud"):
+            if other is not keep:
+                r.current_room.instances.remove(other)
+    return setup
+
+
+S = 32 / 6
+
+
+@pytest.mark.parametrize("where, x, y, after", [
+    ("up and down open: quarter turn (up)", 416, 96, (0, -S)),
+    ("up blocked: the other quarter turn (down)", 416, 32, (0, S)),
+    ("dead end: turn back", 128, 224, (-S, 0)),
+])
+def test_l5_monster_all_tries_turns_in_order(where, x, y, after):
+    log = play(room="room3", frames=40, at={3: _one_monster("monster_all", x, y, S, 0)},
+               watch=lambda r: next(((m.hspeed, m.vspeed) for m in instances(r, "monster_all")), None))
+    turned = next(v for v in log[3:] if v != (S, 0))
+    assert turned == pytest.approx(after, abs=0.01), where
+
+
+def test_l5_monster_lr_bounces_off_a_door():
+    log = play(room="room3", frames=30, at={3: _one_monster("monster_lr", 96, 224, S, 0)},
+               watch=lambda r: next(((m.x, m.y, m.hspeed) for m in instances(r, "monster_lr")), None))
+    assert any(h < 0 for _, _, h in log[4:])              # reversed at the door (x 160)
+    assert max(x for x, _, _ in log[4:]) < 160 and {y for _, y, _ in log[4:]} == {224}
+
+
+def test_l5_touching_a_monster_costs_a_life_and_restarts_the_level():
+    log = play(room="room3", frames=30, at={6: put_on("obj_person", "monster_lr")},
+               watch=lambda r: (r.lives, CAT(r)))
+    assert log[4] == (3, (224, 384))
+    assert log[-1][0] == 2 and log[-1][1] == (224, 384)    # back at the start square
+
+
+def test_l5_modify_one_parent_for_the_three_monsters(tmp_path):
+    def parent(objs):
+        objs["obj_monster"] = {"name": "obj_monster", "sprite": "", "solid": False, "visible": True,
+                               "depth": 0, "persistent": False, "parent": "", "events": {}}
+        for m in ("monster_lr", "monster_ud", "monster_all"):
+            objs[m]["parent"] = "obj_monster"
+        ev = objs["obj_person"]["events"]
+        actions = ev["collision_with_monster_lr"]["actions"]
+        for m in ("monster_lr", "monster_ud", "monster_all"):
+            del ev[f"collision_with_{m}"]
+        ev["collision_with_obj_monster"] = {"actions": actions}
+        return ["obj_monster", "monster_lr", "monster_ud", "monster_all", "obj_person"]
+    project = copy_sample(tmp_path, parent)
+    for name in ("monster_lr", "monster_ud", "monster_all"):
+        log = play(room="room3", frames=30, at={6: put_on("obj_person", name)}, project=project,
+                   watch=lambda r: r.lives)
+        assert log[-1] == 2, name
+
+
+def test_l5_stuck_without_relative_monster_all_always_turns_back(tmp_path):
+    def absolute(objs):
+        for a in objs["monster_all"]["events"]["collision_with_wall_corner"]["actions"]:
+            if a["action"] == "check_empty":
+                a["parameters"]["relative"] = False
+        return ["monster_all"]
+    log = play(room="room3", frames=40, at={3: _one_monster("monster_all", 416, 96, S, 0)},
+               watch=lambda r: next(((m.hspeed, m.vspeed) for m in instances(r, "monster_all")), None),
+               project=copy_sample(tmp_path, absolute))
+    turned = next(v for v in log[3:] if v != (S, 0))
+    assert turned == pytest.approx((-S, 0), abs=0.01)     # up was free, yet it turned back
+
+
+def test_l5_worksheet_once_the_door_is_open_the_monster_goes_on():
+    log = play(room="room3", frames=40, at={3: _one_monster("monster_lr", 96, 224, S, 0),
+                                            4: remove_all("obj_diamond")},
+               watch=lambda r: next(((m.x, m.hspeed) for m in instances(r, "monster_lr")), None))
+    assert max(x for x, _ in log[5:]) > 160               # past the door's square

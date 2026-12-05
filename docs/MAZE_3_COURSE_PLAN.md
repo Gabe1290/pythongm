@@ -182,7 +182,7 @@ in-app page-count check).
 - [x] U4 — lesson 2 (level 1a): grid, walls, parents (+ ODT; PDFs pending as U3).
 - [x] U5 — lesson 3 (level 1b): score, goal, controller (+ ODT; PDFs pending as U3).
 - [x] U6 — lesson 4 (level 2): doors (+ ODT; PDFs pending as U3).
-- [ ] U7 — lesson 5 (level 3).
+- [x] U7 — lesson 5 (level 3): monsters (+ ODT; PDFs pending as U3).
 - [ ] U8 — lesson 6 (level 4).
 - [ ] U9 — lesson 7 (level 5).
 - [ ] U10 — course overview (EN/FR), modify-task reference projects + zip,

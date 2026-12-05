@@ -26,6 +26,9 @@ TAUGHT = {
                               "if_previous_room_exists"]),
     "04_level2_doors": (["step"],
                         ["test_instance_count", "start_block", "end_block", "play_sound", "destroy_instance"]),
+    "05_level3_monsters": (["create"],
+                           ["start_moving_direction", "reverse_horizontal", "reverse_vertical", "set_direction_speed",
+                            "check_empty", "exit_event", "play_sound", "set_lives", "restart_room"]),
 }
 
 # lesson folder -> Events-panel wordings the lesson quotes, as (English source, argument):
@@ -34,6 +37,8 @@ PANEL = {
     "02_level1_grid_walls": [("\U0001f4a5 Collision with {0}", "wall_corner"), ("Right Arrow", None),
                              ("Left Arrow", None), ("<No Key>", None)],
     "03_level1_score_goal": [("\U0001f4a5 Collision with {0}", "obj_person")],
+    "05_level3_monsters": [("\U0001f4a5 Collision with {0}", "wall_corner"),
+                           ("\U0001f4a5 Collision with {0}", "monster_all")],
 }
 
 
