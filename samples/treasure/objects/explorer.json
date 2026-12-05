@@ -436,19 +436,18 @@
         {
           "action": "set_window_caption",
           "parameters": {
-            "score": "1",
-            "score_caption": "Score: ",
-            "lives": "1",
-            "lives_caption": "Lives: ",
-            "health": "0",
-            "health_caption": "health: "
+            "show_score": true,
+            "show_lives": true,
+            "show_health": false,
+            "caption": ""
           }
         },
         {
-          "action": "play_sound",
+          "action": "play_music",
           "parameters": {
-            "sound": "music",
-            "loop": "1"
+            "music": "music",
+            "loop": true,
+            "volume": "1.0"
           }
         }
       ]

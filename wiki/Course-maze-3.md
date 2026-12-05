@@ -27,3 +27,9 @@ A course built on the bundled sample **Maze — Level 3** (Welcome tab, **Try a 
 
 
 > **Info:** The lessons are being written; the table on this page lists the ones already published.
+
+## Published lessons
+
+| Lesson | Student handout | Worksheet | Answer key | Teacher guide |
+|---|---|---|---|---|
+| Maze 3 — Lesson 1: The Start Room | [Student handout](Student-Handout-maze-3-01-start-room) | [Worksheet](Worksheet-maze-3-01-start-room) | [Answer key](Answer-Key-maze-3-01-start-room) | [Teacher guide](Teacher-Guide-maze-3-01-start-room) |

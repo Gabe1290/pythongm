@@ -62,3 +62,7 @@ Chaque guide se termine par une grille à quatre niveaux pour le projet terminé
 ## Labyrinthe 3, niveau par niveau
 
 Un cours construit sur l'exemple `maze_3` : [Labyrinthe 3, niveau par niveau](Course-maze-3_fr)
+
+| Leçon | Fiche élève | Feuille d'exercices | Corrigé | Guide de l'enseignant |
+|---|---|---|---|---|
+| Labyrinthe 3 — Leçon 1 : La salle de départ | [Fiche élève](Student-Handout-maze-3-01-start-room_fr) | [Feuille d'exercices](Worksheet-maze-3-01-start-room_fr) | [Corrigé](Answer-Key-maze-3-01-start-room_fr) | [Guide de l'enseignant](Teacher-Guide-maze-3-01-start-room_fr) |

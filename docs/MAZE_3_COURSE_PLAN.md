@@ -175,7 +175,10 @@ in-app page-count check).
       if accepted.)
 - [x] U2 (`22e901bf`) — screenshot generator (game frames per level, event-panel images
       EN/FR) + truth-test harness for maze_3.
-- [ ] U3 — lesson 1 (start room): 4 kinds × EN/FR + truth tests + wiki.
+- [x] U3 — lesson 1 (start room): 4 kinds × EN/FR + truth tests + wiki + ODT.
+      **PDFs pending**: this machine lacks the DejaVu oblique fonts the PDF
+      generator needs (`fonts-dejavu-extra`); run the PDF generator on the
+      course's `.md` files on a machine that has them, then rebuild.
 - [ ] U4 — lesson 2 (level 1a).
 - [ ] U5 — lesson 3 (level 1b).
 - [ ] U6 — lesson 4 (level 2).

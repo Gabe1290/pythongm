@@ -3286,6 +3286,38 @@ class GameObject {
                 break;
             }
 
+            case 'play_music': {
+                // One music track at a time (desktop: pygame.mixer.music):
+                // a new one replaces the old; loops unless loop is false;
+                // volume 0.7 by default -- same parameters as the desktop.
+                const musicName = params.music || params.sound || '';
+                const src = game.sounds ? game.sounds[musicName] : null;
+                if (game._music) {
+                    game._music.pause();
+                    game._music = null;
+                }
+                if (!src) {
+                    console.warn(`play_music: music not found or unsupported format: ${musicName}`);
+                    break;
+                }
+                const loopParam = params.loop;
+                const music = new Audio(src);
+                music.loop = !(loopParam === false || loopParam === 'false' || loopParam === 0 || loopParam === '0');
+                const vol = parseFloat(params.volume);
+                music.volume = isNaN(vol) ? 0.7 : Math.max(0, Math.min(1, vol));
+                game._music = music;
+                const musicPromise = music.play();
+                if (musicPromise && musicPromise.catch) musicPromise.catch(() => {});
+                break;
+            }
+
+            case 'stop_music':
+                if (game._music) {
+                    game._music.pause();
+                    game._music = null;
+                }
+                break;
+
             case 'stop_all_sounds':
                 for (const pool of Object.values(game._audioPool || {})) {
                     for (const audio of pool) {

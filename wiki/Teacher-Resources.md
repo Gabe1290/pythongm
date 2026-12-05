@@ -62,3 +62,7 @@ Each teacher guide ends with a four-level rubric for the finished project and an
 ## Maze 3, level by level
 
 A course built on the sample `maze_3`: [Maze 3, level by level](Course-maze-3)
+
+| Lesson | Student handout | Worksheet | Answer key | Teacher guide |
+|---|---|---|---|---|
+| Maze 3 — Lesson 1: The Start Room | [Student handout](Student-Handout-maze-3-01-start-room) | [Worksheet](Worksheet-maze-3-01-start-room) | [Answer key](Answer-Key-maze-3-01-start-room) | [Teacher guide](Teacher-Guide-maze-3-01-start-room) |

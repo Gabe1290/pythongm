@@ -27,3 +27,9 @@ Un cours construit sur l'exemple fourni **Labyrinthe — Niveau 3** (onglet d'ac
 
 
 > **Info:** Les leçons sont en cours d'écriture ; le tableau de cette page liste celles déjà publiées.
+
+## Leçons publiées
+
+| Leçon | Fiche élève | Feuille d'exercices | Corrigé | Guide de l'enseignant |
+|---|---|---|---|---|
+| Labyrinthe 3 — Leçon 1 : La salle de départ | [Fiche élève](Student-Handout-maze-3-01-start-room_fr) | [Feuille d'exercices](Worksheet-maze-3-01-start-room_fr) | [Corrigé](Answer-Key-maze-3-01-start-room_fr) | [Guide de l'enseignant](Teacher-Guide-maze-3-01-start-room_fr) |

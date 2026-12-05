@@ -39,9 +39,11 @@ def course_meta(course_path):
 
 
 def course_lesson_dirs(course, course_path):
-    """[(id, path)] for one course's lessons, in order."""
+    """[(id, path)] for one course's lessons, in order. A folder counts once it
+    holds a handout (student.en.md): pictures can be made before the text."""
     return [(f"{course}_{os.path.basename(d)}", d)
-            for d in sorted(glob.glob(os.path.join(course_path, "[0-9][0-9]_*"))) if os.path.isdir(d)]
+            for d in sorted(glob.glob(os.path.join(course_path, "[0-9][0-9]_*")))
+            if os.path.isfile(os.path.join(d, "student.en.md"))]
 
 
 def all_lesson_dirs(src=SRC):

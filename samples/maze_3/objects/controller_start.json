@@ -18,12 +18,10 @@
         {
           "action": "set_window_caption",
           "parameters": {
-            "score": "0",
-            "score_caption": "score: ",
-            "lives": "0",
-            "lives_caption": "lives: ",
-            "health": "0",
-            "health_caption": "health: "
+            "show_score": true,
+            "show_lives": true,
+            "show_health": false,
+            "caption": ""
           }
         },
         {
@@ -33,10 +31,11 @@
           }
         },
         {
-          "action": "play_sound",
+          "action": "play_music",
           "parameters": {
-            "sound": "sound_background",
-            "loop": "1"
+            "music": "sound_background",
+            "loop": true,
+            "volume": "1.0"
           }
         }
       ]
