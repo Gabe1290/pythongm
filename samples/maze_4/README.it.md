@@ -64,7 +64,7 @@ non la includerà (vedi sotto).
 | `objects/*.json` | 24 definizioni di oggetti (fonte di verità; fuse sopra le copie incorporate al caricamento) |
 | `sprites/` | 24 sprite PNG + metadati `.json` |
 | `sounds/` | 10 effetti sonori |
-| `backgrounds/` | 2 sfondi |
+| `backgrounds/` | 2 sfondi (`background_start.png`, il titolo (la stessa schermata iniziale di maze_2), sopra `background_tiles.png`, il mattone ripetuto sotto il titolo e in tutti i livelli) |
 | `CREDITS.txt` | Avviso di licenza delle risorse |
 
 ## Oggetti (24)

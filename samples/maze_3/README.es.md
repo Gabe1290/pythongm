@@ -75,7 +75,7 @@ conjunto incluido pero silencioso de `maze_2` — realmente conectados:
 | `objects/*.json` | 17 definiciones de objetos — verificadas contra las copias incrustadas de `project.json` e idénticas (sin obsolescencia). Nota: `objects/obj trigger.json` tiene un espacio literal en el nombre del archivo |
 | `sprites/` | 16 sprites + metadatos (ver Recursos) |
 | `sounds/` | 8 archivos de sonido, todos referenciados por al menos un objeto |
-| `backgrounds/` | 3 fondos (`background_start.png`, el título, sobre `background_tiles.png` en la sala de título — la misma pantalla de inicio que maze_2; `background_main.png` para los laberintos) |
+| `backgrounds/` | 2 fondos (`background_start.png`, el título (la misma pantalla de inicio que maze_2), sobre `background_tiles.png`, el ladrillo en mosaico bajo el título y en todos los niveles) |
 | `CREDITS.txt` | Aviso de licencia de recursos para esta muestra |
 
 ## Objetos

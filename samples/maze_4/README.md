@@ -55,7 +55,7 @@ below).
 | `objects/*.json` | 24 object definitions (source of truth; merged over the embedded copies at load) |
 | `sprites/` | 24 sprite PNGs + `.json` metadata |
 | `sounds/` | 10 sound effects |
-| `backgrounds/` | 2 backgrounds |
+| `backgrounds/` | 2 backgrounds (`background_start.png`, the title (the same start screen as maze_2), over `background_tiles.png`, the brick tile under the title and every level) |
 | `CREDITS.txt` | Asset licensing notice |
 
 ## Objects (24)

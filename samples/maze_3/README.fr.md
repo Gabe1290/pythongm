@@ -71,7 +71,7 @@ mais muet de `maze_2` — réellement utilisés : 11 appels à `play_sound` /
 | `objects/*.json` | 17 définitions d'objets — comparées aux copies intégrées dans `project.json` et identiques (aucun décalage). À noter : le nom de fichier `objects/obj trigger.json` contient une espace |
 | `sprites/` | 16 sprites et leurs métadonnées (voir « Ressources ») |
 | `sounds/` | 8 fichiers sonores, tous référencés par au moins un objet |
-| `backgrounds/` | 3 arrière-plans (`background_start.png`, le titre, sur `background_tiles.png` pour l'écran titre — le même que dans maze_2 ; `background_main.png` pour les labyrinthes) |
+| `backgrounds/` | 2 arrière-plans (`background_start.png`, le titre (le même écran de départ que maze_2), sur `background_tiles.png`, la brique en mosaïque sous le titre et dans tous les niveaux) |
 | `CREDITS.txt` | Mentions de licence des ressources de cet exemple |
 
 ## Objets

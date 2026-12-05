@@ -62,7 +62,7 @@ mudança de fidelidade — uma importação nova do `.gmk` não a incluirá (vej
 | `objects/*.json` | 24 definições de objetos (fonte da verdade; mescladas sobre as cópias incorporadas ao carregar) |
 | `sprites/` | 24 sprites PNG + metadados `.json` |
 | `sounds/` | 10 efeitos sonoros |
-| `backgrounds/` | 2 fundos |
+| `backgrounds/` | 2 fundos (`background_start.png`, o título (o mesmo ecrã inicial que maze_2), sobre `background_tiles.png`, o tijolo em mosaico sob o título e em todos os níveis) |
 | `CREDITS.txt` | Aviso de licenciamento de recursos |
 
 ## Objetos (24)

@@ -75,7 +75,7 @@ mitgeliefertem, aber stummem Satz — tatsächlich verdrahtet: 11
 | `objects/*.json` | 17 Objektdefinitionen — gegen die eingebetteten Kopien in `project.json` geprüft und identisch (keine Veralterung). Hinweis: `objects/obj trigger.json` hat ein Leerzeichen im Dateinamen |
 | `sprites/` | 16 Sprites + Metadaten (siehe Assets) |
 | `sounds/` | 8 Sounddateien, alle von mindestens einem Objekt referenziert |
-| `backgrounds/` | 3 Hintergründe (`background_start.png`, der Titel, über `background_tiles.png` im Titelraum — derselbe Startbildschirm wie in maze_2; `background_main.png` für die Labyrinthe) |
+| `backgrounds/` | 2 Hintergründe (`background_start.png`, der Titel (derselbe Startbildschirm wie in maze_2), über `background_tiles.png`, der Ziegelkachel unter dem Titel und in allen Levels) |
 | `CREDITS.txt` | Lizenzhinweis für die Assets dieses Beispiels |
 
 ## Objekte

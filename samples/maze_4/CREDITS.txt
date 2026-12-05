@@ -10,4 +10,8 @@ documented here — see "Maze samples" / the GMK-imported assets note in
 The pygm2 project structure, event wiring, and any pygm2-authored code
 (e.g. imported script bodies) are part of the PyGameMaker project.
 
+The two backgrounds (backgrounds/background_start.png and
+backgrounds/background_tiles.png) are copies of samples/maze_2's, not GMK
+imports; see that sample for their provenance.
+
 Full project-wide asset licensing: see docs/ASSET_LICENSES.md.

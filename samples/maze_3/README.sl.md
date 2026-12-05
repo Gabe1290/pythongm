@@ -72,7 +72,7 @@ klica `play_sound`/`play_music` prek `sound_background` (glasba),
 | `objects/*.json` | 17 definicij objektov — preverjene glede na vgrajene kopije v `project.json` in identične (brez zastarelosti). Opomba: `objects/obj trigger.json` ima v imenu datoteke dobeseden presledek |
 | `sprites/` | 16 sprite-ov + metapodatki (glejte Vire) |
 | `sounds/` | 8 zvočnih datotek, vse referencirane iz vsaj enega objekta |
-| `backgrounds/` | 3 ozadja (`background_start.png`, naslov, nad `background_tiles.png` v naslovni sobi — isti začetni zaslon kot v maze_2; `background_main.png` za labirinte) |
+| `backgrounds/` | 2 ozadji (`background_start.png`, naslov (isti začetni zaslon kot v maze_2), nad `background_tiles.png`, opečno ploščico pod naslovom in na vseh stopnjah) |
 | `CREDITS.txt` | Obvestilo o licenciranju virov za ta vzorec |
 
 ## Objekti

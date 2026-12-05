@@ -4,9 +4,9 @@
   "width": 480,
   "height": 512,
   "background_color": "#c0c0c0",
-  "background_image": "background_main",
-  "tile_horizontal": false,
-  "tile_vertical": false,
+  "background_image": "background_tiles",
+  "tile_horizontal": true,
+  "tile_vertical": true,
   "instance_count": 105,
   "instances": [
     {
@@ -960,10 +960,10 @@
   "imported": true,
   "backgrounds": [
     {
-      "background_image": "background_main",
+      "background_image": "background_tiles",
       "foreground": false,
       "hspeed": 0.0,
-      "stretch": true,
+      "stretch": false,
       "tile_h": true,
       "tile_v": true,
       "visible": true,

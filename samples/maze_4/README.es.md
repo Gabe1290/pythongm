@@ -65,7 +65,7 @@ el `.gmk` no lo incluirá (ver abajo).
 | `objects/*.json` | 24 definiciones de objetos (fuente de verdad; fusionadas sobre las copias incrustadas al cargar) |
 | `sprites/` | 24 sprites PNG + metadatos `.json` |
 | `sounds/` | 10 efectos de sonido |
-| `backgrounds/` | 2 fondos |
+| `backgrounds/` | 2 fondos (`background_start.png`, el título (la misma pantalla de inicio que maze_2), sobre `background_tiles.png`, el ladrillo en mosaico bajo el título y en todos los niveles) |
 | `CREDITS.txt` | Aviso de licencia de recursos |
 
 ## Objetos (24)

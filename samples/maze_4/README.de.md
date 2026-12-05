@@ -66,7 +66,7 @@ der `.gmk` wird ihn nicht enthalten (siehe unten).
 | `objects/*.json` | 24 Objektdefinitionen (maßgebliche Quelle; beim Laden über die eingebetteten Kopien gemergt) |
 | `sprites/` | 24 Sprite-PNGs + `.json`-Metadaten |
 | `sounds/` | 10 Soundeffekte |
-| `backgrounds/` | 2 Hintergründe |
+| `backgrounds/` | 2 Hintergründe (`background_start.png`, der Titel (derselbe Startbildschirm wie in maze_2), über `background_tiles.png`, der Ziegelkachel unter dem Titel und in allen Levels) |
 | `CREDITS.txt` | Lizenzhinweis für die Assets |
 
 ## Objekte (24)

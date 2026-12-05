@@ -65,7 +65,7 @@ set — genuinely wired up: 11 `play_sound`/`play_music` call sites across
 | `objects/*.json` | 17 object definitions — checked against `project.json`'s embedded copies and identical (no staleness). Note: `objects/obj trigger.json` has a literal space in its filename |
 | `sprites/` | 16 sprites + metadata (see Assets) |
 | `sounds/` | 8 sound files, all referenced from at least one object |
-| `backgrounds/` | 3 backgrounds (`background_start.png`, the title, over `background_tiles.png` in the title room — the same start screen as maze_2; `background_main.png` for the mazes) |
+| `backgrounds/` | 2 backgrounds (`background_start.png`, the title (the same start screen as maze_2), over `background_tiles.png`, the brick tile under the title and every level) |
 | `CREDITS.txt` | Asset licensing notice for this sample |
 
 ## Objects

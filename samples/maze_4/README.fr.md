@@ -61,7 +61,7 @@ fidélité — un nouvel import depuis le `.gmk` ne l'inclura pas (voir plus bas
 | `objects/*.json` | 24 définitions d'objets (référence ; fusionnées par-dessus les copies intégrées au chargement) |
 | `sprites/` | 24 images PNG et leurs métadonnées `.json` |
 | `sounds/` | 10 effets sonores |
-| `backgrounds/` | 2 arrière-plans |
+| `backgrounds/` | 2 arrière-plans (`background_start.png`, le titre (le même écran de départ que maze_2), sur `background_tiles.png`, la brique en mosaïque sous le titre et dans tous les niveaux) |
 | `CREDITS.txt` | Mentions de licence des ressources |
 
 ## Objets (24)

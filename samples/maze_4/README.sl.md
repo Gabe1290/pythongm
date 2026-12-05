@@ -61,7 +61,7 @@ v `maze_1`, in je popravek, ne sprememba zvestobe — svež uvoz iz
 | `objects/*.json` | 24 definicij objektov (vir resnice; ob nalaganju združen z vgrajenimi kopijami) |
 | `sprites/` | 24 slikovnih datotek PNG spritov + metapodatki `.json` |
 | `sounds/` | 10 zvočnih učinkov |
-| `backgrounds/` | 2 ozadji |
+| `backgrounds/` | 2 ozadji (`background_start.png`, naslov (isti začetni zaslon kot v maze_2), nad `background_tiles.png`, opečno ploščico pod naslovom in na vseh stopnjah) |
 | `CREDITS.txt` | Obvestilo o licenciranju virov |
 
 ## Objekti (24)

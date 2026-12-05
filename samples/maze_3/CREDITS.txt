@@ -24,7 +24,6 @@ This includes (non-exhaustive):
   sprites/sprite_wall_corner.png
   sprites/sprite_wall_horizontal.png
   sprites/sprite_wall_vertical.png
-  backgrounds/background_main.png
   backgrounds/background_start.png   (copied from samples/maze_2)
   backgrounds/background_tiles.png   (copied from samples/maze_2)
   sounds/sound_background.ogg

@@ -67,8 +67,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   action started emptying the health bar; the HTML5 export also read it as 0.
 
 ### Changed
-- **maze_3 opens on maze_2's start screen** (the "Maze Game / PyGameMaker" title over tiled bricks);
-  its start logic (score, lives, music, Space) is unchanged.
+- **maze_3 and maze_4 look like maze_2:** maze_2's start screen (the "Maze Game / PyGameMaker"
+  title over tiled bricks, centred in maze_4's larger rooms) and its brick tile under every level.
+  Their `background_main` is removed. Their start logic is unchanged (maze_4's old title also
+  advertised F1 help and F6 loading, which the game never had).
 - **The downloaded IDE now starts simple:** the Beginner edition, every extension switched off, and a
   sample list with only the beginner samples that need no extension. Extensions are switched on in
   Preferences -> Extensions (restart the IDE). Choices already saved in Preferences are kept. Running

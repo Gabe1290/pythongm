@@ -78,7 +78,7 @@ di chiamata `play_sound`/`play_music` su `sound_background` (musica),
 | `objects/*.json` | 17 definizioni di oggetti — verificate rispetto alle copie incorporate di `project.json` e identiche (nessuna obsolescenza). Nota: `objects/obj trigger.json` ha uno spazio letterale nel nome del file |
 | `sprites/` | 16 sprite + metadati (vedi Risorse) |
 | `sounds/` | 8 file audio, tutti referenziati da almeno un oggetto |
-| `backgrounds/` | 3 sfondi (`background_start.png`, il titolo, sopra `background_tiles.png` nella stanza del titolo — la stessa schermata iniziale di maze_2; `background_main.png` per i labirinti) |
+| `backgrounds/` | 2 sfondi (`background_start.png`, il titolo (la stessa schermata iniziale di maze_2), sopra `background_tiles.png`, il mattone ripetuto sotto il titolo e in tutti i livelli) |
 | `CREDITS.txt` | Avviso di licenza delle risorse per questo esempio |
 
 ## Oggetti
