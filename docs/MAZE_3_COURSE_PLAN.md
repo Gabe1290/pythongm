@@ -173,7 +173,7 @@ in-app page-count check).
 - [x] U1 (`413f4efe`) — course infrastructure: `docs/handouts/courses/maze_3/`, builder +
       tests for sample-based courses, empty landing entry. (+ open question 1
       if accepted.)
-- [x] U2 — screenshot generator (game frames per level, event-panel images
+- [x] U2 (`22e901bf`) — screenshot generator (game frames per level, event-panel images
       EN/FR) + truth-test harness for maze_3.
 - [ ] U3 — lesson 1 (start room): 4 kinds × EN/FR + truth tests + wiki.
 - [ ] U4 — lesson 2 (level 1a).
