@@ -444,6 +444,25 @@
         "imported": true,
         "created": "2026-06-05T11:12:38.546499",
         "modified": "2026-06-05T11:12:38.546499"
+      },
+      "background_tiles": {
+        "name": "background_tiles",
+        "asset_type": "background",
+        "file_path": "backgrounds/background_tiles.png",
+        "width": 32,
+        "height": 32,
+        "tile_horizontal": false,
+        "tile_vertical": false,
+        "use_as_tileset": false,
+        "tile_width": 16,
+        "tile_height": 16,
+        "h_offset": 0,
+        "v_offset": 0,
+        "h_sep": 0,
+        "v_sep": 0,
+        "imported": true,
+        "created": "2026-06-05T11:12:38.546499",
+        "modified": "2026-06-05T11:12:38.546499"
       }
     },
     "objects": {
@@ -1456,7 +1475,105 @@
         "imported": true,
         "tiles": [],
         "_external_file": "rooms/room_start.json",
-        "persistent": true
+        "persistent": true,
+        "backgrounds": [
+          {
+            "background_image": "background_tiles",
+            "foreground": false,
+            "hspeed": 0.0,
+            "stretch": false,
+            "tile_h": true,
+            "tile_v": true,
+            "visible": true,
+            "vspeed": 0.0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "background_image": "background_start",
+            "foreground": false,
+            "hspeed": 0.0,
+            "stretch": false,
+            "tile_h": false,
+            "tile_v": false,
+            "visible": true,
+            "vspeed": 0.0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "background_image": "",
+            "foreground": false,
+            "hspeed": 0.0,
+            "stretch": false,
+            "tile_h": false,
+            "tile_v": false,
+            "visible": false,
+            "vspeed": 0.0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "background_image": "",
+            "foreground": false,
+            "hspeed": 0.0,
+            "stretch": false,
+            "tile_h": false,
+            "tile_v": false,
+            "visible": false,
+            "vspeed": 0.0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "background_image": "",
+            "foreground": false,
+            "hspeed": 0.0,
+            "stretch": false,
+            "tile_h": false,
+            "tile_v": false,
+            "visible": false,
+            "vspeed": 0.0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "background_image": "",
+            "foreground": false,
+            "hspeed": 0.0,
+            "stretch": false,
+            "tile_h": false,
+            "tile_v": false,
+            "visible": false,
+            "vspeed": 0.0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "background_image": "",
+            "foreground": false,
+            "hspeed": 0.0,
+            "stretch": false,
+            "tile_h": false,
+            "tile_v": false,
+            "visible": false,
+            "vspeed": 0.0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "background_image": "",
+            "foreground": false,
+            "hspeed": 0.0,
+            "stretch": false,
+            "tile_h": false,
+            "tile_v": false,
+            "visible": false,
+            "vspeed": 0.0,
+            "x": 0,
+            "y": 0
+          }
+        ]
       },
       "room1": {
         "name": "room1",
