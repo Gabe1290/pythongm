@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lessons get the same student handout, worksheet, answer key and teacher guide in EN/FR, a course
   page on the wiki and a section on the Teacher Resources page. First course: *Maze 3, level by
   level* (`docs/MAZE_3_COURSE_PLAN.md`), lessons 1 (the start room), 2 (grid, walls, parents) and 3 (score, goal,
-  controller) 4 (doors) and 5 (monsters) published.
+  controller), 4 (doors), 5 (monsters) and 6 (triggers and bombs) published.
 
 - **Room editor: hover over an instance to see its object's name.** Where several instances are
   stacked at that spot, the tooltip lists them all, topmost first.

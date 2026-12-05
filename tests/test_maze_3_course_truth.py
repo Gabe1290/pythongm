@@ -662,3 +662,95 @@ def test_l5_worksheet_once_the_door_is_open_the_monster_goes_on():
                                             4: remove_all("obj_diamond")},
                watch=lambda r: next(((m.x, m.hspeed) for m in instances(r, "monster_lr")), None))
     assert max(x for x, _ in log[5:]) > 160               # past the door's square
+
+
+# ------------------------------------------------------------------ lesson 6: triggers and bombs
+
+def test_l6_the_objects():
+    objs = objects()
+    trig = objs["obj_trigger"]["events"]["collision_with_obj_person"]["actions"]
+    assert [a["action"] for a in trig] == ["play_sound", "change_instance", "destroy_instance"]
+    assert trig[1]["parameters"] == {"target": "object", "target_object": "obj_bomb", "object": "obj_explosion",
+                                     "perform_events": True}
+    expl = objs["obj_explosion"]
+    assert expl["depth"] == -10 and objs["obj_bomb"]["depth"] == 10 and objs["obj_bomb"]["events"] == {}
+    create = expl["events"]["create"]["actions"]
+    assert [a["action"] for a in create] == ["jump_to_position", "destroy_at_position", "jump_to_position"]
+    assert create[1]["parameters"] == {"object": "non-solid", "x": "200+16", "y": "200+16", "relative": True,
+                                       "radius": "64"}
+    assert [a["action"] for a in expl["events"]["animation_end"]["actions"]] == ["destroy_instance"]
+
+
+def test_l6_level_4_layout():
+    things = [(i["object_name"], i["x"], i["y"]) for i in _room("room4")["instances"]]
+    assert sorted((x, y) for n, x, y in things if n == "obj_bomb") == [(64, 64), (384, 64)]
+    assert sorted((x, y) for n, x, y in things if n == "obj_trigger") == [(96, 416), (416, 416)]
+    assert ("obj_person", 32, 416) in things and ("obj_door", 384, 416) in things
+
+
+def test_l6_the_near_trigger_clears_the_passage_sweets():
+    log = play(room="room4", frames=40, at={3: put("obj_person", 32, 416)}, keys={10: pygame.K_RIGHT}, hold=12,
+               watch=lambda r: (count(r, "obj_bomb"), count(r, "obj_explosion"), count(r, "obj_diamond"),
+                                count(r, "obj_trigger"), r.score))
+    assert log[5] == (2, 0, 14, 2, 0)
+    hit = next(i for i, v in enumerate(log) if v[1] == 2)
+    assert log[hit][2:] == (10, 1, 20)                     # 4 sweets blown away (+20), one trigger left
+    assert sum(1 for v in log if v[1] == 2) == 16          # 16 frames of explosion, about half a second
+
+
+def test_l6_the_second_trigger_has_nothing_left_to_explode():
+    def first_then_second(r):
+        put_on("obj_person", "obj_trigger")(r)
+
+    log = play(room="room4", frames=60, at={3: first_then_second, 40: first_then_second},
+               watch=lambda r: (count(r, "obj_trigger"), count(r, "obj_explosion"), count(r, "obj_diamond")))
+    assert log[38] == (1, 0, 10) and log[-1] == (0, 0, 10)
+
+
+def test_l6_modify_a_smaller_blast(tmp_path):
+    def smaller(objs):
+        objs["obj_explosion"]["events"]["create"]["actions"][1]["parameters"]["radius"] = "32"
+        return ["obj_explosion"]
+    log = play(room="room4", frames=30, at={3: put_on("obj_person", "obj_trigger")},
+               watch=lambda r: (count(r, "obj_diamond"), r.score), project=copy_sample(tmp_path, smaller))
+    assert log[-1] == (11, 15)            # one passage sweet survives: the far one on the left, at (32, 96)
+
+
+def test_l6_modify_without_the_jumps_the_explosion_destroys_itself(tmp_path):
+    def no_jumps(objs):
+        create = objs["obj_explosion"]["events"]["create"]["actions"]
+        objs["obj_explosion"]["events"]["create"]["actions"] = [
+            {"action": "destroy_at_position", "parameters": dict(create[1]["parameters"], x="16", y="16")}]
+        return ["obj_explosion"]
+    log = play(room="room4", frames=30, at={3: put_on("obj_person", "obj_trigger")},
+               watch=lambda r: (count(r, "obj_explosion"), count(r, "obj_diamond")),
+               project=copy_sample(tmp_path, no_jumps))
+    assert all(e == 0 for e, _ in log)                      # never seen
+    assert log[-1][1] == 10                                 # though the sweets are still blown away
+
+
+def _step_on_near_plate(project):
+    return play(room="room4", frames=50, at={3: put("obj_person", 32, 416)}, keys={10: pygame.K_RIGHT}, hold=12,
+                project=project, watch=lambda r: (count(r, "obj_bomb"), count(r, "obj_explosion"),
+                                                  count(r, "obj_diamond"), count(r, "obj_person")))
+
+
+def test_l6_stuck_cases(tmp_path):
+    def self_applies(objs):
+        objs["obj_trigger"]["events"]["collision_with_obj_person"]["actions"][1]["parameters"]["target"] = "self"
+        return ["obj_trigger"]
+
+    def no_events(objs):
+        objs["obj_trigger"]["events"]["collision_with_obj_person"]["actions"][1]["parameters"]["perform_events"] = \
+            False
+        return ["obj_trigger"]
+
+    def no_end(objs):
+        del objs["obj_explosion"]["events"]["animation_end"]
+        return ["obj_explosion"]
+    log = _step_on_near_plate(copy_sample(tmp_path / "a", self_applies))
+    assert log[-1][0] == 2 and log[-1][3] == 0          # bombs stay, the cat is blown away
+    log = _step_on_near_plate(copy_sample(tmp_path / "b", no_events))
+    assert any(v[1] == 2 for v in log) and log[-1][2] == 14   # explosions, but nothing cleared
+    log = _step_on_near_plate(copy_sample(tmp_path / "c", no_end))
+    assert log[-1][1] == 2                               # explosions never go away
