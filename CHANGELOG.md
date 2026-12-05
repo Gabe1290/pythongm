@@ -24,6 +24,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with the arrows around it, instead of an arrow squeezed in front of every box.
 
 ### Fixed
+- **maze_3's bombs now show their explosion.** The explosion's "Destroy at Position" also hit the
+  explosion itself, so it vanished on the frame it appeared and its Animation End never ran; it now
+  steps aside first (as maze_4's does), so the 16-frame blast plays and clears the same area.
+- **The object editor's Events list names keys in the IDE language** (« Flèche gauche »,
+  « <Aucune touche> », « Touche R »…) instead of always in English.
 - **HTML5 and Android/iOS exports now draw a room's background layers** (GameMaker's 8 per-room
   backgrounds), as the game does in the IDE: tiled, stretched, offset or scrolling, and in front of
   the objects when marked foreground. Before, exports showed only the room's single background

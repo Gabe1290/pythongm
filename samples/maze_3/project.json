@@ -1280,8 +1280,8 @@
               {
                 "action": "jump_to_position",
                 "parameters": {
-                  "x": "16",
-                  "y": "16",
+                  "x": "-200",
+                  "y": "-200",
                   "relative": true
                 }
               },
@@ -1289,8 +1289,8 @@
                 "action": "destroy_at_position",
                 "parameters": {
                   "object": "non-solid",
-                  "x": "0",
-                  "y": "0",
+                  "x": "200+16",
+                  "y": "200+16",
                   "relative": true,
                   "radius": "64"
                 }
@@ -1298,8 +1298,8 @@
               {
                 "action": "jump_to_position",
                 "parameters": {
-                  "x": "-16",
-                  "y": "-16",
+                  "x": "200",
+                  "y": "200",
                   "relative": true
                 }
               }

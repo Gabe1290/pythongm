@@ -1672,6 +1672,41 @@ Klicken Sie stattdessen mit der rechten Maustaste auf {1} und fügen Sie die Akt
         <source>Else</source>
         <translation>Sonst</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;No Key&gt;</source>
+        <translation>&lt;Keine Taste&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;Any Key&gt;</source>
+        <translation>&lt;Beliebige Taste&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Left Arrow</source>
+        <translation>Pfeil links</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Right Arrow</source>
+        <translation>Pfeil rechts</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Up Arrow</source>
+        <translation>Pfeil oben</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Down Arrow</source>
+        <translation>Pfeil unten</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Key {0}</source>
+        <translation>Taste {0}</translation>
+    </message>
 </context>
 <context>
     <name>ObjectPalette</name>

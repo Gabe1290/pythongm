@@ -6440,6 +6440,41 @@ Kliknij prawym przyciskiem na {1} i dodaj tam akcję.</translation>
         <source>Else</source>
         <translation>W przeciwnym razie</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;No Key&gt;</source>
+        <translation>&lt;Brak klawisza&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;Any Key&gt;</source>
+        <translation>&lt;Dowolny klawisz&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Left Arrow</source>
+        <translation>Strzałka w lewo</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Right Arrow</source>
+        <translation>Strzałka w prawo</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Up Arrow</source>
+        <translation>Strzałka w górę</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Down Arrow</source>
+        <translation>Strzałka w dół</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Key {0}</source>
+        <translation>Klawisz {0}</translation>
+    </message>
 </context>
 <context>
     <name>RoomEditor</name>

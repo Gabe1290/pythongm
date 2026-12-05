@@ -1672,6 +1672,41 @@ Namesto tega desno kliknite {1} in dejanje dodajte tam.</translation>
         <source>Else</source>
         <translation>Sicer</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;No Key&gt;</source>
+        <translation>&lt;Brez tipke&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;Any Key&gt;</source>
+        <translation>&lt;Katera koli tipka&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Left Arrow</source>
+        <translation>Puščica levo</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Right Arrow</source>
+        <translation>Puščica desno</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Up Arrow</source>
+        <translation>Puščica gor</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Down Arrow</source>
+        <translation>Puščica dol</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Key {0}</source>
+        <translation>Tipka {0}</translation>
+    </message>
 </context>
 <context>
     <name>ObjectPalette</name>

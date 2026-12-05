@@ -4643,6 +4643,41 @@ Clique com o botão direito em {1} e adicione a ação lá.</translation>
         <source>Else</source>
         <translation>Senão</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;No Key&gt;</source>
+        <translation>&lt;Nenhuma tecla&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;Any Key&gt;</source>
+        <translation>&lt;Qualquer tecla&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Left Arrow</source>
+        <translation>Seta esquerda</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Right Arrow</source>
+        <translation>Seta direita</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Up Arrow</source>
+        <translation>Seta para cima</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Down Arrow</source>
+        <translation>Seta para baixo</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Key {0}</source>
+        <translation>Tecla {0}</translation>
+    </message>
 </context>
 <context>
     <name>AssetTreeWidget</name>

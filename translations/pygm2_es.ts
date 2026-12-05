@@ -4059,6 +4059,41 @@ Haga clic derecho en {1} y añada la acción allí.</translation>
         <source>Else</source>
         <translation>Si no</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;No Key&gt;</source>
+        <translation>&lt;Ninguna tecla&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>&lt;Any Key&gt;</source>
+        <translation>&lt;Cualquier tecla&gt;</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Left Arrow</source>
+        <translation>Flecha izquierda</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Right Arrow</source>
+        <translation>Flecha derecha</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Up Arrow</source>
+        <translation>Flecha arriba</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Down Arrow</source>
+        <translation>Flecha abajo</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/events/_render.py" line="221"/>
+        <source>Key {0}</source>
+        <translation>Tecla {0}</translation>
+    </message>
 </context>
 <context>
     <name>ObjectPalette</name>

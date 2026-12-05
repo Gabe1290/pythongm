@@ -211,13 +211,23 @@ class RenderMixin:
                     sub_item = QTreeWidgetItem(event_item)
                     icon = key_icons.get(display_key, "⌨️")
 
-                    # Format key display name
-                    if display_key == "nokey":
-                        display_name = "<No Key>"
-                    elif display_key in ["left", "right", "up", "down"]:
-                        display_name = f"{display_key.title()} Arrow"
+                    # Format key display name (translated; a single letter in capitals)
+                    lowered = display_key.lower()
+                    if lowered == "nokey":
+                        display_name = self.tr("<No Key>")
+                    elif lowered == "anykey":
+                        display_name = self.tr("<Any Key>")
+                    elif lowered == "left":
+                        display_name = self.tr("Left Arrow")
+                    elif lowered == "right":
+                        display_name = self.tr("Right Arrow")
+                    elif lowered == "up":
+                        display_name = self.tr("Up Arrow")
+                    elif lowered == "down":
+                        display_name = self.tr("Down Arrow")
                     else:
-                        display_name = f"Key {display_key}"
+                        shown = display_key.upper() if len(display_key) == 1 else display_key
+                        display_name = self.tr("Key {0}").format(shown)
 
                     sub_item.setText(0, f"{icon} {display_name}")
                     sub_item.setText(1, self.tr("{0} actions").format(len(sub_data.get('actions', []))))
