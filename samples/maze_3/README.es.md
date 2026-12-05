@@ -57,7 +57,9 @@ conjunto incluido pero silencioso de `maze_2` — realmente conectados:
   instantáneamente una vida y reinicia la sala; **N**/**P** saltan
   directamente a la siguiente/anterior sala — útiles para pruebas,
   pero también un salto de nivel con el que un jugador podría
-  tropezar por accidente.
+  tropezar por accidente. Antes comprueban con *Si existe sala siguiente* /
+  *Si existe sala anterior*, así que en la última (o la primera) sala no hacen
+  nada.
 
 ## Estructura del proyecto
 

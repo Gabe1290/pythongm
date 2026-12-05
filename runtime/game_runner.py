@@ -42,6 +42,13 @@ from utils.project_file_merge import merge_room_file, merge_object_file
 from events.plugin_loader import load_all_plugins
 from runtime import extension_hooks
 from config.blockly_translations import get_runtime_translation
+
+# English text of the runtime notices (translations: RUNTIME_TRANSLATIONS).
+RUNTIME_NOTICE_ENGLISH = {
+    'ROOM_END_NEXT': '{action}: "{room}" is the last room, so nothing happens',
+    'ROOM_END_PREVIOUS': '{action}: "{room}" is the first room, so nothing happens',
+    'ROOM_END_HINT': 'Check first with "{test}".',
+}
 from core.logger import get_logger
 logger = get_logger(__name__)
 
@@ -1367,8 +1374,9 @@ class GameRunner(InputMixin, CollisionMixin):
         else:
             logger.debug(f"  ⚠️ Could not find room data for '{first_room_name}'")
 
-    def goto_next_room(self):
-        """Go to the next room"""
+    def goto_next_room(self, requester=None):
+        """Go to the next room. ``requester``: the object that asked, named in
+        the notice shown when there is no next room."""
         logger.debug("🚪 goto_next_room called")
         if not self.current_room:
             logger.debug("❌ No current room!")
@@ -1388,12 +1396,12 @@ class GameRunner(InputMixin, CollisionMixin):
                 logger.debug(f"➡️  Changing from '{self.current_room.name}' (index {current_index}) to '{next_room_name}' (index {next_index})")
                 self.change_room(next_room_name)
             else:
-                logger.debug(f"⚠️  Already at last room '{self.current_room.name}'")
+                self.show_room_end_notice("next", self.current_room.name, requester)
         except ValueError:
             logger.debug(f"❌ Current room '{self.current_room.name}' not in room list")
 
-    def goto_previous_room(self):
-        """Go to the previous room"""
+    def goto_previous_room(self, requester=None):
+        """Go to the previous room (see goto_next_room for ``requester``)."""
         logger.debug("🚪 goto_previous_room called")
         if not self.current_room:
             logger.debug("❌ No current room!")
@@ -1413,9 +1421,96 @@ class GameRunner(InputMixin, CollisionMixin):
                 logger.debug(f"⬅️  Changing from '{self.current_room.name}' (index {current_index}) to '{prev_room_name}' (index {prev_index})")
                 self.change_room(prev_room_name)
             else:
-                logger.debug(f"⚠️  Already at first room '{self.current_room.name}'")
+                self.show_room_end_notice("previous", self.current_room.name, requester)
         except ValueError:
             logger.debug(f"❌ Current room '{self.current_room.name}' not in room list")
+
+    # How long a runtime notice stays on screen, in frames (about 3 s at 60 fps).
+    RUNTIME_NOTICE_FRAMES = 180
+
+    def show_room_end_notice(self, direction: str, room_name: str, requester=None):
+        """Next Room in the last room / Previous Room in the first one does
+        nothing, as before -- but says so on screen instead of only in a debug
+        log, and names the test that avoids it (GameMaker stops with an error
+        here; a student must see that the request went nowhere)."""
+        from core.ui_names import _lookup
+        lang = self.language or "en"
+        if direction == "next":
+            action_key, test_key = "next_room", "if_next_room_exists"
+            action_en, test_en = "Next Room", "If Next Room Exists"
+            template = 'ROOM_END_NEXT'
+        else:
+            action_key, test_key = "previous_room", "if_previous_room_exists"
+            action_en, test_en = "Previous Room", "If Previous Room Exists"
+            template = 'ROOM_END_PREVIOUS'
+        sentence = get_runtime_translation(template, lang)
+        if sentence == template:
+            sentence = RUNTIME_NOTICE_ENGLISH[template]
+        hint = get_runtime_translation('ROOM_END_HINT', lang)
+        if hint == 'ROOM_END_HINT':
+            hint = RUNTIME_NOTICE_ENGLISH['ROOM_END_HINT']
+        main = sentence.format(action=_lookup("core.action", action_key, lang) or action_en,
+                               room=room_name)
+        if requester:
+            main += f" ({requester})"
+        self.show_runtime_notice([main, hint.format(test=_lookup("core.action", test_key, lang) or test_en)])
+
+    def show_runtime_notice(self, lines):
+        """Show ``lines`` at the bottom of the game window for a few seconds,
+        without stopping the game. Asking again (e.g. every frame) keeps the
+        one notice up; it never stacks or blocks."""
+        lines = [lines] if isinstance(lines, str) else list(lines)
+        if lines != getattr(self, "_runtime_notice", None):
+            logger.warning("Runtime notice: " + " ".join(lines))
+            self._runtime_notice_surface = None
+        self._runtime_notice = lines
+        self._runtime_notice_frames = self.RUNTIME_NOTICE_FRAMES
+
+    @staticmethod
+    def _wrap_notice_line(font, line, max_width):
+        """Split ``line`` at spaces so each piece fits ``max_width`` pixels (a
+        single word wider than that stays whole)."""
+        pieces, current = [], ""
+        for word in line.split(" "):
+            candidate = word if not current else current + " " + word
+            if current and font.size(candidate)[0] > max_width:
+                pieces.append(current)
+                current = word
+            else:
+                current = candidate
+        pieces.append(current)
+        return pieces
+
+    def _draw_runtime_notice(self):
+        """Draw the current runtime notice (if any) over the frame."""
+        if getattr(self, "_runtime_notice_frames", 0) <= 0 or not self.screen:
+            return
+        self._runtime_notice_frames -= 1
+        surface = getattr(self, "_runtime_notice_surface", None)
+        width = self.screen.get_width()
+        if surface is None or surface.get_width() != width:
+            # Rendered once per notice and kept as a Surface: a pygame Font
+            # must not outlive pygame.quit() (see the micro:bit landmine).
+            try:
+                font = pygame.font.Font(None, 22)
+            except Exception:
+                font = pygame.font.SysFont('arial', 16)
+            pad = 8
+            rendered = []
+            for i, line in enumerate(self._runtime_notice):
+                colour = (255, 236, 150) if i == 0 else (235, 235, 235)
+                for part in self._wrap_notice_line(font, line, width - 2 * pad):
+                    rendered.append(font.render(part, True, colour))
+            height = sum(r.get_height() for r in rendered) + pad * 2 + 2 * (len(rendered) - 1)
+            surface = pygame.Surface((width, height), pygame.SRCALPHA)
+            surface.fill((20, 20, 20, 215))
+            pygame.draw.line(surface, (255, 200, 60), (0, 0), (width, 0), 2)
+            y = pad
+            for r in rendered:
+                surface.blit(r, (pad, y))
+                y += r.get_height() + 2
+            self._runtime_notice_surface = surface
+        self.screen.blit(surface, (0, self.screen.get_height() - surface.get_height()))
 
     def get_room_list(self) -> List[str]:
         """Get ordered list of room names"""
@@ -1726,6 +1821,9 @@ class GameRunner(InputMixin, CollisionMixin):
                 instance._draw_queue = []
                 instance.action_executor.execute_event(instance, 'draw_gui', events)
                 instance._process_draw_queue(self.screen)
+
+        # A runtime notice (e.g. Next Room in the last room) above everything
+        self._draw_runtime_notice()
 
         # Update display
         pygame.display.flip()

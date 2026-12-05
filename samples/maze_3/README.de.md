@@ -57,7 +57,9 @@ mitgeliefertem, aber stummem Satz — tatsächlich verdrahtet: 11
 - **Debug-Tasten** befinden sich auf `controller_main`: **R** kostet
   sofort ein Leben und startet den Raum neu; **N**/**P** springen
   direkt zum nächsten/vorherigen Raum — nützlich zum Testen, aber auch
-  ein Level-Skip, in den ein Spieler versehentlich hineinstolpern könnte.
+  ein Level-Skip, in den ein Spieler versehentlich hineinstolpern könnte. Sie prüfen
+  zuerst mit *Wenn nächster Raum existiert* / *Wenn vorheriger Raum existiert*,
+  im letzten (oder ersten) Raum tun sie also nichts.
 
 ## Projektstruktur
 

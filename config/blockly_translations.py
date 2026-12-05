@@ -784,6 +784,47 @@ def register_block_translations(mapping) -> None:
 # Languages: de, es, fr, it, ru, sl, uk (active IDE languages)
 #            + ja, ko, nl, pl, pt, tr, zh (additional)
 RUNTIME_TRANSLATIONS = {
+    # Notice when Next/Previous Room has nowhere to go (runtime/game_runner.py
+    # show_room_end_notice; English text in RUNTIME_NOTICE_ENGLISH there).
+    'ROOM_END_NEXT': {
+        'fr': '{action} : « {room} » est la dernière salle, donc rien ne se passe',
+        'de': '{action}: „{room}“ ist der letzte Raum, also passiert nichts',
+        'es': '{action}: «{room}» es la última sala, así que no pasa nada',
+        'it': "{action}: «{room}» è l'ultima stanza, quindi non succede nulla",
+        'pt': '{action}: «{room}» é a última sala, por isso nada acontece',
+        'ru': '{action}: «{room}» — последняя комната, поэтому ничего не происходит',
+        'uk': '{action}: «{room}» — остання кімната, тому нічого не відбувається',
+        'sl': '{action}: »{room}« je zadnja soba, zato se nič ne zgodi',
+        'pl': '{action}: „{room}” to ostatnia sala, więc nic się nie dzieje',
+        'ja': '{action}: 「{room}」は最後のルームなので、何も起こりません',
+        'zh': '{action}：“{room}”是最后一个房间，所以什么也不会发生',
+    },
+    'ROOM_END_PREVIOUS': {
+        'fr': '{action} : « {room} » est la première salle, donc rien ne se passe',
+        'de': '{action}: „{room}“ ist der erste Raum, also passiert nichts',
+        'es': '{action}: «{room}» es la primera sala, así que no pasa nada',
+        'it': '{action}: «{room}» è la prima stanza, quindi non succede nulla',
+        'pt': '{action}: «{room}» é a primeira sala, por isso nada acontece',
+        'ru': '{action}: «{room}» — первая комната, поэтому ничего не происходит',
+        'uk': '{action}: «{room}» — перша кімната, тому нічого не відбувається',
+        'sl': '{action}: »{room}« je prva soba, zato se nič ne zgodi',
+        'pl': '{action}: „{room}” to pierwsza sala, więc nic się nie dzieje',
+        'ja': '{action}: 「{room}」は最初のルームなので、何も起こりません',
+        'zh': '{action}：“{room}”是第一个房间，所以什么也不会发生',
+    },
+    'ROOM_END_HINT': {
+        'fr': "Vérifie d'abord avec « {test} ».",
+        'de': 'Prüfe zuerst mit „{test}“.',
+        'es': 'Compruébalo antes con «{test}».',
+        'it': 'Controlla prima con «{test}».',
+        'pt': 'Verifica primeiro com «{test}».',
+        'ru': 'Сначала проверь с помощью «{test}».',
+        'uk': 'Спочатку перевір за допомогою «{test}».',
+        'sl': 'Najprej preveri z »{test}«.',
+        'pl': 'Najpierw sprawdź za pomocą „{test}”.',
+        'ja': '先に「{test}」で確認しましょう。',
+        'zh': '请先用“{test}”检查。',
+    },
     # Highscore dialog
     "HIGH SCORES": {
         "de": "BESTENLISTE",

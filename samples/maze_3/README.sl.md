@@ -54,7 +54,9 @@ klica `play_sound`/`play_music` prek `sound_background` (glasba),
 - **Razhroščevalne tipke** živijo na `controller_main`: **R** takoj
   stane življenje in ponovno zažene sobo; **N**/**P** neposredno
   skočita v naslednjo/prejšnjo sobo — uporabno za testiranje, a tudi
-  preskok stopnje, v katerega bi igralec lahko po nesreči zabredel.
+  preskok stopnje, v katerega bi igralec lahko po nesreči zabredel. Najprej
+  preverita s *Če obstaja naslednja soba* / *Če obstaja prejšnja soba*, zato v
+  zadnji (ali prvi) sobi ne naredita ničesar.
 
 ## Struktura projekta
 

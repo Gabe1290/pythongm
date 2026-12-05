@@ -474,13 +474,13 @@ class InputMixin:
             if instance.next_room_flag:
                 instance.next_room_flag = False
                 logger.debug("➡️  Going to next room...")
-                self.goto_next_room()
+                self.goto_next_room(instance.object_name)
                 return
 
             if instance.previous_room_flag:
                 instance.previous_room_flag = False
                 logger.debug("⬅️  Going to previous room...")
-                self.goto_previous_room()
+                self.goto_previous_room(instance.object_name)
                 return
 
             if instance.restart_game_flag:

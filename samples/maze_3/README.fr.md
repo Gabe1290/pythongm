@@ -53,7 +53,9 @@ mais muet de `maze_2` — réellement utilisés : 11 appels à `play_sound` /
 - **Touches de test** sur `controller_main` : **R** coûte immédiatement une vie
   et relance la salle ; **N** et **P** sautent directement à la salle suivante ou
   précédente — pratique pour tester, mais c'est aussi un moyen de sauter un
-  niveau sur lequel un joueur peut tomber par hasard.
+  niveau sur lequel un joueur peut tomber par hasard. Elles vérifient d'abord avec
+  *Si salle suivante existe* / *Si salle précédente existe* : dans la dernière
+  (ou la première) salle, elles ne font rien.
 
 ## Structure du projet
 

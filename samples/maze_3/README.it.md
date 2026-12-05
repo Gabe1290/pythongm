@@ -61,7 +61,8 @@ di chiamata `play_sound`/`play_music` su `sound_background` (musica),
   istantaneamente una vita e riavvia la stanza; **N**/**P** saltano
   direttamente alla stanza successiva/precedente — utili per testare,
   ma anche un salto di livello in cui un giocatore potrebbe inciampare
-  per caso.
+  per caso. Prima controllano con *Se esiste stanza successiva* / *Se esiste stanza
+  precedente*, quindi nell'ultima (o nella prima) stanza non fanno nulla.
 
 ## Struttura del progetto
 

@@ -56,7 +56,9 @@ pontos de chamada `play_sound`/`play_music` em `sound_background`
 - **Teclas de depuração** vivem em `controller_main`: **R** custa
   instantaneamente uma vida e reinicia a sala; **N**/**P** pulam
   diretamente para a próxima/anterior sala — úteis para testes, mas
-  também um salto de nível no qual um jogador poderia tropeçar por acidente.
+  também um salto de nível no qual um jogador poderia tropeçar por acidente. Primeiro
+  verificam com *Se existe sala seguinte* / *Se existe sala anterior*, por isso na
+  última (ou na primeira) sala não fazem nada.
 
 ## Estrutura do projeto
 

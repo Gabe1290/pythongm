@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with the arrows around it, instead of an arrow squeezed in front of every box.
 
 ### Fixed
+- **Next Room in the last room (or Previous Room in the first) no longer fails silently.** It still
+  does nothing, but the game window now shows a notice for a few seconds naming the room, the object
+  that asked, and the test that avoids it ("Check first with *If Next Room Exists*"), in the game's
+  language; it is also logged as a warning. It used to go only to a debug log no student sees.
+- **maze_3's N / P debug keys check first** with *If Next / Previous Room Exists*, like its goal,
+  so they are a correct example (the guides say so in all nine languages).
 - **Blockly showed GameMaker-style conditions wrongly.** In the action list a question guards only the
   next action (and an Else the one after it). Blockly drew such a question as an empty "if / then /
   else" block with the guarded actions stacked after it, so the blocks said something the game does

@@ -48,7 +48,8 @@ set — genuinely wired up: 11 `play_sound`/`play_music` call sites across
   way.
 - **Debug keys** live on `controller_main`: **R** instantly costs a life and
   restarts the room; **N**/**P** jump to the next/previous room outright —
-  useful for testing, but also a level-skip a player could stumble into.
+  useful for testing, but also a level-skip a player could stumble into. They check first with *If Next Room Exists* /
+  *If Previous Room Exists*, so in the last (or first) room they do nothing.
 
 ## Project structure
 

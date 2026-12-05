@@ -97,8 +97,15 @@
       "N": {
         "actions": [
           {
-            "action": "next_room",
-            "parameters": {}
+            "action": "if_next_room_exists",
+            "parameters": {
+              "then_actions": [
+                {
+                  "action": "next_room",
+                  "parameters": {}
+                }
+              ]
+            }
           }
         ],
         "key_code": 110
@@ -106,8 +113,15 @@
       "P": {
         "actions": [
           {
-            "action": "previous_room",
-            "parameters": {}
+            "action": "if_previous_room_exists",
+            "parameters": {
+              "then_actions": [
+                {
+                  "action": "previous_room",
+                  "parameters": {}
+                }
+              ]
+            }
           }
         ],
         "key_code": 112
