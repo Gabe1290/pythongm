@@ -7,3 +7,9 @@
 A course built on the bundled sample **Maze — Level 3** (Welcome tab, **Try a sample game**), read and changed in the object editor's **Blockly** tab: the events and actions appear as coloured blocks, and every handout shows the blocks it talks about. It covers the same seven lessons as [Maze 3, level by level](Course-maze-3), which uses the Events list instead; teachers pick one of the two.
 
 *This course is being written: the lessons appear below as they are published.*
+
+## Published lessons
+
+| Lesson | Student handout | Worksheet | Answer key | Teacher guide |
+|---|---|---|---|---|
+| Maze 3 with Blockly — Lesson 1: The Start Room | [Student handout](Student-Handout-maze-3-blockly-01-start-room) | [Worksheet](Worksheet-maze-3-blockly-01-start-room) | [Answer key](Answer-Key-maze-3-blockly-01-start-room) | [Teacher guide](Teacher-Guide-maze-3-blockly-01-start-room) |

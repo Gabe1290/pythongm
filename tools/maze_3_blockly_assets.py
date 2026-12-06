@@ -14,6 +14,8 @@ Output, in docs/handouts/courses/maze_3_blockly/:
   2x for print;
 * ``<lesson>/<frame>.png`` -- the game frames, copied from the Events-list
   course (same game, same pictures: tools/maze_3_course_assets.py);
+* ``01_start_room/editor_blockly_<lang>.png`` -- the whole Object Editor
+  with the Blockly tab open and outlined (EDITOR_SHOT);
 * ``block_labels.json`` -- the text of every block, as the page shows it, per
   language/object/event; the names test checks the handouts against it.
 
@@ -237,6 +239,98 @@ def render_labels(lang):
     return json.loads((out / "labels.json").read_text(encoding="utf-8")), out
 
 
+EDITOR_SHOT = ("01_start_room", "controller_start")     # lesson, object: where the Blockly tab is
+
+
+def editor_name(lang):
+    return f"editor_blockly_{lang}.png"
+
+
+def _devtools_screenshot(port, url_part, page):
+    """PNG bytes of the web page whose URL contains url_part, rendered by
+    Chromium itself through the DevTools protocol: a widget grab of a
+    QWebEngineView is blank without a real display, this is not."""
+    import asyncio
+    import threading
+    import urllib.request
+    box = {}
+
+    def shot():
+        try:
+            import websockets
+            targets = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/json"))
+            ws_url = [t for t in targets if t.get("type") == "page" and url_part in t.get("url", "")][0][
+                "webSocketDebuggerUrl"]
+
+            async def go():
+                async with websockets.connect(ws_url, max_size=100_000_000) as ws:
+                    await ws.send(json.dumps({"id": 1, "method": "Page.captureScreenshot",
+                                              "params": {"format": "png"}}))
+                    while True:
+                        msg = json.loads(await ws.recv())
+                        if msg.get("id") == 1:
+                            return msg
+            box["r"] = asyncio.run(go())
+        except Exception as e:         # reported below, in the Qt thread
+            box["r"] = {"error": repr(e)}
+    threading.Thread(target=shot, daemon=True).start()
+    page.wait_for(lambda: "r" in box, "DevTools screenshot")
+    if "result" not in box["r"]:
+        raise RuntimeError(f"DevTools screenshot failed: {box['r']}")
+    return base64.b64decode(box["r"]["result"]["data"])
+
+
+def editor_screenshot(lang, out_png, port):
+    """The whole Object Editor of EDITOR_SHOT's object, Blockly tab open, in a
+    real IDE (offscreen) on a copy of the sample, the Blockly tab outlined in
+    red. The Qt parts are a widget grab; the web view's area is Chromium's
+    own rendering of the page (_devtools_screenshot)."""
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PySide6.QtCore import QPoint
+    from PySide6.QtGui import QColor, QImage, QPainter, QPen
+    from PySide6.QtWidgets import QApplication
+    from utils.config import Config
+    Config.set("recent_projects", [])
+    Config.set("edition", "advanced")             # the course's edition: intermediate blocks
+    app = QApplication.instance() or QApplication([])
+    from core.language_manager import get_language_manager
+    get_language_manager().set_language(lang)
+    from core.ide_window import PyGameMakerIDE
+    project = Path(tempfile.mkdtemp(prefix="maze3_blockly_project_")) / "maze_3"
+    shutil.copytree(SAMPLE, project)
+    ide = PyGameMakerIDE()
+    ide.resize(1900, 1050)
+    ide.show()
+    ide.load_project(str(project))
+    lesson, obj = EDITOR_SHOT
+    ide.open_object_editor(obj, ide.asset_manager.get_asset("objects", obj))
+    editor = ide.open_editors[ide._editor_key("objects", obj)]
+    editor.center_tabs.setCurrentIndex(editor._blockly_tab_index)
+    waiter = Page.__new__(Page)                    # its wait helpers only
+    waiter.wait_for(lambda: getattr(editor, "blockly_tab", None) is not None, "Blockly tab")
+    widget = editor.blockly_tab.blockly_widget
+    waiter.wait_for(lambda: widget._page_ready, "Blockly page")
+    waiter.wait(2500)
+    # The zoom and trash icons come from Blockly's default media URL on the
+    # internet (TODO.md); without a connection they draw as broken tiles.
+    # The lesson does not use them.
+    widget.web_view.page().runJavaScript(
+        "document.querySelectorAll('.blocklyZoom,.blocklyTrash').forEach(function(n){ n.style.display = 'none'; })")
+    waiter.wait(500)
+    page_png = _devtools_screenshot(port, "blockly_workspace", waiter)
+    shot = editor.grab().toImage().convertToFormat(QImage.Format_ARGB32)
+    view = widget.web_view
+    painter = QPainter(shot)
+    painter.drawImage(view.mapTo(editor, QPoint(0, 0)), QImage.fromData(page_png))
+    bar = editor.center_tabs.tabBar()
+    rect = bar.tabRect(editor._blockly_tab_index).translated(bar.mapTo(editor, QPoint(0, 0)))
+    painter.setPen(QPen(QColor(220, 30, 30), 4))
+    painter.drawRoundedRect(rect.adjusted(-3, -3, 3, 3), 6, 6)
+    painter.end()
+    if not shot.save(str(out_png)):
+        raise RuntimeError(f"could not save {out_png}")
+
+
 def build():
     labels, made = {}, []
     for lang in LANGS:
@@ -256,6 +350,10 @@ def build():
             if not frame.name.startswith("events_"):
                 shutil.copyfile(frame, COURSE / lesson / frame.name)
                 made.append(COURSE / lesson / frame.name)
+    for lang in LANGS:
+        out = COURSE / EDITOR_SHOT[0] / editor_name(lang)
+        subprocess.run([sys.executable, __file__, "--editor", lang, str(out)], check=True, env=os.environ.copy())
+        made.append(out)
     LABELS.write_text(json.dumps(labels, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     return made
 
@@ -270,6 +368,12 @@ def _private_home():
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
     _private_home()
+    if sys.argv[1:2] == ["--editor"]:
+        port = 9300 + os.getpid() % 500
+        os.environ["QTWEBENGINE_REMOTE_DEBUGGING"] = f"127.0.0.1:{port}"
+        editor_screenshot(sys.argv[2], Path(sys.argv[3]), port)
+        sys.stdout.flush()
+        os._exit(0)
     if sys.argv[1:2] == ["--lang"]:
         out_dir = Path(sys.argv[3])
         result = render_language(sys.argv[2], out_dir)

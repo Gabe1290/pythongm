@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from _maze3 import SAMPLE  # noqa: E402
+import pygame  # noqa: E402
+
+from _maze3 import SAMPLE, play  # noqa: E402
 from test_maze_3_course_projects import _check, mcp  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("maze_3_blockly_edits", ROOT / "tools" / "maze_3_blockly_edits.py")
@@ -55,17 +57,42 @@ def _project_with(tmp_path, obj, events):
     return project
 
 
-def test_every_task_matches_a_reference_project():
+def _lives_after_space(project):
+    return play(frames=20, keys={10: pygame.K_SPACE}, project=project,
+                watch=lambda r: (r.current_room.name, r.lives))[-1]
+
+
+# This course's own "Stuck?" cases: what the handout says happens.
+STUCK = {
+    # Set lives to 5, but dragged out of "When created": the block is in no
+    # event, so the game keeps its default 3 lives.
+    "loose_lives_5": lambda project: _lives_after_space(project) == ("room1", 3),
+}
+
+
+def _check_task(task, project):
+    if task in STUCK:
+        assert STUCK[task](project), task
+    else:
+        _check(task, project)
+
+
+def test_every_task_has_a_check():
     variants = {(v[0], v[1]) for v in mcp.VARIANTS}
     for lesson, task, *_ in edits.TASKS:
-        assert (lesson, task) in variants, task
+        assert (lesson, task) in variants or task in STUCK, task
 
 
 @pytest.mark.parametrize("lesson,task,obj", [t[:3] for t in edits.TASKS])
 def test_the_task_done_in_blockly_does_what_the_handout_says(lesson, task, obj, generated, tmp_path):
     result = generated[task]
     assert "error" not in result, result.get("error")
-    _check(task, _project_with(tmp_path, obj, result["events"]))
+    _check_task(task, _project_with(tmp_path, obj, result["events"]))
+
+
+def test_a_loose_block_is_in_no_event(generated):
+    actions = generated["loose_lives_5"]["events"]["create"]["actions"]
+    assert "set_lives" not in [a["action"] for a in actions]
 
 
 def test_unedited_blockly_output_fails_every_check(generated, tmp_path):
@@ -73,5 +100,7 @@ def test_unedited_blockly_output_fails_every_check(generated, tmp_path):
     object as Blockly generates it WITHOUT the edit fails each one."""
     plain = edits.generate_unedited(tmp_path / "plain.json")
     for lesson, task, obj, _ops in edits.TASKS:
+        if task in STUCK:
+            continue           # a Stuck? case may well match the plain sample
         with pytest.raises(AssertionError):
             _check(task, _project_with(tmp_path / task, obj, plain[task]["events"]))

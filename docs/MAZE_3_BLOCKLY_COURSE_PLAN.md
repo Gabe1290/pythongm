@@ -113,7 +113,16 @@ rows (e.g. a block dropped outside the event block does nothing).
       "less or equal"; it now also skips from 11 to 9 sweets. The yellow-HUD
       task in Blockly is the colour alone (the lives' scale has no block field,
       and the check passes without it).
-- [ ] B3 — lesson 1 (start room).
+- [x] B3 — lesson 1 (start room) (git log: "B3"). Adds the Object Editor
+      screenshot: a real IDE offscreen on a copy of the sample, the Qt parts
+      grabbed, the web view's area filled with Chromium's own rendering via the
+      DevTools protocol (`QTWEBENGINE_REMOTE_DEBUGGING` + `Page.captureScreenshot`;
+      a widget grab of a QWebEngineView is blank offscreen), the Blockly tab
+      outlined in red; the zoom/trash icons are hidden (they load from the
+      internet, TODO.md). New Stuck? row checked in the engine: a block dragged
+      out of its event block is in no event (harness verb "detach").
+      Found and fixed: the ODT generator printed `*italic*` asterisks (TODO.md:
+      the older ODTs are not regenerated).
 - [ ] B4 — lesson 2 (level 1a: grid, walls, parents).
 - [ ] B5 — lesson 3 (level 1b: score, goal, controller).
 - [ ] B6 — lesson 4 (level 2: doors).

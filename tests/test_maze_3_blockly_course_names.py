@@ -31,6 +31,8 @@ LANGS = assets.LANGS
 
 # lesson folder -> block types the lesson teaches (the handouts name each one)
 TAUGHT = {
+    "01_start_room": ["event_create", "score_set", "custom_set_window_caption", "lives_set", "custom_play_music",
+                      "event_keyboard_held", "room_goto_next", "custom_restart_game"],
 }
 
 
@@ -85,6 +87,11 @@ def test_every_lesson_has_its_block_pictures_and_nothing_else():
                   if assets.shown_in(lesson, o, e) for lang in LANGS}
         assert wanted, lesson
         assert {p.name for p in folder.glob("blocks_*.png")} == wanted, lesson
+
+
+def test_lesson_1_has_the_editor_screenshot():
+    for lang in LANGS:
+        assert (COURSE / assets.EDITOR_SHOT[0] / assets.editor_name(lang)).is_file()
 
 
 def test_every_lesson_spec_names_real_events():

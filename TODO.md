@@ -2545,3 +2545,26 @@ the pre-existing methods' value ranges (nothing exercised those at
 runtime before), an end-to-end `direction_expr="choose(...)"` run against
 that real instance, and HTML5 structural checks. Full suite 5641 → 5660
 passed, 0 failed.
+
+## Blockly: the zoom and trash icons need the internet
+
+Found 2026-12-06 while making the maze_3 Blockly course's editor screenshot.
+`editors/object_editor/blockly/blockly_workspace.html` calls `Blockly.inject`
+without a `media` option, so Blockly loads its sprites (zoom +/-/reset, the
+trash can) and sounds from `https://blockly-demo.appspot.com/static/media/`.
+In a classroom without internet they draw as broken tiles. Fix: vendor
+Blockly's `media/` folder next to `lib/` and pass `media: 'lib/media/'`
+(and include it in the PyInstaller data files).
+
+## Handout ODTs: italics show their asterisks (generator fixed, old ODTs not regenerated)
+
+Found 2026-12-06. `scripts/generate_tutorial_handouts_odt.py` never converted
+`*italic*`, so every generated ODT printed the asterisks: 1,569 italics in
+138 ODTs (all tutorials' handouts and the *Maze 3, level by level* course).
+The generator now converts them (`tests/test_odt_handout_inline_formatting.py`);
+the maze_3 Blockly course is generated with the fix. The other ODTs were left
+alone because the generator never overwrites and some may hold hand edits:
+to fix one, check it has no hand edits, delete it, rerun the generator and
+`scripts/build_teacher_wiki.py`, then republish. Never the files listed in
+`docs/handouts/hand_exported.txt`.
+

@@ -186,11 +186,23 @@ def _image_size_cm(path, pct):
     return width_cm, height_cm
 
 
+# *italic*: an asterisk that opens a word and one that closes it, never
+# inside a word (8*other.hspeed) and never part of **bold**.
+_ITALIC = re.compile(r"(?<![*\w])\*(?![\s*])(.+?)(?<![\s*])\*(?![*\w])")
+
+
 def _inline(text):
-    text = html.escape(text, quote=False)
-    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
-    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
-    return text
+    """**bold**, *italic* and `code`; nothing inside a code span is touched."""
+    out = []
+    for i, part in enumerate(re.split(r"(`[^`]+`)", text)):
+        if i % 2:
+            out.append(f"<code>{html.escape(part[1:-1], quote=False)}</code>")
+            continue
+        part = html.escape(part, quote=False)
+        part = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", part)
+        part = _ITALIC.sub(r"<em>\1</em>", part)
+        out.append(part)
+    return "".join(out)
 
 
 def md_to_html(md_text, src_dir=None):

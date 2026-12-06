@@ -18,7 +18,8 @@ An op is (verb, where, block_type, n, name, value):
 * block_type, n: the n-th block of that type inside it, in workspace order;
 * verbs: "field" sets the block's field ``name``; "input" sets the value
   block plugged into input ``name`` (a number or text block); "delete"
-  deletes the block, the blocks below move up; "unwrap" takes the blocks out
+  deletes the block, the blocks below move up; "detach" drags it out of its
+  event onto the empty workspace (the blocks below move up); "unwrap" takes the blocks out
   of a C-shaped block (its DO input) and deletes it; "delete_event" deletes
   the whole event block (block_type, n, name, value unused).
 
@@ -54,8 +55,12 @@ def _each_xy(value_x, value_y):
     return ops
 
 
-# (lesson, task = the first course's reference-project variant it matches, object, ops)
+# (lesson, task, object, ops). A task named after one of the first course's
+# reference-project variants is checked like it; the others ("Stuck?" cases
+# of this course) have their own check in tests/test_maze_3_blockly_edits.py.
 TASKS = [
+    ("01_start_room", "loose_lives_5", "controller_start",
+     [("input", CREATE, "lives_set", 0, "VALUE", "5"), ("detach", CREATE, "lives_set", 0, None, None)]),
     ("01_start_room", "lives_5", "controller_start", [("input", CREATE, "lives_set", 0, "VALUE", "5")]),
     ("02_level1_grid_walls", "speed_8", "obj_person", [("input", KEY_RIGHT, "move_direction", 0, "SPEED", "8")]),
     ("02_level1_grid_walls", "speed_5", "obj_person", [("input", KEY_RIGHT, "move_direction", 0, "SPEED", "5")]),
@@ -120,6 +125,8 @@ EDIT_JS = r"""
       var target = b.getInputTargetBlock(op[4]);
       if (!target) throw new Error('nothing in input ' + op[4] + ' of ' + b.type);
       setFirstField(target, op[5]);
+    } else if (verb === 'detach') {
+      b.unplug(true); b.moveBy(400, 0);
     } else if (verb === 'delete') {
       b.unplug(true); b.dispose(false);
     } else if (verb === 'unwrap') {
