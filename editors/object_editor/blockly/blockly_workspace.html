@@ -3833,6 +3833,17 @@
                                         var assetExtra = assetDefault
                                             ? [[param.default_label || assetDefault, assetDefault]]
                                             : [[_assetEmptyLabel(), '']];
+                                        // The action's own special values ('all',
+                                        // 'solid', 'non-solid' of Destroy at
+                                        // Position) are choices too, not stale
+                                        // names: without this a saved 'non-solid'
+                                        // showed as "non-solid (missing)".
+                                        if (param.choices && param.choices.length) {
+                                            assetExtra = param.choices.map(function(c, i) {
+                                                var labels = param.choice_labels || [];
+                                                return [labels[i] || String(c), String(c)];
+                                            });
+                                        }
                                         input.appendField(param.display_name + ':')
                                              .appendField(createAssetField(
                                                  GENERATED_ASSET_PARAM_LISTS[param.param_type],

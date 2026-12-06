@@ -657,7 +657,7 @@
         {
           "depth": 1,
           "name": "💣 Destroy at Position",
-          "text": "💣 Destroy at Position Object: non-solid (missing) X: 200+16 Y: 200+16 Relative: ✓ Radius:",
+          "text": "💣 Destroy at Position Object: non-solid X: 200+16 Y: 200+16 Relative: ✓ Radius:",
           "type": "custom_destroy_at_position"
         },
         {
@@ -1811,7 +1811,7 @@
         {
           "depth": 1,
           "name": "💣 Détruire à une position",
-          "text": "💣 Détruire à une position Objet: non-solid (missing) X: 200+16 Y: 200+16 Relatif: ✓ Rayon:",
+          "text": "💣 Détruire à une position Objet: non solide X: 200+16 Y: 200+16 Relatif: ✓ Rayon:",
           "type": "custom_destroy_at_position"
         },
         {
