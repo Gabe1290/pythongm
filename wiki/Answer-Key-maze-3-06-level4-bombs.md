@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Answer-Key-maze-3-06-level4-bombs.odt)
+**Download:** [PDF](downloads/Answer-Key-maze-3-06-level4-bombs.pdf) · [ODT](downloads/Answer-Key-maze-3-06-level4-bombs.odt)
 
 ---
 

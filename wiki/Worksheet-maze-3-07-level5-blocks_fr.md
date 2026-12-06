@@ -2,7 +2,7 @@
 
 *[Accueil](Home_fr) | [Ressources pour enseignants](Teacher-Resources_fr)*
 
-**Télécharger :** [ODT](downloads/Worksheet-maze-3-07-level5-blocks_fr.odt)
+**Télécharger :** [PDF](downloads/Worksheet-maze-3-07-level5-blocks_fr.pdf) · [ODT](downloads/Worksheet-maze-3-07-level5-blocks_fr.odt)
 
 **Pour les enseignant·e·s :** [Corrigé](Answer-Key-maze-3-07-level5-blocks_fr)
 

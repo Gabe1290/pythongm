@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Answer-Key-maze-3-07-level5-blocks.odt)
+**Download:** [PDF](downloads/Answer-Key-maze-3-07-level5-blocks.pdf) · [ODT](downloads/Answer-Key-maze-3-07-level5-blocks.odt)
 
 ---
 

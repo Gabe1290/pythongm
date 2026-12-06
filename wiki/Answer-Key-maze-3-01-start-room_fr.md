@@ -2,7 +2,7 @@
 
 *[Accueil](Home_fr) | [Ressources pour enseignants](Teacher-Resources_fr)*
 
-**Télécharger :** [ODT](downloads/Answer-Key-maze-3-01-start-room_fr.odt)
+**Télécharger :** [PDF](downloads/Answer-Key-maze-3-01-start-room_fr.pdf) · [ODT](downloads/Answer-Key-maze-3-01-start-room_fr.odt)
 
 ---
 

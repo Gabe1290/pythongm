@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Answer-Key-maze-3-04-level2-doors.odt)
+**Download:** [PDF](downloads/Answer-Key-maze-3-04-level2-doors.pdf) · [ODT](downloads/Answer-Key-maze-3-04-level2-doors.odt)
 
 ---
 

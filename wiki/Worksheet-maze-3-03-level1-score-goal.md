@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Worksheet-maze-3-03-level1-score-goal.odt)
+**Download:** [PDF](downloads/Worksheet-maze-3-03-level1-score-goal.pdf) · [ODT](downloads/Worksheet-maze-3-03-level1-score-goal.odt)
 
 **For teachers:** [Answer key](Answer-Key-maze-3-03-level1-score-goal)
 

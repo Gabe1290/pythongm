@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Student-Handout-maze-3-06-level4-bombs.odt)
+**Download:** [PDF](downloads/Student-Handout-maze-3-06-level4-bombs.pdf) · [ODT](downloads/Student-Handout-maze-3-06-level4-bombs.odt)
 
 ---
 

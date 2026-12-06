@@ -176,7 +176,7 @@ in-app page-count check).
 - [x] U2 (`22e901bf`) — screenshot generator (game frames per level, event-panel images
       EN/FR) + truth-test harness for maze_3.
 - [x] U3 — lesson 1 (start room): 4 kinds × EN/FR + truth tests + wiki + ODT.
-      **PDFs pending**: this machine lacks the DejaVu oblique fonts the PDF
+      **PDFs** (done 2026-12-06, see U10): this machine lacked the DejaVu oblique fonts the PDF
       generator needs (`fonts-dejavu-extra`); run the PDF generator on the
       course's `.md` files on a machine that has them, then rebuild.
 - [x] U4 — lesson 2 (level 1a): grid, walls, parents (+ ODT; PDFs pending as U3).
@@ -193,5 +193,7 @@ in-app page-count check).
       teacher guide via `course.json` `solutions`; landing page section (U1).
       `sync_wiki.sh check` (2026-12-06): DRIFT — the course's 122 new entries
       + Teacher-Resources, and 156 unrelated pages from earlier work.
-      **Open:** publishing (owner's go-ahead), PDFs (as U3), the object
-      editor's missing depth field (TODO.md).
+      **Open:** the object editor's missing depth field (TODO.md).
+      Publishing done (2026-12-06). PDFs done 2026-12-06 (git log: "first
+      course PDFs"), with the session-scratchpad fonts + fpdf2 and the
+      generator fixes of the Blockly course's PDF commit; published.

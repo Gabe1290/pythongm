@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Worksheet-maze-3-02-level1-grid-walls.odt)
+**Download:** [PDF](downloads/Worksheet-maze-3-02-level1-grid-walls.pdf) · [ODT](downloads/Worksheet-maze-3-02-level1-grid-walls.odt)
 
 **For teachers:** [Answer key](Answer-Key-maze-3-02-level1-grid-walls)
 

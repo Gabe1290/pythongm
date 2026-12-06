@@ -2,7 +2,7 @@
 
 *[Accueil](Home_fr) | [Ressources pour enseignants](Teacher-Resources_fr)*
 
-**Télécharger :** [ODT](downloads/Teacher-Guide-maze-3-07-level5-blocks_fr.odt) · [Projets de référence (ZIP)](downloads/solutions/maze_3_course_reference_projects.zip)
+**Télécharger :** [PDF](downloads/Teacher-Guide-maze-3-07-level5-blocks_fr.pdf) · [ODT](downloads/Teacher-Guide-maze-3-07-level5-blocks_fr.odt) · [Projets de référence (ZIP)](downloads/solutions/maze_3_course_reference_projects.zip)
 
 ---
 

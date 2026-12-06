@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Student-Handout-maze-3-01-start-room.odt)
+**Download:** [PDF](downloads/Student-Handout-maze-3-01-start-room.pdf) · [ODT](downloads/Student-Handout-maze-3-01-start-room.odt)
 
 ---
 
