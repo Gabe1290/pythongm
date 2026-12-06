@@ -33,6 +33,8 @@ LANGS = assets.LANGS
 TAUGHT = {
     "01_start_room": ["event_create", "score_set", "custom_set_window_caption", "lives_set", "custom_play_music",
                       "event_keyboard_held", "room_goto_next", "custom_restart_game"],
+    "02_level1_grid_walls": ["event_keyboard_held", "custom_test_alignment", "move_direction",
+                             "event_keyboard_nokey", "event_collision", "move_snap_to_grid"],
 }
 
 

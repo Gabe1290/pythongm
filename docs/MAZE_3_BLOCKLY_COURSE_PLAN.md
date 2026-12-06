@@ -124,7 +124,9 @@ rows (e.g. a block dropped outside the event block does nothing).
       out of its event block is in no event (harness verb "detach").
       Found and fixed: the ODT generator printed `*italic*` asterisks (TODO.md:
       the older ODTs are not regenerated).
-- [ ] B4 — lesson 2 (level 1a: grid, walls, parents).
+- [x] B4 — lesson 2 (level 1a: grid, walls, parents) (git log: "B4"). The
+      **Move** block's middle square is stop (its speed is then ignored); the
+      parent change stays in the **Parent:** box above the tabs.
 - [ ] B5 — lesson 3 (level 1b: score, goal, controller).
 - [ ] B6 — lesson 4 (level 2: doors).
 - [ ] B7 — lesson 5 (level 3: monsters).
