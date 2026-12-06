@@ -152,8 +152,17 @@ rows (e.g. a block dropped outside the event block does nothing).
       from Motion already holds 32 (read from the real toolbox), and the Comment
       can be left out. Harness tasks `cat_without_block_event`, `rocks_16`,
       `rocks_left_right`; step 11 (the near flag) is a room edit.
-- [ ] B10 — overview (EN/FR), landing page, reference-projects link,
-      `sync_wiki.sh check`; publishing needs the owner's go-ahead.
+- [x] B10 — overview (EN/FR, teachers' section + rubric map) (git log:
+      "B10"); landing page and the reference-projects link (`course.json`
+      `solutions`, every teacher guide) were already built. Found: the sample
+      carries `blockly_preset: "full"`, so every course block is in the
+      toolbox in ANY edition (checked in a real IDE in the default Beginner
+      edition, same categories); the overview says so instead of asking for
+      Intermediate. `sync_wiki.sh check` (2026-12-06): DRIFT is exactly this
+      course -- 48 new pages (lessons 2-7; lesson 1 is live), their images and
+      downloads, and the changed Course-maze-3-blockly + Teacher-Resources
+      pages (EN/FR). **Open:** publishing (owner's go-ahead), PDFs (as the
+      first course).
 
 Each lesson unit: student/worksheet/teacher EN+FR, answer keys, ODTs,
 pictures, names-test entries, publish to `wiki/` (not live), plan box ticked.
