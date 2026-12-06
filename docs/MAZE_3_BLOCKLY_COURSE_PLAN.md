@@ -161,8 +161,14 @@ rows (e.g. a block dropped outside the event block does nothing).
       Intermediate. `sync_wiki.sh check` (2026-12-06): DRIFT is exactly this
       course -- 48 new pages (lessons 2-7; lesson 1 is live), their images and
       downloads, and the changed Course-maze-3-blockly + Teacher-Resources
-      pages (EN/FR). **Open:** publishing (owner's go-ahead), PDFs (as the
-      first course).
+      pages (EN/FR). PDFs done the same day (git log: "PDFs"): this box
+      lacks `fonts-dejavu-extra` and fpdf2, so the official DejaVu 2.37
+      release and fpdf2 went into the session scratchpad only (fonts copied
+      into `scripts/fonts/` for the run, then removed). Rendering them found
+      three generator bugs, fixed with `tests/test_handout_pdf_inline_markup.py`:
+      `*italics*` printed their asterisks, emoji (📋 🧩) printed as a gap,
+      and every answer key's "-- do not hand out" underlined the rest of the
+      line. Published with the owner's go-ahead (2026-12-06).
 
 Each lesson unit: student/worksheet/teacher EN+FR, answer keys, ODTs,
 pictures, names-test entries, publish to `wiki/` (not live), plan box ticked.

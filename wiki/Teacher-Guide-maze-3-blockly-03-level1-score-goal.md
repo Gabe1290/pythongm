@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Teacher-Guide-maze-3-blockly-03-level1-score-goal.odt) · [Reference projects (ZIP)](downloads/solutions/maze_3_course_reference_projects.zip)
+**Download:** [PDF](downloads/Teacher-Guide-maze-3-blockly-03-level1-score-goal.pdf) · [ODT](downloads/Teacher-Guide-maze-3-blockly-03-level1-score-goal.odt) · [Reference projects (ZIP)](downloads/solutions/maze_3_course_reference_projects.zip)
 
 ---
 

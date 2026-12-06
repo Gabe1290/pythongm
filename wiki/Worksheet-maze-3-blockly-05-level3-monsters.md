@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Worksheet-maze-3-blockly-05-level3-monsters.odt)
+**Download:** [PDF](downloads/Worksheet-maze-3-blockly-05-level3-monsters.pdf) · [ODT](downloads/Worksheet-maze-3-blockly-05-level3-monsters.odt)
 
 **For teachers:** [Answer key](Answer-Key-maze-3-blockly-05-level3-monsters)
 

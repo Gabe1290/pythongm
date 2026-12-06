@@ -98,6 +98,7 @@ class Handout(FPDF):
         self.add_font("body", "", _resolve("DejaVuSans.ttf"))
         self.add_font("body", "B", _resolve("DejaVuSans-Bold.ttf"))
         self.add_font("body", "I", _resolve("DejaVuSans-Oblique.ttf"))
+        self.add_font("body", "BI", _resolve("DejaVuSans-BoldOblique.ttf"))  # **bold *italic***
         self.add_page()
         self._step_counter = 0
 
@@ -365,14 +366,58 @@ def _merge_soft_wraps(lines):
     return merged
 
 
+_ITALIC = re.compile(r"(?<![*\w])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?![*\w])")
+
+
+def _inline_markup(raw):
+    """Markdown inline markup -> what fpdf2's markdown=True understands, which
+    is only **bold**/__italic__/--underline--. Backtick `code` spans become
+    plain text (there are no fenced code blocks in these docs) and their
+    content is left alone; *single-asterisk italics* outside them become
+    __italics__ (they used to print with literal asterisks), and a spaced
+    " -- " becomes an en dash (it used to underline the rest of the line)."""
+    parts = re.split(r"`([^`\n]*)`", raw)
+    for i in range(0, len(parts), 2):          # even parts: outside code spans
+        parts[i] = _ITALIC.sub(r"__\1__", parts[i])
+        # a spaced "--" is a dash ("For teachers only -- do not hand out"),
+        # but fpdf2 reads "--" as an underline marker
+        parts[i] = parts[i].replace(" -- ", " \u2013 ")
+    return "".join(parts)
+
+
+def _font_codepoints(path):
+    """The code points a TrueType font has glyphs for."""
+    from fontTools.ttLib import TTFont
+    with TTFont(path, lazy=True) as font:
+        return set(font.getBestCmap())
+
+
+def _drop_missing_glyphs(raw, codepoints):
+    """Remove characters the body font cannot draw (emoji such as the
+    toolbox's 📋 / 🧩, and their variation selectors) instead of printing an
+    empty box. A removed run at the start of a word ("**📋 Event List**")
+    takes the space that followed it along."""
+    out, i, n = [], 0, len(raw)
+    while i < n:
+        ch = raw[i]
+        if ch.isspace() or ord(ch) in codepoints:
+            out.append(ch)
+            i += 1
+            continue
+        while i < n and not raw[i].isspace() and ord(raw[i]) not in codepoints:
+            i += 1                              # the whole unsupported run
+        before = out[-1] if out else "\n"
+        if i < n and raw[i] == " " and (before.isspace() or before in "*_("):
+            i += 1
+    return "".join(out)
+
+
 def render(src_path, out_path):
     with open(src_path, encoding="utf-8") as fh:
         raw = fh.read().replace("\r\n", "\n")
 
-    # fpdf2's markdown=True only understands **bold**/__italic__/--underline--
-    # -- backtick `code` spans would render as literal backticks, so strip
-    # them to plain text (there are no fenced code blocks in these docs).
-    raw = re.sub(r"`([^`\n]*)`", r"\1", raw)
+    raw = _inline_markup(raw)
+    raw = _drop_missing_glyphs(raw, _font_codepoints(_resolve("DejaVuSans.ttf")))
 
     pdf = Handout()
     lines = _merge_soft_wraps(raw.split("\n"))

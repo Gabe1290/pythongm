@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Answer-Key-maze-3-blockly-01-start-room.odt)
+**Download:** [PDF](downloads/Answer-Key-maze-3-blockly-01-start-room.pdf) · [ODT](downloads/Answer-Key-maze-3-blockly-01-start-room.odt)
 
 ---
 

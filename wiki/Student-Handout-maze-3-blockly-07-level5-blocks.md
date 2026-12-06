@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Student-Handout-maze-3-blockly-07-level5-blocks.odt)
+**Download:** [PDF](downloads/Student-Handout-maze-3-blockly-07-level5-blocks.pdf) · [ODT](downloads/Student-Handout-maze-3-blockly-07-level5-blocks.odt)
 
 ---
 

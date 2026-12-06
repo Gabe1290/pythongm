@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Answer-Key-maze-3-blockly-02-level1-grid-walls.odt)
+**Download:** [PDF](downloads/Answer-Key-maze-3-blockly-02-level1-grid-walls.pdf) · [ODT](downloads/Answer-Key-maze-3-blockly-02-level1-grid-walls.odt)
 
 ---
 

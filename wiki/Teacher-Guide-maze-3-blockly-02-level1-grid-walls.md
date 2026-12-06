@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Teacher-Guide-maze-3-blockly-02-level1-grid-walls.odt) · [Reference projects (ZIP)](downloads/solutions/maze_3_course_reference_projects.zip)
+**Download:** [PDF](downloads/Teacher-Guide-maze-3-blockly-02-level1-grid-walls.pdf) · [ODT](downloads/Teacher-Guide-maze-3-blockly-02-level1-grid-walls.odt) · [Reference projects (ZIP)](downloads/solutions/maze_3_course_reference_projects.zip)
 
 ---
 
