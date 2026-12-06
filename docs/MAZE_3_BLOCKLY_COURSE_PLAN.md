@@ -132,7 +132,11 @@ rows (e.g. a block dropped outside the event block does nothing).
       workspace (harness verb "unwrap_keep"), so putting it back is the
       reverse. The lives' sprite and scale have no block field but survive
       Blockly; the yellow-HUD step is the colour alone.
-- [ ] B6 — lesson 4 (level 2: doors).
+- [x] B6 — lesson 4 (level 2: doors) (git log: "B6"). The pair is removed
+      with right-click **Delete Block** (the blocks below move up; dragging
+      would take the whole stack) and put back from the **Control** category
+      (both read from the real page, EN/FR). The Comparison drop-down shows
+      `less_equal` in English, `inférieur ou égal` in French.
 - [ ] B7 — lesson 5 (level 3: monsters).
 - [ ] B8 — lesson 6 (level 4: triggers and bombs).
 - [ ] B9 — lesson 7 (level 5: blocks and holes).

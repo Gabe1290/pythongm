@@ -41,6 +41,8 @@ TAUGHT = {
                              "draw_score", "draw_text", "draw_lives", "event_other", "event_keyboard_held",
                              "lives_add", "room_restart", "event_keyboard_press", "room_if_previous_exists",
                              "room_goto_previous"],
+    "04_level2_doors": ["event_step", "custom_test_instance_count", "custom_start_block", "custom_play_sound",
+                        "instance_destroy", "custom_end_block", "event_collision"],
 }
 
 
