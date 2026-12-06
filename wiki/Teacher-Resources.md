@@ -72,3 +72,7 @@ A course built on the sample `maze_3`: [Maze 3, level by level](Course-maze-3)
 | Maze 3 — Lesson 5: Monsters | [Student handout](Student-Handout-maze-3-05-level3-monsters) | [Worksheet](Worksheet-maze-3-05-level3-monsters) | [Answer key](Answer-Key-maze-3-05-level3-monsters) | [Teacher guide](Teacher-Guide-maze-3-05-level3-monsters) |
 | Maze 3 — Lesson 6: Triggers and Bombs | [Student handout](Student-Handout-maze-3-06-level4-bombs) | [Worksheet](Worksheet-maze-3-06-level4-bombs) | [Answer key](Answer-Key-maze-3-06-level4-bombs) | [Teacher guide](Teacher-Guide-maze-3-06-level4-bombs) |
 | Maze 3 — Lesson 7: Pushing Blocks into Holes | [Student handout](Student-Handout-maze-3-07-level5-blocks) | [Worksheet](Worksheet-maze-3-07-level5-blocks) | [Answer key](Answer-Key-maze-3-07-level5-blocks) | [Teacher guide](Teacher-Guide-maze-3-07-level5-blocks) |
+
+## Maze 3 with Blockly
+
+A course built on the sample `maze_3`: [Maze 3 with Blockly](Course-maze-3-blockly)

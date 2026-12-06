@@ -87,10 +87,18 @@ rows (e.g. a block dropped outside the event block does nothing).
       Then/Else), so the flat-stack finding above holds. The tool (B1)
       drives the real `BlocklyWidget` (its language, translated block
       names, Blockly message file) rather than a copy of its page setup.
-- [ ] B1 — infrastructure: course folder + `course.json` + overview stub;
-      `tools/maze_3_blockly_assets.py` (block pictures per object/event, EN/FR,
-      plus the lesson-1 editor screenshot); block-label extraction + names
-      test; first wiki build.
+- [x] B1 — infrastructure: course folder + `course.json` + overview stub;
+      `tools/maze_3_blockly_assets.py` (block pictures per object/event, EN/FR);
+      block-label extraction + names test; first wiki build (hash in git log:
+      "B1"). The tool loads each event (each key) alone into the real
+      `BlocklyWidget` under a parent carrying maze_3's `current_project_data`
+      (drop-down choices), one subprocess per language, and writes
+      `<lesson>/blocks_<object>__<event>[__<key>]_<lang>.png` for the events
+      the lesson shows (`LESSONS`, "object" or "object:event-prefix"), copies
+      the first course's game frames, and writes `block_labels.json` (per
+      block: type, depth, name = its first label, whole text). The names test
+      quotes `name` without emoji or trailing colon; a block's checkbox reads
+      as a tick. The lesson-1 Object Editor screenshot moves to B3.
 - [ ] B2 — Blockly-edit harness for the modify tasks (workspace edit in the
       real page → generated events → compared with the truth tests' edits).
 - [ ] B3 — lesson 1 (start room).

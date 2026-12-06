@@ -1,0 +1,8 @@
+{
+  "sample": "maze_3",
+  "title": {
+    "en": "Maze 3 with Blockly",
+    "fr": "Labyrinthe 3 avec Blockly"
+  },
+  "solutions": "maze_3_course_reference_projects.zip"
+}

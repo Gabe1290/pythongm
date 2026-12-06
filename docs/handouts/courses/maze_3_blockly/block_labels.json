@@ -1,0 +1,2310 @@
+{
+  "en": {
+    "controller_main": {
+      "draw": [
+        {
+          "depth": 0,
+          "name": "When drawing",
+          "text": "When drawing",
+          "type": "event_draw"
+        },
+        {
+          "depth": 1,
+          "name": "🔤 Set Draw Font",
+          "text": "🔤 Set Draw Font Font: score_font Horizontal Align: left Vertical Align: top",
+          "type": "custom_set_draw_font"
+        },
+        {
+          "depth": 1,
+          "name": "🎨 Set Draw Color",
+          "text": "🎨 Set Draw Color Color: #ffffff",
+          "type": "custom_set_draw_color"
+        },
+        {
+          "depth": 1,
+          "name": "Draw score at x:",
+          "text": "Draw score at x: y:",
+          "type": "draw_score"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "8",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "488",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Draw text",
+          "text": "Draw text at x: y:",
+          "type": "draw_text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ Lives: ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "128",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "488",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Draw lives at x:",
+          "text": "Draw lives at x: y:",
+          "type": "draw_lives"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "180",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "482",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__r": [
+        {
+          "depth": 0,
+          "name": "Keyboard:",
+          "text": "Keyboard: R (held)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_dead Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Add to lives",
+          "text": "Add to lives",
+          "type": "lives_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-1",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Restart room",
+          "text": "Restart room",
+          "type": "room_restart"
+        }
+      ],
+      "keyboard_press__n": [
+        {
+          "depth": 0,
+          "name": "Key press:",
+          "text": "Key press: N",
+          "type": "event_keyboard_press"
+        },
+        {
+          "depth": 1,
+          "name": "If next room exists",
+          "text": "If next room exists then else",
+          "type": "room_if_next_exists"
+        },
+        {
+          "depth": 2,
+          "name": "Go to next room",
+          "text": "Go to next room",
+          "type": "room_goto_next"
+        }
+      ],
+      "keyboard_press__p": [
+        {
+          "depth": 0,
+          "name": "Key press:",
+          "text": "Key press: P",
+          "type": "event_keyboard_press"
+        },
+        {
+          "depth": 1,
+          "name": "If previous room exists",
+          "text": "If previous room exists then else",
+          "type": "room_if_previous_exists"
+        },
+        {
+          "depth": 2,
+          "name": "Go to previous room",
+          "text": "Go to previous room",
+          "type": "room_goto_previous"
+        }
+      ],
+      "no_more_lives": [
+        {
+          "depth": 0,
+          "name": "Other event:",
+          "text": "Other event: No More Lives",
+          "type": "event_other"
+        },
+        {
+          "depth": 1,
+          "name": "🏆 Show High-Score Table",
+          "text": "🏆 Show High-Score Table Background Color: #FFFFDD New Entry Color: #FF0000 Other Entries Color: #000000 Allow New Entry: ✓",
+          "type": "custom_show_highscore"
+        },
+        {
+          "depth": 1,
+          "name": "🔁🎮 Restart Game",
+          "text": "🔁🎮 Restart Game",
+          "type": "custom_restart_game"
+        }
+      ]
+    },
+    "controller_start": {
+      "create": [
+        {
+          "depth": 0,
+          "name": "When created",
+          "text": "When created",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Set score to",
+          "text": "Set score to",
+          "type": "score_set"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "0",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "🪟 Set Window Caption",
+          "text": "🪟 Set Window Caption Show Score: ✓ Show Lives: ✓ Show Health: Caption Prefix:",
+          "type": "custom_set_window_caption"
+        },
+        {
+          "depth": 1,
+          "name": "Set lives to",
+          "text": "Set lives to",
+          "type": "lives_set"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "3",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "🎵 Play Music",
+          "text": "🎵 Play Music Music: sound_background Loop: ✓ Volume:",
+          "type": "custom_play_music"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "1",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__space": [
+        {
+          "depth": 0,
+          "name": "Keyboard:",
+          "text": "Keyboard: Space (held)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "Go to next room",
+          "text": "Go to next room",
+          "type": "room_goto_next"
+        }
+      ]
+    },
+    "monster_all": {
+      "collision_with_wall_corner": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with wall_corner",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🧭 Set Direction & Speed",
+          "text": "🧭 Set Direction & Speed Direction: Speed:",
+          "type": "custom_set_direction_speed"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ direction+90 ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "🔍 Check Empty",
+          "text": "🔍 Check Empty X: hspeed Y: vspeed Relative: ✓ Objects: solid",
+          "type": "custom_check_empty"
+        },
+        {
+          "depth": 1,
+          "name": "🚪 Exit Event",
+          "text": "🚪 Exit Event",
+          "type": "custom_exit_event"
+        },
+        {
+          "depth": 1,
+          "name": "🧭 Set Direction & Speed",
+          "text": "🧭 Set Direction & Speed Direction: Speed:",
+          "type": "custom_set_direction_speed"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ direction+180 ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "🔍 Check Empty",
+          "text": "🔍 Check Empty X: hspeed Y: vspeed Relative: ✓ Objects: solid",
+          "type": "custom_check_empty"
+        },
+        {
+          "depth": 1,
+          "name": "🚪 Exit Event",
+          "text": "🚪 Exit Event",
+          "type": "custom_exit_event"
+        },
+        {
+          "depth": 1,
+          "name": "🧭 Set Direction & Speed",
+          "text": "🧭 Set Direction & Speed Direction: Speed:",
+          "type": "custom_set_direction_speed"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ direction-90 ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        }
+      ],
+      "create": [
+        {
+          "depth": 0,
+          "name": "When created",
+          "text": "When created",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Move",
+          "text": "Move ✓ ✓ ✓ ✓ or angle at speed",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        }
+      ]
+    },
+    "monster_lr": {
+      "collision_with_wall_corner": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with wall_corner",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "Reverse horizontal movement",
+          "text": "Reverse horizontal movement",
+          "type": "reverse_horizontal"
+        }
+      ],
+      "create": [
+        {
+          "depth": 0,
+          "name": "When created",
+          "text": "When created",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Move",
+          "text": "Move ✓ ✓ or angle at speed",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        }
+      ]
+    },
+    "monster_ud": {
+      "collision_with_wall_corner": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with wall_corner",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "Reverse vertical movement",
+          "text": "Reverse vertical movement",
+          "type": "reverse_vertical"
+        }
+      ],
+      "create": [
+        {
+          "depth": 0,
+          "name": "When created",
+          "text": "When created",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Move",
+          "text": "Move ✓ ✓ or angle at speed",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        }
+      ]
+    },
+    "obj_block": {
+      "collision_with_obj_person": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with obj_person",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔍 Check Empty",
+          "text": "🔍 Check Empty X: 8*other.hspeed Y: 8*other.vspeed Relative: ✓ Objects: all",
+          "type": "custom_check_empty"
+        },
+        {
+          "depth": 1,
+          "name": "📂 Start Block",
+          "text": "📂 Start Block",
+          "type": "custom_start_block"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_push Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Jump to x:",
+          "text": "Jump to x: y: ✓ relative",
+          "type": "move_jump_to"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.hspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.vspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "📁 End Block",
+          "text": "📁 End Block",
+          "type": "custom_end_block"
+        },
+        {
+          "depth": 1,
+          "name": "⚡ Else",
+          "text": "⚡ Else",
+          "type": "custom_else_action"
+        },
+        {
+          "depth": 1,
+          "name": "📂 Start Block",
+          "text": "📂 Start Block",
+          "type": "custom_start_block"
+        },
+        {
+          "depth": 1,
+          "name": "❓💥 If Collision",
+          "text": "❓💥 If Collision X Offset: Y Offset: Against: obj_hole Negate:",
+          "type": "custom_if_collision"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.hspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.vspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "Jump to x:",
+          "text": "Jump to x: y: ✓ relative",
+          "type": "move_jump_to"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.hspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.vspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "📁 End Block",
+          "text": "📁 End Block",
+          "type": "custom_end_block"
+        }
+      ]
+    },
+    "obj_diamond": {
+      "collision_with_obj_person": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with obj_person",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "Destroy this instance",
+          "text": "Destroy this instance",
+          "type": "instance_destroy"
+        }
+      ],
+      "destroy": [
+        {
+          "depth": 0,
+          "name": "When destroyed",
+          "text": "When destroyed",
+          "type": "event_destroy"
+        },
+        {
+          "depth": 1,
+          "name": "Add to score",
+          "text": "Add to score",
+          "type": "score_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "5",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_diamond Volume:",
+          "type": "custom_play_sound"
+        }
+      ]
+    },
+    "obj_door": {
+      "step": [
+        {
+          "depth": 0,
+          "name": "Every step",
+          "text": "Every step",
+          "type": "event_step"
+        },
+        {
+          "depth": 1,
+          "name": "❓🔢 Test Instance Count",
+          "text": "❓🔢 Test Instance Count Object: obj_diamond Number: Comparison: equal",
+          "type": "custom_test_instance_count"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "0",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "📂 Start Block",
+          "text": "📂 Start Block",
+          "type": "custom_start_block"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_door Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Destroy this instance",
+          "text": "Destroy this instance",
+          "type": "instance_destroy"
+        },
+        {
+          "depth": 1,
+          "name": "📁 End Block",
+          "text": "📁 End Block",
+          "type": "custom_end_block"
+        }
+      ]
+    },
+    "obj_explosion": {
+      "animation_end": [
+        {
+          "depth": 0,
+          "name": "Other event:",
+          "text": "Other event: Animation End",
+          "type": "event_other"
+        },
+        {
+          "depth": 1,
+          "name": "Destroy this instance",
+          "text": "Destroy this instance",
+          "type": "instance_destroy"
+        }
+      ],
+      "create": [
+        {
+          "depth": 0,
+          "name": "When created",
+          "text": "When created",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Jump to x:",
+          "text": "Jump to x: y: ✓ relative",
+          "type": "move_jump_to"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-200",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-200",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "💣 Destroy at Position",
+          "text": "💣 Destroy at Position Object: non-solid (missing) X: 200+16 Y: 200+16 Relative: ✓ Radius:",
+          "type": "custom_destroy_at_position"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "64",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Jump to x:",
+          "text": "Jump to x: y: ✓ relative",
+          "type": "move_jump_to"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "200",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "200",
+          "type": "math_number"
+        }
+      ]
+    },
+    "obj_goal": {
+      "collision_with_obj_person": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with obj_person",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_goal Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "If next room exists",
+          "text": "If next room exists then else",
+          "type": "room_if_next_exists"
+        },
+        {
+          "depth": 2,
+          "name": "Go to next room",
+          "text": "Go to next room",
+          "type": "room_goto_next"
+        },
+        {
+          "depth": 2,
+          "name": "Show message",
+          "text": "Show message",
+          "type": "output_message"
+        },
+        {
+          "depth": 3,
+          "name": "",
+          "text": "“ CONGRATULATIONS#You finished all levels!!! ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "Add to score",
+          "text": "Add to score",
+          "type": "score_add"
+        },
+        {
+          "depth": 3,
+          "name": "",
+          "text": "100",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "🏆 Show High-Score Table",
+          "text": "🏆 Show High-Score Table Background Color: #FFFFDD New Entry Color: #FF0000 Other Entries Color: #000000 Allow New Entry: ✓",
+          "type": "custom_show_highscore"
+        },
+        {
+          "depth": 2,
+          "name": "🔁🎮 Restart Game",
+          "text": "🔁🎮 Restart Game",
+          "type": "custom_restart_game"
+        }
+      ]
+    },
+    "obj_hole": {
+      "collision_with_obj_block": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with obj_block",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_hole Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Destroy other instance",
+          "text": "Destroy other instance",
+          "type": "instance_destroy_other"
+        },
+        {
+          "depth": 1,
+          "name": "Destroy this instance",
+          "text": "Destroy this instance",
+          "type": "instance_destroy"
+        }
+      ]
+    },
+    "obj_person": {
+      "collision_with_monster_all": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with monster_all",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_dead Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Add to lives",
+          "text": "Add to lives",
+          "type": "lives_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-1",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Restart room",
+          "text": "Restart room",
+          "type": "room_restart"
+        }
+      ],
+      "collision_with_monster_lr": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with monster_lr",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_dead Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Add to lives",
+          "text": "Add to lives",
+          "type": "lives_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-1",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Restart room",
+          "text": "Restart room",
+          "type": "room_restart"
+        }
+      ],
+      "collision_with_monster_ud": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with monster_ud",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_dead Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Add to lives",
+          "text": "Add to lives",
+          "type": "lives_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-1",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Restart room",
+          "text": "Restart room",
+          "type": "room_restart"
+        }
+      ],
+      "collision_with_obj_block": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with obj_block",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "⚠️ Comment",
+          "text": "⚠️ Comment Comment: Do nothing, but notify it",
+          "type": "custom_comment"
+        },
+        {
+          "depth": 1,
+          "name": "Snap to grid size",
+          "text": "Snap to grid size",
+          "type": "move_snap_to_grid"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        }
+      ],
+      "collision_with_wall_corner": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with wall_corner",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "Move",
+          "text": "Move ✓ or angle at speed",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "8",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Snap to grid size",
+          "text": "Snap to grid size",
+          "type": "move_snap_to_grid"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__down": [
+        {
+          "depth": 0,
+          "name": "Keyboard:",
+          "text": "Keyboard: Down Arrow (held)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Test Grid Alignment",
+          "text": "❓▦ Test Grid Alignment Horizontal Snap: Vertical Snap:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Move",
+          "text": "Move ✓ or angle at speed",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "4",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__left": [
+        {
+          "depth": 0,
+          "name": "Keyboard:",
+          "text": "Keyboard: Left Arrow (held)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Test Grid Alignment",
+          "text": "❓▦ Test Grid Alignment Horizontal Snap: Vertical Snap:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Move",
+          "text": "Move ✓ or angle at speed",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "4",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__nokey": [
+        {
+          "depth": 0,
+          "name": "Keyboard: No key",
+          "text": "Keyboard: No key",
+          "type": "event_keyboard_nokey"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Test Grid Alignment",
+          "text": "❓▦ Test Grid Alignment Horizontal Snap: Vertical Snap:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Move",
+          "text": "Move ✓ or angle at speed",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "8",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__right": [
+        {
+          "depth": 0,
+          "name": "Keyboard:",
+          "text": "Keyboard: Right Arrow (held)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Test Grid Alignment",
+          "text": "❓▦ Test Grid Alignment Horizontal Snap: Vertical Snap:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Move",
+          "text": "Move ✓ or angle at speed",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "4",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__up": [
+        {
+          "depth": 0,
+          "name": "Keyboard:",
+          "text": "Keyboard: Up Arrow (held)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Test Grid Alignment",
+          "text": "❓▦ Test Grid Alignment Horizontal Snap: Vertical Snap:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Move",
+          "text": "Move ✓ or angle at speed",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "4",
+          "type": "math_number"
+        }
+      ]
+    },
+    "obj_trigger": {
+      "collision_with_obj_person": [
+        {
+          "depth": 0,
+          "name": "When colliding with",
+          "text": "When colliding with obj_person",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Play Sound",
+          "text": "🔊 Play Sound Sound: sound_explode Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "🔄 Change Instance",
+          "text": "🔄 Change Instance Change Into: obj_explosion Perform Events: ✓",
+          "type": "custom_change_instance"
+        },
+        {
+          "depth": 1,
+          "name": "Destroy this instance",
+          "text": "Destroy this instance",
+          "type": "instance_destroy"
+        }
+      ]
+    }
+  },
+  "fr": {
+    "controller_main": {
+      "draw": [
+        {
+          "depth": 0,
+          "name": "Quand dessiner",
+          "text": "Quand dessiner",
+          "type": "event_draw"
+        },
+        {
+          "depth": 1,
+          "name": "🔤 Définir la police de dessin",
+          "text": "🔤 Définir la police de dessin Police: score_font Alignement horizontal: gauche Alignement vertical: haut",
+          "type": "custom_set_draw_font"
+        },
+        {
+          "depth": 1,
+          "name": "🎨 Définir la couleur de dessin",
+          "text": "🎨 Définir la couleur de dessin Couleur: #ffffff",
+          "type": "custom_set_draw_color"
+        },
+        {
+          "depth": 1,
+          "name": "Afficher score à x:",
+          "text": "Afficher score à x: y:",
+          "type": "draw_score"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "8",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "488",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Dessiner texte",
+          "text": "Dessiner texte à x: y:",
+          "type": "draw_text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ Lives: ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "128",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "488",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Afficher vies à x:",
+          "text": "Afficher vies à x: y:",
+          "type": "draw_lives"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "180",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "482",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__r": [
+        {
+          "depth": 0,
+          "name": "Clavier:",
+          "text": "Clavier: R (maintenue)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_dead Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Ajouter aux vies",
+          "text": "Ajouter aux vies",
+          "type": "lives_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-1",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Redémarrer le niveau",
+          "text": "Redémarrer le niveau",
+          "type": "room_restart"
+        }
+      ],
+      "keyboard_press__n": [
+        {
+          "depth": 0,
+          "name": "Touche pressée:",
+          "text": "Touche pressée: N",
+          "type": "event_keyboard_press"
+        },
+        {
+          "depth": 1,
+          "name": "Si niveau suivant existe",
+          "text": "Si niveau suivant existe alors sinon",
+          "type": "room_if_next_exists"
+        },
+        {
+          "depth": 2,
+          "name": "Aller au niveau suivant",
+          "text": "Aller au niveau suivant",
+          "type": "room_goto_next"
+        }
+      ],
+      "keyboard_press__p": [
+        {
+          "depth": 0,
+          "name": "Touche pressée:",
+          "text": "Touche pressée: P",
+          "type": "event_keyboard_press"
+        },
+        {
+          "depth": 1,
+          "name": "Si niveau précédent existe",
+          "text": "Si niveau précédent existe alors sinon",
+          "type": "room_if_previous_exists"
+        },
+        {
+          "depth": 2,
+          "name": "Aller au niveau précédent",
+          "text": "Aller au niveau précédent",
+          "type": "room_goto_previous"
+        }
+      ],
+      "no_more_lives": [
+        {
+          "depth": 0,
+          "name": "Autre événement :",
+          "text": "Autre événement : Plus de vies",
+          "type": "event_other"
+        },
+        {
+          "depth": 1,
+          "name": "🏆 Afficher le tableau des scores",
+          "text": "🏆 Afficher le tableau des scores Couleur d'arrière-plan: #FFFFDD Couleur nouvelle entrée: #FF0000 Couleur des autres entrées: #000000 Autoriser une nouvelle entrée: ✓",
+          "type": "custom_show_highscore"
+        },
+        {
+          "depth": 1,
+          "name": "🔁🎮 Redémarrer le Jeu",
+          "text": "🔁🎮 Redémarrer le Jeu",
+          "type": "custom_restart_game"
+        }
+      ]
+    },
+    "controller_start": {
+      "create": [
+        {
+          "depth": 0,
+          "name": "Quand créé",
+          "text": "Quand créé",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Définir score à",
+          "text": "Définir score à",
+          "type": "score_set"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "0",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "🪟 Définir le Titre de Fenêtre",
+          "text": "🪟 Définir le Titre de Fenêtre Afficher le score: ✓ Afficher les vies: ✓ Afficher la santé: Préfixe de légende:",
+          "type": "custom_set_window_caption"
+        },
+        {
+          "depth": 1,
+          "name": "Définir vies à",
+          "text": "Définir vies à",
+          "type": "lives_set"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "3",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "🎵 Jouer une musique",
+          "text": "🎵 Jouer une musique Musique: sound_background En boucle: ✓ Volume:",
+          "type": "custom_play_music"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "1",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__space": [
+        {
+          "depth": 0,
+          "name": "Clavier:",
+          "text": "Clavier: Espace (maintenue)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "Aller au niveau suivant",
+          "text": "Aller au niveau suivant",
+          "type": "room_goto_next"
+        }
+      ]
+    },
+    "monster_all": {
+      "collision_with_wall_corner": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec wall_corner",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🧭 Définir direction et vitesse",
+          "text": "🧭 Définir direction et vitesse Direction: Vitesse:",
+          "type": "custom_set_direction_speed"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ direction+90 ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "🔍 Vérifier Vide",
+          "text": "🔍 Vérifier Vide X: hspeed Y: vspeed Relatif: ✓ Objets: solide",
+          "type": "custom_check_empty"
+        },
+        {
+          "depth": 1,
+          "name": "🚪 Quitter l'événement",
+          "text": "🚪 Quitter l'événement",
+          "type": "custom_exit_event"
+        },
+        {
+          "depth": 1,
+          "name": "🧭 Définir direction et vitesse",
+          "text": "🧭 Définir direction et vitesse Direction: Vitesse:",
+          "type": "custom_set_direction_speed"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ direction+180 ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "🔍 Vérifier Vide",
+          "text": "🔍 Vérifier Vide X: hspeed Y: vspeed Relatif: ✓ Objets: solide",
+          "type": "custom_check_empty"
+        },
+        {
+          "depth": 1,
+          "name": "🚪 Quitter l'événement",
+          "text": "🚪 Quitter l'événement",
+          "type": "custom_exit_event"
+        },
+        {
+          "depth": 1,
+          "name": "🧭 Définir direction et vitesse",
+          "text": "🧭 Définir direction et vitesse Direction: Vitesse:",
+          "type": "custom_set_direction_speed"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ direction-90 ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        }
+      ],
+      "create": [
+        {
+          "depth": 0,
+          "name": "Quand créé",
+          "text": "Quand créé",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Déplacer",
+          "text": "Déplacer ✓ ✓ ✓ ✓ ou angle à vitesse",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        }
+      ]
+    },
+    "monster_lr": {
+      "collision_with_wall_corner": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec wall_corner",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "Inverser mouvement horizontal",
+          "text": "Inverser mouvement horizontal",
+          "type": "reverse_horizontal"
+        }
+      ],
+      "create": [
+        {
+          "depth": 0,
+          "name": "Quand créé",
+          "text": "Quand créé",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Déplacer",
+          "text": "Déplacer ✓ ✓ ou angle à vitesse",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        }
+      ]
+    },
+    "monster_ud": {
+      "collision_with_wall_corner": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec wall_corner",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "Inverser mouvement vertical",
+          "text": "Inverser mouvement vertical",
+          "type": "reverse_vertical"
+        }
+      ],
+      "create": [
+        {
+          "depth": 0,
+          "name": "Quand créé",
+          "text": "Quand créé",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Déplacer",
+          "text": "Déplacer ✓ ✓ ou angle à vitesse",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 32/6 ”",
+          "type": "text"
+        }
+      ]
+    },
+    "obj_block": {
+      "collision_with_obj_person": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec obj_person",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔍 Vérifier Vide",
+          "text": "🔍 Vérifier Vide X: 8*other.hspeed Y: 8*other.vspeed Relatif: ✓ Objets: tous",
+          "type": "custom_check_empty"
+        },
+        {
+          "depth": 1,
+          "name": "📂 Début de Bloc",
+          "text": "📂 Début de Bloc",
+          "type": "custom_start_block"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_push Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Sauter à x:",
+          "text": "Sauter à x: y: ✓ relatif",
+          "type": "move_jump_to"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.hspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.vspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "📁 Fin de Bloc",
+          "text": "📁 Fin de Bloc",
+          "type": "custom_end_block"
+        },
+        {
+          "depth": 1,
+          "name": "⚡ Sinon",
+          "text": "⚡ Sinon",
+          "type": "custom_else_action"
+        },
+        {
+          "depth": 1,
+          "name": "📂 Début de Bloc",
+          "text": "📂 Début de Bloc",
+          "type": "custom_start_block"
+        },
+        {
+          "depth": 1,
+          "name": "❓💥 Si collision",
+          "text": "❓💥 Si collision Décalage X: Décalage Y: Contre: obj_hole Négation:",
+          "type": "custom_if_collision"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.hspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.vspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "Sauter à x:",
+          "text": "Sauter à x: y: ✓ relatif",
+          "type": "move_jump_to"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.hspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "“ 8*other.vspeed ”",
+          "type": "text"
+        },
+        {
+          "depth": 1,
+          "name": "📁 Fin de Bloc",
+          "text": "📁 Fin de Bloc",
+          "type": "custom_end_block"
+        }
+      ]
+    },
+    "obj_diamond": {
+      "collision_with_obj_person": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec obj_person",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "Détruire cette instance",
+          "text": "Détruire cette instance",
+          "type": "instance_destroy"
+        }
+      ],
+      "destroy": [
+        {
+          "depth": 0,
+          "name": "Quand détruit",
+          "text": "Quand détruit",
+          "type": "event_destroy"
+        },
+        {
+          "depth": 1,
+          "name": "Ajouter au score",
+          "text": "Ajouter au score",
+          "type": "score_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "5",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_diamond Volume:",
+          "type": "custom_play_sound"
+        }
+      ]
+    },
+    "obj_door": {
+      "step": [
+        {
+          "depth": 0,
+          "name": "À chaque étape",
+          "text": "À chaque étape",
+          "type": "event_step"
+        },
+        {
+          "depth": 1,
+          "name": "❓🔢 Tester le nombre d'instances",
+          "text": "❓🔢 Tester le nombre d'instances Objet: obj_diamond Nombre: Comparaison: égal",
+          "type": "custom_test_instance_count"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "0",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "📂 Début de Bloc",
+          "text": "📂 Début de Bloc",
+          "type": "custom_start_block"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_door Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Détruire cette instance",
+          "text": "Détruire cette instance",
+          "type": "instance_destroy"
+        },
+        {
+          "depth": 1,
+          "name": "📁 Fin de Bloc",
+          "text": "📁 Fin de Bloc",
+          "type": "custom_end_block"
+        }
+      ]
+    },
+    "obj_explosion": {
+      "animation_end": [
+        {
+          "depth": 0,
+          "name": "Autre événement :",
+          "text": "Autre événement : Fin de l'animation",
+          "type": "event_other"
+        },
+        {
+          "depth": 1,
+          "name": "Détruire cette instance",
+          "text": "Détruire cette instance",
+          "type": "instance_destroy"
+        }
+      ],
+      "create": [
+        {
+          "depth": 0,
+          "name": "Quand créé",
+          "text": "Quand créé",
+          "type": "event_create"
+        },
+        {
+          "depth": 1,
+          "name": "Sauter à x:",
+          "text": "Sauter à x: y: ✓ relatif",
+          "type": "move_jump_to"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-200",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-200",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "💣 Détruire à une position",
+          "text": "💣 Détruire à une position Objet: non-solid (missing) X: 200+16 Y: 200+16 Relatif: ✓ Rayon:",
+          "type": "custom_destroy_at_position"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "64",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Sauter à x:",
+          "text": "Sauter à x: y: ✓ relatif",
+          "type": "move_jump_to"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "200",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "200",
+          "type": "math_number"
+        }
+      ]
+    },
+    "obj_goal": {
+      "collision_with_obj_person": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec obj_person",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_goal Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Si niveau suivant existe",
+          "text": "Si niveau suivant existe alors sinon",
+          "type": "room_if_next_exists"
+        },
+        {
+          "depth": 2,
+          "name": "Aller au niveau suivant",
+          "text": "Aller au niveau suivant",
+          "type": "room_goto_next"
+        },
+        {
+          "depth": 2,
+          "name": "Afficher message",
+          "text": "Afficher message",
+          "type": "output_message"
+        },
+        {
+          "depth": 3,
+          "name": "",
+          "text": "“ CONGRATULATIONS#You finished all levels!!! ”",
+          "type": "text"
+        },
+        {
+          "depth": 2,
+          "name": "Ajouter au score",
+          "text": "Ajouter au score",
+          "type": "score_add"
+        },
+        {
+          "depth": 3,
+          "name": "",
+          "text": "100",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "🏆 Afficher le tableau des scores",
+          "text": "🏆 Afficher le tableau des scores Couleur d'arrière-plan: #FFFFDD Couleur nouvelle entrée: #FF0000 Couleur des autres entrées: #000000 Autoriser une nouvelle entrée: ✓",
+          "type": "custom_show_highscore"
+        },
+        {
+          "depth": 2,
+          "name": "🔁🎮 Redémarrer le Jeu",
+          "text": "🔁🎮 Redémarrer le Jeu",
+          "type": "custom_restart_game"
+        }
+      ]
+    },
+    "obj_hole": {
+      "collision_with_obj_block": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec obj_block",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_hole Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Détruire autre instance",
+          "text": "Détruire autre instance",
+          "type": "instance_destroy_other"
+        },
+        {
+          "depth": 1,
+          "name": "Détruire cette instance",
+          "text": "Détruire cette instance",
+          "type": "instance_destroy"
+        }
+      ]
+    },
+    "obj_person": {
+      "collision_with_monster_all": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec monster_all",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_dead Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Ajouter aux vies",
+          "text": "Ajouter aux vies",
+          "type": "lives_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-1",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Redémarrer le niveau",
+          "text": "Redémarrer le niveau",
+          "type": "room_restart"
+        }
+      ],
+      "collision_with_monster_lr": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec monster_lr",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_dead Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Ajouter aux vies",
+          "text": "Ajouter aux vies",
+          "type": "lives_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-1",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Redémarrer le niveau",
+          "text": "Redémarrer le niveau",
+          "type": "room_restart"
+        }
+      ],
+      "collision_with_monster_ud": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec monster_ud",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_dead Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "Ajouter aux vies",
+          "text": "Ajouter aux vies",
+          "type": "lives_add"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "-1",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Redémarrer le niveau",
+          "text": "Redémarrer le niveau",
+          "type": "room_restart"
+        }
+      ],
+      "collision_with_obj_block": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec obj_block",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "⚠️ Commentaire",
+          "text": "⚠️ Commentaire Commentaire: Do nothing, but notify it",
+          "type": "custom_comment"
+        },
+        {
+          "depth": 1,
+          "name": "Aligner à la grille taille",
+          "text": "Aligner à la grille taille",
+          "type": "move_snap_to_grid"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        }
+      ],
+      "collision_with_wall_corner": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec wall_corner",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "Déplacer",
+          "text": "Déplacer ✓ ou angle à vitesse",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "8",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Aligner à la grille taille",
+          "text": "Aligner à la grille taille",
+          "type": "move_snap_to_grid"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__down": [
+        {
+          "depth": 0,
+          "name": "Clavier:",
+          "text": "Clavier: Flèche bas (maintenue)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Tester l'alignement sur la grille",
+          "text": "❓▦ Tester l'alignement sur la grille Accrochage horizontal: Accrochage vertical:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Déplacer",
+          "text": "Déplacer ✓ ou angle à vitesse",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "4",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__left": [
+        {
+          "depth": 0,
+          "name": "Clavier:",
+          "text": "Clavier: Flèche gauche (maintenue)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Tester l'alignement sur la grille",
+          "text": "❓▦ Tester l'alignement sur la grille Accrochage horizontal: Accrochage vertical:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Déplacer",
+          "text": "Déplacer ✓ ou angle à vitesse",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "4",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__nokey": [
+        {
+          "depth": 0,
+          "name": "Clavier: Aucune touche",
+          "text": "Clavier: Aucune touche",
+          "type": "event_keyboard_nokey"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Tester l'alignement sur la grille",
+          "text": "❓▦ Tester l'alignement sur la grille Accrochage horizontal: Accrochage vertical:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Déplacer",
+          "text": "Déplacer ✓ ou angle à vitesse",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "8",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__right": [
+        {
+          "depth": 0,
+          "name": "Clavier:",
+          "text": "Clavier: Flèche droite (maintenue)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Tester l'alignement sur la grille",
+          "text": "❓▦ Tester l'alignement sur la grille Accrochage horizontal: Accrochage vertical:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Déplacer",
+          "text": "Déplacer ✓ ou angle à vitesse",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "4",
+          "type": "math_number"
+        }
+      ],
+      "keyboard__up": [
+        {
+          "depth": 0,
+          "name": "Clavier:",
+          "text": "Clavier: Flèche haut (maintenue)",
+          "type": "event_keyboard_held"
+        },
+        {
+          "depth": 1,
+          "name": "❓▦ Tester l'alignement sur la grille",
+          "text": "❓▦ Tester l'alignement sur la grille Accrochage horizontal: Accrochage vertical:",
+          "type": "custom_test_alignment"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "32",
+          "type": "math_number"
+        },
+        {
+          "depth": 1,
+          "name": "Déplacer",
+          "text": "Déplacer ✓ ou angle à vitesse",
+          "type": "move_direction"
+        },
+        {
+          "depth": 2,
+          "name": "",
+          "text": "4",
+          "type": "math_number"
+        }
+      ]
+    },
+    "obj_trigger": {
+      "collision_with_obj_person": [
+        {
+          "depth": 0,
+          "name": "Quand collision avec",
+          "text": "Quand collision avec obj_person",
+          "type": "event_collision"
+        },
+        {
+          "depth": 1,
+          "name": "🔊 Jouer un son",
+          "text": "🔊 Jouer un son Son: sound_explode Volume:",
+          "type": "custom_play_sound"
+        },
+        {
+          "depth": 1,
+          "name": "🔄 Changer d'instance",
+          "text": "🔄 Changer d'instance Changer en: obj_explosion Exécuter les événements: ✓",
+          "type": "custom_change_instance"
+        },
+        {
+          "depth": 1,
+          "name": "Détruire cette instance",
+          "text": "Détruire cette instance",
+          "type": "instance_destroy"
+        }
+      ]
+    }
+  }
+}
