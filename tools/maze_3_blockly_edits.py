@@ -20,7 +20,8 @@ An op is (verb, where, block_type, n, name, value):
   block plugged into input ``name`` (a number or text block); "delete"
   deletes the block, the blocks below move up; "detach" drags it out of its
   event onto the empty workspace (the blocks below move up); "unwrap" takes the blocks out
-  of a C-shaped block (its DO input) and deletes it; "delete_event" deletes
+  of a C-shaped block (its DO input) and deletes it; "unwrap_keep" does the
+  same but leaves the emptied block loose on the workspace; "delete_event" deletes
   the whole event block (block_type, n, name, value unused).
 
     python tools/maze_3_blockly_edits.py out.json [--plain]   # {task: events of its object}
@@ -66,7 +67,7 @@ TASKS = [
     ("02_level1_grid_walls", "speed_5", "obj_person", [("input", KEY_RIGHT, "move_direction", 0, "SPEED", "5")]),
     ("03_level1_score_goal", "sweets_worth_10", "obj_diamond", [("input", DESTROY, "score_add", 0, "VALUE", "10")]),
     ("03_level1_score_goal", "n_without_question", "controller_main",
-     [("unwrap", ("event_keyboard_press", "n"), "room_if_next_exists", 0, None, None)]),
+     [("unwrap_keep", ("event_keyboard_press", "n"), "room_if_next_exists", 0, None, None)]),
     ("03_level1_score_goal", "yellow_hud", "controller_main",
      [("field", DRAW, "custom_set_draw_color", 0, "COLOR", "#ffff00")]),
     ("04_level2_doors", "door_at_10", "obj_door",
@@ -129,13 +130,13 @@ EDIT_JS = r"""
       b.unplug(true); b.moveBy(400, 0);
     } else if (verb === 'delete') {
       b.unplug(true); b.dispose(false);
-    } else if (verb === 'unwrap') {
+    } else if (verb === 'unwrap' || verb === 'unwrap_keep') {
       var inner = b.getInputTargetBlock('DO');
       var prev = b.previousConnection.targetConnection;
       if (inner) b.getInput('DO').connection.disconnect();
       b.unplug(true);
       if (inner) prev.connect(inner.previousConnection);
-      b.dispose(false);
+      if (verb === 'unwrap') b.dispose(false); else b.moveBy(400, 0);
     } else throw new Error('unknown verb ' + verb);
   });
   return window.blocklyApi.getCode();

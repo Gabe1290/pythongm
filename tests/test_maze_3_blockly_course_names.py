@@ -35,6 +35,12 @@ TAUGHT = {
                       "event_keyboard_held", "room_goto_next", "custom_restart_game"],
     "02_level1_grid_walls": ["event_keyboard_held", "custom_test_alignment", "move_direction",
                              "event_keyboard_nokey", "event_collision", "move_snap_to_grid"],
+    "03_level1_score_goal": ["event_collision", "instance_destroy", "event_destroy", "score_add", "custom_play_sound",
+                             "room_if_next_exists", "room_goto_next", "output_message", "custom_show_highscore",
+                             "custom_restart_game", "event_draw", "custom_set_draw_font", "custom_set_draw_color",
+                             "draw_score", "draw_text", "draw_lives", "event_other", "event_keyboard_held",
+                             "lives_add", "room_restart", "event_keyboard_press", "room_if_previous_exists",
+                             "room_goto_previous"],
 }
 
 

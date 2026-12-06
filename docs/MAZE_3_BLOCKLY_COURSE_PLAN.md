@@ -127,7 +127,11 @@ rows (e.g. a block dropped outside the event block does nothing).
 - [x] B4 — lesson 2 (level 1a: grid, walls, parents) (git log: "B4"). The
       **Move** block's middle square is stop (its speed is then ignored); the
       parent change stays in the **Parent:** box above the tabs.
-- [ ] B5 — lesson 3 (level 1b: score, goal, controller).
+- [x] B5 — lesson 3 (level 1b: score, goal, controller) (git log: "B5").
+      Taking the question off N leaves the emptied If block loose on the
+      workspace (harness verb "unwrap_keep"), so putting it back is the
+      reverse. The lives' sprite and scale have no block field but survive
+      Blockly; the yellow-HUD step is the colour alone.
 - [ ] B6 — lesson 4 (level 2: doors).
 - [ ] B7 — lesson 5 (level 3: monsters).
 - [ ] B8 — lesson 6 (level 4: triggers and bombs).

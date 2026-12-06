@@ -104,3 +104,10 @@ def test_unedited_blockly_output_fails_every_check(generated, tmp_path):
             continue           # a Stuck? case may well match the plain sample
         with pytest.raises(AssertionError):
             _check(task, _project_with(tmp_path / task, obj, plain[task]["events"]))
+
+
+def test_a_loose_emptied_if_block_is_in_no_event(generated):
+    """Lesson 3 leaves the emptied If next room exists loose on the workspace:
+    Key press N then holds Go to next room alone."""
+    assert generated["n_without_question"]["events"]["keyboard_press"]["n"]["actions"] == [
+        {"action": "next_room", "parameters": {}}]
