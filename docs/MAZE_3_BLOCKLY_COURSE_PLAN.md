@@ -122,8 +122,8 @@ rows (e.g. a block dropped outside the event block does nothing).
       Blockly's media is now bundled, see tests/test_blockly_media_offline.py.)
       New Stuck? row checked in the engine: a block dragged
       out of its event block is in no event (harness verb "detach").
-      Found and fixed: the ODT generator printed `*italic*` asterisks (TODO.md:
-      the older ODTs are not regenerated).
+      Found and fixed: the ODT generator printed `*italic*` asterisks
+      (checked 2026-12-06: no ODT in wiki/downloads still shows them).
 - [x] B4 — lesson 2 (level 1a: grid, walls, parents) (git log: "B4"). The
       **Move** block's middle square is stop (its speed is then ignored); the
       parent change stays in the **Parent:** box above the tabs.
@@ -172,4 +172,4 @@ rows (e.g. a block dropped outside the event block does nothing).
 
 Each lesson unit: student/worksheet/teacher EN+FR, answer keys, ODTs,
 pictures, names-test entries, publish to `wiki/` (not live), plan box ticked.
-PDFs stay pending as in the first course (DejaVu fonts missing on this box).
+PDFs were done after B10 (see there).
