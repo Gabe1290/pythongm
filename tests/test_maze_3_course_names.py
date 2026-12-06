@@ -32,6 +32,9 @@ TAUGHT = {
     "06_level4_bombs": (["animation_end", "create"],
                         ["change_instance", "destroy_at_position", "jump_to_position", "play_sound",
                          "destroy_instance"]),
+    "07_level5_blocks": ([],
+                         ["check_empty", "start_block", "play_sound", "jump_to_position", "end_block",
+                          "else_action", "if_collision", "destroy_instance", "comment", "snap_to_grid"]),
 }
 
 # lesson folder -> Events-panel wordings the lesson quotes, as (English source, argument):
@@ -43,6 +46,9 @@ PANEL = {
     "05_level3_monsters": [("\U0001f4a5 Collision with {0}", "wall_corner"),
                            ("\U0001f4a5 Collision with {0}", "monster_all")],
     "06_level4_bombs": [("\U0001f4a5 Collision with {0}", "obj_person")],
+    "07_level5_blocks": [("\U0001f4a5 Collision with {0}", "obj_person"),
+                         ("\U0001f4a5 Collision with {0}", "obj_block"),
+                         ("\U0001f4a5 Collision with {0}", "wall_corner")],
 }
 
 

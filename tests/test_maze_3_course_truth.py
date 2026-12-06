@@ -754,3 +754,168 @@ def test_l6_stuck_cases(tmp_path):
     assert any(v[1] == 2 for v in log) and log[-1][2] == 14   # explosions, but nothing cleared
     log = _step_on_near_plate(copy_sample(tmp_path / "c", no_end))
     assert log[-1][1] == 2                               # explosions never go away
+
+
+# ---------------------------------------------------------------- lesson 7: blocks and holes
+
+def _place(*moves):
+    """A setup step: move instance number ``idx`` of ``obj`` to (x, y), for each (obj, idx, x, y)."""
+    def step(runner):
+        for obj, idx, x, y in moves:
+            inst = instances(runner, obj)[idx]
+            inst.x, inst.y = x, y
+    return step
+
+
+def _blocks_holes_cat(runner):
+    cat = instances(runner, "obj_person")
+    return (sorted((b.x, b.y) for b in instances(runner, "obj_block")),
+            sorted((h.x, h.y) for h in instances(runner, "obj_hole")),
+            (cat[0].x, cat[0].y) if cat else None)
+
+
+def _push(start_cat, key, project=None, block=None, frames=40):
+    moves = [("obj_person", 0) + start_cat] + ([("obj_block", 0) + block] if block else [])
+    return play(room="room5", frames=frames, at={3: _place(*moves)}, keys={10: key}, hold=6, project=project,
+                watch=_blocks_holes_cat)
+
+
+def _without_monsters(tmp_path, edit=None):
+    proj = copy_sample(tmp_path, edit)
+    for path in (proj / "rooms" / "room5.json",):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["instances"] = [i for i in data["instances"] if i["object_name"] != "monster_lr"]
+        path.write_text(json.dumps(data), encoding="utf-8")
+    pj = json.loads((proj / "project.json").read_text(encoding="utf-8"))
+    room = pj["assets"]["rooms"]["room5"]
+    room["instances"] = [i for i in room.get("instances", []) if i["object_name"] != "monster_lr"]
+    (proj / "project.json").write_text(json.dumps(pj), encoding="utf-8")
+    return proj
+
+
+def test_l7_the_objects():
+    objs = objects()
+    block, hole = objs["obj_block"], objs["obj_hole"]
+    assert block["parent"] == hole["parent"] == "wall_corner" and block["solid"] and hole["solid"]
+    acts = block["events"]["collision_with_obj_person"]["actions"]
+    assert [a["action"] for a in acts] == ["check_empty", "start_block", "play_sound", "jump_to_position",
+                                           "end_block", "else_action", "start_block", "if_collision",
+                                           "jump_to_position", "end_block"]
+    assert acts[0]["parameters"] == {"x": "8*other.hspeed", "y": "8*other.vspeed", "relative": True,
+                                     "objects": "all"}
+    assert acts[7]["parameters"]["object"] == "obj_hole"
+    assert [(a["action"], a["parameters"].get("target")) for a in hole["events"]["collision_with_obj_block"]
+            ["actions"]] == [("play_sound", None), ("destroy_instance", "other"), ("destroy_instance", None)]
+    cat = objs["obj_person"]["events"]["collision_with_obj_block"]["actions"]
+    assert [a["action"] for a in cat] == ["comment", "snap_to_grid"]
+
+
+def test_l7_level_5_layout():
+    things = [(i["object_name"], i["x"], i["y"]) for i in _room("room5")["instances"]]
+    assert sorted((x, y) for n, x, y in things if n == "obj_block") == [(64, 320), (160, 128), (192, 96),
+                                                                        (192, 128)]
+    assert sorted((x, y) for n, x, y in things if n == "obj_hole") == [(320, 32), (352, 32), (384, 32)]
+    assert sorted((x, y) for n, x, y in things if n == "obj_goal") == [(96, 416), (416, 32)]
+    assert ("obj_person", 32, 416) in things
+
+
+def test_l7_a_push_moves_the_block_one_square_and_the_cat_walks_on():
+    log = _push((160, 96), pygame.K_RIGHT)
+    assert (224, 96) in log[-1][0] and log[-1][2] == (192, 96)
+
+
+def test_l7_a_block_against_a_wall_or_another_block_does_not_move():
+    log = _push((384, 96), pygame.K_RIGHT, block=(416, 96))
+    assert (416, 96) in log[-1][0] and log[-1][2] == (384, 96)
+    log = _push((128, 128), pygame.K_RIGHT)                  # (160,128) then (192,128)
+    assert log[-1][0] == log[5][0] and log[-1][2] == (128, 128)
+
+
+def test_l7_a_block_pushed_into_a_hole_fills_it():
+    log = _push((256, 32), pygame.K_RIGHT, block=(288, 32))
+    assert len(log[-1][0]) == 3 and log[-1][1] == [(352, 32), (384, 32)] and log[-1][2] == (288, 32)
+
+
+def test_l7_the_cat_cannot_walk_into_a_hole():
+    log = _push((288, 32), pygame.K_RIGHT)
+    assert log[-1][2] == (288, 32) and len(log[-1][1]) == 3
+
+
+def test_l7_the_near_flag_ends_the_game_at_once():
+    runner = {}
+    log = play(room="room5", frames=40, keys={10: pygame.K_RIGHT}, hold=14,
+               watch=lambda r: runner.setdefault("r", r) and r.current_room.name)
+    assert log[-1] == "room_start" and [d[0] for d in runner["r"].shown_dialogs] == ["message", "highscore"]
+
+
+SOLUTION_5 = ("UUUU" "U" "RRRRRRRR" "UU" "UUU" "LL"        # up to the blocks
+              "LL" "RRDDLLLU" "UU" "LU" "RRRRRR"           # first block: hole 1
+              "LLLDDRDDL" "UUU" "LU" "RRRRR"               # second block: hole 2
+              "LLLLDDDDL" "UUU" "LU" "RRRRRRR" "RR")       # third block: hole 3, then the top flag
+
+
+def test_l7_level_5_can_be_solved_with_three_blocks(tmp_path):
+    keymap = {"U": pygame.K_UP, "D": pygame.K_DOWN, "L": pygame.K_LEFT, "R": pygame.K_RIGHT}
+    runner = {}
+
+    def watch(r):
+        runner["r"] = r
+        return (r.current_room.name, len(instances(r, "obj_hole")), len(instances(r, "obj_block")))
+    log = play(project=_without_monsters(tmp_path), room="room5", frames=20 + 10 * len(SOLUTION_5) + 20,
+               keys={20 + 10 * i: keymap[m] for i, m in enumerate(SOLUTION_5)}, hold=4, watch=watch)
+    last_in_room5 = [v for v in log if v[0] == "room5"][-1]
+    assert last_in_room5[1:] == (0, 1)                       # every hole filled, the spare block left
+    assert log[-1][0] == "room_start" and [d[0] for d in runner["r"].shown_dialogs] == ["message", "highscore"]
+
+
+def test_l7_stuck_without_the_cats_block_event_the_cat_freezes(tmp_path):
+    def no_event(objs):
+        del objs["obj_person"]["events"]["collision_with_obj_block"]
+        return ["obj_person"]
+    log = play(room="room5", frames=60, at={3: _place(("obj_person", 0, 160, 96))},
+               keys={10: pygame.K_RIGHT, 30: pygame.K_RIGHT, 45: pygame.K_LEFT}, hold=6,
+               project=copy_sample(tmp_path, no_event), watch=_blocks_holes_cat)
+    assert (224, 96) in log[-1][0] and log[-1][2] == (164, 96)  # one push, then stuck off the grid
+
+
+def test_l7_stuck_without_else_no_block_goes_into_a_hole(tmp_path):
+    def no_else(objs):
+        acts = objs["obj_block"]["events"]["collision_with_obj_person"]["actions"]
+        del acts[5:]
+        return ["obj_block"]
+    log = _push((256, 32), pygame.K_RIGHT, block=(288, 32), project=copy_sample(tmp_path, no_else))
+    assert (288, 32) in log[-1][0] and len(log[-1][1]) == 3
+
+
+def test_l7_stuck_without_if_collision_a_block_goes_into_the_wall(tmp_path):
+    def no_if(objs):
+        acts = objs["obj_block"]["events"]["collision_with_obj_person"]["actions"]
+        del acts[7]
+        return ["obj_block"]
+    log = _push((384, 96), pygame.K_RIGHT, block=(416, 96), project=copy_sample(tmp_path, no_if))
+    assert (448, 96) in log[-1][0]
+
+
+def test_l7_modify_16_makes_blocks_jump_two_squares_even_over_a_block(tmp_path):
+    def sixteen(objs):
+        for a in objs["obj_block"]["events"]["collision_with_obj_person"]["actions"]:
+            for k in ("x", "y"):
+                if k in a["parameters"]:
+                    a["parameters"][k] = a["parameters"][k].replace("8*", "16*")
+        return ["obj_block"]
+    proj = copy_sample(tmp_path, sixteen)
+    log = _push((160, 96), pygame.K_RIGHT, project=proj)
+    assert (256, 96) in log[-1][0]                          # two squares
+    log = _push((128, 128), pygame.K_RIGHT, project=proj)
+    assert (224, 128) in log[-1][0] and (192, 128) in log[-1][0]   # the first block jumped over the second
+
+
+def test_l7_challenge_hint_a_rock_pushed_only_left_and_right(tmp_path):
+    def left_right(objs):
+        for a in objs["obj_block"]["events"]["collision_with_obj_person"]["actions"]:
+            if "y" in a["parameters"]:
+                a["parameters"]["y"] = "0"
+        return ["obj_block"]
+    proj = copy_sample(tmp_path, left_right)
+    assert (64, 320) in _push((64, 352), pygame.K_UP, project=proj)[-1][0]       # pushed up: stays
+    assert (224, 96) in _push((160, 96), pygame.K_RIGHT, project=proj)[-1][0]    # pushed right: moves
