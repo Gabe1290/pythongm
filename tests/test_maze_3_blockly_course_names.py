@@ -46,6 +46,8 @@ TAUGHT = {
     "05_level3_monsters": ["event_create", "move_direction", "event_collision", "reverse_horizontal",
                            "reverse_vertical", "custom_set_direction_speed", "custom_check_empty",
                            "custom_exit_event", "custom_play_sound", "lives_add", "room_restart"],
+    "06_level4_bombs": ["event_collision", "custom_play_sound", "custom_change_instance", "instance_destroy",
+                        "event_create", "move_jump_to", "custom_destroy_at_position", "event_other"],
 }
 
 

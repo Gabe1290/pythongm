@@ -143,7 +143,10 @@ rows (e.g. a block dropped outside the event block does nothing).
       to `obj_monster` and trash the two others. New harness task
       `monster_parent` (the outside-Blockly part is applied by the test,
       `OUTSIDE_BLOCKLY`); passes the first course's check.
-- [ ] B8 — lesson 6 (level 4: triggers and bombs).
+- [x] B8 — lesson 6 (level 4: triggers and bombs) (git log: "B8"). Applies to
+      has no field on the Blockly block (kept, but invisible): step 4 sends
+      students to the Event List tab; TODO.md entry. The jumps are removed with
+      right-click Delete Block (harness task `without_jumps`).
 - [ ] B9 — lesson 7 (level 5: blocks and holes).
 - [ ] B10 — overview (EN/FR), landing page, reference-projects link,
       `sync_wiki.sh check`; publishing needs the owner's go-ahead.

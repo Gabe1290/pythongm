@@ -35,6 +35,17 @@ explosion covers the walls nor change it. The course's teacher guide and
 overview state this limit; drop that note when a Depth spin box lands
 (object editor properties, written to the object JSON like `solid`).
 
+### Blockly blocks don't show or edit an action's "Applies to"
+
+Found 2026-12-06 while writing the maze_3 Blockly course (lesson 6). An
+action's **Applies to** (`target` / `target_object`, e.g. maze_3's plate
+runs *Change Instance* on **Object:** `obj_bomb`) has no field on its
+Blockly block. The block KEEPS it (round trip through the real page: editing
+another field or saving leaves it unchanged), but a student can neither see
+nor change it there, and a block taken fresh from the toolbox applies to
+Self. The lesson sends students to the Event List tab to see it. Drop that
+note when blocks get an Applies-to field (Self / Other / Object drop-down).
+
 ### ~~Simplify the whole interface for 8-9 year old students~~ (DONE 2026-10-16)
 
 `docs/KID_UI_SIMPLIFICATION_PLAN.md`'s full 5-phase proposal shipped: a
