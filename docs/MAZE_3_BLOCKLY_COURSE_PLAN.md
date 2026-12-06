@@ -70,9 +70,23 @@ rows (e.g. a block dropped outside the event block does nothing).
 
 ## Units (one commit + push each)
 
-- [ ] B0 — picture spike → decision: fix the headless SVG export (field CSS,
-      layout) or grab from the real display; produce one EN + one FR picture
-      of `obj_block`'s event that reads well on paper.
+- [x] B0 — picture method settled (2026-12-06): **headless in-page export**,
+      no display needed. Three fixes made the spike's picture clean: (1) the
+      QWebEngineView must be *shown* (offscreen platform) or Blockly's
+      requestAnimationFrame-driven render queue never runs — the cause of
+      the overlapping rows, and `Blockly.renderManagement.
+      finishQueuedRenders()` never resolves; (2) copy each element's
+      computed style (fill, stroke, font…) inline into the cloned SVG — the
+      black text fields were CSS that doesn't reach a standalone SVG;
+      (3) drop the theme's inline `background-color` on the SVG root for a
+      transparent picture that prints on white. Export = clone the
+      workspace SVG, keep one top block, translate it to the origin,
+      serialize, draw on a canvas at 2×, `toDataURL`. Also checked: the IDE
+      runs `fold_events` before loading, and it leaves every maze_3 event
+      unchanged (only the built-in room questions are C-shaped with
+      Then/Else), so the flat-stack finding above holds. The tool (B1)
+      drives the real `BlocklyWidget` (its language, translated block
+      names, Blockly message file) rather than a copy of its page setup.
 - [ ] B1 — infrastructure: course folder + `course.json` + overview stub;
       `tools/maze_3_blockly_assets.py` (block pictures per object/event, EN/FR,
       plus the lesson-1 editor screenshot); block-label extraction + names
