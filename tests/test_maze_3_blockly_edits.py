@@ -46,9 +46,24 @@ def generated(tmp_path_factory):
     return edits.generate(tmp_path_factory.mktemp("blockly_edits") / "edits.json")
 
 
-def _project_with(tmp_path, obj, events):
+def _monster_parents(objs):
+    """The part of the monster_parent task done outside Blockly: create obj_monster
+    (resource tree) and make it the parent of the three monsters (Parent: box)."""
+    objs.update(json.loads(json.dumps(edits.NEW_OBJECTS)))
+    for m in mcp.MONSTERS:
+        objs[m]["parent"] = "obj_monster"
+    return ["obj_monster", *mcp.MONSTERS]
+
+
+# task -> what the student does outside the blocks, before the Blockly edit
+OUTSIDE_BLOCKLY = {"monster_parent": _monster_parents}
+
+
+def _project_with(tmp_path, obj, events, task=None):
     project = tmp_path / "maze_3"
     shutil.copytree(SAMPLE, project)
+    if task in OUTSIDE_BLOCKLY:
+        mcp._edit_objects(project, OUTSIDE_BLOCKLY[task])
 
     def change(objs):
         objs[obj]["events"] = events
@@ -87,7 +102,7 @@ def test_every_task_has_a_check():
 def test_the_task_done_in_blockly_does_what_the_handout_says(lesson, task, obj, generated, tmp_path):
     result = generated[task]
     assert "error" not in result, result.get("error")
-    _check_task(task, _project_with(tmp_path, obj, result["events"]))
+    _check_task(task, _project_with(tmp_path, obj, result["events"], task))
 
 
 def test_a_loose_block_is_in_no_event(generated):
@@ -103,7 +118,7 @@ def test_unedited_blockly_output_fails_every_check(generated, tmp_path):
         if task in STUCK:
             continue           # a Stuck? case may well match the plain sample
         with pytest.raises(AssertionError):
-            _check(task, _project_with(tmp_path / task, obj, plain[task]["events"]))
+            _check(task, _project_with(tmp_path / task, obj, plain[task]["events"], task))
 
 
 def test_a_loose_emptied_if_block_is_in_no_event(generated):

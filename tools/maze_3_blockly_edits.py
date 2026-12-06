@@ -76,6 +76,12 @@ TASKS = [
     ("04_level2_doors", "door_without_block", "obj_door",
      [("delete", STEP, "custom_start_block", 0, None, None), ("delete", STEP, "custom_end_block", 0, None, None)]),
     ("05_level3_monsters", "fast_monster_lr", "monster_lr", [("input", CREATE, "move_direction", 0, "SPEED", "32/4")]),
+    # obj_monster is created first (Object Editor, not blocks: see NEW_OBJECTS), then
+    # obj_person's three monster collisions become one.
+    ("05_level3_monsters", "monster_parent", "obj_person",
+     [("field", ("event_collision", "monster_all"), "event_collision", 0, "OBJECT", "obj_monster"),
+      ("delete_event", ("event_collision", "monster_ud"), None, None, None, None),
+      ("delete_event", ("event_collision", "monster_lr"), None, None, None, None)]),
     ("06_level4_bombs", "radius_32", "obj_explosion",
      [("input", CREATE, "custom_destroy_at_position", 0, "RADIUS", "32")]),
     ("06_level4_bombs", "without_jumps", "obj_explosion",
@@ -88,6 +94,11 @@ TASKS = [
     ("07_level5_blocks", "rocks_left_right", "obj_block",
      [op for op in _each_xy("8*other.hspeed", "0") if op[4] == "Y"]),
 ]
+
+# Objects a task's student creates in the resource tree before editing blocks:
+# they are in the project (so in the drop-downs) when the blocks are edited.
+NEW_OBJECTS = {"obj_monster": {"name": "obj_monster", "asset_type": "object", "sprite": "", "visible": True,
+                               "solid": False, "persistent": False, "depth": 0, "parent": "", "events": {}}}
 
 EDIT_JS = r"""
 (function(ops){
@@ -151,6 +162,7 @@ def run_tasks(lang="en", plain=False):
     """{task: {"events": generated events of its object} or {"error": message}} (this process).
     plain: no edit at all -- the object exactly as Blockly writes it back."""
     page = assets.Page(lang)
+    page.holder.current_project_data["assets"]["objects"].update(json.loads(json.dumps(NEW_OBJECTS)))
     out = {}
     for _lesson, task, obj, ops in TASKS:
         page.load(object_events(obj))

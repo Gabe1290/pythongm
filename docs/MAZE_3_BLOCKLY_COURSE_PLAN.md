@@ -137,7 +137,12 @@ rows (e.g. a block dropped outside the event block does nothing).
       would take the whole stack) and put back from the **Control** category
       (both read from the real page, EN/FR). The Comparison drop-down shows
       `less_equal` in English, `inférieur ou égal` in French.
-- [ ] B7 — lesson 5 (level 3: monsters).
+- [x] B7 — lesson 5 (level 3: monsters) (git log: "B7"). The parent refactor
+      is done in Blockly without copy and paste: create `obj_monster` and set the
+      parents outside the blocks, then change one cat collision block's drop-down
+      to `obj_monster` and trash the two others. New harness task
+      `monster_parent` (the outside-Blockly part is applied by the test,
+      `OUTSIDE_BLOCKLY`); passes the first course's check.
 - [ ] B8 — lesson 6 (level 4: triggers and bombs).
 - [ ] B9 — lesson 7 (level 5: blocks and holes).
 - [ ] B10 — overview (EN/FR), landing page, reference-projects link,

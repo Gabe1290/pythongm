@@ -43,6 +43,9 @@ TAUGHT = {
                              "room_goto_previous"],
     "04_level2_doors": ["event_step", "custom_test_instance_count", "custom_start_block", "custom_play_sound",
                         "instance_destroy", "custom_end_block", "event_collision"],
+    "05_level3_monsters": ["event_create", "move_direction", "event_collision", "reverse_horizontal",
+                           "reverse_vertical", "custom_set_direction_speed", "custom_check_empty",
+                           "custom_exit_event", "custom_play_sound", "lives_add", "room_restart"],
 }
 
 
