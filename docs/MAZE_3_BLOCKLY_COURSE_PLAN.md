@@ -147,7 +147,11 @@ rows (e.g. a block dropped outside the event block does nothing).
       has no field on the Blockly block (kept, but invisible): step 4 sends
       students to the Event List tab; TODO.md entry. The jumps are removed with
       right-click Delete Block (harness task `without_jumps`).
-- [ ] B9 — lesson 7 (level 5: blocks and holes).
+- [x] B9 — lesson 7 (level 5: blocks and holes) (git log: "B9"). The cat's
+      rock event goes to the trash; to put it back, a fresh Snap to grid size
+      from Motion already holds 32 (read from the real toolbox), and the Comment
+      can be left out. Harness tasks `cat_without_block_event`, `rocks_16`,
+      `rocks_left_right`; step 11 (the near flag) is a room edit.
 - [ ] B10 — overview (EN/FR), landing page, reference-projects link,
       `sync_wiki.sh check`; publishing needs the owner's go-ahead.
 

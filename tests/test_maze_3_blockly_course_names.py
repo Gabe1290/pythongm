@@ -48,6 +48,9 @@ TAUGHT = {
                            "custom_exit_event", "custom_play_sound", "lives_add", "room_restart"],
     "06_level4_bombs": ["event_collision", "custom_play_sound", "custom_change_instance", "instance_destroy",
                         "event_create", "move_jump_to", "custom_destroy_at_position", "event_other"],
+    "07_level5_blocks": ["event_collision", "custom_check_empty", "custom_start_block", "custom_play_sound",
+                         "move_jump_to", "custom_end_block", "custom_else_action", "custom_if_collision",
+                         "instance_destroy_other", "instance_destroy", "custom_comment", "move_snap_to_grid"],
 }
 
 
