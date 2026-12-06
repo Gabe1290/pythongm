@@ -162,56 +162,67 @@ window.__png = null;
 })();"""
 
 
-def render_language(lang, out_dir):
-    """Every picture (into out_dir) and the block texts, for one language (this process)."""
-    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-    from PySide6.QtCore import QEventLoop, QTimer
-    from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
-    app = QApplication.instance() or QApplication([])
-    from core.language_manager import get_language_manager
-    get_language_manager().set_language(lang)
-    from events.plugin_loader import load_all_plugins
-    load_all_plugins()
-    from editors.object_editor.blockly_widget import BlocklyWidget
+class Page:
+    """The real Object Editor Blockly widget, shown offscreen, in one language,
+    with maze_3's asset lists. ``load(events)`` loads events as the IDE does;
+    ``js(script)`` runs a script in the page and returns its result."""
 
-    def wait(ms):
+    def __init__(self, lang):
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
+        self.app = QApplication.instance() or QApplication([])
+        from core.language_manager import get_language_manager
+        get_language_manager().set_language(lang)
+        from events.plugin_loader import load_all_plugins
+        load_all_plugins()
+        from editors.object_editor.blockly_widget import BlocklyWidget
+        # The widget finds the project's asset lists (drop-down choices) on a
+        # parent carrying current_project_data, as in the IDE.
+        self.holder = QWidget()
+        self.holder.current_project_data = json.loads((SAMPLE / "project.json").read_text(encoding="utf-8"))
+        QVBoxLayout(self.holder).setContentsMargins(0, 0, 0, 0)
+        self.widget = BlocklyWidget(self.holder)
+        self.holder.layout().addWidget(self.widget)
+        self.holder.resize(1600, 1200)
+        self.holder.show()     # shown, or Blockly's render queue never runs (plan B0)
+        self.wait_for(lambda: self.widget._page_ready, "Blockly page")
+        self.wait(1500)        # language, custom blocks, asset lists: queued scripts
+
+    def wait(self, ms):
+        from PySide6.QtCore import QEventLoop, QTimer
         loop = QEventLoop()
         QTimer.singleShot(ms, loop.quit)
         loop.exec()
 
-    def wait_for(cond, what, timeout=60.0):
+    def wait_for(self, cond, what, timeout=60.0):
         end = time.time() + timeout
         while not cond():
             if time.time() > end:
                 raise TimeoutError(what)
-            wait(50)
+            self.wait(50)
 
-    def js(script):
+    def js(self, script):
         box = {}
-        widget.web_view.page().runJavaScript(script, lambda r: box.setdefault("r", r))
-        wait_for(lambda: "r" in box, "javascript result")
+        self.widget.web_view.page().runJavaScript(script, lambda r: box.setdefault("r", r))
+        self.wait_for(lambda: "r" in box, "javascript result")
         return box["r"]
 
-    # The widget finds the project's asset lists (drop-down choices) on a
-    # parent carrying current_project_data, as in the IDE.
-    holder = QWidget()
-    holder.current_project_data = json.loads((SAMPLE / "project.json").read_text(encoding="utf-8"))
-    QVBoxLayout(holder).setContentsMargins(0, 0, 0, 0)
-    widget = BlocklyWidget(holder)
-    holder.layout().addWidget(widget)
-    holder.resize(1600, 1200)
-    holder.show()          # shown, or Blockly's render queue never runs (plan B0)
-    wait_for(lambda: widget._page_ready, "Blockly page")
-    wait(1500)             # language, custom blocks, asset lists: queued scripts
+    def load(self, events):
+        self.widget.load_events_data(events)
+        self.wait_for(lambda: not self.widget._loading, "events loaded")
+        self.wait(200)
 
+
+def render_language(lang, out_dir):
+    """Every picture (into out_dir) and the block texts, for one language (this process)."""
+    page = Page(lang)
+    js = page.js
     labels = {}
     for obj, event, key in picture_jobs():
-        widget.load_events_data(_events_of(obj, event, key))
-        wait_for(lambda: not widget._loading, "events loaded")
-        wait(200)
+        page.load(_events_of(obj, event, key))
         labels.setdefault(obj, {})[stem(obj, event, key).split("__", 1)[1]] = json.loads(js(LABELS_JS))
         js(EXPORT_JS + " 1")
-        wait_for(lambda: js("window.__png") is not None, "picture")
+        page.wait_for(lambda: js("window.__png") is not None, "picture")
         url = js("window.__png")
         if not url.startswith("data:image/png;base64,"):
             raise RuntimeError(f"no picture for {obj} {event} {key}: {url[:80]}")

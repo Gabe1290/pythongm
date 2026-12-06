@@ -99,8 +99,20 @@ rows (e.g. a block dropped outside the event block does nothing).
       block: type, depth, name = its first label, whole text). The names test
       quotes `name` without emoji or trailing colon; a block's checkbox reads
       as a tick. The lesson-1 Object Editor screenshot moves to B3.
-- [ ] B2 — Blockly-edit harness for the modify tasks (workspace edit in the
-      real page → generated events → compared with the truth tests' edits).
+- [x] B2 — Blockly-edit harness for the modify tasks (git log: "B2").
+      `tools/maze_3_blockly_edits.py` does each task in the real page through
+      Blockly's API (verbs: set a field, set a plugged number/text block,
+      delete a block, unwrap a C-block, delete an event block), reads back
+      `blocklyApi.getCode()`, and `tests/test_maze_3_blockly_edits.py` runs
+      that object in a copy of the sample against the first course's
+      reference-project check (`_check`). 14 tasks; the unedited Blockly output
+      fails every check. Not done with blocks (no Blockly equivalent): room
+      edits (backgrounds, the near flag) and parent changes -- the lessons keep
+      those in the Room / Object Editor as in the first course. Found while
+      mutation-checking: `door_at_10`'s check could not tell "equal" from
+      "less or equal"; it now also skips from 11 to 9 sweets. The yellow-HUD
+      task in Blockly is the colour alone (the lives' scale has no block field,
+      and the check passes without it).
 - [ ] B3 — lesson 1 (start room).
 - [ ] B4 — lesson 2 (level 1a: grid, walls, parents).
 - [ ] B5 — lesson 3 (level 1b: score, goal, controller).

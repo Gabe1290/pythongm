@@ -96,6 +96,10 @@ def _check(name, project):
         log = play(room="room2", frames=30, at={4: _keep_sweets(11), 15: _keep_sweets(10)},
                    watch=lambda r: (count(r, "obj_diamond"), count(r, "obj_door")), project=project)
         assert log[10] == (11, 1) and log[-1] == (10, 0)
+        # "10 or fewer", not "exactly 10": skipping 10 (11 -> 9) opens it too
+        log = play(room="room2", frames=30, at={4: _keep_sweets(11), 15: _keep_sweets(9)},
+                   watch=lambda r: (count(r, "obj_diamond"), count(r, "obj_door")), project=project)
+        assert log[-1] == (9, 0)
     elif name == "door_without_block":
         log = play(room="room2", frames=12, watch=lambda r: (count(r, "obj_diamond"), count(r, "obj_door")),
                    project=project)
