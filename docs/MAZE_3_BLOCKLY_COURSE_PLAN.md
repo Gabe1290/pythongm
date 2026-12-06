@@ -118,8 +118,9 @@ rows (e.g. a block dropped outside the event block does nothing).
       grabbed, the web view's area filled with Chromium's own rendering via the
       DevTools protocol (`QTWEBENGINE_REMOTE_DEBUGGING` + `Page.captureScreenshot`;
       a widget grab of a QWebEngineView is blank offscreen), the Blockly tab
-      outlined in red; the zoom/trash icons are hidden (they load from the
-      internet, TODO.md). New Stuck? row checked in the engine: a block dragged
+      outlined in red. (The zoom/trash icons used to load from the internet;
+      Blockly's media is now bundled, see tests/test_blockly_media_offline.py.)
+      New Stuck? row checked in the engine: a block dragged
       out of its event block is in no event (harness verb "detach").
       Found and fixed: the ODT generator printed `*italic*` asterisks (TODO.md:
       the older ODTs are not regenerated).

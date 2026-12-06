@@ -2017,6 +2017,11 @@
         // Initialize Blockly workspace
         var workspace = Blockly.inject('blocklyDiv', {
             toolbox: document.getElementById('toolbox'),
+            // Blockly's sprites (zoom, trash can) and sounds, from the
+            // blockly 12.3.1 npm package. Without this option Blockly loads
+            // them from blockly-demo.appspot.com, so a classroom without
+            // internet saw broken tiles instead of the zoom/trash icons.
+            media: 'lib/media/',
             grid: {
                 spacing: 20,
                 length: 3,

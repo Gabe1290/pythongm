@@ -311,12 +311,6 @@ def editor_screenshot(lang, out_png, port):
     widget = editor.blockly_tab.blockly_widget
     waiter.wait_for(lambda: widget._page_ready, "Blockly page")
     waiter.wait(2500)
-    # The zoom and trash icons come from Blockly's default media URL on the
-    # internet (TODO.md); without a connection they draw as broken tiles.
-    # The lesson does not use them.
-    widget.web_view.page().runJavaScript(
-        "document.querySelectorAll('.blocklyZoom,.blocklyTrash').forEach(function(n){ n.style.display = 'none'; })")
-    waiter.wait(500)
     page_png = _devtools_screenshot(port, "blockly_workspace", waiter)
     shot = editor.grab().toImage().convertToFormat(QImage.Format_ARGB32)
     view = widget.web_view
