@@ -19,6 +19,27 @@ Un cours construit sur l'exemple fourni **Labyrinthe — Niveau 3** (onglet d'ac
 | 4 | Niveau 2 | portes : événement Étape, compter des instances, un objet qui se détruit lui-même |
 | 5 | Niveau 3 | monstres : directions au hasard, demi-tour, essayer plusieurs directions à la suite |
 | 6 | Niveau 4 | déclencheurs et bombes : changer d'autres objets, explosions, profondeur |
-| 7 | Niveau 5 | pousser des blocs dans des trous : `other`, positions relatives, deux objets qui se détruisent |
+| 7 | Niveau 5 | pousser des rochers dans des trous : `other`, positions relatives, deux objets qui se détruisent |
 
-> INFO: Les leçons sont en cours d'écriture ; le tableau de cette page liste celles déjà publiées.
+## Pour l'enseignant·e
+
+Sept séances de 45 à 50 minutes, dans l'ordre : chaque leçon reprend des notions des précédentes (les parents de la leçon 2, « une question contrôle l'action suivante » de la leçon 4). Chaque leçon a une fiche élève, une feuille d'exercices, un corrigé et un guide de l'enseignant·e avec une durée suggérée, les erreurs fréquentes et une grille d'évaluation à quatre niveaux. Chaque page peut être téléchargée en fichier ODT modifiable.
+
+Les élèves modifient l'exemple à chaque leçon ; chaque fiche leur demande donc d'enregistrer d'abord une copie (**Fichier > Enregistrer le projet sous...**). Tous les comportements décrits dans les fiches, y compris les tableaux « Bloqué·e ? », ont été vérifiés en faisant tourner le jeu.
+
+**Projets de référence :** [maze_3_course_reference_projects.zip](downloads/solutions/maze_3_course_reference_projects.zip) contient chaque modification déjà faite, pour les élèves qui se perdent. Chaque dossier ne contient que les fichiers qui diffèrent de l'exemple ; le fichier LISEZMOI du zip explique comment les utiliser.
+
+| Leçon | Ce que l'élève montre au niveau le plus haut de la grille |
+|---|---|
+| 1 | Explique ce que prépare l'événement Création et comment les deux couches d'arrière-plan font le titre |
+| 2 | Explique le déplacement sur la grille avec Tester l'alignement sur la grille, et pourquoi les murs arrêtent le chat grâce à leur parent |
+| 3 | Explique pourquoi un bonbon rapporte des points dans son événement Destruction, les deux branches de la question du drapeau, et ce que dessine le contrôleur |
+| 4 | Explique l'événement Étape de la porte et pourquoi le bloc compte |
+| 5 | Explique la chaîne de décisions des monstres et réunit trois événements de collision en un seul grâce à un parent |
+| 6 | Explique S'applique à, Exécuter les événements, et pourquoi l'explosion s'écarte |
+| 7 | Explique `other` dans deux événements, et l'événement du chat qui remplace celui de son parent |
+
+Bon à savoir avant de commencer :
+
+- Le niveau 5 a un deuxième drapeau deux cases après le départ, qui termine tout de suite la partie. La leçon 7 prévient les élèves et fait de sa suppression la première modification.
+- Les objets ont une profondeur (leçon 6 : l'explosion est dessinée devant les murs), mais l'éditeur d'objet n'a pas de champ de profondeur ; les élèves ne peuvent donc ni la voir ni la changer.

@@ -2,7 +2,7 @@
 
 *[Home](Home) | [Teacher resources](Teacher-Resources)*
 
-**Download:** [ODT](downloads/Teacher-Guide-maze-3-01-start-room.odt)
+**Download:** [ODT](downloads/Teacher-Guide-maze-3-01-start-room.odt) · [Reference projects (ZIP)](downloads/solutions/maze_3_course_reference_projects.zip)
 
 ---
 

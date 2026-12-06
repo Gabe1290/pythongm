@@ -24,6 +24,17 @@ see `docs/PROJECT_STATUS.md`.)
 
 ## IDE features
 
+### Object editor: no field for an object's depth
+
+Found 2026-12-06 while writing the maze_3 course (lesson 6). Objects carry
+a `depth` (the runtime draws lower depths in front: maze_3's explosion is
+−10, its bomb 10), it survives load/save and GMK import, but nothing in the
+IDE shows or edits it: the object editor has Sprite, Solid, Visible,
+Persistent and Parent, and no Depth. A student can neither see why the
+explosion covers the walls nor change it. The course's teacher guide and
+overview state this limit; drop that note when a Depth spin box lands
+(object editor properties, written to the object JSON like `solid`).
+
 ### ~~Simplify the whole interface for 8-9 year old students~~ (DONE 2026-10-16)
 
 `docs/KID_UI_SIMPLIFICATION_PLAN.md`'s full 5-phase proposal shipped: a

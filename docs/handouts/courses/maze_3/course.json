@@ -3,5 +3,7 @@
   "title": {
     "en": "Maze 3, level by level",
     "fr": "Labyrinthe 3, niveau par niveau"
-  }
+  },
+  "solutions": "maze_3_course_reference_projects.zip",
+  "solutions_tool": "tools/maze_3_course_projects.py"
 }

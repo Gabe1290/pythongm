@@ -127,6 +127,13 @@ def _build_solutions():
     sys.modules["tutorial_reference_projects"] = mod
     spec.loader.exec_module(mod)
     mod.build_checkpoint_zips(os.path.join(WIKI, "downloads", "solutions"))
+    for course, path in course_dirs(SRC):         # a course's reference projects: course.json "solutions_tool"
+        tool = course_meta(path).get("solutions_tool")
+        if tool:
+            spec = importlib.util.spec_from_file_location(f"{course}_solutions", os.path.join(ROOT, tool))
+            cmod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(cmod)
+            cmod.build_zip(os.path.join(WIKI, "downloads", "solutions"))
 
 
 def title_of(md):
@@ -208,6 +215,9 @@ def build(make_pdf=True):
             _run_generators(src, make_pdf)
             downloads = _publish_downloads(src, name, os.path.join(WIKI, "downloads"))
             zip_rel = f"downloads/solutions/{nn_slug}_checkpoints.zip"
+            course_zip = _course_meta_of(d).get("solutions")
+            if course_zip:                       # a course shares one zip across its lessons
+                zip_rel = f"downloads/solutions/{course_zip}"
             if kind == "teacher" and os.path.exists(os.path.join(WIKI, zip_rel)):
                 downloads.append(f"[{SOLUTIONS_LABEL[lang]}]({zip_rel})")
             ak_link = ""
@@ -266,6 +276,12 @@ def write_course_page(lang, course, path, catalogue):
         shutil.copy(im, dst)
     open(os.path.join(WIKI, course_stem(course, lang) + ".md"), "w", encoding="utf-8", newline="\n").write(
         course_page_text(lang, course, path, catalogue))
+
+
+def _course_meta_of(lesson_dir):
+    """course.json of the course a lesson folder belongs to ({} for a tutorial)."""
+    parent = os.path.dirname(os.path.normpath(lesson_dir))
+    return course_meta(parent) if os.path.exists(os.path.join(parent, "course.json")) else {}
 
 
 def course_page_text(lang, course, path, catalogue):

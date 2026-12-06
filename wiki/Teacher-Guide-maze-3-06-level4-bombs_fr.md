@@ -2,7 +2,7 @@
 
 *[Accueil](Home_fr) | [Ressources pour enseignants](Teacher-Resources_fr)*
 
-**Télécharger :** [ODT](downloads/Teacher-Guide-maze-3-06-level4-bombs_fr.odt)
+**Télécharger :** [ODT](downloads/Teacher-Guide-maze-3-06-level4-bombs_fr.odt) · [Projets de référence (ZIP)](downloads/solutions/maze_3_course_reference_projects.zip)
 
 ---
 

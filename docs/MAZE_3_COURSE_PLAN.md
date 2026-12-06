@@ -185,6 +185,13 @@ in-app page-count check).
 - [x] U7 — lesson 5 (level 3): monsters (+ ODT; PDFs pending as U3).
 - [x] U8 — lesson 6 (level 4): triggers and bombs (+ ODT; PDFs pending as U3).
 - [x] U9 — lesson 7 (level 5): blocks and holes (+ ODT; PDFs pending as U3).
-- [ ] U10 — course overview (EN/FR), modify-task reference projects + zip,
-      landing page, publish check (`sync_wiki.sh check`; publishing itself
-      needs the owner's go-ahead).
+- [x] U10 — course overview (EN/FR, teachers' section + rubric map),
+      reference projects (`tools/maze_3_course_projects.py`, 19 variants,
+      `wiki/downloads/solutions/maze_3_course_reference_projects.zip` holding
+      only the files that differ from the sample — its music is 5 MB; checked
+      by `tests/test_maze_3_course_projects.py`), linked from every course
+      teacher guide via `course.json` `solutions`; landing page section (U1).
+      `sync_wiki.sh check` (2026-12-06): DRIFT — the course's 122 new entries
+      + Teacher-Resources, and 156 unrelated pages from earlier work.
+      **Open:** publishing (owner's go-ahead), PDFs (as U3), the object
+      editor's missing depth field (TODO.md).
