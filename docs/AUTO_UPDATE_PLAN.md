@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6–U9 done (Install switched off until U10).** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6–U10 done (Install is ON); U11–U12 open.** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -227,13 +227,27 @@ last manual download.
   fake current executable): 22 mutations all caught. The Windows renames are tested with
   Windows rename semantics imitated; the real running-exe rename is Windows QA (U12). 4 new
   strings in all 11 languages.)*
-- [ ] **U10. Restart.** Ask "Restart now?" (or "on next launch"). Restart = the **normal close
+- [x] **U10. Restart.** Ask "Restart now?" (or "on next launch"). Restart = the **normal close
   path** (so the unsaved-project prompt still runs; if the user cancels, no restart), then in
   `aboutToQuit`, **after** `SingleInstanceGuard.close()`, spawn the new executable detached
   (`start_new_session=True` / `DETACHED_PROCESS`). *Landmine:* spawning before the lock is released
   makes the new process see "already running", ask the dying one to raise itself, and exit — the
   user is left with nothing open. Test: the spawn happens after the guard closes (ordering test
   with spies), and not at all when the close is cancelled.
+  *(Done 2026-12-07: `_update_installed` asks (`_update_ask_restart`: Restart Now / Later);
+  `_update_restart` sets the target, then `self.close()` -- a refused close clears it -- then
+  `QApplication.quit()`; `_update_relaunch_if_requested` (connected to `aboutToQuit`) clears the
+  target, closes `app._single_instance_guard`, then `swap.relaunch()` -- detached, cwd = home, stdio
+  to DEVNULL, with `swap.child_env()`: a frozen parent's PyInstaller variables (`_PYI_*`,
+  `_MEIPASS2`, `LD_LIBRARY_PATH` restored from `_ORIG`, the QtWebEngine paths) are dropped and
+  `PYINSTALLER_RESET_ENVIRONMENT=1` set, else the new onefile build would reuse the old one's
+  unpacked folder. The self-test now uses the same clean environment. `IN_PLACE_UPDATES = True`.
+  FAQ EN/FR "How does Install work?", CHANGELOG, QA §18b. `tests/test_update_restart.py` (13:
+  ordering via the real `aboutToQuit` signal, cancelled close through the real unsaved-project
+  prompt, a real detached stub process in its own session): 9 mutations all caught. 4 new strings
+  in all 11 languages. **Note:** the next release now ships Install; U11 (deleting `.old` after a
+  good first start, and the crash-after-swap message) is not built yet, so until it is, `.old`
+  files stay next to the program.)*
 - [ ] **U11. First-run confirmation + clean-up.** A build that starts with `pending_verify` equal to
   its own version waits until the main window has been up 10 s, then deletes the `.old` file and
   clears the state. If it finds the state from a *previous* attempt never cleared (it crashed after

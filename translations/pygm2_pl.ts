@@ -9903,6 +9903,26 @@ Sprawdź połączenie z internetem i spróbuj ponownie później.</translation>
         <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
         <translation>PyGameMaker {0} jest zainstalowany. Uruchomi się przy następnym otwarciu PyGameMaker.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. Restart now to use it?</source>
+        <translation>PyGameMaker {0} jest zainstalowany. Uruchomić ponownie teraz, aby go używać?</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Restart Now</source>
+        <translation>Uruchom ponownie teraz</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Later</source>
+        <translation>Później</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} uruchomi się przy następnym otwarciu PyGameMaker.</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>

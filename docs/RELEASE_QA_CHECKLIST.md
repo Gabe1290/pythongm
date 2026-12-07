@@ -958,6 +958,26 @@ Needs a **packaged** build of release N and a published release N+1 (or point
   reach GitHub. Behind the school proxy: the check works (certificate verification).
 - [ ] Up to date: Help → Check for Updates… says "You have the latest version".
 
+### 18b. Install in place (`docs/AUTO_UPDATE_PLAN.md` Level 2, Windows + Linux)
+
+Needs a packaged build N and a newer packaged build that has `--pygm-self-test` (fake the release
+with `PYGM_UPDATE_MANIFEST_URL` and a local `latest.json`).
+
+- [ ] Windows and Linux show **Install** (macOS shows Download). A read-only program folder shows
+  Download with a tooltip saying why.
+- [ ] Install: a progress window; **Cancel** stops it and leaves no `PyGameMaker.download*` file.
+- [ ] A corrupted download (edit the SHA-256 in `latest.json`) is refused with a clear message;
+  nothing is replaced.
+- [ ] "Checking the new version..." takes a few seconds, shows no window of its own.
+- [ ] After the check, **Restart Now** / **Later** is asked. Later: the status bar says it starts
+  next time; the next start is the new version.
+- [ ] Restart Now with an unsaved project: the save prompt appears; **Cancel** keeps the IDE open
+  and does not start the new one. Saving or discarding: the IDE closes and the NEW version opens
+  (Help → About shows it) — exactly one window, not "already running".
+- [ ] The previous version is kept: `PyGameMaker.old.exe` (Windows, Desktop and Downloads folders)
+  / `PyGameMaker.old` (Linux); renaming it back runs the old version.
+- [ ] Windows Defender / SmartScreen accept the replaced `.exe`.
+
 ---
 
 ## 19. Published GitHub wiki spot-check

@@ -9192,6 +9192,26 @@ Check the internet connection and try again later.</source>
         <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
         <translation>PyGameMaker {0} 已安装。下次打开 PyGameMaker 时将启动新版本。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. Restart now to use it?</source>
+        <translation>PyGameMaker {0} 已安装。现在重新启动以使用它吗?</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Restart Now</source>
+        <translation>立即重新启动</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Later</source>
+        <translation>稍后</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} 将在您下次打开 PyGameMaker 时启动。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

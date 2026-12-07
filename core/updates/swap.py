@@ -40,6 +40,61 @@ class SwapError(Exception):
     pass
 
 
+# --- the environment of a DIFFERENT frozen build ---------------------------------
+
+_LIBRARY_PATHS = ("LD_LIBRARY_PATH", "DYLD_LIBRARY_PATH", "LIBPATH")
+_QT_PATHS = ("QTWEBENGINEPROCESS_PATH", "QTWEBENGINE_RESOURCES_PATH", "QTWEBENGINE_LOCALES_PATH")
+
+
+def child_env(base=None, frozen=None):
+    """Environment for starting the NEW build from inside this (old) one.
+
+    A onefile build runs from a temporary unpack folder that is deleted when
+    it exits, and both PyInstaller and main.py point variables at it. A
+    different frozen program must not inherit them (PyInstaller's own advice):
+    drop the bootloader's _PYI_* / _MEIPASS2 and ask it to reset
+    (PYINSTALLER_RESET_ENVIRONMENT), restore the library path PyInstaller
+    saved as <VAR>_ORIG, and drop the QtWebEngine paths main.py set. Only for
+    a frozen parent: in a source run these are the user's own settings."""
+    env = dict(os.environ if base is None else base)
+    frozen = bool(getattr(sys, "frozen", False)) if frozen is None else frozen
+    if not frozen:
+        return env
+    for key in list(env):
+        if key.startswith("_PYI_") or key == "_MEIPASS2":
+            del env[key]
+    for var in _LIBRARY_PATHS:
+        original = env.pop(var + "_ORIG", None)
+        if original is not None:
+            env[var] = original
+        else:
+            env.pop(var, None)
+    for var in _QT_PATHS:
+        env.pop(var, None)
+    env["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+    return env
+
+
+def relaunch(executable, frozen=None):
+    """Start `executable` detached from this process (it must outlive it).
+    Returns True if it started. Called by the IDE during aboutToQuit, AFTER
+    the single-instance lock is released (U10)."""
+    kwargs = {}
+    if sys.platform == "win32":
+        kwargs["creationflags"] = (getattr(subprocess, "DETACHED_PROCESS", 0)
+                                   | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0))
+    else:
+        kwargs["start_new_session"] = True
+    try:
+        subprocess.Popen([str(executable)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, close_fds=True, cwd=str(Path.home()),
+                         env=child_env(frozen=frozen), **kwargs)
+        return True
+    except OSError as exc:
+        logger.warning("could not restart into %s: %s", executable, exc)
+        return False
+
+
 # --- self-test ---------------------------------------------------------------
 
 def _kill_tree(proc):
@@ -63,7 +118,7 @@ def self_test(candidate, expected_version, timeout=SELF_TEST_TIMEOUT_SECONDS):
     `expected_version` in the result file."""
     workdir = tempfile.mkdtemp(prefix="pygm-update-check-")
     result = Path(workdir) / "result.txt"
-    env = dict(os.environ)
+    env = child_env()
     env["QT_QPA_PLATFORM"] = "offscreen"
     kwargs = {}
     if sys.platform == "win32":

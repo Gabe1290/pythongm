@@ -16,8 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   PyGameMaker/<version>`); offline, it stays silent. Switch it off with Preferences → Advanced →
   Updates, `PYGM_NO_UPDATE_CHECK=1`, or an empty `pygamemaker-no-updates` file next to the
   executable (classrooms). Each release now carries a `latest.json` manifest with every file's
-  size and SHA-256. Nothing installs by itself. (`docs/AUTO_UPDATE_PLAN.md`, Level 1; versions
-  1.6.3 and earlier need one last manual download.)
+  size and SHA-256. (`docs/AUTO_UPDATE_PLAN.md`; versions 1.6.3 and earlier need one last manual
+  download.)
+- **Install updates in place (Windows and Linux).** On those systems the bar's button is
+  **Install**: it downloads the new version (progress, Cancel), checks its size and SHA-256, runs it
+  once in the background to prove it starts on this machine (a build that fails is deleted and
+  nothing changes), then replaces the program, keeping the previous one as `PyGameMaker.old.exe` /
+  `PyGameMaker.old`. **Restart Now** closes the IDE the normal way (the unsaved-project prompt still
+  runs; Cancel there cancels the restart) and opens the new version; **Later** leaves it for the next
+  start. Nothing installs without the click. macOS, and a read-only program folder, keep Download.
 
 - **Teacher resources can now hold courses built on a sample** (`docs/handouts/courses/<course>/`):
   lessons get the same student handout, worksheet, answer key and teacher guide in EN/FR, a course

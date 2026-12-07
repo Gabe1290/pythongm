@@ -89,8 +89,11 @@ exists. If one does, a yellow bar appears at the top of the window: **PyGameMake
 available.** It is not a pop-up, so it never interrupts a lesson. Its buttons:
 
 - **What's new** opens the release notes.
-- **Download** downloads the new version for your system (Windows, Linux or macOS). Nothing is
-  installed by itself: you replace the old file with the new one.
+- **Install** (Windows and Linux) downloads the new version, checks it, and puts it in place of
+  the old one. See *How does Install work?* below.
+- **Download** appears instead of Install on macOS, and when PyGameMaker's folder is read-only
+  (for example a shared install the user can't write to): it downloads the new version and you
+  replace the old file with the new one.
 - **Later** hides the bar until the next start.
 - **Skip this version** stops the automatic check from offering this version; a later one is
   offered again.
@@ -103,6 +106,22 @@ You can also ask at any time with **Help → Check for Updates…**. It answers 
 48 hours and any skipped version.
 
 Version 1.6.3 and earlier have no update check: download the new version once by hand.
+
+### How does Install work?
+
+Nothing is ever installed without asking: **Install** is a button the user clicks. Then:
+
+1. The new version is downloaded next to the program and its size and checksum are verified
+   against the release. A progress window shows the download; **Cancel** stops it and removes
+   the partial file.
+2. The new version **starts itself once in the background** (no window) to prove it works on this
+   machine. If it doesn't, it is deleted and your current version stays exactly as it was.
+3. Only then does it replace the program file. The previous version is kept next to it as
+   `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux): to go back, delete the new file and rename the
+   `.old` one.
+4. PyGameMaker asks **Restart Now** or **Later**. Restart Now closes the IDE the normal way, so
+   it still asks about an unsaved project (and **Cancel** there cancels the restart), then opens
+   the new version. With **Later**, the new version starts the next time you open PyGameMaker.
 
 ### What does the update check send?
 

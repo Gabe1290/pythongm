@@ -8078,6 +8078,26 @@ Compruebe la conexión a Internet e inténtelo de nuevo más tarde.</translation
         <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
         <translation>PyGameMaker {0} está instalado. Se iniciará la próxima vez que abra PyGameMaker.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. Restart now to use it?</source>
+        <translation>PyGameMaker {0} está instalado. ¿Reiniciar ahora para usarlo?</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Restart Now</source>
+        <translation>Reiniciar ahora</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Later</source>
+        <translation>Más tarde</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} se iniciará la próxima vez que abra PyGameMaker.</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>

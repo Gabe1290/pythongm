@@ -3392,6 +3392,26 @@ Prüfen Sie die Internetverbindung und versuchen Sie es später erneut.</transla
         <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
         <translation>PyGameMaker {0} ist installiert. Es startet, wenn Sie PyGameMaker das nächste Mal öffnen.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. Restart now to use it?</source>
+        <translation>PyGameMaker {0} ist installiert. Jetzt neu starten, um es zu verwenden?</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Restart Now</source>
+        <translation>Jetzt neu starten</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Later</source>
+        <translation>Später</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} startet, wenn Sie PyGameMaker das nächste Mal öffnen.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

@@ -2,8 +2,8 @@
 cancel and error messages.
 
 A real PyGameMakerIDE offscreen (Config.save stubbed) and a real local HTTP
-server standing in for GitHub. IN_PLACE_UPDATES is OFF in the code until U10;
-these tests switch it on themselves.
+server standing in for GitHub. IN_PLACE_UPDATES is on since U10; the tests
+set it explicitly either way.
 """
 
 import datetime
@@ -124,17 +124,21 @@ def _offer(ide):
 
 # --- which button ----------------------------------------------------------
 
-def test_off_until_u10_shows_download(ide, setup, monkeypatch):
+def test_switched_off_shows_download(ide, setup, monkeypatch):
     monkeypatch.setattr(_updates, "IN_PLACE_UPDATES", False)
     _offer(ide)
     bar = ide.update_notice_bar
     assert bar.install_button.isHidden() and not bar.download_button.isHidden()
-    assert _updates.IN_PLACE_UPDATES is False
 
 
-def test_shipped_default_is_off():
-    import importlib
-    assert importlib.reload(_updates).IN_PLACE_UPDATES is False
+def test_shipped_default_is_on():
+    """Switched on in U10 (download, self-test, swap and restart all exist).
+    Read from the source: reloading the module would make a second mixin."""
+    import ast
+    tree = ast.parse(open(_updates.__file__, encoding="utf-8").read())
+    values = [n.value.value for n in tree.body if isinstance(n, ast.Assign)
+              and any(getattr(t, "id", "") == "IN_PLACE_UPDATES" for t in n.targets)]
+    assert values == [True]
 
 
 def test_install_offered_when_possible(ide, setup):

@@ -91,8 +91,11 @@ fenêtre : **PyGameMaker X est disponible.** Ce n'est pas une fenêtre surgissan
 n'interrompt jamais un cours. Ses boutons :
 
 - **Nouveautés** ouvre les notes de version.
-- **Télécharger** télécharge la nouvelle version pour votre système (Windows, Linux ou macOS).
-  Rien ne s'installe tout seul : vous remplacez l'ancien fichier par le nouveau.
+- **Installer** (Windows et Linux) télécharge la nouvelle version, la vérifie et la met à la
+  place de l'ancienne. Voir *Comment fonctionne Installer ?* ci-dessous.
+- **Télécharger** remplace Installer sur macOS, et quand le dossier de PyGameMaker est en lecture
+  seule (par exemple une installation partagée où l'utilisateur ne peut pas écrire) : la nouvelle
+  version est téléchargée et vous remplacez l'ancien fichier par le nouveau.
 - **Plus tard** masque la barre jusqu'au prochain démarrage.
 - **Ignorer cette version** : la vérification automatique ne propose plus cette version ; une
   version suivante sera de nouveau proposée.
@@ -106,6 +109,25 @@ joindre GitHub ») et ignore le délai de 48 heures et les versions ignorées.
 
 Les versions 1.6.3 et antérieures ne vérifient rien : téléchargez une fois la nouvelle version
 à la main.
+
+### Comment fonctionne Installer ?
+
+Rien ne s'installe jamais sans demander : **Installer** est un bouton sur lequel l'utilisateur
+clique. Ensuite :
+
+1. La nouvelle version est téléchargée à côté du programme, et sa taille et sa somme de contrôle
+   sont comparées à celles de la version publiée. Une fenêtre montre la progression ;
+   **Annuler** arrête le téléchargement et supprime le fichier partiel.
+2. La nouvelle version **démarre une fois en arrière-plan** (sans fenêtre) pour prouver qu'elle
+   fonctionne sur ce poste. Si ce n'est pas le cas, elle est supprimée et votre version actuelle
+   reste exactement telle quelle.
+3. Ce n'est qu'ensuite qu'elle remplace le fichier du programme. La version précédente est
+   conservée à côté, sous le nom `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux) : pour revenir en
+   arrière, supprimez le nouveau fichier et renommez le fichier `.old`.
+4. PyGameMaker propose **Redémarrer maintenant** ou **Plus tard**. Redémarrer maintenant ferme
+   l'IDE normalement : il demande donc toujours s'il faut enregistrer un projet modifié (et
+   **Annuler** à ce moment annule le redémarrage), puis ouvre la nouvelle version. Avec
+   **Plus tard**, la nouvelle version démarre la prochaine fois que vous ouvrez PyGameMaker.
 
 ### Qu'envoie la vérification des mises à jour ?
 

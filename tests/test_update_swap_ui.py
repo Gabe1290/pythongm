@@ -121,6 +121,9 @@ def env(ide, base, tmp_path, monkeypatch):
     for kind in shown:
         monkeypatch.setattr(QMessageBox, kind,
                             lambda parent, title, text, *a, _k=kind, **kw: shown[_k].append(text))
+    # The restart question (U10, tests/test_update_restart.py): answer "Later".
+    monkeypatch.setattr(ide, "_update_ask_restart",
+                        lambda version: shown["information"].append(f"installed {version}") or False)
     ide.update_notice_bar.hide()
     yield {"route": route, "install": install, "current": current, "state": state, "shown": shown}
     _wait(ide, lambda: ide._update_progress is None)
@@ -212,7 +215,10 @@ STRINGS = [
     "Checking the new version...",
     "The new version failed its self-check, so it was not installed. Your current version is unchanged.",
     "The new version could not be put in place.",
-    "PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.",
+    "PyGameMaker {0} is installed. Restart now to use it?",
+    "Restart Now",
+    "Later",
+    "PyGameMaker {0} will start the next time you open PyGameMaker.",
 ]
 
 

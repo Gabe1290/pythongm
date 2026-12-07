@@ -16,7 +16,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QMessageBox, QProgressDialog
+from PySide6.QtWidgets import QApplication, QMessageBox, QProgressDialog
 
 from core.logger import get_logger
 from core.updates import checker, installer, swap, version_check
@@ -29,10 +29,10 @@ logger = get_logger(__name__)
 PREF_SKIPPED = "update_skipped_version"
 AUTOMATIC_CHECK_DELAY_MS = 5000
 
-# Level 2 (in-place install) stays OFF until the self-test + swap (U9) and the
-# restart (U10) exist: a release with only U8 would download a build and then
-# do nothing with it. U10 switches this on; tests switch it on themselves.
-IN_PLACE_UPDATES = False
+# Level 2 (in-place install, Windows/Linux released builds). Switched on in U10,
+# once download (U7/U8), self-test + swap (U9) and restart (U10) all exist.
+# Setting it False brings back the Level 1 Download button everywhere.
+IN_PLACE_UPDATES = True
 
 # InstallError codes meaning "the file was not what the manifest promised".
 _DAMAGED = ("too_large", "size_mismatch", "hash_mismatch", "bad_archive")
@@ -48,6 +48,7 @@ class UpdatesMixin:
         self._update_progress = None
         self._update_downloaded_path = None
         self._update_self_test_worker = None
+        self._update_restart_target = None
         try:
             self.update_checker = checker.UpdateChecker(self)
             self.update_checker.finished.connect(self._on_update_check_finished)
@@ -60,6 +61,7 @@ class UpdatesMixin:
             bar.later_clicked.connect(self._update_later)
             bar.skip_clicked.connect(self._update_skip)
             QTimer.singleShot(AUTOMATIC_CHECK_DELAY_MS, self._start_automatic_update_check)
+            QApplication.instance().aboutToQuit.connect(self._update_relaunch_if_requested)
         except Exception as exc:
             logger.warning("update check not set up: %s", exc)
 
@@ -267,9 +269,44 @@ class UpdatesMixin:
         self._update_installed(version, old)
 
     def _update_installed(self, version, old):
-        """The new build is in place (the previous one kept as `old`). U10
-        replaces this with "Restart now?"."""
-        QMessageBox.information(
-            self, self.tr("Update PyGameMaker"),
-            self.tr("PyGameMaker {0} is installed. It will start the next time you open "
-                    "PyGameMaker.").format(version))
+        """The new build is in place (the previous one kept as `old`): offer
+        to restart now (U10). Later = it starts at the next launch."""
+        if self._update_ask_restart(version):
+            self._update_restart()
+        else:
+            self.update_status(self.tr("PyGameMaker {0} will start the next time you open "
+                                       "PyGameMaker.").format(version))
+
+    def _update_ask_restart(self, version):
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Information)
+        box.setWindowTitle(self.tr("Update PyGameMaker"))
+        box.setText(self.tr("PyGameMaker {0} is installed. Restart now to use it?").format(version))
+        restart = box.addButton(self.tr("Restart Now"), QMessageBox.AcceptRole)
+        box.addButton(self.tr("Later"), QMessageBox.RejectRole)
+        box.setDefaultButton(restart)
+        box.exec()
+        return box.clickedButton() is restart
+
+    def _update_restart(self):
+        """Restart through the NORMAL close path, so the unsaved-project prompt
+        still runs; if the user cancels it, nothing restarts. The new build is
+        started in aboutToQuit (_update_relaunch_if_requested)."""
+        self._update_restart_target = self._update_current_executable()
+        if not self.close():
+            self._update_restart_target = None      # close cancelled: no restart
+            return
+        QApplication.quit()                         # even if another window is still open
+
+    def _update_relaunch_if_requested(self):
+        """aboutToQuit. The single-instance lock is released FIRST: a new IDE
+        that still found it would ask this dying one to raise itself and exit,
+        leaving the user with nothing open."""
+        target = self._update_restart_target
+        if not target:
+            return
+        self._update_restart_target = None
+        guard = getattr(QApplication.instance(), "_single_instance_guard", None)
+        if guard is not None:
+            guard.close()
+        swap.relaunch(target)

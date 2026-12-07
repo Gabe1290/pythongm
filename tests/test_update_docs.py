@@ -57,3 +57,35 @@ def test_changelog_and_checklist():
     assert "### 18a. Update notice" in qa
     for needle in (checker.MARKER_FILE, checker.ENV_DISABLE, checker.ENV_URL, "Skip this version", "48 h"):
         assert needle in qa, needle
+
+
+# --- U10: Install in place -----------------------------------------------------
+
+INSTALL_UI = {
+    "en": ["### How does Install work?", "**Install**", "**Restart Now**", "**Later**", "**Cancel**"],
+    "fr": ["### Comment fonctionne Installer ?", "**Installer**", "**Redémarrer maintenant**",
+           "**Plus tard**", "**Annuler**"],
+}
+
+
+@pytest.mark.parametrize("lang", ["en", "fr"])
+def test_faq_describes_install_and_the_kept_old_file(lang):
+    from core.updates import swap
+    text = FAQ[lang].read_text(encoding="utf-8")
+    for needle in INSTALL_UI[lang]:
+        assert needle in text, (lang, needle)
+    for windows, current in ((True, "PyGameMaker.exe"), (False, "PyGameMaker")):
+        assert f"`{swap.old_path(current, windows=windows).name}`" in text, (lang, windows)
+
+
+def test_french_install_labels_are_the_ide_ones():
+    ts = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")
+    for label in ["Installer", "Redémarrer maintenant", "Plus tard", "Annuler"]:
+        assert f"<translation>{label}</translation>" in ts, label
+
+
+def test_changelog_and_checklist_cover_install():
+    log = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split("## [", 2)[1]
+    assert "Install updates in place" in log and "Restart Now" in log
+    qa = (ROOT / "docs" / "RELEASE_QA_CHECKLIST.md").read_text(encoding="utf-8")
+    assert "### 18b. Install in place" in qa and "PyGameMaker.old.exe" in qa
