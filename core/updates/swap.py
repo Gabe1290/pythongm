@@ -225,10 +225,7 @@ def write_state(previous_version, new_version, old, path=None):
         "old_path": str(old),
         "swapped_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
+    _write(data, path)
     return data
 
 
@@ -251,3 +248,107 @@ def clear_state(path=None):
         os.unlink(path)
     except FileNotFoundError:
         pass
+
+
+# --- U11: first-run confirmation and clean-up --------------------------------
+#
+# After a swap the state says pending_verify = <new version>. The new build, on
+# its first start, marks the state "started"; once its window has been up a
+# while (FIRST_RUN_CONFIRM_SECONDS) it deletes the .old file and clears the
+# state. A clean quit before then un-marks it (so a quick open-and-close is not
+# mistaken for a crash). If a start finds the mark still there, the previous
+# start died without quitting -- a crash the self-test could not catch -- so the
+# .old file is KEPT for good and the state says "crashed".
+
+FIRST_RUN_CONFIRM_SECONDS = 10
+
+
+def _write(data, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _same_file(a, b):
+    try:
+        return Path(a).resolve() == Path(b).resolve()
+    except OSError:
+        return False
+
+
+def begin_first_run(current_version, current_exe, path=None):
+    """Called once at startup of a released build. Returns:
+    "verify"  -- first start of the freshly installed version: confirm later;
+    "crashed" -- this version was installed but an earlier start never got to
+                 its confirmation: .old is kept (see kept_old_file);
+    "none"    -- nothing to do (no state, or it was stale and is now cleared);
+    "other"   -- the state belongs to another version/copy: left alone."""
+    path = state_path() if path is None else Path(path)
+    state = read_state(path)
+    if state is None:
+        return "none"
+    old = Path(state["old_path"])
+    if not old.exists():                       # nothing left to clean or to go back to
+        clear_state(path)
+        return "none"
+    if state["pending_verify"] != current_version or not _same_file(
+            old, old_path(current_exe)):
+        return "other"                         # rolled back, or another copy of PyGameMaker
+    if state.get("crashed"):
+        return "crashed"
+    if state.get("started_at"):
+        state["crashed"] = True
+        state.pop("started_at", None)
+        _write(state, path)
+        return "crashed"
+    state["started_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    _write(state, path)
+    return "verify"
+
+
+def abandon_first_run(current_version, path=None):
+    """A CLEAN quit before the confirmation: drop the "started" mark so the
+    next start verifies again instead of taking this for a crash."""
+    path = state_path() if path is None else Path(path)
+    state = read_state(path)
+    if state and state["pending_verify"] == current_version and state.get("started_at") \
+            and not state.get("crashed"):
+        state.pop("started_at")
+        _write(state, path)
+
+
+def confirm_first_run(current_version, current_exe, path=None):
+    """The new version has run long enough: delete the .old file recorded in
+    the state (only if it is the one next to this executable) and clear the
+    state. Returns True if confirmed."""
+    path = state_path() if path is None else Path(path)
+    state = read_state(path)
+    if not state or state["pending_verify"] != current_version or state.get("crashed") \
+            or not state.get("started_at"):
+        return False
+    old = Path(state["old_path"])
+    if not _same_file(old, old_path(current_exe)):
+        return False
+    try:
+        if old.exists():
+            os.unlink(old)
+    except OSError as exc:                     # e.g. Windows: still locked; try next start
+        logger.warning("could not delete %s: %s", old, exc)
+        state.pop("started_at", None)
+        _write(state, path)
+        return False
+    clear_state(path)
+    return True
+
+
+def kept_old_file(current_exe, path=None):
+    """The kept previous version (a Path) when a crash after an update left it
+    in place next to this executable; else None."""
+    state = read_state(state_path() if path is None else Path(path))
+    if not state or not state.get("crashed"):
+        return None
+    old = Path(state["old_path"])
+    if old.exists() and _same_file(old, old_path(current_exe)):
+        return old
+    return None

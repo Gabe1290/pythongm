@@ -9212,6 +9212,11 @@ Check the internet connection and try again later.</source>
         <source>PyGameMaker {0} will start the next time you open PyGameMaker.</source>
         <translation>PyGameMaker {0} 将在您下次打开 PyGameMaker 时启动。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
+        <translation>此版本首次运行时未能正常关闭，因此您之前的版本已保留为 {0}。若要恢复到之前的版本，请删除 {1}，然后将 {0} 重命名为 {1}。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

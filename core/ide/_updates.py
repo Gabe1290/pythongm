@@ -49,6 +49,7 @@ class UpdatesMixin:
         self._update_downloaded_path = None
         self._update_self_test_worker = None
         self._update_restart_target = None
+        self._update_first_run = None
         try:
             self.update_checker = checker.UpdateChecker(self)
             self.update_checker.finished.connect(self._on_update_check_finished)
@@ -62,8 +63,69 @@ class UpdatesMixin:
             bar.skip_clicked.connect(self._update_skip)
             QTimer.singleShot(AUTOMATIC_CHECK_DELAY_MS, self._start_automatic_update_check)
             QApplication.instance().aboutToQuit.connect(self._update_relaunch_if_requested)
+            QApplication.instance().aboutToQuit.connect(self._update_first_run_quit)
         except Exception as exc:
             logger.warning("update check not set up: %s", exc)
+        self._update_begin_first_run()
+
+    # --- U11: first start after an in-place update ----------------------------
+
+    def _update_begin_first_run(self, frozen=None):
+        """Released builds only. The first start of a freshly installed version
+        confirms it after FIRST_RUN_CONFIRM_SECONDS with the window up; see
+        core/updates/swap.py. Never stops the IDE from starting."""
+        frozen = checker.is_frozen() if frozen is None else frozen
+        if not frozen:
+            return
+        try:
+            self._update_first_run = swap.begin_first_run(
+                checker.current_version(), self._update_current_executable())
+        except Exception as exc:
+            logger.warning("update first-run check failed: %s", exc)
+            return
+        if self._update_first_run == "verify":
+            QTimer.singleShot(swap.FIRST_RUN_CONFIRM_SECONDS * 1000, self._update_confirm_first_run)
+        elif self._update_first_run == "crashed":
+            logger.warning("the updated PyGameMaker did not close properly on an earlier "
+                           "start; the previous version is kept")
+
+    def _update_confirm_first_run(self):
+        if self._update_first_run != "verify":
+            return
+        if not self.isVisible():                # not up yet: wait for a real window
+            QTimer.singleShot(swap.FIRST_RUN_CONFIRM_SECONDS * 1000, self._update_confirm_first_run)
+            return
+        try:
+            swap.confirm_first_run(checker.current_version(), self._update_current_executable())
+        except Exception as exc:
+            logger.warning("update first-run confirmation failed: %s", exc)
+        self._update_first_run = "confirmed"
+
+    def _update_first_run_quit(self):
+        """aboutToQuit: a clean quit before the confirmation is not a crash."""
+        if self._update_first_run == "verify":
+            try:
+                swap.abandon_first_run(checker.current_version())
+            except Exception as exc:
+                logger.warning("update first-run state not reset: %s", exc)
+            self._update_first_run = None
+
+    def _update_kept_old_note(self):
+        """Extra paragraph for the Check for Updates answers when a crash after
+        an update left the previous version in place; else ""."""
+        if not checker.is_frozen():
+            return ""
+        try:
+            current = self._update_current_executable()
+            old = swap.kept_old_file(current)
+        except Exception:
+            return ""
+        if old is None:
+            return ""
+        return "\n\n" + self.tr(
+            "This version did not close properly the first time it ran, so your previous "
+            "version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}."
+        ).format(old.name, current.name)
 
     def _start_automatic_update_check(self):
         try:
@@ -94,11 +156,13 @@ class UpdatesMixin:
             QMessageBox.information(
                 self, self.tr("Check for Updates"),
                 self.tr("Couldn't reach GitHub to check for updates.\n\n"
-                        "Check the internet connection and try again later."))
+                        "Check the internet connection and try again later.")
+                + self._update_kept_old_note())
         else:
             QMessageBox.information(
                 self, self.tr("Check for Updates"),
-                self.tr("You have the latest version (PyGameMaker {0}).").format(current))
+                self.tr("You have the latest version (PyGameMaker {0}).").format(current)
+                + self._update_kept_old_note())
 
     def _open_update_url(self, url):
         QDesktopServices.openUrl(QUrl(url))

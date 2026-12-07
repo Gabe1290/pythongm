@@ -8456,6 +8456,11 @@ Vérifiez la connexion Internet et réessayez plus tard.</translation>
         <source>PyGameMaker {0} will start the next time you open PyGameMaker.</source>
         <translation>PyGameMaker {0} démarrera la prochaine fois que vous ouvrirez PyGameMaker.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
+        <translation>Cette version ne s'est pas fermée correctement lors de son premier lancement : votre version précédente est donc conservée sous le nom {0}. Pour y revenir, supprimez {1} et renommez {0} en {1}.</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>

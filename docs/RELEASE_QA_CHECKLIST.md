@@ -977,6 +977,12 @@ with `PYGM_UPDATE_MANIFEST_URL` and a local `latest.json`).
 - [ ] The previous version is kept: `PyGameMaker.old.exe` (Windows, Desktop and Downloads folders)
   / `PyGameMaker.old` (Linux); renaming it back runs the old version.
 - [ ] Windows Defender / SmartScreen accept the replaced `.exe`.
+- [ ] About 10 s after the new version's window appears, the `.old` file is deleted and
+  `~/.pygamemaker/update_state.json` is gone. Opening and closing it within 10 s keeps both; the
+  next start then deletes them.
+- [ ] Crash after the swap (kill the new version within 10 s of its start, e.g. `kill -9` / Task
+  Manager, then start it again): `.old` stays; Help → Check for Updates… names it and says how to
+  go back; doing so runs the previous version.
 
 ---
 

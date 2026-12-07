@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6–U10 done (Install is ON); U11–U12 open.** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6–U11 done (Install is ON); U12 (real-machine QA) open.** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -245,15 +245,25 @@ last manual download.
   FAQ EN/FR "How does Install work?", CHANGELOG, QA §18b. `tests/test_update_restart.py` (13:
   ordering via the real `aboutToQuit` signal, cancelled close through the real unsaved-project
   prompt, a real detached stub process in its own session): 9 mutations all caught. 4 new strings
-  in all 11 languages. **Note:** the next release now ships Install; U11 (deleting `.old` after a
-  good first start, and the crash-after-swap message) is not built yet, so until it is, `.old`
-  files stay next to the program.)*
-- [ ] **U11. First-run confirmation + clean-up.** A build that starts with `pending_verify` equal to
+  in all 11 languages.)*
+- [x] **U11. First-run confirmation + clean-up.** A build that starts with `pending_verify` equal to
   its own version waits until the main window has been up 10 s, then deletes the `.old` file and
   clears the state. If it finds the state from a *previous* attempt never cleared (it crashed after
   the swap — a crash the self-test couldn't catch, e.g. the 1.6.3 window-manager segfault), it
   leaves `.old` alone, and the Help → Check for Updates dialog shows "Your previous version is kept
   as PyGameMaker.old — rename it back to return to it." Tests for both paths.
+  *(Done 2026-12-07: `swap.begin_first_run` / `confirm_first_run` / `abandon_first_run` /
+  `kept_old_file`, wired in `core/ide/_updates.py` (released builds only). How "never cleared" is
+  told from a crash: the first start writes `started_at` into the state; the confirmation (10 s,
+  and only with the window visible -- else it waits another 10 s) deletes `.old` and the state; a
+  **clean quit** before then removes `started_at` again (`aboutToQuit`), so a quick open-and-close
+  is not a crash. A start that still finds `started_at` sets `crashed: true` -- for good. Safety:
+  only the `.old` recorded in the state AND next to this executable is ever deleted (another copy
+  or a rolled-back previous version leaves the state alone); a `.old` that is already gone clears
+  the state; a `.old` that can't be deleted (Windows, still locked) is retried next start. The
+  Check for Updates answers (offline / up to date) get one more paragraph naming the kept file.
+  `tests/test_update_first_run.py` (20), 19 mutations all caught. 1 new string in 11 languages.
+  FAQ EN/FR step 3, CHANGELOG, QA §18b.)*
 - [ ] **U12. Real-machine QA** (cannot be automated end to end — a real update needs two published
   versions). With `PYGM_UPDATE_MANIFEST_URL` pointing at a `-rc` pre-release's `latest.json`:
   Windows (exe on Desktop and in Downloads; read-only folder), Debian 12 classroom image (also a

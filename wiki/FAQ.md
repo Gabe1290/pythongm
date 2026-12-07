@@ -117,8 +117,10 @@ Nothing is ever installed without asking: **Install** is a button the user click
 2. The new version **starts itself once in the background** (no window) to prove it works on this
    machine. If it doesn't, it is deleted and your current version stays exactly as it was.
 3. Only then does it replace the program file. The previous version is kept next to it as
-   `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux): to go back, delete the new file and rename the
-   `.old` one.
+   `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux) until the new version has run for
+   10 seconds; then it is deleted. **If the new version crashes on its first start**, the `.old`
+   file is kept for good and **Help → Check for Updates…** says so: to go back, delete the new
+   file and rename the `.old` one.
 4. PyGameMaker asks **Restart Now** or **Later**. Restart Now closes the IDE the normal way, so
    it still asks about an unsaved project (and **Cancel** there cancels the restart), then opens
    the new version. With **Later**, the new version starts the next time you open PyGameMaker.

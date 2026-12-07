@@ -22,7 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **Install**: it downloads the new version (progress, Cancel), checks its size and SHA-256, runs it
   once in the background to prove it starts on this machine (a build that fails is deleted and
   nothing changes), then replaces the program, keeping the previous one as `PyGameMaker.old.exe` /
-  `PyGameMaker.old`. **Restart Now** closes the IDE the normal way (the unsaved-project prompt still
+  `PyGameMaker.old` until the new version has run for 10 seconds (if it crashes on its first start,
+  the `.old` file is kept and Help → Check for Updates… explains how to go back). **Restart Now** closes the IDE the normal way (the unsaved-project prompt still
   runs; Cancel there cancels the restart) and opens the new version; **Later** leaves it for the next
   start. Nothing installs without the click. macOS, and a read-only program folder, keep Download.
 

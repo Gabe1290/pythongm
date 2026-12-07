@@ -3412,6 +3412,11 @@ Prüfen Sie die Internetverbindung und versuchen Sie es später erneut.</transla
         <source>PyGameMaker {0} will start the next time you open PyGameMaker.</source>
         <translation>PyGameMaker {0} startet, wenn Sie PyGameMaker das nächste Mal öffnen.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
+        <translation>Diese Version wurde beim ersten Start nicht ordnungsgemäß beendet, daher ist Ihre vorherige Version als {0} erhalten geblieben. Um zu ihr zurückzukehren, löschen Sie {1} und benennen Sie {0} in {1} um.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

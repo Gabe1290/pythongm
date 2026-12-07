@@ -9923,6 +9923,11 @@ Sprawdź połączenie z internetem i spróbuj ponownie później.</translation>
         <source>PyGameMaker {0} will start the next time you open PyGameMaker.</source>
         <translation>PyGameMaker {0} uruchomi się przy następnym otwarciu PyGameMaker.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
+        <translation>Ta wersja nie zamknęła się poprawnie przy pierwszym uruchomieniu, więc poprzednia wersja została zachowana jako {0}. Aby do niej wrócić, usuń {1} i zmień nazwę {0} na {1}.</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>

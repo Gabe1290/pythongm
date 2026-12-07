@@ -122,8 +122,11 @@ clique. Ensuite :
    fonctionne sur ce poste. Si ce n'est pas le cas, elle est supprimée et votre version actuelle
    reste exactement telle quelle.
 3. Ce n'est qu'ensuite qu'elle remplace le fichier du programme. La version précédente est
-   conservée à côté, sous le nom `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux) : pour revenir en
-   arrière, supprimez le nouveau fichier et renommez le fichier `.old`.
+   conservée à côté, sous le nom `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux),
+   jusqu'à ce que la nouvelle version ait fonctionné 10 secondes ; elle est alors supprimée.
+   **Si la nouvelle version plante à son premier lancement**, le fichier `.old` est conservé
+   définitivement et **Aide → Rechercher des mises à jour…** le signale : pour revenir en arrière,
+   supprimez le nouveau fichier et renommez le fichier `.old`.
 4. PyGameMaker propose **Redémarrer maintenant** ou **Plus tard**. Redémarrer maintenant ferme
    l'IDE normalement : il demande donc toujours s'il faut enregistrer un projet modifié (et
    **Annuler** à ce moment annule le redémarrage), puis ouvre la nouvelle version. Avec
