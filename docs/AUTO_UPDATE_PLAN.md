@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6 done.** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6–U7 done.** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -168,7 +168,7 @@ last manual download.
   onefile** (Linux): OK in 4.6 s with no display, the user's French config ignored and untouched,
   nothing left behind. Rollout reminder: this must ship in a release before any release whose
   updater relies on it.)*
-- [ ] **U7. Download + verify** — `core/updates/installer.py` (no Qt): stream the asset into
+- [x] **U7. Download + verify** — `core/updates/installer.py` (no Qt): stream the asset into
   `<install-dir>/PyGameMaker.download` (same directory → same filesystem → atomic rename later),
   refuse to read past the manifest's `size`, verify SHA-256, delete on any mismatch. Linux: extract **only** the manifest's
   `member` from the tarball (`tarfile` with `filter="data"`, refuse links/absolute paths/other
@@ -176,6 +176,18 @@ last manual download.
   writable, give up early and fall back to the Level 1 **Download** button with a one-line reason.
   Progress + cancel in the GUI via callbacks. Tests: good file, truncated, wrong hash, oversized,
   hostile tarballs (traversal, symlink, extra member), unwritable dir.
+  *(Done 2026-12-07, git log "U7": `core/updates/installer.py` -- `preflight` (frozen, Windows/
+  Linux only, asset present, Linux `member` present, folder writable: all before any byte),
+  `download(manifest, key, dir, progress, cancel)` -> the file for U9, `discard`. Two choices
+  differ from the sketch: the Windows file is **`PyGameMaker.download.exe`** (keeps `.exe` so
+  Windows runs it for the self-test); the Linux member is read with `extractfile()` and written to
+  our own path -- stricter than `filter="data"`, no archive name or link ever reaches the disk --
+  and the tarball must hold **exactly one** regular, non-empty member named as in the manifest
+  (the workflow's `tar -czvf … PyGameMaker` does). Errors carry a `code` for U8's messages.
+  `tests/test_update_installer.py`: 33 tests against a real local HTTP server (good, truncated,
+  oversized with and without Content-Length, tampered, 500, unreachable, cancel, stale files,
+  11 hostile tarballs each with its own valid hash, unwritable folder); 20 mutations, 18 caught,
+  the 2 survivors are documented belt-and-braces checks.)*
 - [ ] **U8. Wire the Install button** (Windows/Linux frozen builds only; elsewhere it stays
   Download). Progress dialog, cancel, clear error messages.
 - [ ] **U9. Self-test the new build (D7)**, then **swap**:
