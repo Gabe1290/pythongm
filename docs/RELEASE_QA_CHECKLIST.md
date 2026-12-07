@@ -967,7 +967,14 @@ an update to install, **neither of which offers anything to real users**:
   `python tools/rehearse_update.py OLD NEW OUT` and start `OUT/run.sh` (`OUT\run.bat`). It runs OLD
   with a throwaway home folder and a local `latest.json` (dated 72 h ago, so the bar appears by
   itself); the download comes from `OUT/server`. To fake a newer build from the same code, build
-  once more with `__version__` in `core/__init__.py` raised (e.g. `1.6.4-rc.1`).
+  once more with `__version__` in `core/__init__.py` raised (e.g. `1.6.4-rc.1`). The kit can be
+  moved: `README.txt` (EN + FR) says what to click, and
+  `python tools/rehearse_update.py --verify-kit OUT` checks it on the system it is for.
+  **Windows kit without a Windows build machine:** run the *Update rehearsal kit* workflow
+  (GitHub → Actions → Update rehearsal kit → Run workflow, or
+  `gh workflow run update-rehearsal.yml`); it builds both `.exe` files on a Windows runner, checks
+  the kit there and uploads it as an artifact (nothing is published). Unzip it anywhere, start
+  `run.bat`.
 - **Two `-rc` pre-releases** (the real path: GitHub download, school network): publish
   `vX.Y.Z-rc.1` and `-rc.2` with `scripts/release.sh` (`-rc` tags become pre-releases, which
   GitHub's `releases/latest/` never points at). On the test machine install rc.1, set

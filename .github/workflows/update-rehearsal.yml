@@ -1,0 +1,91 @@
+# Update rehearsal kit (docs/AUTO_UPDATE_PLAN.md U12)
+#
+# Builds the current code twice on a real Windows runner -- once as-is (the
+# "installed" version) and once with the patch number raised and an -rc.1
+# suffix (the version offered) -- then lays both out with
+# tools/rehearse_update.py, checks the kit ON WINDOWS with --verify-kit (its
+# run.bat in dry-run mode, then the real update code fetching latest.json and
+# downloading the build through a file:///C:/... URL), and uploads the kit as
+# an artifact. Nothing is published: no tag, no release, no latest.json on
+# GitHub. Download the artifact, unzip it anywhere on a Windows machine and
+# follow README.txt.
+
+name: Update rehearsal kit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  windows-kit:
+    name: Windows rehearsal kit
+    runs-on: windows-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build the installed version (as in core/__init__.py)
+        timeout-minutes: 30
+        run: pyinstaller PyGameMaker.spec --noconfirm --distpath build-old --workpath work-old
+
+      - name: Raise the version for the offered build
+        id: bump
+        shell: python
+        run: |
+          import os, re
+          path = "core/__init__.py"
+          text = open(path, encoding="utf-8").read()
+          current = re.search(r'^__version__ = "(\d+)\.(\d+)\.(\d+)', text, re.M)
+          major, minor, patch = map(int, current.groups())
+          new = f"{major}.{minor}.{patch + 1}-rc.1"
+          text = re.sub(r'^__version__ = "[^"]*"', f'__version__ = "{new}"', text, count=1, flags=re.M)
+          open(path, "w", encoding="utf-8").write(text)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"new_version={new}\n")
+          print("offered version:", new)
+
+      - name: Build the offered version
+        timeout-minutes: 30
+        run: pyinstaller PyGameMaker.spec --noconfirm --distpath build-new --workpath work-new
+
+      - name: Put core/__init__.py back
+        run: git checkout -- core/__init__.py
+
+      - name: Make the kit (runs both builds' self-tests)
+        run: python tools/rehearse_update.py build-old/PyGameMaker.exe build-new/PyGameMaker.exe kit --platform windows
+
+      - name: Check the kit on Windows
+        run: python tools/rehearse_update.py --verify-kit kit
+
+      - name: List the kit
+        run: Get-ChildItem -Path kit -Recurse | Select-Object FullName, Length
+
+      - name: Upload the kit
+        uses: actions/upload-artifact@v4
+        with:
+          name: PyGameMaker-Windows-update-rehearsal-${{ steps.bump.outputs.new_version }}
+          path: kit/
+          if-no-files-found: error

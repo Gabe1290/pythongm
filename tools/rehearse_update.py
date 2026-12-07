@@ -21,6 +21,11 @@ as it would from GitHub. NEW's version is read by running its own
 `--pygm-self-test`, which also proves it starts before you begin.
 
     python tools/rehearse_update.py OLD NEW OUT [--platform linux-x86_64|windows]
+    python tools/rehearse_update.py --verify-kit OUT      (on the system it is for)
+
+OUT/run.sh / run.bat find their own folder when they run, so a kit can be built
+elsewhere (.github/workflows/update-rehearsal.yml builds the Windows one on a
+GitHub runner) and unzipped anywhere. OUT/README.txt says what to click.
 
 To rehearse with real -rc pre-releases instead, point PYGM_UPDATE_MANIFEST_URL
 at the pre-release's latest.json (docs/RELEASE_QA_CHECKLIST.md 18b).
@@ -31,7 +36,7 @@ import datetime
 import hashlib
 import io
 import json
-import shlex
+import os
 import shutil
 import stat
 import subprocess
@@ -44,11 +49,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.updates import checker, version_check  # noqa: E402
+from core.updates import checker, installer, swap, version_check  # noqa: E402
 
 APP = "PyGameMaker"
 RELEASE_FILE = {"linux-x86_64": f"{APP}-Linux.tar.gz", "windows": f"{APP}.exe"}
 AGE = datetime.timedelta(hours=72)
+KIT_FILE = "kit.json"
+DRY_RUN = "PYGM_REHEARSAL_DRY_RUN"   # set: the run script only reports its settings
 
 
 class RehearsalError(Exception):
@@ -134,28 +141,153 @@ def make_rehearsal(old, new, out, platform=None, now=None, new_version=None, old
     latest = server / "latest.json"
     latest.write_bytes(raw)
 
-    url = latest.resolve().as_uri()
+    # The scripts find their own folder at run time, so the kit can be built
+    # on one machine (e.g. a GitHub Windows runner) and unzipped anywhere.
     if windows:
         script = out / "run.bat"
-        script.write_text(
-            "@echo off\r\n"
-            f'set "USERPROFILE={home.resolve()}"\r\n'
-            f'set "{checker.ENV_URL}={url}"\r\n'
-            f'start "" "{installed.resolve()}"\r\n', encoding="utf-8")
+        script.write_text("\r\n".join([
+            "@echo off",
+            "rem Rehearsal of an in-place update (tools/rehearse_update.py).",
+            'set "KIT=%~dp0"',
+            'set "USERPROFILE=%KIT%home"',
+            'set "KITURL=%KIT:\\=/%"',
+            f'set "{checker.ENV_URL}=file:///%KITURL%server/latest.json"',
+            f"if not defined {DRY_RUN} goto run",
+            f'> "%{DRY_RUN}%" echo(%USERPROFILE%',
+            f'>> "%{DRY_RUN}%" echo(%{checker.ENV_URL}%',
+            "exit /b 0",
+            ":run",
+            f'start "" "%KIT%install\\{installed.name}"',
+            ""]), encoding="utf-8", newline="")
     else:
         script = out / "run.sh"
-        script.write_text(
-            "#!/bin/sh\n"
-            "# Rehearsal of an in-place update (tools/rehearse_update.py).\n"
-            f"export HOME={shlex.quote(str(home.resolve()))}\n"
-            f"export {checker.ENV_URL}={shlex.quote(url)}\n"
-            f"exec {shlex.quote(str(installed.resolve()))} \"$@\"\n", encoding="utf-8")
+        script.write_text("\n".join([
+            "#!/bin/sh",
+            "# Rehearsal of an in-place update (tools/rehearse_update.py).",
+            'KIT=$(cd "$(dirname "$0")" && pwd)',
+            'export HOME="$KIT/home"',
+            f'export {checker.ENV_URL}="file://$KIT/server/latest.json"',
+            f'if [ -n "${DRY_RUN}" ]; then',
+            f'    printf \'%s\\n%s\\n\' "$HOME" "${checker.ENV_URL}" > "${DRY_RUN}"',
+            "    exit 0",
+            "fi",
+            f'exec "$KIT/install/{installed.name}" "$@"',
+            ""]), encoding="utf-8")
         script.chmod(0o755)
+    info = {"platform": platform, "old_version": old_version, "new_version": new_version,
+            "installed": f"install/{installed.name}", "script": script.name,
+            "old_file": swap.old_path(installed, windows=windows).name}
+    (out / KIT_FILE).write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+    (out / "README.txt").write_text(_readme(info), encoding="utf-8",
+                                    newline="\r\n" if windows else "\n")
     return {"installed": installed, "latest": latest, "script": script, "home": home,
             "old_version": old_version, "new_version": new_version, "platform": platform}
 
 
+def _readme(info):
+    run = info["script"]
+    old, new = info["old_version"], info["new_version"]
+    return f"""PyGameMaker update rehearsal: {old} -> {new}
+================================================
+
+Nothing here is published and nothing touches your real PyGameMaker settings:
+the program uses the "home" folder in this kit as its home folder.
+
+1. Close any PyGameMaker that is already open (otherwise that one comes to the
+   front instead).
+2. Start {run} (double-click it).
+3. After about 5 seconds a yellow bar says:
+   "PyGameMaker {new} is available."
+   Click Install. A progress window shows the download (from the "server"
+   folder), then for a few seconds: "Checking the new version..."
+4. Click Restart Now. PyGameMaker closes and {new} opens (Help -> About).
+5. Leave it open about 10 seconds: install\\{info["old_file"]}
+   (the kept previous version) disappears by itself.
+
+More checks: docs/RELEASE_QA_CHECKLIST.md, section 18b.
+
+
+Répétition d'une mise à jour de PyGameMaker : {old} -> {new}
+==============================================================
+
+Rien n'est publié et vos vrais réglages de PyGameMaker ne sont pas touchés :
+le programme utilise le dossier « home » de ce kit comme dossier personnel.
+
+1. Fermez tout PyGameMaker déjà ouvert (sinon c'est lui qui passe au premier
+   plan).
+2. Lancez {run} (double-clic).
+3. Après environ 5 secondes, une barre jaune indique :
+   « PyGameMaker {new} est disponible. »
+   Cliquez sur Installer. Une fenêtre montre le téléchargement (depuis le
+   dossier « server »), puis pendant quelques secondes :
+   « Vérification de la nouvelle version... »
+4. Cliquez sur Redémarrer maintenant. PyGameMaker se ferme et {new} s'ouvre
+   (Aide -> À propos).
+5. Laissez-le ouvert une dizaine de secondes : le fichier
+   install\\{info["old_file"]} (la version précédente
+   conservée) disparaît tout seul.
+
+Autres vérifications : docs/RELEASE_QA_CHECKLIST.md, section 18b.
+"""
+
+
+def verify_kit(kit, now=None):
+    """Check a kit ON THE SYSTEM IT IS FOR: run its own script in dry-run mode
+    (no IDE starts) to get the home folder and manifest URL exactly as the
+    script sets them, then do what the IDE would -- fetch latest.json, apply
+    the offer rule, download and unpack the build into a temporary folder.
+    Returns the info dict. Raises RehearsalError."""
+    kit = Path(kit).resolve()
+    try:
+        info = json.loads((kit / KIT_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise RehearsalError(f"not a rehearsal kit: {exc}")
+    script = kit / info["script"]
+    with tempfile.TemporaryDirectory() as tmp:
+        dump = Path(tmp) / "env.txt"
+        env = dict(os.environ, **{DRY_RUN: str(dump)})
+        command = ["cmd", "/c", str(script)] if script.suffix == ".bat" else [str(script)]
+        try:
+            subprocess.run(command, env=env, check=True, timeout=60,
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+            home, url = dump.read_text(encoding="utf-8").splitlines()[:2]
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            raise RehearsalError(f"{script.name} dry run failed: {exc}")
+        if Path(home).resolve() != (kit / "home").resolve():
+            raise RehearsalError(f"{script.name} sets the home folder to {home}")
+        manifest = checker.fetch_manifest(url, version=info["old_version"])
+        if manifest is None or manifest["version"] != info["new_version"]:
+            raise RehearsalError(f"the IDE cannot read the manifest at {url}")
+        now = now or datetime.datetime.now(datetime.timezone.utc)
+        if not version_check.should_offer(manifest, info["old_version"], now):
+            raise RehearsalError("the manifest would not be offered automatically")
+        old_env = os.environ.get(checker.ENV_URL)
+        os.environ[checker.ENV_URL] = url
+        try:
+            installer.download(manifest, info["platform"], tmp, frozen=True)
+        except installer.InstallError as exc:
+            raise RehearsalError(f"the IDE could not download the build: {exc}")
+        finally:
+            if old_env is None:
+                os.environ.pop(checker.ENV_URL, None)
+            else:
+                os.environ[checker.ENV_URL] = old_env
+    return info
+
+
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["--verify-kit"]:
+        if len(argv) != 2:
+            print("usage: rehearse_update.py --verify-kit KIT", file=sys.stderr)
+            return 2
+        try:
+            info = verify_kit(argv[1])
+        except RehearsalError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print(f"Kit OK: {info['old_version']} -> {info['new_version']} ({info['platform']}).")
+        return 0
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("old", help="the build to install (version N)")
     parser.add_argument("new", help="the build to offer (version N+1)")
@@ -168,10 +300,8 @@ def main(argv=None):
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(f"Installed {r['old_version']}, offering {r['new_version']} ({r['platform']}).")
-    print(f"Start it with:  {r['script']}")
-    print("Then: the yellow bar -> Install -> Restart Now. Afterwards, check that the new")
-    print(f"version is running (Help -> About) and, 10 s later, that {r['installed'].name}'s")
-    print(".old file is gone from", r["installed"].parent)
+    print(f"Start it with:  {r['script']}   (see README.txt in that folder)")
+    print(f"Check it (on the system it is for):  {sys.argv[0]} --verify-kit {Path(args.out)}")
     return 0
 
 
