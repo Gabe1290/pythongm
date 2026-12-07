@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **Level 1 (U1–U5) done; Level 2 not started.** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6 done.** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -149,11 +149,25 @@ last manual download.
 
 ## Level 2 — install in place (Windows + Linux)
 
-- [ ] **U6. `--pygm-self-test` mode in `main.py`.** Handled at the top, like `--pygm-run-game`:
+- [x] **U6. `--pygm-self-test` mode in `main.py`.** Handled at the top, like `--pygm-run-game`:
   import every module the IDE imports at startup, create an offscreen `QApplication`, build the
   main window, process events once, print `PYGM_SELF_TEST_OK <version>` and exit 0. Must exist in
   a release **before** any release that relies on it (see "Rollout"). Test: run it from source in a
   subprocess; a mutation that breaks an import makes it exit non-zero.
+  *(Done 2026-12-07, git log "U6". Differences from the sketch, all deliberate: (1) it runs in a
+  **throwaway home folder** (`HOME`/`USERPROFILE` -> a temp dir, removed afterwards), so it never
+  reads or writes the user's config, crash log or projects -- a damaged user config must not fail
+  a good build -- and it never meets the single-instance lock (the real IDE is open meanwhile);
+  (2) **`--pygm-self-test <result-file>`** also writes the result line to a file, because the
+  Windows build is windowed (`console=False`) and its stdout may be `None` -- **U9 must read the
+  file**, not stdout; (3) it exits with `os._exit` after printing, so a QtWebEngine/pygame
+  teardown crash can't turn a good build into a failure. A failure writes
+  `PYGM_SELF_TEST_FAILED <error>`. `tests/test_self_test_mode.py` (subprocess from source, no
+  DISPLAY; a shadowed `pygame` that fails to import; a window that fails to build; a French user
+  config that must be ignored), 8 mutations all caught. **Checked on a real local PyInstaller
+  onefile** (Linux): OK in 4.6 s with no display, the user's French config ignored and untouched,
+  nothing left behind. Rollout reminder: this must ship in a release before any release whose
+  updater relies on it.)*
 - [ ] **U7. Download + verify** — `core/updates/installer.py` (no Qt): stream the asset into
   `<install-dir>/PyGameMaker.download` (same directory → same filesystem → atomic rename later),
   refuse to read past the manifest's `size`, verify SHA-256, delete on any mismatch. Linux: extract **only** the manifest's

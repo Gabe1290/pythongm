@@ -58,6 +58,31 @@ if len(sys.argv) > 1 and sys.argv[1] == "--pygm-run-game":
     from runtime import run_game
     run_game.main()  # always calls sys.exit() itself (0 on success, 1 on error)
 
+# "--pygm-self-test" (docs/AUTO_UPDATE_PLAN.md U6, D7): before an update
+# replaces this executable, the NEW one is run with this flag. It imports
+# everything the IDE imports, builds the main window offscreen, prints
+# "PYGM_SELF_TEST_OK <version>" and exits 0 -- so a build that dies at
+# import (the withdrawn 1.6.2) can never replace a working one. It runs in a
+# throwaway home folder: it never reads or writes the user's config, crash
+# log or projects, and never meets the single-instance lock (the real IDE is
+# running while an update is tested). Configured here, before any Qt import;
+# run by _run_self_test() at the bottom of this file.
+_SELF_TEST = len(sys.argv) > 1 and sys.argv[1] == "--pygm-self-test"
+if _SELF_TEST:
+    import tempfile
+    # Optional result file: the Windows build is windowed (console=False), so
+    # its stdout may be None and the printed line lost; the updater (U9)
+    # reads this file instead.
+    _SELF_TEST_RESULT = sys.argv[2] if len(sys.argv) > 2 else None
+    _SELF_TEST_HOME = tempfile.mkdtemp(prefix="pygm-self-test-")
+    for _var in ("HOME", "USERPROFILE"):
+        os.environ[_var] = _SELF_TEST_HOME
+    os.environ["QT_QPA_PLATFORM"] = "offscreen"
+    os.environ["SDL_VIDEODRIVER"] = "dummy"
+    os.environ["SDL_AUDIODRIVER"] = "dummy"
+    os.environ["PYGM_NO_UPDATE_CHECK"] = "1"
+    sys.argv = [sys.argv[0]]
+
 # Suppress pygame's pkg_resources deprecation warning (not our code)
 warnings.filterwarnings("ignore", message="pkg_resources is deprecated", category=UserWarning)
 
@@ -634,5 +659,47 @@ def main():
         sys.exit(1)
 
 
+def _run_self_test():
+    """See the _SELF_TEST block at the top. Exits with os._exit: the result is
+    printed first, and tearing down QtWebEngine/pygame must not be able to
+    turn a good build into a failure (or hang)."""
+    code = 1
+    result = "PYGM_SELF_TEST_FAILED"
+    try:
+        from core import __version__
+        from events.plugin_loader import ensure_plugins_loaded
+        app = create_application()
+        configure_application(app)
+        ensure_plugins_loaded()
+        ide = PyGameMakerIDE()
+        app.processEvents()
+        ide.close()
+        app.processEvents()
+        result = f"PYGM_SELF_TEST_OK {__version__}"
+        code = 0
+    except BaseException as exc:
+        import traceback
+        traceback.print_exc()
+        result = f"PYGM_SELF_TEST_FAILED {type(exc).__name__}: {exc}"
+    finally:
+        print(result, flush=True)
+        if _SELF_TEST_RESULT:
+            try:
+                with open(_SELF_TEST_RESULT, "w", encoding="utf-8") as fh:
+                    fh.write(result + "\n")
+            except OSError:
+                code = 1
+        import shutil
+        shutil.rmtree(_SELF_TEST_HOME, ignore_errors=True)
+        for stream in (sys.stdout, sys.stderr):
+            try:
+                stream.flush()
+            except Exception:       # None in a windowed build
+                pass
+        os._exit(code)
+
+
 if __name__ == "__main__":
+    if _SELF_TEST:
+        _run_self_test()
     main()
