@@ -960,8 +960,25 @@ Needs a **packaged** build of release N and a published release N+1 (or point
 
 ### 18b. Install in place (`docs/AUTO_UPDATE_PLAN.md` Level 2, Windows + Linux)
 
-Needs a packaged build N and a newer packaged build that has `--pygm-self-test` (fake the release
-with `PYGM_UPDATE_MANIFEST_URL` and a local `latest.json`).
+Needs a packaged build N and a newer packaged build that has `--pygm-self-test`. Two ways to get
+an update to install, **neither of which offers anything to real users**:
+
+- **Local, nothing published** (fastest; Linux and Windows): build or download two builds, then
+  `python tools/rehearse_update.py OLD NEW OUT` and start `OUT/run.sh` (`OUT\run.bat`). It runs OLD
+  with a throwaway home folder and a local `latest.json` (dated 72 h ago, so the bar appears by
+  itself); the download comes from `OUT/server`. To fake a newer build from the same code, build
+  once more with `__version__` in `core/__init__.py` raised (e.g. `1.6.4-rc.1`).
+- **Two `-rc` pre-releases** (the real path: GitHub download, school network): publish
+  `vX.Y.Z-rc.1` and `-rc.2` with `scripts/release.sh` (`-rc` tags become pre-releases, which
+  GitHub's `releases/latest/` never points at). On the test machine install rc.1, set
+  `PYGM_UPDATE_MANIFEST_URL=https://github.com/Gabe1290/pythongm/releases/download/vX.Y.Z-rc.2/latest.json`
+  and use **Help → Check for Updates…** (the 48 h wait applies only to the automatic check).
+
+Machines, each once: Windows with the `.exe` on the Desktop and in Downloads; Windows with it in a
+read-only folder (e.g. `C:\Program Files\PyGameMaker`: expect Download, not Install); the Debian 12
+classroom image, also with a reset-at-logout account (logging out within 10 s of the first start
+leaves the `.old` file on disk — harmless, the next update replaces it); an offline machine; the
+school proxy.
 
 - [ ] Windows and Linux show **Install** (macOS shows Download). A read-only program folder shows
   Download with a tooltip saying why.

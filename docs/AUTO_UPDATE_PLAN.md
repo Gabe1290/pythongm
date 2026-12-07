@@ -270,6 +270,21 @@ last manual download.
   reset-at-logout account), offline machine, school proxy. Add the steps to
   `docs/RELEASE_QA_CHECKLIST.md`. Also check that Windows Defender / SmartScreen accept the
   replaced `.exe`.
+  *(In progress. 2026-12-07: `PYGM_UPDATE_MANIFEST_URL` now also decides where the build is
+  downloaded from -- the folder of that latest.json (`checker.asset_download_url`; identical to the
+  tag-pinned URL for an `-rc` pre-release) -- so an update can be rehearsed with **nothing
+  published**; this also fixed `file://` downloads, refused as "HTTP None" before.
+  `tools/rehearse_update.py OLD NEW OUT` lays out such a rehearsal (throwaway home, local
+  latest.json dated 72 h back, `run.sh`/`run.bat`); `tests/test_rehearse_update_tool.py`. Steps for
+  both rehearsals (local, and two `-rc` pre-releases) and the machine list are in QA §18b.
+  **Linux local rehearsal PASSED on the dev box** (Debian, Wayland, real PyInstaller onefile builds
+  1.6.3 -> 1.6.4-rc.1, owner clicking): bar appeared by itself, Install, 330 MB download from the
+  local folder, unpack, hidden self-test, swap (`.old` kept, state written), Restart Now, the new
+  build started detached in its own session (the single-instance lock released first, as
+  designed), marked itself started, and ~10 s later deleted `.old` and the state; installed file
+  byte-identical to the 1.6.4-rc.1 build; empty crash.log. **Still open:** Windows (Desktop,
+  Downloads, read-only folder, Defender/SmartScreen), the Debian 12 classroom image and a
+  reset-at-logout account, offline, school proxy, and the two `-rc` pre-release run.)*
 
 ## Rollout
 
@@ -277,6 +292,14 @@ last manual download.
 2. Release **N+1** = Level 2. Its installer self-tests whatever it downloads, which only works on
    targets that have `--pygm-self-test` — i.e. N+1 itself onward. So the first real in-place update
    is **N+1 → N+2**; rehearse it with two `-rc` pre-releases and the URL override before then.
+
+   *As built (2026-12-07):* U1–U11 all landed before any release, so the next release carries
+   Level 1 **and** Level 2 together (N and N+1 above are the same release). That is safe: the
+   self-test runs on the *downloaded* build, and every build from that release onward has
+   `--pygm-self-test`. Users on ≤ 1.6.3 download it by hand once; the first in-place update is
+   from that release to the one after it. Rehearse first: locally with
+   `tools/rehearse_update.py` (nothing published), then with two `-rc` pre-releases
+   (`docs/RELEASE_QA_CHECKLIST.md` §18b).
 3. If a release turns out bad: mark it pre-release and make the previous one Latest (as for 1.6.2).
    The 48 h grace period (D3) means most machines never saw it offered.
 
