@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **U1 done; nothing else built yet.** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **U1–U2 done; nothing else built yet.** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -85,12 +85,18 @@ Each asset is downloaded from `…/releases/download/v<version>/<file>` (the exa
   `workflow_dispatch` draft path) and adds `latest.json` to `files:`. Tests: the script on fake
   artifacts (hashes, sizes, missing asset → error, not a half manifest); a workflow test that
   `latest.json` is in both `files:` lists and absent from the draft one.
-- [ ] **U2. Pure update logic, no Qt, no network** — `core/updates/version_check.py`:
+- [x] **U2. Pure update logic, no Qt, no network** — `core/updates/version_check.py`:
   parse/compare versions (`1.10.0 > 1.9.0`, `1.7.0 > 1.7.0-rc.2`, garbage → never "newer");
   strict manifest parser (size cap 64 KB, `schema == 1`, every field type-checked, unknown keys
   ignored); `platform_key()` (`windows`, `linux-x86_64`, `macos-intel`, `macos-arm`, else `None`);
   `should_offer(manifest, current, now, skipped_version, manual)` applying D3 and "Skip this
   version". Exhaustive table tests.
+  *(Done 2026-12-07, git log "U2": `tests/test_update_version_check.py`, 135 table cases, 19
+  mutations all caught. Every pattern is `fullmatch` + `re.ASCII` -- the tests showed `$` let a
+  trailing newline through and `\d` accepted Arabic-Indic digits, which `int()` then converts.
+  `platform_key` maps every Windows machine to `windows` (Windows on ARM runs the x86-64 build
+  emulated); Linux on ARM gets None. A naive `now` is refused for automatic checks. One test
+  round-trips the U1 generator's output through the parser.)*
 - [ ] **U3. The background check** — `core/updates/checker.py`: `urllib.request` on a daemon
   thread, 5 s timeout, `User-Agent: PyGameMaker/<version>` (no other identifying data), result
   handed to the GUI thread by a Qt signal. Silent on every failure (offline, proxy, 404, bad JSON —
