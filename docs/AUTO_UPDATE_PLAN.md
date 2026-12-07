@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6–U8 done (Install switched off until U10).** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6–U9 done (Install switched off until U10).** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -203,7 +203,7 @@ last manual download.
   `_update_after_download(path)`, where U9 continues. 10 new strings in all 11 languages.
   `tests/test_update_install_ui.py`: 31 tests (real IDE offscreen + local server), 17 mutations
   all caught.)*
-- [ ] **U9. Self-test the new build (D7)**, then **swap**:
+- [x] **U9. Self-test the new build (D7)**, then **swap**:
   - run `PyGameMaker.download --pygm-self-test` with `QT_QPA_PLATFORM=offscreen`, 120 s timeout
     (onefile unpacking takes a few seconds), expect the OK line **and the expected version**;
   - **Windows:** rename the running `PyGameMaker.exe` → `PyGameMaker.old.exe` (allowed while it
@@ -213,6 +213,20 @@ last manual download.
     allowed), then `os.replace(download, PyGameMaker)` (replacing a running file is fine on Linux);
   - record `~/.pygamemaker/update_state.json` `{previous_version, old_path, pending_verify}`.
   Tests on temp dirs with stub executables (Windows path tested on the Windows box).
+  *(Done 2026-12-07, git log "U9": `core/updates/swap.py` (`self_test`, `swap`, `old_path`,
+  `write_state`/`read_state`/`clear_state`) + `SelfTestWorker` + the IDE wiring. The self-test
+  reads U6's **result file**, accepts only exit 0 + the exact `PYGM_SELF_TEST_OK <version>`,
+  never pipes output (onefile bootloader-child landmine) and, on timeout, kills the whole
+  process tree (own session + `killpg` / `taskkill /T`). The state file adds `swapped_at`. A
+  self-test or swap failure discards the download, keeps the current build and says why (the
+  technical detail is appended untranslated); the bar stays so the user can retry later. Success
+  hides the bar and says "installed, starts next time" -- U10 replaces that with Restart now.
+  `tests/test_update_swap.py` (stub executables, incl. a hung build whose child process must die)
+  + `tests/test_update_swap_ui.py` (**real end to end**: a local server serves a Linux tarball
+  whose member is a working stub; Install downloads, verifies, unpacks, self-tests and swaps a
+  fake current executable): 22 mutations all caught. The Windows renames are tested with
+  Windows rename semantics imitated; the real running-exe rename is Windows QA (U12). 4 new
+  strings in all 11 languages.)*
 - [ ] **U10. Restart.** Ask "Restart now?" (or "on next launch"). Restart = the **normal close
   path** (so the unsaved-project prompt still runs; if the user cancels, no restart), then in
   `aboutToQuit`, **after** `SingleInstanceGuard.close()`, spawn the new executable detached

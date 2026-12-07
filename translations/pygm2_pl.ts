@@ -9883,6 +9883,26 @@ Sprawdź połączenie z internetem i spróbuj ponownie później.</translation>
         <source>PyGameMaker {0} downloaded and verified.</source>
         <translation>PyGameMaker {0} pobrany i sprawdzony.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking the new version...</source>
+        <translation>Sprawdzanie nowej wersji...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version failed its self-check, so it was not installed. Your current version is unchanged.</source>
+        <translation>Nowa wersja nie przeszła autotestu, więc nie została zainstalowana. Twoja obecna wersja się nie zmieniła.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version could not be put in place.</source>
+        <translation>Nie udało się umieścić nowej wersji na miejscu.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} jest zainstalowany. Uruchomi się przy następnym otwarciu PyGameMaker.</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>

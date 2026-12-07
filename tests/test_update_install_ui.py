@@ -97,6 +97,10 @@ def setup(ide, base, tmp_path, monkeypatch):
     warnings = []
     from PySide6.QtWidgets import QMessageBox
     monkeypatch.setattr(QMessageBox, "warning", lambda parent, title, text, *a, **k: warnings.append(text))
+    # U8 ends at the hand-off to U9 (self-test + swap, tests/test_update_swap_ui.py):
+    # record it instead of running a self-test of these random test bytes.
+    monkeypatch.setattr(ide, "_update_after_download",
+                        lambda path: setattr(ide, "_update_downloaded_path", path))
     ide.update_notice_bar.hide()
     yield {"route": route, "dir": tmp_path, "warnings": warnings}
     if ide._update_worker is not None:
@@ -175,7 +179,7 @@ def test_install_downloads_and_verifies(ide, setup):
     assert path.read_bytes() == EXE
     assert ide._update_progress is None
     assert ide.update_notice_bar.install_button.isEnabled()
-    assert "99.0.0" in ide.status_label.text() and setup["warnings"] == []
+    assert setup["warnings"] == []
 
 
 def test_second_click_while_downloading_is_ignored(ide, setup):

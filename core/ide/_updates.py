@@ -11,14 +11,16 @@ CLAUDE.md 2026-11-21): translate these strings there.
 """
 
 import datetime
+import sys
+from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QMessageBox, QProgressDialog
 
 from core.logger import get_logger
-from core.updates import checker, installer, version_check
-from core.updates.download_worker import DownloadWorker
+from core.updates import checker, installer, swap, version_check
+from core.updates.download_worker import DownloadWorker, SelfTestWorker
 from core.updates.notice_bar import UpdateNoticeBar
 from utils.config import Config
 
@@ -45,6 +47,7 @@ class UpdatesMixin:
         self._update_worker = None
         self._update_progress = None
         self._update_downloaded_path = None
+        self._update_self_test_worker = None
         try:
             self.update_checker = checker.UpdateChecker(self)
             self.update_checker.finished.connect(self._on_update_check_finished)
@@ -205,8 +208,68 @@ class UpdatesMixin:
             error.code)
 
     def _update_after_download(self, path):
-        """The new build is downloaded and verified. U9 continues from here
-        (self-test, then swap)."""
+        """The new build is downloaded and verified: self-test it (D7) on a
+        thread, behind a busy indicator, then swap it in."""
         self._update_downloaded_path = path
-        self.update_status(self.tr("PyGameMaker {0} downloaded and verified.").format(
-            self._update_manifest["version"]))
+        version = self._update_manifest["version"]
+        self.update_status(self.tr("PyGameMaker {0} downloaded and verified.").format(version))
+        dialog = QProgressDialog(self.tr("Checking the new version..."), "", 0, 0, self)
+        dialog.setCancelButton(None)                # the check can't be half-done
+        dialog.setWindowTitle(self.tr("Update PyGameMaker"))
+        dialog.setWindowModality(Qt.NonModal)
+        dialog.setMinimumDuration(0)
+        self._update_progress = dialog
+        self.update_notice_bar.set_busy(True)
+        dialog.show()
+        worker = SelfTestWorker(self)
+        worker.finished.connect(self._on_update_self_test_finished)
+        self._update_self_test_worker = worker
+        worker.start(path, version)
+
+    def _update_current_executable(self):
+        return Path(sys.executable).resolve()
+
+    def _on_update_self_test_finished(self, ok, detail):
+        if self._update_progress is not None:
+            self._update_progress.close()
+            self._update_progress.deleteLater()
+            self._update_progress = None
+        self.update_notice_bar.set_busy(False)
+        path = self._update_downloaded_path
+        version = self._update_manifest["version"]
+        key = version_check.platform_key()
+        if not ok:
+            logger.warning("update self-test failed: %s", detail)
+            installer.discard(path.parent, key)
+            self._update_downloaded_path = None
+            QMessageBox.warning(
+                self, self.tr("Update PyGameMaker"),
+                self.tr("The new version failed its self-check, so it was not installed. "
+                        "Your current version is unchanged.") + "\n\n" + detail)
+            return
+        current = self._update_current_executable()
+        try:
+            old = swap.swap(current, path, windows=(key == "windows"))
+        except swap.SwapError as exc:
+            logger.warning("update swap failed: %s", exc)
+            installer.discard(path.parent, key)
+            self._update_downloaded_path = None
+            QMessageBox.warning(self, self.tr("Update PyGameMaker"),
+                                self.tr("The new version could not be put in place.")
+                                + "\n\n" + str(exc))
+            return
+        self._update_downloaded_path = None
+        try:
+            swap.write_state(checker.current_version(), version, old)
+        except OSError as exc:
+            logger.warning("could not record the update state: %s", exc)
+        self.update_notice_bar.hide()
+        self._update_installed(version, old)
+
+    def _update_installed(self, version, old):
+        """The new build is in place (the previous one kept as `old`). U10
+        replaces this with "Restart now?"."""
+        QMessageBox.information(
+            self, self.tr("Update PyGameMaker"),
+            self.tr("PyGameMaker {0} is installed. It will start the next time you open "
+                    "PyGameMaker.").format(version))

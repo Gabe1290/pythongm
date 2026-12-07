@@ -3236,6 +3236,26 @@ Check the internet connection and try again later.</source>
         <source>PyGameMaker {0} downloaded and verified.</source>
         <translation>PyGameMaker {0} завантажено й перевірено.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking the new version...</source>
+        <translation>Перевірка нової версії...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version failed its self-check, so it was not installed. Your current version is unchanged.</source>
+        <translation>Нова версія не пройшла самоперевірку, тому її не встановлено. Ваша поточна версія не змінилася.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version could not be put in place.</source>
+        <translation>Не вдалося встановити нову версію на місце старої.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} встановлено. Він запуститься наступного разу, коли ви відкриєте PyGameMaker.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

@@ -9172,6 +9172,26 @@ Check the internet connection and try again later.</source>
         <source>PyGameMaker {0} downloaded and verified.</source>
         <translation>PyGameMaker {0} をダウンロードして確認しました。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking the new version...</source>
+        <translation>新しいバージョンを確認しています...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version failed its self-check, so it was not installed. Your current version is unchanged.</source>
+        <translation>新しいバージョンが自己チェックに失敗したため、インストールしませんでした。現在のバージョンは変わっていません。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version could not be put in place.</source>
+        <translation>新しいバージョンを配置できませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} をインストールしました。次に PyGameMaker を開いたときに起動します。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

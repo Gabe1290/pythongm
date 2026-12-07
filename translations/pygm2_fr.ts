@@ -8416,6 +8416,26 @@ Vérifiez la connexion Internet et réessayez plus tard.</translation>
         <source>PyGameMaker {0} downloaded and verified.</source>
         <translation>PyGameMaker {0} téléchargé et vérifié.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking the new version...</source>
+        <translation>Vérification de la nouvelle version...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version failed its self-check, so it was not installed. Your current version is unchanged.</source>
+        <translation>La nouvelle version a échoué à son autovérification ; elle n'a donc pas été installée. Votre version actuelle n'a pas changé.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version could not be put in place.</source>
+        <translation>La nouvelle version n'a pas pu être mise en place.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} est installé. Il démarrera la prochaine fois que vous ouvrirez PyGameMaker.</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>

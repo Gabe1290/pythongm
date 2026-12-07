@@ -3372,6 +3372,26 @@ Preverite internetno povezavo in poskusite znova pozneje.</translation>
         <source>PyGameMaker {0} downloaded and verified.</source>
         <translation>PyGameMaker {0} je prenesen in preverjen.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking the new version...</source>
+        <translation>Preverjanje nove različice...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version failed its self-check, so it was not installed. Your current version is unchanged.</source>
+        <translation>Nova različica ni prestala samopreverjanja, zato ni bila nameščena. Vaša trenutna različica je nespremenjena.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version could not be put in place.</source>
+        <translation>Nove različice ni bilo mogoče postaviti na mesto.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} je nameščen. Zagnal se bo, ko boste naslednjič odprli PyGameMaker.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

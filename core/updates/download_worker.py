@@ -54,3 +54,35 @@ class DownloadWorker(QObject):
 
     def is_running(self):
         return self._thread is not None and self._thread.is_alive()
+
+
+class SelfTestWorker(QObject):
+    """Runs swap.self_test on a daemon thread (it can take up to two minutes:
+    a onefile build unpacks itself first) -- unit U9."""
+
+    finished = Signal(bool, str)
+
+    def __init__(self, parent=None, timeout=None):
+        super().__init__(parent)
+        self._timeout = timeout
+        self._thread = None
+
+    def start(self, candidate, expected_version):
+        from core.updates import swap
+
+        def run():
+            try:
+                kwargs = {} if self._timeout is None else {"timeout": self._timeout}
+                ok, detail = swap.self_test(candidate, expected_version, **kwargs)
+            except Exception as exc:
+                ok, detail = False, str(exc)
+            try:
+                self.finished.emit(ok, detail)
+            except RuntimeError:
+                pass
+
+        self._thread = threading.Thread(target=run, name="pygm-update-self-test", daemon=True)
+        self._thread.start()
+
+    def is_running(self):
+        return self._thread is not None and self._thread.is_alive()

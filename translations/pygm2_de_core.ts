@@ -3372,6 +3372,26 @@ Prüfen Sie die Internetverbindung und versuchen Sie es später erneut.</transla
         <source>PyGameMaker {0} downloaded and verified.</source>
         <translation>PyGameMaker {0} heruntergeladen und geprüft.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking the new version...</source>
+        <translation>Die neue Version wird geprüft...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version failed its self-check, so it was not installed. Your current version is unchanged.</source>
+        <translation>Die neue Version hat ihre Selbstprüfung nicht bestanden und wurde daher nicht installiert. Ihre aktuelle Version ist unverändert.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The new version could not be put in place.</source>
+        <translation>Die neue Version konnte nicht eingesetzt werden.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} is installed. It will start the next time you open PyGameMaker.</source>
+        <translation>PyGameMaker {0} ist installiert. Es startet, wenn Sie PyGameMaker das nächste Mal öffnen.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
