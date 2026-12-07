@@ -295,6 +295,20 @@ class PreferencesDialog(QDialog):
         instances_form.addRow("", self.allow_multiple_instances)
 
         advanced_layout.addWidget(instances_group)
+
+        # Update notice (docs/AUTO_UPDATE_PLAN.md D4): one of three switches;
+        # the others are PYGM_NO_UPDATE_CHECK=1 and a pygamemaker-no-updates
+        # file next to the executable.
+        updates_group = QGroupBox(self.tr("Updates"))
+        updates_form = QFormLayout(updates_group)
+        self.check_updates_at_startup = QCheckBox(self.tr("Check for updates at startup"))
+        self.check_updates_at_startup.setToolTip(self.tr(
+            "Once a day, ask GitHub whether a newer PyGameMaker exists and show "
+            "a notice if so. Nothing is installed without your click, and only "
+            "the PyGameMaker version is sent. Help > Check for Updates works "
+            "even when this is off."))
+        updates_form.addRow("", self.check_updates_at_startup)
+        advanced_layout.addWidget(updates_group)
         advanced_layout.addStretch()
 
         self.tabs.addTab(advanced_tab, self.tr("Advanced"))
@@ -425,6 +439,8 @@ class PreferencesDialog(QDialog):
         self.console_output.setChecked(advanced_config['console_output'])
         self.allow_multiple_instances.setChecked(
             advanced_config['allow_multiple_instances'])
+        self.check_updates_at_startup.setChecked(
+            Config.get("update_check_enabled", True) is not False)
 
         # Extensions settings
         from events.plugin_loader import list_available_extensions
@@ -536,6 +552,8 @@ class PreferencesDialog(QDialog):
             console_output=self.console_output.isChecked(),
             allow_multiple_instances=self.allow_multiple_instances.isChecked()
         )
+        Config.set("update_check_enabled", self.check_updates_at_startup.isChecked())
+        Config.save()
 
         # Extensions settings
         self._apply_extension_settings()

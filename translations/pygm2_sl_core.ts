@@ -389,6 +389,21 @@ Nekatere spremembe lahko zahtevajo ponovni zagon IDE, da začnejo veljati.</tran
         <source>By default only one PyGameMaker IDE runs at a time, because two instances saving into the same project folder corrupt it. Enable this only if you open different projects in each instance. Takes effect the next time the IDE starts.</source>
         <translation>Privzeto hkrati deluje samo ena PyGameMaker IDE, ker dva primerka, ki shranjujeta v isto mapo projekta, mapo poškodujeta. To možnost vklopite le, če v vsakem primerku odprete drug projekt. Začne veljati ob naslednjem zagonu IDE.</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Updates</source>
+        <translation>Posodobitve</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Check for updates at startup</source>
+        <translation>Ob zagonu preveri posodobitve</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Once a day, ask GitHub whether a newer PyGameMaker exists and show a notice if so. Nothing is installed without your click, and only the PyGameMaker version is sent. Help &gt; Check for Updates works even when this is off.</source>
+        <translation>Enkrat na dan vpraša GitHub, ali obstaja novejša različica PyGameMakerja, in v tem primeru prikaže obvestilo. Brez vašega klika se nič ne namesti, pošlje pa se le različica PyGameMakerja. Pomoč &gt; Preveri posodobitve deluje tudi, ko je ta možnost izklopljena.</translation>
+    </message>
 </context>
 <context>
     <name>PyGameMakerIDE</name>
@@ -3283,6 +3298,40 @@ Izvoženi datoteki doda približno 15-20 MB. Zdaj je enkrat potreben internet za
         <source>{0} is stopped.</source>
         <translation>{0} je ustavljen.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Check for &amp;Updates...</source>
+        <translation>Preveri &amp;posodobitve...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Already checking for updates...</source>
+        <translation>Preverjanje posodobitev že poteka...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking for updates...</source>
+        <translation>Preverjanje posodobitev...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Check for Updates</source>
+        <translation>Preveri posodobitve</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Couldn&apos;t reach GitHub to check for updates.
+
+Check the internet connection and try again later.</source>
+        <translation>Povezava z GitHubom za preverjanje posodobitev ni uspela.
+
+Preverite internetno povezavo in poskusite znova pozneje.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>You have the latest version (PyGameMaker {0}).</source>
+        <translation>Imate najnovejšo različico (PyGameMaker {0}).</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3592,6 +3641,34 @@ Izvoženi datoteki doda približno 15-20 MB. Zdaj je enkrat potreben internet za
         <location filename="../widgets/welcome_tab.py" line="567"/>
         <source>_No documentation is bundled for **{0}**._</source>
         <translation>_Za **{0}** ni priložene dokumentacije._</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateNoticeBar</name>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>PyGameMaker {0} is available.</source>
+        <translation>Na voljo je PyGameMaker {0}.</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>What&apos;s new</source>
+        <translation>Novosti</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Download</source>
+        <translation>Prenesi</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Later</source>
+        <translation>Pozneje</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Skip this version</source>
+        <translation>Preskoči to različico</translation>
     </message>
 </context>
 </TS>

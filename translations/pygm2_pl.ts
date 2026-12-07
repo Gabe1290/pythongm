@@ -4579,6 +4579,21 @@ Niektóre zmiany mogą wymagać ponownego uruchomienia IDE, aby zaczęły obowi�
         <source>By default only one PyGameMaker IDE runs at a time, because two instances saving into the same project folder corrupt it. Enable this only if you open different projects in each instance. Takes effect the next time the IDE starts.</source>
         <translation>Domyślnie działa tylko jedna instancja PyGameMaker IDE naraz, ponieważ dwie instancje zapisujące do tego samego folderu projektu uszkadzają go. Włącz tę opcję tylko wtedy, gdy w każdej instancji otwierasz inny projekt. Zaczyna obowiązywać przy następnym uruchomieniu IDE.</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Updates</source>
+        <translation>Aktualizacje</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Check for updates at startup</source>
+        <translation>Sprawdzaj aktualizacje przy uruchomieniu</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Once a day, ask GitHub whether a newer PyGameMaker exists and show a notice if so. Nothing is installed without your click, and only the PyGameMaker version is sent. Help &gt; Check for Updates works even when this is off.</source>
+        <translation>Raz dziennie pytaj GitHub, czy istnieje nowsza wersja PyGameMaker, i jeśli tak, pokaż powiadomienie. Nic nie zostanie zainstalowane bez Twojego kliknięcia, a wysyłana jest tylko wersja PyGameMaker. Pomoc &gt; Sprawdź aktualizacje działa nawet wtedy, gdy ta opcja jest wyłączona.</translation>
+    </message>
 </context>
 <context>
     <name>ConditionalActionEditor</name>
@@ -9794,6 +9809,40 @@ Czy otworzyć folder wyjściowy?</translation>
         <source>{0} is stopped.</source>
         <translation>{0} jest zatrzymany.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Check for &amp;Updates...</source>
+        <translation>Sprawdź &amp;aktualizacje...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Already checking for updates...</source>
+        <translation>Sprawdzanie aktualizacji już trwa...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking for updates...</source>
+        <translation>Sprawdzanie aktualizacji...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Check for Updates</source>
+        <translation>Sprawdź aktualizacje</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Couldn&apos;t reach GitHub to check for updates.
+
+Check the internet connection and try again later.</source>
+        <translation>Nie udało się połączyć z GitHubem, aby sprawdzić aktualizacje.
+
+Sprawdź połączenie z internetem i spróbuj ponownie później.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>You have the latest version (PyGameMaker {0}).</source>
+        <translation>Masz najnowszą wersję (PyGameMaker {0}).</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>
@@ -10082,6 +10131,34 @@ Czy otworzyć folder wyjściowy?</translation>
         <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
         <source>[{0} translations]</source>
         <translation>[tłumaczenia: {0}]</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateNoticeBar</name>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>PyGameMaker {0} is available.</source>
+        <translation>Dostępny jest PyGameMaker {0}.</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>What&apos;s new</source>
+        <translation>Co nowego</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Download</source>
+        <translation>Pobierz</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Later</source>
+        <translation>Później</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Skip this version</source>
+        <translation>Pomiń tę wersję</translation>
     </message>
 </context>
 </TS>

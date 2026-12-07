@@ -3664,6 +3664,21 @@ Some changes may require restarting the IDE to take effect.</source>
         <source>By default only one PyGameMaker IDE runs at a time, because two instances saving into the same project folder corrupt it. Enable this only if you open different projects in each instance. Takes effect the next time the IDE starts.</source>
         <translation>默认情况下同一时间只运行一个 PyGameMaker IDE，因为两个实例保存到同一个项目文件夹会损坏该文件夹。仅当每个实例打开不同的项目时才启用此选项。下次启动 IDE 时生效。</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Updates</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Check for updates at startup</source>
+        <translation>启动时检查更新</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Once a day, ask GitHub whether a newer PyGameMaker exists and show a notice if so. Nothing is installed without your click, and only the PyGameMaker version is sent. Help &gt; Check for Updates works even when this is off.</source>
+        <translation>每天一次向 GitHub 查询是否有更新的 PyGameMaker 版本，如有则显示提示。未经您点击不会安装任何内容，只会发送 PyGameMaker 的版本号。即使关闭此选项，“帮助 &gt; 检查更新”仍然可用。</translation>
+    </message>
 </context>
 <context>
     <name>PlaygroundEditor</name>
@@ -9083,6 +9098,40 @@ Adds about 15-20 MB to the exported file. Needs internet once now, to download a
         <source>{0} is stopped.</source>
         <translation>{0} 已停止。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Check for &amp;Updates...</source>
+        <translation>检查更新(&amp;U)...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Already checking for updates...</source>
+        <translation>已在检查更新...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking for updates...</source>
+        <translation>正在检查更新...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Check for Updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Couldn&apos;t reach GitHub to check for updates.
+
+Check the internet connection and try again later.</source>
+        <translation>无法连接 GitHub 检查更新。
+
+请检查网络连接，稍后再试。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>You have the latest version (PyGameMaker {0}).</source>
+        <translation>您使用的是最新版本 (PyGameMaker {0})。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -9887,6 +9936,34 @@ Adds about 15-20 MB to the exported file. Needs internet once now, to download a
         <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
         <source>[{0} translations]</source>
         <translation>[{0} 个翻译]</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateNoticeBar</name>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>PyGameMaker {0} is available.</source>
+        <translation>PyGameMaker {0} 已发布。</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>What&apos;s new</source>
+        <translation>新功能</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Later</source>
+        <translation>以后再说</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Skip this version</source>
+        <translation>跳过此版本</translation>
     </message>
 </context>
 </TS>

@@ -4972,6 +4972,21 @@ Algunos cambios pueden requerir reiniciar el IDE para surtir efecto.</translatio
         <source>By default only one PyGameMaker IDE runs at a time, because two instances saving into the same project folder corrupt it. Enable this only if you open different projects in each instance. Takes effect the next time the IDE starts.</source>
         <translation>De forma predeterminada solo se ejecuta un IDE de PyGameMaker a la vez, porque dos instancias que guardan en la misma carpeta de proyecto la dañan. Activa esta opción solo si abres un proyecto distinto en cada instancia. Surte efecto la próxima vez que se inicie el IDE.</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Updates</source>
+        <translation>Actualizaciones</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Check for updates at startup</source>
+        <translation>Buscar actualizaciones al iniciar</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Once a day, ask GitHub whether a newer PyGameMaker exists and show a notice if so. Nothing is installed without your click, and only the PyGameMaker version is sent. Help &gt; Check for Updates works even when this is off.</source>
+        <translation>Una vez al día, preguntar a GitHub si existe una versión más reciente de PyGameMaker y mostrar un aviso si es así. No se instala nada sin su clic, y solo se envía la versión de PyGameMaker. Ayuda &gt; Buscar actualizaciones funciona aunque esta opción esté desactivada.</translation>
+    </message>
 </context>
 <context>
     <name>ProjectSettingsDialog</name>
@@ -7968,6 +7983,40 @@ Añade unos 15-20 MB al archivo exportado. Ahora se necesita Internet una vez pa
         <location filename="../extensions/thymio/export/__init__.py" line="0"/>
         <source>{0} is stopped.</source>
         <translation>{0} está detenido.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Check for &amp;Updates...</source>
+        <translation>Buscar &amp;actualizaciones...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Already checking for updates...</source>
+        <translation>Ya se están buscando actualizaciones...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking for updates...</source>
+        <translation>Buscando actualizaciones...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Check for Updates</source>
+        <translation>Buscar actualizaciones</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Couldn&apos;t reach GitHub to check for updates.
+
+Check the internet connection and try again later.</source>
+        <translation>No se pudo contactar con GitHub para buscar actualizaciones.
+
+Compruebe la conexión a Internet e inténtelo de nuevo más tarde.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>You have the latest version (PyGameMaker {0}).</source>
+        <translation>Tiene la versión más reciente (PyGameMaker {0}).</translation>
     </message>
 </context>
 <context>
@@ -11052,6 +11101,34 @@ Do you want to save anyway?</source>
         <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
         <source>[{0} translations]</source>
         <translation>[{0} traducciones]</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateNoticeBar</name>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>PyGameMaker {0} is available.</source>
+        <translation>PyGameMaker {0} está disponible.</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>What&apos;s new</source>
+        <translation>Novedades</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Download</source>
+        <translation>Descargar</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Later</source>
+        <translation>Más tarde</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Skip this version</source>
+        <translation>Omitir esta versión</translation>
     </message>
 </context>
 </TS>

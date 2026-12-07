@@ -165,3 +165,16 @@ def should_offer(manifest, current, now, skipped_version=None, manual=False):
     if not isinstance(published, datetime.datetime) or now.tzinfo is None:
         return False
     return now >= published + GRACE_PERIOD
+
+
+REPO_URL = "https://github.com/Gabe1290/pythongm"
+RELEASES_URL = REPO_URL + "/releases/latest"
+
+
+def asset_url(manifest, key):
+    """Direct download URL of this platform's asset, pinned to the exact tag
+    (not /latest/, so a release made Latest meanwhile can't swap the file),
+    or None if the manifest has no asset for `key`."""
+    if not manifest or key not in manifest.get("assets", {}):
+        return None
+    return f"{REPO_URL}/releases/download/v{manifest['version']}/{manifest['assets'][key]['file']}"

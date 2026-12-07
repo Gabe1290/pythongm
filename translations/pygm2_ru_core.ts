@@ -389,6 +389,21 @@ Some changes may require restarting the IDE to take effect.</source>
         <source>By default only one PyGameMaker IDE runs at a time, because two instances saving into the same project folder corrupt it. Enable this only if you open different projects in each instance. Takes effect the next time the IDE starts.</source>
         <translation>По умолчанию одновременно работает только одна IDE PyGameMaker, так как два экземпляра, сохраняющие данные в одну и ту же папку проекта, повреждают её. Включайте эту опцию, только если в каждом экземпляре открыт отдельный проект. Вступает в силу при следующем запуске IDE.</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Updates</source>
+        <translation>Обновления</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Check for updates at startup</source>
+        <translation>Проверять обновления при запуске</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Once a day, ask GitHub whether a newer PyGameMaker exists and show a notice if so. Nothing is installed without your click, and only the PyGameMaker version is sent. Help &gt; Check for Updates works even when this is off.</source>
+        <translation>Раз в день спрашивать GitHub, есть ли более новая версия PyGameMaker, и показывать уведомление, если она есть. Ничего не устанавливается без вашего щелчка, и отправляется только версия PyGameMaker. «Справка &gt; Проверить обновления» работает, даже если этот параметр отключён.</translation>
+    </message>
 </context>
 <context>
     <name>PyGameMakerIDE</name>
@@ -3283,6 +3298,40 @@ Adds about 15-20 MB to the exported file. Needs internet once now, to download a
         <source>{0} is stopped.</source>
         <translation>{0} остановлен.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Check for &amp;Updates...</source>
+        <translation>Проверить &amp;обновления...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Already checking for updates...</source>
+        <translation>Проверка обновлений уже выполняется...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Checking for updates...</source>
+        <translation>Проверка обновлений...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Check for Updates</source>
+        <translation>Проверка обновлений</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Couldn&apos;t reach GitHub to check for updates.
+
+Check the internet connection and try again later.</source>
+        <translation>Не удалось связаться с GitHub для проверки обновлений.
+
+Проверьте подключение к интернету и повторите попытку позже.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>You have the latest version (PyGameMaker {0}).</source>
+        <translation>У вас последняя версия (PyGameMaker {0}).</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3592,6 +3641,34 @@ Adds about 15-20 MB to the exported file. Needs internet once now, to download a
         <location filename="../widgets/welcome_tab.py" line="567"/>
         <source>_No documentation is bundled for **{0}**._</source>
         <translation>_Для **{0}** документация не включена._</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateNoticeBar</name>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>PyGameMaker {0} is available.</source>
+        <translation>Доступна версия PyGameMaker {0}.</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>What&apos;s new</source>
+        <translation>Что нового</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Download</source>
+        <translation>Скачать</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Later</source>
+        <translation>Позже</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Skip this version</source>
+        <translation>Пропустить эту версию</translation>
     </message>
 </context>
 </TS>

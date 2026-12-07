@@ -37,11 +37,12 @@ from core.ide._assets import AssetsMixin
 from core.ide._editor_lifecycle import EditorLifecycleMixin
 from core.ide._export import ExportMixin
 from core.ide._menu_builder import MenuBuilderMixin
+from core.ide._updates import UpdatesMixin
 
 
 class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin,
                      ProjectActionsMixin, AssetsMixin, EditorLifecycleMixin,
-                     ExportMixin, MenuBuilderMixin, QMainWindow):
+                     ExportMixin, MenuBuilderMixin, UpdatesMixin, QMainWindow):
 
     def __init__(self):
         super().__init__()
@@ -104,6 +105,10 @@ class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin
 
         self.update_window_title()
         self.update_ui_state()
+
+        # Update notice (docs/AUTO_UPDATE_PLAN.md U4): a hidden bar + a
+        # delayed background check; never blocks or breaks startup.
+        self._setup_update_check()
 
     def setup_ui(self):
         self.setWindowTitle("PyGameMaker IDE")

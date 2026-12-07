@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **U1–U3 done; nothing else built yet.** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **U1–U4 done (and U5's translations); nothing else built yet.** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -116,14 +116,23 @@ Each asset is downloaded from `…/releases/download/v<version>/<file>` (the exa
   attempt is recorded before it runs (offline schools try once a day); a manual check ignores the
   switches and throttle; redirects may not leave https; only https/http/file URLs; at most
   64 KB + 1 is read. Also added `core.updates` to pyproject's packages (U2 had missed it).)*
-- [ ] **U4. The notice + menu + preference.** A slim, closable bar at the top of the main window
+- [x] **U4. The notice + menu + preference.** A slim, closable bar at the top of the main window
   (not a modal dialog, so it never interrupts a lesson): "PyGameMaker 1.7.0 is available." with
   **What's new** (opens `notes_url`), **Download** (opens the releases page; on Windows/Linux in U8
   this becomes **Install**), **Later**, **Skip this version**. Help → **Check for Updates…**
   (manual; also says "You have the latest version" / "Couldn't reach GitHub"). Preferences →
   Advanced: "Check for updates at startup" checkbox. Offscreen-Qt tests for each button's effect.
-- [ ] **U5. Translations + docs.** All new strings in every shipped language under the concrete
-  `PyGameMakerIDE` context (mixin landmine, CLAUDE.md 2026-11-21) — French with full accents.
+  *(Done 2026-12-07, git log "U4": `core/ide/_updates.py` (UpdatesMixin), `core/updates/
+  notice_bar.py`; the check starts 5 s after startup. **Download** already fetches this
+  platform's file straight from the exact tag (`version_check.asset_url`) in a released build;
+  source checkouts / unknown platforms get the releases page. **Later** hides it for this
+  session; **Skip this version** stores `update_skipped_version`. `tests/test_update_notice.py`
+  (a real IDE offscreen, `Config.save` stubbed -- the real config is never written), 16 mutations
+  all caught. The i18n guard refuses untranslated mixin strings, so **all 14 new strings were
+  translated here in all 11 languages** (U5 keeps only the docs part). Screenshots EN/FR fine.)*
+- [ ] **U5. Translations + docs.** ~~All new strings in every shipped language under the concrete
+  `PyGameMakerIDE` context (mixin landmine, CLAUDE.md 2026-11-21) — French with full accents.~~
+  *(Translations done in U4.)*
   Wiki page section (EN + FR) on updates, the kill switches and what is sent to GitHub (nothing
   but the request itself). CHANGELOG. `docs/RELEASE_QA_CHECKLIST.md`: "notice appears 48 h after
   a release; Skip works; marker file disables it".

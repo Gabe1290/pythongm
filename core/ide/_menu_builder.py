@@ -332,6 +332,7 @@ class MenuBuilderMixin:
         help_menu.addAction(self.create_action(self.tr("&Online Documentation"), None, self.show_online_documentation))
         help_menu.addAction(self.create_action(self.tr("&Tutorials"), None, self.show_tutorials))
         help_menu.addSeparator()
+        help_menu.addAction(self.create_action(self.tr("Check for &Updates..."), None, self.check_for_updates))
         help_menu.addAction(self.create_action(self.tr("&About PyGameMaker"), None, self.about))
 
         # Extension contributions (core/ide_extension_points) go after the
