@@ -1,9 +1,9 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **Nothing is built yet.** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **U1 done; nothing else built yet.** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
-with its regression test. The checkboxes below are the resume state. **The owner has not yet
-answered D1–D7**; the units use the recommended option of each.
+with its regression test. The checkboxes below are the resume state. The owner chose the recommended
+option of each of D1–D7 (2026-12-07).
 
 ## Goal
 
@@ -30,7 +30,7 @@ notice only), or updating the macOS `.app` in place (notice + Download button on
 | The Help menu has Documentation / Online Documentation / Tutorials / About. Preferences is `dialogs/preferences_dialog.py`. | `core/ide/_menu_builder.py` |
 | There's no update-check code anywhere in the repo. | grep, 2026-12-07 |
 
-## Decisions (recommendation first; owner to confirm)
+## Decisions (recommended options, chosen by the owner 2026-12-07)
 
 - **D1. Ask, never install silently.** Every install is started by a click. *Why:* 1.6.2 died at
   import on every machine; auto-installed, it would have taken down every classroom at once.
@@ -77,7 +77,9 @@ Each asset is downloaded from `…/releases/download/v<version>/<file>` (the exa
 
 ## Level 1 — "a new version is available"
 
-- [ ] **U1. Generate `latest.json` in the release workflow.** New `scripts/make_update_manifest.py
+- [x] **U1. Generate `latest.json` in the release workflow.** *(Done 2026-12-07, git log "U1": also checks the
+  Linux tarball really holds `PyGameMaker` as a regular file, and uses the release's `published_at` on
+  the UI path, the run time on the tag-push path. Not yet run on a real release.)* New `scripts/make_update_manifest.py
   <version> <artifacts-dir>` computes size + SHA-256 per asset and writes the JSON (deterministic
   key order). `build.yml` `upload-release` runs it in the tag-push and UI-release paths (**not** the
   `workflow_dispatch` draft path) and adds `latest.json` to `files:`. Tests: the script on fake
