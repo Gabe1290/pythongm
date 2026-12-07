@@ -113,7 +113,7 @@ def env(ide, base, tmp_path, monkeypatch):
     monkeypatch.setattr(checker, "is_frozen", lambda: True)
     monkeypatch.setattr(version_check, "platform_key", lambda *a: "linux-x86_64")
     monkeypatch.setattr(installer, "install_dir", lambda *a: install)
-    monkeypatch.setattr(installer.version_check, "asset_url", lambda m, k: base + route["name"])
+    monkeypatch.setattr(checker, "asset_download_url", lambda m, k, env=None: base + route["name"])
     monkeypatch.setattr(ide, "_update_current_executable", lambda: current)
     monkeypatch.setattr(swap, "state_path", lambda: state)
     shown = {"warning": [], "information": []}

@@ -16,7 +16,7 @@ import threading
 
 import pytest
 
-from core.updates import installer, version_check
+from core.updates import checker, installer, version_check
 from core.updates.installer import InstallError
 
 EXE = os.urandom(200 * 1024 + 123)          # several chunks, not chunk-aligned
@@ -205,6 +205,7 @@ def test_stale_files_from_an_interrupted_try_are_replaced(base, tmp_path):
 
 
 def test_default_url_is_pinned_to_the_tag(tmp_path, monkeypatch):
+    monkeypatch.delenv(checker.ENV_URL, raising=False)
     urls = []
 
     def fake_open(url, timeout):
@@ -317,3 +318,36 @@ def test_discard(tmp_path):
         (tmp_path / name).write_text("x")
     installer.discard(tmp_path, "linux-x86_64")
     assert _leftovers(tmp_path) == ["keep.txt"]
+
+
+# --- U12: rehearse an update without publishing anything ------------------------
+
+def test_override_downloads_next_to_the_overriding_manifest(tmp_path, monkeypatch):
+    """PYGM_UPDATE_MANIFEST_URL -> a local folder holding latest.json and the
+    build: the whole download works from there (file://)."""
+    server = tmp_path / "server"
+    server.mkdir()
+    m = _manifest("windows", EXE)
+    (server / m["assets"]["windows"]["file"]).write_bytes(EXE)
+    monkeypatch.setenv(checker.ENV_URL, (server / "latest.json").as_uri())
+    install = tmp_path / "install"
+    install.mkdir()
+    path = installer.download(m, "windows", install, frozen=True)
+    assert path.read_bytes() == EXE
+
+
+def test_override_on_a_prerelease_is_the_same_tag_pinned_url(monkeypatch):
+    m = _manifest("windows", EXE)
+    env = {checker.ENV_URL: "https://github.com/Gabe1290/pythongm/releases/download/v9.9.9/latest.json"}
+    assert checker.asset_download_url(m, "windows", env=env) == version_check.asset_url(m, "windows")
+    assert checker.asset_download_url(m, "windows", env={}) == version_check.asset_url(m, "windows")
+    assert checker.asset_download_url(m, "linux-x86_64", env=env) is None
+
+
+def test_override_with_another_scheme_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setenv(checker.ENV_URL, "ftp://example.invalid/latest.json")
+    m = _manifest("windows", EXE)
+    with pytest.raises(InstallError) as err:
+        installer.download(m, "windows", tmp_path, frozen=True)
+    assert err.value.code == "network" and "scheme" in err.value.detail
+    assert list(tmp_path.iterdir()) == []

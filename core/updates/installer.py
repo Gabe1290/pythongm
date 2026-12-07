@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 
 from core.logger import get_logger
-from core.updates import checker, version_check
+from core.updates import checker
 
 logger = get_logger(__name__)
 
@@ -95,6 +95,9 @@ def _remove(path):
 
 
 def _open(url, timeout):
+    scheme = url.split(":", 1)[0].lower()
+    if scheme not in checker._ALLOWED_SCHEMES:
+        raise ValueError(f"refused URL scheme {scheme!r}")
     opener = urllib.request.build_opener(
         urllib.request.HTTPSHandler(context=checker.ssl_context()),
         checker._NoDowngradeRedirect())
@@ -111,8 +114,8 @@ def _stream(url, part, size, sha256, progress, cancel, timeout):
     except Exception as exc:
         raise InstallError("network", str(exc))
     with response, open(part, "wb") as out:
-        status = getattr(response, "status", 200)
-        if status != 200:
+        status = getattr(response, "status", None)      # None for file:// (a rehearsal)
+        if status is not None and status != 200:
             raise InstallError("network", f"HTTP {status}")
         length = response.headers.get("Content-Length")
         if length is not None and length.isdigit() and int(length) > size:
@@ -179,11 +182,11 @@ def download(manifest, key, directory, progress=None, cancel=None, url=None,
              frozen=None, timeout=READ_TIMEOUT_SECONDS):
     """Download, verify and unpack this platform's build into `directory`.
     Returns the Path of the file ready for U9's self-test. `url` overrides
-    the tag-pinned asset URL (tests). Raises InstallError; leaves nothing
+    checker.asset_download_url (tests). Raises InstallError; leaves nothing
     behind on failure."""
     preflight(manifest, key, directory, frozen)
     asset = manifest["assets"][key]
-    url = url or version_check.asset_url(manifest, key)
+    url = url or checker.asset_download_url(manifest, key)
     directory = Path(directory)
     part = directory / PART_NAME
     final = directory / download_name(key)

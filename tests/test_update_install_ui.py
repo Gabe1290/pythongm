@@ -93,7 +93,7 @@ def setup(ide, base, tmp_path, monkeypatch):
     monkeypatch.setattr(version_check, "platform_key", lambda *a: "windows")
     monkeypatch.setattr(installer, "install_dir", lambda *a: tmp_path)
     route = {"name": "exe"}
-    monkeypatch.setattr(installer.version_check, "asset_url", lambda m, k: base + route["name"])
+    monkeypatch.setattr(checker, "asset_download_url", lambda m, k, env=None: base + route["name"])
     warnings = []
     from PySide6.QtWidgets import QMessageBox
     monkeypatch.setattr(QMessageBox, "warning", lambda parent, title, text, *a, **k: warnings.append(text))

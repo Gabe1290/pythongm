@@ -176,7 +176,7 @@ class UpdatesMixin:
         checkout or an unknown platform gets the releases page."""
         url = None
         if checker.is_frozen():
-            url = version_check.asset_url(self._update_manifest, version_check.platform_key())
+            url = checker.asset_download_url(self._update_manifest, version_check.platform_key())
         self._open_update_url(url or version_check.RELEASES_URL)
 
     def _update_later(self):

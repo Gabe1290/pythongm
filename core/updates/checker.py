@@ -31,6 +31,7 @@ import ssl
 import sys
 import threading
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from PySide6.QtCore import QObject, Signal
@@ -69,6 +70,22 @@ def executable_dir():
 def manifest_url(env=None):
     env = os.environ if env is None else env
     return env.get(ENV_URL) or MANIFEST_URL
+
+
+def asset_download_url(manifest, key, env=None):
+    """Where to download this platform's file. Normally the tag-pinned GitHub
+    URL (version_check.asset_url). With ENV_URL set -- a `-rc` pre-release's
+    latest.json, or a local rehearsal folder (U12) -- the file NEXT TO that
+    latest.json, so a whole update can be rehearsed without publishing
+    anything. The file name is a bare name (parse_manifest), so it can't
+    leave that folder. None if the manifest has no asset for `key`."""
+    if not manifest or key not in manifest.get("assets", {}):
+        return None
+    env = os.environ if env is None else env
+    override = env.get(ENV_URL)
+    if override:
+        return urllib.parse.urljoin(override, manifest["assets"][key]["file"])
+    return version_check.asset_url(manifest, key)
 
 
 def disabled_reason(config_get, env=None, exe_dir=None):

@@ -163,11 +163,22 @@ def test_whats_new_opens_notes(ide, opened):
     (False, "linux-x86_64", version_check.RELEASES_URL),    # source checkout
 ])
 def test_download(ide, opened, monkeypatch, frozen, key, expected):
+    monkeypatch.delenv(checker.ENV_URL, raising=False)
     monkeypatch.setattr(checker, "is_frozen", lambda: frozen)
     monkeypatch.setattr(version_check, "platform_key", lambda *a: key)
     ide._on_update_check_finished(_parsed(), False)
     ide.update_notice_bar.download_button.click()
     assert opened == [expected]
+
+
+def test_download_follows_a_rehearsal_manifest(ide, opened, monkeypatch, tmp_path):
+    """U12: with PYGM_UPDATE_MANIFEST_URL set, the file next to that latest.json."""
+    monkeypatch.setenv(checker.ENV_URL, (tmp_path / "latest.json").as_uri())
+    monkeypatch.setattr(checker, "is_frozen", lambda: True)
+    monkeypatch.setattr(version_check, "platform_key", lambda *a: "linux-x86_64")
+    ide._on_update_check_finished(_parsed(), False)
+    ide.update_notice_bar.download_button.click()
+    assert opened == [(tmp_path / "PyGameMaker-Linux.tar.gz").as_uri()]
 
 
 def test_later_hides_without_remembering(ide):
