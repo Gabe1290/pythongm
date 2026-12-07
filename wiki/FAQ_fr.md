@@ -81,6 +81,56 @@ pip install -r requirements.txt --force-reinstall
 
 ---
 
+## Mises à jour
+
+### Comment savoir qu'une nouvelle version est sortie ?
+
+À partir de la version qui suit la 1.6.3, PyGameMaker téléchargé vérifie une fois par jour
+s'il existe une version plus récente. Si c'est le cas, une barre jaune apparaît en haut de la
+fenêtre : **PyGameMaker X est disponible.** Ce n'est pas une fenêtre surgissante : elle
+n'interrompt jamais un cours. Ses boutons :
+
+- **Nouveautés** ouvre les notes de version.
+- **Télécharger** télécharge la nouvelle version pour votre système (Windows, Linux ou macOS).
+  Rien ne s'installe tout seul : vous remplacez l'ancien fichier par le nouveau.
+- **Plus tard** masque la barre jusqu'au prochain démarrage.
+- **Ignorer cette version** : la vérification automatique ne propose plus cette version ; une
+  version suivante sera de nouveau proposée.
+
+Une nouvelle version n'est annoncée que **48 heures après sa publication**, pour qu'une version
+défectueuse puisse être retirée avant que quiconque en soit averti.
+
+Vous pouvez aussi vérifier à tout moment avec **Aide → Rechercher des mises à jour…**. La
+réponse est immédiate (nouvelle version, « Vous avez la dernière version » ou « Impossible de
+joindre GitHub ») et ignore le délai de 48 heures et les versions ignorées.
+
+Les versions 1.6.3 et antérieures ne vérifient rien : téléchargez une fois la nouvelle version
+à la main.
+
+### Qu'envoie la vérification des mises à jour ?
+
+Une seule requête pour le fichier `latest.json` de la page des versions du projet sur GitHub,
+qui ne contient que la version de PyGameMaker (`User-Agent: PyGameMaker/1.7.0`). Aucun nom de
+machine, nom d'utilisateur, langue, projet ni information sur l'école n'est envoyé, et rien
+n'est envoyé ailleurs. Sans accès à Internet, la vérification échoue sans message et
+recommence le lendemain.
+
+### Comment désactiver la vérification des mises à jour ?
+
+Une seule de ces méthodes suffit :
+
+| Où | Comment | Idéal pour |
+|---|---|---|
+| Dans l'IDE | **Outils → Préférences → Avancé → Mises à jour** : décochez *Rechercher des mises à jour au démarrage* | Une personne |
+| Une variable d'environnement | `PYGM_NO_UPDATE_CHECK=1` | Un script de connexion |
+| Un fichier à côté du programme | Un fichier vide nommé `pygamemaker-no-updates` dans le même dossier que `PyGameMaker.exe` / `PyGameMaker` | **Salles de classe :** un fichier par poste, résiste aux comptes réinitialisés à la déconnexion, aucun réglage à modifier |
+
+**Aide → Rechercher des mises à jour…** fonctionne même quand la vérification automatique est
+désactivée, puisque c'est l'utilisateur qui la demande. Une copie lancée depuis le code source
+(`python main.py`) ne vérifie jamais automatiquement : utilisez `git pull`.
+
+---
+
 ## Projets
 
 ### Où sont sauvegardés mes projets ?

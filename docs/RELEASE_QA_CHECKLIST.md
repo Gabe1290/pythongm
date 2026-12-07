@@ -938,6 +938,26 @@ each row names what used to be wrong so a regression is recognisable.
   de/es/fr/it/pt/ru/sl/uk (their `Tutorials/<lang>/` folders); ja/zh fall
   back cleanly to English.
 
+### 18a. Update notice (`docs/AUTO_UPDATE_PLAN.md` Level 1)
+
+Needs a **packaged** build of release N and a published release N+1 (or point
+`PYGM_UPDATE_MANIFEST_URL` at a local `latest.json`, `file://` works, to fake one).
+
+- [ ] The release's assets include `latest.json`; its sizes and SHA-256 match the files.
+- [ ] Within 48 h of N+1's publication, no bar on startup; **Help → Check for Updates…**
+  shows it anyway.
+- [ ] After 48 h the yellow bar appears a few seconds after startup, at the top of the window,
+  without interrupting anything; the text is right in English and French.
+- [ ] **What's new** opens the release page; **Download** downloads this system's file
+  (Windows `.exe` / Linux `.tar.gz` / macOS `.zip`) from release N+1.
+- [ ] **Later** hides it; it comes back on the next start (next day: once-a-day throttle).
+- [ ] **Skip this version** hides it for good for N+1; Help → Check for Updates… still offers it.
+- [ ] Each switch alone stops the automatic check: Preferences → Advanced → Updates unticked;
+  `PYGM_NO_UPDATE_CHECK=1`; an empty `pygamemaker-no-updates` file next to the executable.
+- [ ] Unplugged network: no message at startup; Help → Check for Updates… says it couldn't
+  reach GitHub. Behind the school proxy: the check works (certificate verification).
+- [ ] Up to date: Help → Check for Updates… says "You have the latest version".
+
 ---
 
 ## 19. Published GitHub wiki spot-check

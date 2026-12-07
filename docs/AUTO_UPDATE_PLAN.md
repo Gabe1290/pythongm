@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **U1–U4 done (and U5's translations); nothing else built yet.** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **Level 1 (U1–U5) done; Level 2 not started.** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -130,12 +130,17 @@ Each asset is downloaded from `…/releases/download/v<version>/<file>` (the exa
   (a real IDE offscreen, `Config.save` stubbed -- the real config is never written), 16 mutations
   all caught. The i18n guard refuses untranslated mixin strings, so **all 14 new strings were
   translated here in all 11 languages** (U5 keeps only the docs part). Screenshots EN/FR fine.)*
-- [ ] **U5. Translations + docs.** ~~All new strings in every shipped language under the concrete
+- [x] **U5. Translations + docs.** ~~All new strings in every shipped language under the concrete
   `PyGameMakerIDE` context (mixin landmine, CLAUDE.md 2026-11-21) — French with full accents.~~
   *(Translations done in U4.)*
   Wiki page section (EN + FR) on updates, the kill switches and what is sent to GitHub (nothing
   but the request itself). CHANGELOG. `docs/RELEASE_QA_CHECKLIST.md`: "notice appears 48 h after
   a release; Skip works; marker file disables it".
+  *(Done 2026-12-07, git log "U5": an "Updates" section in `wiki/FAQ.md` + `FAQ_fr.md` (how the
+  notice works, the 48 h wait, exactly what is sent, the three switches with the marker file as
+  the classroom route); CHANGELOG [Unreleased]; QA checklist §18a. `tests/test_update_docs.py`
+  pins the switch names to `checker.py` and the French labels to `pygm2_fr.ts`. The wiki pages
+  are committed but **not published** -- that needs the owner's go-ahead.)*
 
 **Level 1 ships in its own release.** Nobody on 1.6.3 or earlier will ever see it: they need one
 last manual download.

@@ -80,6 +80,53 @@ pip install -r requirements.txt --force-reinstall
 
 ---
 
+## Updates
+
+### How do I know a new version is out?
+
+From the release after 1.6.3, a downloaded PyGameMaker checks once a day whether a newer release
+exists. If one does, a yellow bar appears at the top of the window: **PyGameMaker X is
+available.** It is not a pop-up, so it never interrupts a lesson. Its buttons:
+
+- **What's new** opens the release notes.
+- **Download** downloads the new version for your system (Windows, Linux or macOS). Nothing is
+  installed by itself: you replace the old file with the new one.
+- **Later** hides the bar until the next start.
+- **Skip this version** stops the automatic check from offering this version; a later one is
+  offered again.
+
+A new release is only announced **48 hours after it is published**, so that a faulty release
+can be withdrawn before anyone is told about it.
+
+You can also ask at any time with **Help → Check for Updates…**. It answers straight away
+(new version, "You have the latest version", or "Couldn't reach GitHub") and ignores the
+48 hours and any skipped version.
+
+Version 1.6.3 and earlier have no update check: download the new version once by hand.
+
+### What does the update check send?
+
+One request for the file `latest.json` from the project's GitHub releases page, carrying only the
+PyGameMaker version (`User-Agent: PyGameMaker/1.7.0`). No machine name, user name, language,
+project or school information is sent, and nothing is sent anywhere else. Without internet
+access the check fails silently and tries again the next day.
+
+### How do I switch the update check off?
+
+Any one of these is enough:
+
+| Where | How | Good for |
+|---|---|---|
+| The IDE | **Tools → Preferences → Advanced → Updates**: untick *Check for updates at startup* | One person |
+| An environment variable | `PYGM_NO_UPDATE_CHECK=1` | A login script |
+| A file next to the program | An empty file named `pygamemaker-no-updates` in the same folder as `PyGameMaker.exe` / `PyGameMaker` | **Classrooms:** one file per machine, survives accounts that are reset at logout, no settings to edit |
+
+**Help → Check for Updates…** still works when the automatic check is off, because the user
+asked. Copies run from the source code (`python main.py`) never check automatically; use
+`git pull` there.
+
+---
+
 ## Projects
 
 ### Where are my projects saved?

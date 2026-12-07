@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **PyGameMaker tells you when a new version is out.** A downloaded (released) build checks once a
+  day and shows a slim bar at the top of the window, *PyGameMaker X is available*, with What's new,
+  Download (this system's file, straight from that release), Later and Skip this version. A release
+  is announced only 48 h after it is published, so a faulty one can be withdrawn first.
+  **Help → Check for Updates…** asks at any time. Only the version is sent (`User-Agent:
+  PyGameMaker/<version>`); offline, it stays silent. Switch it off with Preferences → Advanced →
+  Updates, `PYGM_NO_UPDATE_CHECK=1`, or an empty `pygamemaker-no-updates` file next to the
+  executable (classrooms). Each release now carries a `latest.json` manifest with every file's
+  size and SHA-256. Nothing installs by itself. (`docs/AUTO_UPDATE_PLAN.md`, Level 1; versions
+  1.6.3 and earlier need one last manual download.)
+
 - **Teacher resources can now hold courses built on a sample** (`docs/handouts/courses/<course>/`):
   lessons get the same student handout, worksheet, answer key and teacher guide in EN/FR, a course
   page on the wiki and a section on the Teacher Resources page. First course: *Maze 3, level by
