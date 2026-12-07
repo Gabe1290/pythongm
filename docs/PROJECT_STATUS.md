@@ -350,6 +350,17 @@ dozen now-deleted docs:
    parity (P) — see `TODO.md`'s "micro:bit extension — follow-ups" — plus the
    by-ear / by-eye checks in `docs/RELEASE_QA_CHECKLIST.md` §11a.
 
+10. **`docs/AUTO_UPDATE_PLAN.md` — updating the released executables.
+    Planned 2026-12-07; NOTHING built yet.** Level 1 (U1–U5): a `latest.json`
+    release asset + a throttled background check + an "update available" bar
+    (all platforms). Level 2 (U6–U12): install in place on Windows and Linux —
+    download, SHA-256 check, self-test the new build (`--pygm-self-test`),
+    swap, keep `PyGameMaker.old`, restart after the single-instance lock is
+    released. macOS stays at the notice. **First step: the owner confirms
+    decisions D1–D7** (the units assume the recommended options). The plan's
+    checkboxes are the resume state; U9's Windows half and U12 need a Windows
+    box, the TLS check in U3 and U12's Linux half need the frozen Linux build.
+
 ---
 
 ## What was deleted, and why it's safe
