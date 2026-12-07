@@ -36,6 +36,7 @@ dependencies = [
     "QScintilla>=2.13.0",
     "jinja2>=3.1.0",
     "defusedxml>=0.7.0",
+    "certifi>=2024.2.2",
 ]
 
 [project.optional-dependencies]
@@ -72,6 +73,7 @@ packages = [
     "config.ui_names",
     "core",
     "core.ide",
+    "core.updates",
     "dialogs",
     "editors",
     "editors.block_world_editor",

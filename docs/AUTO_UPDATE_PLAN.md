@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **U1–U2 done; nothing else built yet.** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **U1–U3 done; nothing else built yet.** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -97,7 +97,7 @@ Each asset is downloaded from `…/releases/download/v<version>/<file>` (the exa
   `platform_key` maps every Windows machine to `windows` (Windows on ARM runs the x86-64 build
   emulated); Linux on ARM gets None. A naive `now` is refused for automatic checks. One test
   round-trips the U1 generator's output through the parser.)*
-- [ ] **U3. The background check** — `core/updates/checker.py`: `urllib.request` on a daemon
+- [x] **U3. The background check** — `core/updates/checker.py`: `urllib.request` on a daemon
   thread, 5 s timeout, `User-Agent: PyGameMaker/<version>` (no other identifying data), result
   handed to the GUI thread by a Qt signal. Silent on every failure (offline, proxy, 404, bad JSON —
   logged at debug only). Throttle via `update_last_check` (D2); honour D4's three switches.
@@ -107,6 +107,15 @@ Each asset is downloaded from `…/releases/download/v<version>/<file>` (the exa
   *Check first:* the frozen Linux build uses PyInstaller's bundled OpenSSL — make sure HTTPS
   certificate verification works there (CA bundle); if not, bundle `certifi` and pass its context.
   Never disable verification.
+  *(Done 2026-12-07, git log "U3": `tests/test_update_checker.py`, 40 tests against a real
+  local HTTP server + offscreen Qt, 15 mutations all caught. **Certificates checked for real:** a
+  PyInstaller onefile probe on this box verified github.com with the bundled OpenSSL, and with the
+  system CA paths pointed at nothing (another distribution's layout) only the certifi context
+  still verified -- so `certifi` is now in requirements/pyproject/spec hidden imports and its
+  bundle is ADDED to the system store (a school's own proxy CA keeps working). An automatic
+  attempt is recorded before it runs (offline schools try once a day); a manual check ignores the
+  switches and throttle; redirects may not leave https; only https/http/file URLs; at most
+  64 KB + 1 is read. Also added `core.updates` to pyproject's packages (U2 had missed it).)*
 - [ ] **U4. The notice + menu + preference.** A slim, closable bar at the top of the main window
   (not a modal dialog, so it never interrupts a lesson): "PyGameMaker 1.7.0 is available." with
   **What's new** (opens `notes_url`), **Download** (opens the releases page; on Windows/Linux in U8

@@ -27,6 +27,9 @@ watchdog>=2.1.9
 # Hardened XML parsing for the Open Roberta importer (web-sourced XML)
 defusedxml>=0.7.0
 
+# CA bundle for the update check (frozen builds carry their own OpenSSL)
+certifi>=2024.2.2
+
 # Kivy exports
 kivy>=2.3.0
 buildozer>=1.5.0

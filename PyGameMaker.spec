@@ -155,6 +155,11 @@ hiddenimports = [
     'defusedxml',
     'defusedxml.ElementTree',
 
+    # CA bundle for the update check (core/updates/checker.py): a frozen build's
+    # own OpenSSL may not find the distribution's CA store
+    'certifi',
+    'core.updates.checker',
+
     # Standard library modules that may be missed
     'json',
     'pathlib',
