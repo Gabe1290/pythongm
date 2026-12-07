@@ -3332,6 +3332,46 @@ Preverite internetno povezavo in poskusite znova pozneje.</translation>
         <source>You have the latest version (PyGameMaker {0}).</source>
         <translation>Imate najnovejšo različico (PyGameMaker {0}).</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Downloading PyGameMaker {0}...</source>
+        <translation>Prenašanje PyGameMakerja {0}...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Update PyGameMaker</source>
+        <translation>Posodobi PyGameMaker</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Update cancelled.</source>
+        <translation>Posodobitev je preklicana.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The download failed. Check the internet connection and try again.</source>
+        <translation>Prenos ni uspel. Preverite internetno povezavo in poskusite znova.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The downloaded file was damaged or not the expected one, so it was deleted. Nothing was changed; try again later.</source>
+        <translation>Prenesena datoteka je bila poškodovana ali ni bila pričakovana, zato je bila izbrisana. Nič ni bilo spremenjeno; poskusite znova pozneje.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker can&apos;t write to its own folder, so it can&apos;t update itself. Use Download instead.</source>
+        <translation>PyGameMaker ne more pisati v svojo mapo, zato se ne more posodobiti. Namesto tega uporabite Prenesi.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The update could not be installed ({0}). Nothing was changed.</source>
+        <translation>Posodobitve ni bilo mogoče namestiti ({0}). Nič ni bilo spremenjeno.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} downloaded and verified.</source>
+        <translation>PyGameMaker {0} je prenesen in preverjen.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3669,6 +3709,16 @@ Preverite internetno povezavo in poskusite znova pozneje.</translation>
         <location filename="../core/updates/notice_bar.py" line="0"/>
         <source>Skip this version</source>
         <translation>Preskoči to različico</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>PyGameMaker can&apos;t replace itself here (its folder is read-only): download the new version instead.</source>
+        <translation>PyGameMaker se tukaj ne more zamenjati (njegova mapa je samo za branje): namesto tega prenesite novo različico.</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Install</source>
+        <translation>Namesti</translation>
     </message>
 </context>
 </TS>

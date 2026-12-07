@@ -1,6 +1,6 @@
 # Updating the released executables — plan
 
-Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6–U7 done.** Level 1 (an "update available" notice) and Level 2 (the
+Written 2026-12-07. **Level 1 (U1–U5) done; Level 2: U6–U8 done (Install switched off until U10).** Level 1 (an "update available" notice) and Level 2 (the
 app replaces its own executable on Windows and Linux) are split into units, one commit each, each
 with its regression test. The checkboxes below are the resume state. The owner chose the recommended
 option of each of D1–D7 (2026-12-07).
@@ -188,8 +188,21 @@ last manual download.
   oversized with and without Content-Length, tampered, 500, unreachable, cancel, stale files,
   11 hostile tarballs each with its own valid hash, unwritable folder); 20 mutations, 18 caught,
   the 2 survivors are documented belt-and-braces checks.)*
-- [ ] **U8. Wire the Install button** (Windows/Linux frozen builds only; elsewhere it stays
+- [x] **U8. Wire the Install button** (Windows/Linux frozen builds only; elsewhere it stays
   Download). Progress dialog, cancel, clear error messages.
+  *(Done 2026-12-07, git log "U8". **`IN_PLACE_UPDATES = False` in `core/ide/_updates.py`:
+  Install stays hidden in real builds until U10 switches it on** -- a release with U8 alone would
+  download a build and do nothing with it; tests switch it on themselves, and one test pins the
+  shipped default. The bar shows **Install** in place of Download when `installer.preflight`
+  passes; a read-only folder keeps Download with the reason as tooltip. `core/updates/
+  download_worker.py` runs the download on a daemon thread; a non-modal `QProgressDialog` (the IDE
+  stays usable) cancels via its button or its window X (`QProgressDialog.cancel()` itself does NOT
+  emit `canceled` -- tests must click the button). Signals from an earlier, abandoned download are
+  ignored (`_from_stale_worker`, found when one test's late signal closed the next one's dialog).
+  Errors: network / damaged (size, hash, archive) / not writable / other. Success ends in
+  `_update_after_download(path)`, where U9 continues. 10 new strings in all 11 languages.
+  `tests/test_update_install_ui.py`: 31 tests (real IDE offscreen + local server), 17 mutations
+  all caught.)*
 - [ ] **U9. Self-test the new build (D7)**, then **swap**:
   - run `PyGameMaker.download --pygm-self-test` with `QT_QPA_PLATFORM=offscreen`, 120 s timeout
     (onefile unpacking takes a few seconds), expect the OK line **and the expected version**;

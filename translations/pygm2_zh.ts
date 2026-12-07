@@ -9132,6 +9132,46 @@ Check the internet connection and try again later.</source>
         <source>You have the latest version (PyGameMaker {0}).</source>
         <translation>您使用的是最新版本 (PyGameMaker {0})。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Downloading PyGameMaker {0}...</source>
+        <translation>正在下载 PyGameMaker {0}...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Update PyGameMaker</source>
+        <translation>更新 PyGameMaker</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Update cancelled.</source>
+        <translation>已取消更新。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The download failed. Check the internet connection and try again.</source>
+        <translation>下载失败。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The downloaded file was damaged or not the expected one, so it was deleted. Nothing was changed; try again later.</source>
+        <translation>下载的文件已损坏或不是预期的文件，因此已被删除。没有做任何更改；请稍后再试。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker can&apos;t write to its own folder, so it can&apos;t update itself. Use Download instead.</source>
+        <translation>PyGameMaker 无法写入自己的文件夹，因此无法自行更新。请改用“下载”。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The update could not be installed ({0}). Nothing was changed.</source>
+        <translation>无法安装更新 ({0})。没有做任何更改。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} downloaded and verified.</source>
+        <translation>PyGameMaker {0} 已下载并验证。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -9964,6 +10004,16 @@ Check the internet connection and try again later.</source>
         <location filename="../core/updates/notice_bar.py" line="0"/>
         <source>Skip this version</source>
         <translation>跳过此版本</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>PyGameMaker can&apos;t replace itself here (its folder is read-only): download the new version instead.</source>
+        <translation>PyGameMaker 无法在此处替换自身（其文件夹为只读）：请改为下载新版本。</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Install</source>
+        <translation>安装</translation>
     </message>
 </context>
 </TS>

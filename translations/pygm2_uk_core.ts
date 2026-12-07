@@ -3196,6 +3196,46 @@ Check the internet connection and try again later.</source>
         <source>You have the latest version (PyGameMaker {0}).</source>
         <translation>У вас найновіша версія (PyGameMaker {0}).</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Downloading PyGameMaker {0}...</source>
+        <translation>Завантаження PyGameMaker {0}...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Update PyGameMaker</source>
+        <translation>Оновлення PyGameMaker</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Update cancelled.</source>
+        <translation>Оновлення скасовано.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The download failed. Check the internet connection and try again.</source>
+        <translation>Не вдалося завантажити файл. Перевірте підключення до інтернету та спробуйте ще раз.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The downloaded file was damaged or not the expected one, so it was deleted. Nothing was changed; try again later.</source>
+        <translation>Завантажений файл був пошкоджений або не той, що очікувався, тому його видалено. Нічого не змінено; спробуйте пізніше.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker can&apos;t write to its own folder, so it can&apos;t update itself. Use Download instead.</source>
+        <translation>PyGameMaker не може записувати у власну теку, тому не може оновитися. Скористайтеся кнопкою «Завантажити».</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The update could not be installed ({0}). Nothing was changed.</source>
+        <translation>Не вдалося встановити оновлення ({0}). Нічого не змінено.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} downloaded and verified.</source>
+        <translation>PyGameMaker {0} завантажено й перевірено.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3533,6 +3573,16 @@ Check the internet connection and try again later.</source>
         <location filename="../core/updates/notice_bar.py" line="0"/>
         <source>Skip this version</source>
         <translation>Пропустити цю версію</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>PyGameMaker can&apos;t replace itself here (its folder is read-only): download the new version instead.</source>
+        <translation>PyGameMaker не може замінити себе тут (його тека доступна лише для читання): завантажте нову версію.</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Install</source>
+        <translation>Встановити</translation>
     </message>
 </context>
 </TS>

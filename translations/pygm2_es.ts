@@ -8018,6 +8018,46 @@ Compruebe la conexión a Internet e inténtelo de nuevo más tarde.</translation
         <source>You have the latest version (PyGameMaker {0}).</source>
         <translation>Tiene la versión más reciente (PyGameMaker {0}).</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Downloading PyGameMaker {0}...</source>
+        <translation>Descargando PyGameMaker {0}...</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Update PyGameMaker</source>
+        <translation>Actualizar PyGameMaker</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>Update cancelled.</source>
+        <translation>Actualización cancelada.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The download failed. Check the internet connection and try again.</source>
+        <translation>La descarga ha fallado. Compruebe la conexión a Internet e inténtelo de nuevo.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The downloaded file was damaged or not the expected one, so it was deleted. Nothing was changed; try again later.</source>
+        <translation>El archivo descargado estaba dañado o no era el esperado, así que se ha eliminado. No se ha cambiado nada; inténtelo de nuevo más tarde.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker can&apos;t write to its own folder, so it can&apos;t update itself. Use Download instead.</source>
+        <translation>PyGameMaker no puede escribir en su propia carpeta, así que no puede actualizarse. Use Descargar en su lugar.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>The update could not be installed ({0}). Nothing was changed.</source>
+        <translation>No se pudo instalar la actualización ({0}). No se ha cambiado nada.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_updates.py" line="0"/>
+        <source>PyGameMaker {0} downloaded and verified.</source>
+        <translation>PyGameMaker {0} descargado y verificado.</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>
@@ -11129,6 +11169,16 @@ Do you want to save anyway?</source>
         <location filename="../core/updates/notice_bar.py" line="0"/>
         <source>Skip this version</source>
         <translation>Omitir esta versión</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>PyGameMaker can&apos;t replace itself here (its folder is read-only): download the new version instead.</source>
+        <translation>PyGameMaker no puede reemplazarse aquí (su carpeta es de solo lectura): descargue la nueva versión en su lugar.</translation>
+    </message>
+    <message>
+        <location filename="../core/updates/notice_bar.py" line="0"/>
+        <source>Install</source>
+        <translation>Instalar</translation>
     </message>
 </context>
 </TS>

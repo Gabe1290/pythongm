@@ -1,4 +1,5 @@
-"""Update notice, Help -> Check for Updates (unit U4 of docs/AUTO_UPDATE_PLAN.md).
+"""Update notice, Help -> Check for Updates (U4) and Install (U8) --
+docs/AUTO_UPDATE_PLAN.md.
 
 The automatic check starts a few seconds after the IDE is up (only in
 released builds, at most once a day, never with a kill switch on: see
@@ -11,12 +12,13 @@ CLAUDE.md 2026-11-21): translate these strings there.
 
 import datetime
 
-from PySide6.QtCore import QTimer, QUrl
+from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QMessageBox
+from PySide6.QtWidgets import QMessageBox, QProgressDialog
 
 from core.logger import get_logger
-from core.updates import checker, version_check
+from core.updates import checker, installer, version_check
+from core.updates.download_worker import DownloadWorker
 from core.updates.notice_bar import UpdateNoticeBar
 from utils.config import Config
 
@@ -25,6 +27,14 @@ logger = get_logger(__name__)
 PREF_SKIPPED = "update_skipped_version"
 AUTOMATIC_CHECK_DELAY_MS = 5000
 
+# Level 2 (in-place install) stays OFF until the self-test + swap (U9) and the
+# restart (U10) exist: a release with only U8 would download a build and then
+# do nothing with it. U10 switches this on; tests switch it on themselves.
+IN_PLACE_UPDATES = False
+
+# InstallError codes meaning "the file was not what the manifest promised".
+_DAMAGED = ("too_large", "size_mismatch", "hash_mismatch", "bad_archive")
+
 
 class UpdatesMixin:
 
@@ -32,6 +42,9 @@ class UpdatesMixin:
         """Build the (hidden) bar and schedule the automatic check. Never
         lets a problem here stop the IDE from starting."""
         self._update_manifest = None
+        self._update_worker = None
+        self._update_progress = None
+        self._update_downloaded_path = None
         try:
             self.update_checker = checker.UpdateChecker(self)
             self.update_checker.finished.connect(self._on_update_check_finished)
@@ -40,6 +53,7 @@ class UpdatesMixin:
             bar = self.update_notice_bar
             bar.whats_new_clicked.connect(self._update_open_notes)
             bar.download_clicked.connect(self._update_download)
+            bar.install_clicked.connect(self._update_install)
             bar.later_clicked.connect(self._update_later)
             bar.skip_clicked.connect(self._update_skip)
             QTimer.singleShot(AUTOMATIC_CHECK_DELAY_MS, self._start_automatic_update_check)
@@ -65,6 +79,8 @@ class UpdatesMixin:
         skipped = Config.get(PREF_SKIPPED)
         if version_check.should_offer(manifest, current, now, skipped, manual):
             self._update_manifest = manifest
+            can_install, reason = self._update_install_state(manifest)
+            self.update_notice_bar.set_install_mode(can_install, read_only=(reason == "not_writable"))
             self.update_notice_bar.show_version(manifest["version"])
             return
         if not manual:
@@ -102,3 +118,95 @@ class UpdatesMixin:
             Config.set(PREF_SKIPPED, self._update_manifest["version"])
             Config.save()
         self.update_notice_bar.hide()
+
+    # --- Level 2: Install (U8) --------------------------------------------
+
+    def _update_install_state(self, manifest):
+        """(can_install, reason code): Install only where installer.preflight
+        passes (frozen Windows/Linux build, asset present, writable folder)."""
+        if not IN_PLACE_UPDATES:
+            return False, None
+        try:
+            installer.preflight(manifest, version_check.platform_key(), installer.install_dir())
+        except installer.InstallError as exc:
+            return False, exc.code
+        except Exception as exc:
+            logger.debug("install preflight failed: %s", exc)
+            return False, None
+        return True, None
+
+    def _update_install(self):
+        """Install button: download + verify on a worker thread, with a
+        progress dialog that can cancel. The IDE stays usable meanwhile."""
+        manifest = self._update_manifest
+        if not manifest or (self._update_worker and self._update_worker.is_running()):
+            return
+        worker = DownloadWorker(self)
+        worker.progress.connect(self._on_update_download_progress)
+        worker.finished.connect(self._on_update_download_finished)
+        self._update_worker = worker
+
+        dialog = QProgressDialog(
+            self.tr("Downloading PyGameMaker {0}...").format(manifest["version"]),
+            self.tr("Cancel"), 0, 1000, self)
+        dialog.setWindowTitle(self.tr("Update PyGameMaker"))
+        dialog.setWindowModality(Qt.NonModal)
+        dialog.setMinimumDuration(0)
+        dialog.setAutoClose(False)
+        dialog.setAutoReset(False)
+        dialog.setValue(0)
+        dialog.canceled.connect(worker.cancel)
+        self._update_progress = dialog
+        self.update_notice_bar.set_busy(True)
+        dialog.show()
+        worker.start(manifest, version_check.platform_key(), installer.install_dir())
+
+    def _from_stale_worker(self):
+        """A signal from an earlier, abandoned download must not touch the
+        dialog or state of the current one."""
+        sender = self.sender()
+        return sender is not None and sender is not self._update_worker
+
+    def _on_update_download_progress(self, done, total):
+        if self._from_stale_worker():
+            return
+        if self._update_progress is not None and total:
+            self._update_progress.setValue(min(1000, int(1000 * done / total)))
+
+    def _on_update_download_finished(self, path, error):
+        if self._from_stale_worker():
+            if path is not None:                    # verified but abandoned: tidy up
+                installer.discard(path.parent, version_check.platform_key())
+            return
+        if self._update_progress is not None:
+            self._update_progress.close()
+            self._update_progress.deleteLater()
+            self._update_progress = None
+        self.update_notice_bar.set_busy(False)
+        if error is None:
+            self._update_after_download(path)
+            return
+        if error.code == "cancelled":
+            self.update_status(self.tr("Update cancelled."))
+            return
+        QMessageBox.warning(self, self.tr("Update PyGameMaker"),
+                            self._update_error_message(error))
+
+    def _update_error_message(self, error):
+        if error.code == "network":
+            return self.tr("The download failed. Check the internet connection and try again.")
+        if error.code in _DAMAGED:
+            return self.tr("The downloaded file was damaged or not the expected one, so it was "
+                           "deleted. Nothing was changed; try again later.")
+        if error.code == "not_writable":
+            return self.tr("PyGameMaker can't write to its own folder, so it can't update "
+                           "itself. Use Download instead.")
+        return self.tr("The update could not be installed ({0}). Nothing was changed.").format(
+            error.code)
+
+    def _update_after_download(self, path):
+        """The new build is downloaded and verified. U9 continues from here
+        (self-test, then swap)."""
+        self._update_downloaded_path = path
+        self.update_status(self.tr("PyGameMaker {0} downloaded and verified.").format(
+            self._update_manifest["version"]))
