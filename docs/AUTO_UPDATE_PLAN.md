@@ -282,7 +282,11 @@ last manual download.
   local folder, unpack, hidden self-test, swap (`.old` kept, state written), Restart Now, the new
   build started detached in its own session (the single-instance lock released first, as
   designed), marked itself started, and ~10 s later deleted `.old` and the state; installed file
-  byte-identical to the 1.6.4-rc.1 build; empty crash.log. **Still open:** Windows (Desktop,
+  byte-identical to the 1.6.4-rc.1 build; empty crash.log. **Windows kit** (2026-12-07,
+  `.github/workflows/update-rehearsal.yml`, run 47933082742): both `.exe` builds passed
+  `--pygm-self-test` on a Windows runner (its first Windows run) and `--verify-kit` downloaded the
+  build through a `file:///D:/...` URL there; artifact *PyGameMaker-Windows-update-rehearsal-1.6.4-rc.1*
+  (590 MB). The clicks on a real Windows machine are still to do. **Still open:** Windows (Desktop,
   Downloads, read-only folder, Defender/SmartScreen), the Debian 12 classroom image and a
   reset-at-logout account, offline, school proxy, and the two `-rc` pre-release run.)*
 
