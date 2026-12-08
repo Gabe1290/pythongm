@@ -58,8 +58,22 @@ _STRINGS = {
     "&Choose": {"fr": "&Choisir", "sl": "&Izberi", "pt": "&Escolher", "zh": "选择(&C)"},
     "Select All": {"fr": "Tout sélectionner", "sl": "Izberi vse", "pt": "Selecionar tudo", "zh": "全选"},
     # File dialog
-    "Look in:": {"fr": "Regarder dans :", "sl": "Poglej v:", "pt": "Procurar em:", "zh": "查找范围:"},
-    "File &name:": {"fr": "&Nom du fichier :", "sl": "&Ime datoteke:", "pt": "&Nome do ficheiro:", "zh": "文件名(&N):"},
+    # The non-native dialog asks for its three labels WITH the shortcut "&"
+    # ("&Look in:", "File &name:", "Files of &type:"). Qt's catalogs only hold
+    # the plain forms (German excepted), so these labels stayed English in
+    # every other language (2026-12-08). Wording follows each qtbase catalog.
+    "&Look in:": {"fr": "&Voir dans :", "es": "&Ver en:", "it": "&Cerca in:",
+                  "ru": "&Перейти к:", "uk": "&Перегляд в:", "pl": "&Szukaj w:",
+                  "ja": "アドレス(&L):", "zh": "查找范围(&L)：", "pt": "&Procurar em:",
+                  "sl": "&Poglej v:"},
+    "Files of &type:": {"fr": "Fichiers de &type :", "es": "Ficheros de &tipo:",
+                        "it": "File di &tipo:", "ru": "&Типы файлов:", "uk": "&Тип файлів:",
+                        "pl": "Pliki &rodzaju:", "ja": "ファイルの種類(&T):", "zh": "文件类型(&T)：",
+                        "pt": "Ficheiros do &tipo:", "sl": "Datoteke &vrste:"},
+    "Look in:":{"fr": "Regarder dans :", "sl": "Poglej v:", "pt": "Procurar em:", "zh": "查找范围:"},
+    "File &name:": {"fr": "&Nom du fichier :", "sl": "&Ime datoteke:", "pt": "&Nome do ficheiro:", "zh": "文件名(&N):",
+                    "es": "&Nombre de fichero:", "it": "&Nome file:", "ru": "&Имя файла:",
+                    "uk": "&Ім'я файлу:", "pl": "&Nazwa pliku:", "ja": "ファイル名(&N):"},
     "Files of type:": {"fr": "Fichiers de type :", "sl": "Datoteke vrste:", "pt": "Ficheiros do tipo:", "zh": "文件类型:"},
     "Directory:": {"fr": "Dossier :", "sl": "Mapa:", "pt": "Pasta:", "zh": "目录:"},
     "Back": {"fr": "Précédent", "sl": "Nazaj", "pt": "Anterior", "zh": "后退"},
