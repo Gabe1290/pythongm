@@ -51,7 +51,9 @@ def test_french_faq_keeps_its_accents():
 
 
 def test_changelog_and_checklist():
-    log = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split("## [", 2)[1]   # Unreleased
+    # Everything newer than 1.6.3 (the updater shipped in 1.7.0; Unreleased alone is empty
+    # right after a release).
+    log = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split("## [1.6.3]", 1)[0]
     assert "Check for Updates" in log and checker.MARKER_FILE in log and "latest.json" in log
     qa = (ROOT / "docs" / "RELEASE_QA_CHECKLIST.md").read_text(encoding="utf-8")
     assert "### 18a. Update notice" in qa
@@ -85,7 +87,9 @@ def test_french_install_labels_are_the_ide_ones():
 
 
 def test_changelog_and_checklist_cover_install():
-    log = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split("## [", 2)[1]
+    # Everything newer than 1.6.3 (the updater shipped in 1.7.0; Unreleased alone is empty
+    # right after a release).
+    log = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split("## [1.6.3]", 1)[0]
     assert "Install updates in place" in log and "Restart Now" in log
     qa = (ROOT / "docs" / "RELEASE_QA_CHECKLIST.md").read_text(encoding="utf-8")
     assert "### 18b. Install in place" in qa and "PyGameMaker.old.exe" in qa

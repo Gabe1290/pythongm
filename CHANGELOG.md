@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-08
+
 ### Added
 - **PyGameMaker tells you when a new version is out.** A downloaded (released) build checks once a
   day and shows a slim bar at the top of the window, *PyGameMaker X is available*, with What's new,
