@@ -56,6 +56,22 @@ From the repo root:
   handful of files a change actually touches. Split batches only for an
   offline / pre-push gate when the desktop is closed. On a machine with
   comfortable RAM, ignore all of this and run the suite normally.
+- **CI's Integration job is the only CI job that runs the whole suite** (the Unit /
+  Widget / Windows jobs run ~650 tests between them). **From 2026-11-22 to 2026-12-08
+  it segfaulted part-way in almost every run and still showed green** -- the workflow
+  treated any exit 139 as "a Qt cleanup crash" -- so ~70% of the suite never ran in CI
+  for two weeks and five stale tests went unnoticed. Since `3ff319fd`
+  (2026-12-08) it runs the suite in **4 pytest processes**, accepts 139 only after a
+  clean final summary, and sets `PYGM_PYTEST_HARD_EXIT=1` (`tests/conftest.py`: exit
+  right after the summary, skipping a QtWebEngine teardown that otherwise hung 41 min);
+  ~15 min, ~10,800 tests. When you rely on CI as the gate, **check that all 4 chunks
+  printed a summary**, not just that the run is green. Landmines found on the way:
+  in one long process the widgets tests leave behind can make `app.allWidgets()` hand
+  PySide a freed widget and segfault (any test that switches language) -- so dispose a
+  test's widgets for real (`conftest.dispose_qt_widget`, not a bare `deleteLater()`);
+  never `emit()` an app-wide signal like `aboutToQuit` in a test (it runs every slot
+  earlier tests connected); a timer that outlives its window needs a context object
+  (`QTimer.singleShot(ms, widget, fn)`).
 - **`test_raycast_view.py` smoke tests are timing/perf-sensitive** — they run a
   real `GameRunner` loop against a frame budget and can spuriously fail on a
   loaded or slow machine (e.g. one already thrashing swap). Re-run any such
