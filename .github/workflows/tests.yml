@@ -105,11 +105,19 @@ jobs:
           # can't interrupt those.
           cd tests && xvfb-run -a --server-args="-screen 0 1920x1080x24" \
             pytest test_widgets.py -v -m widget --tb=short -o qt_api=pyside6 \
-            --timeout=60 --timeout-method=thread || exit_code=$?
-          # Exit code 139 is SIGSEGV - ignore it as it's a Qt cleanup issue, not a test failure
+            --timeout=60 --timeout-method=thread 2>&1 | tee ../pytest-widget.log || exit_code=$?
+          # Exit 139 is SIGSEGV. A Qt WebEngine crash during interpreter teardown, AFTER every test
+          # ran, is harmless; a crash in the middle is not: it silently skipped every later test
+          # (the Integration job stopped at 26% from 2026-11-22 to 2026-12-08 and still showed green).
+          # So 139 counts as success only if pytest printed a clean final summary.
           if [ "${exit_code:-0}" -eq 139 ]; then
-            echo "Note: Qt WebEngine segfault during cleanup (exit 139) - ignoring"
-            exit 0
+            if grep -E '^=+ [0-9]+ passed[^=]* in [0-9.]+s' ../pytest-widget.log | grep -qvE 'failed|error'; then
+              echo "Note: Qt WebEngine segfault during cleanup, after a clean run (exit 139) - ignoring"
+              exit 0
+            fi
+            echo "::error::pytest crashed (exit 139) before finishing: the tests after the crash did not run"
+            tail -40 ../pytest-widget.log
+            exit 139
           fi
           exit ${exit_code:-0}
         env:
@@ -133,7 +141,10 @@ jobs:
     name: Integration Tests
     runs-on: ubuntu-latest
     needs: [unit-tests]  # Only run after unit tests pass
-    timeout-minutes: 20
+    # The whole suite (~9,400 tests) no longer fits in 20 minutes; it stopped at 52% (2026-12-08).
+    # Coverage is no longer measured here: it slowed the run a lot and its upload failed on every
+    # run anyway (no Codecov token).
+    timeout-minutes: 60
 
     steps:
       - name: Checkout code
@@ -156,18 +167,44 @@ jobs:
           pip install -r requirements.txt
           pip install pytest pytest-qt pytest-cov pytest-timeout pytest-xdist pytest-mock pytest-asyncio
 
-      - name: Run all tests with coverage
+      - name: Run all tests
         run: |
           # See widget-tests job for the --timeout / --no-sandbox rationale.
-          cd tests && xvfb-run -a --server-args="-screen 0 1920x1080x24" \
-            pytest . -v --tb=short --cov=.. --cov-report=xml --cov-report=term-missing \
-            -o qt_api=pyside6 --timeout=60 --timeout-method=thread || exit_code=$?
-          # Exit code 139 is SIGSEGV - ignore it as it's a Qt cleanup issue, not a test failure
-          if [ "${exit_code:-0}" -eq 139 ]; then
-            echo "Note: Qt WebEngine segfault during cleanup (exit 139) - ignoring"
-            exit 0
-          fi
-          exit ${exit_code:-0}
+          # The suite runs in 4 pytest processes (a quarter of the files each): in one long process
+          # the widgets every test leaves behind build up until Qt's widget list holds a freed one,
+          # and the next language switch (app.allWidgets()) segfaults -- non-deterministically,
+          # anywhere from 1% to 26% in (2026-12-08). Every chunk runs even if one fails.
+          # Exit 139 (SIGSEGV) counts as success only if that chunk's pytest printed a clean final
+          # summary: a crash in the MIDDLE skips every later test, and was reported green from
+          # 2026-11-22 to 2026-12-08.
+          cd tests
+          mapfile -t files < <(ls test_*.py | sort)
+          chunk=$(( (${#files[@]} + 3) / 4 ))
+          status=0
+          for i in 0 1 2 3; do
+            part=("${files[@]:$((i * chunk)):$chunk}")
+            [ ${#part[@]} -eq 0 ] && continue
+            log="../pytest-integration-$i.log"
+            echo "::group::chunk $((i + 1))/4: ${part[0]} .. ${part[-1]}"
+            code=0
+            xvfb-run -a --server-args="-screen 0 1920x1080x24" \
+              pytest "${part[@]}" -v --tb=short \
+              -o qt_api=pyside6 --timeout=60 --timeout-method=thread 2>&1 | tee "$log" || code=$?
+            echo "::endgroup::"
+            if [ "$code" -eq 139 ]; then
+              if grep -E '^=+ [0-9]+ passed[^=]* in [0-9.]+s' "$log" | grep -qvE 'failed|error'; then
+                echo "Note: chunk $((i + 1)): segfault during cleanup, after a clean run (exit 139) - ignoring"
+                code=0
+              else
+                echo "::error::chunk $((i + 1)): pytest crashed (exit 139) before finishing; the tests after the crash did not run"
+                tail -40 "$log"
+              fi
+            elif [ "$code" -ne 0 ]; then
+              echo "::error::chunk $((i + 1)): pytest exited with $code"
+            fi
+            [ "$code" -ne 0 ] && status=$code
+          done
+          exit $status
         env:
           # See widget-tests job for the rationale on this env mix:
           # 'offscreen' keeps QApplication from SIGABRTing under CI's
@@ -178,12 +215,6 @@ jobs:
           QTWEBENGINE_DISABLE_SANDBOX: '1'
           QTWEBENGINE_CHROMIUM_FLAGS: '--no-sandbox --disable-gpu --disable-dev-shm-usage'
 
-      - name: Upload coverage reports
-        uses: codecov/codecov-action@v4
-        with:
-          files: ./coverage.xml
-          fail_ci_if_error: false
-        continue-on-error: true
 
   # ============================================================================
   # Windows Tests (Optional)
