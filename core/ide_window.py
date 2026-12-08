@@ -802,7 +802,10 @@ class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin
     def update_status(self, message):
         self.status_label.setText(message)
 
-        QTimer.singleShot(3000, lambda: self.status_label.setText(self.tr("Ready")))
+        # The label is the timer's context: if the window is destroyed within the 3 s, Qt drops
+        # the timer instead of calling the lambda on a deleted label (RuntimeError).
+        QTimer.singleShot(3000, self.status_label,
+                          lambda: self.status_label.setText(self.tr("Ready")))
 
     def refresh_open_object_editors(self):
         """Refresh sprite lists in all open object editors (tabbed + floated)."""
