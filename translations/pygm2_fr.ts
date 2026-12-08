@@ -11759,4 +11759,100 @@ Voulez-vous quand même enregistrer ?</translation>
         <translation>Installer</translation>
     </message>
 </context>
+<context>
+    <name>SaveProjectAsDialog</name>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Project Name:</source>
+        <translation>Nom du projet :</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Location:</source>
+        <translation>Emplacement :</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Browse...</source>
+        <translation>Parcourir...</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Choose Project Location</source>
+        <translation>Choisir l'emplacement du projet</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Invalid Input</source>
+        <translation>Entrée invalide</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Please enter a project name.</source>
+        <translation>Veuillez entrer un nom de projet.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Please choose a project location.</source>
+        <translation>Veuillez choisir un emplacement pour le projet.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Save Project As</source>
+        <translation>Enregistrer le projet sous</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Replace Project?</source>
+        <translation>Remplacer le projet ?</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>A project already exists in:
+{0}
+
+Replace it with this project?</source>
+        <translation>Un projet existe déjà dans :
+{0}
+
+Le remplacer par ce projet ?</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>The project will be saved in:
+{0}</source>
+        <translation>Le projet sera enregistré dans :
+{0}</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Invalid Location</source>
+        <translation>Emplacement non valide</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>A project cannot be saved inside its own folder.
+
+Choose another location.</source>
+        <translation>Un projet ne peut pas être enregistré dans son propre dossier.
+
+Choisissez un autre emplacement.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Folder Already Exists</source>
+        <translation>Le dossier existe déjà</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>This folder already exists and is not a project:
+{0}
+
+Choose another name.</source>
+        <translation>Ce dossier existe déjà et n'est pas un projet :
+{0}
+
+Choisissez un autre nom.</translation>
+    </message>
+</context>
 </TS>

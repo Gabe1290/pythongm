@@ -1994,4 +1994,100 @@ Do you want to save anyway?</source>
 {0}</translation>
     </message>
 </context>
+<context>
+    <name>SaveProjectAsDialog</name>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Project Name:</source>
+        <translation>Ime projekta:</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Location:</source>
+        <translation>Mesto:</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Browse...</source>
+        <translation>Prebrskaj...</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Choose Project Location</source>
+        <translation>Izberite mesto projekta</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Invalid Input</source>
+        <translation>Neveljaven vnos</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Please enter a project name.</source>
+        <translation>Vnesite ime projekta.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Please choose a project location.</source>
+        <translation>Izberite mesto za projekt.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Save Project As</source>
+        <translation>Shrani projekt kot</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Replace Project?</source>
+        <translation>Zamenjam projekt?</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>A project already exists in:
+{0}
+
+Replace it with this project?</source>
+        <translation>Projekt že obstaja v:
+{0}
+
+Ga zamenjam s tem projektom?</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>The project will be saved in:
+{0}</source>
+        <translation>Projekt bo shranjen v:
+{0}</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Invalid Location</source>
+        <translation>Neveljavno mesto</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>A project cannot be saved inside its own folder.
+
+Choose another location.</source>
+        <translation>Projekta ni mogoče shraniti v njegovo lastno mapo.
+
+Izberite drugo mesto.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Folder Already Exists</source>
+        <translation>Mapa že obstaja</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>This folder already exists and is not a project:
+{0}
+
+Choose another name.</source>
+        <translation>Ta mapa že obstaja in ni projekt:
+{0}
+
+Izberite drugo ime.</translation>
+    </message>
+</context>
 </TS>

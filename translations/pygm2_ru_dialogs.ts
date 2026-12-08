@@ -1994,4 +1994,100 @@ Do you want to save anyway?</source>
 {0}</translation>
     </message>
 </context>
+<context>
+    <name>SaveProjectAsDialog</name>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Project Name:</source>
+        <translation>Имя проекта:</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Location:</source>
+        <translation>Расположение:</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Browse...</source>
+        <translation>Обзор...</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Choose Project Location</source>
+        <translation>Выберите расположение проекта</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Invalid Input</source>
+        <translation>Недопустимый ввод</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Please enter a project name.</source>
+        <translation>Введите имя проекта.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Please choose a project location.</source>
+        <translation>Выберите расположение для проекта.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Save Project As</source>
+        <translation>Сохранить проект как</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Replace Project?</source>
+        <translation>Заменить проект?</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>A project already exists in:
+{0}
+
+Replace it with this project?</source>
+        <translation>Проект уже существует в:
+{0}
+
+Заменить его этим проектом?</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>The project will be saved in:
+{0}</source>
+        <translation>Проект будет сохранён в:
+{0}</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Invalid Location</source>
+        <translation>Недопустимое расположение</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>A project cannot be saved inside its own folder.
+
+Choose another location.</source>
+        <translation>Проект нельзя сохранить внутри его собственной папки.
+
+Выберите другое расположение.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Folder Already Exists</source>
+        <translation>Папка уже существует</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>This folder already exists and is not a project:
+{0}
+
+Choose another name.</source>
+        <translation>Эта папка уже существует и не является проектом:
+{0}
+
+Выберите другое имя.</translation>
+    </message>
+</context>
 </TS>

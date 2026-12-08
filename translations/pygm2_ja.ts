@@ -10061,4 +10061,100 @@ Check the internet connection and try again later.</source>
         <translation>インストール</translation>
     </message>
 </context>
+<context>
+    <name>SaveProjectAsDialog</name>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Project Name:</source>
+        <translation>プロジェクト名：</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Location:</source>
+        <translation>場所：</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Browse...</source>
+        <translation>参照...</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Choose Project Location</source>
+        <translation>プロジェクトの保存場所を選択</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Invalid Input</source>
+        <translation>無効な入力</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Please enter a project name.</source>
+        <translation>プロジェクト名を入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Please choose a project location.</source>
+        <translation>プロジェクトの保存場所を選択してください。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Save Project As</source>
+        <translation>プロジェクトに名前を付けて保存</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Replace Project?</source>
+        <translation>プロジェクトを置き換えますか？</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>A project already exists in:
+{0}
+
+Replace it with this project?</source>
+        <translation>次の場所には既にプロジェクトがあります:
+{0}
+
+このプロジェクトで置き換えますか？</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>The project will be saved in:
+{0}</source>
+        <translation>プロジェクトの保存先:
+{0}</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Invalid Location</source>
+        <translation>無効な場所</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>A project cannot be saved inside its own folder.
+
+Choose another location.</source>
+        <translation>プロジェクトをそれ自身のフォルダー内に保存することはできません。
+
+別の場所を選択してください。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>Folder Already Exists</source>
+        <translation>フォルダーは既に存在します</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/project_dialogs.py" line="0"/>
+        <source>This folder already exists and is not a project:
+{0}
+
+Choose another name.</source>
+        <translation>このフォルダーは既に存在し、プロジェクトではありません:
+{0}
+
+別の名前を選択してください。</translation>
+    </message>
+</context>
 </TS>

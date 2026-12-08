@@ -17,6 +17,8 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QFormLayout,
                                QDialogButtonBox, QGroupBox, QCheckBox,
                                QComboBox, QSpinBox, QMessageBox, QLabel)
 
+from PySide6.QtCore import Qt
+
 from utils import documents_dir
 
 
@@ -140,6 +142,141 @@ class NewProjectDialog(QDialog):
 
     def get_project_info(self):
         return self.project_data
+
+
+class SaveProjectAsDialog(QDialog):
+    """Save Project As: a new project name and the folder to put it in.
+
+    The project is saved in a new folder named after the project, inside the
+    chosen location (``plan_save_as``); the dialog shows that folder as the
+    student types. It replaced a bare folder picker that had no name field,
+    so "saving under a new name" meant knowing to create and pick a folder
+    first (2026-12-08).
+
+    Everything is checked here, before the dialog closes, so a clash only
+    means changing the name: an existing project is replaced only after
+    confirming, a non-project folder of that name is never written into.
+    """
+
+    def __init__(self, parent=None, project_name="", location="",
+                 current_path=None):
+        super().__init__(parent)
+        self._current_path = Path(current_path) if current_path else None
+        self._target = None
+        self._status = None
+
+        self.setWindowTitle(self.tr("Save Project As"))
+        self.setModal(True)
+        self.setMinimumWidth(520)
+
+        layout = QVBoxLayout(self)
+        form = QFormLayout()
+
+        self.name_edit = QLineEdit(project_name)
+        form.addRow(self.tr("Project Name:"), self.name_edit)
+
+        path_row = QHBoxLayout()
+        self.location_edit = QLineEdit(str(location))
+        self.browse_button = QPushButton(self.tr("Browse..."))
+        self.browse_button.clicked.connect(self.browse_location)
+        path_row.addWidget(self.location_edit)
+        path_row.addWidget(self.browse_button)
+        form.addRow(self.tr("Location:"), path_row)
+        layout.addLayout(form)
+
+        self.target_label = QLabel()
+        self.target_label.setWordWrap(True)
+        self.target_label.setTextInteractionFlags(
+            self.target_label.textInteractionFlags()
+            | Qt.TextInteractionFlag.TextSelectableByMouse)
+        layout.addWidget(self.target_label)
+
+        self.button_box = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Save
+            | QDialogButtonBox.StandardButton.Cancel)
+        self.button_box.accepted.connect(self.accept_save)
+        self.button_box.rejected.connect(self.reject)
+        layout.addWidget(self.button_box)
+
+        self.name_edit.textChanged.connect(self._update_target_label)
+        self.location_edit.textChanged.connect(self._update_target_label)
+        self._update_target_label()
+        self.name_edit.selectAll()
+        self.name_edit.setFocus()
+
+    def _name(self):
+        return self.name_edit.text().strip()
+
+    def _location(self):
+        return self.location_edit.text().strip()
+
+    def _update_target_label(self):
+        from core.project_manager import _project_folder_name
+        name, location = self._name(), self._location()
+        if name and location:
+            folder = Path(location) / _project_folder_name(name)
+            self.target_label.setText(
+                self.tr("The project will be saved in:\n{0}").format(folder))
+        else:
+            self.target_label.setText("")
+        self.button_box.button(QDialogButtonBox.StandardButton.Save).setEnabled(
+            bool(name and location))
+
+    def browse_location(self):
+        start = self._location() or str(documents_dir())
+        folder = QFileDialog.getExistingDirectory(
+            self, self.tr("Choose Project Location"), start)
+        if folder:
+            self.location_edit.setText(folder)
+
+    def accept_save(self):
+        from core.project_manager import (
+            plan_save_as, SAVE_AS_INSIDE, SAVE_AS_OCCUPIED, SAVE_AS_REPLACE)
+
+        name, location = self._name(), self._location()
+        if not name:
+            QMessageBox.warning(self, self.tr("Invalid Input"),
+                                self.tr("Please enter a project name."))
+            return
+        if not location:
+            QMessageBox.warning(self, self.tr("Invalid Input"),
+                                self.tr("Please choose a project location."))
+            return
+
+        target, status = plan_save_as(Path(location), name, self._current_path)
+        if status == SAVE_AS_INSIDE:
+            QMessageBox.warning(
+                self, self.tr("Invalid Location"),
+                self.tr("A project cannot be saved inside its own folder.\n\n"
+                        "Choose another location."))
+            return
+        if status == SAVE_AS_OCCUPIED:
+            QMessageBox.warning(
+                self, self.tr("Folder Already Exists"),
+                self.tr("This folder already exists and is not a project:\n{0}\n\n"
+                        "Choose another name.").format(target))
+            self.name_edit.setFocus()
+            self.name_edit.selectAll()
+            return
+        if status == SAVE_AS_REPLACE:
+            reply = QMessageBox.question(
+                self, self.tr("Replace Project?"),
+                self.tr("A project already exists in:\n{0}\n\n"
+                        "Replace it with this project?").format(target),
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+            if reply != QMessageBox.Yes:
+                return
+
+        self._target, self._status = target, status
+        self.accept()
+
+    def project_name(self):
+        """The name the project is saved under."""
+        return self._name()
+
+    def target(self):
+        """``(folder, status)`` decided when Save was pressed."""
+        return self._target, self._status
 
 
 class ProjectSettingsDialog(QDialog):

@@ -23,8 +23,10 @@ from pathlib import Path
 from PySide6.QtWidgets import QMessageBox, QFileDialog
 
 from runtime.game_runner import GameRunner
+from utils import documents_dir
 from utils.config import Config
-from dialogs.project_dialogs import NewProjectDialog, ProjectSettingsDialog
+from dialogs.project_dialogs import (NewProjectDialog, ProjectSettingsDialog,
+                                     SaveProjectAsDialog)
 from core.logger import get_logger
 
 logger = get_logger(__name__)
@@ -274,7 +276,11 @@ class ProjectActionsMixin:
                 return self.save_project_as()
 
     def save_project_as(self):
-            """Save the current project to a new location
+            """Save the current project under a (new) name, in its own folder.
+
+            The dialog asks for the project name and a location; the project
+            is copied into ``<location>/<name>/`` (created if needed), renamed,
+            and the IDE then works on that copy.
 
             Returns:
                 bool: True if save was successful, False otherwise
@@ -282,38 +288,48 @@ class ProjectActionsMixin:
             if not self.current_project_data:
                 return False
 
-            directory = QFileDialog.getExistingDirectory(
-                self, self.tr("Save Project As"),
-                Config.get("last_project_directory", str(Path.home()))
-            )
-
-            if directory:
-                # Picking a non-empty folder (typically the USB stick itself)
-                # saves into a project-named subfolder instead of spreading
-                # the files over it; replacing an existing project asks first.
-                from core.project_manager import resolve_save_as_target
-                project_name = (self.current_project_data.get('name')
-                                or (self.current_project_path.name
-                                    if self.current_project_path else "project"))
-                project_path, replaces = resolve_save_as_target(
-                    Path(directory), project_name, self.current_project_path)
-                if replaces:
-                    reply = QMessageBox.question(
-                        self, self.tr("Replace Project?"),
-                        self.tr("A project already exists in:\n{0}\n\n"
-                                "Replace it with this project?").format(project_path),
-                        QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
-                    if reply != QMessageBox.Yes:
-                        return False
-                if self.project_manager.save_project_as(project_path):
-                    self.update_status(self.tr("Project saved"))
-                    return True
-                else:
-                    QMessageBox.warning(self, self.tr("Error"), self.tr("Failed to save project"))
-                    return False
+            from core.project_manager import SAVE_AS_SAME
+            current_path = self.current_project_path
+            old_name = (self.current_project_data.get('name')
+                        or (current_path.name if current_path else "project"))
+            if current_path and Path(current_path).parent.is_dir():
+                location = Path(current_path).parent
             else:
-                # User cancelled the dialog
+                location = Path(Config.get(
+                    "last_project_directory",
+                    str(documents_dir() / "PyGameMaker Projects")))
+
+            dialog = SaveProjectAsDialog(self, old_name, location, current_path)
+            if not dialog.exec():
                 return False
+            new_name = dialog.project_name()
+            project_path, status = dialog.target()
+
+            # Editors hold changes not yet in the project data (as Save does).
+            flush = getattr(self, '_flush_open_editors', None)
+            if callable(flush):
+                flush()
+
+            pm_data = getattr(self.project_manager, 'current_project_data', None)
+            datas = [d for d in (self.current_project_data, pm_data)
+                     if isinstance(d, dict)]
+            for d in datas:
+                d['name'] = new_name
+
+            if status == SAVE_AS_SAME:
+                saved = self.project_manager.save_project()
+            else:
+                saved = self.project_manager.save_project_as(project_path)
+
+            if saved:
+                Config.set("last_project_directory", str(Path(project_path).parent))
+                self.update_status(self.tr("Project saved"))
+                self.update_window_title()
+                return True
+            for d in datas:
+                d['name'] = old_name
+            QMessageBox.warning(self, self.tr("Error"), self.tr("Failed to save project"))
+            return False
 
     def project_settings(self):
         if not self.current_project_data:

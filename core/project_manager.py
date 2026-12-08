@@ -108,36 +108,46 @@ def _has_entries(folder: Path) -> bool:
         return False
 
 
-def resolve_save_as_target(chosen: Path, project_name: str,
-                           current_path: Optional[Path] = None) -> tuple:
-    """Decide which folder "Save Project As" writes into.
+# What Save As will do with a (location, name) pair -- see plan_save_as.
+SAVE_AS_NEW = "new"            # create <location>/<name>/ (or fill an empty one)
+SAVE_AS_SAME = "same"          # that is the current project's own folder
+SAVE_AS_REPLACE = "replace"    # a project is already there: confirm first
+SAVE_AS_OCCUPIED = "occupied"  # something that is not a project is there
+SAVE_AS_INSIDE = "inside"      # inside the current project's folder
 
-    Returns ``(target, replaces_existing)``. The folder picker only lets the
-    user choose a folder, and Save As used to write the project's files
-    straight into it. Students choosing the USB stick itself therefore spread
-    the project over the stick's root, where a second project overwrote the
-    first one's project.json and sprites/ (classroom report, 2026-10-07).
 
-    * the current project folder, or an empty folder: save right there;
-    * a folder that already holds a project (has project.json): that project
-      is replaced -- the caller must confirm;
-    * any other non-empty folder: save into ``<chosen>/<project name>/``,
-      which needs confirming only if it already exists and isn't empty.
+def plan_save_as(location: Path, project_name: str,
+                 current_path: Optional[Path] = None) -> tuple:
+    """Decide where "Save Project As" writes and whether it may.
+
+    The project is always saved in its own folder, named after the project:
+    ``<location>/<project name>/`` (FAT-safe, since the location is often a
+    USB stick). Returns ``(target, status)``, status one of the SAVE_AS_*
+    values:
+
+    * NEW -- the folder doesn't exist or is empty: save there;
+    * SAME -- it is the current project's folder: save in place;
+    * REPLACE -- it holds a project (project.json): ask before replacing;
+    * OCCUPIED -- it is a file, or a non-empty folder that is not a project:
+      refuse (choose another name), never mix a project into it;
+    * INSIDE -- it lies inside the current project's folder: refuse (the
+      copy would copy itself).
     """
-    chosen = Path(chosen)
-    current = Path(current_path).resolve() if current_path else None
-
-    if current is not None and chosen.resolve() == current:
-        return chosen, False
-    if not chosen.exists() or not _has_entries(chosen):
-        return chosen, False
-    if (chosen / ProjectManager.PROJECT_FILE).exists():
-        return chosen, True
-
-    target = chosen / _project_folder_name(project_name)
-    if current is not None and target.resolve() == current:
-        return target, False
-    return target, target.exists() and _has_entries(target)
+    target = Path(location) / _project_folder_name(project_name)
+    if current_path:
+        current = Path(current_path).resolve()
+        resolved = target.resolve()
+        if resolved == current:
+            return target, SAVE_AS_SAME
+        if current in resolved.parents:
+            return target, SAVE_AS_INSIDE
+    if target.exists() and not target.is_dir():
+        return target, SAVE_AS_OCCUPIED
+    if not target.exists() or not _has_entries(target):
+        return target, SAVE_AS_NEW
+    if (target / ProjectManager.PROJECT_FILE).exists():
+        return target, SAVE_AS_REPLACE
+    return target, SAVE_AS_OCCUPIED
 
 
 def find_projects_in_folder(folder: Path) -> List[Path]:
