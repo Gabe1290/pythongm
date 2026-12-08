@@ -102,7 +102,8 @@ def ide(monkeypatch):
         window._quits = quits
         yield window
         window._update_restart_target = None
-        window.close()
+        from conftest import dispose_qt_widget
+        dispose_qt_widget(window)
 
 
 class _Guard:
@@ -145,11 +146,36 @@ def test_lock_is_released_before_the_new_build_starts(ide, tmp_path, monkeypatch
     monkeypatch.setattr(app, "_single_instance_guard", _Guard(log), raising=False)
     monkeypatch.setattr(swap, "relaunch", lambda target, **k: log.append(f"start {target.name}"))
     ide._update_restart_target = tmp_path / "PyGameMaker"
-    app.aboutToQuit.emit()                                   # the real connection
+    # Call the aboutToQuit slot itself: emitting the app-wide signal also ran every slot that
+    # an IDE built by an EARLIER test had connected, and segfaulted the whole run at 94%
+    # (2026-12-08). The wiring is checked by test_relaunch_is_wired_to_about_to_quit.
+    ide._update_relaunch_if_requested()
     assert log == ["lock released", "start PyGameMaker"]
     assert ide._update_restart_target is None
-    app.aboutToQuit.emit()                                   # once only
+    ide._update_relaunch_if_requested()                      # once only
     assert log == ["lock released", "start PyGameMaker"]
+
+
+def test_relaunch_is_wired_to_about_to_quit(monkeypatch):
+    """The IDE connects the relaunch to aboutToQuit (checked on a stand-in app, so no
+    other test's leftover windows are involved)."""
+    from types import SimpleNamespace
+    from PySide6.QtWidgets import QApplication
+    import core.ide._updates as updates_mixin
+    from conftest import dispose_qt_widget
+
+    QApplication.instance() or QApplication([])
+    connected = []
+    stand_in = SimpleNamespace(aboutToQuit=SimpleNamespace(connect=connected.append))
+    monkeypatch.setattr(updates_mixin, "QApplication",
+                        SimpleNamespace(instance=lambda: stand_in, quit=lambda: None))
+    with patch.object(Config, "save", return_value=True):
+        from core.ide_window import PyGameMakerIDE
+        window = PyGameMakerIDE()
+    try:
+        assert "_update_relaunch_if_requested" in [getattr(s, "__name__", "") for s in connected]
+    finally:
+        dispose_qt_widget(window)
 
 
 def test_no_restart_requested_starts_nothing(ide, monkeypatch):

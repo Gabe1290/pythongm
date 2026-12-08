@@ -301,8 +301,11 @@ def test_desktop_and_kivy_horizontal_face_texel_grid_matches():
     desktop_calls = desktop_tex.calls
     assert len(desktop_calls) == 10   # span/res
 
-    with _stub_kivy_env(_export_block_world_1()):
-        cls = _scene_class(_export_block_world_1())
+    # Export BEFORE entering the stub: inside it, sys.path starts with the exported game, whose
+    # utils.py would shadow the IDE's utils package (plugin_loader imports utils.build_profile).
+    game = _export_block_world_1()
+    with _stub_kivy_env(game):
+        cls = _scene_class(game)
         scene = _blank_scene(cls, disp_h=240)
 
         class _FakeKivyTex:

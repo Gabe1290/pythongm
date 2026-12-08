@@ -56,9 +56,13 @@ def _qapp():
 def ide(_qapp):
     from core.ide_window import PyGameMakerIDE
     w = PyGameMakerIDE()
-    w.current_project_path = tempfile.mkdtemp()
+    w.current_project_path = Path(tempfile.mkdtemp())
     yield w
-    w.deleteLater()
+    # Really delete it: a bare deleteLater() left a live IDE (with a str project path) in
+    # app.allWidgets(), and a later test's set_language() segfaulted the whole run on it --
+    # in CI that cut the Integration job short at 26% for two weeks (2026-12-08).
+    from conftest import dispose_qt_widget
+    dispose_qt_widget(w)
 
 
 # ---------------------------------------------------------------------------

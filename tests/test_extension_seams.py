@@ -125,7 +125,8 @@ def test_game_runner_render_offers_every_instance_to_overlays(clean_overlays):
         render=lambda s: order.append("room"),
     )
     fake = SimpleNamespace(screen=screen, current_room=room,
-                           update_caption=lambda: None)
+                           update_caption=lambda: None,
+                           _draw_runtime_notice=lambda: None)
 
     got = []
     clean_overlays.register_instance_overlay(

@@ -108,6 +108,10 @@ def runtime_actions() -> set:
     os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
     from runtime.action_executor import ActionExecutor
     executor = ActionExecutor()
+    # Audio actions (play_music...) are plugin-owned (plugins/audio_actions.py): load the
+    # plugins as the IDE does, or a sample using Play Music looks unsupported.
+    from events.plugin_loader import load_all_plugins
+    load_all_plugins(executor)
     names = set(executor.action_handlers.keys())
     names |= set(getattr(executor, "ACTION_ALIASES", {}).keys())
     return names
