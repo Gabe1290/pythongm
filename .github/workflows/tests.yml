@@ -129,6 +129,9 @@ jobs:
           # commit and broke QApplication setup for every widget test.
           QT_QPA_PLATFORM: offscreen
           SDL_AUDIODRIVER: dummy
+          # tests/conftest.py: end the process right after pytest's summary, skipping the
+          # QtWebEngine teardown that can segfault or hang forever.
+          PYGM_PYTEST_HARD_EXIT: '1'
           # Chromium's sandbox doesn't work in unprivileged CI containers;
           # without these flags QtWebEngineProcess hangs at init.
           QTWEBENGINE_DISABLE_SANDBOX: '1'
@@ -187,16 +190,19 @@ jobs:
             log="../pytest-integration-$i.log"
             echo "::group::chunk $((i + 1))/4: ${part[0]} .. ${part[-1]}"
             code=0
-            xvfb-run -a --server-args="-screen 0 1920x1080x24" \
+            # A hard limit per chunk too: a process that hangs AFTER its summary (QtWebEngine
+            # teardown) is killed instead of holding the job until its 60-minute timeout.
+            timeout -k 30 1500 xvfb-run -a --server-args="-screen 0 1920x1080x24" \
               pytest "${part[@]}" -v --tb=short \
               -o qt_api=pyside6 --timeout=60 --timeout-method=thread 2>&1 | tee "$log" || code=$?
             echo "::endgroup::"
-            if [ "$code" -eq 139 ]; then
+            # 139 = segfault, 124/137 = killed by the chunk's time limit.
+            if [ "$code" -eq 139 ] || [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
               if grep -E '^=+ [0-9]+ passed[^=]* in [0-9.]+s' "$log" | grep -qvE 'failed|error'; then
-                echo "Note: chunk $((i + 1)): segfault during cleanup, after a clean run (exit 139) - ignoring"
+                echo "Note: chunk $((i + 1)): crashed or hung during cleanup, after a clean run (exit $code) - ignoring"
                 code=0
               else
-                echo "::error::chunk $((i + 1)): pytest crashed (exit 139) before finishing; the tests after the crash did not run"
+                echo "::error::chunk $((i + 1)): pytest crashed or hung (exit $code) before finishing; the tests after that did not run"
                 tail -40 "$log"
               fi
             elif [ "$code" -ne 0 ]; then
@@ -212,6 +218,9 @@ jobs:
           # Chromium subprocess a real display.
           QT_QPA_PLATFORM: offscreen
           SDL_AUDIODRIVER: dummy
+          # tests/conftest.py: end the process right after pytest's summary, skipping the
+          # QtWebEngine teardown that can segfault or hang forever.
+          PYGM_PYTEST_HARD_EXIT: '1'
           QTWEBENGINE_DISABLE_SANDBOX: '1'
           QTWEBENGINE_CHROMIUM_FLAGS: '--no-sandbox --disable-gpu --disable-dev-shm-usage'
 

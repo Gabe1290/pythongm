@@ -772,3 +772,30 @@ def pytest_configure(config):
     config.addinivalue_line(
         "markers", "integration: mark test as integration test"
     )
+
+
+# ============================================================================
+# Hard exit after the run (CI only: PYGM_PYTEST_HARD_EXIT=1)
+# ============================================================================
+# After the summary is printed, interpreter shutdown tears down QtWebEngine,
+# and that can segfault (exit 139) or hang for good ("Release of profile
+# requested but WebEnginePage still not deleted"): on 2026-12-08 the CI
+# Integration job's last chunk printed "3249 passed" and then sat for 41
+# minutes until the job timed out. With the variable set, the process ends
+# right after pytest is done, with pytest's own exit status, skipping that
+# teardown. Off by default so local runs behave as usual.
+
+_PYGM_EXIT_STATUS = None
+
+
+def pytest_sessionfinish(session, exitstatus):
+    global _PYGM_EXIT_STATUS
+    _PYGM_EXIT_STATUS = int(exitstatus)
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_unconfigure(config):
+    if os.environ.get("PYGM_PYTEST_HARD_EXIT") == "1" and _PYGM_EXIT_STATUS is not None:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(_PYGM_EXIT_STATUS)
