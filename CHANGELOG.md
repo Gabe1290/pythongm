@@ -45,6 +45,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with the arrows around it, instead of an arrow squeezed in front of every box.
 
 ### Fixed
+- **Save Project As asks for a new name.** It used to open a bare folder picker with no name
+  field: saving under a new name meant creating and picking a folder first, and picking a
+  non-empty folder saved the copy under the *old* name. It now asks for the project name and a
+  location (the folder holding the current project), shows the folder it will create, and saves
+  the project, renamed, in `<location>/<name>/`. A folder of that name that isn't a project is
+  never written into (choose another name); an existing project is replaced only after
+  confirming.
+- **File and folder pickers: "Look in" and "Files of type" are translated.** They stayed in
+  English in every language except German.
 - **Losing the last life now always restarts the game.** When one object asked for both
   *Restart Room* and *Restart Game* in the same step (maze_3's R key on the last life: No More Lives
   restarts the game, then the key restarts the room), the room restart won and the game went on in
