@@ -496,23 +496,39 @@ game genre, each adding the events/actions the previous didn't need:
 
 ## 8. 2.5D raycast extension (`raycast_1`–`5`)
 
+> **Browser pass, 2026-12-09 (Windows 11, HTML5 exports of `raycast_2`, `_3`, `_4` played by the owner).**
+> The first real-browser look at these samples found five bugs, all fixed and pinned by tests:
+> a key held while an `alert()` opened stayed pressed (the view walked forward for ever after the
+> "collect all the gems" message; engine fix, `7d6e12d5`); monsters in `raycast_2`–`5` stood still
+> because their collision box filled the cell and rubbed the thin walls (`38d09c4b`); `raycast_4`'s
+> locked gate sat on the only route to a key (`59dbf40f`); `raycast_2` room 0's exit did the same
+> (`43ceae6f`); the HTML5 minimap drew no key or monster dots (`b451dd43`). **Still to watch after
+> the fixes:** the monsters patrolling in a browser, the new `raycast_4` maze, `raycast_2` room 0's
+> relocated exit, and the minimap dots in the owner's own browser (the dots were checked in headless
+> Chromium only). `raycast_1` and `raycast_5`–`12` have not been played in a browser at all.
+
 - L [ ] M [ ] W [ ] **raycast_1** — first-person view draws: textured
   walls, floor cast, sky, billboard sprites (`obj_goal` is visible);
   moving from spawn stays inside the map (no "press Down, end up outside"
   regression).
 - L [ ] M [ ] W [ ] **raycast_2** — two rooms; gems + score; the
   patrolling billboard monster costs a life; the gem-gated exit; the
-  second crystal-cavern room has its own texture theme.
+  second crystal-cavern room has its own texture theme. Reaching the goal early shows the "collect
+  the gems" message, and **after closing it the view stays still** (HTML5 stuck-key regression,
+  2026-12-09: confirmed fixed by the owner in a browser); room 0's exit is in a dead end, so no gem
+  needs the goal to be walked into first; **every monster patrols** (none stands still).
 - L [ ] M [ ] W [ ] **raycast_3** — monsters cost **health** (−25) with
   the 45-step invulnerability window; medkits +40; `no_more_health` →
   −1 life + refill + restart; HUD = score top-left / lives top-right /
   health bar bottom-left; `M` shows the minimap with walls + the player
-  marker at the correct cell.
+  marker at the correct cell. **Every monster patrols** along its corridor (in a browser too).
 - L [ ] M [ ] W [ ] **raycast_4** — the DOOM status bar renders in the
   bottom band (shrunk viewport, horizon in the top band); the health-
   reactive face portrait; the **key** and the **gate** look different
-  (grey portcullis vs gold key); collected keys appear on the minimap;
-  walls block movement.
+  (grey portcullis vs gold key); the **minimap** (`M`) shows the three keys as gold dots and the four
+  monsters as red dots, in a browser as well (they were missing in HTML5 until 2026-12-09); **all
+  three keys can be collected without touching the gate first**; every monster patrols; walls block
+  movement.
 - L [ ] M [ ] W [ ] Minimap is north-up, shows walls + player only,
   whole-map scale; the `M` toggle works in every raycast sample.
 - L [ ] M [ ] W [ ] **raycast_5** (stairs) — walking straight ahead climbs
@@ -780,7 +796,11 @@ not yet on a real junior setup.
   (`python3 -m http.server`) — same result.
 - L [ ] M [ ] W [ ] Browser console shows **no JavaScript error**.
 - L [ ] M [ ] W [ ] Repeat for **maze_1** (no extension), **raycast_4**
-  (extension renderer + status bar) and **block_world_1**.
+  (extension renderer + status bar) and **block_world_1**. *(2026-12-09, Windows 11: `raycast_2`,
+  `_3` and `_4` exports were opened by double-click and played; see the browser pass note in §8.
+  `maze_1`, `block_world_1` and Firefox not done.)*
+- L [ ] M [ ] W [ ] After any browser `alert()`/`confirm()` (a Show Message, a Yes/No question, Game
+  Over), a key you were holding does **not** stay pressed: the game stops moving once you let go.
 - L [ ] M [ ] W [ ] **Firefox and a Chromium-based browser** both.
 - L [ ] M [ ] W [ ] Keyboard works, arrows included (page doesn't scroll
   instead of the player moving).

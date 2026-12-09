@@ -318,9 +318,13 @@ dozen now-deleted docs:
   harness covers logic, not the real GL layer).
 - HTML5 embedded-Pyodide real-browser verification (`loadPyodide()`
   end-to-end in an actual browser).
-- Raycast samples (`raycast_3`/`raycast_4`) and `plateforme_3`'s
-  depth-order fix, never watched actually rendering in a browser or on
-  Android.
+- Raycast samples and `plateforme_3`'s depth-order fix, never watched
+  rendering on Android. **Browser (2026-12-09, Windows):** `raycast_2`/`_3`/`_4`
+  were played in a browser; that found and fixed five bugs (stuck key after a
+  dialog, stationary monsters, two exits on the route to a pickup, no minimap
+  dots in HTML5) -- see the note at the top of QA §8 for what is still to
+  re-watch. `raycast_1` and `raycast_5`-`12` and `plateforme_3` not yet played
+  in a browser.
 - pt/ja/zh visual spot-check beyond the Preferences + New Project
   dialogs (main window, Room/Object Editor, Export dialog unchecked).
   One known Qt-framework-string gap already found (OK/Cancel button box
