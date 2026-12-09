@@ -47,12 +47,17 @@ def _reach(v, h, start, blocked):
 
 @pytest.mark.parametrize("sample,room,exit_obj,wanted", [
     ("raycast_4", "room0", "obj_goal", "obj_key"),
+    ("raycast_2", "room0", "obj_goal", "obj_gem"),
+    ("raycast_2", "room1", "obj_goal_final", "obj_gem"),
 ])
 def test_everything_the_exit_waits_for_is_reachable_without_entering_it(sample, room, exit_obj, wanted):
     v, h, things = _cells(sample, room)
     (exit_cell,) = [(c, r) for n, c, r in things if n == exit_obj]
-    reachable = _reach(v, h, (0, 0), {exit_cell})
+    start = [(c, r) for n, c, r in things if n == "obj_person"][0]
+    assert exit_cell in _reach(v, h, start, set()), f"{sample} {room}: the exit cell cannot be reached at all"
+    reachable = _reach(v, h, start, {exit_cell})
     missing = [(c, r) for n, c, r in things if n == wanted and (c, r) not in reachable]
     assert not missing, f"{sample}: {wanted} only reachable through the {exit_obj}: {missing}"
+    # the player's own cell: raycast_2's person sits at (40, 40) -> cell (1, 1); raycast_4's at (8, 8) -> (0, 0)
     monsters = [(c, r) for n, c, r in things if n == "obj_monster" and (c, r) not in reachable]
     assert not monsters, f"{sample}: monsters sealed behind the exit: {monsters}"

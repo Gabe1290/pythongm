@@ -1797,8 +1797,8 @@
       "scale_x": 1.0,
       "scale_y": 1.0,
       "visible": true,
-      "x": 416,
-      "y": 416
+      "x": 224,
+      "y": 96
     },
     {
       "object_name": "obj_gem",
