@@ -2180,7 +2180,7 @@ class GameObject {
             case 'if_question':
                 // Show a yes/no dialog and return result
                 const question = params.message || params.question || game.translate('yes_or_no');
-                return confirm(question);
+                return game.modalConfirm(question);
 
             case 'test_expression': {
                 // Evaluate a Python/GML boolean expression (runtime
@@ -2245,7 +2245,7 @@ class GameObject {
 
             case 'test_question':
                 // Yes/No dialog (runtime execute_test_question_action)
-                return confirm(params.question || params.message || game.translate('yes_or_no'));
+                return game.modalConfirm(params.question || params.message || game.translate('yes_or_no'));
 
             default:
                 if (_extConditions[actionType]) {
@@ -2922,7 +2922,7 @@ class GameObject {
                 // show_message, fired from create, snapped the player 16px
                 // down, deep enough to land it inside/through the ground).
                 const message = params.message || params.text || '';
-                if (message) alert(message);
+                if (message) game.modalAlert(message);
                 break;
 
             // GAMEMAKER 7.0: Score, Lives, Health actions
@@ -3043,11 +3043,11 @@ class GameObject {
             case 'end_game':
             case 'game_end':
                 game.running = false;
-                alert(game.translate('game_over'));
+                game.modalAlert(game.translate('game_over'));
                 break;
 
             case 'show_highscore':
-                alert(`${game.translate('high_score')}: ${game.score}`);
+                game.modalAlert(`${game.translate('high_score')}: ${game.score}`);
                 break;
 
             case 'comment':
@@ -5030,6 +5030,31 @@ class Game {
     // Get translated text for the current language
     translate(key) {
         return getTranslation(key, this.language);
+    }
+
+    // alert()/confirm() block the page, and the browser delivers the player's
+    // keyup to the dialog, not to the game -- so a key held when the dialog
+    // opened stays 'down' in this.keys for ever and its held-key event fires
+    // every frame after the dialog closes (a raycast view that keeps walking
+    // forward). Desktop's modal dialogs do the same clean-up silently
+    // (_release_held_key_silent): drop the held state WITHOUT firing release
+    // events.
+    releaseHeldKeys() {
+        for (const key in this.keys) {
+            this.keys[key] = false;
+        }
+        this.keysPressed = {};
+    }
+
+    modalAlert(message) {
+        alert(message);
+        this.releaseHeldKeys();
+    }
+
+    modalConfirm(message) {
+        const answer = confirm(message);
+        this.releaseHeldKeys();
+        return answer;
     }
 
     setupKeyboard() {

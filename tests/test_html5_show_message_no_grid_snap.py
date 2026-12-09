@@ -38,7 +38,7 @@ def test_show_message_no_longer_snaps_to_a_grid_or_stops_movement():
     assert "Math.round" not in body
     assert "this.hspeed = 0" not in body
     assert "this.vspeed = 0" not in body
-    assert "alert(message)" in body
+    assert "game.modalAlert(message)" in body
 
 
 if __name__ == "__main__":
