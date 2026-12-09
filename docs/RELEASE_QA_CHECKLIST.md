@@ -987,6 +987,12 @@ classroom image, also with a reset-at-logout account (logging out within 10 s of
 leaves the `.old` file on disk — harmless, the next update replaces it); an offline machine; the
 school proxy.
 
+*Windows, done 2026-12-09 (Windows 11, rehearsal kit 1.7.0 → 1.7.1-rc.1, `.exe` in Downloads):
+Install, restart, Help → About showing 1.7.1-rc.1, and `PyGameMaker.old.exe` removed by itself all
+worked; Defender / SmartScreen did not complain. **Not done:** the `.exe` on the Desktop, and the
+read-only folder (the owner could not make a folder they can't write to, so the Download-instead-
+of-Install case is untested on Windows).*
+
 - [ ] Windows and Linux show **Install** (macOS shows Download). A read-only program folder shows
   Download with a tooltip saying why.
 - [ ] Install: a progress window; **Cancel** stops it and leaves no `PyGameMaker.download*` file.
@@ -1000,7 +1006,8 @@ school proxy.
   (Help → About shows it) — exactly one window, not "already running".
 - [ ] The previous version is kept: `PyGameMaker.old.exe` (Windows, Desktop and Downloads folders)
   / `PyGameMaker.old` (Linux); renaming it back runs the old version.
-- [ ] Windows Defender / SmartScreen accept the replaced `.exe`.
+- [x] Windows Defender / SmartScreen accept the replaced `.exe`. *(2026-12-09, Windows 11, kit
+  1.7.0 → 1.7.1-rc.1 from the Downloads folder: no complaint when the `.exe` was replaced.)*
 - [ ] About 10 s after the new version's window appears, the `.old` file is deleted and
   `~/.pygamemaker/update_state.json` is gone. Opening and closing it within 10 s keeps both; the
   next start then deletes them.

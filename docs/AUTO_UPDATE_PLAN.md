@@ -286,9 +286,15 @@ last manual download.
   `.github/workflows/update-rehearsal.yml`, run 47933082742): both `.exe` builds passed
   `--pygm-self-test` on a Windows runner (its first Windows run) and `--verify-kit` downloaded the
   build through a `file:///D:/...` URL there; artifact *PyGameMaker-Windows-update-rehearsal-1.6.4-rc.1*
-  (590 MB). The clicks on a real Windows machine are still to do. **Still open:** Windows (Desktop,
-  Downloads, read-only folder, Defender/SmartScreen), the Debian 12 classroom image and a
-  reset-at-logout account, offline, school proxy, and the two `-rc` pre-release run.)*
+  (590 MB). **Windows clicks done 2026-12-09** (Windows 11, `.exe` in Downloads, rerun kit
+  `1.7.0 -> 1.7.1-rc.1`, workflow run 48301848145): Install, Restart Now, About shows the new
+  version, `PyGameMaker.old.exe` removed by itself, Defender/SmartScreen did not complain. The first
+  kit (1.6.3 -> 1.6.4-rc.1) showed 1.6.3 in About after a successful swap because the workflow bumped
+  only `core/__init__.py` while About reads `utils.__version__`; fixed in `7f73f497` (the workflow now
+  bumps both). **Still open:** Windows with the `.exe` on the Desktop and in a read-only folder (not
+  tried -- no unwritable folder available; expect Download, not Install), the Debian 12
+  classroom image and a reset-at-logout account, offline, school proxy, and the two `-rc`
+  pre-release run.)*
 
 ## Rollout
 
