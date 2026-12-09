@@ -757,7 +757,7 @@
         "background_image": "",
         "tile_horizontal": false,
         "tile_vertical": false,
-        "instance_count": 260,
+        "instance_count": 261,
         "tiles": [],
         "instances": [
           {
@@ -794,7 +794,16 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 0,
-            "y": 380
+            "y": 316
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 0,
+            "y": 412
           },
           {
             "object_name": "obj_wall_h",
@@ -830,195 +839,6 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 32,
-            "y": 92
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 32,
-            "y": 188
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 32,
-            "y": 348
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 32,
-            "y": 476
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 64,
-            "y": -4
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 64,
-            "y": 28
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 64,
-            "y": 188
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 64,
-            "y": 220
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 64,
-            "y": 252
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 64,
-            "y": 412
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 64,
-            "y": 444
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 64,
-            "y": 476
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 96,
-            "y": -4
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 96,
-            "y": 92
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 96,
-            "y": 156
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 96,
-            "y": 316
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 96,
-            "y": 380
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 96,
-            "y": 412
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 96,
-            "y": 444
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 96,
-            "y": 476
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 128,
-            "y": -4
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 128,
             "y": 60
           },
           {
@@ -1027,7 +847,7 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 128,
+            "x": 32,
             "y": 124
           },
           {
@@ -1036,394 +856,7 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 128,
-            "y": 188
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 128,
-            "y": 284
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 128,
-            "y": 380
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 128,
-            "y": 412
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 128,
-            "y": 476
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": -4
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": 92
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": 124
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": 188
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": 252
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": 348
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": 380
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": 412
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": 476
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 192,
-            "y": -4
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 192,
-            "y": 28
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 192,
-            "y": 124
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 192,
-            "y": 252
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 192,
-            "y": 284
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 192,
-            "y": 380
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 192,
-            "y": 476
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 224,
-            "y": -4
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 224,
-            "y": 252
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 224,
-            "y": 380
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 224,
-            "y": 412
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 224,
-            "y": 476
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 256,
-            "y": -4
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 256,
-            "y": 124
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 256,
-            "y": 188
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 256,
-            "y": 252
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 256,
-            "y": 348
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 256,
-            "y": 412
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 256,
-            "y": 444
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 256,
-            "y": 476
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 288,
-            "y": -4
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 288,
-            "y": 92
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 288,
-            "y": 188
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 288,
-            "y": 252
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 288,
-            "y": 316
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 288,
-            "y": 412
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 288,
-            "y": 476
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 320,
-            "y": -4
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 320,
-            "y": 92
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 320,
+            "x": 32,
             "y": 156
           },
           {
@@ -1432,7 +865,7 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 320,
+            "x": 32,
             "y": 220
           },
           {
@@ -1441,8 +874,755 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 320,
+            "x": 32,
             "y": 252
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 32,
+            "y": 284
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 32,
+            "y": 316
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 32,
+            "y": 380
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 32,
+            "y": 444
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 32,
+            "y": 476
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": -4
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": 28
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": 124
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": 156
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": 220
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": 252
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": 284
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": 348
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": 476
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": -4
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": 92
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": 124
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": 156
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": 220
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": 252
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": 316
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": 412
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": 444
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 96,
+            "y": 476
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 128,
+            "y": -4
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 128,
+            "y": 28
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 128,
+            "y": 92
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 128,
+            "y": 124
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 128,
+            "y": 188
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 128,
+            "y": 220
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 128,
+            "y": 252
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 128,
+            "y": 284
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 128,
+            "y": 476
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": -4
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": 28
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": 60
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": 124
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": 156
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": 220
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": 252
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": 348
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": 412
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 160,
+            "y": 476
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 192,
+            "y": -4
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 192,
+            "y": 28
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 192,
+            "y": 92
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 192,
+            "y": 188
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 192,
+            "y": 316
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 192,
+            "y": 348
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 192,
+            "y": 380
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 192,
+            "y": 412
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 192,
+            "y": 476
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 224,
+            "y": -4
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 224,
+            "y": 28
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 224,
+            "y": 92
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 224,
+            "y": 220
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 224,
+            "y": 284
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 224,
+            "y": 380
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 224,
+            "y": 412
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 224,
+            "y": 476
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": -4
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": 28
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": 60
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": 124
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": 188
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": 252
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": 348
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": 380
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": 412
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 256,
+            "y": 476
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 288,
+            "y": -4
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 288,
+            "y": 28
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 288,
+            "y": 60
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 288,
+            "y": 156
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 288,
+            "y": 188
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 288,
+            "y": 252
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 288,
+            "y": 316
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 288,
+            "y": 412
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 288,
+            "y": 476
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 320,
+            "y": -4
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 320,
+            "y": 28
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 320,
+            "y": 60
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 320,
+            "y": 188
           },
           {
             "object_name": "obj_wall_h",
@@ -1452,15 +1632,6 @@
             "visible": true,
             "x": 320,
             "y": 316
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 320,
-            "y": 348
           },
           {
             "object_name": "obj_wall_h",
@@ -1496,7 +1667,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 352,
-            "y": 28
+            "y": 60
           },
           {
             "object_name": "obj_wall_h",
@@ -1514,24 +1685,6 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 352,
-            "y": 124
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 352,
-            "y": 156
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 352,
             "y": 188
           },
           {
@@ -1541,7 +1694,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 352,
-            "y": 252
+            "y": 220
           },
           {
             "object_name": "obj_wall_h",
@@ -1577,7 +1730,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 352,
-            "y": 412
+            "y": 444
           },
           {
             "object_name": "obj_wall_h",
@@ -1613,15 +1766,6 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 384,
-            "y": 92
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 384,
             "y": 124
           },
           {
@@ -1631,7 +1775,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 384,
-            "y": 156
+            "y": 188
           },
           {
             "object_name": "obj_wall_h",
@@ -1640,7 +1784,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 384,
-            "y": 220
+            "y": 252
           },
           {
             "object_name": "obj_wall_h",
@@ -1649,7 +1793,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 384,
-            "y": 284
+            "y": 316
           },
           {
             "object_name": "obj_wall_h",
@@ -1658,7 +1802,16 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 384,
-            "y": 380
+            "y": 348
+          },
+          {
+            "object_name": "obj_wall_h",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 384,
+            "y": 412
           },
           {
             "object_name": "obj_wall_h",
@@ -1721,16 +1874,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 416,
-            "y": 156
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 416,
-            "y": 220
+            "y": 284
           },
           {
             "object_name": "obj_wall_h",
@@ -1757,15 +1901,6 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 416,
-            "y": 444
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 416,
             "y": 476
           },
           {
@@ -1784,16 +1919,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 448,
-            "y": 124
-          },
-          {
-            "object_name": "obj_wall_h",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 448,
-            "y": 348
+            "y": 316
           },
           {
             "object_name": "obj_wall_h",
@@ -1946,43 +2072,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 28,
-            "y": 32
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 28,
-            "y": 128
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 28,
             "y": 160
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 28,
-            "y": 192
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 28,
-            "y": 224
           },
           {
             "object_name": "obj_wall_v",
@@ -2000,25 +2090,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 28,
-            "y": 288
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 28,
-            "y": 384
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 28,
-            "y": 416
+            "y": 352
           },
           {
             "object_name": "obj_wall_v",
@@ -2036,25 +2108,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 60,
-            "y": 96
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 60,
-            "y": 128
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 60,
-            "y": 288
+            "y": 192
           },
           {
             "object_name": "obj_wall_v",
@@ -2064,15 +2118,6 @@
             "visible": true,
             "x": 60,
             "y": 320
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 60,
-            "y": 352
           },
           {
             "object_name": "obj_wall_v",
@@ -2098,6 +2143,15 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
+            "x": 60,
+            "y": 448
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
             "x": 92,
             "y": 32
           },
@@ -2117,34 +2171,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 92,
-            "y": 128
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 92,
             "y": 160
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 92,
-            "y": 224
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 92,
-            "y": 256
           },
           {
             "object_name": "obj_wall_v",
@@ -2162,15 +2189,6 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 92,
-            "y": 320
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 92,
             "y": 352
           },
           {
@@ -2179,8 +2197,8 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 124,
-            "y": 0
+            "x": 92,
+            "y": 384
           },
           {
             "object_name": "obj_wall_v",
@@ -2198,16 +2216,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 124,
-            "y": 96
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 124,
-            "y": 160
+            "y": 128
           },
           {
             "object_name": "obj_wall_v",
@@ -2225,60 +2234,6 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 124,
-            "y": 224
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 156,
-            "y": 32
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 156,
-            "y": 64
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 156,
-            "y": 128
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 156,
-            "y": 224
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 156,
-            "y": 256
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 156,
             "y": 288
           },
           {
@@ -2287,8 +2242,80 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
+            "x": 124,
+            "y": 320
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 124,
+            "y": 352
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 124,
+            "y": 416
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 156,
+            "y": 64
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 156,
+            "y": 160
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
             "x": 156,
             "y": 320
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 156,
+            "y": 352
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 156,
+            "y": 384
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 156,
+            "y": 416
           },
           {
             "object_name": "obj_wall_v",
@@ -2306,7 +2333,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 188,
-            "y": 160
+            "y": 256
           },
           {
             "object_name": "obj_wall_v",
@@ -2315,16 +2342,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 188,
-            "y": 320
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 188,
-            "y": 416
+            "y": 288
           },
           {
             "object_name": "obj_wall_v",
@@ -2351,15 +2369,6 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 220,
-            "y": 64
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 220,
             "y": 96
           },
           {
@@ -2396,16 +2405,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 220,
-            "y": 224
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 220,
-            "y": 288
+            "y": 256
           },
           {
             "object_name": "obj_wall_v",
@@ -2415,24 +2415,6 @@
             "visible": true,
             "x": 220,
             "y": 320
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 220,
-            "y": 352
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 220,
-            "y": 384
           },
           {
             "object_name": "obj_wall_v",
@@ -2450,34 +2432,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 252,
-            "y": 0
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 252,
-            "y": 32
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 252,
             "y": 64
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 252,
-            "y": 96
           },
           {
             "object_name": "obj_wall_v",
@@ -2504,7 +2459,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 252,
-            "y": 192
+            "y": 224
           },
           {
             "object_name": "obj_wall_v",
@@ -2539,61 +2494,7 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 284,
-            "y": 32
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 284,
-            "y": 128
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 284,
-            "y": 224
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 284,
-            "y": 256
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 284,
-            "y": 320
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 284,
-            "y": 352
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 284,
+            "x": 252,
             "y": 448
           },
           {
@@ -2602,8 +2503,44 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 316,
-            "y": 32
+            "x": 284,
+            "y": 96
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 284,
+            "y": 192
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 284,
+            "y": 288
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 284,
+            "y": 352
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 284,
+            "y": 416
           },
           {
             "object_name": "obj_wall_v",
@@ -2639,7 +2576,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 316,
-            "y": 192
+            "y": 224
           },
           {
             "object_name": "obj_wall_v",
@@ -2648,7 +2585,16 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 316,
-            "y": 288
+            "y": 256
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 316,
+            "y": 320
           },
           {
             "object_name": "obj_wall_v",
@@ -2675,33 +2621,6 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 316,
-            "y": 416
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 348,
-            "y": 32
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 348,
-            "y": 192
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 348,
             "y": 448
           },
           {
@@ -2710,8 +2629,8 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 380,
-            "y": 0
+            "x": 348,
+            "y": 96
           },
           {
             "object_name": "obj_wall_v",
@@ -2719,7 +2638,16 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 380,
+            "x": 348,
+            "y": 128
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 348,
             "y": 160
           },
           {
@@ -2728,8 +2656,71 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 380,
+            "x": 348,
             "y": 224
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 348,
+            "y": 256
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 348,
+            "y": 288
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 348,
+            "y": 352
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 348,
+            "y": 416
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 380,
+            "y": 32
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 380,
+            "y": 128
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 380,
+            "y": 192
           },
           {
             "object_name": "obj_wall_v",
@@ -2747,16 +2738,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 380,
-            "y": 320
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 380,
-            "y": 416
+            "y": 384
           },
           {
             "object_name": "obj_wall_v",
@@ -2765,7 +2747,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 412,
-            "y": 64
+            "y": 0
           },
           {
             "object_name": "obj_wall_v",
@@ -2774,7 +2756,25 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 412,
-            "y": 192
+            "y": 96
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 412,
+            "y": 160
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 412,
+            "y": 224
           },
           {
             "object_name": "obj_wall_v",
@@ -2792,15 +2792,6 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 412,
-            "y": 320
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 412,
             "y": 352
           },
           {
@@ -2809,17 +2800,8 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 412,
-            "y": 384
-          },
-          {
-            "object_name": "obj_wall_v",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
             "x": 444,
-            "y": 32
+            "y": 64
           },
           {
             "object_name": "obj_wall_v",
@@ -2837,7 +2819,25 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 444,
+            "y": 128
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 444,
             "y": 160
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 444,
+            "y": 192
           },
           {
             "object_name": "obj_wall_v",
@@ -2864,7 +2864,7 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 444,
-            "y": 288
+            "y": 320
           },
           {
             "object_name": "obj_wall_v",
@@ -2883,6 +2883,15 @@
             "visible": true,
             "x": 444,
             "y": 416
+          },
+          {
+            "object_name": "obj_wall_v",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 444,
+            "y": 448
           },
           {
             "object_name": "obj_wall_v",
@@ -3034,8 +3043,8 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 224,
-            "y": 0
+            "x": 0,
+            "y": 224
           },
           {
             "object_name": "obj_key",
@@ -3043,8 +3052,8 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 96,
-            "y": 32
+            "x": 320,
+            "y": 256
           },
           {
             "object_name": "obj_key",
@@ -3052,16 +3061,7 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 32,
-            "y": 352
-          },
-          {
-            "object_name": "obj_monster",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 192,
+            "x": 128,
             "y": 416
           },
           {
@@ -3070,17 +3070,8 @@
             "scale_x": 1.0,
             "scale_y": 1.0,
             "visible": true,
-            "x": 192,
-            "y": 448
-          },
-          {
-            "object_name": "obj_monster",
-            "rotation": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "visible": true,
-            "x": 160,
-            "y": 256
+            "x": 416,
+            "y": 224
           },
           {
             "object_name": "obj_monster",
@@ -3089,7 +3080,25 @@
             "scale_y": 1.0,
             "visible": true,
             "x": 96,
-            "y": 352
+            "y": 160
+          },
+          {
+            "object_name": "obj_monster",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 448,
+            "y": 0
+          },
+          {
+            "object_name": "obj_monster",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 64,
+            "y": 320
           },
           {
             "object_name": "obj_goal",
