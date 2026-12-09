@@ -1993,8 +1993,8 @@ BASE_OBJECT_CODE = '''\n    def _draw_minimap(self, x, y, size, back_color, wall
             for (wx, wy) in _pts:
                 mx, my = _px(wx, wy)
                 self._draw_queue.append(dict(
-                    type='rectangle', x1=mx - 1.5, y1=my - 1.5,
-                    x2=mx + 1.5, y2=my + 1.5, color=_colour, filled=True))
+                    type='rectangle', x1=mx - 2.5, y1=my - 2.5,
+                    x2=mx + 2.5, y2=my + 2.5, color=_colour, filled=True))
 
         if camera is None:
             return

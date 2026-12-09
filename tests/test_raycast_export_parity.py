@@ -633,11 +633,11 @@ def test_all_three_can_mark_objects_on_the_minimap():
             "mark_object_2", "mark_color_2"} <= params
 
     kx, kg = KIVY, KG
-    assert MINIMAP_MARK_HALF == 1.5
+    assert MINIMAP_MARK_HALF == 2.5
     # The dot half-size, spelled out in each target.
-    assert "MINIMAP_MARK_HALF = 1.5" in HUD
-    assert "MM_MARK_HALF = 1.5" in ENGINE
-    assert "x1=mx - 1.5" in kx, "Kivy uses a different marker size"
+    assert "MINIMAP_MARK_HALF = 2.5" in HUD
+    assert "MM_MARK_HALF = 2.5" in ENGINE
+    assert "x1=mx - 2.5" in kx, "Kivy uses a different marker size"
     # Each target resolves the named object's instances.
     assert "mark_object" in kg, "Kivy codegen does not pass mark_object"
     assert "def _mark_points(" in kx and "_mark_points(" in HANDLERS

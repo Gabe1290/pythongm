@@ -24,9 +24,10 @@ import math
 # numbers.
 MINIMAP_HEADING_LEN = 7.0
 MINIMAP_MARKER_HALF = 2.0
-# Half-size of an object marker dot. Deliberately smaller than the player's
-# cross so the player stays the thing your eye finds first.
-MINIMAP_MARK_HALF = 1.5
+# Half-size of an object marker dot (a 5 px square). Big enough to spot a key
+# on a 260 px map; the player still stands out by being white, drawn last, and
+# the only mark with a heading line.
+MINIMAP_MARK_HALF = 2.5
 # Half-size of a breadcrumb-trail dot. Smaller again than a mark dot, so a
 # trail of visited cells reads as a faint trace, not more pickups.
 MINIMAP_TRAIL_HALF = 1.0

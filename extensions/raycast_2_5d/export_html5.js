@@ -1558,12 +1558,12 @@ registerExtensionAction('draw_minimap', function(obj, params, game) {
 
                 // Opt-in object dots, under the player marker so a pickup
                 // sharing a cell never hides it. Mirrors hud.py's marks loop.
-                const MM_MARK_HALF = 1.5;
+                const MM_MARK_HALF = 2.5;
                 const mmMarkPoints = (objectName) => {
                     if (!objectName) return [];
                     const pts = [];
                     for (const inst of (room.instances || [])) {
-                        if (inst.object_name !== objectName) continue;
+                        if (inst.name !== objectName) continue;   // HTML5 instances carry the object name in .name
                         const tl = GameRoom.spriteTopLeft(inst);
                         pts.push([tl.x + inst.boxWidth() / 2,
                                   tl.y + inst.boxHeight() / 2]);
