@@ -473,6 +473,11 @@ def configure_application(app):
     icon_path = Path(__file__).parent / "resources" / "icon.png"
     if icon_path.exists():
         app.setWindowIcon(QIcon(str(icon_path)))
+        # Linux: an executable has no icon of its own; the release build
+        # installs a desktop entry + icon for the user (see the module).
+        from core.linux_desktop_integration import DESKTOP_ID, integrate
+        app.setDesktopFileName(DESKTOP_ID)
+        integrate(icon_path)
 
     return app
 

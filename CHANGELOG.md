@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Linux: PyGameMaker shows its icon outside its own window.** A Linux executable cannot carry an
+  icon the way the Windows `.exe` does, so the file manager, the dock and the applications menu
+  showed a generic one. The release build now installs, for the current user, its icon and a
+  desktop entry (`~/.local/share/applications/pygamemaker.desktop`) at each start, so PyGameMaker
+  appears in the applications menu with its icon and the dock shows it; GNOME Files also shows
+  the icon on the executable itself. Moving the folder is followed at the next start.
+
 ## [1.7.0] - 2026-12-08
 
 ### Added
