@@ -56,13 +56,19 @@ jobs:
         shell: python
         run: |
           import os, re
+          # core/__init__.py is what the update checker and --pygm-self-test read;
+          # utils/__init__.py is what Help > About shows. Bump both so the
+          # offered build looks the same everywhere (a real release bumps them together).
           path = "core/__init__.py"
           text = open(path, encoding="utf-8").read()
           current = re.search(r'^__version__ = "(\d+)\.(\d+)\.(\d+)', text, re.M)
           major, minor, patch = map(int, current.groups())
           new = f"{major}.{minor}.{patch + 1}-rc.1"
-          text = re.sub(r'^__version__ = "[^"]*"', f'__version__ = "{new}"', text, count=1, flags=re.M)
-          open(path, "w", encoding="utf-8").write(text)
+          for path in ("core/__init__.py", "utils/__init__.py"):
+              text = open(path, encoding="utf-8").read()
+              text, n = re.subn(r'^__version__ = "[^"]*"', f'__version__ = "{new}"', text, count=1, flags=re.M)
+              assert n == 1, path
+              open(path, "w", encoding="utf-8").write(text)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"new_version={new}\n")
           print("offered version:", new)
@@ -71,8 +77,8 @@ jobs:
         timeout-minutes: 30
         run: pyinstaller PyGameMaker.spec --noconfirm --distpath build-new --workpath work-new
 
-      - name: Put core/__init__.py back
-        run: git checkout -- core/__init__.py
+      - name: Put the version files back
+        run: git checkout -- core/__init__.py utils/__init__.py
 
       - name: Make the kit (runs both builds' self-tests)
         run: python tools/rehearse_update.py build-old/PyGameMaker.exe build-new/PyGameMaker.exe kit --platform windows
