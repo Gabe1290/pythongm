@@ -33,10 +33,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: 'pip'
@@ -90,7 +90,7 @@ jobs:
         run: Get-ChildItem -Path kit -Recurse | Select-Object FullName, Length
 
       - name: Upload the kit
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: PyGameMaker-Windows-update-rehearsal-${{ steps.bump.outputs.new_version }}
           path: kit/
