@@ -85,7 +85,7 @@ def test_process_movement_dedupes_and_fires_blocked_collisions():
 def test_movement_blocker_requires_registered_event_and_solid():
     body = _method_body("_movementBlocker")
     assert "if (!(this.solid || other.solid)) continue;" in body
-    assert "if (!this._collisionEventExistsWith(other)) continue;" in body
+    assert "if (!this._collisionEventExistsWith(other, game)) continue;" in body
 
 
 def test_movement_blocker_lets_already_overlapping_pair_escape():
@@ -95,9 +95,12 @@ def test_movement_blocker_lets_already_overlapping_pair_escape():
 
 
 def test_collision_event_exists_checks_both_directions():
+    # Parent-chain aware since the maze_3 monster-escape fix: both directions
+    # go through resolveCollisionEvent (see test_html5_collision_parent_chain.py)
+    # rather than a literal `collision_with_<name>` lookup.
     body = _method_body("_collisionEventExistsWith")
-    assert "this.events && this.events['collision_with_' + other.name]" in body
-    assert "other.events && other.events['collision_with_' + this.name]" in body
+    assert "resolveCollisionEvent(this.events, other.name, game)" in body
+    assert "resolveCollisionEvent(other.events, this.name, game)" in body
 
 
 def test_fire_blocked_collision_sets_collision_context_both_sides():

@@ -1171,6 +1171,33 @@ function renderDrawCommands(ctx, cmds, game) {
 // GameObject.executeActions; recursive branch/repeat execution propagates it.
 const EXIT_EVENT_SENTINEL = Symbol('exit_event');
 
+// Mirrors runtime/collision.py's GameRunner._resolve_collision_event: find
+// the `collision_with_<X>` key in `events` that matches `otherName`, trying
+// the exact name first, then walking otherName's own `parent` chain (object
+// inheritance -- e.g. maze_2/3/4's wall_horizontal/wall_vertical/obj_door/
+// obj_hole/obj_block all declare `"parent": "wall_corner"`, and
+// plateforme_*'s obj_brique_h/v/c declare `"parent": "obj_brique"`, so a
+// `collision_with_wall_corner`/`collision_with_obj_brique` handler must also
+// match instances of those child object types). Capped at 10 levels like the
+// desktop walk, to tolerate a cyclic `parent` without hanging.
+function resolveCollisionEvent(events, otherName, game) {
+    if (!events) return null;
+    const direct = 'collision_with_' + otherName;
+    if (events[direct]) return direct;
+    const objects = (game && game.gameData && game.gameData.assets)
+        ? game.gameData.assets.objects : null;
+    if (!objects) return null;
+    let current = otherName;
+    for (let i = 0; i < 10; i++) {
+        const parent = (objects[current] && objects[current].parent) || '';
+        if (!parent) break;
+        const candidate = 'collision_with_' + parent;
+        if (events[candidate]) return candidate;
+        current = parent;
+    }
+    return null;
+}
+
 console.log('🎮 Game engine loading...');
 
 class GameObject {
@@ -1687,7 +1714,7 @@ class GameObject {
         for (const other of game.currentRoom.instances) {
             if (other === this || other.toDestroy) continue;
             if (!(this.solid || other.solid)) continue;
-            if (!this._collisionEventExistsWith(other)) continue;
+            if (!this._collisionEventExistsWith(other, game)) continue;
 
             const otherRect = other.getBoundingBox();
             if (!this.rectsCollide(testRect, otherRect)) continue;
@@ -1702,12 +1729,13 @@ class GameObject {
     }
 
     // True if a collision event is defined between this object type and
-    // other's, in either direction. Existence only — an empty actions list
+    // other's, in either direction (parent-chain aware -- see
+    // resolveCollisionEvent). Existence only — an empty actions list
     // still counts, since a wall's own collision handler is often
     // intentionally empty and blocks purely through the `solid` flag.
-    _collisionEventExistsWith(other) {
-        if (this.events && this.events['collision_with_' + other.name]) return true;
-        if (other.events && other.events['collision_with_' + this.name]) return true;
+    _collisionEventExistsWith(other, game) {
+        if (resolveCollisionEvent(this.events, other.name, game)) return true;
+        if (resolveCollisionEvent(other.events, this.name, game)) return true;
         return false;
     }
 
@@ -1723,7 +1751,8 @@ class GameObject {
         const otherHspeed = other.hspeed || 0;
         const otherVspeed = other.vspeed || 0;
 
-        const mine = this.events && this.events['collision_with_' + other.name];
+        const mineKey = this.events && resolveCollisionEvent(this.events, other.name, game);
+        const mine = mineKey ? this.events[mineKey] : null;
         if (mine) {
             this._collision_other = other;
             this._collision_speeds = { selfHspeed, selfVspeed, otherHspeed, otherVspeed };
@@ -1731,7 +1760,8 @@ class GameObject {
             this._collision_speeds = null;
         }
 
-        const theirs = other.events && other.events['collision_with_' + this.name];
+        const theirsKey = other.events && resolveCollisionEvent(other.events, this.name, game);
+        const theirs = theirsKey ? other.events[theirsKey] : null;
         if (theirs) {
             other._collision_other = this;
             other._collision_speeds = {
@@ -3060,7 +3090,7 @@ class GameObject {
                 // execute_start_moving_direction_action, including tolerating
                 // the stringified-list form "['down', 'up']" (see TODO.md,
                 // maze_3 list-param note).
-                const moveSpeed = parseFloat(params.speed) || 0;
+                const moveSpeed = parseNumParam(params.speed, this, 0);
                 // GM angles (0=right, 90=up); diagonals move at `speed`
                 // magnitude along the angle, matching the IDE runtime.
                 const angles = {
@@ -4178,9 +4208,9 @@ class GameObject {
             const otherRect = other.getBoundingBox();
 
             if (this.rectsCollide(myRect, otherRect)) {
-                const collisionKey = `collision_with_${other.name}`;
+                const collisionKey = resolveCollisionEvent(this.events, other.name, game);
 
-                if (this.events[collisionKey]) {
+                if (collisionKey) {
                     // Fire only on a NEW overlap (not every frame it
                     // persists), matching desktop's _active_collisions —
                     // otherwise a handler that nudges position on contact
