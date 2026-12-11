@@ -1780,6 +1780,10 @@ class GameObject {
             this._collision_speeds = { selfHspeed, selfVspeed, otherHspeed, otherVspeed };
             this.executeActions(mine.actions || [], game);
             this._collision_speeds = null;
+            // See checkCollisions' matching comment: clear right after the
+            // handler runs, so a later unrelated event never inherits a
+            // stale collision partner.
+            this._collision_other = null;
         }
 
         const theirsKey = other.events && resolveCollisionEvent(other.events, this.name, game);
@@ -1792,6 +1796,7 @@ class GameObject {
             };
             other.executeActions(theirs.actions || [], game);
             other._collision_speeds = null;
+            other._collision_other = null;
         }
     }
 
@@ -4286,6 +4291,13 @@ class GameObject {
             };
             this.executeActions(actions, game);
             this._collision_speeds = null;
+            // Mirrors runtime/action_executor.py's execute_collision_event:
+            // clear the collision context right after the handler runs, not
+            // just the speeds. Left set, a LATER unrelated event on this same
+            // instance (a step/keyboard handler, or another instance's own
+            // collision referencing "other") would silently resolve `other`/
+            // "target: other" to this stale, no-longer-relevant partner.
+            this._collision_other = null;
         }
     }
 }
