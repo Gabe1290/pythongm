@@ -5,6 +5,19 @@ All notable changes to PyGameMaker will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.2] - 2026-12-11
+
+### Fixed
+- **A tiled background layer's X/Y offset only behaved correctly within one tile's own size.**
+  All four renderers (desktop, HTML5, Kivy, and the room editor's own preview) computed the
+  tiling loop's starting position as `offset - tile_size` without first wrapping `offset` into
+  `[0, tile_size)`. Within that range the result is a correct, gapless shift — genuinely hard to
+  notice on a seamlessly repeating texture, not a bug. Once the offset reached or passed the
+  tile's own size, the un-wrapped subtraction left a permanent gap along the left/top edge
+  instead of the intended shift. The room editor's preview had a second, worse version of the
+  same bug (no wrap at all, so *any* nonzero offset on a tiled layer showed a gap), which is why
+  the editor and the actual running game could visibly disagree.
+
 ## [1.7.1] - 2026-12-11
 
 ### Fixed
