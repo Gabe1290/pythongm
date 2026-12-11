@@ -697,6 +697,11 @@ Do you want to save anyway?</source>
         <source>Vertical gap between tiles, in pixels</source>
         <translation>タイル間の縦の間隔（ピクセル）</translation>
     </message>
+    <message>
+        <location filename="../editors/room_editor/tile_palette.py" line="0"/>
+        <source>Tile H:</source>
+        <translation>タイル高：</translation>
+    </message>
 </context>
 <context>
     <name>BlocklyWidget</name>
@@ -9661,6 +9666,351 @@ Check the internet connection and try again later.</source>
         <location filename="../editors/_floatable_editor.py" line="0"/>
         <source>🪟 Float</source>
         <translation>🪟 フロート</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Brush / line width in pixels</source>
+        <translation>ブラシ／線の太さ（ピクセル）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Copied selection</source>
+        <translation>選択範囲をコピーしました</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Copy	Ctrl+C</source>
+        <translation>コピー	Ctrl+C</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Cut	Ctrl+X</source>
+        <translation>切り取り	Ctrl+X</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Cut selection</source>
+        <translation>選択範囲を切り取りました</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Delete	Del</source>
+        <translation>削除	Del</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Deselect	Esc</source>
+        <translation>選択解除	Esc</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw</source>
+        <translation>描画</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw ellipse (O)</source>
+        <translation>楕円を描画（O）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw line (L)</source>
+        <translation>直線を描画（L）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw pixels (P)</source>
+        <translation>ピクセルを描画（P）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw rectangle (R)</source>
+        <translation>矩形を描画（R）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Ellipse</source>
+        <translation>楕円</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Erase pixels (E)</source>
+        <translation>ピクセルを消去（E）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Eraser</source>
+        <translation>消しゴム</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export Error</source>
+        <translation>エクスポートエラー</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export PNG…</source>
+        <translation>PNGをエクスポート…</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export as PNG</source>
+        <translation>PNGとしてエクスポート</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export as PNG…</source>
+        <translation>PNGとしてエクスポート…</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Exported: {0}</source>
+        <translation>エクスポート済み：{0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Failed to export PNG.</source>
+        <translation>PNGのエクスポートに失敗しました。</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Fill</source>
+        <translation>塗りつぶし</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Filled</source>
+        <translation>塗りつぶし</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Flood fill area (G)</source>
+        <translation>領域を塗りつぶし（G）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Grid</source>
+        <translation>グリッド</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>H offset:</source>
+        <translation>横オフセット：</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>H sep:</source>
+        <translation>横間隔：</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Horizontal gap between tiles, in pixels (set to 1 for sheets with 1-px grid lines)</source>
+        <translation>タイル間の横の間隔（ピクセル）。1px のグリッド線があるシートでは 1 に設定します</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Left-edge offset before the first tile column, in pixels</source>
+        <translation>最初のタイル列までの左端からのオフセット（ピクセル）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Line</source>
+        <translation>直線</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Mirror H</source>
+        <translation>水平反転</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Mirror V</source>
+        <translation>垂直反転</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>PNG Images (*.png)</source>
+        <translation>PNG画像 (*.png)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Paste	Ctrl+V</source>
+        <translation>貼り付け	Ctrl+V</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pasted from clipboard</source>
+        <translation>クリップボードから貼り付けました</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pencil</source>
+        <translation>鉛筆</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pick color from canvas (I)</source>
+        <translation>キャンバスから色を取得（I）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Picker</source>
+        <translation>スポイト</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Rect</source>
+        <translation>矩形</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Rectangle selection (S)</source>
+        <translation>矩形選択（S）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Resize</source>
+        <translation>サイズ変更</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Resize Canvas to {0}x{1}</source>
+        <translation>キャンバスを {0}x{1} にサイズ変更</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Save Error</source>
+        <translation>保存エラー</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Saved: {0}</source>
+        <translation>保存済み：{0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Scale to {0}x{1}</source>
+        <translation>{0}x{1} に拡大縮小</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select</source>
+        <translation>選択</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select All</source>
+        <translation>すべて選択</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select tool from list</source>
+        <translation>リストからツールを選択</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Size:</source>
+        <translation>サイズ：</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tile W:</source>
+        <translation>タイル幅：</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tilesheet grid</source>
+        <translation>タイルシートのグリッド</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Toggle filled shapes</source>
+        <translation>塗りつぶし図形を切り替え</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Toggle pixel grid</source>
+        <translation>ピクセルグリッドを切り替え</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tool: {0}</source>
+        <translation>ツール：{0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Top-edge offset before the first tile row, in pixels</source>
+        <translation>最初のタイル行までの上端からのオフセット（ピクセル）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Use as tileset</source>
+        <translation>タイルセットとして使用</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>V offset:</source>
+        <translation>縦オフセット：</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>V sep:</source>
+        <translation>縦間隔：</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Validation Error</source>
+        <translation>検証エラー</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Vertical gap between tiles, in pixels</source>
+        <translation>タイル間の縦の間隔（ピクセル）</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Zoom In</source>
+        <translation>ズームイン</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Zoom Out</source>
+        <translation>ズームアウト</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tiling</source>
+        <translation>並べて表示</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tile H:</source>
+        <translation>タイル高：</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Offer this background&apos;s tiles in the Room Editor&apos;s Tile Palette</source>
+        <translation>この背景のタイルをルームエディタのタイルパレットに表示する</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>The background has no image</source>
+        <translation>背景に画像がありません</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Failed to save background: {0}</source>
+        <translation>背景の保存に失敗しました：{0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>could not write {0}</source>
+        <translation>{0} を書き込めませんでした</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Image size: {0} × {1}</source>
+        <translation>画像サイズ：{0} × {1}</translation>
     </message>
 </context>
 <context>

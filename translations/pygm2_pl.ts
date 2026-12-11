@@ -519,6 +519,351 @@
         <source>🪟 Float</source>
         <translation>🪟 Odłącz</translation>
     </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Brush / line width in pixels</source>
+        <translation>Szerokość pędzla / linii w pikselach</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Copied selection</source>
+        <translation>Skopiowano zaznaczenie</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Copy	Ctrl+C</source>
+        <translation>Kopiuj	Ctrl+C</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Cut	Ctrl+X</source>
+        <translation>Wytnij	Ctrl+X</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Cut selection</source>
+        <translation>Wycięto zaznaczenie</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Delete	Del</source>
+        <translation>Usuń	Del</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Deselect	Esc</source>
+        <translation>Odznacz	Esc</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw</source>
+        <translation>Rysuj</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw ellipse (O)</source>
+        <translation>Rysuj elipsę (O)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw line (L)</source>
+        <translation>Rysuj linię (L)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw pixels (P)</source>
+        <translation>Rysuj piksele (P)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw rectangle (R)</source>
+        <translation>Rysuj prostokąt (R)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Ellipse</source>
+        <translation>Elipsa</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Erase pixels (E)</source>
+        <translation>Usuń piksele (E)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Eraser</source>
+        <translation>Gumka</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export Error</source>
+        <translation>Błąd eksportu</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export PNG…</source>
+        <translation>Eksportuj PNG…</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export as PNG</source>
+        <translation>Eksportuj jako PNG</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export as PNG…</source>
+        <translation>Eksportuj jako PNG…</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Exported: {0}</source>
+        <translation>Wyeksportowano: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Failed to export PNG.</source>
+        <translation>Nie udało się wyeksportować PNG.</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Fill</source>
+        <translation>Wypełnienie</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Filled</source>
+        <translation>Wypełnione</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Flood fill area (G)</source>
+        <translation>Wypełnij obszar (G)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Grid</source>
+        <translation>Siatka</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>H offset:</source>
+        <translation>Przesunięcie H:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>H sep:</source>
+        <translation>Odstęp H:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Horizontal gap between tiles, in pixels (set to 1 for sheets with 1-px grid lines)</source>
+        <translation>Odstęp poziomy między kafelkami w pikselach (ustaw 1 dla arkuszy z liniami siatki o grubości 1 px)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Left-edge offset before the first tile column, in pixels</source>
+        <translation>Przesunięcie od lewej krawędzi przed pierwszą kolumną kafelków, w pikselach</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Line</source>
+        <translation>Linia</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Mirror H</source>
+        <translation>Odbij poziomo</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Mirror V</source>
+        <translation>Odbij pionowo</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>PNG Images (*.png)</source>
+        <translation>Obrazy PNG (*.png)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Paste	Ctrl+V</source>
+        <translation>Wklej	Ctrl+V</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pasted from clipboard</source>
+        <translation>Wklejono ze schowka</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pencil</source>
+        <translation>Ołówek</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pick color from canvas (I)</source>
+        <translation>Pobierz kolor z płótna (I)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Picker</source>
+        <translation>Pipeta</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Rect</source>
+        <translation>Prost.</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Rectangle selection (S)</source>
+        <translation>Zaznaczenie prostokątne (S)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Resize</source>
+        <translation>Zmień rozmiar</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Resize Canvas to {0}x{1}</source>
+        <translation>Zmień rozmiar płótna na {0}x{1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Save Error</source>
+        <translation>Błąd zapisu</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Saved: {0}</source>
+        <translation>Zapisano: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Scale to {0}x{1}</source>
+        <translation>Skaluj do {0}x{1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select</source>
+        <translation>Zaznaczenie</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select All</source>
+        <translation>Zaznacz wszystko</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select tool from list</source>
+        <translation>Wybierz narzędzie z listy</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Size:</source>
+        <translation>Rozmiar:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tile W:</source>
+        <translation>Kafelek Sz:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tilesheet grid</source>
+        <translation>Siatka arkusza kafelków</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Toggle filled shapes</source>
+        <translation>Przełącz wypełnione kształty</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Toggle pixel grid</source>
+        <translation>Przełącz siatkę pikseli</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tool: {0}</source>
+        <translation>Narzędzie: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Top-edge offset before the first tile row, in pixels</source>
+        <translation>Przesunięcie od górnej krawędzi przed pierwszym rzędem kafelków, w pikselach</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Use as tileset</source>
+        <translation>Użyj jako zestawu kafelków</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>V offset:</source>
+        <translation>Przesunięcie V:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>V sep:</source>
+        <translation>Odstęp V:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Validation Error</source>
+        <translation>Błąd walidacji</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Vertical gap between tiles, in pixels</source>
+        <translation>Odstęp pionowy między kafelkami w pikselach</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Zoom In</source>
+        <translation>Powiększ</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Zoom Out</source>
+        <translation>Pomniejsz</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tiling</source>
+        <translation>Powtarzanie</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tile H:</source>
+        <translation>Kafelek W:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Offer this background&apos;s tiles in the Room Editor&apos;s Tile Palette</source>
+        <translation>Udostępnij kafelki tego tła w palecie kafelków edytora sali</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>The background has no image</source>
+        <translation>Tło nie ma obrazu</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Failed to save background: {0}</source>
+        <translation>Nie udało się zapisać tła: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>could not write {0}</source>
+        <translation>nie udało się zapisać {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Image size: {0} × {1}</source>
+        <translation>Rozmiar obrazu: {0} × {1}</translation>
+    </message>
 </context>
 <context>
     <name>MouseEventSelectorDialog</name>
@@ -2995,6 +3340,11 @@ Czy mimo to zapisać?</translation>
         <location filename="../../../../../home/edu-thulleng/pythongm/editors/room_editor/tile_palette.py" line="229"/>
         <source>Top-edge offset before the first tile row, in pixels</source>
         <translation>Przesunięcie od górnej krawędzi przed pierwszym rzędem kafelków, w pikselach</translation>
+    </message>
+    <message>
+        <location filename="../editors/room_editor/tile_palette.py" line="0"/>
+        <source>Tile H:</source>
+        <translation>Kafelek W:</translation>
     </message>
 </context>
 <context>

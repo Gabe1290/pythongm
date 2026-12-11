@@ -2746,6 +2746,11 @@ Right-click on {1} and add the action there instead.</source>
         <source>Vertical gap between tiles, in pixels</source>
         <translation>Вертикальный промежуток между плитками, в пикселях</translation>
     </message>
+    <message>
+        <location filename="../editors/room_editor/tile_palette.py" line="0"/>
+        <source>Tile H:</source>
+        <translation>Плитка В:</translation>
+    </message>
 </context>
 <context>
     <name>TileGridWidget</name>
@@ -3046,6 +3051,351 @@ Right-click on {1} and add the action there instead.</source>
         <location filename="../editors/_floatable_editor.py" line="0"/>
         <source>🪟 Float</source>
         <translation>🪟 Отсоединить</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Brush / line width in pixels</source>
+        <translation>Ширина кисти / линии в пикселях</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Copied selection</source>
+        <translation>Выделение скопировано</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Copy	Ctrl+C</source>
+        <translation>Копировать	Ctrl+C</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Cut	Ctrl+X</source>
+        <translation>Вырезать	Ctrl+X</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Cut selection</source>
+        <translation>Выделение вырезано</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Delete	Del</source>
+        <translation>Удалить	Del</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Deselect	Esc</source>
+        <translation>Снять выделение	Esc</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw</source>
+        <translation>Рисовать</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw ellipse (O)</source>
+        <translation>Нарисовать эллипс (O)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw line (L)</source>
+        <translation>Нарисовать линию (L)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw pixels (P)</source>
+        <translation>Рисовать пиксели (P)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw rectangle (R)</source>
+        <translation>Нарисовать прямоугольник (R)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Ellipse</source>
+        <translation>Эллипс</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Erase pixels (E)</source>
+        <translation>Стереть пиксели (E)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Eraser</source>
+        <translation>Ластик</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export Error</source>
+        <translation>Ошибка экспорта</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export PNG…</source>
+        <translation>Экспорт PNG…</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export as PNG</source>
+        <translation>Экспортировать в PNG</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export as PNG…</source>
+        <translation>Экспортировать в PNG…</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Exported: {0}</source>
+        <translation>Экспортировано: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Failed to export PNG.</source>
+        <translation>Не удалось экспортировать PNG.</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Fill</source>
+        <translation>Заливка</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Filled</source>
+        <translation>Заполненный</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Flood fill area (G)</source>
+        <translation>Заливка области (G)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Grid</source>
+        <translation>Сетка</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>H offset:</source>
+        <translation>Смещение по Г:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>H sep:</source>
+        <translation>Интервал по Г:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Horizontal gap between tiles, in pixels (set to 1 for sheets with 1-px grid lines)</source>
+        <translation>Горизонтальный промежуток между плитками в пикселях (1 для листов с линиями сетки в 1 px)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Left-edge offset before the first tile column, in pixels</source>
+        <translation>Отступ от левого края до первого столбца плиток, в пикселях</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Line</source>
+        <translation>Линия</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Mirror H</source>
+        <translation>Зеркало Г</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Mirror V</source>
+        <translation>Зеркало В</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>PNG Images (*.png)</source>
+        <translation>Изображения PNG (*.png)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Paste	Ctrl+V</source>
+        <translation>Вставить	Ctrl+V</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pasted from clipboard</source>
+        <translation>Вставлено из буфера обмена</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pencil</source>
+        <translation>Карандаш</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pick color from canvas (I)</source>
+        <translation>Выбрать цвет с холста (I)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Picker</source>
+        <translation>Пипетка</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Rect</source>
+        <translation>Прям</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Rectangle selection (S)</source>
+        <translation>Прямоугольное выделение (S)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Resize</source>
+        <translation>Изменить размер</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Resize Canvas to {0}x{1}</source>
+        <translation>Изменить размер холста до {0}x{1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Save Error</source>
+        <translation>Ошибка сохранения</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Saved: {0}</source>
+        <translation>Сохранено: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Scale to {0}x{1}</source>
+        <translation>Масштабировать до {0}x{1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select</source>
+        <translation>Выделение</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select All</source>
+        <translation>Выделить всё</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select tool from list</source>
+        <translation>Выбрать инструмент из списка</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Size:</source>
+        <translation>Размер:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tile W:</source>
+        <translation>Плитка Ш:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tilesheet grid</source>
+        <translation>Сетка листа плиток</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Toggle filled shapes</source>
+        <translation>Включить/выключить заполненные фигуры</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Toggle pixel grid</source>
+        <translation>Показать/скрыть пиксельную сетку</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tool: {0}</source>
+        <translation>Инструмент: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Top-edge offset before the first tile row, in pixels</source>
+        <translation>Отступ от верхнего края до первой строки плиток, в пикселях</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Use as tileset</source>
+        <translation>Использовать как набор плиток</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>V offset:</source>
+        <translation>Смещение по В:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>V sep:</source>
+        <translation>Интервал по В:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Validation Error</source>
+        <translation>Ошибка проверки</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Vertical gap between tiles, in pixels</source>
+        <translation>Вертикальный промежуток между плитками, в пикселях</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Zoom In</source>
+        <translation>Увеличить</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Zoom Out</source>
+        <translation>Уменьшить</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tiling</source>
+        <translation>Повторение</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tile H:</source>
+        <translation>Плитка В:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Offer this background&apos;s tiles in the Room Editor&apos;s Tile Palette</source>
+        <translation>Предлагать плитки этого фона в палитре плиток редактора комнат</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>The background has no image</source>
+        <translation>У фона нет изображения</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Failed to save background: {0}</source>
+        <translation>Не удалось сохранить фон: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>could not write {0}</source>
+        <translation>не удалось записать {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Image size: {0} × {1}</source>
+        <translation>Размер изображения: {0} × {1}</translation>
     </message>
 </context>
 <context>

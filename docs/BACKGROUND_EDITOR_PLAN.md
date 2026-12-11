@@ -1,6 +1,6 @@
 # Background Editor — upgrade from minimal form to a real paint editor
 
-Written 2026-12-11. Resume state: the checkboxes under **Units**. U1–U3 done (2026-12-11); U4 (translations) next.
+Written 2026-12-11. Resume state: the checkboxes under **Units**. All units done (2026-12-11). Only a human look at the editor on a real screen remains.
 
 ## Goal
 
@@ -211,7 +211,7 @@ dict); this just gives that metadata a second, more discoverable entry point.
     scratch folder (`pip install --target`) and put on PYTHONPATH to run the
     `qtbot` tests.)*
 
-- [ ] **U4 — 10-language translation pass** for every new/reused string now
+- [x] **U4 — 10-language translation pass** for every new/reused string now
   resolving under the `BackgroundEditor` context (tool names/tooltips, size
   label, mirror/resize/grid/zoom/export actions, the two new group-box
   titles, and the six tileset-field labels/tooltips). Use
@@ -220,6 +220,22 @@ dict); this just gives that metadata a second, more discoverable entry point.
   commit per language or per context, verified via a live `QTranslator`,
   full suite green after each. Deliberately scoped as its own follow-up
   unit, done after U1–U3 land, not blocking them.
+  - *(Done 2026-12-11, all 11 languages incl. French and Polish. 62 strings
+    reuse each language's existing `SpriteEditor` / `TilePaletteDialog`
+    translation of the same text (same terms as the sprite editor and Tile
+    Palette); 7 are new ("Tiling", "Tile H:", the "Use as tileset" tooltip,
+    "Image size: {0} × {1}", two save errors, "The background has no
+    image"). Found on the way: the Room Editor Tile Palette's "Tile H:"
+    (tile height) had never been translated in any language -- the only
+    translated "Tile H:" was the background-layers checkbox meaning *tile
+    horizontally*; now translated as height everywhere. Screenshots (fr, de,
+    ja, ru) showed the fixed-width side panel cut off Japanese/Russian spin
+    boxes: it is now sized to its content. Guard:
+    `tests/test_background_editor_translations.py` (26 tests: every new
+    string resolves through a real QTranslator in all 11 languages, the
+    built editor shows no English, the panel fits its labels); fails 22/26
+    without the new catalogues, 3 with the old panel width. No native
+    speaker has read the new strings.)*
 
 ## Verification
 

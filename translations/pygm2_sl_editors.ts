@@ -2746,6 +2746,11 @@ Namesto tega desno kliknite {1} in dejanje dodajte tam.</translation>
         <source>Vertical gap between tiles, in pixels</source>
         <translation>Navpični razmik med ploščicami, v slikovnih pikah</translation>
     </message>
+    <message>
+        <location filename="../editors/room_editor/tile_palette.py" line="0"/>
+        <source>Tile H:</source>
+        <translation>Ploščica V:</translation>
+    </message>
 </context>
 <context>
     <name>TileGridWidget</name>
@@ -3046,6 +3051,351 @@ Namesto tega desno kliknite {1} in dejanje dodajte tam.</translation>
         <location filename="../editors/_floatable_editor.py" line="0"/>
         <source>🪟 Float</source>
         <translation>🪟 Loči</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Brush / line width in pixels</source>
+        <translation>Širina čopiča / črte v pikslih</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Copied selection</source>
+        <translation>Izbor kopiran</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Copy	Ctrl+C</source>
+        <translation>Kopiraj	Ctrl+C</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Cut	Ctrl+X</source>
+        <translation>Izreži	Ctrl+X</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Cut selection</source>
+        <translation>Izbor izrezan</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Delete	Del</source>
+        <translation>Izbriši	Del</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Deselect	Esc</source>
+        <translation>Prekliči izbor	Esc</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw</source>
+        <translation>Riši</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw ellipse (O)</source>
+        <translation>Nariši elipso (O)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw line (L)</source>
+        <translation>Nariši črto (L)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw pixels (P)</source>
+        <translation>Riši pike (P)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Draw rectangle (R)</source>
+        <translation>Nariši pravokotnik (R)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Ellipse</source>
+        <translation>Elipsa</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Erase pixels (E)</source>
+        <translation>Zbriši pike (E)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Eraser</source>
+        <translation>Radirka</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export Error</source>
+        <translation>Napaka pri izvozu</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export PNG…</source>
+        <translation>Izvozi PNG…</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export as PNG</source>
+        <translation>Izvozi kot PNG</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Export as PNG…</source>
+        <translation>Izvozi kot PNG…</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Exported: {0}</source>
+        <translation>Izvoženo: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Failed to export PNG.</source>
+        <translation>Izvoz PNG ni uspel.</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Fill</source>
+        <translation>Polni</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Filled</source>
+        <translation>Zapolnjeno</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Flood fill area (G)</source>
+        <translation>Polnjenje območja (G)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Grid</source>
+        <translation>Mreža</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>H offset:</source>
+        <translation>Zamik H:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>H sep:</source>
+        <translation>Razmik H:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Horizontal gap between tiles, in pixels (set to 1 for sheets with 1-px grid lines)</source>
+        <translation>Vodoravni razmik med ploščicami v slikovnih pikah (1 za liste z 1-px mrežnimi črtami)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Left-edge offset before the first tile column, in pixels</source>
+        <translation>Zamik od levega roba do prvega stolpca ploščic, v slikovnih pikah</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Line</source>
+        <translation>Črta</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Mirror H</source>
+        <translation>Zrcali V</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Mirror V</source>
+        <translation>Zrcali N</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>PNG Images (*.png)</source>
+        <translation>Slike PNG (*.png)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Paste	Ctrl+V</source>
+        <translation>Prilepi	Ctrl+V</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pasted from clipboard</source>
+        <translation>Prilepljeno iz odložišča</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pencil</source>
+        <translation>Svinčnik</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Pick color from canvas (I)</source>
+        <translation>Izberi barvo s platna (I)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Picker</source>
+        <translation>Kapalka</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Rect</source>
+        <translation>Prav</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Rectangle selection (S)</source>
+        <translation>Pravokotna izbira (S)</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Resize</source>
+        <translation>Spremeni velikost</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Resize Canvas to {0}x{1}</source>
+        <translation>Spremeni velikost platna na {0}x{1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Save Error</source>
+        <translation>Napaka pri shranjevanju</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Saved: {0}</source>
+        <translation>Shranjeno: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Scale to {0}x{1}</source>
+        <translation>Povečaj na {0}x{1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select</source>
+        <translation>Izbira</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select All</source>
+        <translation>Izberi vse</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Select tool from list</source>
+        <translation>Izberi orodje s seznama</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Size:</source>
+        <translation>Velikost:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tile W:</source>
+        <translation>Ploščica Š:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tilesheet grid</source>
+        <translation>Mreža lista ploščic</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Toggle filled shapes</source>
+        <translation>Vklopi/izklopi zapolnjene oblike</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Toggle pixel grid</source>
+        <translation>Prikaži/skrij pikselsko mrežo</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tool: {0}</source>
+        <translation>Orodje: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Top-edge offset before the first tile row, in pixels</source>
+        <translation>Zamik od zgornjega roba do prve vrstice ploščic, v slikovnih pikah</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Use as tileset</source>
+        <translation>Uporabi kot nabor ploščic</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>V offset:</source>
+        <translation>Zamik V:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>V sep:</source>
+        <translation>Razmik V:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Validation Error</source>
+        <translation>Napaka pri preverjanju</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Vertical gap between tiles, in pixels</source>
+        <translation>Navpični razmik med ploščicami, v slikovnih pikah</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Zoom In</source>
+        <translation>Povečaj</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Zoom Out</source>
+        <translation>Pomanjšaj</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tiling</source>
+        <translation>Ponavljanje</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Tile H:</source>
+        <translation>Ploščica V:</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Offer this background&apos;s tiles in the Room Editor&apos;s Tile Palette</source>
+        <translation>Ponudi ploščice tega ozadja v paleti ploščic urejevalnika sobe</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>The background has no image</source>
+        <translation>Ozadje nima slike</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Failed to save background: {0}</source>
+        <translation>Ozadja ni bilo mogoče shraniti: {0}</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>could not write {0}</source>
+        <translation>{0} ni bilo mogoče zapisati</translation>
+    </message>
+    <message>
+        <location filename="../editors/background_editor/background_editor_main.py" line="0"/>
+        <source>Image size: {0} × {1}</source>
+        <translation>Velikost slike: {0} × {1}</translation>
     </message>
 </context>
 <context>

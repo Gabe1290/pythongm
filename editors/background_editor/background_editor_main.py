@@ -150,8 +150,12 @@ class BackgroundEditor(BaseEditor):
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)
         scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        scroll.setMinimumWidth(190)
-        scroll.setMaximumWidth(260)
+        # As wide as the panel needs in this language (Japanese and German
+        # labels are wider than English), plus room for the vertical bar.
+        width = (left_panel.minimumSizeHint().width()
+                 + scroll.verticalScrollBar().sizeHint().width())
+        scroll.setFixedWidth(max(190, width))
+        self._settings_scroll = scroll
         layout.addWidget(scroll)
 
         self.canvas = SpriteCanvas(enforce_square=False)

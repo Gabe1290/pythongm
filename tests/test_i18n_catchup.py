@@ -95,6 +95,7 @@ def test_no_language_lags_behind_french(lang):
 # The same word in French and in that language (checked by hand, 2026-11-21).
 SAME_AS_FRENCH = {
     ("de", "SpriteEditor", "Picker"),       # Pipette
+    ("de", "BackgroundEditor", "Picker"),   # Pipette (the same tool, 2026-12-11)
     ("it", "SpriteEditor", "Origin"),       # Origine
     ("pt", "AssetTreeWidget", "Sounds"),    # Sons
     ("es", "PyGameMakerIDE", "Main"),       # Principal
