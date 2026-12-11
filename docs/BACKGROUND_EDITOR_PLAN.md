@@ -1,7 +1,6 @@
 # Background Editor — upgrade from minimal form to a real paint editor
 
-Written 2026-12-11. Resume state: the checkboxes under **Units**. Not started
-yet — no code changes have landed for this plan.
+Written 2026-12-11. Resume state: the checkboxes under **Units**. U1 done (2026-12-11).
 
 ## Goal
 
@@ -73,7 +72,7 @@ dict); this just gives that metadata a second, more discoverable entry point.
 
 ## Units
 
-- [ ] **U1 — `SpriteCanvas` additive changes** (`editors/sprite_editor/sprite_canvas.py`):
+- [x] **U1 — `SpriteCanvas` additive changes** (`editors/sprite_editor/sprite_canvas.py`):
   - `resizeEvent` currently forces `self.setMaximumWidth(h)` (square widget
     footprint) unconditionally — correct for sprites, wrong for a typically
     wide/room-sized background. Add a constructor flag,
@@ -91,6 +90,12 @@ dict); this just gives that metadata a second, more discoverable entry point.
   - Regression guard: add/extend a sprite-canvas test confirming
     `SpriteEditor` still gets a square-capped canvas and no overlay by
     default (nothing about sprite behavior should change).
+  - *(Done 2026-12-11: `SpriteCanvas(enforce_square=False)`,
+    `set_tile_grid_overlay(...)` / `get_tile_grid_overlay()` /
+    `tile_grid_cells()` (cells in image pixels, Tile Palette layout, drawn
+    clipped to the image, yellow over dark). Guard:
+    `tests/test_sprite_canvas_background_options.py`, 7 tests, 6 mutations
+    all caught.)*
 
 - [ ] **U2 — New package `editors/background_editor/`**, replacing the
   single-file `editors/background_editor.py` (same import path keeps

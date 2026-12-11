@@ -51,8 +51,16 @@ class SpriteCanvas(QAbstractScrollArea):
     key_pressed = Signal(int)  # forwards unhandled key for tool shortcuts
     context_menu_requested = Signal(QPoint)  # right-click global pos
 
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, enforce_square: bool = True):
         super().__init__(parent)
+
+        # Sprites keep a square footprint (width capped to height). A
+        # background editor passes False: its images are usually wide.
+        self._enforce_square = enforce_square
+
+        # Tile-grid overlay (background tilesets): None when off, else a
+        # tuple (tile_w, tile_h, h_sep, v_sep, h_offset, v_offset).
+        self._tile_grid = None
 
         # Canvas image (current frame being edited)
         self._image = QImage(32, 32, QImage.Format_ARGB32)
@@ -138,6 +146,48 @@ class SpriteCanvas(QAbstractScrollArea):
 
     def get_show_grid(self) -> bool:
         return self._show_grid
+
+    def set_tile_grid_overlay(self, tile_w: int, tile_h: int, h_sep: int = 0,
+                              v_sep: int = 0, h_offset: int = 0,
+                              v_offset: int = 0, enabled: bool = True):
+        """Show (or hide, enabled=False) a tileset grid over the image.
+
+        Same cell layout as the Room Editor's Tile Palette: cells of
+        tile_w x tile_h starting at (h_offset, v_offset), separated by
+        h_sep / v_sep pixels. Off by default; the sprite editor never
+        turns it on.
+        """
+        if enabled:
+            self._tile_grid = (max(1, int(tile_w)), max(1, int(tile_h)),
+                               max(0, int(h_sep)), max(0, int(v_sep)),
+                               max(0, int(h_offset)), max(0, int(v_offset)))
+        else:
+            self._tile_grid = None
+        self.viewport().update()
+
+    def get_tile_grid_overlay(self):
+        """The overlay's (tile_w, tile_h, h_sep, v_sep, h_offset, v_offset),
+        or None when it is off."""
+        return self._tile_grid
+
+    def tile_grid_cells(self) -> list:
+        """The overlay's cells as QRects in IMAGE pixel coordinates
+        (empty when the overlay is off). A cell that starts inside the
+        image is listed even if it runs past the edge, as in the Tile
+        Palette."""
+        if self._tile_grid is None:
+            return []
+        tw, th, hs, vs, hx, vy = self._tile_grid
+        img_w, img_h = self._image.width(), self._image.height()
+        cells = []
+        x = hx
+        while x < img_w:
+            y = vy
+            while y < img_h:
+                cells.append(QRect(x, y, tw, th))
+                y += th + vs
+            x += tw + hs
+        return cells
 
     def new_blank(self, width: int, height: int):
         """Create a new blank transparent image."""
@@ -274,6 +324,10 @@ class SpriteCanvas(QAbstractScrollArea):
         if self._show_grid and zoom >= 4:
             self._draw_grid(painter, ox, oy, img_w, img_h, zoom)
 
+        # Tileset grid overlay (background editor only)
+        if self._tile_grid is not None:
+            self._draw_tile_grid(painter, ox, oy, img_w, img_h, zoom)
+
         # Brush cursor overlay
         if self._hover_pixel and self._current_tool:
             self._draw_brush_cursor(painter, ox, oy, zoom, img_w, img_h)
@@ -307,6 +361,20 @@ class SpriteCanvas(QAbstractScrollArea):
         for y in range(img_h + 1):
             sy = oy + y * zoom
             painter.drawLine(ox, sy, ox + img_w * zoom, sy)
+
+    def _draw_tile_grid(self, painter: QPainter, ox, oy, img_w, img_h, zoom):
+        """Outline each tileset cell, clipped to the image."""
+        painter.save()
+        painter.setClipRect(QRect(ox, oy, img_w * zoom, img_h * zoom))
+        painter.setBrush(Qt.NoBrush)
+        # Dark outline then a light line, readable over any art.
+        for color in (QColor(0, 0, 0, 160), QColor(255, 255, 0, 200)):
+            painter.setPen(QPen(color, 1))
+            for cell in self.tile_grid_cells():
+                painter.drawRect(ox + cell.x() * zoom, oy + cell.y() * zoom,
+                                 cell.width() * zoom - 1,
+                                 cell.height() * zoom - 1)
+        painter.restore()
 
     def _draw_brush_cursor(self, painter: QPainter, ox, oy, zoom, img_w, img_h):
         """Draw a cursor overlay showing the brush/eraser footprint."""
@@ -374,9 +442,11 @@ class SpriteCanvas(QAbstractScrollArea):
     def resizeEvent(self, event):
         super().resizeEvent(event)
         # Enforce square: cap width to height so the canvas stays square
-        h = event.size().height()
-        if self.maximumWidth() != h:
-            self.setMaximumWidth(h)
+        # (sprites only; a background canvas may be any shape).
+        if self._enforce_square:
+            h = event.size().height()
+            if self.maximumWidth() != h:
+                self.setMaximumWidth(h)
         self._update_scrollbars()
 
     def scrollContentsBy(self, dx, dy):
