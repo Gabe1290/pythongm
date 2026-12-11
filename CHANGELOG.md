@@ -5,9 +5,26 @@ All notable changes to PyGameMaker will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.7.1] - 2026-12-11
 
 ### Fixed
+- **macOS: the released IDE opened two Dock icons and quitting either one closed both.** The
+  macOS build wrapped a onefile executable directly in the `.app` bundle — the bootloader launched
+  as one process (one icon), unpacked to a temp folder, then re-exec'd the real program as a
+  *second*, separate process outside the bundle (a second icon), with the first disappearing once
+  it handed off. Rebuilt as onedir (`EXE(exclude_binaries=True)` → `COLLECT()` → `BUNDLE()`),
+  matching the pattern already used for exported games. Takes effect on the next downloaded build.
+- **HTML5 export: a `#` in a message dialog showed as a literal `#` instead of a line break.**
+  GameMaker's `#`-means-newline convention (`\#` for a literal `#`) was already honored by the
+  desktop engine but never ported to the browser export's message/confirm dialogs.
+- **HTML5 export: a monster bouncing off a wall could register a false collision with something
+  a full grid cell away.** Repeated floating-point addition left its position a few `1e-13` off
+  an exact value, which was enough to flip a strict touch-exclusion check. Collision overlap is
+  now computed with a small tolerance instead of a bare strict inequality.
+- **HTML5 export: a collision handler could see a stale collision partner left over from an
+  earlier, unrelated collision.** The collision-context reference was never cleared after a
+  handler finished running, unlike the desktop engine, which already does this. Confirmed against
+  `maze_2`/`maze_3`/`maze_4`, `plateforme_3`, `raycast_2`/`raycast_3`.
 - **Linux: PyGameMaker shows its icon outside its own window.** A Linux executable cannot carry an
   icon the way the Windows `.exe` does, so the file manager, the dock and the applications menu
   showed a generic one. The release build now installs, for the current user, its icon and a
