@@ -442,7 +442,8 @@ to both the generated `categories` dict and the static pre-load toolbox.
   `editors/font_editor.py`), following the `scripts` editor's template —
   a thin `BaseEditor` form, not a re-import surface. Sound adds a Play/Stop
   preview button (`pygame.mixer`); background adds a read-only image
-  preview; font adds a live sample label. Wired into
+  preview (since 2026-12-11 a full paint editor, `editors/background_editor/`,
+  docs/BACKGROUND_EDITOR_PLAN.md); font adds a live sample label. Wired into
   `on_asset_double_clicked`'s dispatch and `_canonical_category` (the
   singular→plural rename-signal mapping — missing this would silently
   break the open-tab-on-rename path). Round-trip + no-dirty-on-load

@@ -341,12 +341,19 @@ class SpriteCanvas(QAbstractScrollArea):
     def _draw_checkerboard(self, painter: QPainter, ox, oy, w, h):
         """Draw a checkerboard pattern behind the image area."""
         painter.save()
-        painter.setClipRect(QRect(ox, oy, w, h).intersected(self.viewport().rect()))
+        visible = QRect(ox, oy, w, h).intersected(self.viewport().rect())
+        painter.setClipRect(visible)
         cs = _CHECKER_SIZE
         cols = w // cs + 2
         rows = h // cs + 2
-        for r in range(rows):
-            for c in range(cols):
+        # Only the cells that can show: a large background at high zoom
+        # has hundreds of thousands of off-screen cells (all clipped).
+        c0 = max(0, (visible.left() - ox) // cs)
+        r0 = max(0, (visible.top() - oy) // cs)
+        c1 = min(cols, (visible.right() - ox) // cs + 1)
+        r1 = min(rows, (visible.bottom() - oy) // cs + 1)
+        for r in range(r0, r1):
+            for c in range(c0, c1):
                 color = _CHECKER_LIGHT if (r + c) % 2 == 0 else _CHECKER_DARK
                 painter.fillRect(ox + c * cs, oy + r * cs, cs, cs, color)
         painter.restore()
@@ -355,10 +362,16 @@ class SpriteCanvas(QAbstractScrollArea):
         """Draw pixel grid lines."""
         pen = QPen(QColor(255, 255, 255, 40), 1)
         painter.setPen(pen)
-        for x in range(img_w + 1):
+        # Only the lines inside the viewport (see _draw_checkerboard).
+        vp = self.viewport().rect()
+        x0 = max(0, (vp.left() - ox) // zoom)
+        x1 = min(img_w, (vp.right() - ox) // zoom + 1)
+        y0 = max(0, (vp.top() - oy) // zoom)
+        y1 = min(img_h, (vp.bottom() - oy) // zoom + 1)
+        for x in range(x0, x1 + 1):
             sx = ox + x * zoom
             painter.drawLine(sx, oy, sx, oy + img_h * zoom)
-        for y in range(img_h + 1):
+        for y in range(y0, y1 + 1):
             sy = oy + y * zoom
             painter.drawLine(ox, sy, ox + img_w * zoom, sy)
 

@@ -48,7 +48,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 TS_PATH = REPO_ROOT / "translations" / "pygm2_fr.ts"
 QM_PATH = REPO_ROOT / "translations" / "pygm2_fr.qm"
 
-# (context, source) for all 167 strings this batch filled in. `source` is
+# (context, source) for the strings this batch filled in that the code still
+# uses (167 at the time; 163 since the background editor became a paint editor
+# on 2026-12-11 and dropped its four preview-placeholder strings). `source` is
 # the literal XML-entity-escaped text as it appears between <source> tags.
 SOURCES = [
     ('PyGameMakerIDE', '&amp;Find...'),
@@ -183,10 +185,6 @@ SOURCES = [
     ('UnusedAssetsDialog', 'Move {0} unused asset(s) to the Trash?'),
     ('BackgroundEditor', 'Tile horizontally'),
     ('BackgroundEditor', 'Tile vertically'),
-    ('BackgroundEditor', '(image not found)'),
-    ('BackgroundEditor', '(could not load image)'),
-    ('BackgroundEditor', '(no file)'),
-    ('BackgroundEditor', '(unknown)'),
     ('SoundEditor', 'Volume:'),
     ('SoundEditor', 'Loop'),
     ('SoundEditor', '▶ Play'),
@@ -220,7 +218,7 @@ SOURCES = [
     ('PyGameMakerIDE', 'Kivy export complete'),
 ]
 
-assert len(SOURCES) == 167, len(SOURCES)
+assert len(SOURCES) == 163, len(SOURCES)
 
 
 def _get_context_block(content, name):

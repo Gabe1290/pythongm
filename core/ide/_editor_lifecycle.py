@@ -396,8 +396,9 @@ class EditorLifecycleMixin:
                             self.tr("Failed to open sound editor: {0}").format(e))
 
     def open_background_editor(self, background_name: str, background_data: dict):
-        """Open a background asset in the minimal background editor (image
-        preview + tile-flags form). Mirrors open_script_editor's wiring."""
+        """Open a background asset in the background paint editor (canvas,
+        tools, tiling and tileset-grid settings). Mirrors
+        open_script_editor's wiring."""
         from editors.background_editor import BackgroundEditor
 
         key = self._editor_key('backgrounds', background_name)

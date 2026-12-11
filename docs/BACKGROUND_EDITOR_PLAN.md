@@ -1,6 +1,6 @@
 # Background Editor — upgrade from minimal form to a real paint editor
 
-Written 2026-12-11. Resume state: the checkboxes under **Units**. U1 done (2026-12-11).
+Written 2026-12-11. Resume state: the checkboxes under **Units**. U1–U3 done (2026-12-11); U4 (translations) next.
 
 ## Goal
 
@@ -97,7 +97,7 @@ dict); this just gives that metadata a second, more discoverable entry point.
     `tests/test_sprite_canvas_background_options.py`, 7 tests, 6 mutations
     all caught.)*
 
-- [ ] **U2 — New package `editors/background_editor/`**, replacing the
+- [x] **U2 — New package `editors/background_editor/`**, replacing the
   single-file `editors/background_editor.py` (same import path keeps
   working: `editors/background_editor/__init__.py` does
   `from .background_editor_main import BackgroundEditor`).
@@ -147,8 +147,25 @@ dict); this just gives that metadata a second, more discoverable entry point.
       so they port near-verbatim with the frame-sync lines dropped.
   - No other new files needed — tools/canvas/palette/resize-dialog all come
     from `editors.sprite_editor`.
+  - *(Done 2026-12-11. Differences from the sketch above, each tested:
+    (1) `save()` rewrites the image only when its pixels changed (or there
+    is no file yet), so toggling a checkbox never re-encodes a JPEG
+    background; drawing on a JPEG then writes `backgrounds/<name>.png`.
+    (2) An existing PNG inside `backgrounds/` is overwritten in place, even
+    under another name, so no orphan file is left. (3) The six tileset
+    fields are written only once the user touches the grid, so an old
+    project's `tile_width: 0` stays 0 (the Tile Palette's rule). (4)
+    `get_data()` starts from the record `load_data()` received, so unknown
+    keys survive even without `load_asset`. (5) The starting zoom fits the
+    image (`initial_zoom`: 1 for 1024×768, up to 10 for a small sheet). (6)
+    `SpriteCanvas` now draws only the visible checkerboard cells and pixel-
+    grid lines: a 1024×768 image at zoom 8 took 0.43 s per repaint (≈800k
+    off-screen cells), now ~10 ms; proven pixel-identical to the previous
+    canvas over 100 renders (5 image sizes × 5 zooms × 2 viewports ×
+    scrolled/not). Offscreen smoke on `maze_3`'s `background_tiles`: draw,
+    tileset overlay, save, undo all work.)*
 
-- [ ] **U3 — Tests.**
+- [x] **U3 — Tests.**
   - Rewrite `TestBackgroundEditor` in `tests/test_asset_type_editors.py`.
     The old assertions (`editor.preview_label.text()` containing "not
     found", tile-flag-only round trip) describe the old minimal editor and
@@ -182,6 +199,17 @@ dict); this just gives that metadata a second, more discoverable entry point.
     didn't regress the sprite editor), then the full suite as the final
     gate per this repo's own convention (see `CLAUDE.md`'s RAM caveat if
     running the whole suite locally is slow/risky on this machine).
+  - *(Done 2026-12-11. `TestBackgroundEditor` rewritten (6 tests, incl. the
+    untouched-tileset rule and dirty marking); new
+    `tests/test_background_editor_canvas.py` (18 tests: pencil stroke → PNG,
+    new file created, JPEG not rewritten / converted when drawn on, in-place
+    overwrite, floating selection flattened, tileset fields saved, undo/redo
+    of a stroke and of a resize, marquee is not an edit, overlay follows the
+    settings, initial zoom, visible-only checkerboard/grid). 14 mutations, all
+    caught. The French-gap list lost the four placeholder strings (167 →
+    163). pytest-qt is not in this machine's venv; it was installed to a
+    scratch folder (`pip install --target`) and put on PYTHONPATH to run the
+    `qtbot` tests.)*
 
 - [ ] **U4 — 10-language translation pass** for every new/reused string now
   resolving under the `BackgroundEditor` context (tool names/tooltips, size
