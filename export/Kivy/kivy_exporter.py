@@ -2782,8 +2782,12 @@ class {class_name}(Widget):
             do_tile_v = tile_v or vspeed != 0
             if do_tile_h or do_tile_v:
                 scroll = self._bg_layer_scroll[i]
-                ox = int(scroll[0]) + lx if do_tile_h else lx
-                oy = int(scroll[1]) + ly if do_tile_v else ly
+                # Wrap to [0, iw)/[0, ih) before stepping one tile back so
+                # the start lands in (-iw, 0]/(-ih, 0] -- an x/y offset >=
+                # the tile's own size would otherwise start the first tile
+                # inside the room, leaving an uncovered strip at the edge.
+                ox = (int(scroll[0]) + lx) % iw if do_tile_h else lx
+                oy = (int(scroll[1]) + ly) % ih if do_tile_v else ly
                 x = ox - iw if do_tile_h else lx
                 step_x = iw if do_tile_h else rw
                 step_y = ih if do_tile_v else rh

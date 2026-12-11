@@ -834,8 +834,15 @@ class GameRoom:
                 scroll[1] = (scroll[1] + vspeed) % img_h
 
             if do_tile_h or do_tile_v:
-                ox = int(scroll[0]) + lx if do_tile_h else lx
-                oy = int(scroll[1]) + ly if do_tile_v else ly
+                # Wrap to [0, img_w)/[0, img_h) before offsetting one tile
+                # back: sx/sy must land in (-img_w, 0]/(-img_h, 0] for the
+                # while-loop below to tile the room with no gap. Without the
+                # wrap, an x/y layer offset >= the tile's own size (anything
+                # outside one period) leaves sx/sy positive, so the loop's
+                # first tile starts inside the room instead of behind it,
+                # leaving an uncovered strip at the left/top.
+                ox = (int(scroll[0]) + lx) % img_w if do_tile_h else lx
+                oy = (int(scroll[1]) + ly) % img_h if do_tile_v else ly
                 sx = ox - img_w if do_tile_h else lx
                 sy = oy - img_h if do_tile_v else ly
                 step_x = img_w if do_tile_h else self.width

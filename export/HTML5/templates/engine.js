@@ -4749,8 +4749,14 @@ class GameRoom {
             const doTileV = !!layer.tile_v || vspeed !== 0;
             const scroll = this.bgLayerScroll[i] || [0, 0];
             if (doTileH || doTileV) {
-                const ox = doTileH ? Math.floor(scroll[0]) + lx : lx;
-                const oy = doTileV ? Math.floor(scroll[1]) + ly : ly;
+                // Wrap to [0, iw)/[0, ih) before stepping one tile back so
+                // sx/sy land in (-iw, 0]/(-ih, 0] -- an x/y offset >= the
+                // tile's own size would otherwise leave sx/sy positive,
+                // starting the first tile inside the room and leaving an
+                // uncovered strip at the left/top (JS's % can return
+                // negative, so wrap it positive first).
+                const ox = doTileH ? (((Math.floor(scroll[0]) + lx) % iw) + iw) % iw : lx;
+                const oy = doTileV ? (((Math.floor(scroll[1]) + ly) % ih) + ih) % ih : ly;
                 const sx = doTileH ? ox - iw : lx;
                 const sy = doTileV ? oy - ih : ly;
                 const stepX = doTileH ? iw : this.width;

@@ -753,15 +753,25 @@ class RoomCanvas(QWidget):
         if do_tile_h or do_tile_v:
             img_width = bg_pixmap.width()
             img_height = bg_pixmap.height()
-            x_count = (self.room_width // img_width) + 2 if do_tile_h else 1
-            y_count = (self.room_height // img_height) + 2 if do_tile_v else 1
-
-            for xt in range(x_count):
-                for yt in range(y_count):
-                    x_pos = lx + (xt * img_width if do_tile_h else 0)
-                    y_pos = ly + (yt * img_height if do_tile_v else 0)
-                    if x_pos < self.room_width and y_pos < self.room_height:
-                        painter.drawPixmap(x_pos, y_pos, bg_pixmap)
+            # Mirrors the runtime's GameRoom._render_bg_layers: wrap to
+            # [0, img_width)/[0, img_height) then step one tile back, so the
+            # first tile starts behind the room's left/top edge instead of
+            # at (lx, ly) -- the old xt/yt loop started exactly at (lx, ly)
+            # and only ever stepped forward, so any nonzero offset left a
+            # permanent gap along the left/top edge that the runtime (which
+            # does pre-roll) never showed, making the editor preview and the
+            # actual game disagree for every tiled-layer offset.
+            start_x = (lx % img_width) - img_width if do_tile_h else lx
+            start_y = (ly % img_height) - img_height if do_tile_v else ly
+            step_x = img_width if do_tile_h else self.room_width
+            step_y = img_height if do_tile_v else self.room_height
+            x = start_x
+            while x < self.room_width:
+                y = start_y
+                while y < self.room_height:
+                    painter.drawPixmap(x, y, bg_pixmap)
+                    y += step_y
+                x += step_x
         else:
             if layer.get('stretch', False):
                 painter.drawPixmap(lx, ly, self.room_width, self.room_height, bg_pixmap)
