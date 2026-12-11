@@ -1171,6 +1171,28 @@ function renderDrawCommands(ctx, cmds, game) {
 // GameObject.executeActions; recursive branch/repeat execution propagates it.
 const EXIT_EVENT_SENTINEL = Symbol('exit_event');
 
+// Mirrors runtime/game_runner.py's expand_hash_newlines: in a GameMaker
+// display string (show_message, show_question, ...) a bare `#` starts a new
+// line, while an escaped `\#` is a literal `#`. Desktop's dialogs already do
+// this; the HTML5 export's modalAlert/modalConfirm (native alert()/confirm(),
+// which DO respect real \n) passed the raw string straight through, so
+// "CONGRATULATIONS#You won" showed the literal `#` instead of two lines.
+function expandHashNewlines(text) {
+    if (typeof text !== 'string' || text.indexOf('#') === -1) return text;
+    let out = '';
+    for (let i = 0; i < text.length; i++) {
+        if (text[i] === '\\' && text[i + 1] === '#') {
+            out += '#';
+            i += 1;
+        } else if (text[i] === '#') {
+            out += '\n';
+        } else {
+            out += text[i];
+        }
+    }
+    return out;
+}
+
 // Mirrors runtime/collision.py's GameRunner._resolve_collision_event: find
 // the `collision_with_<X>` key in `events` that matches `otherName`, trying
 // the exact name first, then walking otherName's own `parent` chain (object
@@ -3975,9 +3997,20 @@ class GameObject {
         return colliding[0];
     }
 
+    // Strict overlap (edges merely touching never counts), with a tiny
+    // epsilon against floating-point noise: a continuously-moving instance
+    // bounced off a solid (e.g. maze_3's monster_ud, speed "32/6" reversed
+    // on collision_with_wall_corner) settles at whatever position repeated
+    // float addition landed it on, not a clean integer -- close to, but not
+    // exactly, the next grid line (observed: 352.0000000000007). Without the
+    // epsilon that 7e-13 overshoot was enough to flip the strict "<"/">"
+    // into "true", reporting a collision between instances a whole grid
+    // cell apart that were only ever exactly adjacent.
     rectsCollide(r1, r2) {
-        return r1.x < r2.x + r2.width && r1.x + r1.width > r2.x &&
-               r1.y < r2.y + r2.height && r1.y + r1.height > r2.y;
+        const EPS = 1e-6;
+        const overlapX = Math.min(r1.x + r1.width, r2.x + r2.width) - Math.max(r1.x, r2.x);
+        const overlapY = Math.min(r1.y + r1.height, r2.y + r2.height) - Math.max(r1.y, r2.y);
+        return overlapX > EPS && overlapY > EPS;
     }
 
     // Get bounding box accounting for sprite origin
@@ -5077,12 +5110,12 @@ class Game {
     }
 
     modalAlert(message) {
-        alert(message);
+        alert(expandHashNewlines(message));
         this.releaseHeldKeys();
     }
 
     modalConfirm(message) {
-        const answer = confirm(message);
+        const answer = confirm(expandHashNewlines(message));
         this.releaseHeldKeys();
         return answer;
     }
