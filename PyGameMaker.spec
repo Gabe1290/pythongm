@@ -257,38 +257,61 @@ pyz = PYZ(a.pure, a.zipped_data, cipher=None)
 # Version info file path (Windows only)
 version_file = str(project_dir / 'version_info.txt') if sys.platform == 'win32' else None
 
-# Create the single-file executable
-exe = EXE(
-    pyz,
-    a.scripts,
-    a.binaries,
-    a.zipfiles,
-    a.datas,
-    [],
-    name=APP_NAME,
-    debug=False,
-    bootloader_ignore_signals=False,
-    strip=False,
-    upx=False,  # Disabled - UPX on large Qt apps is extremely slow
-    upx_exclude=[],
-    runtime_tmpdir=None,
-    console=False,  # GUI application, no console window
-    disable_windowed_traceback=False,
-    argv_emulation=False,
-    target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
-    version=version_file,
-    icon=str(project_dir / 'resources' / 'icon.ico') if sys.platform == 'win32' else None,
-)
-
-# macOS: wrap the onefile executable in a proper .app bundle so it gets a
-# Dock/Finder icon and a display name. EXE()'s own icon= param only affects
-# Windows .exe file icons; macOS icons require a BUNDLE with an .icns.
+# macOS needs onedir + COLLECT() + BUNDLE(), not a onefile EXE() wrapped
+# directly in BUNDLE() -- a .app IS a directory, and wrapping a onefile
+# executable in one reproduces PyInstaller's well-documented macOS
+# onefile-in-.app bug: the bootloader launches, unpacks itself to a temp
+# dir, then re-execs the real program from OUTSIDE the bundle -- a bare
+# Mach-O process Finder never launched as a .app, so it gets its own,
+# second Dock icon (classroom report: first double-click opens a window
+# that immediately closes -- the bootloader's icon disappearing once it
+# hands off -- second double-click shows the IDE working, but with two
+# Dock icons, and quitting either one kills the whole thing since they're
+# really just the two ends of a single process handoff). The desktop game
+# exporter (export/macos/macos_exporter.py) already learned this lesson
+# for exported games; the IDE's own packaging here never did.
 if sys.platform == 'darwin':
+    # EXE holds only the bootloader (exclude_binaries=True); COLLECT
+    # gathers the rest beside it, and BUNDLE wraps the COLLECT directory,
+    # not the EXE -- so the single process Finder launches is the real
+    # program the whole time, with no unpack-and-re-exec step.
+    exe = EXE(
+        pyz,
+        a.scripts,
+        [],
+        exclude_binaries=True,
+        name=APP_NAME,
+        debug=False,
+        bootloader_ignore_signals=False,
+        strip=False,
+        upx=False,  # Disabled - UPX on large Qt apps is extremely slow
+        console=False,  # GUI application, no console window
+        disable_windowed_traceback=False,
+        argv_emulation=False,
+        target_arch=None,
+        codesign_identity=None,
+        entitlements_file=None,
+        version=version_file,
+    )
+
+    coll = COLLECT(
+        exe,
+        a.binaries,
+        a.zipfiles,
+        a.datas,
+        strip=False,
+        upx=False,
+        upx_exclude=[],
+        name=APP_NAME,
+    )
+
+    # Wrap the COLLECT (not the EXE) in a proper .app bundle so it gets a
+    # Dock/Finder icon and a display name. EXE()'s own icon= param only
+    # affects Windows .exe file icons; macOS icons require a BUNDLE with
+    # an .icns.
     icns_path = project_dir / 'resources' / 'icon.icns'
     app = BUNDLE(
-        exe,
+        coll,
         name=f'{APP_NAME}.app',
         icon=str(icns_path) if icns_path.exists() else None,
         bundle_identifier='com.pygamemaker.ide',
@@ -299,4 +322,30 @@ if sys.platform == 'darwin':
             'CFBundleShortVersionString': VERSION,
             'NSHighResolutionCapable': True,
         },
+    )
+else:
+    # Windows/Linux: a single-file artifact a student can hand to a
+    # classmate on a USB stick.
+    exe = EXE(
+        pyz,
+        a.scripts,
+        a.binaries,
+        a.zipfiles,
+        a.datas,
+        [],
+        name=APP_NAME,
+        debug=False,
+        bootloader_ignore_signals=False,
+        strip=False,
+        upx=False,  # Disabled - UPX on large Qt apps is extremely slow
+        upx_exclude=[],
+        runtime_tmpdir=None,
+        console=False,  # GUI application, no console window
+        disable_windowed_traceback=False,
+        argv_emulation=False,
+        target_arch=None,
+        codesign_identity=None,
+        entitlements_file=None,
+        version=version_file,
+        icon=str(project_dir / 'resources' / 'icon.ico') if sys.platform == 'win32' else None,
     )
