@@ -172,7 +172,7 @@ _LANGUAGES = {
 # language -> {English drop-down value: label}; languages without a CHOICES table show the values.
 _CHOICES = {"fr": _CHOICES_FR}
 for _lang, _module in (("de", translations_de), ("it", translations_it), ("ru", translations_ru),
-                       ("uk", translations_uk), ("pl", translations_pl)):
+                       ("uk", translations_uk), ("pl", translations_pl), ("sl", translations_sl)):
     _CHOICES[_lang] = _module.CHOICES
 
 PLUGIN_GENERATED_BLOCK_TRANSLATIONS = {

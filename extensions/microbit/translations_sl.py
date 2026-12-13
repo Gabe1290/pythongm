@@ -120,3 +120,24 @@ EVENTS = {
     "microbit_radio_received": "Radijsko sporočilo prejeto",
     "microbit_sound_done": "Zvok končan",
 }
+
+# The labels of its drop-down values (the block still stores the English value).
+CHOICES = {
+    "ab": "A+B",
+    "logo": "logotip",
+    "shake": "stresanje",
+    "face up": "zaslon navzgor",
+    "face down": "zaslon navzdol",
+    "freefall": "prosti pad",
+    "accelerometer x": "merilnik pospeška x",
+    "accelerometer y": "merilnik pospeška y",
+    "accelerometer z": "merilnik pospeška z",
+    "acceleration strength": "jakost pospeška",
+    "compass heading": "smer kompasa",
+    "light level": "raven svetlobe",
+    "temperature": "temperatura",
+    "sound level": "raven zvoka",
+    "pin 0 analog": "pin 0 analogno",
+    "pin 1 analog": "pin 1 analogno",
+    "pin 2 analog": "pin 2 analogno",
+}

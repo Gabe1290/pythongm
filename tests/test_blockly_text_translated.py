@@ -65,6 +65,9 @@ ALLOWED = {
     },
     "uk": _EVERYWHERE | _ENGLISH_KEYCAPS,
     "ru": _EVERYWHERE | _ENGLISH_KEYCAPS,
+    # Slovenian: "do" and "test" are Blockly's own Slovenian, "Sprite" and
+    # "obsidian" the IDE's own Slovenian terms (config/ui_names/sl.py).
+    "sl": _EVERYWHERE | _ENGLISH_KEYCAPS | {"Sprite:", "do", "obsidian", "test"},
 }
 
 
