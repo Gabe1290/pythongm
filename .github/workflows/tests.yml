@@ -105,7 +105,10 @@ jobs:
           # can't interrupt those.
           cd tests && xvfb-run -a --server-args="-screen 0 1920x1080x24" \
             pytest test_widgets.py -v -m widget --tb=short -o qt_api=pyside6 \
-            --timeout=60 --timeout-method=thread 2>&1 | tee ../pytest-widget.log || exit_code=$?
+            --timeout=60 --timeout-method=thread 2>&1 | tee ../pytest-widget.log
+          # pytest's own status: the pipe's is tee's (always 0), and these steps run
+          # without pipefail, so "|| exit_code=$?" never saw a failure (until 2026-12-13).
+          exit_code=${PIPESTATUS[0]}
           # Exit 139 is SIGSEGV. A Qt WebEngine crash during interpreter teardown, AFTER every test
           # ran, is harmless; a crash in the middle is not: it silently skipped every later test
           # (the Integration job stopped at 26% from 2026-11-22 to 2026-12-08 and still showed green).
@@ -189,12 +192,14 @@ jobs:
             [ ${#part[@]} -eq 0 ] && continue
             log="../pytest-integration-$i.log"
             echo "::group::chunk $((i + 1))/4: ${part[0]} .. ${part[-1]}"
-            code=0
             # A hard limit per chunk too: a process that hangs AFTER its summary (QtWebEngine
             # teardown) is killed instead of holding the job until its 60-minute timeout.
             timeout -k 30 1500 xvfb-run -a --server-args="-screen 0 1920x1080x24" \
               pytest "${part[@]}" -v --tb=short \
-              -o qt_api=pyside6 --timeout=60 --timeout-method=thread 2>&1 | tee "$log" || code=$?
+              -o qt_api=pyside6 --timeout=60 --timeout-method=thread 2>&1 | tee "$log"
+            # pytest's own status (see the widget job): "|| code=$?" read tee's, so a
+            # failing test was reported green from 2026-12-08 to 2026-12-13.
+            code=${PIPESTATUS[0]}
             echo "::endgroup::"
             # 139 = segfault, 124/137 = killed by the chunk's time limit.
             if [ "$code" -eq 139 ] || [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then

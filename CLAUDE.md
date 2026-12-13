@@ -65,7 +65,10 @@ From the repo root:
   clean final summary, and sets `PYGM_PYTEST_HARD_EXIT=1` (`tests/conftest.py`: exit
   right after the summary, skipping a QtWebEngine teardown that otherwise hung 41 min);
   ~15 min, ~10,800 tests. When you rely on CI as the gate, **check that all 4 chunks
-  printed a summary**, not just that the run is green. Landmines found on the way:
+  printed a summary**, not just that the run is green. **Also from 2026-12-08 to
+  2026-12-13 a FAILING test still showed green**: `pytest ... | tee log || code=$?`
+  took tee's status (GitHub's default `bash -e` has no pipefail); both jobs now read
+  `${PIPESTATUS[0]}`, guarded by `tests/test_ci_pipe_exit_status.py`. Landmines found on the way:
   in one long process the widgets tests leave behind can make `app.allWidgets()` hand
   PySide a freed widget and segfault (any test that switches language) -- so dispose a
   test's widgets for real (`conftest.dispose_qt_widget`, not a bare `deleteLater()`);
