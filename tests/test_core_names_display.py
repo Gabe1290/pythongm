@@ -16,7 +16,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from conftest import skip_without_pyside6  # noqa: E402
+from conftest import skip_without_pyside6, dispose_qt_widget  # noqa: E402
 
 pytestmark = skip_without_pyside6
 
@@ -61,7 +61,7 @@ def test_the_dialog_shows_the_french_name(lang):
     try:
         assert "Définir la vitesse horizontale" in d.windowTitle()
     finally:
-        d.deleteLater()
+        dispose_qt_widget(d)
 
 
 def test_the_panel_tree_shows_the_french_name(lang):
@@ -75,7 +75,7 @@ def test_the_panel_tree_shows_the_french_name(lang):
         texts = [top.child(i).text(0) for i in range(top.childCount())]
         assert any("Définir la vitesse horizontale" in t for t in texts), texts
     finally:
-        panel.deleteLater()
+        dispose_qt_widget(panel)
 
 
 def test_every_choice_saves_back_unchanged_in_french(lang):
@@ -88,7 +88,7 @@ def test_every_choice_saves_back_unchanged_in_french(lang):
                 assert d.get_parameter_values()[param.name] == str(option), (name, param.name, option)
                 checked += 1
             finally:
-                d.deleteLater()
+                dispose_qt_widget(d)
     assert checked > 100
 
 
@@ -102,7 +102,7 @@ def test_a_translated_choice_is_shown_translated_and_saved_in_english(lang):
         assert combo.currentText() == "droite" and combo.currentData() == "right"
         assert d.get_parameter_values()["direction"] == "right"
     finally:
-        d.deleteLater()
+        dispose_qt_widget(d)
 
 
 def test_a_typed_object_name_is_still_saved_as_typed(lang):
@@ -113,7 +113,7 @@ def test_a_typed_object_name_is_still_saved_as_typed(lang):
         combo.setEditText("obj_lava")
         assert d.get_parameter_values()["object_type"] == "obj_lava"
     finally:
-        d.deleteLater()
+        dispose_qt_widget(d)
 
 
 def test_english_is_unchanged(lang):
@@ -124,7 +124,7 @@ def test_english_is_unchanged(lang):
         assert combo.currentText() == "left"
         assert "Move Grid" in d.windowTitle()
     finally:
-        d.deleteLater()
+        dispose_qt_widget(d)
 
 
 def test_the_dialog_and_panel_in_japanese(lang):
@@ -153,5 +153,5 @@ def test_the_dialog_and_panel_in_japanese(lang):
         assert "作成" in top.text(0), top.text(0)
         assert "横の速さを設定" in top.child(0).text(0), top.child(0).text(0)
     finally:
-        d.deleteLater()
-        panel.deleteLater()
+        dispose_qt_widget(d)
+        dispose_qt_widget(panel)
