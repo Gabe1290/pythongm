@@ -1,7 +1,10 @@
 # Project status — where things actually stand
 
 **Read this first.** Written 2026-09-02 and revised 2026-09-06 (items 1
-and 2 had both gone stale within days — see their own notes), after a full
+and 2 had both gone stale within days — see their own notes); **revised
+again 2026-12-13**: items 9 and 10 brought up to date, item 11 added, and an
+index of the ~30 plan docs written since September (see "Plan index" below),
+after a full
 audit of every
 planning/audit/status document that had accumulated in `docs/` since
 early 2026 (~50 files). Each doc's own status claim was verified against
@@ -29,9 +32,11 @@ not as a standalone sweep.
 
 ## Currently open work
 
-> **Working queue (2026-10-29):** `docs/OPEN_WORK_2026-10-29.md` is a checkbox list of
-> what is open right now, in the order to work it. The numbered items below are the
-> older, larger initiatives.
+> **Working queues:** `docs/OPEN_WORK_2026-11-22.md` is the current code/translation
+> queue (U3–U14 open: Blockly workspace in ru/sl/es/pt/ja/zh, in-app lessons 02–08 in
+> it/uk/ru/sl, the es/pt lesson block pictures). `docs/OPEN_WORK_2026-10-29.md` has only
+> hardware/device items left (C1–C5). The numbered items below are the larger
+> initiatives; the "Plan index" after them lists every plan doc and its state.
 
 This is the complete list. Everything else that used to be tracked in
 `docs/` is done and has been deleted.
@@ -342,30 +347,90 @@ dozen now-deleted docs:
 - Antivirus false-positive scan on the Windows `.exe`; real mobile-
   browser/touch testing for HTML5 exports.
 
-9. **`docs/MICROBIT_EXTENSION_PLAN.md` — micro:bit simulator, Stage S
-   (S0–S12) DONE 2026-10-26; Stages L / X / P open and not started.**
-   A folder extension (`extensions/microbit/`, ~2,600 lines of Python + ~300 tests) that
-   draws a simulated BBC micro:bit in the game window: 16 actions, 24 events,
-   a clickable board with a sensor strip, square-wave sound, a radio between
-   boards, the `microbit_1` sample and a wiki page in English and French.
-   Core grew **one** small generic seam (extensions can translate their
-   generated Blockly blocks); everything else used existing hooks. **Open:**
-   a live link to a real board (L), MicroPython export (X) and HTML5/Kivy
-   parity (P) — see `TODO.md`'s "micro:bit extension — follow-ups" — plus the
-   by-ear / by-eye checks in `docs/RELEASE_QA_CHECKLIST.md` §11a.
+9. **`docs/MICROBIT_EXTENSION_PLAN.md` — micro:bit. Stages S, X and P DONE;
+   only Stage L (live link) open, and it needs a real board.**
+   *(Revised 2026-12-13; this entry used to say X and P were not started.)*
+   Stage S (simulator, 2026-10-26): `extensions/microbit/`, 16 actions, 24 events,
+   clickable board, sound, radio, sample `microbit_1`, wiki in all nine languages.
+   Stage X (MicroPython export, `docs/MICROBIT_STAGE_X_PLAN.md`, 2026-10-27): File →
+   "Export micro:bit (MicroPython) code...", copy to a board via `microfs`, and a
+   ready-to-flash `.hex` for V1, V2 and a Universal Hex
+   (`docs/MICROBIT_V2_HEX_PLAN.md`). Stage P (HTML5 + Kivy run the simulator,
+   `docs/MICROBIT_STAGE_P_PLAN.md`, 2026-10-29). Follow-ups M1–M6
+   (`docs/MICROBIT_FOLLOWUPS_PLAN.md`, 2026-11-01; M7 only if a teacher asks).
+   **Open, all needing hardware or eyes:** Stage L (a real board over USB serial);
+   that the built `.hex` files boot on real V1/V2 boards; the exported board on a
+   real phone/touch screen; the by-ear/by-eye checks in
+   `docs/RELEASE_QA_CHECKLIST.md` §11a (`docs/OPEN_WORK_2026-10-29.md` C1–C4).
 
-10. **`docs/AUTO_UPDATE_PLAN.md` — updating the released executables.
-    Planned 2026-12-07; NOTHING built yet.** Level 1 (U1–U5): a `latest.json`
-    release asset + a throttled background check + an "update available" bar
-    (all platforms). Level 2 (U6–U12): install in place on Windows and Linux —
-    download, SHA-256 check, self-test the new build (`--pygm-self-test`),
-    swap, keep `PyGameMaker.old`, restart after the single-instance lock is
-    released. macOS stays at the notice. **First step: the owner confirms
-    decisions D1–D7** (the units assume the recommended options). The plan's
-    checkboxes are the resume state; U9's Windows half and U12 need a Windows
-    box, the TLS check in U3 and U12's Linux half need the frozen Linux build.
+10. **`docs/AUTO_UPDATE_PLAN.md` — updating the released executables. U1–U11
+    DONE (shipped in 1.7.0; Install is on); only U12, real-machine QA, open.**
+    *(Revised 2026-12-13; this entry used to say nothing was built.)* An
+    "update available" bar on every platform; on Windows and Linux, Install
+    downloads, checks the SHA-256, self-tests the new build, swaps it in
+    (keeping `.old`), restarts, and removes `.old` once the new build has run
+    10 s. Rehearsed for real: Linux (dev box, 1.6.3 → 1.6.4-rc.1) and Windows 11
+    with the `.exe` in Downloads (1.7.0 → 1.7.1-rc.1), both passed
+    (`tools/rehearse_update.py`, workflow `update-rehearsal.yml`, QA §18b).
+    **Open:** Windows with the `.exe` on the Desktop and in a read-only folder,
+    the Debian 12 classroom image (and a reset-at-logout account), an offline
+    machine, the school proxy, and a run between two published `-rc`
+    pre-releases (needs the owner's go-ahead to publish). The wiki FAQ entry
+    "How does Install work?" (EN + FR) is written but not published.
+
+11. **`docs/BACKGROUND_EDITOR_PLAN.md` — a paint editor for backgrounds. DONE
+    2026-12-11 (U1–U4).** Backgrounds open in a real paint editor (the sprite
+    editor's tools on one image) with the tiling flags and the tileset grid
+    (shown over the canvas) in its side panel; translated in all 11 languages.
+    **Open:** nobody has used it by hand in the IDE yet.
 
 ---
+
+## Plan index (added 2026-12-13)
+
+Every plan/registry doc in `docs/` written after the September cleanup, and
+whether it is closed. "Stale boxes" means the work landed (checked against the
+code on 2026-12-13) but the doc's checkboxes were never ticked.
+
+**Closed:**
+`BACKGROUND_EDITOR_PLAN.md` · `BLOCKLY_BLOCK_AUDIT_2026-10-08.md` ·
+`BLOCKLY_REMAINING_CATEGORY_ISSUES_PLAN.md` · `BLOCKLY_SCRATCH_PARITY_PLAN.md`
+(human-eyes check left) · `BLOCKLY_TOOLBOX_GATING_PLAN.md` ·
+`BLOCK_WORLD_CRAFTING_PLAN.md` · `CORE_NAMES_I18N_PLAN.md` ·
+`FULL_AUDIT_2026-09-07.md` (39/39) · `KID_UI_SIMPLIFICATION_PLAN.md` (leftovers
+in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
+`MAZE_3_BLOCKLY_COURSE_PLAN.md` · `MICROBIT_STAGE_X_PLAN.md` ·
+`MICROBIT_V2_HEX_PLAN.md` · `MICROBIT_STAGE_P_PLAN.md` ·
+`MICROBIT_FOLLOWUPS_PLAN.md` · `RAYCAST_STAIRS_PLAN.md` ·
+`RAYCAST_CEILINGS_TELEPORT_PLAN.md` · `RAYCAST_ELEVATORS_PLAN.md` ·
+`RAYCAST_TUTORIALS_PLAN.md` · `THYMIO_PANEL_I18N_PLAN.md` ·
+`TUTORIAL_16_FRUIT_BASKET_PLAN.md` · `TUTORIAL_HANDOUTS_PLAN.md` ·
+`WIKI_TUTORIAL_SCREENSHOTS_PLAN.md`.
+
+**Closed, stale boxes:**
+- `TUTORIAL_15_FRUIT_FUSION_PLAN.md` — U1 is unticked "in progress", but
+  `build_t15` is in `tools/tutorial_reference_projects.py`, covered by
+  `tests/test_tutorial_reference_projects.py`, and its checkpoint zip is in
+  `wiki/downloads/solutions/`.
+- `TUTORIAL_BLOCKLY_WORDING_AUDIT_2026-10-16.md` — the 32 unticked file boxes
+  are Part B's list, which its own Part B section marks DONE (no "Create
+  Event" left in the English or French lessons). Still open inside it: Part D
+  (a reliable re-scan; the first attempt's matcher gave 896 false positives).
+  The **Portuguese** lessons still say "Create Event" in 11 pages (outside that
+  audit's EN + FR scope).
+
+**Open:**
+- `OPEN_WORK_2026-11-22.md` — U3–U14 (see the queue note at the top).
+- `OPEN_WORK_2026-10-29.md` — C1–C5, all hardware.
+- `AUTO_UPDATE_PLAN.md` — U12 (item 10).
+- `MULTIPLAYER_LAN_V2_PLAN.md`, `MULTIPLAYER_FILE_EXCHANGE_PLAN.md` — real
+  two-machine QA only (items 1 and 7).
+- `NOW_PLAN_2026-09-06.md` — A3.3 (Block World fps, on hold) and B1–B6 (manual
+  checks, all also in `RELEASE_QA_CHECKLIST.md`).
+- `BLOCK_WORLD_PERF_PLAN.md` — 2.1/2.2, on hold by the owner's decision.
+- `POLISH_I18N_PLAN.md` — P2.4, an offscreen screenshot of the Polish Blockly
+  toolbox.
+- `RELEASE_QA_CHECKLIST.md` — the standing manual pass (55 unticked).
 
 ## What was deleted, and why it's safe
 
