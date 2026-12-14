@@ -5,6 +5,24 @@ Written 2026-12-14. **Status: scope settled 2026-12-14** (owner answered O1–O6
 The next unit is W1. Work it unit by unit, one commit
 each; the checkboxes are the resume state.
 
+## Where to pick up (2026-12-14)
+
+W1-W9 are done, committed and pushed; **W10 (translate the interface, French first) is next**.
+Suggested to the owner, not yet decided: publish a test copy early so W0b (Google Sites embed) can
+be checked (needs explicit approval), and write web versions of lessons 1-4 (FR + EN), because the
+lesson texts describe the desktop app.
+
+Running the tests (from the repo root):
+- `python -m pytest tests/test_web_*.py -q -rs` needs Playwright + Chromium; with `node` missing from
+  `PATH` several tests **skip** silently, so read the skip list. About 90 s for the whole web set.
+- `cd web && node --test` (no directory argument). This Linux box had no `node`; Playwright's bundled
+  one (`venv/lib/python*/site-packages/playwright/driver/node`), symlinked onto `PATH`, worked.
+- After changing anything `web/data/` is generated from: `python tools/gen_web_data.py` (`--check`).
+- Try the editor: `python -m http.server -d web` and open `http://localhost:8000/`.
+
+Last full web run: 47 Python tests passed, none skipped; 62 Node tests passed. The rest of the
+repository's test suite was not run during this work.
+
 ## Goal
 
 A simplified PyGameMaker that runs 100% in a browser, from a static web page (no server, no
