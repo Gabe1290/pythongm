@@ -4,6 +4,7 @@
 
 import { checkProjectFormat, ProjectTooNewError } from './project_format.js';
 import { readZip, writeZip } from './zip.js';
+import { Assets } from './assets.js';
 
 export { ProjectTooNewError };
 
@@ -65,6 +66,13 @@ export class Project {
     this.dirty = false;            // changed since opened / last saved
     this._dataTouched = false;     // project.json must be re-serialised
     this._listeners = new Set();
+    this._assets = null;
+  }
+
+  /** The asset list/editing model (assets.js). `options` ({ actions }) only matters on the first call. */
+  assets(options) {
+    if (!this._assets) this._assets = new Assets(this, options);
+    return this._assets;
   }
 
   get name() { return typeof this.data.name === 'string' && this.data.name ? this.data.name : 'project'; }
@@ -92,6 +100,7 @@ export class Project {
 
   /** The files to save: untouched ones verbatim; project.json re-serialised only if it was touched. */
   toFiles() {
+    this._assets?.commit();
     const out = new Map(this.files);
     if (this._dataTouched) out.set('project.json', te.encode(JSON.stringify(this.data, null, 2)));
     return out;

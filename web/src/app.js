@@ -5,10 +5,12 @@ import { Project, ProjectError, ProjectTooNewError } from './project.js';
 import { ZipError } from './zip.js';
 import { SUPPORTED_FORMAT } from './project_format.js';
 import { DraftStore, createAutosaver, openBrowserBackend } from './store.js';
+import { AssetError, KINDS } from './assets.js';
 import { t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { project: null, store: null, autosaver: null };
+const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null };
+const CREATABLE = ['objects', 'rooms'];
 
 function say(text, kind = 'info') {
   const el = $('status');
@@ -32,9 +34,66 @@ function render() {
   const counts = Object.entries(p.assetCounts()).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(', ');
   $('summary').textContent = t('summary', { name: p.name, counts: counts || t('noAssets') });
   $('dirty').textContent = p.dirty ? t('unsaved') : '';
+  renderAssets();
 }
 
-function setProject(project) {
+function assetsOf(p) { return p.assets({ actions: state.actions }); }
+
+function renderAssets() {
+  const box = $('assets');
+  box.replaceChildren();
+  const p = state.project;
+  if (!p) return;
+  const assets = assetsOf(p);
+  for (const kind of KINDS) {
+    const names = assets.names(kind);
+    if (!names.length && !CREATABLE.includes(kind)) continue;
+    const sec = document.createElement('section');
+    sec.dataset.kind = kind;
+    const h = document.createElement('h2');
+    h.append(`${t('kind_' + kind)} (${names.length}) `);
+    if (CREATABLE.includes(kind)) h.append(button(t('new'), () => assetAction(() => {
+      const name = window.prompt(t('newName', { kind: t('kind_' + kind) }), assets.uniqueName(kind, kind === 'rooms' ? 'room' : 'obj_'));
+      if (name !== null) assets.create(kind, name);
+    })));
+    sec.append(h);
+    const ul = document.createElement('ul');
+    for (const name of names) {
+      const li = document.createElement('li');
+      const label = document.createElement('span');
+      label.className = 'name'; label.textContent = name;           // never innerHTML: names come from the file
+      li.append(label,
+        button(t('rename'), () => assetAction(() => {
+          const to = window.prompt(t('renameTo', { name }), name);
+          if (to !== null && to.trim() !== name) assets.rename(kind, name, to);
+        })),
+        button(t('delete'), () => assetAction(() => {
+          const uses = assets.usages(kind, name);
+          if (!window.confirm(uses.length ? t('deleteUsed', { name, n: uses.length }) : t('deleteAsk', { name }))) return;
+          assets.remove(kind, name);
+        })));
+      ul.append(li);
+    }
+    sec.append(ul);
+    box.append(sec);
+  }
+}
+
+function button(text, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = text; b.addEventListener('click', onClick);
+  return b;
+}
+
+function assetAction(fn) {
+  try { fn(); say(''); } catch (e) {
+    if (e instanceof AssetError) say(e.message, 'error'); else throw e;
+  }
+  render();
+}
+
+async function setProject(project) {
+  await state.actionsReady;                          // the asset model reads the action list once
   state.project = project;
   project.onChange(() => { render(); state.autosaver?.notify(); });
   $('recover').hidden = true;
@@ -45,7 +104,7 @@ async function openFile(file) {
   if (state.project?.dirty && !window.confirm(t('discardChanges'))) return;
   try {
     const project = await Project.fromZip(await file.arrayBuffer());
-    setProject(project);
+    await setProject(project);
     say('');
     await state.autosaver?.flush();          // the opened project becomes the draft straight away
   } catch (e) {
@@ -81,6 +140,8 @@ async function init() {
   $('recoverTitle').textContent = t('recoverTitle');
   $('restore').textContent = t('recover'); $('discard').textContent = t('discard');
 
+  state.actionsReady = fetch('data/actions.json').then((r) => r.json()).then((d) => { state.actions = d.actions || []; })
+    .catch(() => { state.actions = []; });           // needed for reference tracking when renaming
   const backend = await openBrowserBackend();
   state.store = new DraftStore(backend);
   state.autosaver = createAutosaver(state.store, () => state.project,
@@ -93,7 +154,7 @@ async function init() {
   document.addEventListener('dragover', (ev) => ev.preventDefault());
   document.addEventListener('drop', (ev) => { ev.preventDefault(); const f = ev.dataTransfer?.files?.[0]; if (f) openFile(f); });
   $('restore').addEventListener('click', async () => {
-    try { const draft = await state.store.load(); draft.dirty = true; setProject(draft); say(''); } catch (e) { say(describeError(e), 'error'); }
+    try { const draft = await state.store.load(); draft.dirty = true; await setProject(draft); say(''); } catch (e) { say(describeError(e), 'error'); }
   });
   $('discard').addEventListener('click', async () => { await state.store.clear(); $('recover').hidden = true; });
   window.addEventListener('beforeunload', (ev) => { if (state.project?.dirty) { ev.preventDefault(); ev.returnValue = ''; } });

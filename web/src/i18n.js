@@ -11,6 +11,12 @@ const EN = {
   noAssets: 'no assets',
   saved: 'Saved {file}.',
   unsaved: 'Unsaved changes',
+  kind_objects: 'Objects', kind_sprites: 'Sprites', kind_rooms: 'Rooms', kind_sounds: 'Sounds', kind_backgrounds: 'Backgrounds',
+  new: 'New', rename: 'Rename', delete: 'Delete',
+  newName: 'Name of the new {kind}:',
+  renameTo: 'New name for {name}:',
+  deleteAsk: 'Delete {name}? This cannot be undone here.',
+  deleteUsed: '{name} is used in {n} place(s). Delete it anyway? This cannot be undone here.',
   discardChanges: 'The open project has unsaved changes. Open another project and lose them?',
   keepsInBrowser: 'Your work is kept in this browser while you edit. Use "Save as .zip" to keep a copy; the zip also opens in the desktop PyGameMaker.',
   autosaveOn: 'Autosave: on',
@@ -25,6 +31,14 @@ const EN = {
   badJson: 'project.json is damaged and cannot be read.',
   badZip: 'This file could not be read as a zip: {detail}',
   readError: 'Could not open this file.',
+  name_empty: 'Asset name cannot be empty.',
+  name_chars: 'Asset name contains invalid characters: {chars}',
+  name_reserved: "'{name}' is a reserved system name.",
+  name_long: 'Asset name is too long (maximum 100 characters).',
+  name_dot: 'Asset name cannot start or end with a dot.',
+  name_digits: 'A name cannot be made only of digits; add a letter (for example room_1).',
+  name_exists: 'An asset called "{name}" already exists.',
+  name_exists_case: 'A name differing only by capital letters already exists ("{other}"); choose another name.',
 };
 
 export function t(key, vars = {}) {

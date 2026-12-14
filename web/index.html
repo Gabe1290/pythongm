@@ -13,6 +13,12 @@
     .row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
     #status[data-kind="error"] { color: #a40e26; font-weight: 600; }
     #recover { background: #fff7d6; border: 1px solid #d9b93b; padding: .75rem 1rem; border-radius: .4rem; }
+    #assets section { margin: 1rem 0; }
+    #assets h2 { font-size: 1.05rem; margin: 0 0 .25rem; }
+    #assets ul { list-style: none; margin: 0; padding: 0; }
+    #assets li { display: flex; gap: .5rem; align-items: center; padding: .15rem 0; }
+    #assets li span.name { flex: 1; overflow-wrap: anywhere; }
+    #assets li button, #assets h2 button { padding: .1rem .5rem; font-size: .85rem; }
     .muted { color: #5a6275; font-size: .9rem; }
   </style>
 </head>
@@ -33,6 +39,7 @@
   <p id="summary" aria-live="polite"></p>
   <p id="dirty" class="muted"></p>
   <p id="status" role="status" aria-live="polite"></p>
+  <div id="assets"></div>
   <p id="note" class="muted"></p>
   <p id="autosave" class="muted"></p>
 </main>

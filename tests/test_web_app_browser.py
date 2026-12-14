@@ -115,3 +115,51 @@ def test_open_autosave_restore_save_and_refuse(site, tmp_path):
         assert page.is_hidden("#recover")
         assert errors == []
         browser.close()
+
+
+def test_asset_list_new_rename_delete(site, tmp_path):
+    from playwright.sync_api import sync_playwright
+    src = ROOT / "samples" / "maze_1"
+    good = tmp_path / "maze_1.zip"
+    good.write_bytes(_zip_of(src))
+    answers = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_context().new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+
+        def on_dialog(d):
+            if d.type == "prompt":
+                d.accept(answers.pop(0))
+            else:
+                d.accept()
+        page.on("dialog", on_dialog)
+        page.goto(site)
+        page.set_input_files("#file", str(good))
+        page.wait_for_selector("#assets section[data-kind=objects]")
+        before = page.eval_on_selector_all("#assets section[data-kind=rooms] .name", "els => els.map(e => e.textContent)")
+        assert before
+
+        answers.append("brand_new")                                   # New room
+        page.click("#assets section[data-kind=rooms] h2 button")
+        page.wait_for_function("document.querySelector('#assets section[data-kind=rooms]').textContent.includes('brand_new')")
+        assert page.inner_text("#dirty") == "Unsaved changes"
+
+        answers.append("bad/name")                                    # refused, message shown, list unchanged
+        page.click("#assets section[data-kind=rooms] h2 button")
+        page.wait_for_function("document.getElementById('status').dataset.kind === 'error'")
+        assert "bad/name" not in page.inner_text("#assets")
+
+        answers.append("renamed_room")                                # rename the new room
+        page.click("#assets section[data-kind=rooms] li:last-child button:nth-of-type(1)")
+        page.wait_for_function("document.querySelector('#assets section[data-kind=rooms]').textContent.includes('renamed_room')")
+        assert "brand_new" not in page.inner_text("#assets")
+
+        page.click("#assets section[data-kind=rooms] li:last-child button:nth-of-type(2)")   # delete it
+        page.wait_for_function("!document.querySelector('#assets section[data-kind=rooms]').textContent.includes('renamed_room')")
+        after = page.eval_on_selector_all("#assets section[data-kind=rooms] .name", "els => els.map(e => e.textContent)")
+        assert after == before
+        assert errors == []
+        browser.close()

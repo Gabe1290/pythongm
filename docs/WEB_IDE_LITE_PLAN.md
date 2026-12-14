@@ -206,9 +206,18 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   - Landmines: the runtime's `ACTION_ALIASES` runs *both* ways (`game_end` is the real schema name and
     maps to the handler `end_game`), so "known action" means the name or its alias target is in the set;
     `ActionParameter`'s docstring lists `position` but the data uses `text` and `script`.
-- [ ] **W3** Asset list (objects, sprites, rooms, sounds) with the shared **name validation**
+- [x] **W3** Asset list (objects, sprites, rooms, sounds) with the shared **name validation**
   (the desktop Create-asset path had a validation gap, see FULL_AUDIT_2026-09-07) and rename that
   updates references (mirror `AssetManager` rename semantics; test against the same fixtures).
+  Done: `web/src/{asset_name,project_merge,references,assets}.js` + the list on the page (New for
+  objects/rooms, Rename, Delete with a usage count). `tests/test_web_assets.py` pins the merge key lists
+  and the name rules/messages to Python, and runs 8 rename scenarios through the real
+  `AssetManager.rename_asset` and the web model with identical results.
+  - Web-only rules: digit-only names are refused (JS reorders integer-like keys) and names that differ only
+    by case count as duplicates (zips are extracted on case-insensitive disks).
+  - Rename finds references the desktop misses: `sub_actions` nesting and typed parameters from `actions.json`.
+  - Limits: delete has no trash and no undo; backgrounds referenced by a `set_background` parameter or by
+    tiles are not renamed; sprites/sounds/backgrounds can be renamed and deleted but not created (import is W-later).
 - [ ] **W4** Play: iframe + export-equivalent bundle; Stop; console errors surfaced to the page.
 - [ ] **W5** Object editor, Blockly tab: `blocklyApi` bridge replaced (W0: one assignment) and
   `fold_events` + `diff_events` + the lock/unlock rule ported to JS; workspace XML round-trips
