@@ -265,8 +265,16 @@ play, sound). Until then the table above is a stand-in, not a verdict.
     reorder, English only.
 
 **Stage W-C — rooms and assets**
-- [ ] **W7** Room editor: place/move/delete instances, grid snap, background colour, room size,
+- [x] **W7** Room editor: place/move/delete instances, grid snap, background colour, room size,
   instance order. Undo/redo (command stack, not snapshot).
+  Done: `web/src/room_model.js` (undoable commands on the saved room dict) + `room_editor.js` (canvas,
+  pointer events). Paint by dragging, drag to move, erase (button or right button), Delete and arrow keys,
+  front/back, grid/snap, width/height/background colour, Ctrl+Z/Y; one gesture is one undo step. Draws
+  sprites (first frame, origin), background images/layers and tiles. Sizes clamped to the runtime's 64..16384.
+  Tests: `web/test/room_model.test.js`, `tests/test_web_room_editor.py`.
+  - Limits: one selected instance at a time (no multi-select, copy/paste); no editing of rotation/scale,
+    views, backgrounds or tiles (kept and drawn); history is lost when the editor closes; room order (which
+    room starts) cannot be changed. Not tried on a real tablet.
 - [ ] **W8** Sprite/sound import: drag-drop PNG/GIF/WAV/OGG/MP3, spritesheet frame count, origin
   picker, size caps (desktop caps sprites ≤ 64 px in the room canvas only — check what the
   runtime needs before copying that).

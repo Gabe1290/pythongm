@@ -9,6 +9,7 @@ import { AssetError, KINDS } from './assets.js';
 import { play } from './play.js';
 import { openObjectEditor } from './object_editor.js';
 import { openListEditor } from './list_editor.js';
+import { openRoomEditor } from './room_editor.js';
 import { t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -68,6 +69,7 @@ function renderAssets() {
       label.className = 'name'; label.textContent = name;           // never innerHTML: names come from the file
       li.append(label);
       if (kind === 'objects') li.append(button(t('edit'), () => editObject(name)));
+      if (kind === 'rooms') li.append(button(t('edit'), () => editRoom(name)));
       li.append(
         button(t('rename'), () => assetAction(() => {
           const to = window.prompt(t('renameTo', { name }), name);
@@ -99,11 +101,30 @@ function closeEditor() {
   $('editorArea').hidden = true;
 }
 
+async function editRoom(name) {
+  const p = state.project;
+  closeEditor();
+  $('editorArea').hidden = false;
+  $('editorTitle').textContent = t('editingRoom', { name });
+  $('tabBlocks').hidden = $('tabList').hidden = true;
+  const ticket = ++state.editTicket;
+  try {
+    const editor = await openRoomEditor(p, assetsOf(p), name, $('blocks'), { onChange: render });
+    if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }
+    state.editor = Object.assign(editor, { mode: 'room' });
+    say('');
+  } catch (e) {
+    closeEditor();
+    say(t('editorFailed', { detail: e.message }), 'error');
+  }
+}
+
 async function editObject(name, mode = 'blocks') {
   const p = state.project;
   closeEditor();
   $('editorArea').hidden = false;
   $('editorTitle').textContent = t('editing', { name });
+  $('tabBlocks').hidden = $('tabList').hidden = false;
   for (const [id, m] of [['tabBlocks', 'blocks'], ['tabList', 'list']]) {
     $(id).setAttribute('aria-pressed', String(m === mode));
     $(id).onclick = () => { if (state.editor?.mode !== m) editObject(name, m); };
