@@ -5,10 +5,14 @@
 
 import en from './i18n/en.js';
 import fr from './i18n/fr.js';
+import de from './i18n/de.js';
+import es from './i18n/es.js';
+import it from './i18n/it.js';
+import pt from './i18n/pt.js';
 
-export const CATALOGS = { en, fr };
+export const CATALOGS = { en, fr, de, es, it, pt };
 /** Each language in its own name, for the language menu. */
-export const LANGUAGE_NAMES = { en: 'English', fr: 'Français' };
+export const LANGUAGE_NAMES = { en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', it: 'Italiano', pt: 'Português' };
 export const LANGUAGES = Object.keys(CATALOGS);
 
 let current = 'en';

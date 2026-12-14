@@ -12,9 +12,14 @@ const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1])
 
 // The same word in English and in the language (a proper name, a loanword, a code).
 const SAME = {
-  all: new Set(['title', 'roomInfo']),
+  all: new Set(['title', 'roomInfo', 'summary', 'editingSprite', 'propSprite']),
   fr: new Set(['kind_sprites', 'count_sprites', 'count_scripts', 'editingSprite', 'propSprite', 'propVisible', 'pageOf',
     'branch_actions', 'target_object', 'roomObject', 'collisionWith']),
+  // the desktop's own German words
+  de: new Set(['kind_sprites', 'kind_sounds', 'propPersistent', 'group_alarm', 'alarmN']),
+  es: new Set(['kind_sprites', 'count_sprites', 'propVisible']),
+  it: new Set(['group_mouse']),
+  pt: new Set(['kind_sprites', 'count_sprites', 'group_mouse']),
 };
 
 test('every language has exactly the English keys and the same placeholders', () => {
