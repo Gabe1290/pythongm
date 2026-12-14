@@ -16,10 +16,12 @@ import { browserProbe, browserThumbnail } from './image_probe.js';
 import { newProject } from './new_project.js';
 import { openTutorialPanel } from './tutorial_panel.js';
 import { validateNewAssetName } from './asset_name.js';
-import { t } from './i18n.js';
+import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
+import { blocklyActions, listActions, localEvents } from './localize.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null };
+const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
+const LANGUAGE_KEY = 'pygm-web-language';
 const CREATABLE = ['objects', 'rooms'];
 
 function say(text, kind = 'info') {
@@ -44,13 +46,20 @@ function render() {
   $('import').disabled = !p;
   renderObjectProps();
   if (!p) { $('summary').textContent = t('noProject'); $('dirty').textContent = ''; return; }
-  const counts = Object.entries(p.assetCounts()).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(', ');
+  const counts = Object.entries(p.assetCounts()).filter(([, n]) => n > 0).map(([k, n]) => countText(k, n)).join(', ');
   $('summary').textContent = t('summary', { name: p.name, counts: counts || t('noAssets') });
   $('dirty').textContent = p.dirty ? t('unsaved') : '';
   renderAssets();
 }
 
 function assetsOf(p) { return p.assets({ actions: state.actions }); }
+
+/** "3 objects" in the interface language; a kind without a translation keeps its key. */
+function countText(kind, n) {
+  const key = `count_${kind}`;
+  const text = t(key, { n });
+  return text === key ? `${n} ${kind}` : text;
+}
 
 function renderAssets() {
   const box = $('assets');
@@ -66,7 +75,7 @@ function renderAssets() {
     const h = document.createElement('h2');
     h.append(`${t('kind_' + kind)} (${names.length}) `);
     if (CREATABLE.includes(kind)) h.append(button(t('new'), () => assetAction(() => {
-      const name = window.prompt(t('newName', { kind: t('kind_' + kind) }), assets.uniqueName(kind, kind === 'rooms' ? 'room' : 'obj_'));
+      const name = window.prompt(t(`newName_${kind}`), assets.uniqueName(kind, kind === 'rooms' ? 'room' : 'obj_'));
       if (name !== null) assets.create(kind, name);
     })));
     sec.append(h);
@@ -218,10 +227,13 @@ async function editObject(name, mode = 'blocks') {
   const preset = info?.default_blockly_preset;
   const ticket = ++state.editTicket;
   try {
+    await state.languageReady;                       // the action names of the interface language
+    if (ticket !== state.editTicket) return;
     const editor = mode === 'list'
-      ? openListEditor(p, assetsOf(p), name, $('blocks'), { actions: state.actions, catalog: state.events, preset: state.events?.presets?.[preset], onChange: render })
+      ? openListEditor(p, assetsOf(p), name, $('blocks'), { actions: listActions(state.actions, state.overlay), catalog: localEvents(state.events, state.overlay), preset: state.events?.presets?.[preset], onChange: render })
       : await openObjectEditor(p, assetsOf(p), name, $('blocks'), {
-        actions: state.actions,
+        actions: blocklyActions(state.actions, state.overlay),
+        language: getLanguage(),
         preset: state.editions?.blockly_presets?.[preset],
         junior: Boolean(info?.simplify_blockly_chrome),
         onChange: render,
@@ -283,8 +295,7 @@ async function toggleTutorial() {
     const index = await (await fetch('data/tutorials/index.json')).json();
     if (state.tutorial) return;
     $('tutorial').hidden = false;
-    const language = new URLSearchParams(location.search).get('lang') || navigator.language;
-    state.tutorial = openTutorialPanel($('tutorial'), index, { language, addPictures, onClose: closeTutorial });
+    state.tutorial = openTutorialPanel($('tutorial'), index, { language: getLanguage(), addPictures, onClose: closeTutorial });
   } catch (e) {
     say(describeError(e), 'error');
   }
@@ -339,7 +350,7 @@ async function playGame() {
   $('playArea').hidden = false; $('stop').hidden = false;
   const log = $('console');
   try {
-    state.game = await play(p, $('game'), { onConsole: ({ level, text }) => {
+    state.game = await play(p, $('game'), { language: getLanguage(), onConsole: ({ level, text }) => {
       if (log.children.length >= 200) log.firstChild.remove();
       const li = document.createElement('li');
       li.dataset.level = level; li.textContent = text;        // text from the game: never innerHTML
@@ -373,18 +384,77 @@ async function offerRecovery() {
   $('recover').hidden = false;
 }
 
-async function init() {
+/** Every fixed text of the page, in the interface language. */
+function applyTexts() {
+  document.documentElement.lang = getLanguage();
   $('title').textContent = t('title');
   $('open').textContent = t('open'); $('save').textContent = t('save');
   $('play').textContent = t('play'); $('stop').textContent = t('stop');
   $('import').textContent = t('importFiles');
   $('newProject').textContent = t('newProject');
   $('lessons').textContent = t('lessons');
-  $('importInput').accept = ACCEPT;
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
   $('restore').textContent = t('recover'); $('discard').textContent = t('discard');
+  $('closeEditor').textContent = t('close');
+  $('tabBlocks').textContent = t('tabBlocks'); $('tabList').textContent = t('tabList');
+  $('console').setAttribute('aria-label', t('gameMessages'));
+  $('language').setAttribute('aria-label', t('language'));
+  $('language').title = t('language');
+  if (state.store) $('autosave').textContent = state.store.available ? t('autosaveOn') : t('autosaveOff');
+}
+
+/** ?lang=, else the language chosen last time, else the browser's, else English. */
+function startLanguage() {
+  let saved = null;
+  try { saved = localStorage.getItem(LANGUAGE_KEY); } catch { /* storage blocked in some embeds */ }
+  return pickLanguage(new URLSearchParams(location.search).get('lang') || saved || navigator.language);
+}
+
+/** The generated names of actions, events and categories (data/i18n/<lang>.json); none for English. */
+async function loadLanguageData(lang) {
+  if (lang === 'en') { state.overlay = null; return; }
+  try {
+    const r = await fetch(`data/i18n/${lang}.json`);
+    state.overlay = r.ok ? await r.json() : null;
+  } catch {
+    state.overlay = null;                               // the editor still works, with English action names
+  }
+}
+
+/** Switch language without reloading (a reload would put an unsaved project through recovery). */
+async function changeLanguage(code) {
+  const lang = setLanguage(code);
+  try { localStorage.setItem(LANGUAGE_KEY, lang); } catch { /* not kept: fine */ }
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  history.replaceState(null, '', url);
+  state.languageReady = loadLanguageData(lang);
+  await state.languageReady;
+  if (getLanguage() !== lang) return;                   // changed again meanwhile
+  applyTexts();
+  const open = state.editor && { name: state.editor.name, mode: state.editor.mode };
+  if (open?.mode === 'blocks' || open?.mode === 'list') await editObject(open.name, open.mode);
+  else if (open?.mode === 'room') await editRoom(open.name);
+  else if (open?.mode === 'sprite') await editSprite(open.name);
+  if (state.tutorial) { closeTutorial(); await toggleTutorial(); }
+  render();
+}
+
+async function init() {
+  setLanguage(startLanguage());
+  const menu = $('language');
+  for (const code of LANGUAGES) {
+    const o = document.createElement('option');
+    o.value = code; o.textContent = LANGUAGE_NAMES[code];
+    menu.append(o);
+  }
+  menu.value = getLanguage();
+  menu.addEventListener('change', () => changeLanguage(menu.value));
+  $('importInput').accept = ACCEPT;
+  applyTexts();
   render();                                        // the page is usable text before the storage backend answers
+  state.languageReady = loadLanguageData(getLanguage());
 
   state.actionsReady = fetch('data/actions.json').then((r) => r.json()).then((d) => { state.actions = d.actions || []; })
     .catch(() => { state.actions = []; });           // needed for reference tracking when renaming
@@ -405,8 +475,6 @@ async function init() {
   $('save').addEventListener('click', saveZip);
   $('play').addEventListener('click', playGame);
   $('stop').addEventListener('click', stopGame);
-  $('closeEditor').textContent = t('close');
-  $('tabBlocks').textContent = t('tabBlocks'); $('tabList').textContent = t('tabList');
   $('closeEditor').addEventListener('click', closeEditor);
   document.addEventListener('dragover', (ev) => ev.preventDefault());
   document.addEventListener('drop', (ev) => {
@@ -422,6 +490,7 @@ async function init() {
   $('discard').addEventListener('click', async () => { await state.store.clear(); $('recover').hidden = true; });
   window.addEventListener('beforeunload', (ev) => { if (state.project?.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
 
+  await state.languageReady;
   render();
   await offerRecovery();
   window.pygmWeb = state;   // handle for the browser test

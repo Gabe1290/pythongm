@@ -57,7 +57,7 @@ def test_panel_pages_and_languages(site, browser_page):
     page.click("#lessons")
     page.wait_for_selector("#tutorial iframe")
     assert page.locator("#tutorial .language").input_value() == "fr"
-    assert page.locator("#tutorial .where").inner_text() == "Page 1 of 4"
+    assert page.locator("#tutorial .where").inner_text() == "Page 1 sur 4"   # ?lang=fr: the interface too (W10)
     page.wait_for_function("document.querySelector('#tutorial iframe').srcdoc.length > 100")
     french = _page_text(page)
     assert "é" in french
@@ -65,13 +65,13 @@ def test_panel_pages_and_languages(site, browser_page):
     image = page.frame_locator("#tutorial iframe").locator("img")
     image.wait_for()
     assert image.evaluate("img => img.complete && img.naturalWidth > 0")
-    page.click("#tutorial >> text=Next")
-    assert page.locator("#tutorial .where").inner_text() == "Page 2 of 4"
+    page.click("#tutorial >> text=Suivant")
+    assert page.locator("#tutorial .where").inner_text() == "Page 2 sur 4"
     page.select_option("#tutorial .lesson", "3")
-    assert page.locator("#tutorial .where").inner_text() == "Page 1 of 7"
+    assert page.locator("#tutorial .where").inner_text() == "Page 1 sur 7"
     page.select_option("#tutorial .language", "en")
     _wait_for_heading(page, re.compile("Breakout"))
-    page.click("#tutorial >> text=Close")
+    page.click("#tutorial >> text=Fermer")
     assert page.is_hidden("#tutorial")
 
 

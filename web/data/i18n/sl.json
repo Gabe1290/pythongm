@@ -1,0 +1,3395 @@
+{
+ "format": 1,
+ "language": "sl",
+ "blockly": {
+  "move_grid": {
+   "display_name": "Premakni po mreži",
+   "description": "Premakni za eno celico mreže v navedeni smeri",
+   "parameters": {
+    "direction": {
+     "display_name": "Smer",
+     "default_label": "desno",
+     "choice_labels": [
+      "levo",
+      "desno",
+      "gor",
+      "dol"
+     ]
+    },
+    "grid_size": {
+     "display_name": "Velikost mreže"
+    }
+   }
+  },
+  "set_hspeed": {
+   "display_name": "Nastavi vodoravno hitrost",
+   "description": "Nastavi vodoravno hitrost gibanja",
+   "parameters": {
+    "speed": {
+     "display_name": "Vodoravna hitrost"
+    }
+   }
+  },
+  "set_vspeed": {
+   "display_name": "Nastavi navpično hitrost",
+   "description": "Nastavi navpično hitrost gibanja",
+   "parameters": {
+    "speed": {
+     "display_name": "Navpična hitrost"
+    }
+   }
+  },
+  "stop_movement": {
+   "display_name": "Ustavi gibanje",
+   "description": "Ponastavi obe hitrosti na nič"
+  },
+  "snap_to_grid": {
+   "display_name": "Pripni na mrežo",
+   "description": "Poravnaj položaj instance na mrežo",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Velikost mreže"
+    }
+   }
+  },
+  "if_on_grid": {
+   "display_name": "Če na mreži",
+   "description": "Preveri, ali je predmet poravnan na mrežo",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Velikost mreže"
+    },
+    "then_actions": {
+     "display_name": "Dejanja »potem«"
+    },
+    "else_actions": {
+     "display_name": "Dejanja »sicer«"
+    }
+   }
+  },
+  "stop_if_no_keys": {
+   "display_name": "Ustavi, če ni pritisnjenih tipk",
+   "description": "Ustavi gibanje po mreži, ko ni pritisnjena nobena tipka za gibanje (odlično za gladko pripenjanje na mrežo)",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Velikost mreže"
+    }
+   }
+  },
+  "if_condition": {
+   "display_name": "Če pogoj",
+   "description": "Pogojno preverjanje z dejanji potem/sicer"
+  },
+  "if_collision_at": {
+   "display_name": "Če trk pri",
+   "description": "Preveri trk na položaju",
+   "parameters": {
+    "x": {
+     "display_name": "Položaj X"
+    },
+    "y": {
+     "display_name": "Položaj Y"
+    },
+    "object_type": {
+     "display_name": "Vrsta objekta",
+     "default_label": "katerikoli",
+     "choice_labels": [
+      "katerikoli",
+      "trden"
+     ]
+    },
+    "then_actions": {
+     "display_name": "Dejanja »potem«"
+    },
+    "else_actions": {
+     "display_name": "Dejanja »sicer«"
+    }
+   }
+  },
+  "if_can_push": {
+   "display_name": "Če je mogoče potisniti",
+   "description": "Preveri, ali je mogoče potisniti škatlo/predmet v trenutni smeri (v slogu Sokoban)",
+   "parameters": {
+    "direction": {
+     "display_name": "Smer",
+     "default_label": "naprej",
+     "choice_labels": [
+      "naprej"
+     ]
+    },
+    "object_type": {
+     "display_name": "Vrsta objekta"
+    },
+    "then_action": {
+     "display_name": "Dejanje »potem«",
+     "choice_labels": [
+      "push_and_move",
+      "nič"
+     ]
+    },
+    "else_action": {
+     "display_name": "Dejanje »sicer«",
+     "choice_labels": [
+      "stop_movement",
+      "nič"
+     ]
+    }
+   }
+  },
+  "set_variable": {
+   "display_name": "Nastavi spremenljivko",
+   "description": "Nastavi spremenljivko instance ali globalno",
+   "parameters": {
+    "variable": {
+     "display_name": "Spremenljivka"
+    },
+    "value": {
+     "display_name": "Vrednost"
+    },
+    "scope": {
+     "display_name": "Obseg",
+     "default_label": "sam",
+     "choice_labels": [
+      "sam",
+      "drugi",
+      "globalno"
+     ]
+    },
+    "relative": {
+     "display_name": "Relativno"
+    }
+   }
+  },
+  "test_variable": {
+   "display_name": "Preveri spremenljivko",
+   "description": "Preveri vrednost spremenljivke instance ali globalne",
+   "parameters": {
+    "variable": {
+     "display_name": "Spremenljivka"
+    },
+    "value": {
+     "display_name": "Vrednost"
+    },
+    "scope": {
+     "display_name": "Obseg",
+     "default_label": "sam",
+     "choice_labels": [
+      "sam",
+      "drugi",
+      "globalno"
+     ]
+    },
+    "operation": {
+     "display_name": "Operacija",
+     "default_label": "enako",
+     "choice_labels": [
+      "enako",
+      "manj",
+      "več",
+      "manj ali enako",
+      "več ali enako",
+      "različno"
+     ]
+    }
+   }
+  },
+  "show_message": {
+   "display_name": "Prikaži sporočilo",
+   "description": "Prikaži sporočilo",
+   "parameters": {
+    "message": {
+     "display_name": "Sporočilo"
+    }
+   }
+  },
+  "restart_room": {
+   "display_name": "Znova zaženi sobo",
+   "description": "Znova zaženi trenutno sobo"
+  },
+  "next_room": {
+   "display_name": "Naslednja soba",
+   "description": "Pojdi v naslednjo sobo"
+  },
+  "enable_views": {
+   "display_name": "Omogoči poglede",
+   "description": "Vklopi ali izklopi sistem kamere/pogleda sobe (omogoča drsenje ravni, ko je večja od okna)",
+   "parameters": {
+    "enable": {
+     "display_name": "Omogoči"
+    }
+   }
+  },
+  "set_view": {
+   "display_name": "Nastavi pogled",
+   "description": "Konfiguriraj pogled kamere: kateri del sobe prikazuje, kje se izriše na zaslonu in predmet za sledenje",
+   "parameters": {
+    "view": {
+     "display_name": "Pogled (0-7)"
+    },
+    "visible": {
+     "display_name": "Viden"
+    },
+    "view_x": {
+     "display_name": "Pogled X (soba)"
+    },
+    "view_y": {
+     "display_name": "Pogled Y (soba)"
+    },
+    "view_w": {
+     "display_name": "Širina pogleda"
+    },
+    "view_h": {
+     "display_name": "Višina pogleda"
+    },
+    "port_x": {
+     "display_name": "Okno X (zaslon)"
+    },
+    "port_y": {
+     "display_name": "Okno Y (zaslon)"
+    },
+    "port_w": {
+     "display_name": "Širina okna"
+    },
+    "port_h": {
+     "display_name": "Višina okna"
+    },
+    "follow": {
+     "display_name": "Sledi objektu"
+    },
+    "hborder": {
+     "display_name": "Vodoravni rob"
+    },
+    "vborder": {
+     "display_name": "Navpični rob"
+    },
+    "hspeed": {
+     "display_name": "Najv. vodoravni pomik"
+    },
+    "vspeed": {
+     "display_name": "Najv. navpični pomik"
+    }
+   }
+  },
+  "previous_room": {
+   "display_name": "Prejšnja soba",
+   "description": "Pojdi v prejšnjo sobo"
+  },
+  "if_next_room_exists": {
+   "display_name": "Če obstaja naslednja soba",
+   "description": "Preveri, ali obstaja naslednja soba za trenutno",
+   "parameters": {
+    "then_actions": {
+     "display_name": "Dejanja »potem«"
+    },
+    "else_actions": {
+     "display_name": "Dejanja »sicer«"
+    }
+   }
+  },
+  "if_previous_room_exists": {
+   "display_name": "Če obstaja prejšnja soba",
+   "description": "Preveri, ali obstaja prejšnja soba pred trenutno",
+   "parameters": {
+    "then_actions": {
+     "display_name": "Dejanja »potem«"
+    },
+    "else_actions": {
+     "display_name": "Dejanja »sicer«"
+    }
+   }
+  },
+  "move_free": {
+   "display_name": "Prosto gibanje",
+   "description": "Premakni v natančni smeri (0-360 stopinj)",
+   "parameters": {
+    "direction": {
+     "display_name": "Smer"
+    },
+    "speed": {
+     "display_name": "Hitrost"
+    }
+   }
+  },
+  "set_gravity": {
+   "display_name": "Nastavi gravitacijo",
+   "description": "Nastavi smer in jakost gravitacije",
+   "parameters": {
+    "direction": {
+     "display_name": "Smer"
+    },
+    "gravity": {
+     "display_name": "Težnost"
+    }
+   }
+  },
+  "set_friction": {
+   "display_name": "Nastavi trenje",
+   "description": "Nastavi trenje (upočasnitev)",
+   "parameters": {
+    "friction": {
+     "display_name": "Trenje"
+    }
+   }
+  },
+  "reverse_horizontal": {
+   "display_name": "Obrni vodoravno",
+   "description": "Obrni smer vodoravnega gibanja"
+  },
+  "reverse_vertical": {
+   "display_name": "Obrni navpično",
+   "description": "Obrni smer navpičnega gibanja"
+  },
+  "bounce": {
+   "display_name": "Odbij se",
+   "description": "Odbij se od trdnih predmetov"
+  },
+  "move_to_contact": {
+   "display_name": "Premakni do stika",
+   "description": "Premakni v smeri, dokler se ne dotakne predmeta (ali največje razdalje)",
+   "parameters": {
+    "direction": {
+     "display_name": "Smer"
+    },
+    "max_distance": {
+     "display_name": "Najv. razdalja"
+    },
+    "object": {
+     "display_name": "Proti",
+     "default_label": "vsi",
+     "choice_labels": [
+      "vsi",
+      "trden"
+     ]
+    }
+   }
+  },
+  "wrap_around_room": {
+   "display_name": "Ovij okoli sobe",
+   "description": "Znova se pojavi na nasprotni strani sobe"
+  },
+  "set_speed": {
+   "display_name": "Nastavi hitrost",
+   "description": "Nastavi hitrost gibanja (velikost)",
+   "parameters": {
+    "speed": {
+     "display_name": "Hitrost"
+    }
+   }
+  },
+  "set_direction": {
+   "display_name": "Nastavi smer",
+   "description": "Nastavi smer gibanja",
+   "parameters": {
+    "direction": {
+     "display_name": "Smer"
+    }
+   }
+  },
+  "test_expression": {
+   "display_name": "Preveri izraz",
+   "description": "Preveri, ali je izraz resničen",
+   "parameters": {
+    "expression": {
+     "display_name": "Izraz"
+    },
+    "then_actions": {
+     "display_name": "Dejanja »potem«"
+    },
+    "else_actions": {
+     "display_name": "Dejanja »sicer«"
+    }
+   }
+  },
+  "check_empty": {
+   "display_name": "Preveri, ali je prazno",
+   "description": "Resnično, ko je (x, y) brez trkov. Uporabi s start_block/end_block za pogojevanje naslednjega dejanja/dejanj, v slogu GM.",
+   "parameters": {
+    "relative": {
+     "display_name": "Relativno"
+    },
+    "objects": {
+     "display_name": "Objekti",
+     "default_label": "trden",
+     "choice_labels": [
+      "trden",
+      "vsi"
+     ]
+    }
+   }
+  },
+  "start_block": {
+   "display_name": "Začetek bloka",
+   "description": "Začni blok dejanj (za združevanje)"
+  },
+  "end_block": {
+   "display_name": "Konec bloka",
+   "description": "Končaj blok dejanj"
+  },
+  "else_action": {
+   "display_name": "Sicer",
+   "description": "Označuje vejo »sicer« pogoja"
+  },
+  "repeat": {
+   "display_name": "Ponovi",
+   "description": "Ponovi naslednje dejanje/blok N-krat",
+   "parameters": {
+    "times": {
+     "display_name": "Krat"
+    },
+    "actions": {
+     "display_name": "Dejanja"
+    }
+   }
+  },
+  "exit_event": {
+   "display_name": "Zapusti dogodek",
+   "description": "Ustavi izvajanje preostalih dejanj v tem dogodku"
+  },
+  "set_alarm": {
+   "display_name": "Nastavi budilko",
+   "description": "Nastavi budilko",
+   "parameters": {
+    "alarm_number": {
+     "display_name": "Številka budilke"
+    },
+    "steps": {
+     "display_name": "Koraki"
+    }
+   }
+  },
+  "sleep": {
+   "display_name": "Premor",
+   "description": "Zaustavi igro za določeno število milisekund, nato nadaljuj. Zvoki se med premorom še naprej predvajajo (na primer, da se zvok konča pred menjavo sobe). Opomba: izrisovanje in vnos sta med premorom zamrznjena, zato ohranjaj kratke dolžine.",
+   "parameters": {
+    "milliseconds": {
+     "display_name": "Milisekunde"
+    }
+   }
+  },
+  "set_score": {
+   "display_name": "Nastavi rezultat",
+   "description": "Nastavi rezultat ali mu prištej z »Relativno«",
+   "parameters": {
+    "value": {
+     "display_name": "Vrednost rezultata"
+    },
+    "relative": {
+     "display_name": "Relativno"
+    }
+   }
+  },
+  "set_lives": {
+   "display_name": "Nastavi življenja",
+   "description": "Nastavi življenja ali jim prištej z »Relativno«",
+   "parameters": {
+    "value": {
+     "display_name": "Življenja"
+    },
+    "relative": {
+     "display_name": "Relativno"
+    }
+   }
+  },
+  "set_health": {
+   "display_name": "Nastavi zdravje",
+   "description": "Nastavi zdravje ali mu prištej z »Relativno«",
+   "parameters": {
+    "value": {
+     "display_name": "Zdravje"
+    },
+    "relative": {
+     "display_name": "Relativno"
+    }
+   }
+  },
+  "set_window_caption": {
+   "display_name": "Nastavi naslov okna",
+   "description": "Konfiguriraj prikaz rezultata/življenj/zdravja v naslovu okna",
+   "parameters": {
+    "show_score": {
+     "display_name": "Prikaži rezultat"
+    },
+    "show_lives": {
+     "display_name": "Prikaži življenja"
+    },
+    "show_health": {
+     "display_name": "Prikaži zdravje"
+    },
+    "caption": {
+     "display_name": "Predpona naslova"
+    }
+   }
+  },
+  "destroy_instance": {
+   "display_name": "Uniči instanco",
+   "description": "Uniči instanco"
+  },
+  "destroy_at_position": {
+   "display_name": "Uniči na položaju",
+   "description": "Uniči instance znotraj polmera od (x, y)",
+   "parameters": {
+    "object": {
+     "display_name": "Objekt",
+     "default_label": "vsi",
+     "choice_labels": [
+      "vsi",
+      "trden",
+      "netrden"
+     ]
+    },
+    "relative": {
+     "display_name": "Relativno"
+    },
+    "radius": {
+     "display_name": "Polmer"
+    }
+   }
+  },
+  "create_instance": {
+   "display_name": "Ustvari instanco",
+   "description": "Ustvari novo instanco",
+   "parameters": {
+    "object": {
+     "display_name": "Objekt"
+    },
+    "relative": {
+     "display_name": "Relativno"
+    }
+   }
+  },
+  "change_instance": {
+   "display_name": "Spremeni instanco",
+   "description": "Preoblikuj v drugo vrsto predmeta",
+   "parameters": {
+    "object": {
+     "display_name": "Spremeni v"
+    },
+    "perform_events": {
+     "display_name": "Izvedi dogodke"
+    }
+   }
+  },
+  "set_sprite": {
+   "display_name": "Nastavi sprite",
+   "description": "Spremeni sprite in/ali sličico/hitrost animacije instance",
+   "parameters": {
+    "subimage": {
+     "display_name": "Sličica"
+    },
+    "speed": {
+     "display_name": "Hitrost"
+    }
+   }
+  },
+  "jump_to_position": {
+   "display_name": "Skoči na položaj",
+   "description": "Takoj premakni na položaj",
+   "parameters": {
+    "relative": {
+     "display_name": "Relativno"
+    }
+   }
+  },
+  "game_end": {
+   "display_name": "Končaj igro",
+   "description": "Končaj igro"
+  },
+  "comment": {
+   "display_name": "Komentar",
+   "description": "Komentar na seznamu dejanj (brez učinka med izvajanjem)",
+   "parameters": {
+    "text": {
+     "display_name": "Komentar"
+    }
+   }
+  },
+  "goto_room": {
+   "display_name": "Pojdi v sobo",
+   "description": "Preklopi na določeno sobo",
+   "parameters": {
+    "room": {
+     "display_name": "Soba"
+    },
+    "transition": {
+     "display_name": "Prehod",
+     "default_label": "nič",
+     "choice_labels": [
+      "nič"
+     ]
+    }
+   }
+  },
+  "set_room_speed": {
+   "display_name": "Nastavi hitrost sobe",
+   "description": "Spremeni hitrost sličic igre (sličice na sekundo)",
+   "parameters": {
+    "speed": {
+     "display_name": "Hitrost (FPS)"
+    }
+   }
+  },
+  "set_room_persistent": {
+   "display_name": "Nastavi obstojnost sobe",
+   "description": "Ali trenutna soba ohrani svoje aktivno stanje (položaje instanc, uničene instance itd.), ko jo igralec zapusti in se kasneje vrne vanjo, namesto da bi se ob vsakem obisku znova zgradila iz svoje izvirne postavitve",
+   "parameters": {
+    "persistent": {
+     "display_name": "Trajen"
+    }
+   }
+  },
+  "set_background_color": {
+   "display_name": "Nastavi barvo ozadja",
+   "description": "Spremeni barvo ozadja trenutne sobe",
+   "parameters": {
+    "color": {
+     "display_name": "Barva"
+    },
+    "show_color": {
+     "display_name": "Prikaži barvo"
+    }
+   }
+  },
+  "set_background": {
+   "display_name": "Nastavi ozadje",
+   "description": "Nastavi sliko ozadja trenutne sobe, z možnostmi ploščic in drsenja",
+   "parameters": {
+    "background": {
+     "display_name": "Ozadje"
+    },
+    "visible": {
+     "display_name": "Viden"
+    },
+    "foreground": {
+     "display_name": "Ospredje"
+    },
+    "tiled_h": {
+     "display_name": "Ponavljaj vodoravno"
+    },
+    "tiled_v": {
+     "display_name": "Ponavljaj navpično"
+    },
+    "hspeed": {
+     "display_name": "Hitrost vodoravnega pomika"
+    },
+    "vspeed": {
+     "display_name": "Hitrost navpičnega pomika"
+    }
+   }
+  },
+  "create_random_instance": {
+   "display_name": "Ustvari naključno instanco",
+   "description": "Ustvari eno od več vrst predmetov, izbrano naključno",
+   "parameters": {
+    "object1": {
+     "display_name": "Objekt 1"
+    },
+    "object2": {
+     "display_name": "Objekt 2"
+    },
+    "object3": {
+     "display_name": "Objekt 3"
+    },
+    "object4": {
+     "display_name": "Objekt 4"
+    }
+   }
+  },
+  "start_moving_direction": {
+   "display_name": "Začni se premikati (smer)",
+   "description": "Začni se premikati v smeri z dano hitrostjo",
+   "parameters": {
+    "directions": {
+     "display_name": "Smeri",
+     "choice_labels": [
+      "gor-levo",
+      "gor",
+      "gor-desno",
+      "levo",
+      "stoj",
+      "desno",
+      "dol-levo",
+      "dol",
+      "dol-desno"
+     ]
+    },
+    "direction_expr": {
+     "display_name": "Izraz za smer"
+    },
+    "speed": {
+     "display_name": "Hitrost"
+    }
+   }
+  },
+  "execute_code": {
+   "display_name": "Izvedi kodo",
+   "description": "Izvedi vgrajeni blok kode Python",
+   "parameters": {
+    "code": {
+     "display_name": "Koda"
+    }
+   }
+  },
+  "execute_script": {
+   "display_name": "Izvedi skripto",
+   "description": "Izvedi eno od skript projekta",
+   "parameters": {
+    "script": {
+     "display_name": "Skript"
+    }
+   }
+  },
+  "test_health": {
+   "display_name": "Preveri zdravje",
+   "description": "Pogoj: primerjaj trenutno zdravje z vrednostjo",
+   "parameters": {
+    "operation": {
+     "display_name": "Operacija",
+     "default_label": "enako",
+     "choice_labels": [
+      "enako",
+      "manj",
+      "več",
+      "manj ali enako",
+      "več ali enako",
+      "različno"
+     ]
+    },
+    "value": {
+     "display_name": "Vrednost"
+    }
+   }
+  },
+  "show_highscore": {
+   "display_name": "Prikaži tabelo rekordov",
+   "description": "Prikaži pogovorno okno tabele rekordov",
+   "parameters": {
+    "background": {
+     "display_name": "Barva ozadja"
+    },
+    "new_color": {
+     "display_name": "Barva novega vnosa"
+    },
+    "other_color": {
+     "display_name": "Barva drugih vnosov"
+    },
+    "allow_new_entry": {
+     "display_name": "Dovoli nov vnos"
+    }
+   }
+  },
+  "if_object_exists": {
+   "display_name": "Če predmet obstaja",
+   "description": "Pogoj: resnično, če obstaja vsaj ena instanca predmeta",
+   "parameters": {
+    "object": {
+     "display_name": "Objekt"
+    },
+    "not_flag": {
+     "display_name": "Zanikaj"
+    }
+   }
+  },
+  "restart_game": {
+   "display_name": "Znova zaženi igro",
+   "description": "Znova zaženi igro iz začetne sobe"
+  },
+  "jump_to_start": {
+   "display_name": "Skoči na začetni položaj",
+   "description": "Vrni instanco na njen položaj ustvarjanja"
+  },
+  "if_collision": {
+   "display_name": "Če trk",
+   "description": "Pogoj: resnično, če bi instanca trčila pri odmiku (x, y)",
+   "parameters": {
+    "x": {
+     "display_name": "Zamik X"
+    },
+    "y": {
+     "display_name": "Zamik Y"
+    },
+    "object": {
+     "display_name": "Proti",
+     "default_label": "katerikoli",
+     "choice_labels": [
+      "katerikoli",
+      "trden"
+     ]
+    },
+    "not_flag": {
+     "display_name": "Zanikaj"
+    }
+   }
+  },
+  "set_direction_speed": {
+   "display_name": "Nastavi smer in hitrost",
+   "description": "Nastavi smer (v stopinjah) in velikost hitrosti instance",
+   "parameters": {
+    "direction": {
+     "display_name": "Smer"
+    },
+    "speed": {
+     "display_name": "Hitrost"
+    }
+   }
+  },
+  "create_moving_instance": {
+   "display_name": "Ustvari premikajočo se instanco",
+   "description": "Ustvari instanco in jo zaženi v smeri",
+   "parameters": {
+    "object": {
+     "display_name": "Objekt"
+    },
+    "speed": {
+     "display_name": "Hitrost"
+    },
+    "direction": {
+     "display_name": "Smer"
+    }
+   }
+  },
+  "draw_score": {
+   "display_name": "Nariši rezultat",
+   "description": "Nariši trenutni rezultat na zaslonu",
+   "parameters": {
+    "caption": {
+     "display_name": "Naslov"
+    },
+    "relative": {
+     "display_name": "Relativno"
+    }
+   }
+  },
+  "draw_text": {
+   "display_name": "Nariši besedilo",
+   "description": "Nariši besedilni niz na položaju",
+   "parameters": {
+    "text": {
+     "display_name": "Besedilo"
+    },
+    "relative": {
+     "display_name": "Relativno"
+    },
+    "color": {
+     "display_name": "Barva"
+    }
+   }
+  },
+  "draw_lives": {
+   "display_name": "Nariši življenja",
+   "description": "Nariši trenutno število življenj kot ponovljene slike spritea",
+   "parameters": {
+    "scale": {
+     "display_name": "Merilo"
+    },
+    "relative": {
+     "display_name": "Relativno"
+    }
+   }
+  },
+  "set_draw_font": {
+   "display_name": "Nastavi pisavo risanja",
+   "description": "Nastavi pisavo in poravnavo za naslednje risanje besedila",
+   "parameters": {
+    "font": {
+     "display_name": "Pisava"
+    },
+    "halign": {
+     "display_name": "Vodoravna poravnava",
+     "default_label": "levo",
+     "choice_labels": [
+      "levo",
+      "sredina",
+      "desno"
+     ]
+    },
+    "valign": {
+     "display_name": "Navpična poravnava",
+     "default_label": "zgoraj",
+     "choice_labels": [
+      "zgoraj",
+      "na sredini",
+      "spodaj"
+     ]
+    }
+   }
+  },
+  "test_alignment": {
+   "display_name": "Preveri poravnavo na mrežo",
+   "description": "Pogoj: resnično, če je instanca poravnana na mrežo",
+   "parameters": {
+    "hsnap": {
+     "display_name": "Vodoravno pripenjanje"
+    },
+    "vsnap": {
+     "display_name": "Navpično pripenjanje"
+    }
+   }
+  },
+  "set_draw_color": {
+   "display_name": "Nastavi barvo risanja",
+   "description": "Nastavi barvo, ki jo uporabljajo naslednja dejanja draw_*",
+   "parameters": {
+    "color": {
+     "display_name": "Barva"
+    }
+   }
+  },
+  "fill_color": {
+   "display_name": "Zapolni zaslon z barvo",
+   "description": "Zapolni celotno območje prikaza z enotno barvo",
+   "parameters": {
+    "color": {
+     "display_name": "Barva"
+    }
+   }
+  },
+  "jump_to_random": {
+   "display_name": "Skoči na naključni položaj",
+   "description": "Teleportiraj na naključni položaj (izbirno pripet na mrežo)",
+   "parameters": {
+    "snap_h": {
+     "display_name": "Vodoravno pripenjanje"
+    },
+    "snap_v": {
+     "display_name": "Navpično pripenjanje"
+    }
+   }
+  },
+  "draw_scaled_text": {
+   "display_name": "Nariši povečano besedilo",
+   "description": "Nariši besedilo v poljubnem merilu",
+   "parameters": {
+    "text": {
+     "display_name": "Besedilo"
+    },
+    "xscale": {
+     "display_name": "Merilo X"
+    },
+    "yscale": {
+     "display_name": "Merilo Y"
+    }
+   }
+  },
+  "draw_rectangle": {
+   "display_name": "Nariši pravokotnik",
+   "description": "Nariši zapolnjen ali obrisan pravokotnik",
+   "parameters": {
+    "filled": {
+     "display_name": "Zapolnjeno"
+    }
+   }
+  },
+  "draw_circle": {
+   "display_name": "Nariši krog",
+   "description": "Nariši zapolnjen ali obrisan krog",
+   "parameters": {
+    "radius": {
+     "display_name": "Polmer"
+    },
+    "filled": {
+     "display_name": "Zapolnjeno"
+    }
+   }
+  },
+  "draw_line": {
+   "display_name": "Nariši črto",
+   "description": "Nariši črto med dvema točkama"
+  },
+  "draw_ellipse": {
+   "display_name": "Nariši elipso",
+   "description": "Nariši zapolnjeno ali obrisano elipso znotraj okvirja",
+   "parameters": {
+    "filled": {
+     "display_name": "Zapolnjeno"
+    }
+   }
+  },
+  "draw_arrow": {
+   "display_name": "Nariši puščico",
+   "description": "Nariši puščico od ene točke do druge",
+   "parameters": {
+    "tip_size": {
+     "display_name": "Velikost konice"
+    }
+   }
+  },
+  "draw_sprite": {
+   "display_name": "Nariši sprite",
+   "description": "Nariši sličico spritea na položaju",
+   "parameters": {
+    "subimage": {
+     "display_name": "Sličica"
+    }
+   }
+  },
+  "draw_background": {
+   "display_name": "Nariši ozadje",
+   "description": "Nariši sliko ozadja, izbirno tlakovano po vsem zaslonu",
+   "parameters": {
+    "background": {
+     "display_name": "Ozadje"
+    },
+    "tiled": {
+     "display_name": "Ponavljajoče"
+    }
+   }
+  },
+  "draw_variable": {
+   "display_name": "Nariši spremenljivko",
+   "description": "Nariši vrednost spremenljivke na zaslonu",
+   "parameters": {
+    "variable": {
+     "display_name": "Spremenljivka"
+    }
+   }
+  },
+  "draw_health_bar": {
+   "display_name": "Nariši vrstico zdravja",
+   "description": "Nariši trenutno zdravje kot dvobarvno vrstico",
+   "parameters": {
+    "back_color": {
+     "display_name": "Barva ozadja vrstice"
+    },
+    "bar_color": {
+     "display_name": "Barva vrstice"
+    }
+   }
+  },
+  "set_alpha": {
+   "display_name": "Nastavi prosojnost",
+   "description": "Nastavi prosojnost risanja za naslednja risanja",
+   "parameters": {
+    "alpha": {
+     "display_name": "Prosojnost"
+    }
+   }
+  },
+  "set_color": {
+   "display_name": "Nastavi barvo",
+   "description": "Nastavi barvo in prosojnost risanja za naslednja risanja",
+   "parameters": {
+    "color": {
+     "display_name": "Barva"
+    },
+    "alpha": {
+     "display_name": "Prosojnost"
+    }
+   }
+  },
+  "set_image_index": {
+   "display_name": "Nastavi indeks slike",
+   "description": "Nastavi trenutno sličico animacije spritea instance",
+   "parameters": {
+    "frame": {
+     "display_name": "Sličica"
+    }
+   }
+  },
+  "set_image_speed": {
+   "display_name": "Nastavi hitrost slike",
+   "description": "Nastavi hitrost predvajanja animacije spritea instance",
+   "parameters": {
+    "speed": {
+     "display_name": "Hitrost"
+    }
+   }
+  },
+  "start_animation": {
+   "display_name": "Zaženi animacijo",
+   "description": "Nadaljuj animacijo spritea instance (image_speed = 1)"
+  },
+  "stop_animation": {
+   "display_name": "Ustavi animacijo",
+   "description": "Zaustavi animacijo spritea instance (image_speed = 0)"
+  },
+  "test_score": {
+   "display_name": "Preveri rezultat",
+   "description": "Pogoj: primerjaj rezultat z vrednostjo",
+   "parameters": {
+    "value": {
+     "display_name": "Vrednost"
+    },
+    "operation": {
+     "display_name": "Primerjava",
+     "default_label": "enako",
+     "choice_labels": [
+      "enako",
+      "manj",
+      "več",
+      "manj ali enako",
+      "več ali enako",
+      "različno"
+     ]
+    }
+   }
+  },
+  "test_lives": {
+   "display_name": "Preveri življenja",
+   "description": "Pogoj: primerjaj število življenj z vrednostjo",
+   "parameters": {
+    "value": {
+     "display_name": "Vrednost"
+    },
+    "operation": {
+     "display_name": "Primerjava",
+     "default_label": "enako",
+     "choice_labels": [
+      "enako",
+      "manj",
+      "več",
+      "manj ali enako",
+      "več ali enako",
+      "različno"
+     ]
+    }
+   }
+  },
+  "test_chance": {
+   "display_name": "Preveri verjetnost",
+   "description": "Pogoj: resnično z verjetnostjo 1 od »sides«",
+   "parameters": {
+    "sides": {
+     "display_name": "Stranice"
+    }
+   }
+  },
+  "test_question": {
+   "display_name": "Postavi vprašanje",
+   "description": "Pogoj: prikaži pogovorno okno da/ne; resnično, če uporabnik odgovori z da",
+   "parameters": {
+    "question": {
+     "display_name": "Vprašanje"
+    }
+   }
+  },
+  "test_instance_count": {
+   "display_name": "Preveri število instanc",
+   "description": "Pogoj: primerjaj število instanc predmeta",
+   "parameters": {
+    "object": {
+     "display_name": "Objekt"
+    },
+    "number": {
+     "display_name": "Število"
+    },
+    "operation": {
+     "display_name": "Primerjava",
+     "default_label": "enako",
+     "choice_labels": [
+      "enako",
+      "manj",
+      "več",
+      "manj ali enako",
+      "več ali enako",
+      "različno"
+     ]
+    }
+   }
+  },
+  "check_sound": {
+   "display_name": "Preveri predvajanje zvoka",
+   "description": "Pogoj: resnično, če se navedeni zvok trenutno predvaja",
+   "parameters": {
+    "sound": {
+     "display_name": "Zvok"
+    },
+    "not_flag": {
+     "display_name": "Zanikaj"
+    }
+   }
+  },
+  "check_room": {
+   "display_name": "Preveri sobo",
+   "description": "Pogoj: resnično, če se trenutna soba ujema",
+   "parameters": {
+    "room": {
+     "display_name": "Soba"
+    },
+    "not_flag": {
+     "display_name": "Zanikaj"
+    }
+   }
+  },
+  "stop_sound": {
+   "display_name": "Ustavi zvok",
+   "description": "Ustavi predvajani zvok",
+   "parameters": {
+    "sound": {
+     "display_name": "Zvok"
+    }
+   }
+  },
+  "move_towards_point": {
+   "display_name": "Premakni proti točki",
+   "description": "Premakni proti točki z dano hitrostjo",
+   "parameters": {
+    "speed": {
+     "display_name": "Hitrost"
+    }
+   }
+  },
+  "open_webpage": {
+   "display_name": "Odpri spletno stran",
+   "description": "Odpri URL v privzetem brskalniku"
+  },
+  "show_video": {
+   "display_name": "Predvajaj video",
+   "description": "Predvaja video datoteko v privzetem predvajalniku sistema: odpre se v svojem oknu in se ne riše znotraj same igre",
+   "parameters": {
+    "filename": {
+     "display_name": "Video datoteka"
+    },
+    "fullscreen": {
+     "display_name": "Celozaslonsko"
+    }
+   }
+  },
+  "show_info": {
+   "display_name": "Prikaži informacije o igri",
+   "description": "Prikaži zaslon z informacijami o igri"
+  },
+  "splash_show_text": {
+   "display_name": "Uvodni zaslon: pokaži besedilo",
+   "description": "Pokaže sporočilo in zaustavi igro, dokler ga igralec ne zapre",
+   "parameters": {
+    "text": {
+     "display_name": "Besedilo"
+    }
+   }
+  },
+  "splash_show_image": {
+   "display_name": "Uvodni zaslon: pokaži sliko",
+   "description": "Pokaže sličico čez ves zaslon in zaustavi igro, dokler je igralec ne zapre"
+  },
+  "save_game": {
+   "display_name": "Shrani igro",
+   "description": "V datoteko shrani trenutno sobo, točke, življenja, zdravje, globalne spremenljivke in stanje primerkov",
+   "parameters": {
+    "filename": {
+     "display_name": "Ime datoteke"
+    }
+   }
+  },
+  "load_game": {
+   "display_name": "Naloži igro",
+   "description": "Iz shranjene datoteke obnovi sobo, točke, življenja, zdravje, globalne spremenljivke in stanje primerkov",
+   "parameters": {
+    "filename": {
+     "display_name": "Ime datoteke"
+    }
+   }
+  },
+  "set_room_caption": {
+   "display_name": "Nastavi naslov sobe",
+   "description": "Nastavi naslov okna igre",
+   "parameters": {
+    "caption": {
+     "display_name": "Naslov"
+    }
+   }
+  },
+  "clear_highscore": {
+   "display_name": "Počisti tabelo rekordov",
+   "description": "Počisti vse vnose tabele rekordov"
+  },
+  "create_particle_system": {
+   "display_name": "Ustvari sistem delcev",
+   "description": "Ustvari sistem delcev, pripet na ta primerek (nadomesti obstoječega)",
+   "parameters": {
+    "depth": {
+     "display_name": "Globina"
+    }
+   }
+  },
+  "destroy_particle_system": {
+   "display_name": "Odstrani sistem delcev",
+   "description": "Odstrani sistem delcev tega primerka in z njim vse delce in izvore"
+  },
+  "clear_particles": {
+   "display_name": "Počisti delce",
+   "description": "Odstrani vse dejavne delce, ohrani pa vrste delcev in izvore"
+  },
+  "create_particle_type": {
+   "display_name": "Ustvari vrsto delca",
+   "description": "Določi nov videz oziroma vedenje delca (vrnjena oznaka vrste se shrani za naslednje dejanje, ki uporablja vrsto delca)",
+   "parameters": {
+    "size_min": {
+     "display_name": "Najm. velikost"
+    },
+    "size_max": {
+     "display_name": "Najv. velikost"
+    },
+    "size_increase": {
+     "display_name": "Sprememba velikosti/korak"
+    },
+    "color": {
+     "display_name": "Barva"
+    },
+    "alpha": {
+     "display_name": "Prosojnost"
+    },
+    "speed_min": {
+     "display_name": "Najm. hitrost"
+    },
+    "speed_max": {
+     "display_name": "Najv. hitrost"
+    },
+    "direction_min": {
+     "display_name": "Najm. smer"
+    },
+    "direction_max": {
+     "display_name": "Najv. smer"
+    },
+    "life_min": {
+     "display_name": "Najm. življenjska doba (koraki)"
+    },
+    "life_max": {
+     "display_name": "Najv. življenjska doba (koraki)"
+    }
+   }
+  },
+  "create_emitter": {
+   "display_name": "Ustvari izvor",
+   "description": "Ustvari območje, ki oddaja delce (vrnjena oznaka se shrani za naslednje dejanje, ki uporablja izvor)",
+   "parameters": {
+    "width": {
+     "display_name": "Širina"
+    },
+    "height": {
+     "display_name": "Višina"
+    },
+    "shape": {
+     "display_name": "Oblika",
+     "default_label": "pravokotnik",
+     "choice_labels": [
+      "pravokotnik",
+      "elipsa",
+      "romb",
+      "črta"
+     ]
+    }
+   }
+  },
+  "destroy_emitter": {
+   "display_name": "Odstrani izvor",
+   "description": "Odstrani nazadnje ustvarjeni izvor"
+  },
+  "burst_particles": {
+   "display_name": "Izpusti delce",
+   "description": "Iz nazadnje ustvarjenega izvora izpusti enkraten izbruh delcev",
+   "parameters": {
+    "particle_type": {
+     "display_name": "Vrsta delcev"
+    },
+    "number": {
+     "display_name": "Število"
+    }
+   }
+  },
+  "stream_particles": {
+   "display_name": "Neprekinjeno oddajaj delce",
+   "description": "Iz nazadnje ustvarjenega izvora v vsakem koraku neprekinjeno oddaja delce (0 za ustavitev)",
+   "parameters": {
+    "particle_type": {
+     "display_name": "Vrsta delcev"
+    },
+    "number": {
+     "display_name": "Število/korak"
+    }
+   }
+  },
+  "set_timeline": {
+   "display_name": "Nastavi časovnico",
+   "description": "Nastavi oznako časovnice tega primerka in njegovo mesto ponastavi na 0 (samo evidenca – glej opombo kategorije)",
+   "parameters": {
+    "timeline": {
+     "display_name": "Časovnica"
+    }
+   }
+  },
+  "set_timeline_position": {
+   "display_name": "Nastavi mesto na časovnici",
+   "description": "Nastavi (ali zamakne) mesto tega primerka na časovnici",
+   "parameters": {
+    "position": {
+     "display_name": "Položaj"
+    },
+    "relative": {
+     "display_name": "Relativno"
+    }
+   }
+  },
+  "set_timeline_speed": {
+   "display_name": "Nastavi hitrost časovnice",
+   "description": "Nastavi množitelj hitrosti predvajanja časovnice",
+   "parameters": {
+    "speed": {
+     "display_name": "Hitrost"
+    }
+   }
+  },
+  "start_timeline": {
+   "display_name": "Zaženi časovnico",
+   "description": "Zažene ali nadaljuje predvajanje časovnice od trenutnega mesta"
+  },
+  "pause_timeline": {
+   "display_name": "Začasno ustavi časovnico",
+   "description": "Predvajanje časovnice začasno ustavi na trenutnem mestu"
+  },
+  "stop_timeline": {
+   "display_name": "Ustavi časovnico",
+   "description": "Ustavi predvajanje časovnice in mesto ponastavi na 0"
+  },
+  "play_sound": {
+   "display_name": "Predvajaj zvok",
+   "description": "Predvajaj zvočni učinek enkrat",
+   "parameters": {
+    "sound": {
+     "display_name": "Zvok"
+    },
+    "volume": {
+     "display_name": "Glasnost"
+    }
+   }
+  },
+  "play_music": {
+   "display_name": "Predvajaj glasbo",
+   "description": "Predvajaj glasbo v ozadju (v zanki)",
+   "parameters": {
+    "music": {
+     "display_name": "Glasba"
+    },
+    "loop": {
+     "display_name": "Ponavljaj"
+    },
+    "volume": {
+     "display_name": "Glasnost"
+    }
+   }
+  },
+  "stop_music": {
+   "display_name": "Ustavi glasbo",
+   "description": "Ustavi glasbo v ozadju"
+  },
+  "set_volume": {
+   "display_name": "Nastavi glasnost",
+   "description": "Nastavi splošno glasnost zvoka/glasbe",
+   "parameters": {
+    "volume": {
+     "display_name": "Glasnost"
+    }
+   }
+  }
+ },
+ "names": {
+  "actions": {
+   "move_grid": {
+    "label": "Premakni po mreži",
+    "description": "Premakni za eno celico mreže v navedeni smeri",
+    "parameters": {
+     "direction": {
+      "label": "Smer",
+      "description": "Smer gibanja",
+      "choices": [
+       "levo",
+       "desno",
+       "gor",
+       "dol"
+      ]
+     },
+     "grid_size": {
+      "label": "Velikost mreže",
+      "description": "Velikost celice mreže v pikslih"
+     }
+    }
+   },
+   "set_hspeed": {
+    "label": "Nastavi vodoravno hitrost",
+    "description": "Nastavi vodoravno hitrost gibanja",
+    "parameters": {
+     "speed": {
+      "label": "Vodoravna hitrost",
+      "description": "Hitrost v pikslih na sličico"
+     }
+    }
+   },
+   "set_vspeed": {
+    "label": "Nastavi navpično hitrost",
+    "description": "Nastavi navpično hitrost gibanja",
+    "parameters": {
+     "speed": {
+      "label": "Navpična hitrost",
+      "description": "Hitrost v pikslih na sličico"
+     }
+    }
+   },
+   "stop_movement": {
+    "label": "Ustavi gibanje",
+    "description": "Ponastavi obe hitrosti na nič"
+   },
+   "snap_to_grid": {
+    "label": "Pripni na mrežo",
+    "description": "Poravnaj položaj instance na mrežo",
+    "parameters": {
+     "grid_size": {
+      "label": "Velikost mreže",
+      "description": "Velikost celice mreže v pikslih"
+     }
+    }
+   },
+   "if_on_grid": {
+    "label": "Če na mreži",
+    "description": "Preveri, ali je predmet poravnan na mrežo",
+    "parameters": {
+     "grid_size": {
+      "label": "Velikost mreže",
+      "description": "Velikost celice mreže v pikslih"
+     },
+     "then_actions": {
+      "label": "Dejanja »potem«",
+      "description": "Dejanja, če na mreži"
+     },
+     "else_actions": {
+      "label": "Dejanja »sicer«",
+      "description": "Dejanja, če ne na mreži"
+     }
+    }
+   },
+   "stop_if_no_keys": {
+    "label": "Ustavi, če ni pritisnjenih tipk",
+    "description": "Ustavi gibanje po mreži, ko ni pritisnjena nobena tipka za gibanje (odlično za gladko pripenjanje na mrežo)",
+    "parameters": {
+     "grid_size": {
+      "label": "Velikost mreže",
+      "description": "Velikost celice mreže v pikslih"
+     }
+    }
+   },
+   "if_condition": {
+    "label": "Če pogoj",
+    "description": "Pogojno preverjanje z dejanji potem/sicer"
+   },
+   "if_collision_at": {
+    "label": "Če trk pri",
+    "description": "Preveri trk na položaju",
+    "parameters": {
+     "x": {
+      "label": "Položaj X",
+      "description": "Izraz položaja X"
+     },
+     "y": {
+      "label": "Položaj Y",
+      "description": "Izraz položaja Y"
+     },
+     "object_type": {
+      "label": "Vrsta objekta",
+      "description": "Vrsta predmeta za preverjanje",
+      "choices": [
+       "katerikoli",
+       "trden"
+      ]
+     },
+     "then_actions": {
+      "label": "Dejanja »potem«",
+      "description": "Dejanja, če je najden trk"
+     },
+     "else_actions": {
+      "label": "Dejanja »sicer«",
+      "description": "Dejanja, če ni trka"
+     }
+    }
+   },
+   "if_can_push": {
+    "label": "Če je mogoče potisniti",
+    "description": "Preveri, ali je mogoče potisniti škatlo/predmet v trenutni smeri (v slogu Sokoban)",
+    "parameters": {
+     "direction": {
+      "label": "Smer",
+      "description": "Smer za preverjanje potiska",
+      "choices": [
+       "naprej"
+      ]
+     },
+     "object_type": {
+      "label": "Vrsta objekta",
+      "description": "Vrsta potisnjenega predmeta"
+     },
+     "then_action": {
+      "label": "Dejanje »potem«",
+      "description": "Dejanje, če je potisk mogoč",
+      "choices": [
+       "push_and_move",
+       "nič"
+      ]
+     },
+     "else_action": {
+      "label": "Dejanje »sicer«",
+      "description": "Dejanje, če je potisk blokiran",
+      "choices": [
+       "stop_movement",
+       "nič"
+      ]
+     }
+    }
+   },
+   "set_variable": {
+    "label": "Nastavi spremenljivko",
+    "description": "Nastavi spremenljivko instance ali globalno",
+    "parameters": {
+     "variable": {
+      "label": "Spremenljivka",
+      "description": "Ime spremenljivke"
+     },
+     "value": {
+      "label": "Vrednost",
+      "description": "Vrednost (število, niz ali izraz)"
+     },
+     "scope": {
+      "label": "Obseg",
+      "description": "Obseg spremenljivke",
+      "choices": [
+       "sam",
+       "drugi",
+       "globalno"
+      ]
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Prištej trenutni vrednosti namesto zamenjave"
+     }
+    }
+   },
+   "test_variable": {
+    "label": "Preveri spremenljivko",
+    "description": "Preveri vrednost spremenljivke instance ali globalne",
+    "parameters": {
+     "variable": {
+      "label": "Spremenljivka",
+      "description": "Ime spremenljivke"
+     },
+     "value": {
+      "label": "Vrednost",
+      "description": "Vrednost za primerjavo"
+     },
+     "scope": {
+      "label": "Obseg",
+      "description": "Obseg spremenljivke",
+      "choices": [
+       "sam",
+       "drugi",
+       "globalno"
+      ]
+     },
+     "operation": {
+      "label": "Operacija",
+      "description": "Primerjalni operator",
+      "choices": [
+       "enako",
+       "manj",
+       "več",
+       "manj ali enako",
+       "več ali enako",
+       "različno"
+      ]
+     }
+    }
+   },
+   "show_message": {
+    "label": "Prikaži sporočilo",
+    "description": "Prikaži sporočilo",
+    "parameters": {
+     "message": {
+      "label": "Sporočilo",
+      "description": "Besedilo sporočila"
+     }
+    }
+   },
+   "restart_room": {
+    "label": "Znova zaženi sobo",
+    "description": "Znova zaženi trenutno sobo"
+   },
+   "next_room": {
+    "label": "Naslednja soba",
+    "description": "Pojdi v naslednjo sobo"
+   },
+   "enable_views": {
+    "label": "Omogoči poglede",
+    "description": "Vklopi ali izklopi sistem kamere/pogleda sobe (omogoča drsenje ravni, ko je večja od okna)",
+    "parameters": {
+     "enable": {
+      "label": "Omogoči",
+      "description": "Vklop = pogledi kamere; izklop = nariši celotno sobo naenkrat"
+     }
+    }
+   },
+   "set_view": {
+    "label": "Nastavi pogled",
+    "description": "Konfiguriraj pogled kamere: kateri del sobe prikazuje, kje se izriše na zaslonu in predmet za sledenje",
+    "parameters": {
+     "view": {
+      "label": "Pogled (0-7)",
+      "description": "Katerega od 8 pogledov konfigurirati"
+     },
+     "visible": {
+      "label": "Viden",
+      "description": "Nariši ta pogled"
+     },
+     "view_x": {
+      "label": "Pogled X (soba)",
+      "description": "Levi rob prikazanega območja sobe"
+     },
+     "view_y": {
+      "label": "Pogled Y (soba)",
+      "description": "Zgornji rob prikazanega območja sobe"
+     },
+     "view_w": {
+      "label": "Širina pogleda",
+      "description": "Širina prikazanega območja sobe"
+     },
+     "view_h": {
+      "label": "Višina pogleda",
+      "description": "Višina prikazanega območja sobe"
+     },
+     "port_x": {
+      "label": "Okno X (zaslon)",
+      "description": "Levi rob na zaslonu"
+     },
+     "port_y": {
+      "label": "Okno Y (zaslon)",
+      "description": "Zgornji rob na zaslonu"
+     },
+     "port_w": {
+      "label": "Širina okna",
+      "description": "Širina, narisana na zaslonu"
+     },
+     "port_h": {
+      "label": "Višina okna",
+      "description": "Višina, narisana na zaslonu"
+     },
+     "follow": {
+      "label": "Sledi objektu",
+      "description": "Predmet, ki mu kamera sledi (prazno = fiksni pogled)"
+     },
+     "hborder": {
+      "label": "Vodoravni rob",
+      "description": "Vodoravni rob, preden se kamera pomakne"
+     },
+     "vborder": {
+      "label": "Navpični rob",
+      "description": "Navpični rob, preden se kamera pomakne"
+     },
+     "hspeed": {
+      "label": "Najv. vodoravni pomik",
+      "description": "Največja vodoravna hitrost drsenja (-1 = takoj)"
+     },
+     "vspeed": {
+      "label": "Najv. navpični pomik",
+      "description": "Največja navpična hitrost drsenja (-1 = takoj)"
+     }
+    }
+   },
+   "previous_room": {
+    "label": "Prejšnja soba",
+    "description": "Pojdi v prejšnjo sobo"
+   },
+   "if_next_room_exists": {
+    "label": "Če obstaja naslednja soba",
+    "description": "Preveri, ali obstaja naslednja soba za trenutno",
+    "parameters": {
+     "then_actions": {
+      "label": "Dejanja »potem«",
+      "description": "Dejanja, če obstaja naslednja soba"
+     },
+     "else_actions": {
+      "label": "Dejanja »sicer«",
+      "description": "Dejanja, če naslednja soba ne obstaja"
+     }
+    }
+   },
+   "if_previous_room_exists": {
+    "label": "Če obstaja prejšnja soba",
+    "description": "Preveri, ali obstaja prejšnja soba pred trenutno",
+    "parameters": {
+     "then_actions": {
+      "label": "Dejanja »potem«",
+      "description": "Dejanja, če obstaja prejšnja soba"
+     },
+     "else_actions": {
+      "label": "Dejanja »sicer«",
+      "description": "Dejanja, če prejšnja soba ne obstaja"
+     }
+    }
+   },
+   "move_free": {
+    "label": "Prosto gibanje",
+    "description": "Premakni v natančni smeri (0-360 stopinj)",
+    "parameters": {
+     "direction": {
+      "label": "Smer",
+      "description": "Smer v stopinjah (0=desno, 90=gor, v nasprotni smeri urinega kazalca)"
+     },
+     "speed": {
+      "label": "Hitrost",
+      "description": "Hitrost gibanja"
+     }
+    }
+   },
+   "set_gravity": {
+    "label": "Nastavi gravitacijo",
+    "description": "Nastavi smer in jakost gravitacije",
+    "parameters": {
+     "direction": {
+      "label": "Smer",
+      "description": "Smer gravitacije v stopinjah (270=dol)"
+     },
+     "gravity": {
+      "label": "Težnost",
+      "description": "Jakost gravitacije (dodana ob vsakem koraku)"
+     }
+    }
+   },
+   "set_friction": {
+    "label": "Nastavi trenje",
+    "description": "Nastavi trenje (upočasnitev)",
+    "parameters": {
+     "friction": {
+      "label": "Trenje",
+      "description": "Količina trenja (odšteta od hitrosti ob vsakem koraku)"
+     }
+    }
+   },
+   "reverse_horizontal": {
+    "label": "Obrni vodoravno",
+    "description": "Obrni smer vodoravnega gibanja"
+   },
+   "reverse_vertical": {
+    "label": "Obrni navpično",
+    "description": "Obrni smer navpičnega gibanja"
+   },
+   "bounce": {
+    "label": "Odbij se",
+    "description": "Odbij se od trdnih predmetov"
+   },
+   "move_to_contact": {
+    "label": "Premakni do stika",
+    "description": "Premakni v smeri, dokler se ne dotakne predmeta (ali največje razdalje)",
+    "parameters": {
+     "direction": {
+      "label": "Smer",
+      "description": "Smer v stopinjah (0=desno, 90=gor, 180=levo, 270=dol) ali izraz. Privzeto »direction« = trenutna usmerjenost instance (pripenjanje ob trku)."
+     },
+     "max_distance": {
+      "label": "Najv. razdalja",
+      "description": "Največja razdalja gibanja, v pikslih"
+     },
+     "object": {
+      "label": "Proti",
+      "description": "Ustavi se ob stiku z: »all« vsemi instancami, »solid« samo trdnimi predmeti ali določenim imenom predmeta.",
+      "choices": [
+       "vsi",
+       "trden"
+      ]
+     }
+    }
+   },
+   "wrap_around_room": {
+    "label": "Ovij okoli sobe",
+    "description": "Znova se pojavi na nasprotni strani sobe"
+   },
+   "set_speed": {
+    "label": "Nastavi hitrost",
+    "description": "Nastavi hitrost gibanja (velikost)",
+    "parameters": {
+     "speed": {
+      "label": "Hitrost",
+      "description": "Hitrost gibanja"
+     }
+    }
+   },
+   "set_direction": {
+    "label": "Nastavi smer",
+    "description": "Nastavi smer gibanja",
+    "parameters": {
+     "direction": {
+      "label": "Smer",
+      "description": "Smer v stopinjah (0=desno, 90=gor)"
+     }
+    }
+   },
+   "test_expression": {
+    "label": "Preveri izraz",
+    "description": "Preveri, ali je izraz resničen",
+    "parameters": {
+     "expression": {
+      "label": "Izraz",
+      "description": "Izraz za ovrednotenje (resnično, če >= 0.5)"
+     },
+     "then_actions": {
+      "label": "Dejanja »potem«",
+      "description": "Dejanja, če resnično"
+     },
+     "else_actions": {
+      "label": "Dejanja »sicer«",
+      "description": "Dejanja, če neresnično"
+     }
+    }
+   },
+   "check_empty": {
+    "label": "Preveri, ali je prazno",
+    "description": "Resnično, ko je (x, y) brez trkov. Uporabi s start_block/end_block za pogojevanje naslednjega dejanja/dejanj, v slogu GM.",
+    "parameters": {
+     "x": {
+      "description": "Položaj X za preverjanje (izraz dovoljen, npr. self.x + 32)"
+     },
+     "y": {
+      "description": "Položaj Y za preverjanje (izraz dovoljen, npr. self.y + 32)"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Obravnavaj X/Y kot odmike od položaja te instance namesto absolutnih koordinat"
+     },
+     "objects": {
+      "label": "Objekti",
+      "description": "Katere instance štejejo kot zasedajoče položaj",
+      "choices": [
+       "trden",
+       "vsi"
+      ]
+     }
+    }
+   },
+   "start_block": {
+    "label": "Začetek bloka",
+    "description": "Začni blok dejanj (za združevanje)"
+   },
+   "end_block": {
+    "label": "Konec bloka",
+    "description": "Končaj blok dejanj"
+   },
+   "else_action": {
+    "label": "Sicer",
+    "description": "Označuje vejo »sicer« pogoja"
+   },
+   "repeat": {
+    "label": "Ponovi",
+    "description": "Ponovi naslednje dejanje/blok N-krat",
+    "parameters": {
+     "times": {
+      "label": "Krat",
+      "description": "Število ponovitev"
+     },
+     "actions": {
+      "label": "Dejanja",
+      "description": "Dejanja za ponovitev"
+     }
+    }
+   },
+   "exit_event": {
+    "label": "Zapusti dogodek",
+    "description": "Ustavi izvajanje preostalih dejanj v tem dogodku"
+   },
+   "set_alarm": {
+    "label": "Nastavi budilko",
+    "description": "Nastavi budilko",
+    "parameters": {
+     "alarm_number": {
+      "label": "Številka budilke",
+      "description": "Katera budilka (0-11)"
+     },
+     "steps": {
+      "label": "Koraki",
+      "description": "Število korakov do sprožitve budilke (30 = 0,5 s pri 60 FPS)"
+     }
+    }
+   },
+   "sleep": {
+    "label": "Premor",
+    "description": "Zaustavi igro za določeno število milisekund, nato nadaljuj. Zvoki se med premorom še naprej predvajajo (na primer, da se zvok konča pred menjavo sobe). Opomba: izrisovanje in vnos sta med premorom zamrznjena, zato ohranjaj kratke dolžine.",
+    "parameters": {
+     "milliseconds": {
+      "label": "Milisekunde",
+      "description": "Trajanje premora, v milisekundah (1000 = 1 sekunda)"
+     }
+    }
+   },
+   "set_score": {
+    "label": "Nastavi rezultat",
+    "description": "Nastavi rezultat ali mu prištej z »Relativno«",
+    "parameters": {
+     "value": {
+      "label": "Vrednost rezultata",
+      "description": "Vrednost rezultata za nastavitev"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Prištej trenutnemu rezultatu namesto zamenjave"
+     }
+    }
+   },
+   "set_lives": {
+    "label": "Nastavi življenja",
+    "description": "Nastavi življenja ali jim prištej z »Relativno«",
+    "parameters": {
+     "value": {
+      "label": "Življenja",
+      "description": "Število življenj"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Prištej trenutnim življenjem namesto zamenjave"
+     }
+    }
+   },
+   "set_health": {
+    "label": "Nastavi zdravje",
+    "description": "Nastavi zdravje ali mu prištej z »Relativno«",
+    "parameters": {
+     "value": {
+      "label": "Zdravje",
+      "description": "Vrednost zdravja (0-100)"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Prištej trenutnemu zdravju namesto zamenjave"
+     }
+    }
+   },
+   "set_window_caption": {
+    "label": "Nastavi naslov okna",
+    "description": "Konfiguriraj prikaz rezultata/življenj/zdravja v naslovu okna",
+    "parameters": {
+     "show_score": {
+      "label": "Prikaži rezultat",
+      "description": "Dodaj trenutni rezultat naslovu okna"
+     },
+     "show_lives": {
+      "label": "Prikaži življenja",
+      "description": "Dodaj trenutno število življenj naslovu okna"
+     },
+     "show_health": {
+      "label": "Prikaži zdravje",
+      "description": "Dodaj trenutno vrednost zdravja naslovu okna"
+     },
+     "caption": {
+      "label": "Predpona naslova",
+      "description": "Neobvezna predpona naslova, prikazana pred števci"
+     }
+    }
+   },
+   "destroy_instance": {
+    "label": "Uniči instanco",
+    "description": "Uniči instanco"
+   },
+   "destroy_at_position": {
+    "label": "Uniči na položaju",
+    "description": "Uniči instance znotraj polmera od (x, y)",
+    "parameters": {
+     "object": {
+      "label": "Objekt",
+      "description": "Katero vrsto predmeta uničiti. »all« uniči vsako instanco v dosegu; »solid« samo trdne (npr. stene); »non-solid« vse razen trdnih.",
+      "choices": [
+       "vsi",
+       "trden",
+       "netrden"
+      ]
+     },
+     "x": {
+      "description": "Položaj X (izraz dovoljen, npr. self.x)"
+     },
+     "y": {
+      "description": "Položaj Y (izraz dovoljen, npr. self.y)"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Obravnavaj X/Y kot odmike od položaja te instance namesto absolutnih koordinat"
+     },
+     "radius": {
+      "label": "Polmer",
+      "description": "Polmer v pikslih okoli (x, y). Privzeto 32 = ~ena celica mreže."
+     }
+    }
+   },
+   "create_instance": {
+    "label": "Ustvari instanco",
+    "description": "Ustvari novo instanco",
+    "parameters": {
+     "object": {
+      "label": "Objekt",
+      "description": "Predmet za ustvarjanje"
+     },
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Položaj glede na trenutno instanco"
+     }
+    }
+   },
+   "change_instance": {
+    "label": "Spremeni instanco",
+    "description": "Preoblikuj v drugo vrsto predmeta",
+    "parameters": {
+     "object": {
+      "label": "Spremeni v",
+      "description": "Nova vrsta predmeta"
+     },
+     "perform_events": {
+      "label": "Izvedi dogodke",
+      "description": "Izvedi dogodke uniči/ustvari"
+     }
+    }
+   },
+   "set_sprite": {
+    "label": "Nastavi sprite",
+    "description": "Spremeni sprite in/ali sličico/hitrost animacije instance",
+    "parameters": {
+     "sprite": {
+      "description": "Sprite za uporabo (ali »<self>« za ohranitev trenutnega)"
+     },
+     "subimage": {
+      "label": "Sličica",
+      "description": "Indeks sličice za nastavitev; -1 pusti nespremenjeno"
+     },
+     "speed": {
+      "label": "Hitrost",
+      "description": "Hitrost animacije; -1 pusti nespremenjeno"
+     }
+    }
+   },
+   "jump_to_position": {
+    "label": "Skoči na položaj",
+    "description": "Takoj premakni na položaj",
+    "parameters": {
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Prištej trenutnemu položaju namesto nastavitve absolutnega"
+     }
+    }
+   },
+   "game_end": {
+    "label": "Končaj igro",
+    "description": "Končaj igro"
+   },
+   "comment": {
+    "label": "Komentar",
+    "description": "Komentar na seznamu dejanj (brez učinka med izvajanjem)",
+    "parameters": {
+     "text": {
+      "label": "Komentar",
+      "description": "Prosto oblikovano besedilo komentarja"
+     }
+    }
+   },
+   "goto_room": {
+    "label": "Pojdi v sobo",
+    "description": "Preklopi na določeno sobo",
+    "parameters": {
+     "room": {
+      "label": "Soba",
+      "description": "Ime ciljne sobe"
+     },
+     "transition": {
+      "label": "Prehod",
+      "description": "Učinek prehoda (trenutno sprejet, a ne izrisan)",
+      "choices": [
+       "nič"
+      ]
+     }
+    }
+   },
+   "set_room_speed": {
+    "label": "Nastavi hitrost sobe",
+    "description": "Spremeni hitrost sličic igre (sličice na sekundo)",
+    "parameters": {
+     "speed": {
+      "label": "Hitrost (FPS)",
+      "description": "Ciljne sličice na sekundo (1-240)"
+     }
+    }
+   },
+   "set_room_persistent": {
+    "label": "Nastavi obstojnost sobe",
+    "description": "Ali trenutna soba ohrani svoje aktivno stanje (položaje instanc, uničene instance itd.), ko jo igralec zapusti in se kasneje vrne vanjo, namesto da bi se ob vsakem obisku znova zgradila iz svoje izvirne postavitve",
+    "parameters": {
+     "persistent": {
+      "label": "Trajen",
+      "description": "Ohrani stanje te sobe ob ponovnem obisku"
+     }
+    }
+   },
+   "set_background_color": {
+    "label": "Nastavi barvo ozadja",
+    "description": "Spremeni barvo ozadja trenutne sobe",
+    "parameters": {
+     "color": {
+      "label": "Barva",
+      "description": "Barva ozadja"
+     },
+     "show_color": {
+      "label": "Prikaži barvo",
+      "description": "Ali je barva ozadja vidna (izklopljeno namesto tega zapolni s črno)"
+     }
+    }
+   },
+   "set_background": {
+    "label": "Nastavi ozadje",
+    "description": "Nastavi sliko ozadja trenutne sobe, z možnostmi ploščic in drsenja",
+    "parameters": {
+     "background": {
+      "label": "Ozadje",
+      "description": "Ime vira ozadja ali sprite-a"
+     },
+     "visible": {
+      "label": "Viden",
+      "description": "Prikaži ozadje"
+     },
+     "foreground": {
+      "label": "Ospredje",
+      "description": "Nariši pred instancami namesto za njimi"
+     },
+     "tiled_h": {
+      "label": "Ponavljaj vodoravno",
+      "description": "Ponovi ozadje po širini sobe"
+     },
+     "tiled_v": {
+      "label": "Ponavljaj navpično",
+      "description": "Ponovi ozadje po višini sobe"
+     },
+     "hspeed": {
+      "label": "Hitrost vodoravnega pomika",
+      "description": "Hitrost vodoravnega samodejnega drsenja v pikslih/sličico"
+     },
+     "vspeed": {
+      "label": "Hitrost navpičnega pomika",
+      "description": "Hitrost navpičnega samodejnega drsenja v pikslih/sličico"
+     }
+    }
+   },
+   "create_random_instance": {
+    "label": "Ustvari naključno instanco",
+    "description": "Ustvari eno od več vrst predmetov, izbrano naključno",
+    "parameters": {
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "object1": {
+      "label": "Objekt 1",
+      "description": "Prvi kandidatni predmet"
+     },
+     "object2": {
+      "label": "Objekt 2",
+      "description": "Drugi kandidatni predmet"
+     },
+     "object3": {
+      "label": "Objekt 3",
+      "description": "Tretji kandidatni predmet"
+     },
+     "object4": {
+      "label": "Objekt 4",
+      "description": "Četrti kandidatni predmet"
+     }
+    }
+   },
+   "start_moving_direction": {
+    "label": "Začni se premikati (smer)",
+    "description": "Začni se premikati v smeri z dano hitrostjo",
+    "parameters": {
+     "directions": {
+      "label": "Smeri",
+      "description": "Smer(i) gibanja — izberite eno ali več, da vsak korak izberete naključno. Sredinska celica je ustavitev.",
+      "choices": [
+       "gor-levo",
+       "gor",
+       "gor-desno",
+       "levo",
+       "stoj",
+       "desno",
+       "dol-levo",
+       "dol",
+       "dol-desno"
+      ]
+     },
+     "direction_expr": {
+      "label": "Izraz za smer",
+      "description": "Alternativa: prosti izraz, ovrednoten kot stopinje"
+     },
+     "speed": {
+      "label": "Hitrost",
+      "description": "Hitrost v pikslih na sličico"
+     }
+    }
+   },
+   "execute_code": {
+    "label": "Izvedi kodo",
+    "description": "Izvedi vgrajeni blok kode Python",
+    "parameters": {
+     "code": {
+      "label": "Koda",
+      "description": "Koda Python za ovrednotenje glede na instanco"
+     }
+    }
+   },
+   "execute_script": {
+    "label": "Izvedi skripto",
+    "description": "Izvedi eno od skript projekta",
+    "parameters": {
+     "script": {
+      "label": "Skript",
+      "description": "Ime skripte projekta za zagon"
+     },
+     "arg0": {
+      "description": "Na voljo v skripti kot argument0"
+     },
+     "arg1": {
+      "description": "Na voljo v skripti kot argument1"
+     },
+     "arg2": {
+      "description": "Na voljo v skripti kot argument2"
+     },
+     "arg3": {
+      "description": "Na voljo v skripti kot argument3"
+     },
+     "arg4": {
+      "description": "Na voljo v skripti kot argument4"
+     }
+    }
+   },
+   "test_health": {
+    "label": "Preveri zdravje",
+    "description": "Pogoj: primerjaj trenutno zdravje z vrednostjo",
+    "parameters": {
+     "operation": {
+      "label": "Operacija",
+      "description": "Primerjalni operator",
+      "choices": [
+       "enako",
+       "manj",
+       "več",
+       "manj ali enako",
+       "več ali enako",
+       "različno"
+      ]
+     },
+     "value": {
+      "label": "Vrednost",
+      "description": "Vrednost za primerjavo"
+     }
+    }
+   },
+   "show_highscore": {
+    "label": "Prikaži tabelo rekordov",
+    "description": "Prikaži pogovorno okno tabele rekordov",
+    "parameters": {
+     "background": {
+      "label": "Barva ozadja",
+      "description": "Barva ozadja pogovornega okna"
+     },
+     "new_color": {
+      "label": "Barva novega vnosa",
+      "description": "Barva za nov (kvalificiran) vnos"
+     },
+     "other_color": {
+      "label": "Barva drugih vnosov",
+      "description": "Barva za druge vnose"
+     },
+     "allow_new_entry": {
+      "label": "Dovoli nov vnos",
+      "description": "Vprašaj za ime, če se trenutni rezultat kvalificira"
+     }
+    }
+   },
+   "if_object_exists": {
+    "label": "Če predmet obstaja",
+    "description": "Pogoj: resnično, če obstaja vsaj ena instanca predmeta",
+    "parameters": {
+     "object": {
+      "label": "Objekt",
+      "description": "Vrsta predmeta za preverjanje"
+     },
+     "not_flag": {
+      "label": "Zanikaj",
+      "description": "Zanikaj rezultat (ukrepaj, ko predmet NE obstaja)"
+     }
+    }
+   },
+   "restart_game": {
+    "label": "Znova zaženi igro",
+    "description": "Znova zaženi igro iz začetne sobe"
+   },
+   "jump_to_start": {
+    "label": "Skoči na začetni položaj",
+    "description": "Vrni instanco na njen položaj ustvarjanja"
+   },
+   "if_collision": {
+    "label": "Če trk",
+    "description": "Pogoj: resnično, če bi instanca trčila pri odmiku (x, y)",
+    "parameters": {
+     "x": {
+      "label": "Zamik X",
+      "description": "Vodoravni odmik za preverjanje"
+     },
+     "y": {
+      "label": "Zamik Y",
+      "description": "Navpični odmik za preverjanje"
+     },
+     "object": {
+      "label": "Proti",
+      "description": "»any«, »solid« ali ime predmeta",
+      "choices": [
+       "katerikoli",
+       "trden"
+      ]
+     },
+     "not_flag": {
+      "label": "Zanikaj",
+      "description": "Zanikaj rezultat"
+     }
+    }
+   },
+   "set_direction_speed": {
+    "label": "Nastavi smer in hitrost",
+    "description": "Nastavi smer (v stopinjah) in velikost hitrosti instance",
+    "parameters": {
+     "direction": {
+      "label": "Smer",
+      "description": "Smer v stopinjah (0=desno, 90=gor)"
+     },
+     "speed": {
+      "label": "Hitrost",
+      "description": "Hitrost v pikslih na sličico"
+     }
+    }
+   },
+   "create_moving_instance": {
+    "label": "Ustvari premikajočo se instanco",
+    "description": "Ustvari instanco in jo zaženi v smeri",
+    "parameters": {
+     "object": {
+      "label": "Objekt",
+      "description": "Predmet za ustvarjanje"
+     },
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "speed": {
+      "label": "Hitrost",
+      "description": "Začetna velikost hitrosti"
+     },
+     "direction": {
+      "label": "Smer",
+      "description": "Začetna smer v stopinjah"
+     }
+    }
+   },
+   "draw_score": {
+    "label": "Nariši rezultat",
+    "description": "Nariši trenutni rezultat na zaslonu",
+    "parameters": {
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "caption": {
+      "label": "Naslov",
+      "description": "Besedilo, prikazano pred vrednostjo rezultata"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Nariši glede na položaj te instance namesto absolutnih zaslonskih koordinat"
+     }
+    }
+   },
+   "draw_text": {
+    "label": "Nariši besedilo",
+    "description": "Nariši besedilni niz na položaju",
+    "parameters": {
+     "text": {
+      "label": "Besedilo",
+      "description": "Besedilo za risanje (podpira izraze)"
+     },
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Nariši glede na položaj te instance namesto absolutnih zaslonskih koordinat"
+     },
+     "color": {
+      "label": "Barva",
+      "description": "Barva besedila (npr. #ffffff). Prazno = trenutna barva risanja, sicer črna."
+     }
+    }
+   },
+   "draw_lives": {
+    "label": "Nariši življenja",
+    "description": "Nariši trenutno število življenj kot ponovljene slike spritea",
+    "parameters": {
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "sprite": {
+      "description": "Sprite, narisan enkrat na vsako preostalo življenje"
+     },
+     "scale": {
+      "label": "Merilo",
+      "description": "Enakomeren faktor merila za ikono življenja (1.0 = izvirna velikost)"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Nariši glede na položaj te instance namesto absolutnih zaslonskih koordinat"
+     }
+    }
+   },
+   "set_draw_font": {
+    "label": "Nastavi pisavo risanja",
+    "description": "Nastavi pisavo in poravnavo za naslednje risanje besedila",
+    "parameters": {
+     "font": {
+      "label": "Pisava",
+      "description": "Ime sredstva pisave (prazno = privzeta pisava)"
+     },
+     "halign": {
+      "label": "Vodoravna poravnava",
+      "description": "Vodoravna poravnava besedila",
+      "choices": [
+       "levo",
+       "sredina",
+       "desno"
+      ]
+     },
+     "valign": {
+      "label": "Navpična poravnava",
+      "description": "Navpična poravnava besedila",
+      "choices": [
+       "zgoraj",
+       "na sredini",
+       "spodaj"
+      ]
+     }
+    }
+   },
+   "test_alignment": {
+    "label": "Preveri poravnavo na mrežo",
+    "description": "Pogoj: resnično, če je instanca poravnana na mrežo",
+    "parameters": {
+     "hsnap": {
+      "label": "Vodoravno pripenjanje",
+      "description": "Vodoravni razmik mreže v pikslih"
+     },
+     "vsnap": {
+      "label": "Navpično pripenjanje",
+      "description": "Navpični razmik mreže v pikslih"
+     }
+    }
+   },
+   "set_draw_color": {
+    "label": "Nastavi barvo risanja",
+    "description": "Nastavi barvo, ki jo uporabljajo naslednja dejanja draw_*",
+    "parameters": {
+     "color": {
+      "label": "Barva",
+      "description": "Šestnajstiška barva RGB"
+     }
+    }
+   },
+   "fill_color": {
+    "label": "Zapolni zaslon z barvo",
+    "description": "Zapolni celotno območje prikaza z enotno barvo",
+    "parameters": {
+     "color": {
+      "label": "Barva",
+      "description": "Šestnajstiška barva RGB"
+     }
+    }
+   },
+   "jump_to_random": {
+    "label": "Skoči na naključni položaj",
+    "description": "Teleportiraj na naključni položaj (izbirno pripet na mrežo)",
+    "parameters": {
+     "snap_h": {
+      "label": "Vodoravno pripenjanje",
+      "description": "Vodoravno pripenjanje na mrežo (1 = brez pripenjanja)"
+     },
+     "snap_v": {
+      "label": "Navpično pripenjanje",
+      "description": "Navpično pripenjanje na mrežo (1 = brez pripenjanja)"
+     }
+    }
+   },
+   "draw_scaled_text": {
+    "label": "Nariši povečano besedilo",
+    "description": "Nariši besedilo v poljubnem merilu",
+    "parameters": {
+     "text": {
+      "label": "Besedilo",
+      "description": "Besedilo za risanje"
+     },
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "xscale": {
+      "label": "Merilo X",
+      "description": "Faktor vodoravnega merila"
+     },
+     "yscale": {
+      "label": "Merilo Y",
+      "description": "Faktor navpičnega merila"
+     }
+    }
+   },
+   "draw_rectangle": {
+    "label": "Nariši pravokotnik",
+    "description": "Nariši zapolnjen ali obrisan pravokotnik",
+    "parameters": {
+     "x1": {
+      "description": "X levo"
+     },
+     "y1": {
+      "description": "Y zgoraj"
+     },
+     "x2": {
+      "description": "X desno"
+     },
+     "y2": {
+      "description": "Y spodaj"
+     },
+     "filled": {
+      "label": "Zapolnjeno",
+      "description": "Zapolnjeno ali samo obris"
+     }
+    }
+   },
+   "draw_circle": {
+    "label": "Nariši krog",
+    "description": "Nariši zapolnjen ali obrisan krog",
+    "parameters": {
+     "x": {
+      "description": "X središče"
+     },
+     "y": {
+      "description": "Y središče"
+     },
+     "radius": {
+      "label": "Polmer",
+      "description": "Polmer kroga"
+     },
+     "filled": {
+      "label": "Zapolnjeno",
+      "description": "Zapolnjeno ali samo obris"
+     }
+    }
+   },
+   "draw_line": {
+    "label": "Nariši črto",
+    "description": "Nariši črto med dvema točkama",
+    "parameters": {
+     "x1": {
+      "description": "Začetni X"
+     },
+     "y1": {
+      "description": "Začetni Y"
+     },
+     "x2": {
+      "description": "Končni X"
+     },
+     "y2": {
+      "description": "Končni Y"
+     }
+    }
+   },
+   "draw_ellipse": {
+    "label": "Nariši elipso",
+    "description": "Nariši zapolnjeno ali obrisano elipso znotraj okvirja",
+    "parameters": {
+     "x1": {
+      "description": "X levo"
+     },
+     "y1": {
+      "description": "Y zgoraj"
+     },
+     "x2": {
+      "description": "X desno"
+     },
+     "y2": {
+      "description": "Y spodaj"
+     },
+     "filled": {
+      "label": "Zapolnjeno",
+      "description": "Zapolnjeno ali samo obris"
+     }
+    }
+   },
+   "draw_arrow": {
+    "label": "Nariši puščico",
+    "description": "Nariši puščico od ene točke do druge",
+    "parameters": {
+     "x1": {
+      "description": "Začetni X"
+     },
+     "y1": {
+      "description": "Začetni Y"
+     },
+     "x2": {
+      "description": "X konice"
+     },
+     "y2": {
+      "description": "Y konice"
+     },
+     "tip_size": {
+      "label": "Velikost konice",
+      "description": "Velikost konice puščice v pikslih"
+     }
+    }
+   },
+   "draw_sprite": {
+    "label": "Nariši sprite",
+    "description": "Nariši sličico spritea na položaju",
+    "parameters": {
+     "sprite": {
+      "description": "Sprite za risanje"
+     },
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "subimage": {
+      "label": "Sličica",
+      "description": "Indeks sličice za risanje"
+     }
+    }
+   },
+   "draw_background": {
+    "label": "Nariši ozadje",
+    "description": "Nariši sliko ozadja, izbirno tlakovano po vsem zaslonu",
+    "parameters": {
+     "background": {
+      "label": "Ozadje",
+      "description": "Ime sredstva ozadja"
+     },
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "tiled": {
+      "label": "Ponavljajoče",
+      "description": "Tlakuj po vsem zaslonu"
+     }
+    }
+   },
+   "draw_variable": {
+    "label": "Nariši spremenljivko",
+    "description": "Nariši vrednost spremenljivke na zaslonu",
+    "parameters": {
+     "x": {
+      "description": "Položaj X"
+     },
+     "y": {
+      "description": "Položaj Y"
+     },
+     "variable": {
+      "label": "Spremenljivka",
+      "description": "Ime spremenljivke (self.var, global.var ali preprosto ime)"
+     }
+    }
+   },
+   "draw_health_bar": {
+    "label": "Nariši vrstico zdravja",
+    "description": "Nariši trenutno zdravje kot dvobarvno vrstico",
+    "parameters": {
+     "x1": {
+      "description": "X levo"
+     },
+     "y1": {
+      "description": "Y zgoraj"
+     },
+     "x2": {
+      "description": "X desno"
+     },
+     "y2": {
+      "description": "Y spodaj"
+     },
+     "back_color": {
+      "label": "Barva ozadja vrstice",
+      "description": "Barva ozadja (prazno)"
+     },
+     "bar_color": {
+      "label": "Barva vrstice",
+      "description": "Barva polnila (zdravje)"
+     }
+    }
+   },
+   "set_alpha": {
+    "label": "Nastavi prosojnost",
+    "description": "Nastavi prosojnost risanja za naslednja risanja",
+    "parameters": {
+     "alpha": {
+      "label": "Prosojnost",
+      "description": "Prosojnost od 0.0 (prozorno) do 1.0 (neprozorno)"
+     }
+    }
+   },
+   "set_color": {
+    "label": "Nastavi barvo",
+    "description": "Nastavi barvo in prosojnost risanja za naslednja risanja",
+    "parameters": {
+     "color": {
+      "label": "Barva",
+      "description": "Šestnajstiška barva RGB"
+     },
+     "alpha": {
+      "label": "Prosojnost",
+      "description": "Prosojnost 0.0–1.0"
+     }
+    }
+   },
+   "set_image_index": {
+    "label": "Nastavi indeks slike",
+    "description": "Nastavi trenutno sličico animacije spritea instance",
+    "parameters": {
+     "frame": {
+      "label": "Sličica",
+      "description": "Indeks sličice"
+     }
+    }
+   },
+   "set_image_speed": {
+    "label": "Nastavi hitrost slike",
+    "description": "Nastavi hitrost predvajanja animacije spritea instance",
+    "parameters": {
+     "speed": {
+      "label": "Hitrost",
+      "description": "Sličice, napredovane na korak (0 = zaustavljeno)"
+     }
+    }
+   },
+   "start_animation": {
+    "label": "Zaženi animacijo",
+    "description": "Nadaljuj animacijo spritea instance (image_speed = 1)"
+   },
+   "stop_animation": {
+    "label": "Ustavi animacijo",
+    "description": "Zaustavi animacijo spritea instance (image_speed = 0)"
+   },
+   "test_score": {
+    "label": "Preveri rezultat",
+    "description": "Pogoj: primerjaj rezultat z vrednostjo",
+    "parameters": {
+     "value": {
+      "label": "Vrednost",
+      "description": "Vrednost za primerjavo"
+     },
+     "operation": {
+      "label": "Primerjava",
+      "description": "Primerjalni operator",
+      "choices": [
+       "enako",
+       "manj",
+       "več",
+       "manj ali enako",
+       "več ali enako",
+       "različno"
+      ]
+     }
+    }
+   },
+   "test_lives": {
+    "label": "Preveri življenja",
+    "description": "Pogoj: primerjaj število življenj z vrednostjo",
+    "parameters": {
+     "value": {
+      "label": "Vrednost",
+      "description": "Vrednost za primerjavo"
+     },
+     "operation": {
+      "label": "Primerjava",
+      "description": "Primerjalni operator",
+      "choices": [
+       "enako",
+       "manj",
+       "več",
+       "manj ali enako",
+       "več ali enako",
+       "različno"
+      ]
+     }
+    }
+   },
+   "test_chance": {
+    "label": "Preveri verjetnost",
+    "description": "Pogoj: resnično z verjetnostjo 1 od »sides«",
+    "parameters": {
+     "sides": {
+      "label": "Stranice",
+      "description": "Verjetnost 1 od N, da je resnično"
+     }
+    }
+   },
+   "test_question": {
+    "label": "Postavi vprašanje",
+    "description": "Pogoj: prikaži pogovorno okno da/ne; resnično, če uporabnik odgovori z da",
+    "parameters": {
+     "question": {
+      "label": "Vprašanje",
+      "description": "Vprašanje, prikazano igralcu"
+     }
+    }
+   },
+   "test_instance_count": {
+    "label": "Preveri število instanc",
+    "description": "Pogoj: primerjaj število instanc predmeta",
+    "parameters": {
+     "object": {
+      "label": "Objekt",
+      "description": "Predmet za štetje"
+     },
+     "number": {
+      "label": "Število",
+      "description": "Vrednost za primerjavo"
+     },
+     "operation": {
+      "label": "Primerjava",
+      "description": "Primerjalni operator",
+      "choices": [
+       "enako",
+       "manj",
+       "več",
+       "manj ali enako",
+       "več ali enako",
+       "različno"
+      ]
+     }
+    }
+   },
+   "check_sound": {
+    "label": "Preveri predvajanje zvoka",
+    "description": "Pogoj: resnično, če se navedeni zvok trenutno predvaja",
+    "parameters": {
+     "sound": {
+      "label": "Zvok",
+      "description": "Zvok za preverjanje"
+     },
+     "not_flag": {
+      "label": "Zanikaj",
+      "description": "Obrni rezultat"
+     }
+    }
+   },
+   "check_room": {
+    "label": "Preveri sobo",
+    "description": "Pogoj: resnično, če se trenutna soba ujema",
+    "parameters": {
+     "room": {
+      "label": "Soba",
+      "description": "Soba za primerjavo"
+     },
+     "not_flag": {
+      "label": "Zanikaj",
+      "description": "Obrni rezultat"
+     }
+    }
+   },
+   "stop_sound": {
+    "label": "Ustavi zvok",
+    "description": "Ustavi predvajani zvok",
+    "parameters": {
+     "sound": {
+      "label": "Zvok",
+      "description": "Zvok za ustavitev"
+     }
+    }
+   },
+   "move_towards_point": {
+    "label": "Premakni proti točki",
+    "description": "Premakni proti točki z dano hitrostjo",
+    "parameters": {
+     "x": {
+      "description": "Ciljni X"
+     },
+     "y": {
+      "description": "Ciljni Y"
+     },
+     "speed": {
+      "label": "Hitrost",
+      "description": "Hitrost gibanja"
+     }
+    }
+   },
+   "open_webpage": {
+    "label": "Odpri spletno stran",
+    "description": "Odpri URL v privzetem brskalniku",
+    "parameters": {
+     "url": {
+      "description": "Spletni naslov za odprtje"
+     }
+    }
+   },
+   "show_video": {
+    "label": "Predvajaj video",
+    "description": "Predvaja video datoteko v privzetem predvajalniku sistema: odpre se v svojem oknu in se ne riše znotraj same igre",
+    "parameters": {
+     "filename": {
+      "label": "Video datoteka",
+      "description": "Pot do video datoteke"
+     },
+     "fullscreen": {
+      "label": "Celozaslonsko",
+      "description": "Zahtevaj predvajanje čez cel zaslon (odvisno od predvajalnika v tvojem sistemu)"
+     }
+    }
+   },
+   "show_info": {
+    "label": "Prikaži informacije o igri",
+    "description": "Prikaži zaslon z informacijami o igri"
+   },
+   "splash_show_text": {
+    "label": "Uvodni zaslon: pokaži besedilo",
+    "description": "Pokaže sporočilo in zaustavi igro, dokler ga igralec ne zapre",
+    "parameters": {
+     "text": {
+      "label": "Besedilo",
+      "description": "Sporočilo, ki naj se pokaže"
+     }
+    }
+   },
+   "splash_show_image": {
+    "label": "Uvodni zaslon: pokaži sliko",
+    "description": "Pokaže sličico čez ves zaslon in zaustavi igro, dokler je igralec ne zapre",
+    "parameters": {
+     "image": {
+      "description": "Sličica, ki naj se pokaže čez cel zaslon"
+     }
+    }
+   },
+   "save_game": {
+    "label": "Shrani igro",
+    "description": "V datoteko shrani trenutno sobo, točke, življenja, zdravje, globalne spremenljivke in stanje primerkov",
+    "parameters": {
+     "filename": {
+      "label": "Ime datoteke",
+      "description": "Ime shranjene datoteke (zapiše se v mapo saves/ v projektu)"
+     }
+    }
+   },
+   "load_game": {
+    "label": "Naloži igro",
+    "description": "Iz shranjene datoteke obnovi sobo, točke, življenja, zdravje, globalne spremenljivke in stanje primerkov",
+    "parameters": {
+     "filename": {
+      "label": "Ime datoteke",
+      "description": "Ime shranjene datoteke za nalaganje (iz mape saves/ v projektu)"
+     }
+    }
+   },
+   "set_room_caption": {
+    "label": "Nastavi naslov sobe",
+    "description": "Nastavi naslov okna igre",
+    "parameters": {
+     "caption": {
+      "label": "Naslov",
+      "description": "Besedilo naslova okna"
+     }
+    }
+   },
+   "clear_highscore": {
+    "label": "Počisti tabelo rekordov",
+    "description": "Počisti vse vnose tabele rekordov"
+   },
+   "create_particle_system": {
+    "label": "Ustvari sistem delcev",
+    "description": "Ustvari sistem delcev, pripet na ta primerek (nadomesti obstoječega)",
+    "parameters": {
+     "depth": {
+      "label": "Globina",
+      "description": "Globina risanja sistema delcev (za vrstni red med primerki še ni v rabi)"
+     }
+    }
+   },
+   "destroy_particle_system": {
+    "label": "Odstrani sistem delcev",
+    "description": "Odstrani sistem delcev tega primerka in z njim vse delce in izvore"
+   },
+   "clear_particles": {
+    "label": "Počisti delce",
+    "description": "Odstrani vse dejavne delce, ohrani pa vrste delcev in izvore"
+   },
+   "create_particle_type": {
+    "label": "Ustvari vrsto delca",
+    "description": "Določi nov videz oziroma vedenje delca (vrnjena oznaka vrste se shrani za naslednje dejanje, ki uporablja vrsto delca)",
+    "parameters": {
+     "sprite": {
+      "description": "Sličica, s katero se nariše vsak delec; pusti prazno za preprost obarvan krog"
+     },
+     "size_min": {
+      "label": "Najm. velikost",
+      "description": "Najmanjša velikost delca (faktor merila)"
+     },
+     "size_max": {
+      "label": "Najv. velikost",
+      "description": "Največja velikost delca (faktor merila)"
+     },
+     "size_increase": {
+      "label": "Sprememba velikosti/korak",
+      "description": "Sprememba velikosti na korak (negativna manjša, najmanj 0)"
+     },
+     "color": {
+      "label": "Barva",
+      "description": "Barva delca (uporabljena, kadar sličica ni nastavljena)"
+     },
+     "alpha": {
+      "label": "Prosojnost",
+      "description": "Prosojnost (0 = neviden, 1 = neprosojen)"
+     },
+     "speed_min": {
+      "label": "Najm. hitrost",
+      "description": "Najmanjša hitrost premikanja"
+     },
+     "speed_max": {
+      "label": "Najv. hitrost",
+      "description": "Največja hitrost premikanja"
+     },
+     "direction_min": {
+      "label": "Najm. smer",
+      "description": "Najmanjši kot smeri (0 = desno, 90 = navzgor)"
+     },
+     "direction_max": {
+      "label": "Najv. smer",
+      "description": "Največji kot smeri"
+     },
+     "life_min": {
+      "label": "Najm. življenjska doba (koraki)",
+      "description": "Najkrajša življenjska doba, v korakih"
+     },
+     "life_max": {
+      "label": "Najv. življenjska doba (koraki)",
+      "description": "Najdaljša življenjska doba, v korakih"
+     }
+    }
+   },
+   "create_emitter": {
+    "label": "Ustvari izvor",
+    "description": "Ustvari območje, ki oddaja delce (vrnjena oznaka se shrani za naslednje dejanje, ki uporablja izvor)",
+    "parameters": {
+     "x": {
+      "description": "X središča izvora (koordinate sobe)"
+     },
+     "y": {
+      "description": "Y središča izvora (koordinate sobe)"
+     },
+     "width": {
+      "label": "Širina",
+      "description": "Širina območja izvora"
+     },
+     "height": {
+      "label": "Višina",
+      "description": "Višina območja izvora"
+     },
+     "shape": {
+      "label": "Oblika",
+      "description": "Oblika območja izvora, v katerem nastajajo delci",
+      "choices": [
+       "pravokotnik",
+       "elipsa",
+       "romb",
+       "črta"
+      ]
+     }
+    }
+   },
+   "destroy_emitter": {
+    "label": "Odstrani izvor",
+    "description": "Odstrani nazadnje ustvarjeni izvor"
+   },
+   "burst_particles": {
+    "label": "Izpusti delce",
+    "description": "Iz nazadnje ustvarjenega izvora izpusti enkraten izbruh delcev",
+    "parameters": {
+     "particle_type": {
+      "label": "Vrsta delcev",
+      "description": "Oznaka vrste delca (iz »Ustvari vrsto delca«)"
+     },
+     "number": {
+      "label": "Število",
+      "description": "Koliko delcev naj se izpusti"
+     }
+    }
+   },
+   "stream_particles": {
+    "label": "Neprekinjeno oddajaj delce",
+    "description": "Iz nazadnje ustvarjenega izvora v vsakem koraku neprekinjeno oddaja delce (0 za ustavitev)",
+    "parameters": {
+     "particle_type": {
+      "label": "Vrsta delcev",
+      "description": "Oznaka vrste delca (iz »Ustvari vrsto delca«)"
+     },
+     "number": {
+      "label": "Število/korak",
+      "description": "Delcev na korak (0 ustavi oddajanje)"
+     }
+    }
+   },
+   "set_timeline": {
+    "label": "Nastavi časovnico",
+    "description": "Nastavi oznako časovnice tega primerka in njegovo mesto ponastavi na 0 (samo evidenca – glej opombo kategorije)",
+    "parameters": {
+     "timeline": {
+      "label": "Časovnica",
+      "description": "Oznaka za tvojo lastno rabo; ne išče nobenega vira"
+     }
+    }
+   },
+   "set_timeline_position": {
+    "label": "Nastavi mesto na časovnici",
+    "description": "Nastavi (ali zamakne) mesto tega primerka na časovnici",
+    "parameters": {
+     "position": {
+      "label": "Položaj",
+      "description": "Mesto v korakih"
+     },
+     "relative": {
+      "label": "Relativno",
+      "description": "Prišteje trenutnemu mestu, namesto da bi ga nastavilo absolutno"
+     }
+    }
+   },
+   "set_timeline_speed": {
+    "label": "Nastavi hitrost časovnice",
+    "description": "Nastavi množitelj hitrosti predvajanja časovnice",
+    "parameters": {
+     "speed": {
+      "label": "Hitrost",
+      "description": "1.0 = običajno, 0.5 = pol počasneje, 2.0 = dvakrat hitreje"
+     }
+    }
+   },
+   "start_timeline": {
+    "label": "Zaženi časovnico",
+    "description": "Zažene ali nadaljuje predvajanje časovnice od trenutnega mesta"
+   },
+   "pause_timeline": {
+    "label": "Začasno ustavi časovnico",
+    "description": "Predvajanje časovnice začasno ustavi na trenutnem mestu"
+   },
+   "stop_timeline": {
+    "label": "Ustavi časovnico",
+    "description": "Ustavi predvajanje časovnice in mesto ponastavi na 0"
+   },
+   "play_sound": {
+    "label": "Predvajaj zvok",
+    "description": "Predvajaj zvočni učinek enkrat",
+    "parameters": {
+     "sound": {
+      "label": "Zvok",
+      "description": "Zvok za predvajanje"
+     },
+     "volume": {
+      "label": "Glasnost",
+      "description": "Glasnost (od 0.0 do 1.0)"
+     }
+    }
+   },
+   "play_music": {
+    "label": "Predvajaj glasbo",
+    "description": "Predvajaj glasbo v ozadju (v zanki)",
+    "parameters": {
+     "music": {
+      "label": "Glasba",
+      "description": "Glasbena datoteka za predvajanje"
+     },
+     "loop": {
+      "label": "Ponavljaj",
+      "description": "Predvajaj glasbo v zanki"
+     },
+     "volume": {
+      "label": "Glasnost",
+      "description": "Glasnost (od 0.0 do 1.0)"
+     }
+    }
+   },
+   "stop_music": {
+    "label": "Ustavi glasbo",
+    "description": "Ustavi glasbo v ozadju"
+   },
+   "set_volume": {
+    "label": "Nastavi glasnost",
+    "description": "Nastavi splošno glasnost zvoka/glasbe",
+    "parameters": {
+     "volume": {
+      "label": "Glasnost",
+      "description": "Glasnost (od 0.0 do 1.0)"
+     }
+    }
+   }
+  },
+  "categories": {
+   "Movement": "Gibanje",
+   "Grid": "Mreža",
+   "Control": "Nadzor",
+   "Game": "Igra",
+   "Room": "Soba",
+   "Views": "Pogledi",
+   "Timing": "Čas",
+   "Score": "Rezultat",
+   "Instance": "Instanca",
+   "Score/Lives/Health": "Rezultat/Življenja/Zdravje",
+   "Drawing": "Risanje",
+   "Audio": "Zvok",
+   "Particles": "Delci"
+  },
+  "events": {
+   "create": "Ustvarjanje",
+   "step": "Korak",
+   "destroy": "Uničenje",
+   "collision": "Trk z …",
+   "keyboard": "Tipkovnica (pridržano)",
+   "keyboard_press": "Pritisk tipke",
+   "keyboard_release": "Spust tipke",
+   "keyboard_no_key": "Tipkovnica <brez tipke>",
+   "mouse": "Miška",
+   "begin_step": "Začetek koraka",
+   "end_step": "Konec koraka",
+   "draw": "Risanje",
+   "draw_gui": "Risanje vmesnika",
+   "alarm": "Budilka",
+   "room_start": "Začetek sobe",
+   "room_end": "Konec sobe",
+   "game_start": "Začetek igre",
+   "game_end": "Konec igre",
+   "outside_room": "Zunaj sobe",
+   "intersect_boundary": "Dotik roba sobe",
+   "no_more_lives": "Ni več življenj",
+   "no_more_health": "Ni več zdravja",
+   "animation_end": "Konec animacije"
+  }
+ }
+}

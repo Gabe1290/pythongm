@@ -9,6 +9,8 @@ the committed files are stale.
                             blocklyApi.registerCustomBlocks and of the parameter forms
     web/data/editions.json  the junior and beginner editions + their Blockly presets (visible blocks)
     web/data/samples.json   the bundled samples the web editor can open, and why it cannot open the rest
+    web/data/i18n/<lang>.json  what differs from English in each interface language (action, event and
+                            category names, from the desktop's own tables; W10)
 
 Usage (from the repo root):
     python tools/gen_web_data.py              # rewrite web/data/*.json
@@ -159,6 +161,84 @@ def build_events():
     return {"format": FORMAT, "events": events, "keys": keys, "mouse": list(mouse.values()), "presets": presets}
 
 
+# ---------------------------------------------------------------- languages (W10)
+
+# The interface languages of the web editor besides English (plan W10: French first, then the languages
+# the lessons exist in). ja / zh have no lessons yet and wait.
+WEB_LANGUAGES = ("fr", "de", "es", "it", "pl", "pt", "ru", "sl", "uk")
+
+
+def build_localized(lang, actions, events, action_types):
+    """What differs from English in `lang`, from the desktop's own tables, never copied by hand:
+      blockly  {action: {display_name?, description?, parameters?: {param: {display_name?, default_label?,
+               choice_labels?}}}} -- applied over actions.json it gives exactly build_action_defs(lang), what
+               the desktop sends its Blockly page;
+      names    the names the desktop's event list shows (core/ui_names): actions {name: {label?, description?,
+               parameters?: {param: {label?, description?, choices?}}}}, categories {English: text},
+               events {name: text}."""
+    from config.blockly_action_defs import build_action_defs
+    from core.ui_names import (action_description_label, action_label, category_label, choice_label,
+                               event_label, param_label, ui_name)
+    from events.event_types import EVENT_TYPES
+
+    english = {a["name"]: a for a in actions["actions"]}
+    blockly = {}
+    for d in build_action_defs(lang):
+        base = english.get(d["name"])
+        if base is None:
+            continue
+        diff = {k: d[k] for k in ("display_name", "description") if d[k] != base[k]}
+        params = {}
+        for pd, pb in zip(d["parameters"], base["parameters"]):
+            pdiff = {k: pd[k] for k in ("display_name", "default_label", "choice_labels") if k in pd and pd[k] != pb.get(k)}
+            if pdiff:
+                params[pd["name"]] = pdiff
+        if params:
+            diff["parameters"] = params
+        if diff:
+            blockly[d["name"]] = diff
+
+    names = {"actions": {}, "categories": {}, "events": {}}
+    # Compared with what the list shows in English (actions.json), so English needs no overlay at all.
+    for name, base in english.items():
+        at = action_types[name]
+        entry = {}
+        label = action_label(at, lang=lang)
+        if label != base["display_name"]:
+            entry["label"] = label
+        description = action_description_label(at, lang=lang)
+        if description != base["description"]:
+            entry["description"] = description
+        params = {}
+        for p, pb in zip(at.parameters or [], base["parameters"]):
+            pe = {}
+            plabel = param_label(p, lang=lang)
+            if plabel != pb["display_name"]:
+                pe["label"] = plabel
+            pdesc = ui_name("core.param_description", p.description, lang)
+            if pdesc != pb["description"]:
+                pe["description"] = pdesc
+            if getattr(p, "choices", None):
+                choices = [choice_label(c, lang=lang) for c in p.choices]
+                if choices != pb.get("choice_labels"):
+                    pe["choices"] = choices
+            if pe:
+                params[p.name] = pe
+        if params:
+            entry["parameters"] = params
+        if entry:
+            names["actions"][name] = entry
+    for category in actions["categories"]:
+        text = category_label(category, lang=lang)
+        if text != category:
+            names["categories"][category] = text
+    for e in events["events"]:
+        text = event_label(EVENT_TYPES[e["name"]], lang=lang)
+        if text != e["label"]:
+            names["events"][e["name"]] = text
+    return {"format": FORMAT, "language": lang, "blockly": blockly, "names": names}
+
+
 # ---------------------------------------------------------------- samples
 
 def _sample_labels():
@@ -259,13 +339,17 @@ def generate():
     action_types = _load_core()
     actions = build_actions(action_types)
     names = {a["name"] for a in actions["actions"]}
-    return {
+    events = build_events()
+    out = {
         "actions.json": actions,
         "editions.json": build_editions(),
-        "events.json": build_events(),
+        "events.json": events,
         "samples.json": build_samples(names),
         "blank_project.json": build_blank_project(),
     }
+    for lang in WEB_LANGUAGES:
+        out[f"i18n/{lang}.json"] = build_localized(lang, actions, events, action_types)
+    return out
 
 
 RUNTIME_DIR = OUT_DIR / "runtime"
@@ -296,11 +380,13 @@ BLOCKLY_DIR = OUT_DIR / "blockly"
 
 def generate_blockly():
     """The desktop's own Blockly page, unchanged (W5): {relative path: bytes}. The editor drives it through
-    window.blocklyApi. lib/msg/ is left out (the web editor is English-only so far)."""
+    window.blocklyApi. Of lib/msg/ (Blockly's own text, loaded by the desktop for the IDE language), only
+    the web editor's languages are copied."""
+    wanted = {f"lib/msg/{lang}.js" for lang in WEB_LANGUAGES}
     out = {}
     for f in sorted(BLOCKLY_SOURCE.rglob("*")):
         rel = f.relative_to(BLOCKLY_SOURCE).as_posix()
-        if not f.is_file() or rel.startswith("lib/msg/") or rel.endswith(".md"):
+        if not f.is_file() or (rel.startswith("lib/msg/") and rel not in wanted) or rel.endswith(".md"):
             continue
         data = f.read_bytes()
         if f.suffix in (".js", ".html"):
@@ -448,6 +534,7 @@ def main(argv=None):
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
+        (OUT_DIR / name).parent.mkdir(parents=True, exist_ok=True)
         with open(OUT_DIR / name, "w", encoding="utf-8", newline="\n") as f:
             f.write(render(data))
         print(f"wrote web/data/{name}")

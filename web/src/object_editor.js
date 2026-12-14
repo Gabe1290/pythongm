@@ -5,6 +5,7 @@
 // The object's events are replaced only when the blocks differ from what was loaded.
 
 import { foldEvents, diffEvents, flatEvents, summarizeIssues, equal } from './blockly_sync.js';
+import { t } from './i18n.js';
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -14,10 +15,30 @@ async function waitFor(test, timeout = 20000) {
     let v;
     try { v = test(); } catch { v = null; }
     if (v) return v;
-    if (Date.now() > end) throw new Error('the block editor did not load');
+    if (Date.now() > end) throw new Error(t('blocksTimeout'));
     await new Promise((r) => setTimeout(r, 30));
   }
 }
+
+/** What the desktop does for the IDE language (blockly_widget._set_blockly_language): Blockly's own message
+ *  file for the built-in blocks, then setBlocklyLanguage, both before any block is registered. */
+async function applyBlocklyLanguage(win, lang) {
+  if (!lang || lang === 'en') return;
+  await new Promise((resolve) => {
+    const script = win.document.createElement('script');
+    script.src = `lib/msg/${lang}.js`;
+    script.onload = resolve;
+    script.onerror = resolve;            // missing file: the built-in blocks stay in English, as on the desktop
+    win.document.head.append(script);
+  });
+  if (typeof win.setBlocklyLanguage === 'function') win.setBlocklyLanguage(lang);
+}
+
+/** The labels summarizeIssues fills in, in the interface language. */
+const issueLabels = () => ({
+  'action-lost': t('issue_action_lost'), 'action-changed': t('issue_action_changed'), 'event-dropped': t('issue_event_dropped'),
+  'param-dropped': t('issue_param_dropped'), 'param-changed': t('issue_param_changed'),
+});
 
 /** core/project_manager.py update_custom_blocks_registry: this object's "My Blocks" replace its earlier ones. */
 export function updateCustomBlocks(projectData, source, exported) {
@@ -38,16 +59,17 @@ export function assetLists(assets) {
  * Opens object `name` in `container`. config: { actions (actions.json list), preset (toolbox preset), junior, base }.
  * onChange() runs after the object was changed. Returns { locked, frame, refreshAssets(), close() }.
  */
-export async function openObjectEditor(project, assets, name, container, { actions, preset, junior = false, base = document.baseURI, onChange = () => {} }) {
+export async function openObjectEditor(project, assets, name, container, { actions, preset, junior = false, language = 'en', base = document.baseURI, onChange = () => {} }) {
   const body = assets.get('objects', name);
   if (!body) throw new Error(`no object called ${name}`);
   const frame = document.createElement('iframe');
-  frame.title = `Blocks of ${name}`;
+  frame.title = t('blocksOf', { name });
   frame.style.cssText = 'width:100%;height:36rem;border:1px solid #5b6b99;border-radius:.4rem;background:#fff';
-  frame.src = new URL(`data/blockly/blockly_workspace.html?lang=en${junior ? '&junior=1' : ''}`, base).href;
+  frame.src = new URL(`data/blockly/blockly_workspace.html?lang=${encodeURIComponent(language)}${junior ? '&junior=1' : ''}`, base).href;
   container.replaceChildren(frame);
   const win = frame.contentWindow && await waitFor(() => (frame.contentWindow.blocklyApi?.loadEvents ? frame.contentWindow : null));
   const api = win.blocklyApi;
+  await applyBlocklyLanguage(win, language);
   api.registerCustomBlocks(structuredClone(actions));
   api.setAssetLists(assetLists(assets));
   api.setSharedCustomBlocks(isObj(project.data.custom_blocks) ? structuredClone(project.data.custom_blocks) : {});
@@ -74,7 +96,7 @@ export async function openObjectEditor(project, assets, name, container, { actio
     const issues = diffEvents(shown, baseline);
     if (issues.length) {
       locked = true;
-      api.setLocked(true, `This object uses features the visual blocks can't fully represent yet, so editing here would permanently lose: ${summarizeIssues(issues).join('; ')}.`);
+      api.setLocked(true, t('blocksLocked', { issues: summarizeIssues(issues, 3, issueLabels()).join('; ') }));
     }
   }
   if (!locked) api.setLocked(false, '');

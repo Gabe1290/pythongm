@@ -5,6 +5,8 @@
 //   events.alarm.alarm_N = {actions}                    (some projects store a flat alarm_N)
 //   events.mouse_left_press = {actions, mouse_event}
 
+import { t } from './i18n.js';
+
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const KEYBOARD_EVENTS = ['keyboard', 'keyboard_press', 'keyboard_release'];
 const CONTAINERS = new Set([...KEYBOARD_EVENTS, 'alarm']);
@@ -26,12 +28,12 @@ export function eventLabel(path, catalog) {
   const [name, sub] = path;
   const plain = (n) => catalog.events.find((e) => e.name === n)?.label ?? n;
   if (sub !== undefined) {
-    if (name === 'alarm') return `Alarm ${sub.replace('alarm_', '')}`;
+    if (name === 'alarm') return t('alarmN', { n: sub.replace('alarm_', '') });
     return sub.toLowerCase() === 'nokey' ? plain('keyboard_no_key') : `${plain(name)}: ${sub}`;
   }
-  if (name.startsWith('not_collision_with_')) return `Not colliding with ${name.slice('not_collision_with_'.length)}`;
-  if (name.startsWith('collision_with_')) return `Collision with ${name.slice('collision_with_'.length)}`;
-  if (name.startsWith('alarm_')) return `Alarm ${name.slice('alarm_'.length)}`;
+  if (name.startsWith('not_collision_with_')) return t('notCollidingWith', { name: name.slice('not_collision_with_'.length) });
+  if (name.startsWith('collision_with_')) return t('collisionWith', { name: name.slice('collision_with_'.length) });
+  if (name.startsWith('alarm_')) return t('alarmN', { n: name.slice('alarm_'.length) });
   return catalog.mouse.find((m) => m.key === name)?.label ?? plain(name);
 }
 
@@ -48,21 +50,21 @@ export function addableEvents(events, catalog, preset, objects) {
   const groups = [];
   const add = (group, items) => { if (items.length) groups.push({ group, items }); };
   const list = catalog.events.filter(visible);
-  add('Events', list.filter((e) => e.kind === 'plain' && !has(e.name)).map((e) => ({ label: `${e.icon} ${e.label}`, spec: { path: [e.name] } })));
+  add(t('group_events'), list.filter((e) => e.kind === 'plain' && !has(e.name)).map((e) => ({ label: `${e.icon} ${e.label}`, spec: { path: [e.name] } })));
   if (list.some((e) => e.kind === 'collision')) {
-    for (const [prefix, group, negate] of [['collision_with_', 'Collision with', false], ['not_collision_with_', 'Not colliding with', true]]) {
+    for (const [prefix, group, negate] of [['collision_with_', t('group_collision'), false], ['not_collision_with_', t('group_not_collision'), true]]) {
       add(group, objects.filter((o) => !has(prefix + o)).map((o) => ({ label: o, spec: { path: [prefix + o], extra: { target_object: o, negate } } })));
     }
   }
-  if (list.some((e) => e.kind === 'nokey') && !has('keyboard', 'nokey')) add('No key', [{ label: eventLabel(['keyboard', 'nokey'], catalog), spec: { path: ['keyboard', 'nokey'] } }]);
+  if (list.some((e) => e.kind === 'nokey') && !has('keyboard', 'nokey')) add(t('group_nokey'), [{ label: eventLabel(['keyboard', 'nokey'], catalog), spec: { path: ['keyboard', 'nokey'] } }]);
   for (const e of list.filter((x) => x.kind === 'keyboard')) {
     add(e.label, catalog.keys.filter((k) => !has(e.name, k.key)).map((k) => ({ label: k.key, spec: { path: [e.name, k.key], extra: { key_code: k.code } } })));
   }
   if (list.some((e) => e.kind === 'alarm')) {
-    add('Alarm', [...Array(12).keys()].filter((n) => !has('alarm', `alarm_${n}`)).map((n) => ({ label: `Alarm ${n}`, spec: { path: ['alarm', `alarm_${n}`] } })));
+    add(t('group_alarm'), [...Array(12).keys()].filter((n) => !has('alarm', `alarm_${n}`)).map((n) => ({ label: t('alarmN', { n }), spec: { path: ['alarm', `alarm_${n}`] } })));
   }
   if (list.some((e) => e.kind === 'mouse')) {
-    add('Mouse', catalog.mouse.filter((m) => !has(m.key)).map((m) => ({ label: m.label, spec: { path: [m.key], extra: { mouse_event: m.data } } })));
+    add(t('group_mouse'), catalog.mouse.filter((m) => !has(m.key)).map((m) => ({ label: m.label, spec: { path: [m.key], extra: { mouse_event: m.data } } })));
   }
   return groups;
 }

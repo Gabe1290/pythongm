@@ -1,0 +1,1907 @@
+{
+ "format": 1,
+ "language": "es",
+ "blockly": {},
+ "names": {
+  "actions": {
+   "move_grid": {
+    "label": "Mover por cuadrícula",
+    "description": "Mover una celda de la cuadrícula en la dirección indicada",
+    "parameters": {
+     "direction": {
+      "label": "Dirección",
+      "description": "Dirección de movimiento",
+      "choices": [
+       "izquierda",
+       "derecha",
+       "arriba",
+       "abajo"
+      ]
+     },
+     "grid_size": {
+      "label": "Tamaño de la cuadrícula",
+      "description": "Tamaño de la celda de la cuadrícula en píxeles"
+     }
+    }
+   },
+   "set_hspeed": {
+    "label": "Establecer velocidad horizontal",
+    "description": "Establecer la velocidad de movimiento horizontal",
+    "parameters": {
+     "speed": {
+      "label": "Velocidad horizontal",
+      "description": "Velocidad en píxeles por fotograma"
+     }
+    }
+   },
+   "set_vspeed": {
+    "label": "Establecer velocidad vertical",
+    "description": "Establecer la velocidad de movimiento vertical",
+    "parameters": {
+     "speed": {
+      "label": "Velocidad vertical",
+      "description": "Velocidad en píxeles por fotograma"
+     }
+    }
+   },
+   "stop_movement": {
+    "label": "Detener movimiento",
+    "description": "Poner ambas velocidades a cero"
+   },
+   "snap_to_grid": {
+    "label": "Ajustar a la cuadrícula",
+    "description": "Alinear la posición de la instancia a la cuadrícula",
+    "parameters": {
+     "grid_size": {
+      "label": "Tamaño de la cuadrícula",
+      "description": "Tamaño de la celda de la cuadrícula en píxeles"
+     }
+    }
+   },
+   "if_on_grid": {
+    "label": "Si en la cuadrícula",
+    "description": "Comprobar si el objeto está alineado a la cuadrícula",
+    "parameters": {
+     "grid_size": {
+      "label": "Tamaño de la cuadrícula",
+      "description": "Tamaño de la celda de la cuadrícula en píxeles"
+     },
+     "then_actions": {
+      "label": "Acciones entonces",
+      "description": "Acciones si en la cuadrícula"
+     },
+     "else_actions": {
+      "label": "Acciones si no",
+      "description": "Acciones si no en la cuadrícula"
+     }
+    }
+   },
+   "stop_if_no_keys": {
+    "label": "Detener si no hay teclas pulsadas",
+    "description": "Detener el movimiento en la cuadrícula cuando no se pulsa ninguna tecla de movimiento (perfecto para un ajuste suave a la cuadrícula)",
+    "parameters": {
+     "grid_size": {
+      "label": "Tamaño de la cuadrícula",
+      "description": "Tamaño de la celda de la cuadrícula en píxeles"
+     }
+    }
+   },
+   "if_condition": {
+    "label": "Si condición",
+    "description": "Comprobación condicional con acciones entonces/si no"
+   },
+   "if_collision_at": {
+    "label": "Si colisión en",
+    "description": "Comprobar una colisión en una posición",
+    "parameters": {
+     "x": {
+      "label": "Posición X",
+      "description": "Expresión de la posición X"
+     },
+     "y": {
+      "label": "Posición Y",
+      "description": "Expresión de la posición Y"
+     },
+     "object_type": {
+      "label": "Tipo de objeto",
+      "description": "Tipo de objeto a comprobar",
+      "choices": [
+       "cualquiera",
+       "sólido"
+      ]
+     },
+     "then_actions": {
+      "label": "Acciones entonces",
+      "description": "Acciones si se encuentra colisión"
+     },
+     "else_actions": {
+      "label": "Acciones si no",
+      "description": "Acciones si no hay colisión"
+     }
+    }
+   },
+   "if_can_push": {
+    "label": "Si se puede empujar",
+    "description": "Comprobar si se puede empujar una caja/objeto en la dirección actual (estilo Sokoban)",
+    "parameters": {
+     "direction": {
+      "label": "Dirección",
+      "description": "Dirección a comprobar para el empuje",
+      "choices": [
+       "hacia delante"
+      ]
+     },
+     "object_type": {
+      "label": "Tipo de objeto",
+      "description": "Tipo de objeto empujado"
+     },
+     "then_action": {
+      "label": "Acción entonces",
+      "description": "Acción si el empuje es posible",
+      "choices": [
+       "push_and_move",
+       "ninguno"
+      ]
+     },
+     "else_action": {
+      "label": "Acción si no",
+      "description": "Acción si el empuje está bloqueado",
+      "choices": [
+       "stop_movement",
+       "ninguno"
+      ]
+     }
+    }
+   },
+   "set_variable": {
+    "label": "Establecer variable",
+    "description": "Establecer una variable de instancia o global",
+    "parameters": {
+     "variable": {
+      "description": "Nombre de la variable"
+     },
+     "value": {
+      "label": "Valor",
+      "description": "Valor (número, cadena o expresión)"
+     },
+     "scope": {
+      "label": "Ámbito",
+      "description": "Ámbito de la variable",
+      "choices": [
+       "uno mismo",
+       "el otro",
+       "global"
+      ]
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Sumar al valor actual en lugar de reemplazarlo"
+     }
+    }
+   },
+   "test_variable": {
+    "label": "Comprobar variable",
+    "description": "Comprobar el valor de una variable de instancia o global",
+    "parameters": {
+     "variable": {
+      "description": "Nombre de la variable"
+     },
+     "value": {
+      "label": "Valor",
+      "description": "Valor a comparar"
+     },
+     "scope": {
+      "label": "Ámbito",
+      "description": "Ámbito de la variable",
+      "choices": [
+       "uno mismo",
+       "el otro",
+       "global"
+      ]
+     },
+     "operation": {
+      "label": "Operación",
+      "description": "Operador de comparación",
+      "choices": [
+       "igual",
+       "menor",
+       "mayor",
+       "menor o igual",
+       "mayor o igual",
+       "distinto"
+      ]
+     }
+    }
+   },
+   "show_message": {
+    "label": "Mostrar mensaje",
+    "description": "Mostrar un mensaje",
+    "parameters": {
+     "message": {
+      "label": "Mensaje",
+      "description": "Texto del mensaje"
+     }
+    }
+   },
+   "restart_room": {
+    "label": "Reiniciar sala",
+    "description": "Reiniciar la sala actual"
+   },
+   "next_room": {
+    "label": "Sala siguiente",
+    "description": "Ir a la sala siguiente"
+   },
+   "enable_views": {
+    "label": "Habilitar vistas",
+    "description": "Activar o desactivar el sistema de cámara/vista de la sala (permite que un nivel se desplace cuando es más grande que la ventana)",
+    "parameters": {
+     "enable": {
+      "label": "Activar",
+      "description": "Activado = vistas de cámara; desactivado = dibujar toda la sala de una vez"
+     }
+    }
+   },
+   "set_view": {
+    "label": "Configurar vista",
+    "description": "Configurar una vista de cámara: qué parte de la sala muestra, dónde se dibuja en pantalla y un objeto a seguir",
+    "parameters": {
+     "view": {
+      "label": "Vista (0-7)",
+      "description": "Cuál de las 8 vistas configurar"
+     },
+     "visible": {
+      "description": "Dibujar esta vista"
+     },
+     "view_x": {
+      "label": "Vista X (sala)",
+      "description": "Borde izquierdo de la región de la sala mostrada"
+     },
+     "view_y": {
+      "label": "Vista Y (sala)",
+      "description": "Borde superior de la región de la sala mostrada"
+     },
+     "view_w": {
+      "label": "Ancho de la vista",
+      "description": "Ancho de la región de la sala mostrada"
+     },
+     "view_h": {
+      "label": "Alto de la vista",
+      "description": "Alto de la región de la sala mostrada"
+     },
+     "port_x": {
+      "label": "Puerto X (pantalla)",
+      "description": "Borde izquierdo en pantalla"
+     },
+     "port_y": {
+      "label": "Puerto Y (pantalla)",
+      "description": "Borde superior en pantalla"
+     },
+     "port_w": {
+      "label": "Ancho del puerto",
+      "description": "Ancho dibujado en pantalla"
+     },
+     "port_h": {
+      "label": "Alto del puerto",
+      "description": "Alto dibujado en pantalla"
+     },
+     "follow": {
+      "label": "Objeto a seguir",
+      "description": "Objeto que sigue la cámara (vacío = vista fija)"
+     },
+     "hborder": {
+      "label": "Borde H",
+      "description": "Borde horizontal antes de que la cámara se desplace"
+     },
+     "vborder": {
+      "label": "Borde V",
+      "description": "Borde vertical antes de que la cámara se desplace"
+     },
+     "hspeed": {
+      "label": "Desplazamiento H máx.",
+      "description": "Velocidad máxima de desplazamiento horizontal (-1 = instantáneo)"
+     },
+     "vspeed": {
+      "label": "Desplazamiento V máx.",
+      "description": "Velocidad máxima de desplazamiento vertical (-1 = instantáneo)"
+     }
+    }
+   },
+   "previous_room": {
+    "label": "Sala anterior",
+    "description": "Ir a la sala anterior"
+   },
+   "if_next_room_exists": {
+    "label": "Si existe sala siguiente",
+    "description": "Comprobar si hay una sala siguiente después de la actual",
+    "parameters": {
+     "then_actions": {
+      "label": "Acciones entonces",
+      "description": "Acciones si existe la sala siguiente"
+     },
+     "else_actions": {
+      "label": "Acciones si no",
+      "description": "Acciones si la sala siguiente no existe"
+     }
+    }
+   },
+   "if_previous_room_exists": {
+    "label": "Si existe sala anterior",
+    "description": "Comprobar si hay una sala anterior antes de la actual",
+    "parameters": {
+     "then_actions": {
+      "label": "Acciones entonces",
+      "description": "Acciones si existe la sala anterior"
+     },
+     "else_actions": {
+      "label": "Acciones si no",
+      "description": "Acciones si la sala anterior no existe"
+     }
+    }
+   },
+   "move_free": {
+    "label": "Movimiento libre",
+    "description": "Mover en una dirección precisa (0-360 grados)",
+    "parameters": {
+     "direction": {
+      "label": "Dirección",
+      "description": "Dirección en grados (0=derecha, 90=arriba, antihorario)"
+     },
+     "speed": {
+      "label": "Velocidad",
+      "description": "Velocidad de movimiento"
+     }
+    }
+   },
+   "set_gravity": {
+    "label": "Establecer gravedad",
+    "description": "Establecer la dirección y la fuerza de la gravedad",
+    "parameters": {
+     "direction": {
+      "label": "Dirección",
+      "description": "Dirección de la gravedad en grados (270=abajo)"
+     },
+     "gravity": {
+      "label": "Gravedad",
+      "description": "Fuerza de la gravedad (se añade en cada paso)"
+     }
+    }
+   },
+   "set_friction": {
+    "label": "Establecer fricción",
+    "description": "Establecer la fricción (desaceleración)",
+    "parameters": {
+     "friction": {
+      "label": "Fricción",
+      "description": "Cantidad de fricción (se resta de la velocidad en cada paso)"
+     }
+    }
+   },
+   "reverse_horizontal": {
+    "label": "Invertir horizontal",
+    "description": "Invertir la dirección del movimiento horizontal"
+   },
+   "reverse_vertical": {
+    "label": "Invertir vertical",
+    "description": "Invertir la dirección del movimiento vertical"
+   },
+   "bounce": {
+    "label": "Rebotar",
+    "description": "Rebotar en objetos sólidos"
+   },
+   "move_to_contact": {
+    "label": "Mover hasta el contacto",
+    "description": "Mover en una dirección hasta tocar un objeto (o la distancia máxima)",
+    "parameters": {
+     "direction": {
+      "label": "Dirección",
+      "description": "Dirección en grados (0=derecha, 90=arriba, 180=izquierda, 270=abajo) o una expresión. Predeterminado «direction» = el rumbo actual de la instancia (ajuste a la colisión)."
+     },
+     "max_distance": {
+      "label": "Distancia máx.",
+      "description": "Distancia máxima de movimiento, en píxeles"
+     },
+     "object": {
+      "label": "Contra",
+      "description": "Detenerse al contacto con: «all» todas las instancias, «solid» solo objetos sólidos, o un nombre de objeto específico.",
+      "choices": [
+       "todos",
+       "sólido"
+      ]
+     }
+    }
+   },
+   "wrap_around_room": {
+    "label": "Envolver alrededor de la sala",
+    "description": "Reaparecer en el lado opuesto de la sala"
+   },
+   "set_speed": {
+    "label": "Establecer velocidad",
+    "description": "Establecer la velocidad de movimiento (magnitud)",
+    "parameters": {
+     "speed": {
+      "label": "Velocidad",
+      "description": "Velocidad de movimiento"
+     }
+    }
+   },
+   "set_direction": {
+    "label": "Establecer dirección",
+    "description": "Establecer la dirección del movimiento",
+    "parameters": {
+     "direction": {
+      "label": "Dirección",
+      "description": "Dirección en grados (0=derecha, 90=arriba)"
+     }
+    }
+   },
+   "test_expression": {
+    "label": "Comprobar expresión",
+    "description": "Comprobar si una expresión es verdadera",
+    "parameters": {
+     "expression": {
+      "label": "Expresión",
+      "description": "Expresión a evaluar (verdadero si >= 0.5)"
+     },
+     "then_actions": {
+      "label": "Acciones entonces",
+      "description": "Acciones si verdadero"
+     },
+     "else_actions": {
+      "label": "Acciones si no",
+      "description": "Acciones si falso"
+     }
+    }
+   },
+   "check_empty": {
+    "label": "Comprobar si vacío",
+    "description": "Verdadero cuando (x, y) está libre de colisiones. Usa con start_block/end_block para condicionar la(s) acción(es) siguiente(s), al estilo GM.",
+    "parameters": {
+     "x": {
+      "description": "Posición X a comprobar (expresión permitida, p. ej. self.x + 32)"
+     },
+     "y": {
+      "description": "Posición Y a comprobar (expresión permitida, p. ej. self.y + 32)"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Tratar X/Y como desplazamientos desde la posición de esta instancia en lugar de coordenadas absolutas"
+     },
+     "objects": {
+      "label": "Objetos",
+      "description": "Qué instancias cuentan como ocupantes de la posición",
+      "choices": [
+       "sólido",
+       "todos"
+      ]
+     }
+    }
+   },
+   "start_block": {
+    "label": "Inicio de bloque",
+    "description": "Iniciar un bloque de acciones (para agrupar)"
+   },
+   "end_block": {
+    "label": "Fin de bloque",
+    "description": "Terminar un bloque de acciones"
+   },
+   "else_action": {
+    "label": "Si no",
+    "description": "Marca la rama «si no» de una condición"
+   },
+   "repeat": {
+    "label": "Repetir",
+    "description": "Repetir la acción/el bloque siguiente N veces",
+    "parameters": {
+     "times": {
+      "label": "Veces",
+      "description": "Número de repeticiones"
+     },
+     "actions": {
+      "label": "Acciones",
+      "description": "Acciones a repetir"
+     }
+    }
+   },
+   "exit_event": {
+    "label": "Salir del evento",
+    "description": "Detener la ejecución de las acciones restantes en este evento"
+   },
+   "set_alarm": {
+    "label": "Establecer alarma",
+    "description": "Establecer una alarma",
+    "parameters": {
+     "alarm_number": {
+      "label": "Número de alarma",
+      "description": "Qué alarma (0-11)"
+     },
+     "steps": {
+      "label": "Pasos",
+      "description": "Número de pasos hasta que salte la alarma (30 = 0,5 s a 60 FPS)"
+     }
+    }
+   },
+   "sleep": {
+    "label": "Pausa",
+    "description": "Pausar el juego durante un número de milisegundos y luego continuar. Los sonidos siguen sonando durante la pausa (por ejemplo, para dejar que un sonido termine antes de cambiar de sala). Nota: el renderizado y la entrada se congelan durante la pausa, así que mantén duraciones cortas.",
+    "parameters": {
+     "milliseconds": {
+      "label": "Milisegundos",
+      "description": "Duración de la pausa, en milisegundos (1000 = 1 segundo)"
+     }
+    }
+   },
+   "set_score": {
+    "label": "Establecer puntuación",
+    "description": "Establecer la puntuación, o sumarle con «Relativo»",
+    "parameters": {
+     "value": {
+      "label": "Valor de puntuación",
+      "description": "Valor de puntuación a establecer"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Sumar a la puntuación actual en lugar de reemplazarla"
+     }
+    }
+   },
+   "set_lives": {
+    "label": "Establecer vidas",
+    "description": "Establecer las vidas, o sumarles con «Relativo»",
+    "parameters": {
+     "value": {
+      "label": "Vidas",
+      "description": "Número de vidas"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Sumar a las vidas actuales en lugar de reemplazarlas"
+     }
+    }
+   },
+   "set_health": {
+    "label": "Establecer salud",
+    "description": "Establecer la salud, o sumarle con «Relativo»",
+    "parameters": {
+     "value": {
+      "label": "Salud",
+      "description": "Valor de salud (0-100)"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Sumar a la salud actual en lugar de reemplazarla"
+     }
+    }
+   },
+   "set_window_caption": {
+    "label": "Establecer título de ventana",
+    "description": "Configurar la visualización de puntuación/vidas/salud en el título de la ventana",
+    "parameters": {
+     "show_score": {
+      "label": "Mostrar puntuación",
+      "description": "Añadir la puntuación actual al título de la ventana"
+     },
+     "show_lives": {
+      "label": "Mostrar vidas",
+      "description": "Añadir el número de vidas actual al título de la ventana"
+     },
+     "show_health": {
+      "label": "Mostrar salud",
+      "description": "Añadir el valor de salud actual al título de la ventana"
+     },
+     "caption": {
+      "label": "Prefijo del título",
+      "description": "Prefijo de título opcional mostrado antes de los contadores"
+     }
+    }
+   },
+   "destroy_instance": {
+    "label": "Destruir instancia",
+    "description": "Destruir una instancia"
+   },
+   "destroy_at_position": {
+    "label": "Destruir en posición",
+    "description": "Destruir instancias dentro de un radio de (x, y)",
+    "parameters": {
+     "object": {
+      "label": "Objeto",
+      "description": "Qué tipo de objeto destruir. «all» destruye cada instancia en el radio; «solid» solo las sólidas (p. ej. muros); «non-solid» todo excepto los sólidos.",
+      "choices": [
+       "todos",
+       "sólido",
+       "no sólido"
+      ]
+     },
+     "x": {
+      "description": "Posición X (expresión permitida, p. ej. self.x)"
+     },
+     "y": {
+      "description": "Posición Y (expresión permitida, p. ej. self.y)"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Tratar X/Y como desplazamientos desde la posición de esta instancia en lugar de coordenadas absolutas"
+     },
+     "radius": {
+      "label": "Radio",
+      "description": "Radio en píxeles alrededor de (x, y). Predeterminado 32 = ~una celda de la cuadrícula."
+     }
+    }
+   },
+   "create_instance": {
+    "label": "Crear instancia",
+    "description": "Crear una nueva instancia",
+    "parameters": {
+     "object": {
+      "label": "Objeto",
+      "description": "Objeto a crear"
+     },
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Posición relativa a la instancia actual"
+     }
+    }
+   },
+   "change_instance": {
+    "label": "Cambiar instancia",
+    "description": "Transformar en otro tipo de objeto",
+    "parameters": {
+     "object": {
+      "label": "Convertir en",
+      "description": "Nuevo tipo de objeto"
+     },
+     "perform_events": {
+      "label": "Ejecutar eventos",
+      "description": "Ejecutar los eventos destruir/crear"
+     }
+    }
+   },
+   "set_sprite": {
+    "label": "Establecer sprite",
+    "description": "Cambiar el sprite y/o el fotograma/velocidad de animación de una instancia",
+    "parameters": {
+     "sprite": {
+      "description": "Sprite a usar (o «<self>» para mantener el actual)"
+     },
+     "subimage": {
+      "label": "Fotograma",
+      "description": "Índice de fotograma a establecer; -1 lo deja sin cambios"
+     },
+     "speed": {
+      "label": "Velocidad",
+      "description": "Velocidad de animación; -1 la deja sin cambios"
+     }
+    }
+   },
+   "jump_to_position": {
+    "label": "Saltar a posición",
+    "description": "Mover instantáneamente a una posición",
+    "parameters": {
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Sumar a la posición actual en lugar de establecer una absoluta"
+     }
+    }
+   },
+   "game_end": {
+    "label": "Finalizar juego",
+    "description": "Finalizar el juego"
+   },
+   "comment": {
+    "label": "Comentario",
+    "description": "Un comentario en la lista de acciones (sin efecto en ejecución)",
+    "parameters": {
+     "text": {
+      "label": "Comentario",
+      "description": "Texto de comentario libre"
+     }
+    }
+   },
+   "goto_room": {
+    "label": "Ir a la sala",
+    "description": "Cambiar a una sala específica",
+    "parameters": {
+     "room": {
+      "label": "Sala",
+      "description": "Nombre de la sala de destino"
+     },
+     "transition": {
+      "label": "Transición",
+      "description": "Efecto de transición (actualmente aceptado pero no renderizado)",
+      "choices": [
+       "ninguno"
+      ]
+     }
+    }
+   },
+   "set_room_speed": {
+    "label": "Establecer velocidad de la sala",
+    "description": "Cambiar la velocidad de fotogramas del juego (fotogramas por segundo)",
+    "parameters": {
+     "speed": {
+      "label": "Velocidad (FPS)",
+      "description": "Fotogramas por segundo objetivo (1-240)"
+     }
+    }
+   },
+   "set_room_persistent": {
+    "label": "Establecer persistencia de la sala",
+    "description": "Si la sala actual conserva su estado activo (posiciones de instancias, instancias destruidas, etc.) cuando el jugador la abandona y vuelve más tarde, en lugar de reconstruirla desde cero según su diseño original cada vez",
+    "parameters": {
+     "persistent": {
+      "label": "Persistente",
+      "description": "Mantener el estado de esta sala al volver a visitarla"
+     }
+    }
+   },
+   "set_background_color": {
+    "label": "Establecer color de fondo",
+    "description": "Cambiar el color de fondo de la sala actual",
+    "parameters": {
+     "color": {
+      "description": "Color de fondo"
+     },
+     "show_color": {
+      "label": "Mostrar color",
+      "description": "Si el color de fondo es visible (desactivado rellena de negro)"
+     }
+    }
+   },
+   "set_background": {
+    "label": "Establecer fondo",
+    "description": "Establecer la imagen de fondo de la sala actual, con opciones de mosaico y desplazamiento",
+    "parameters": {
+     "background": {
+      "label": "Fondo",
+      "description": "Nombre del recurso de fondo o sprite"
+     },
+     "visible": {
+      "description": "Mostrar el fondo"
+     },
+     "foreground": {
+      "label": "Primer plano",
+      "description": "Dibujar delante de las instancias en lugar de detrás"
+     },
+     "tiled_h": {
+      "label": "Repetir en horizontal",
+      "description": "Repetir el fondo a lo largo del ancho de la sala"
+     },
+     "tiled_v": {
+      "label": "Repetir en vertical",
+      "description": "Repetir el fondo a lo largo de la altura de la sala"
+     },
+     "hspeed": {
+      "label": "Velocidad de desplazamiento horizontal",
+      "description": "Velocidad de desplazamiento automático horizontal en píxeles/fotograma"
+     },
+     "vspeed": {
+      "label": "Velocidad de desplazamiento vertical",
+      "description": "Velocidad de desplazamiento automático vertical en píxeles/fotograma"
+     }
+    }
+   },
+   "create_random_instance": {
+    "label": "Crear instancia aleatoria",
+    "description": "Crear uno de varios tipos de objeto elegido al azar",
+    "parameters": {
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "object1": {
+      "label": "Objeto 1",
+      "description": "Primer objeto candidato"
+     },
+     "object2": {
+      "label": "Objeto 2",
+      "description": "Segundo objeto candidato"
+     },
+     "object3": {
+      "label": "Objeto 3",
+      "description": "Tercer objeto candidato"
+     },
+     "object4": {
+      "label": "Objeto 4",
+      "description": "Cuarto objeto candidato"
+     }
+    }
+   },
+   "start_moving_direction": {
+    "label": "Empezar a moverse (dirección)",
+    "description": "Empezar a moverse en una dirección a una velocidad dada",
+    "parameters": {
+     "directions": {
+      "label": "Direcciones",
+      "description": "Dirección(es) de movimiento — marca una, o varias para elegir una al azar en cada paso. La celda central es detenerse.",
+      "choices": [
+       "arriba-izquierda",
+       "arriba",
+       "arriba-derecha",
+       "izquierda",
+       "parar",
+       "derecha",
+       "abajo-izquierda",
+       "abajo",
+       "abajo-derecha"
+      ]
+     },
+     "direction_expr": {
+      "label": "Expresión de dirección",
+      "description": "Alternativa: expresión libre evaluada como grados"
+     },
+     "speed": {
+      "label": "Velocidad",
+      "description": "Velocidad en píxeles por fotograma"
+     }
+    }
+   },
+   "execute_code": {
+    "label": "Ejecutar código",
+    "description": "Ejecutar un bloque de código Python integrado",
+    "parameters": {
+     "code": {
+      "label": "Código",
+      "description": "Código Python a evaluar respecto a la instancia"
+     }
+    }
+   },
+   "execute_script": {
+    "label": "Ejecutar script",
+    "description": "Ejecutar uno de los scripts del proyecto",
+    "parameters": {
+     "script": {
+      "description": "Nombre del script del proyecto a ejecutar"
+     },
+     "arg0": {
+      "label": "Argumento 0",
+      "description": "Disponible en el script como argument0"
+     },
+     "arg1": {
+      "label": "Argumento 1",
+      "description": "Disponible en el script como argument1"
+     },
+     "arg2": {
+      "label": "Argumento 2",
+      "description": "Disponible en el script como argument2"
+     },
+     "arg3": {
+      "label": "Argumento 3",
+      "description": "Disponible en el script como argument3"
+     },
+     "arg4": {
+      "label": "Argumento 4",
+      "description": "Disponible en el script como argument4"
+     }
+    }
+   },
+   "test_health": {
+    "label": "Comprobar salud",
+    "description": "Condición: comparar la salud actual con un valor",
+    "parameters": {
+     "operation": {
+      "label": "Operación",
+      "description": "Operador de comparación",
+      "choices": [
+       "igual",
+       "menor",
+       "mayor",
+       "menor o igual",
+       "mayor o igual",
+       "distinto"
+      ]
+     },
+     "value": {
+      "label": "Valor",
+      "description": "Valor de comparación"
+     }
+    }
+   },
+   "show_highscore": {
+    "label": "Mostrar tabla de récords",
+    "description": "Mostrar el diálogo de la tabla de récords",
+    "parameters": {
+     "background": {
+      "label": "Color de fondo",
+      "description": "Color de fondo del diálogo"
+     },
+     "new_color": {
+      "label": "Color de la nueva entrada",
+      "description": "Color usado para la nueva entrada (que califica)"
+     },
+     "other_color": {
+      "label": "Color de las demás entradas",
+      "description": "Color usado para las demás entradas"
+     },
+     "allow_new_entry": {
+      "label": "Permitir nueva entrada",
+      "description": "Pedir el nombre si la puntuación actual califica"
+     }
+    }
+   },
+   "if_object_exists": {
+    "label": "Si el objeto existe",
+    "description": "Condición: verdadero si existe al menos una instancia del objeto",
+    "parameters": {
+     "object": {
+      "label": "Objeto",
+      "description": "Tipo de objeto a comprobar"
+     },
+     "not_flag": {
+      "label": "Negar",
+      "description": "Negar el resultado (actuar cuando el objeto NO existe)"
+     }
+    }
+   },
+   "restart_game": {
+    "label": "Reiniciar juego",
+    "description": "Reiniciar el juego desde la sala inicial"
+   },
+   "jump_to_start": {
+    "label": "Saltar a la posición inicial",
+    "description": "Devolver la instancia a su posición de creación"
+   },
+   "if_collision": {
+    "label": "Si colisión",
+    "description": "Condición: verdadero si la instancia colisionaría en el desplazamiento (x, y)",
+    "parameters": {
+     "x": {
+      "label": "Desplazamiento X",
+      "description": "Desplazamiento horizontal a comprobar"
+     },
+     "y": {
+      "label": "Desplazamiento Y",
+      "description": "Desplazamiento vertical a comprobar"
+     },
+     "object": {
+      "label": "Contra",
+      "description": "«any», «solid» o un nombre de objeto",
+      "choices": [
+       "cualquiera",
+       "sólido"
+      ]
+     },
+     "not_flag": {
+      "label": "Negar",
+      "description": "Negar el resultado"
+     }
+    }
+   },
+   "set_direction_speed": {
+    "label": "Establecer dirección y velocidad",
+    "description": "Establecer la dirección (en grados) y la magnitud de velocidad de la instancia",
+    "parameters": {
+     "direction": {
+      "label": "Dirección",
+      "description": "Dirección en grados (0=derecha, 90=arriba)"
+     },
+     "speed": {
+      "label": "Velocidad",
+      "description": "Velocidad en píxeles por fotograma"
+     }
+    }
+   },
+   "create_moving_instance": {
+    "label": "Crear instancia en movimiento",
+    "description": "Crear una instancia e iniciarla en una dirección",
+    "parameters": {
+     "object": {
+      "label": "Objeto",
+      "description": "Objeto a crear"
+     },
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "speed": {
+      "label": "Velocidad",
+      "description": "Magnitud de velocidad inicial"
+     },
+     "direction": {
+      "label": "Dirección",
+      "description": "Dirección inicial en grados"
+     }
+    }
+   },
+   "draw_score": {
+    "label": "Dibujar puntuación",
+    "description": "Dibujar la puntuación actual en la pantalla",
+    "parameters": {
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "caption": {
+      "label": "Título",
+      "description": "Texto mostrado antes del valor de la puntuación"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Dibujar respecto a la posición de esta instancia en lugar de coordenadas de pantalla absolutas"
+     }
+    }
+   },
+   "draw_text": {
+    "label": "Dibujar texto",
+    "description": "Dibujar una cadena de texto en una posición",
+    "parameters": {
+     "text": {
+      "label": "Texto",
+      "description": "Texto a dibujar (admite expresiones)"
+     },
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Dibujar respecto a la posición de esta instancia en lugar de coordenadas de pantalla absolutas"
+     },
+     "color": {
+      "description": "Color del texto (por ej. #ffffff). Vacío = el color de dibujo activo, o negro."
+     }
+    }
+   },
+   "draw_lives": {
+    "label": "Dibujar vidas",
+    "description": "Dibujar el número de vidas actual como imágenes de sprite repetidas",
+    "parameters": {
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "sprite": {
+      "description": "Sprite dibujado una vez por cada vida restante"
+     },
+     "scale": {
+      "label": "Escala",
+      "description": "Factor de escala uniforme para el icono de vida (1.0 = tamaño nativo)"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Dibujar respecto a la posición de esta instancia en lugar de coordenadas de pantalla absolutas"
+     }
+    }
+   },
+   "set_draw_font": {
+    "label": "Establecer fuente de dibujo",
+    "description": "Establecer la fuente y la alineación para el siguiente dibujo de texto",
+    "parameters": {
+     "font": {
+      "label": "Fuente",
+      "description": "Nombre del recurso de fuente (vacío = fuente predeterminada)"
+     },
+     "halign": {
+      "label": "Alineación horizontal",
+      "description": "Alineación horizontal del texto",
+      "choices": [
+       "izquierda",
+       "centro",
+       "derecha"
+      ]
+     },
+     "valign": {
+      "label": "Alineación vertical",
+      "description": "Alineación vertical del texto",
+      "choices": [
+       "arriba",
+       "medio",
+       "abajo"
+      ]
+     }
+    }
+   },
+   "test_alignment": {
+    "label": "Comprobar alineación a la cuadrícula",
+    "description": "Condición: verdadero si la instancia está alineada a una cuadrícula",
+    "parameters": {
+     "hsnap": {
+      "label": "Ajuste horizontal",
+      "description": "Espaciado horizontal de la cuadrícula en píxeles"
+     },
+     "vsnap": {
+      "label": "Ajuste vertical",
+      "description": "Espaciado vertical de la cuadrícula en píxeles"
+     }
+    }
+   },
+   "set_draw_color": {
+    "label": "Establecer color de dibujo",
+    "description": "Establecer el color usado por las siguientes acciones draw_*",
+    "parameters": {
+     "color": {
+      "description": "Color RGB hexadecimal"
+     }
+    }
+   },
+   "fill_color": {
+    "label": "Rellenar pantalla con color",
+    "description": "Rellenar toda el área de visualización con un color uniforme",
+    "parameters": {
+     "color": {
+      "description": "Color RGB hexadecimal"
+     }
+    }
+   },
+   "jump_to_random": {
+    "label": "Saltar a posición aleatoria",
+    "description": "Teletransportar a una posición aleatoria (opcionalmente ajustada a la cuadrícula)",
+    "parameters": {
+     "snap_h": {
+      "label": "Ajuste horizontal",
+      "description": "Ajuste horizontal a la cuadrícula (1 = sin ajuste)"
+     },
+     "snap_v": {
+      "label": "Ajuste vertical",
+      "description": "Ajuste vertical a la cuadrícula (1 = sin ajuste)"
+     }
+    }
+   },
+   "draw_scaled_text": {
+    "label": "Dibujar texto escalado",
+    "description": "Dibujar texto a una escala arbitraria",
+    "parameters": {
+     "text": {
+      "label": "Texto",
+      "description": "Texto a dibujar"
+     },
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "xscale": {
+      "label": "Escala X",
+      "description": "Factor de escala horizontal"
+     },
+     "yscale": {
+      "label": "Escala Y",
+      "description": "Factor de escala vertical"
+     }
+    }
+   },
+   "draw_rectangle": {
+    "label": "Dibujar rectángulo",
+    "description": "Dibujar un rectángulo relleno o solo contorno",
+    "parameters": {
+     "x1": {
+      "description": "X izquierda"
+     },
+     "y1": {
+      "description": "Y superior"
+     },
+     "x2": {
+      "description": "X derecha"
+     },
+     "y2": {
+      "description": "Y inferior"
+     },
+     "filled": {
+      "label": "Relleno",
+      "description": "Relleno o solo contorno"
+     }
+    }
+   },
+   "draw_circle": {
+    "label": "Dibujar círculo",
+    "description": "Dibujar un círculo relleno o solo contorno",
+    "parameters": {
+     "x": {
+      "description": "X centro"
+     },
+     "y": {
+      "description": "Y centro"
+     },
+     "radius": {
+      "label": "Radio",
+      "description": "Radio del círculo"
+     },
+     "filled": {
+      "label": "Relleno",
+      "description": "Relleno o solo contorno"
+     }
+    }
+   },
+   "draw_line": {
+    "label": "Dibujar línea",
+    "description": "Dibujar una línea entre dos puntos",
+    "parameters": {
+     "x1": {
+      "description": "X inicial"
+     },
+     "y1": {
+      "description": "Y inicial"
+     },
+     "x2": {
+      "description": "X final"
+     },
+     "y2": {
+      "description": "Y final"
+     }
+    }
+   },
+   "draw_ellipse": {
+    "label": "Dibujar elipse",
+    "description": "Dibujar una elipse rellena o solo contorno dentro de un recuadro",
+    "parameters": {
+     "x1": {
+      "description": "X izquierda"
+     },
+     "y1": {
+      "description": "Y superior"
+     },
+     "x2": {
+      "description": "X derecha"
+     },
+     "y2": {
+      "description": "Y inferior"
+     },
+     "filled": {
+      "label": "Relleno",
+      "description": "Relleno o solo contorno"
+     }
+    }
+   },
+   "draw_arrow": {
+    "label": "Dibujar flecha",
+    "description": "Dibujar una flecha de un punto a otro",
+    "parameters": {
+     "x1": {
+      "description": "X inicial"
+     },
+     "y1": {
+      "description": "Y inicial"
+     },
+     "x2": {
+      "description": "X punta"
+     },
+     "y2": {
+      "description": "Y punta"
+     },
+     "tip_size": {
+      "label": "Tamaño de la punta",
+      "description": "Tamaño de la punta de la flecha en píxeles"
+     }
+    }
+   },
+   "draw_sprite": {
+    "label": "Dibujar sprite",
+    "description": "Dibujar un fotograma de sprite en una posición",
+    "parameters": {
+     "sprite": {
+      "description": "Sprite a dibujar"
+     },
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "subimage": {
+      "label": "Fotograma",
+      "description": "Índice de fotograma a dibujar"
+     }
+    }
+   },
+   "draw_background": {
+    "label": "Dibujar fondo",
+    "description": "Dibujar una imagen de fondo, opcionalmente en mosaico por toda la pantalla",
+    "parameters": {
+     "background": {
+      "label": "Fondo",
+      "description": "Nombre del recurso de fondo"
+     },
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "tiled": {
+      "label": "En mosaico",
+      "description": "En mosaico por toda la pantalla"
+     }
+    }
+   },
+   "draw_variable": {
+    "label": "Dibujar variable",
+    "description": "Dibujar el valor de una variable en la pantalla",
+    "parameters": {
+     "x": {
+      "description": "Posición X"
+     },
+     "y": {
+      "description": "Posición Y"
+     },
+     "variable": {
+      "description": "Nombre de variable (self.var, global.var o nombre simple)"
+     }
+    }
+   },
+   "draw_health_bar": {
+    "label": "Dibujar barra de salud",
+    "description": "Dibujar la salud actual como una barra de dos colores",
+    "parameters": {
+     "x1": {
+      "description": "X izquierda"
+     },
+     "y1": {
+      "description": "Y superior"
+     },
+     "x2": {
+      "description": "X derecha"
+     },
+     "y2": {
+      "description": "Y inferior"
+     },
+     "back_color": {
+      "label": "Color de fondo de la barra",
+      "description": "Color de fondo (vacío)"
+     },
+     "bar_color": {
+      "label": "Color de la barra",
+      "description": "Color de relleno (salud)"
+     }
+    }
+   },
+   "set_alpha": {
+    "label": "Establecer transparencia",
+    "description": "Establecer la transparencia de dibujo para los siguientes dibujos",
+    "parameters": {
+     "alpha": {
+      "label": "Alfa",
+      "description": "Opacidad de 0.0 (transparente) a 1.0 (opaco)"
+     }
+    }
+   },
+   "set_color": {
+    "label": "Establecer color",
+    "description": "Establecer el color y la transparencia de dibujo para los siguientes dibujos",
+    "parameters": {
+     "color": {
+      "description": "Color RGB hexadecimal"
+     },
+     "alpha": {
+      "label": "Alfa",
+      "description": "Opacidad 0.0–1.0"
+     }
+    }
+   },
+   "set_image_index": {
+    "label": "Establecer índice de imagen",
+    "description": "Establecer el fotograma de animación actual del sprite de la instancia",
+    "parameters": {
+     "frame": {
+      "label": "Fotograma",
+      "description": "Índice de fotograma"
+     }
+    }
+   },
+   "set_image_speed": {
+    "label": "Establecer velocidad de imagen",
+    "description": "Establecer la velocidad de reproducción de la animación del sprite de la instancia",
+    "parameters": {
+     "speed": {
+      "label": "Velocidad",
+      "description": "Fotogramas avanzados por paso (0 = en pausa)"
+     }
+    }
+   },
+   "start_animation": {
+    "label": "Iniciar animación",
+    "description": "Reanudar la animación del sprite de la instancia (image_speed = 1)"
+   },
+   "stop_animation": {
+    "label": "Detener animación",
+    "description": "Pausar la animación del sprite de la instancia (image_speed = 0)"
+   },
+   "test_score": {
+    "label": "Comprobar puntuación",
+    "description": "Condición: comparar la puntuación con un valor",
+    "parameters": {
+     "value": {
+      "label": "Valor",
+      "description": "Valor de comparación"
+     },
+     "operation": {
+      "label": "Comparación",
+      "description": "Operador de comparación",
+      "choices": [
+       "igual",
+       "menor",
+       "mayor",
+       "menor o igual",
+       "mayor o igual",
+       "distinto"
+      ]
+     }
+    }
+   },
+   "test_lives": {
+    "label": "Comprobar vidas",
+    "description": "Condición: comparar el número de vidas con un valor",
+    "parameters": {
+     "value": {
+      "label": "Valor",
+      "description": "Valor de comparación"
+     },
+     "operation": {
+      "label": "Comparación",
+      "description": "Operador de comparación",
+      "choices": [
+       "igual",
+       "menor",
+       "mayor",
+       "menor o igual",
+       "mayor o igual",
+       "distinto"
+      ]
+     }
+    }
+   },
+   "test_chance": {
+    "label": "Comprobar probabilidad",
+    "description": "Condición: verdadero con probabilidad 1 entre «sides»",
+    "parameters": {
+     "sides": {
+      "label": "Lados",
+      "description": "Una probabilidad de 1 entre N de ser verdadero"
+     }
+    }
+   },
+   "test_question": {
+    "label": "Hacer una pregunta",
+    "description": "Condición: mostrar un diálogo sí/no; verdadero si el usuario responde sí",
+    "parameters": {
+     "question": {
+      "label": "Pregunta",
+      "description": "Pregunta mostrada al jugador"
+     }
+    }
+   },
+   "test_instance_count": {
+    "label": "Comprobar número de instancias",
+    "description": "Condición: comparar el número de instancias de un objeto",
+    "parameters": {
+     "object": {
+      "label": "Objeto",
+      "description": "Objeto a contar"
+     },
+     "number": {
+      "label": "Número",
+      "description": "Valor de comparación"
+     },
+     "operation": {
+      "label": "Comparación",
+      "description": "Operador de comparación",
+      "choices": [
+       "igual",
+       "menor",
+       "mayor",
+       "menor o igual",
+       "mayor o igual",
+       "distinto"
+      ]
+     }
+    }
+   },
+   "check_sound": {
+    "label": "Comprobar reproducción de sonido",
+    "description": "Condición: verdadero si el sonido indicado se está reproduciendo actualmente",
+    "parameters": {
+     "sound": {
+      "label": "Sonido",
+      "description": "Sonido a comprobar"
+     },
+     "not_flag": {
+      "label": "Negar",
+      "description": "Invertir el resultado"
+     }
+    }
+   },
+   "check_room": {
+    "label": "Comprobar sala",
+    "description": "Condición: verdadero si la sala actual coincide",
+    "parameters": {
+     "room": {
+      "label": "Sala",
+      "description": "Sala a comparar"
+     },
+     "not_flag": {
+      "label": "Negar",
+      "description": "Invertir el resultado"
+     }
+    }
+   },
+   "stop_sound": {
+    "label": "Detener sonido",
+    "description": "Detener un sonido en reproducción",
+    "parameters": {
+     "sound": {
+      "label": "Sonido",
+      "description": "Sonido a detener"
+     }
+    }
+   },
+   "move_towards_point": {
+    "label": "Mover hacia un punto",
+    "description": "Mover hacia un punto a una velocidad dada",
+    "parameters": {
+     "x": {
+      "description": "X de destino"
+     },
+     "y": {
+      "description": "Y de destino"
+     },
+     "speed": {
+      "label": "Velocidad",
+      "description": "Velocidad de movimiento"
+     }
+    }
+   },
+   "open_webpage": {
+    "label": "Abrir página web",
+    "description": "Abrir una URL en el navegador predeterminado",
+    "parameters": {
+     "url": {
+      "description": "Dirección web a abrir"
+     }
+    }
+   },
+   "show_video": {
+    "label": "Mostrar un vídeo",
+    "description": "Reproduce un archivo de vídeo en el reproductor predeterminado del sistema: se abre en una ventana aparte, no se dibuja dentro del propio juego",
+    "parameters": {
+     "filename": {
+      "label": "Archivo de vídeo",
+      "description": "Ruta al archivo de vídeo"
+     },
+     "fullscreen": {
+      "label": "Pantalla completa",
+      "description": "Pedir reproducción a pantalla completa (depende del reproductor de tu sistema)"
+     }
+    }
+   },
+   "show_info": {
+    "label": "Mostrar información del juego",
+    "description": "Mostrar la pantalla de información del juego"
+   },
+   "splash_show_text": {
+    "label": "Pantalla: mostrar texto",
+    "description": "Muestra un mensaje y pausa el juego hasta que el jugador lo cierra",
+    "parameters": {
+     "text": {
+      "label": "Texto",
+      "description": "Mensaje que se muestra"
+     }
+    }
+   },
+   "splash_show_image": {
+    "label": "Pantalla: mostrar imagen",
+    "description": "Muestra un sprite a pantalla completa y pausa el juego hasta que el jugador lo cierra",
+    "parameters": {
+     "image": {
+      "description": "Sprite que se muestra a pantalla completa"
+     }
+    }
+   },
+   "save_game": {
+    "label": "Guardar la partida",
+    "description": "Guarda en un archivo la sala actual, la puntuación, las vidas, la salud, las variables globales y el estado de las instancias",
+    "parameters": {
+     "filename": {
+      "label": "Nombre de archivo",
+      "description": "Nombre del archivo de guardado (se escribe en la carpeta saves/ del proyecto)"
+     }
+    }
+   },
+   "load_game": {
+    "label": "Cargar la partida",
+    "description": "Restaura la sala, la puntuación, las vidas, la salud, las variables globales y el estado de las instancias desde un archivo guardado",
+    "parameters": {
+     "filename": {
+      "label": "Nombre de archivo",
+      "description": "Nombre del archivo guardado que se va a cargar (de la carpeta saves/ del proyecto)"
+     }
+    }
+   },
+   "set_room_caption": {
+    "label": "Establecer título de sala",
+    "description": "Establecer el título de la ventana del juego",
+    "parameters": {
+     "caption": {
+      "label": "Título",
+      "description": "Texto del título de la ventana"
+     }
+    }
+   },
+   "clear_highscore": {
+    "label": "Borrar tabla de récords",
+    "description": "Borrar todas las entradas de la tabla de récords"
+   },
+   "create_particle_system": {
+    "label": "Crear sistema de partículas",
+    "description": "Crea un sistema de partículas asociado a esta instancia (sustituye cualquier otro existente)",
+    "parameters": {
+     "depth": {
+      "label": "Profundidad",
+      "description": "Profundidad de dibujo del sistema de partículas (todavía no se usa para ordenar entre instancias)"
+     }
+    }
+   },
+   "destroy_particle_system": {
+    "label": "Destruir sistema de partículas",
+    "description": "Elimina el sistema de partículas de esta instancia, borrando todas sus partículas y emisores"
+   },
+   "clear_particles": {
+    "label": "Borrar partículas",
+    "description": "Elimina todas las partículas activas, pero conserva los tipos de partícula y los emisores"
+   },
+   "create_particle_type": {
+    "label": "Crear tipo de partícula",
+    "description": "Define una nueva apariencia o comportamiento de partícula (el identificador de tipo devuelto se guarda para la siguiente acción que use un tipo de partícula)",
+    "parameters": {
+     "sprite": {
+      "description": "Sprite con el que se dibuja cada partícula; déjalo vacío para un simple círculo de color"
+     },
+     "size_min": {
+      "label": "Tamaño mín.",
+      "description": "Tamaño mínimo de la partícula (factor de escala)"
+     },
+     "size_max": {
+      "label": "Tamaño máx.",
+      "description": "Tamaño máximo de la partícula (factor de escala)"
+     },
+     "size_increase": {
+      "label": "Cambio de tamaño/paso",
+      "description": "Cambio de tamaño por paso (negativo encoge, con 0 como mínimo)"
+     },
+     "color": {
+      "description": "Color de la partícula (se usa cuando no hay sprite)"
+     },
+     "alpha": {
+      "label": "Alfa",
+      "description": "Transparencia (0 = invisible, 1 = opaca)"
+     },
+     "speed_min": {
+      "label": "Velocidad mín.",
+      "description": "Velocidad de movimiento mínima"
+     },
+     "speed_max": {
+      "label": "Velocidad máx.",
+      "description": "Velocidad de movimiento máxima"
+     },
+     "direction_min": {
+      "label": "Dirección mín.",
+      "description": "Ángulo de dirección mínimo (0 = derecha, 90 = arriba)"
+     },
+     "direction_max": {
+      "label": "Dirección máx.",
+      "description": "Ángulo de dirección máximo"
+     },
+     "life_min": {
+      "label": "Vida mín. (pasos)",
+      "description": "Duración mínima, en pasos"
+     },
+     "life_max": {
+      "label": "Vida máx. (pasos)",
+      "description": "Duración máxima, en pasos"
+     }
+    }
+   },
+   "create_emitter": {
+    "label": "Crear emisor",
+    "description": "Crea una zona emisora de partículas (el identificador devuelto se guarda para la siguiente acción que use un emisor)",
+    "parameters": {
+     "x": {
+      "description": "X del centro del emisor (coordenadas de la sala)"
+     },
+     "y": {
+      "description": "Y del centro del emisor (coordenadas de la sala)"
+     },
+     "width": {
+      "label": "Ancho",
+      "description": "Anchura de la zona emisora"
+     },
+     "height": {
+      "label": "Altura",
+      "description": "Altura de la zona emisora"
+     },
+     "shape": {
+      "label": "Forma",
+      "description": "Forma de la zona emisora dentro de la cual nacen las partículas",
+      "choices": [
+       "rectángulo",
+       "elipse",
+       "rombo",
+       "línea"
+      ]
+     }
+    }
+   },
+   "destroy_emitter": {
+    "label": "Destruir emisor",
+    "description": "Destruye el emisor creado más recientemente"
+   },
+   "burst_particles": {
+    "label": "Lanzar partículas",
+    "description": "Lanza una ráfaga única de partículas desde el emisor creado más recientemente",
+    "parameters": {
+     "particle_type": {
+      "label": "Tipo de partícula",
+      "description": "Identificador del tipo de partícula (de «Crear tipo de partícula»)"
+     },
+     "number": {
+      "label": "Número",
+      "description": "Número de partículas a lanzar"
+     }
+    }
+   },
+   "stream_particles": {
+    "label": "Emitir partículas en continuo",
+    "description": "Emite partículas de forma continua en cada paso desde el emisor creado más recientemente (0 para detenerlo)",
+    "parameters": {
+     "particle_type": {
+      "label": "Tipo de partícula",
+      "description": "Identificador del tipo de partícula (de «Crear tipo de partícula»)"
+     },
+     "number": {
+      "label": "Cantidad/paso",
+      "description": "Partículas emitidas por paso (0 detiene la emisión)"
+     }
+    }
+   },
+   "set_timeline": {
+    "label": "Definir la línea de tiempo",
+    "description": "Define la etiqueta de la línea de tiempo de esta instancia y pone su posición a 0 (solo registro: consulta la nota de la categoría)",
+    "parameters": {
+     "timeline": {
+      "label": "Línea de tiempo",
+      "description": "Una etiqueta para tu propia referencia; no busca ningún recurso"
+     }
+    }
+   },
+   "set_timeline_position": {
+    "label": "Definir la posición en la línea de tiempo",
+    "description": "Define (o desplaza) la posición de esta instancia en la línea de tiempo",
+    "parameters": {
+     "position": {
+      "label": "Posición",
+      "description": "Posición, en pasos"
+     },
+     "relative": {
+      "label": "Relativo",
+      "description": "Sumar a la posición actual en lugar de fijarla de forma absoluta"
+     }
+    }
+   },
+   "set_timeline_speed": {
+    "label": "Definir la velocidad de la línea de tiempo",
+    "description": "Define el multiplicador de velocidad de la línea de tiempo",
+    "parameters": {
+     "speed": {
+      "label": "Velocidad",
+      "description": "1.0 = normal, 0.5 = media velocidad, 2.0 = doble velocidad"
+     }
+    }
+   },
+   "start_timeline": {
+    "label": "Iniciar la línea de tiempo",
+    "description": "Inicia o reanuda la línea de tiempo desde la posición actual"
+   },
+   "pause_timeline": {
+    "label": "Pausar la línea de tiempo",
+    "description": "Pausa la reproducción de la línea de tiempo en la posición actual"
+   },
+   "stop_timeline": {
+    "label": "Detener la línea de tiempo",
+    "description": "Detiene la línea de tiempo y devuelve la posición a 0"
+   },
+   "play_sound": {
+    "label": "Reproducir sonido",
+    "description": "Reproducir un efecto de sonido una vez",
+    "parameters": {
+     "sound": {
+      "label": "Sonido",
+      "description": "Sonido a reproducir"
+     },
+     "volume": {
+      "label": "Volumen",
+      "description": "Volumen (de 0.0 a 1.0)"
+     }
+    }
+   },
+   "play_music": {
+    "label": "Reproducir música",
+    "description": "Reproducir música de fondo (en bucle)",
+    "parameters": {
+     "music": {
+      "label": "Música",
+      "description": "Archivo de música a reproducir"
+     },
+     "loop": {
+      "label": "En bucle",
+      "description": "Reproducir la música en bucle"
+     },
+     "volume": {
+      "label": "Volumen",
+      "description": "Volumen (de 0.0 a 1.0)"
+     }
+    }
+   },
+   "stop_music": {
+    "label": "Detener música",
+    "description": "Detener la música de fondo"
+   },
+   "set_volume": {
+    "label": "Establecer volumen",
+    "description": "Establecer el volumen general de sonido/música",
+    "parameters": {
+     "volume": {
+      "label": "Volumen",
+      "description": "Volumen (de 0.0 a 1.0)"
+     }
+    }
+   }
+  },
+  "categories": {
+   "Movement": "Movimiento",
+   "Grid": "Cuadrícula",
+   "Game": "Juego",
+   "Room": "Sala",
+   "Views": "Vistas",
+   "Timing": "Tiempo",
+   "Score": "Puntuación",
+   "Instance": "Instancia",
+   "Score/Lives/Health": "Puntuación/Vidas/Salud",
+   "Drawing": "Dibujo",
+   "Particles": "Partículas"
+  },
+  "events": {
+   "create": "Creación",
+   "step": "Paso",
+   "destroy": "Destrucción",
+   "collision": "Colisión con…",
+   "keyboard": "Teclado (mantenido)",
+   "keyboard_press": "Tecla pulsada",
+   "keyboard_release": "Tecla soltada",
+   "keyboard_no_key": "Teclado <ninguna tecla>",
+   "mouse": "Ratón",
+   "begin_step": "Inicio del paso",
+   "end_step": "Fin del paso",
+   "draw": "Dibujo",
+   "draw_gui": "Dibujo de la interfaz",
+   "alarm": "Alarma",
+   "room_start": "Inicio de la sala",
+   "room_end": "Fin de la sala",
+   "game_start": "Inicio del juego",
+   "game_end": "Fin del juego",
+   "outside_room": "Fuera de la sala",
+   "intersect_boundary": "Toca el borde de la sala",
+   "no_more_lives": "Sin vidas",
+   "no_more_health": "Sin salud",
+   "animation_end": "Fin de la animación"
+  }
+ }
+}

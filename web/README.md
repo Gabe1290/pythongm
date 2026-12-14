@@ -34,7 +34,8 @@ page in Chromium (skipped where Playwright is absent).
 | `src/zip.js` | Zip reader/writer, no dependency; refuses unsafe names, encryption, bombs, bad CRCs. |
 | `src/project.js` | The in-memory project; untouched files are saved back byte-for-byte. |
 | `src/store.js` | Autosaved draft in IndexedDB (degrades quietly where storage is blocked). |
-| `src/i18n.js` | Every user-visible string goes through `t()`; translations come in unit W10. |
+| `src/i18n.js`, `src/i18n/<lang>.js` | Every user-visible string goes through `t()`; one catalogue per language (W10). |
+| `src/localize.js` | Applies `data/i18n/<lang>.json` (generated action, event and category names) to the English data. |
 | `src/app.js`, `index.html` | The page. |
 
 ## Generated data
@@ -49,4 +50,5 @@ test does the same); `--zips web/data/samples` builds the sample zips for local 
 
 - A project is never overwritten: saving always produces a new download.
 - A project from a newer format is refused at open *and* when a draft is restored.
-- Text shown to the user goes through `t()`; French needs proper accents.
+- Text shown to the user goes through `t()`, with the key in every catalogue (`web/test/i18n.test.js`); French needs
+  proper accents. Names of actions, events and categories come from the desktop (`data/i18n/`), never from `t()`.

@@ -1,0 +1,3437 @@
+{
+ "format": 1,
+ "language": "uk",
+ "blockly": {
+  "move_grid": {
+   "display_name": "Рух по сітці",
+   "description": "Переміститися на одну клітинку сітки у вказаному напрямку",
+   "parameters": {
+    "direction": {
+     "display_name": "Напрямок",
+     "default_label": "праворуч",
+     "choice_labels": [
+      "ліворуч",
+      "праворуч",
+      "вгору",
+      "вниз"
+     ]
+    },
+    "grid_size": {
+     "display_name": "Розмір сітки"
+    }
+   }
+  },
+  "set_hspeed": {
+   "display_name": "Задати горизонтальну швидкість",
+   "description": "Задати горизонтальну швидкість руху",
+   "parameters": {
+    "speed": {
+     "display_name": "Горизонтальна швидкість"
+    }
+   }
+  },
+  "set_vspeed": {
+   "display_name": "Задати вертикальну швидкість",
+   "description": "Задати вертикальну швидкість руху",
+   "parameters": {
+    "speed": {
+     "display_name": "Вертикальна швидкість"
+    }
+   }
+  },
+  "stop_movement": {
+   "display_name": "Зупинити рух",
+   "description": "Обнулити обидві швидкості"
+  },
+  "snap_to_grid": {
+   "display_name": "Прив'язати до сітки",
+   "description": "Вирівняти позицію екземпляра по сітці",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Розмір сітки"
+    }
+   }
+  },
+  "if_on_grid": {
+   "display_name": "Якщо на сітці",
+   "description": "Перевірити, чи вирівняно об'єкт по сітці",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Розмір сітки"
+    },
+    "then_actions": {
+     "display_name": "Дії «тоді»"
+    },
+    "else_actions": {
+     "display_name": "Дії «інакше»"
+    }
+   }
+  },
+  "stop_if_no_keys": {
+   "display_name": "Зупинити, якщо немає натиснутих клавіш",
+   "description": "Зупинити рух по сітці, коли не натиснуто жодної клавіші руху (ідеально для плавної прив'язки до сітки)",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Розмір сітки"
+    }
+   }
+  },
+  "if_condition": {
+   "display_name": "Якщо умова",
+   "description": "Умовна перевірка з діями тоді/інакше"
+  },
+  "if_collision_at": {
+   "display_name": "Якщо зіткнення в",
+   "description": "Перевірити зіткнення в позиції",
+   "parameters": {
+    "x": {
+     "display_name": "Позиція X"
+    },
+    "y": {
+     "display_name": "Позиція Y"
+    },
+    "object_type": {
+     "display_name": "Тип об'єкта",
+     "default_label": "будь-який",
+     "choice_labels": [
+      "будь-який",
+      "твердий"
+     ]
+    },
+    "then_actions": {
+     "display_name": "Дії «тоді»"
+    },
+    "else_actions": {
+     "display_name": "Дії «інакше»"
+    }
+   }
+  },
+  "if_can_push": {
+   "display_name": "Якщо можна штовхнути",
+   "description": "Перевірити, чи можна штовхнути ящик/об'єкт у поточному напрямку (у стилі Sokoban)",
+   "parameters": {
+    "direction": {
+     "display_name": "Напрямок",
+     "default_label": "вперед",
+     "choice_labels": [
+      "вперед"
+     ]
+    },
+    "object_type": {
+     "display_name": "Тип об'єкта"
+    },
+    "then_action": {
+     "display_name": "Дія «тоді»",
+     "choice_labels": [
+      "push_and_move",
+      "немає"
+     ]
+    },
+    "else_action": {
+     "display_name": "Дія «інакше»",
+     "choice_labels": [
+      "stop_movement",
+      "немає"
+     ]
+    }
+   }
+  },
+  "set_variable": {
+   "display_name": "Задати змінну",
+   "description": "Задати змінну екземпляра або глобальну",
+   "parameters": {
+    "variable": {
+     "display_name": "Змінна"
+    },
+    "value": {
+     "display_name": "Значення"
+    },
+    "scope": {
+     "display_name": "Область",
+     "default_label": "сам",
+     "choice_labels": [
+      "сам",
+      "інший",
+      "глобальна"
+     ]
+    },
+    "relative": {
+     "display_name": "Відносно"
+    }
+   }
+  },
+  "test_variable": {
+   "display_name": "Перевірити змінну",
+   "description": "Перевірити значення змінної екземпляра або глобальної",
+   "parameters": {
+    "variable": {
+     "display_name": "Змінна"
+    },
+    "value": {
+     "display_name": "Значення"
+    },
+    "scope": {
+     "display_name": "Область",
+     "default_label": "сам",
+     "choice_labels": [
+      "сам",
+      "інший",
+      "глобальна"
+     ]
+    },
+    "operation": {
+     "display_name": "Операція",
+     "default_label": "дорівнює",
+     "choice_labels": [
+      "дорівнює",
+      "менше",
+      "більше",
+      "менше або дорівнює",
+      "більше або дорівнює",
+      "не дорівнює"
+     ]
+    }
+   }
+  },
+  "show_message": {
+   "display_name": "Показати повідомлення",
+   "description": "Показати повідомлення",
+   "parameters": {
+    "message": {
+     "display_name": "Повідомлення"
+    }
+   }
+  },
+  "restart_room": {
+   "display_name": "Перезапустити кімнату",
+   "description": "Перезапустити поточну кімнату"
+  },
+  "next_room": {
+   "display_name": "Наступна кімната",
+   "description": "Перейти до наступної кімнати"
+  },
+  "enable_views": {
+   "display_name": "Увімкнути вигляди",
+   "description": "Увімкнути або вимкнути систему камери/вигляду кімнати (дозволяє рівню прокручуватися, коли він більший за вікно)",
+   "parameters": {
+    "enable": {
+     "display_name": "Увімкнути"
+    }
+   }
+  },
+  "set_view": {
+   "display_name": "Налаштувати вигляд",
+   "description": "Налаштувати вигляд камери: яку частину кімнати він показує, де малюється на екрані, і об'єкт для стеження",
+   "parameters": {
+    "view": {
+     "display_name": "Вигляд (0-7)"
+    },
+    "visible": {
+     "display_name": "Видимий"
+    },
+    "view_x": {
+     "display_name": "Вигляд X (кімната)"
+    },
+    "view_y": {
+     "display_name": "Вигляд Y (кімната)"
+    },
+    "view_w": {
+     "display_name": "Ширина вигляду"
+    },
+    "view_h": {
+     "display_name": "Висота вигляду"
+    },
+    "port_x": {
+     "display_name": "Порт X (екран)"
+    },
+    "port_y": {
+     "display_name": "Порт Y (екран)"
+    },
+    "port_w": {
+     "display_name": "Ширина порту"
+    },
+    "port_h": {
+     "display_name": "Висота порту"
+    },
+    "follow": {
+     "display_name": "Стежити за об'єктом"
+    },
+    "hborder": {
+     "display_name": "Межа по горизонталі"
+    },
+    "vborder": {
+     "display_name": "Межа по вертикалі"
+    },
+    "hspeed": {
+     "display_name": "Макс. прокрутка по горизонталі"
+    },
+    "vspeed": {
+     "display_name": "Макс. прокрутка по вертикалі"
+    }
+   }
+  },
+  "previous_room": {
+   "display_name": "Попередня кімната",
+   "description": "Перейти до попередньої кімнати"
+  },
+  "if_next_room_exists": {
+   "display_name": "Якщо існує наступна кімната",
+   "description": "Перевірити, чи є наступна кімната після поточної",
+   "parameters": {
+    "then_actions": {
+     "display_name": "Дії «тоді»"
+    },
+    "else_actions": {
+     "display_name": "Дії «інакше»"
+    }
+   }
+  },
+  "if_previous_room_exists": {
+   "display_name": "Якщо існує попередня кімната",
+   "description": "Перевірити, чи є попередня кімната перед поточною",
+   "parameters": {
+    "then_actions": {
+     "display_name": "Дії «тоді»"
+    },
+    "else_actions": {
+     "display_name": "Дії «інакше»"
+    }
+   }
+  },
+  "move_free": {
+   "display_name": "Вільний рух",
+   "description": "Рух у точному напрямку (0-360 градусів)",
+   "parameters": {
+    "direction": {
+     "display_name": "Напрямок"
+    },
+    "speed": {
+     "display_name": "Швидкість"
+    }
+   }
+  },
+  "set_gravity": {
+   "display_name": "Задати гравітацію",
+   "description": "Задати напрямок і силу гравітації",
+   "parameters": {
+    "direction": {
+     "display_name": "Напрямок"
+    },
+    "gravity": {
+     "display_name": "Гравітація"
+    }
+   }
+  },
+  "set_friction": {
+   "display_name": "Задати тертя",
+   "description": "Задати тертя (уповільнення)",
+   "parameters": {
+    "friction": {
+     "display_name": "Тертя"
+    }
+   }
+  },
+  "reverse_horizontal": {
+   "display_name": "Обернути горизонтально",
+   "description": "Обернути напрямок горизонтального руху"
+  },
+  "reverse_vertical": {
+   "display_name": "Обернути вертикально",
+   "description": "Обернути напрямок вертикального руху"
+  },
+  "bounce": {
+   "display_name": "Відскок",
+   "description": "Відскакувати від суцільних об'єктів"
+  },
+  "move_to_contact": {
+   "display_name": "Рух до контакту",
+   "description": "Рухатися в напрямку, доки не торкнеться об'єкта (або максимальної відстані)",
+   "parameters": {
+    "direction": {
+     "display_name": "Напрямок"
+    },
+    "max_distance": {
+     "display_name": "Макс. відстань"
+    },
+    "object": {
+     "display_name": "Проти",
+     "default_label": "усі",
+     "choice_labels": [
+      "усі",
+      "твердий"
+     ]
+    }
+   }
+  },
+  "wrap_around_room": {
+   "display_name": "Обгортання навколо кімнати",
+   "description": "З'явитися з протилежного боку кімнати"
+  },
+  "set_speed": {
+   "display_name": "Задати швидкість",
+   "description": "Задати швидкість руху (величину)",
+   "parameters": {
+    "speed": {
+     "display_name": "Швидкість"
+    }
+   }
+  },
+  "set_direction": {
+   "display_name": "Задати напрямок",
+   "description": "Задати напрямок руху",
+   "parameters": {
+    "direction": {
+     "display_name": "Напрямок"
+    }
+   }
+  },
+  "test_expression": {
+   "display_name": "Перевірити вираз",
+   "description": "Перевірити, чи вираз істинний",
+   "parameters": {
+    "expression": {
+     "display_name": "Вираз"
+    },
+    "then_actions": {
+     "display_name": "Дії «тоді»"
+    },
+    "else_actions": {
+     "display_name": "Дії «інакше»"
+    }
+   }
+  },
+  "check_empty": {
+   "display_name": "Перевірити на порожнечу",
+   "description": "Істина, коли (x, y) вільне від зіткнень. Використовуйте зі start_block/end_block, щоб керувати наступною(-ими) дією(-ями), у стилі GM.",
+   "parameters": {
+    "relative": {
+     "display_name": "Відносно"
+    },
+    "objects": {
+     "display_name": "Об'єкти",
+     "default_label": "твердий",
+     "choice_labels": [
+      "твердий",
+      "усі"
+     ]
+    }
+   }
+  },
+  "start_block": {
+   "display_name": "Початок блоку",
+   "description": "Почати блок дій (для групування)"
+  },
+  "end_block": {
+   "display_name": "Кінець блоку",
+   "description": "Завершити блок дій"
+  },
+  "else_action": {
+   "display_name": "Інакше",
+   "description": "Позначає гілку «інакше» умови"
+  },
+  "repeat": {
+   "display_name": "Повторити",
+   "description": "Повторити наступну дію/блок N разів",
+   "parameters": {
+    "times": {
+     "display_name": "Разів"
+    },
+    "actions": {
+     "display_name": "Дії"
+    }
+   }
+  },
+  "exit_event": {
+   "display_name": "Вийти з події",
+   "description": "Припинити виконання решти дій у цій події"
+  },
+  "set_alarm": {
+   "display_name": "Встановити будильник",
+   "description": "Встановити будильник",
+   "parameters": {
+    "alarm_number": {
+     "display_name": "Номер будильника"
+    },
+    "steps": {
+     "display_name": "Кроки"
+    }
+   }
+  },
+  "sleep": {
+   "display_name": "Пауза",
+   "description": "Призупинити гру на певну кількість мілісекунд, потім продовжити. Звуки продовжують відтворюватися під час паузи (наприклад, щоб звук завершився перед зміною кімнати). Примітка: рендеринг та введення заморожені під час паузи, тому тримайте тривалість короткою.",
+   "parameters": {
+    "milliseconds": {
+     "display_name": "Мілісекунди"
+    }
+   }
+  },
+  "set_score": {
+   "display_name": "Задати рахунок",
+   "description": "Задати рахунок або додати до нього за допомогою «Відносно»",
+   "parameters": {
+    "value": {
+     "display_name": "Значення рахунку"
+    },
+    "relative": {
+     "display_name": "Відносно"
+    }
+   }
+  },
+  "set_lives": {
+   "display_name": "Задати життя",
+   "description": "Задати життя або додати до них за допомогою «Відносно»",
+   "parameters": {
+    "value": {
+     "display_name": "Життя"
+    },
+    "relative": {
+     "display_name": "Відносно"
+    }
+   }
+  },
+  "set_health": {
+   "display_name": "Задати здоров'я",
+   "description": "Задати здоров'я або додати до нього за допомогою «Відносно»",
+   "parameters": {
+    "value": {
+     "display_name": "Здоров'я"
+    },
+    "relative": {
+     "display_name": "Відносно"
+    }
+   }
+  },
+  "set_window_caption": {
+   "display_name": "Задати заголовок вікна",
+   "description": "Налаштувати відображення рахунку/життів/здоров'я в заголовку вікна",
+   "parameters": {
+    "show_score": {
+     "display_name": "Показувати рахунок"
+    },
+    "show_lives": {
+     "display_name": "Показувати життя"
+    },
+    "show_health": {
+     "display_name": "Показувати здоров'я"
+    },
+    "caption": {
+     "display_name": "Префікс заголовка"
+    }
+   }
+  },
+  "destroy_instance": {
+   "display_name": "Знищити екземпляр",
+   "description": "Знищити екземпляр"
+  },
+  "destroy_at_position": {
+   "display_name": "Знищити в позиції",
+   "description": "Знищити екземпляри в радіусі від (x, y)",
+   "parameters": {
+    "object": {
+     "display_name": "Об'єкт",
+     "default_label": "усі",
+     "choice_labels": [
+      "усі",
+      "твердий",
+      "нетвердий"
+     ]
+    },
+    "relative": {
+     "display_name": "Відносно"
+    },
+    "radius": {
+     "display_name": "Радіус"
+    }
+   }
+  },
+  "create_instance": {
+   "display_name": "Створити екземпляр",
+   "description": "Створити новий екземпляр",
+   "parameters": {
+    "object": {
+     "display_name": "Об'єкт"
+    },
+    "relative": {
+     "display_name": "Відносно"
+    }
+   }
+  },
+  "change_instance": {
+   "display_name": "Змінити екземпляр",
+   "description": "Перетворити на інший тип об'єкта",
+   "parameters": {
+    "object": {
+     "display_name": "Перетворити на"
+    },
+    "perform_events": {
+     "display_name": "Виконувати події"
+    }
+   }
+  },
+  "set_sprite": {
+   "display_name": "Задати спрайт",
+   "description": "Змінити спрайт та/або кадр/швидкість анімації екземпляра",
+   "parameters": {
+    "sprite": {
+     "display_name": "Спрайт"
+    },
+    "subimage": {
+     "display_name": "Кадр"
+    },
+    "speed": {
+     "display_name": "Швидкість"
+    }
+   }
+  },
+  "jump_to_position": {
+   "display_name": "Перейти до позиції",
+   "description": "Миттєво перемістити в позицію",
+   "parameters": {
+    "relative": {
+     "display_name": "Відносно"
+    }
+   }
+  },
+  "game_end": {
+   "display_name": "Завершити гру",
+   "description": "Завершити гру"
+  },
+  "comment": {
+   "display_name": "Коментар",
+   "description": "Коментар у списку дій (без впливу під час виконання)",
+   "parameters": {
+    "text": {
+     "display_name": "Коментар"
+    }
+   }
+  },
+  "goto_room": {
+   "display_name": "Перейти до кімнати",
+   "description": "Перемкнутися на конкретну кімнату",
+   "parameters": {
+    "room": {
+     "display_name": "Кімната"
+    },
+    "transition": {
+     "display_name": "Перехід",
+     "default_label": "немає",
+     "choice_labels": [
+      "немає"
+     ]
+    }
+   }
+  },
+  "set_room_speed": {
+   "display_name": "Задати швидкість кімнати",
+   "description": "Змінити частоту кадрів гри (кадрів за секунду)",
+   "parameters": {
+    "speed": {
+     "display_name": "Швидкість (FPS)"
+    }
+   }
+  },
+  "set_room_persistent": {
+   "display_name": "Задати постійність кімнати",
+   "description": "Чи зберігає поточна кімната свій активний стан (позиції екземплярів, знищені екземпляри тощо), коли гравець залишає її й пізніше повертається, замість того щоб перебудовувати її заново з початкового макета щоразу",
+   "parameters": {
+    "persistent": {
+     "display_name": "Постійний"
+    }
+   }
+  },
+  "set_background_color": {
+   "display_name": "Задати колір фону",
+   "description": "Змінити колір фону поточної кімнати",
+   "parameters": {
+    "color": {
+     "display_name": "Колір"
+    },
+    "show_color": {
+     "display_name": "Показувати колір"
+    }
+   }
+  },
+  "set_background": {
+   "display_name": "Задати фон",
+   "description": "Задати фонове зображення поточної кімнати з параметрами повтору та прокрутки",
+   "parameters": {
+    "background": {
+     "display_name": "Фон"
+    },
+    "visible": {
+     "display_name": "Видимий"
+    },
+    "foreground": {
+     "display_name": "Передній план"
+    },
+    "tiled_h": {
+     "display_name": "Повторювати по горизонталі"
+    },
+    "tiled_v": {
+     "display_name": "Повторювати по вертикалі"
+    },
+    "hspeed": {
+     "display_name": "Швидкість прокрутки по горизонталі"
+    },
+    "vspeed": {
+     "display_name": "Швидкість прокрутки по вертикалі"
+    }
+   }
+  },
+  "create_random_instance": {
+   "display_name": "Створити випадковий екземпляр",
+   "description": "Створити один із кількох типів об'єктів, вибраний випадково",
+   "parameters": {
+    "object1": {
+     "display_name": "Об'єкт 1"
+    },
+    "object2": {
+     "display_name": "Об'єкт 2"
+    },
+    "object3": {
+     "display_name": "Об'єкт 3"
+    },
+    "object4": {
+     "display_name": "Об'єкт 4"
+    }
+   }
+  },
+  "start_moving_direction": {
+   "display_name": "Почати рух (напрямок)",
+   "description": "Почати рух у напрямку із заданою швидкістю",
+   "parameters": {
+    "directions": {
+     "display_name": "Напрямки",
+     "choice_labels": [
+      "вгору-ліворуч",
+      "вгору",
+      "вгору-праворуч",
+      "ліворуч",
+      "стоп",
+      "праворуч",
+      "вниз-ліворуч",
+      "вниз",
+      "вниз-праворуч"
+     ]
+    },
+    "direction_expr": {
+     "display_name": "Вираз напрямку"
+    },
+    "speed": {
+     "display_name": "Швидкість"
+    }
+   }
+  },
+  "execute_code": {
+   "display_name": "Виконати код",
+   "description": "Виконати вбудований блок коду Python",
+   "parameters": {
+    "code": {
+     "display_name": "Код"
+    }
+   }
+  },
+  "execute_script": {
+   "display_name": "Виконати скрипт",
+   "description": "Виконати один зі скриптів проєкту",
+   "parameters": {
+    "script": {
+     "display_name": "Скрипт"
+    },
+    "arg0": {
+     "display_name": "Аргумент 0"
+    },
+    "arg1": {
+     "display_name": "Аргумент 1"
+    },
+    "arg2": {
+     "display_name": "Аргумент 2"
+    },
+    "arg3": {
+     "display_name": "Аргумент 3"
+    },
+    "arg4": {
+     "display_name": "Аргумент 4"
+    }
+   }
+  },
+  "test_health": {
+   "display_name": "Перевірити здоров'я",
+   "description": "Умова: порівняти поточне здоров'я зі значенням",
+   "parameters": {
+    "operation": {
+     "display_name": "Операція",
+     "default_label": "дорівнює",
+     "choice_labels": [
+      "дорівнює",
+      "менше",
+      "більше",
+      "менше або дорівнює",
+      "більше або дорівнює",
+      "не дорівнює"
+     ]
+    },
+    "value": {
+     "display_name": "Значення"
+    }
+   }
+  },
+  "show_highscore": {
+   "display_name": "Показати таблицю рекордів",
+   "description": "Показати діалог таблиці рекордів",
+   "parameters": {
+    "background": {
+     "display_name": "Колір тла"
+    },
+    "new_color": {
+     "display_name": "Колір нового запису"
+    },
+    "other_color": {
+     "display_name": "Колір інших записів"
+    },
+    "allow_new_entry": {
+     "display_name": "Дозволити новий запис"
+    }
+   }
+  },
+  "if_object_exists": {
+   "display_name": "Якщо об'єкт існує",
+   "description": "Умова: істина, якщо існує хоча б один екземпляр об'єкта",
+   "parameters": {
+    "object": {
+     "display_name": "Об'єкт"
+    },
+    "not_flag": {
+     "display_name": "Інвертувати"
+    }
+   }
+  },
+  "restart_game": {
+   "display_name": "Перезапустити гру",
+   "description": "Перезапустити гру зі стартової кімнати"
+  },
+  "jump_to_start": {
+   "display_name": "Перейти до стартової позиції",
+   "description": "Повернути екземпляр на позицію створення"
+  },
+  "if_collision": {
+   "display_name": "Якщо зіткнення",
+   "description": "Умова: істина, якщо екземпляр зіткнувся б зі зміщенням (x, y)",
+   "parameters": {
+    "x": {
+     "display_name": "Зсув X"
+    },
+    "y": {
+     "display_name": "Зсув Y"
+    },
+    "object": {
+     "display_name": "Проти",
+     "default_label": "будь-який",
+     "choice_labels": [
+      "будь-який",
+      "твердий"
+     ]
+    },
+    "not_flag": {
+     "display_name": "Інвертувати"
+    }
+   }
+  },
+  "set_direction_speed": {
+   "display_name": "Задати напрямок і швидкість",
+   "description": "Задати напрямок (у градусах) і величину швидкості екземпляра",
+   "parameters": {
+    "direction": {
+     "display_name": "Напрямок"
+    },
+    "speed": {
+     "display_name": "Швидкість"
+    }
+   }
+  },
+  "create_moving_instance": {
+   "display_name": "Створити рухомий екземпляр",
+   "description": "Створити екземпляр і почати його рух у напрямку",
+   "parameters": {
+    "object": {
+     "display_name": "Об'єкт"
+    },
+    "speed": {
+     "display_name": "Швидкість"
+    },
+    "direction": {
+     "display_name": "Напрямок"
+    }
+   }
+  },
+  "draw_score": {
+   "display_name": "Намалювати рахунок",
+   "description": "Намалювати поточний рахунок на екрані",
+   "parameters": {
+    "caption": {
+     "display_name": "Заголовок"
+    },
+    "relative": {
+     "display_name": "Відносно"
+    }
+   }
+  },
+  "draw_text": {
+   "display_name": "Намалювати текст",
+   "description": "Намалювати текстовий рядок у позиції",
+   "parameters": {
+    "text": {
+     "display_name": "Текст"
+    },
+    "relative": {
+     "display_name": "Відносно"
+    },
+    "color": {
+     "display_name": "Колір"
+    }
+   }
+  },
+  "draw_lives": {
+   "display_name": "Намалювати життя",
+   "description": "Намалювати поточну кількість життів у вигляді повторюваних зображень спрайта",
+   "parameters": {
+    "sprite": {
+     "display_name": "Спрайт"
+    },
+    "scale": {
+     "display_name": "Масштаб"
+    },
+    "relative": {
+     "display_name": "Відносно"
+    }
+   }
+  },
+  "set_draw_font": {
+   "display_name": "Задати шрифт малювання",
+   "description": "Задати шрифт і вирівнювання для подальшого малювання тексту",
+   "parameters": {
+    "font": {
+     "display_name": "Шрифт"
+    },
+    "halign": {
+     "display_name": "Вирівнювання по горизонталі",
+     "default_label": "ліворуч",
+     "choice_labels": [
+      "ліворуч",
+      "по центру",
+      "праворуч"
+     ]
+    },
+    "valign": {
+     "display_name": "Вирівнювання по вертикалі",
+     "default_label": "згори",
+     "choice_labels": [
+      "згори",
+      "посередині",
+      "знизу"
+     ]
+    }
+   }
+  },
+  "test_alignment": {
+   "display_name": "Перевірити вирівнювання по сітці",
+   "description": "Умова: істина, якщо екземпляр вирівняно по сітці",
+   "parameters": {
+    "hsnap": {
+     "display_name": "Прив'язка по горизонталі"
+    },
+    "vsnap": {
+     "display_name": "Прив'язка по вертикалі"
+    }
+   }
+  },
+  "set_draw_color": {
+   "display_name": "Задати колір малювання",
+   "description": "Задати колір, що використовується подальшими діями draw_*",
+   "parameters": {
+    "color": {
+     "display_name": "Колір"
+    }
+   }
+  },
+  "fill_color": {
+   "display_name": "Заповнити екран кольором",
+   "description": "Заповнити всю область перегляду суцільним кольором",
+   "parameters": {
+    "color": {
+     "display_name": "Колір"
+    }
+   }
+  },
+  "jump_to_random": {
+   "display_name": "Перейти до випадкової позиції",
+   "description": "Телепортуватися у випадкову позицію (за бажанням із прив'язкою до сітки)",
+   "parameters": {
+    "snap_h": {
+     "display_name": "Прив'язка по горизонталі"
+    },
+    "snap_v": {
+     "display_name": "Прив'язка по вертикалі"
+    }
+   }
+  },
+  "draw_scaled_text": {
+   "display_name": "Намалювати масштабований текст",
+   "description": "Намалювати текст у довільному масштабі",
+   "parameters": {
+    "text": {
+     "display_name": "Текст"
+    },
+    "xscale": {
+     "display_name": "Масштаб X"
+    },
+    "yscale": {
+     "display_name": "Масштаб Y"
+    }
+   }
+  },
+  "draw_rectangle": {
+   "display_name": "Намалювати прямокутник",
+   "description": "Намалювати заповнений або контурний прямокутник",
+   "parameters": {
+    "filled": {
+     "display_name": "Заливка"
+    }
+   }
+  },
+  "draw_circle": {
+   "display_name": "Намалювати коло",
+   "description": "Намалювати заповнене або контурне коло",
+   "parameters": {
+    "radius": {
+     "display_name": "Радіус"
+    },
+    "filled": {
+     "display_name": "Заливка"
+    }
+   }
+  },
+  "draw_line": {
+   "display_name": "Намалювати лінію",
+   "description": "Намалювати лінію між двома точками"
+  },
+  "draw_ellipse": {
+   "display_name": "Намалювати еліпс",
+   "description": "Намалювати заповнений або контурний еліпс у межах рамки",
+   "parameters": {
+    "filled": {
+     "display_name": "Заливка"
+    }
+   }
+  },
+  "draw_arrow": {
+   "display_name": "Намалювати стрілку",
+   "description": "Намалювати стрілку від однієї точки до іншої",
+   "parameters": {
+    "tip_size": {
+     "display_name": "Розмір вістря"
+    }
+   }
+  },
+  "draw_sprite": {
+   "display_name": "Намалювати спрайт",
+   "description": "Намалювати кадр спрайта в позиції",
+   "parameters": {
+    "sprite": {
+     "display_name": "Спрайт"
+    },
+    "subimage": {
+     "display_name": "Кадр"
+    }
+   }
+  },
+  "draw_background": {
+   "display_name": "Намалювати тло",
+   "description": "Намалювати зображення тла, за бажанням замостивши екран",
+   "parameters": {
+    "background": {
+     "display_name": "Фон"
+    },
+    "tiled": {
+     "display_name": "Плиткою"
+    }
+   }
+  },
+  "draw_variable": {
+   "display_name": "Намалювати змінну",
+   "description": "Намалювати значення змінної на екрані",
+   "parameters": {
+    "variable": {
+     "display_name": "Змінна"
+    }
+   }
+  },
+  "draw_health_bar": {
+   "display_name": "Намалювати смугу здоров'я",
+   "description": "Намалювати поточне здоров'я у вигляді двоколірної смуги",
+   "parameters": {
+    "back_color": {
+     "display_name": "Колір фону смуги"
+    },
+    "bar_color": {
+     "display_name": "Колір смуги"
+    }
+   }
+  },
+  "set_alpha": {
+   "display_name": "Задати прозорість",
+   "description": "Задати прозорість малювання для подальших малювань",
+   "parameters": {
+    "alpha": {
+     "display_name": "Прозорість"
+    }
+   }
+  },
+  "set_color": {
+   "display_name": "Задати колір",
+   "description": "Задати колір і прозорість малювання для подальших малювань",
+   "parameters": {
+    "color": {
+     "display_name": "Колір"
+    },
+    "alpha": {
+     "display_name": "Прозорість"
+    }
+   }
+  },
+  "set_image_index": {
+   "display_name": "Задати індекс зображення",
+   "description": "Задати поточний кадр анімації спрайта екземпляра",
+   "parameters": {
+    "frame": {
+     "display_name": "Кадр"
+    }
+   }
+  },
+  "set_image_speed": {
+   "display_name": "Задати швидкість зображення",
+   "description": "Задати швидкість відтворення анімації спрайта екземпляра",
+   "parameters": {
+    "speed": {
+     "display_name": "Швидкість"
+    }
+   }
+  },
+  "start_animation": {
+   "display_name": "Запустити анімацію",
+   "description": "Відновити анімацію спрайта екземпляра (image_speed = 1)"
+  },
+  "stop_animation": {
+   "display_name": "Зупинити анімацію",
+   "description": "Призупинити анімацію спрайта екземпляра (image_speed = 0)"
+  },
+  "test_score": {
+   "display_name": "Перевірити рахунок",
+   "description": "Умова: порівняти рахунок зі значенням",
+   "parameters": {
+    "value": {
+     "display_name": "Значення"
+    },
+    "operation": {
+     "display_name": "Порівняння",
+     "default_label": "дорівнює",
+     "choice_labels": [
+      "дорівнює",
+      "менше",
+      "більше",
+      "менше або дорівнює",
+      "більше або дорівнює",
+      "не дорівнює"
+     ]
+    }
+   }
+  },
+  "test_lives": {
+   "display_name": "Перевірити життя",
+   "description": "Умова: порівняти кількість життів зі значенням",
+   "parameters": {
+    "value": {
+     "display_name": "Значення"
+    },
+    "operation": {
+     "display_name": "Порівняння",
+     "default_label": "дорівнює",
+     "choice_labels": [
+      "дорівнює",
+      "менше",
+      "більше",
+      "менше або дорівнює",
+      "більше або дорівнює",
+      "не дорівнює"
+     ]
+    }
+   }
+  },
+  "test_chance": {
+   "display_name": "Перевірити шанс",
+   "description": "Умова: істина з імовірністю 1 із «sides»",
+   "parameters": {
+    "sides": {
+     "display_name": "Сторони"
+    }
+   }
+  },
+  "test_question": {
+   "display_name": "Поставити запитання",
+   "description": "Умова: показати діалог так/ні; істина, якщо користувач відповідає «так»",
+   "parameters": {
+    "question": {
+     "display_name": "Питання"
+    }
+   }
+  },
+  "test_instance_count": {
+   "display_name": "Перевірити кількість екземплярів",
+   "description": "Умова: порівняти кількість екземплярів об'єкта",
+   "parameters": {
+    "object": {
+     "display_name": "Об'єкт"
+    },
+    "number": {
+     "display_name": "Число"
+    },
+    "operation": {
+     "display_name": "Порівняння",
+     "default_label": "дорівнює",
+     "choice_labels": [
+      "дорівнює",
+      "менше",
+      "більше",
+      "менше або дорівнює",
+      "більше або дорівнює",
+      "не дорівнює"
+     ]
+    }
+   }
+  },
+  "check_sound": {
+   "display_name": "Перевірити відтворення звуку",
+   "description": "Умова: істина, якщо вказаний звук зараз відтворюється",
+   "parameters": {
+    "sound": {
+     "display_name": "Звук"
+    },
+    "not_flag": {
+     "display_name": "Інвертувати"
+    }
+   }
+  },
+  "check_room": {
+   "display_name": "Перевірити кімнату",
+   "description": "Умова: істина, якщо поточна кімната збігається",
+   "parameters": {
+    "room": {
+     "display_name": "Кімната"
+    },
+    "not_flag": {
+     "display_name": "Інвертувати"
+    }
+   }
+  },
+  "stop_sound": {
+   "display_name": "Зупинити звук",
+   "description": "Зупинити відтворюваний звук",
+   "parameters": {
+    "sound": {
+     "display_name": "Звук"
+    }
+   }
+  },
+  "move_towards_point": {
+   "display_name": "Рух до точки",
+   "description": "Рухатися до точки із заданою швидкістю",
+   "parameters": {
+    "speed": {
+     "display_name": "Швидкість"
+    }
+   }
+  },
+  "open_webpage": {
+   "display_name": "Відкрити вебсторінку",
+   "description": "Відкрити URL у браузері за замовчуванням"
+  },
+  "show_video": {
+   "display_name": "Показати відео",
+   "description": "Відтворює відеофайл у стандартному відеопрогравачі системи: він відкривається в окремому вікні, а не малюється всередині самої гри",
+   "parameters": {
+    "filename": {
+     "display_name": "Відеофайл"
+    },
+    "fullscreen": {
+     "display_name": "Повний екран"
+    }
+   }
+  },
+  "show_info": {
+   "display_name": "Показати інформацію про гру",
+   "description": "Показати екран інформації про гру"
+  },
+  "splash_show_text": {
+   "display_name": "Заставка: показати текст",
+   "description": "Показує повідомлення і призупиняє гру, доки гравець його не закриє",
+   "parameters": {
+    "text": {
+     "display_name": "Текст"
+    }
+   }
+  },
+  "splash_show_image": {
+   "display_name": "Заставка: показати зображення",
+   "description": "Показує спрайт на весь екран і призупиняє гру, доки гравець його не закриє",
+   "parameters": {
+    "image": {
+     "display_name": "Спрайт"
+    }
+   }
+  },
+  "save_game": {
+   "display_name": "Зберегти гру",
+   "description": "Зберігає у файл поточну кімнату, очки, життя, здоров'я, глобальні змінні та стан екземплярів",
+   "parameters": {
+    "filename": {
+     "display_name": "Ім'я файлу"
+    }
+   }
+  },
+  "load_game": {
+   "display_name": "Завантажити гру",
+   "description": "Відновлює кімнату, очки, життя, здоров'я, глобальні змінні та стан екземплярів із файлу збереження",
+   "parameters": {
+    "filename": {
+     "display_name": "Ім'я файлу"
+    }
+   }
+  },
+  "set_room_caption": {
+   "display_name": "Задати заголовок кімнати",
+   "description": "Задати заголовок вікна гри",
+   "parameters": {
+    "caption": {
+     "display_name": "Заголовок"
+    }
+   }
+  },
+  "clear_highscore": {
+   "display_name": "Очистити таблицю рекордів",
+   "description": "Очистити всі записи таблиці рекордів"
+  },
+  "create_particle_system": {
+   "display_name": "Створити систему часток",
+   "description": "Створює систему часток, прив'язану до цього екземпляра (замінює наявну)",
+   "parameters": {
+    "depth": {
+     "display_name": "Глибина"
+    }
+   }
+  },
+  "destroy_particle_system": {
+   "display_name": "Видалити систему часток",
+   "description": "Вилучає систему часток цього екземпляра разом з усіма частками та випромінювачами"
+  },
+  "clear_particles": {
+   "display_name": "Очистити частки",
+   "description": "Вилучає всі активні частки, але зберігає типи часток і випромінювачі"
+  },
+  "create_particle_type": {
+   "display_name": "Створити тип часток",
+   "description": "Визначає новий вигляд або поведінку часток (повернений ідентифікатор типу запам'ятовується для наступної дії, що використовує тип часток)",
+   "parameters": {
+    "sprite": {
+     "display_name": "Спрайт"
+    },
+    "size_min": {
+     "display_name": "Мін. розмір"
+    },
+    "size_max": {
+     "display_name": "Макс. розмір"
+    },
+    "size_increase": {
+     "display_name": "Зміна розміру/крок"
+    },
+    "color": {
+     "display_name": "Колір"
+    },
+    "alpha": {
+     "display_name": "Прозорість"
+    },
+    "speed_min": {
+     "display_name": "Мін. швидкість"
+    },
+    "speed_max": {
+     "display_name": "Макс. швидкість"
+    },
+    "direction_min": {
+     "display_name": "Мін. напрямок"
+    },
+    "direction_max": {
+     "display_name": "Макс. напрямок"
+    },
+    "life_min": {
+     "display_name": "Мін. час життя (кроки)"
+    },
+    "life_max": {
+     "display_name": "Макс. час життя (кроки)"
+    }
+   }
+  },
+  "create_emitter": {
+   "display_name": "Створити випромінювач",
+   "description": "Створює область-випромінювач часток (повернений ідентифікатор запам'ятовується для наступної дії, що використовує випромінювач)",
+   "parameters": {
+    "width": {
+     "display_name": "Ширина"
+    },
+    "height": {
+     "display_name": "Висота"
+    },
+    "shape": {
+     "display_name": "Форма",
+     "default_label": "прямокутник",
+     "choice_labels": [
+      "прямокутник",
+      "еліпс",
+      "ромб",
+      "лінія"
+     ]
+    }
+   }
+  },
+  "destroy_emitter": {
+   "display_name": "Видалити випромінювач",
+   "description": "Вилучає останній створений випромінювач"
+  },
+  "burst_particles": {
+   "display_name": "Випустити частки",
+   "description": "Випускає одиничний залп часток з останнього створеного випромінювача",
+   "parameters": {
+    "particle_type": {
+     "display_name": "Тип часток"
+    },
+    "number": {
+     "display_name": "Число"
+    }
+   }
+  },
+  "stream_particles": {
+   "display_name": "Випускати частки потоком",
+   "description": "Безперервно випускає частки на кожному кроці з останнього створеного випромінювача (0 — зупинити)",
+   "parameters": {
+    "particle_type": {
+     "display_name": "Тип часток"
+    },
+    "number": {
+     "display_name": "Кількість/крок"
+    }
+   }
+  },
+  "set_timeline": {
+   "display_name": "Задати часову шкалу",
+   "description": "Задає позначку часової шкали цього екземпляра і скидає його позицію до 0 (лише облік — див. примітку до категорії)",
+   "parameters": {
+    "timeline": {
+     "display_name": "Часова шкала"
+    }
+   }
+  },
+  "set_timeline_position": {
+   "display_name": "Задати позицію на шкалі",
+   "description": "Задає (або зсуває) позицію цього екземпляра на часовій шкалі",
+   "parameters": {
+    "position": {
+     "display_name": "Позиція"
+    },
+    "relative": {
+     "display_name": "Відносно"
+    }
+   }
+  },
+  "set_timeline_speed": {
+   "display_name": "Задати швидкість шкали",
+   "description": "Задає множник швидкості відтворення часової шкали",
+   "parameters": {
+    "speed": {
+     "display_name": "Швидкість"
+    }
+   }
+  },
+  "start_timeline": {
+   "display_name": "Запустити шкалу",
+   "description": "Запускає або продовжує відтворення часової шкали з поточної позиції"
+  },
+  "pause_timeline": {
+   "display_name": "Призупинити шкалу",
+   "description": "Призупиняє відтворення часової шкали на поточній позиції"
+  },
+  "stop_timeline": {
+   "display_name": "Зупинити шкалу",
+   "description": "Зупиняє відтворення часової шкали і скидає позицію до 0"
+  },
+  "play_sound": {
+   "display_name": "Відтворити звук",
+   "description": "Відтворити звуковий ефект один раз",
+   "parameters": {
+    "sound": {
+     "display_name": "Звук"
+    },
+    "volume": {
+     "display_name": "Гучність"
+    }
+   }
+  },
+  "play_music": {
+   "display_name": "Відтворити музику",
+   "description": "Відтворити фонову музику (циклічно)",
+   "parameters": {
+    "music": {
+     "display_name": "Музика"
+    },
+    "loop": {
+     "display_name": "Повторювати"
+    },
+    "volume": {
+     "display_name": "Гучність"
+    }
+   }
+  },
+  "stop_music": {
+   "display_name": "Зупинити музику",
+   "description": "Зупинити фонову музику"
+  },
+  "set_volume": {
+   "display_name": "Задати гучність",
+   "description": "Задати загальну гучність звуку/музики",
+   "parameters": {
+    "volume": {
+     "display_name": "Гучність"
+    }
+   }
+  }
+ },
+ "names": {
+  "actions": {
+   "move_grid": {
+    "label": "Рух по сітці",
+    "description": "Переміститися на одну клітинку сітки у вказаному напрямку",
+    "parameters": {
+     "direction": {
+      "label": "Напрямок",
+      "description": "Напрямок руху",
+      "choices": [
+       "ліворуч",
+       "праворуч",
+       "вгору",
+       "вниз"
+      ]
+     },
+     "grid_size": {
+      "label": "Розмір сітки",
+      "description": "Розмір клітинки сітки в пікселях"
+     }
+    }
+   },
+   "set_hspeed": {
+    "label": "Задати горизонтальну швидкість",
+    "description": "Задати горизонтальну швидкість руху",
+    "parameters": {
+     "speed": {
+      "label": "Горизонтальна швидкість",
+      "description": "Швидкість у пікселях за кадр"
+     }
+    }
+   },
+   "set_vspeed": {
+    "label": "Задати вертикальну швидкість",
+    "description": "Задати вертикальну швидкість руху",
+    "parameters": {
+     "speed": {
+      "label": "Вертикальна швидкість",
+      "description": "Швидкість у пікселях за кадр"
+     }
+    }
+   },
+   "stop_movement": {
+    "label": "Зупинити рух",
+    "description": "Обнулити обидві швидкості"
+   },
+   "snap_to_grid": {
+    "label": "Прив'язати до сітки",
+    "description": "Вирівняти позицію екземпляра по сітці",
+    "parameters": {
+     "grid_size": {
+      "label": "Розмір сітки",
+      "description": "Розмір клітинки сітки в пікселях"
+     }
+    }
+   },
+   "if_on_grid": {
+    "label": "Якщо на сітці",
+    "description": "Перевірити, чи вирівняно об'єкт по сітці",
+    "parameters": {
+     "grid_size": {
+      "label": "Розмір сітки",
+      "description": "Розмір клітинки сітки в пікселях"
+     },
+     "then_actions": {
+      "label": "Дії «тоді»",
+      "description": "Дії, якщо на сітці"
+     },
+     "else_actions": {
+      "label": "Дії «інакше»",
+      "description": "Дії, якщо не на сітці"
+     }
+    }
+   },
+   "stop_if_no_keys": {
+    "label": "Зупинити, якщо немає натиснутих клавіш",
+    "description": "Зупинити рух по сітці, коли не натиснуто жодної клавіші руху (ідеально для плавної прив'язки до сітки)",
+    "parameters": {
+     "grid_size": {
+      "label": "Розмір сітки",
+      "description": "Розмір клітинки сітки в пікселях"
+     }
+    }
+   },
+   "if_condition": {
+    "label": "Якщо умова",
+    "description": "Умовна перевірка з діями тоді/інакше"
+   },
+   "if_collision_at": {
+    "label": "Якщо зіткнення в",
+    "description": "Перевірити зіткнення в позиції",
+    "parameters": {
+     "x": {
+      "label": "Позиція X",
+      "description": "Вираз позиції X"
+     },
+     "y": {
+      "label": "Позиція Y",
+      "description": "Вираз позиції Y"
+     },
+     "object_type": {
+      "label": "Тип об'єкта",
+      "description": "Тип об'єкта для перевірки",
+      "choices": [
+       "будь-який",
+       "твердий"
+      ]
+     },
+     "then_actions": {
+      "label": "Дії «тоді»",
+      "description": "Дії, якщо знайдено зіткнення"
+     },
+     "else_actions": {
+      "label": "Дії «інакше»",
+      "description": "Дії, якщо зіткнення немає"
+     }
+    }
+   },
+   "if_can_push": {
+    "label": "Якщо можна штовхнути",
+    "description": "Перевірити, чи можна штовхнути ящик/об'єкт у поточному напрямку (у стилі Sokoban)",
+    "parameters": {
+     "direction": {
+      "label": "Напрямок",
+      "description": "Напрямок для перевірки штовхання",
+      "choices": [
+       "вперед"
+      ]
+     },
+     "object_type": {
+      "label": "Тип об'єкта",
+      "description": "Тип об'єкта, який штовхають"
+     },
+     "then_action": {
+      "label": "Дія «тоді»",
+      "description": "Дія, якщо штовхання можливе",
+      "choices": [
+       "push_and_move",
+       "немає"
+      ]
+     },
+     "else_action": {
+      "label": "Дія «інакше»",
+      "description": "Дія, якщо штовхання заблоковане",
+      "choices": [
+       "stop_movement",
+       "немає"
+      ]
+     }
+    }
+   },
+   "set_variable": {
+    "label": "Задати змінну",
+    "description": "Задати змінну екземпляра або глобальну",
+    "parameters": {
+     "variable": {
+      "label": "Змінна",
+      "description": "Назва змінної"
+     },
+     "value": {
+      "label": "Значення",
+      "description": "Значення (число, рядок або вираз)"
+     },
+     "scope": {
+      "label": "Область",
+      "description": "Область видимості змінної",
+      "choices": [
+       "сам",
+       "інший",
+       "глобальна"
+      ]
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Додати до поточного значення замість заміни"
+     }
+    }
+   },
+   "test_variable": {
+    "label": "Перевірити змінну",
+    "description": "Перевірити значення змінної екземпляра або глобальної",
+    "parameters": {
+     "variable": {
+      "label": "Змінна",
+      "description": "Назва змінної"
+     },
+     "value": {
+      "label": "Значення",
+      "description": "Значення для порівняння"
+     },
+     "scope": {
+      "label": "Область",
+      "description": "Область видимості змінної",
+      "choices": [
+       "сам",
+       "інший",
+       "глобальна"
+      ]
+     },
+     "operation": {
+      "label": "Операція",
+      "description": "Оператор порівняння",
+      "choices": [
+       "дорівнює",
+       "менше",
+       "більше",
+       "менше або дорівнює",
+       "більше або дорівнює",
+       "не дорівнює"
+      ]
+     }
+    }
+   },
+   "show_message": {
+    "label": "Показати повідомлення",
+    "description": "Показати повідомлення",
+    "parameters": {
+     "message": {
+      "label": "Повідомлення",
+      "description": "Текст повідомлення"
+     }
+    }
+   },
+   "restart_room": {
+    "label": "Перезапустити кімнату",
+    "description": "Перезапустити поточну кімнату"
+   },
+   "next_room": {
+    "label": "Наступна кімната",
+    "description": "Перейти до наступної кімнати"
+   },
+   "enable_views": {
+    "label": "Увімкнути вигляди",
+    "description": "Увімкнути або вимкнути систему камери/вигляду кімнати (дозволяє рівню прокручуватися, коли він більший за вікно)",
+    "parameters": {
+     "enable": {
+      "label": "Увімкнути",
+      "description": "Увімк. = вигляди камери; вимк. = малювати всю кімнату одразу"
+     }
+    }
+   },
+   "set_view": {
+    "label": "Налаштувати вигляд",
+    "description": "Налаштувати вигляд камери: яку частину кімнати він показує, де малюється на екрані, і об'єкт для стеження",
+    "parameters": {
+     "view": {
+      "label": "Вигляд (0-7)",
+      "description": "Який із 8 виглядів налаштувати"
+     },
+     "visible": {
+      "label": "Видимий",
+      "description": "Малювати цей вигляд"
+     },
+     "view_x": {
+      "label": "Вигляд X (кімната)",
+      "description": "Лівий край показаної області кімнати"
+     },
+     "view_y": {
+      "label": "Вигляд Y (кімната)",
+      "description": "Верхній край показаної області кімнати"
+     },
+     "view_w": {
+      "label": "Ширина вигляду",
+      "description": "Ширина показаної області кімнати"
+     },
+     "view_h": {
+      "label": "Висота вигляду",
+      "description": "Висота показаної області кімнати"
+     },
+     "port_x": {
+      "label": "Порт X (екран)",
+      "description": "Лівий край на екрані"
+     },
+     "port_y": {
+      "label": "Порт Y (екран)",
+      "description": "Верхній край на екрані"
+     },
+     "port_w": {
+      "label": "Ширина порту",
+      "description": "Ширина, намальована на екрані"
+     },
+     "port_h": {
+      "label": "Висота порту",
+      "description": "Висота, намальована на екрані"
+     },
+     "follow": {
+      "label": "Стежити за об'єктом",
+      "description": "Об'єкт, за яким стежить камера (порожньо = фіксований вигляд)"
+     },
+     "hborder": {
+      "label": "Межа по горизонталі",
+      "description": "Горизонтальна межа перед прокручуванням камери"
+     },
+     "vborder": {
+      "label": "Межа по вертикалі",
+      "description": "Вертикальна межа перед прокручуванням камери"
+     },
+     "hspeed": {
+      "label": "Макс. прокрутка по горизонталі",
+      "description": "Макс. горизонтальна швидкість прокручування (-1 = миттєво)"
+     },
+     "vspeed": {
+      "label": "Макс. прокрутка по вертикалі",
+      "description": "Макс. вертикальна швидкість прокручування (-1 = миттєво)"
+     }
+    }
+   },
+   "previous_room": {
+    "label": "Попередня кімната",
+    "description": "Перейти до попередньої кімнати"
+   },
+   "if_next_room_exists": {
+    "label": "Якщо існує наступна кімната",
+    "description": "Перевірити, чи є наступна кімната після поточної",
+    "parameters": {
+     "then_actions": {
+      "label": "Дії «тоді»",
+      "description": "Дії, якщо існує наступна кімната"
+     },
+     "else_actions": {
+      "label": "Дії «інакше»",
+      "description": "Дії, якщо наступної кімнати не існує"
+     }
+    }
+   },
+   "if_previous_room_exists": {
+    "label": "Якщо існує попередня кімната",
+    "description": "Перевірити, чи є попередня кімната перед поточною",
+    "parameters": {
+     "then_actions": {
+      "label": "Дії «тоді»",
+      "description": "Дії, якщо існує попередня кімната"
+     },
+     "else_actions": {
+      "label": "Дії «інакше»",
+      "description": "Дії, якщо попередньої кімнати не існує"
+     }
+    }
+   },
+   "move_free": {
+    "label": "Вільний рух",
+    "description": "Рух у точному напрямку (0-360 градусів)",
+    "parameters": {
+     "direction": {
+      "label": "Напрямок",
+      "description": "Напрямок у градусах (0=праворуч, 90=вгору, проти годинникової стрілки)"
+     },
+     "speed": {
+      "label": "Швидкість",
+      "description": "Швидкість руху"
+     }
+    }
+   },
+   "set_gravity": {
+    "label": "Задати гравітацію",
+    "description": "Задати напрямок і силу гравітації",
+    "parameters": {
+     "direction": {
+      "label": "Напрямок",
+      "description": "Напрямок гравітації в градусах (270=вниз)"
+     },
+     "gravity": {
+      "label": "Гравітація",
+      "description": "Сила гравітації (додається щокроку)"
+     }
+    }
+   },
+   "set_friction": {
+    "label": "Задати тертя",
+    "description": "Задати тертя (уповільнення)",
+    "parameters": {
+     "friction": {
+      "label": "Тертя",
+      "description": "Величина тертя (віднімається від швидкості щокроку)"
+     }
+    }
+   },
+   "reverse_horizontal": {
+    "label": "Обернути горизонтально",
+    "description": "Обернути напрямок горизонтального руху"
+   },
+   "reverse_vertical": {
+    "label": "Обернути вертикально",
+    "description": "Обернути напрямок вертикального руху"
+   },
+   "bounce": {
+    "label": "Відскок",
+    "description": "Відскакувати від суцільних об'єктів"
+   },
+   "move_to_contact": {
+    "label": "Рух до контакту",
+    "description": "Рухатися в напрямку, доки не торкнеться об'єкта (або максимальної відстані)",
+    "parameters": {
+     "direction": {
+      "label": "Напрямок",
+      "description": "Напрямок у градусах (0=праворуч, 90=вгору, 180=ліворуч, 270=вниз) або вираз. За замовчуванням «direction» = поточний напрямок екземпляра (прив'язка до зіткнення)."
+     },
+     "max_distance": {
+      "label": "Макс. відстань",
+      "description": "Максимальна відстань руху, у пікселях"
+     },
+     "object": {
+      "label": "Проти",
+      "description": "Зупинитися при контакті з: «all» усіма екземплярами, «solid» лише суцільними об'єктами або конкретною назвою об'єкта.",
+      "choices": [
+       "усі",
+       "твердий"
+      ]
+     }
+    }
+   },
+   "wrap_around_room": {
+    "label": "Обгортання навколо кімнати",
+    "description": "З'явитися з протилежного боку кімнати"
+   },
+   "set_speed": {
+    "label": "Задати швидкість",
+    "description": "Задати швидкість руху (величину)",
+    "parameters": {
+     "speed": {
+      "label": "Швидкість",
+      "description": "Швидкість руху"
+     }
+    }
+   },
+   "set_direction": {
+    "label": "Задати напрямок",
+    "description": "Задати напрямок руху",
+    "parameters": {
+     "direction": {
+      "label": "Напрямок",
+      "description": "Напрямок у градусах (0=праворуч, 90=вгору)"
+     }
+    }
+   },
+   "test_expression": {
+    "label": "Перевірити вираз",
+    "description": "Перевірити, чи вираз істинний",
+    "parameters": {
+     "expression": {
+      "label": "Вираз",
+      "description": "Вираз для обчислення (істина, якщо >= 0.5)"
+     },
+     "then_actions": {
+      "label": "Дії «тоді»",
+      "description": "Дії, якщо істина"
+     },
+     "else_actions": {
+      "label": "Дії «інакше»",
+      "description": "Дії, якщо хиба"
+     }
+    }
+   },
+   "check_empty": {
+    "label": "Перевірити на порожнечу",
+    "description": "Істина, коли (x, y) вільне від зіткнень. Використовуйте зі start_block/end_block, щоб керувати наступною(-ими) дією(-ями), у стилі GM.",
+    "parameters": {
+     "x": {
+      "description": "Позиція X для перевірки (вираз дозволено, напр. self.x + 32)"
+     },
+     "y": {
+      "description": "Позиція Y для перевірки (вираз дозволено, напр. self.y + 32)"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Трактувати X/Y як зміщення від позиції цього екземпляра замість абсолютних координат"
+     },
+     "objects": {
+      "label": "Об'єкти",
+      "description": "Які екземпляри вважаються такими, що займають позицію",
+      "choices": [
+       "твердий",
+       "усі"
+      ]
+     }
+    }
+   },
+   "start_block": {
+    "label": "Початок блоку",
+    "description": "Почати блок дій (для групування)"
+   },
+   "end_block": {
+    "label": "Кінець блоку",
+    "description": "Завершити блок дій"
+   },
+   "else_action": {
+    "label": "Інакше",
+    "description": "Позначає гілку «інакше» умови"
+   },
+   "repeat": {
+    "label": "Повторити",
+    "description": "Повторити наступну дію/блок N разів",
+    "parameters": {
+     "times": {
+      "label": "Разів",
+      "description": "Кількість повторень"
+     },
+     "actions": {
+      "label": "Дії",
+      "description": "Дії для повторення"
+     }
+    }
+   },
+   "exit_event": {
+    "label": "Вийти з події",
+    "description": "Припинити виконання решти дій у цій події"
+   },
+   "set_alarm": {
+    "label": "Встановити будильник",
+    "description": "Встановити будильник",
+    "parameters": {
+     "alarm_number": {
+      "label": "Номер будильника",
+      "description": "Який будильник (0-11)"
+     },
+     "steps": {
+      "label": "Кроки",
+      "description": "Кількість кроків до спрацювання будильника (30 = 0,5 с при 60 FPS)"
+     }
+    }
+   },
+   "sleep": {
+    "label": "Пауза",
+    "description": "Призупинити гру на певну кількість мілісекунд, потім продовжити. Звуки продовжують відтворюватися під час паузи (наприклад, щоб звук завершився перед зміною кімнати). Примітка: рендеринг та введення заморожені під час паузи, тому тримайте тривалість короткою.",
+    "parameters": {
+     "milliseconds": {
+      "label": "Мілісекунди",
+      "description": "Тривалість паузи в мілісекундах (1000 = 1 секунда)"
+     }
+    }
+   },
+   "set_score": {
+    "label": "Задати рахунок",
+    "description": "Задати рахунок або додати до нього за допомогою «Відносно»",
+    "parameters": {
+     "value": {
+      "label": "Значення рахунку",
+      "description": "Значення рахунку для встановлення"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Додати до поточного рахунку замість заміни"
+     }
+    }
+   },
+   "set_lives": {
+    "label": "Задати життя",
+    "description": "Задати життя або додати до них за допомогою «Відносно»",
+    "parameters": {
+     "value": {
+      "label": "Життя",
+      "description": "Кількість життів"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Додати до поточних життів замість заміни"
+     }
+    }
+   },
+   "set_health": {
+    "label": "Задати здоров'я",
+    "description": "Задати здоров'я або додати до нього за допомогою «Відносно»",
+    "parameters": {
+     "value": {
+      "label": "Здоров'я",
+      "description": "Значення здоров'я (0-100)"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Додати до поточного здоров'я замість заміни"
+     }
+    }
+   },
+   "set_window_caption": {
+    "label": "Задати заголовок вікна",
+    "description": "Налаштувати відображення рахунку/життів/здоров'я в заголовку вікна",
+    "parameters": {
+     "show_score": {
+      "label": "Показувати рахунок",
+      "description": "Додати поточний рахунок до заголовка вікна"
+     },
+     "show_lives": {
+      "label": "Показувати життя",
+      "description": "Додати поточну кількість життів до заголовка вікна"
+     },
+     "show_health": {
+      "label": "Показувати здоров'я",
+      "description": "Додати поточне значення здоров'я до заголовка вікна"
+     },
+     "caption": {
+      "label": "Префікс заголовка",
+      "description": "Необов'язковий префікс заголовка, що показується перед лічильниками"
+     }
+    }
+   },
+   "destroy_instance": {
+    "label": "Знищити екземпляр",
+    "description": "Знищити екземпляр"
+   },
+   "destroy_at_position": {
+    "label": "Знищити в позиції",
+    "description": "Знищити екземпляри в радіусі від (x, y)",
+    "parameters": {
+     "object": {
+      "label": "Об'єкт",
+      "description": "Який тип об'єкта знищити. «all» знищує кожен екземпляр у радіусі; «solid» лише суцільні (напр. стіни); «non-solid» усе, крім суцільних.",
+      "choices": [
+       "усі",
+       "твердий",
+       "нетвердий"
+      ]
+     },
+     "x": {
+      "description": "Позиція X (вираз дозволено, напр. self.x)"
+     },
+     "y": {
+      "description": "Позиція Y (вираз дозволено, напр. self.y)"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Трактувати X/Y як зміщення від позиції цього екземпляра замість абсолютних координат"
+     },
+     "radius": {
+      "label": "Радіус",
+      "description": "Радіус у пікселях навколо (x, y). За замовчуванням 32 = ~одна клітинка сітки."
+     }
+    }
+   },
+   "create_instance": {
+    "label": "Створити екземпляр",
+    "description": "Створити новий екземпляр",
+    "parameters": {
+     "object": {
+      "label": "Об'єкт",
+      "description": "Об'єкт для створення"
+     },
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Позиція відносно поточного екземпляра"
+     }
+    }
+   },
+   "change_instance": {
+    "label": "Змінити екземпляр",
+    "description": "Перетворити на інший тип об'єкта",
+    "parameters": {
+     "object": {
+      "label": "Перетворити на",
+      "description": "Новий тип об'єкта"
+     },
+     "perform_events": {
+      "label": "Виконувати події",
+      "description": "Виконати події знищення/створення"
+     }
+    }
+   },
+   "set_sprite": {
+    "label": "Задати спрайт",
+    "description": "Змінити спрайт та/або кадр/швидкість анімації екземпляра",
+    "parameters": {
+     "sprite": {
+      "label": "Спрайт",
+      "description": "Спрайт для використання (або «<self>», щоб зберегти поточний)"
+     },
+     "subimage": {
+      "label": "Кадр",
+      "description": "Індекс кадру для встановлення; -1 залишає без змін"
+     },
+     "speed": {
+      "label": "Швидкість",
+      "description": "Швидкість анімації; -1 залишає без змін"
+     }
+    }
+   },
+   "jump_to_position": {
+    "label": "Перейти до позиції",
+    "description": "Миттєво перемістити в позицію",
+    "parameters": {
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Додати до поточної позиції замість встановлення абсолютної"
+     }
+    }
+   },
+   "game_end": {
+    "label": "Завершити гру",
+    "description": "Завершити гру"
+   },
+   "comment": {
+    "label": "Коментар",
+    "description": "Коментар у списку дій (без впливу під час виконання)",
+    "parameters": {
+     "text": {
+      "label": "Коментар",
+      "description": "Довільний текст коментаря"
+     }
+    }
+   },
+   "goto_room": {
+    "label": "Перейти до кімнати",
+    "description": "Перемкнутися на конкретну кімнату",
+    "parameters": {
+     "room": {
+      "label": "Кімната",
+      "description": "Назва цільової кімнати"
+     },
+     "transition": {
+      "label": "Перехід",
+      "description": "Ефект переходу (наразі приймається, але не відображається)",
+      "choices": [
+       "немає"
+      ]
+     }
+    }
+   },
+   "set_room_speed": {
+    "label": "Задати швидкість кімнати",
+    "description": "Змінити частоту кадрів гри (кадрів за секунду)",
+    "parameters": {
+     "speed": {
+      "label": "Швидкість (FPS)",
+      "description": "Цільова частота кадрів за секунду (1-240)"
+     }
+    }
+   },
+   "set_room_persistent": {
+    "label": "Задати постійність кімнати",
+    "description": "Чи зберігає поточна кімната свій активний стан (позиції екземплярів, знищені екземпляри тощо), коли гравець залишає її й пізніше повертається, замість того щоб перебудовувати її заново з початкового макета щоразу",
+    "parameters": {
+     "persistent": {
+      "label": "Постійний",
+      "description": "Зберігати стан цієї кімнати при повторному відвідуванні"
+     }
+    }
+   },
+   "set_background_color": {
+    "label": "Задати колір фону",
+    "description": "Змінити колір фону поточної кімнати",
+    "parameters": {
+     "color": {
+      "label": "Колір",
+      "description": "Колір фону"
+     },
+     "show_color": {
+      "label": "Показувати колір",
+      "description": "Чи видимий колір фону (вимкнено заповнює чорним натомість)"
+     }
+    }
+   },
+   "set_background": {
+    "label": "Задати фон",
+    "description": "Задати фонове зображення поточної кімнати з параметрами повтору та прокрутки",
+    "parameters": {
+     "background": {
+      "label": "Фон",
+      "description": "Назва ресурсу фону або спрайту"
+     },
+     "visible": {
+      "label": "Видимий",
+      "description": "Показувати фон"
+     },
+     "foreground": {
+      "label": "Передній план",
+      "description": "Малювати перед екземплярами замість позаду них"
+     },
+     "tiled_h": {
+      "label": "Повторювати по горизонталі",
+      "description": "Повторювати фон по ширині кімнати"
+     },
+     "tiled_v": {
+      "label": "Повторювати по вертикалі",
+      "description": "Повторювати фон по висоті кімнати"
+     },
+     "hspeed": {
+      "label": "Швидкість прокрутки по горизонталі",
+      "description": "Швидкість автопрокрутки по горизонталі в пікселях/кадр"
+     },
+     "vspeed": {
+      "label": "Швидкість прокрутки по вертикалі",
+      "description": "Швидкість автопрокрутки по вертикалі в пікселях/кадр"
+     }
+    }
+   },
+   "create_random_instance": {
+    "label": "Створити випадковий екземпляр",
+    "description": "Створити один із кількох типів об'єктів, вибраний випадково",
+    "parameters": {
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "object1": {
+      "label": "Об'єкт 1",
+      "description": "Перший об'єкт-кандидат"
+     },
+     "object2": {
+      "label": "Об'єкт 2",
+      "description": "Другий об'єкт-кандидат"
+     },
+     "object3": {
+      "label": "Об'єкт 3",
+      "description": "Третій об'єкт-кандидат"
+     },
+     "object4": {
+      "label": "Об'єкт 4",
+      "description": "Четвертий об'єкт-кандидат"
+     }
+    }
+   },
+   "start_moving_direction": {
+    "label": "Почати рух (напрямок)",
+    "description": "Почати рух у напрямку із заданою швидкістю",
+    "parameters": {
+     "directions": {
+      "label": "Напрямки",
+      "description": "Напрямок(и) руху — позначте один або кілька, щоб щокроку вибирати випадковий. Центральна клітинка — зупинка.",
+      "choices": [
+       "вгору-ліворуч",
+       "вгору",
+       "вгору-праворуч",
+       "ліворуч",
+       "стоп",
+       "праворуч",
+       "вниз-ліворуч",
+       "вниз",
+       "вниз-праворуч"
+      ]
+     },
+     "direction_expr": {
+      "label": "Вираз напрямку",
+      "description": "Альтернатива: довільний вираз, обчислений як градуси"
+     },
+     "speed": {
+      "label": "Швидкість",
+      "description": "Швидкість у пікселях за кадр"
+     }
+    }
+   },
+   "execute_code": {
+    "label": "Виконати код",
+    "description": "Виконати вбудований блок коду Python",
+    "parameters": {
+     "code": {
+      "label": "Код",
+      "description": "Код Python для обчислення щодо екземпляра"
+     }
+    }
+   },
+   "execute_script": {
+    "label": "Виконати скрипт",
+    "description": "Виконати один зі скриптів проєкту",
+    "parameters": {
+     "script": {
+      "label": "Скрипт",
+      "description": "Назва скрипту проєкту для запуску"
+     },
+     "arg0": {
+      "label": "Аргумент 0",
+      "description": "Доступно в скрипті як argument0"
+     },
+     "arg1": {
+      "label": "Аргумент 1",
+      "description": "Доступно в скрипті як argument1"
+     },
+     "arg2": {
+      "label": "Аргумент 2",
+      "description": "Доступно в скрипті як argument2"
+     },
+     "arg3": {
+      "label": "Аргумент 3",
+      "description": "Доступно в скрипті як argument3"
+     },
+     "arg4": {
+      "label": "Аргумент 4",
+      "description": "Доступно в скрипті як argument4"
+     }
+    }
+   },
+   "test_health": {
+    "label": "Перевірити здоров'я",
+    "description": "Умова: порівняти поточне здоров'я зі значенням",
+    "parameters": {
+     "operation": {
+      "label": "Операція",
+      "description": "Оператор порівняння",
+      "choices": [
+       "дорівнює",
+       "менше",
+       "більше",
+       "менше або дорівнює",
+       "більше або дорівнює",
+       "не дорівнює"
+      ]
+     },
+     "value": {
+      "label": "Значення",
+      "description": "Значення для порівняння"
+     }
+    }
+   },
+   "show_highscore": {
+    "label": "Показати таблицю рекордів",
+    "description": "Показати діалог таблиці рекордів",
+    "parameters": {
+     "background": {
+      "label": "Колір тла",
+      "description": "Колір тла діалогу"
+     },
+     "new_color": {
+      "label": "Колір нового запису",
+      "description": "Колір для нового (кваліфікованого) запису"
+     },
+     "other_color": {
+      "label": "Колір інших записів",
+      "description": "Колір для інших записів"
+     },
+     "allow_new_entry": {
+      "label": "Дозволити новий запис",
+      "description": "Запитати ім'я, якщо поточний рахунок кваліфікується"
+     }
+    }
+   },
+   "if_object_exists": {
+    "label": "Якщо об'єкт існує",
+    "description": "Умова: істина, якщо існує хоча б один екземпляр об'єкта",
+    "parameters": {
+     "object": {
+      "label": "Об'єкт",
+      "description": "Тип об'єкта для перевірки"
+     },
+     "not_flag": {
+      "label": "Інвертувати",
+      "description": "Інвертувати результат (діяти, коли об'єкт НЕ існує)"
+     }
+    }
+   },
+   "restart_game": {
+    "label": "Перезапустити гру",
+    "description": "Перезапустити гру зі стартової кімнати"
+   },
+   "jump_to_start": {
+    "label": "Перейти до стартової позиції",
+    "description": "Повернути екземпляр на позицію створення"
+   },
+   "if_collision": {
+    "label": "Якщо зіткнення",
+    "description": "Умова: істина, якщо екземпляр зіткнувся б зі зміщенням (x, y)",
+    "parameters": {
+     "x": {
+      "label": "Зсув X",
+      "description": "Горизонтальне зміщення для перевірки"
+     },
+     "y": {
+      "label": "Зсув Y",
+      "description": "Вертикальне зміщення для перевірки"
+     },
+     "object": {
+      "label": "Проти",
+      "description": "«any», «solid» або назва об'єкта",
+      "choices": [
+       "будь-який",
+       "твердий"
+      ]
+     },
+     "not_flag": {
+      "label": "Інвертувати",
+      "description": "Інвертувати результат"
+     }
+    }
+   },
+   "set_direction_speed": {
+    "label": "Задати напрямок і швидкість",
+    "description": "Задати напрямок (у градусах) і величину швидкості екземпляра",
+    "parameters": {
+     "direction": {
+      "label": "Напрямок",
+      "description": "Напрямок у градусах (0=праворуч, 90=вгору)"
+     },
+     "speed": {
+      "label": "Швидкість",
+      "description": "Швидкість у пікселях за кадр"
+     }
+    }
+   },
+   "create_moving_instance": {
+    "label": "Створити рухомий екземпляр",
+    "description": "Створити екземпляр і почати його рух у напрямку",
+    "parameters": {
+     "object": {
+      "label": "Об'єкт",
+      "description": "Об'єкт для створення"
+     },
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "speed": {
+      "label": "Швидкість",
+      "description": "Початкова величина швидкості"
+     },
+     "direction": {
+      "label": "Напрямок",
+      "description": "Початковий напрямок у градусах"
+     }
+    }
+   },
+   "draw_score": {
+    "label": "Намалювати рахунок",
+    "description": "Намалювати поточний рахунок на екрані",
+    "parameters": {
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "caption": {
+      "label": "Заголовок",
+      "description": "Текст, що показується перед значенням рахунку"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Малювати відносно позиції цього екземпляра замість абсолютних екранних координат"
+     }
+    }
+   },
+   "draw_text": {
+    "label": "Намалювати текст",
+    "description": "Намалювати текстовий рядок у позиції",
+    "parameters": {
+     "text": {
+      "label": "Текст",
+      "description": "Текст для малювання (підтримує вирази)"
+     },
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Малювати відносно позиції цього екземпляра замість абсолютних екранних координат"
+     },
+     "color": {
+      "label": "Колір",
+      "description": "Колір тексту (напр. #ffffff). Порожньо — активний колір малювання, інакше чорний."
+     }
+    }
+   },
+   "draw_lives": {
+    "label": "Намалювати життя",
+    "description": "Намалювати поточну кількість життів у вигляді повторюваних зображень спрайта",
+    "parameters": {
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "sprite": {
+      "label": "Спрайт",
+      "description": "Спрайт, що малюється один раз на кожне життя, що залишилося"
+     },
+     "scale": {
+      "label": "Масштаб",
+      "description": "Рівномірний коефіцієнт масштабу для іконки життя (1.0 = рідний розмір)"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Малювати відносно позиції цього екземпляра замість абсолютних екранних координат"
+     }
+    }
+   },
+   "set_draw_font": {
+    "label": "Задати шрифт малювання",
+    "description": "Задати шрифт і вирівнювання для подальшого малювання тексту",
+    "parameters": {
+     "font": {
+      "label": "Шрифт",
+      "description": "Назва ресурсу шрифту (порожньо = шрифт за замовчуванням)"
+     },
+     "halign": {
+      "label": "Вирівнювання по горизонталі",
+      "description": "Горизонтальне вирівнювання тексту",
+      "choices": [
+       "ліворуч",
+       "по центру",
+       "праворуч"
+      ]
+     },
+     "valign": {
+      "label": "Вирівнювання по вертикалі",
+      "description": "Вертикальне вирівнювання тексту",
+      "choices": [
+       "згори",
+       "посередині",
+       "знизу"
+      ]
+     }
+    }
+   },
+   "test_alignment": {
+    "label": "Перевірити вирівнювання по сітці",
+    "description": "Умова: істина, якщо екземпляр вирівняно по сітці",
+    "parameters": {
+     "hsnap": {
+      "label": "Прив'язка по горизонталі",
+      "description": "Горизонтальний крок сітки в пікселях"
+     },
+     "vsnap": {
+      "label": "Прив'язка по вертикалі",
+      "description": "Вертикальний крок сітки в пікселях"
+     }
+    }
+   },
+   "set_draw_color": {
+    "label": "Задати колір малювання",
+    "description": "Задати колір, що використовується подальшими діями draw_*",
+    "parameters": {
+     "color": {
+      "label": "Колір",
+      "description": "Колір RGB у шістнадцятковому форматі"
+     }
+    }
+   },
+   "fill_color": {
+    "label": "Заповнити екран кольором",
+    "description": "Заповнити всю область перегляду суцільним кольором",
+    "parameters": {
+     "color": {
+      "label": "Колір",
+      "description": "Колір RGB у шістнадцятковому форматі"
+     }
+    }
+   },
+   "jump_to_random": {
+    "label": "Перейти до випадкової позиції",
+    "description": "Телепортуватися у випадкову позицію (за бажанням із прив'язкою до сітки)",
+    "parameters": {
+     "snap_h": {
+      "label": "Прив'язка по горизонталі",
+      "description": "Горизонтальна прив'язка до сітки (1 = без прив'язки)"
+     },
+     "snap_v": {
+      "label": "Прив'язка по вертикалі",
+      "description": "Вертикальна прив'язка до сітки (1 = без прив'язки)"
+     }
+    }
+   },
+   "draw_scaled_text": {
+    "label": "Намалювати масштабований текст",
+    "description": "Намалювати текст у довільному масштабі",
+    "parameters": {
+     "text": {
+      "label": "Текст",
+      "description": "Текст для малювання"
+     },
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "xscale": {
+      "label": "Масштаб X",
+      "description": "Коефіцієнт горизонтального масштабу"
+     },
+     "yscale": {
+      "label": "Масштаб Y",
+      "description": "Коефіцієнт вертикального масштабу"
+     }
+    }
+   },
+   "draw_rectangle": {
+    "label": "Намалювати прямокутник",
+    "description": "Намалювати заповнений або контурний прямокутник",
+    "parameters": {
+     "x1": {
+      "description": "Ліве X"
+     },
+     "y1": {
+      "description": "Верхнє Y"
+     },
+     "x2": {
+      "description": "Праве X"
+     },
+     "y2": {
+      "description": "Нижнє Y"
+     },
+     "filled": {
+      "label": "Заливка",
+      "description": "Заповнений чи лише контур"
+     }
+    }
+   },
+   "draw_circle": {
+    "label": "Намалювати коло",
+    "description": "Намалювати заповнене або контурне коло",
+    "parameters": {
+     "x": {
+      "description": "Центр X"
+     },
+     "y": {
+      "description": "Центр Y"
+     },
+     "radius": {
+      "label": "Радіус",
+      "description": "Радіус кола"
+     },
+     "filled": {
+      "label": "Заливка",
+      "description": "Заповнений чи лише контур"
+     }
+    }
+   },
+   "draw_line": {
+    "label": "Намалювати лінію",
+    "description": "Намалювати лінію між двома точками",
+    "parameters": {
+     "x1": {
+      "description": "Початкове X"
+     },
+     "y1": {
+      "description": "Початкове Y"
+     },
+     "x2": {
+      "description": "Кінцеве X"
+     },
+     "y2": {
+      "description": "Кінцеве Y"
+     }
+    }
+   },
+   "draw_ellipse": {
+    "label": "Намалювати еліпс",
+    "description": "Намалювати заповнений або контурний еліпс у межах рамки",
+    "parameters": {
+     "x1": {
+      "description": "Ліве X"
+     },
+     "y1": {
+      "description": "Верхнє Y"
+     },
+     "x2": {
+      "description": "Праве X"
+     },
+     "y2": {
+      "description": "Нижнє Y"
+     },
+     "filled": {
+      "label": "Заливка",
+      "description": "Заповнений чи лише контур"
+     }
+    }
+   },
+   "draw_arrow": {
+    "label": "Намалювати стрілку",
+    "description": "Намалювати стрілку від однієї точки до іншої",
+    "parameters": {
+     "x1": {
+      "description": "Початкове X"
+     },
+     "y1": {
+      "description": "Початкове Y"
+     },
+     "x2": {
+      "description": "X вістря"
+     },
+     "y2": {
+      "description": "Y вістря"
+     },
+     "tip_size": {
+      "label": "Розмір вістря",
+      "description": "Розмір вістря стрілки в пікселях"
+     }
+    }
+   },
+   "draw_sprite": {
+    "label": "Намалювати спрайт",
+    "description": "Намалювати кадр спрайта в позиції",
+    "parameters": {
+     "sprite": {
+      "label": "Спрайт",
+      "description": "Спрайт для малювання"
+     },
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "subimage": {
+      "label": "Кадр",
+      "description": "Індекс кадру для малювання"
+     }
+    }
+   },
+   "draw_background": {
+    "label": "Намалювати тло",
+    "description": "Намалювати зображення тла, за бажанням замостивши екран",
+    "parameters": {
+     "background": {
+      "label": "Фон",
+      "description": "Назва ресурсу тла"
+     },
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "tiled": {
+      "label": "Плиткою",
+      "description": "Замостити екран"
+     }
+    }
+   },
+   "draw_variable": {
+    "label": "Намалювати змінну",
+    "description": "Намалювати значення змінної на екрані",
+    "parameters": {
+     "x": {
+      "description": "Позиція X"
+     },
+     "y": {
+      "description": "Позиція Y"
+     },
+     "variable": {
+      "label": "Змінна",
+      "description": "Назва змінної (self.var, global.var або проста назва)"
+     }
+    }
+   },
+   "draw_health_bar": {
+    "label": "Намалювати смугу здоров'я",
+    "description": "Намалювати поточне здоров'я у вигляді двоколірної смуги",
+    "parameters": {
+     "x1": {
+      "description": "Ліве X"
+     },
+     "y1": {
+      "description": "Верхнє Y"
+     },
+     "x2": {
+      "description": "Праве X"
+     },
+     "y2": {
+      "description": "Нижнє Y"
+     },
+     "back_color": {
+      "label": "Колір фону смуги",
+      "description": "Колір тла (порожній)"
+     },
+     "bar_color": {
+      "label": "Колір смуги",
+      "description": "Колір заповнення (здоров'я)"
+     }
+    }
+   },
+   "set_alpha": {
+    "label": "Задати прозорість",
+    "description": "Задати прозорість малювання для подальших малювань",
+    "parameters": {
+     "alpha": {
+      "label": "Прозорість",
+      "description": "Непрозорість від 0.0 (прозоро) до 1.0 (непрозоро)"
+     }
+    }
+   },
+   "set_color": {
+    "label": "Задати колір",
+    "description": "Задати колір і прозорість малювання для подальших малювань",
+    "parameters": {
+     "color": {
+      "label": "Колір",
+      "description": "Колір RGB у шістнадцятковому форматі"
+     },
+     "alpha": {
+      "label": "Прозорість",
+      "description": "Непрозорість 0.0–1.0"
+     }
+    }
+   },
+   "set_image_index": {
+    "label": "Задати індекс зображення",
+    "description": "Задати поточний кадр анімації спрайта екземпляра",
+    "parameters": {
+     "frame": {
+      "label": "Кадр",
+      "description": "Індекс кадру"
+     }
+    }
+   },
+   "set_image_speed": {
+    "label": "Задати швидкість зображення",
+    "description": "Задати швидкість відтворення анімації спрайта екземпляра",
+    "parameters": {
+     "speed": {
+      "label": "Швидкість",
+      "description": "Кадрів за крок (0 = призупинено)"
+     }
+    }
+   },
+   "start_animation": {
+    "label": "Запустити анімацію",
+    "description": "Відновити анімацію спрайта екземпляра (image_speed = 1)"
+   },
+   "stop_animation": {
+    "label": "Зупинити анімацію",
+    "description": "Призупинити анімацію спрайта екземпляра (image_speed = 0)"
+   },
+   "test_score": {
+    "label": "Перевірити рахунок",
+    "description": "Умова: порівняти рахунок зі значенням",
+    "parameters": {
+     "value": {
+      "label": "Значення",
+      "description": "Значення для порівняння"
+     },
+     "operation": {
+      "label": "Порівняння",
+      "description": "Оператор порівняння",
+      "choices": [
+       "дорівнює",
+       "менше",
+       "більше",
+       "менше або дорівнює",
+       "більше або дорівнює",
+       "не дорівнює"
+      ]
+     }
+    }
+   },
+   "test_lives": {
+    "label": "Перевірити життя",
+    "description": "Умова: порівняти кількість життів зі значенням",
+    "parameters": {
+     "value": {
+      "label": "Значення",
+      "description": "Значення для порівняння"
+     },
+     "operation": {
+      "label": "Порівняння",
+      "description": "Оператор порівняння",
+      "choices": [
+       "дорівнює",
+       "менше",
+       "більше",
+       "менше або дорівнює",
+       "більше або дорівнює",
+       "не дорівнює"
+      ]
+     }
+    }
+   },
+   "test_chance": {
+    "label": "Перевірити шанс",
+    "description": "Умова: істина з імовірністю 1 із «sides»",
+    "parameters": {
+     "sides": {
+      "label": "Сторони",
+      "description": "Шанс 1 із N бути істиною"
+     }
+    }
+   },
+   "test_question": {
+    "label": "Поставити запитання",
+    "description": "Умова: показати діалог так/ні; істина, якщо користувач відповідає «так»",
+    "parameters": {
+     "question": {
+      "label": "Питання",
+      "description": "Запитання, показане гравцю"
+     }
+    }
+   },
+   "test_instance_count": {
+    "label": "Перевірити кількість екземплярів",
+    "description": "Умова: порівняти кількість екземплярів об'єкта",
+    "parameters": {
+     "object": {
+      "label": "Об'єкт",
+      "description": "Об'єкт для підрахунку"
+     },
+     "number": {
+      "label": "Число",
+      "description": "Значення для порівняння"
+     },
+     "operation": {
+      "label": "Порівняння",
+      "description": "Оператор порівняння",
+      "choices": [
+       "дорівнює",
+       "менше",
+       "більше",
+       "менше або дорівнює",
+       "більше або дорівнює",
+       "не дорівнює"
+      ]
+     }
+    }
+   },
+   "check_sound": {
+    "label": "Перевірити відтворення звуку",
+    "description": "Умова: істина, якщо вказаний звук зараз відтворюється",
+    "parameters": {
+     "sound": {
+      "label": "Звук",
+      "description": "Звук для перевірки"
+     },
+     "not_flag": {
+      "label": "Інвертувати",
+      "description": "Інвертувати результат"
+     }
+    }
+   },
+   "check_room": {
+    "label": "Перевірити кімнату",
+    "description": "Умова: істина, якщо поточна кімната збігається",
+    "parameters": {
+     "room": {
+      "label": "Кімната",
+      "description": "Кімната для порівняння"
+     },
+     "not_flag": {
+      "label": "Інвертувати",
+      "description": "Інвертувати результат"
+     }
+    }
+   },
+   "stop_sound": {
+    "label": "Зупинити звук",
+    "description": "Зупинити відтворюваний звук",
+    "parameters": {
+     "sound": {
+      "label": "Звук",
+      "description": "Звук для зупинки"
+     }
+    }
+   },
+   "move_towards_point": {
+    "label": "Рух до точки",
+    "description": "Рухатися до точки із заданою швидкістю",
+    "parameters": {
+     "x": {
+      "description": "Цільове X"
+     },
+     "y": {
+      "description": "Цільове Y"
+     },
+     "speed": {
+      "label": "Швидкість",
+      "description": "Швидкість руху"
+     }
+    }
+   },
+   "open_webpage": {
+    "label": "Відкрити вебсторінку",
+    "description": "Відкрити URL у браузері за замовчуванням",
+    "parameters": {
+     "url": {
+      "description": "Вебадреса для відкриття"
+     }
+    }
+   },
+   "show_video": {
+    "label": "Показати відео",
+    "description": "Відтворює відеофайл у стандартному відеопрогравачі системи: він відкривається в окремому вікні, а не малюється всередині самої гри",
+    "parameters": {
+     "filename": {
+      "label": "Відеофайл",
+      "description": "Шлях до відеофайлу"
+     },
+     "fullscreen": {
+      "label": "Повний екран",
+      "description": "Запросити відтворення на весь екран (залежить від програвача вашої системи)"
+     }
+    }
+   },
+   "show_info": {
+    "label": "Показати інформацію про гру",
+    "description": "Показати екран інформації про гру"
+   },
+   "splash_show_text": {
+    "label": "Заставка: показати текст",
+    "description": "Показує повідомлення і призупиняє гру, доки гравець його не закриє",
+    "parameters": {
+     "text": {
+      "label": "Текст",
+      "description": "Повідомлення, яке показується"
+     }
+    }
+   },
+   "splash_show_image": {
+    "label": "Заставка: показати зображення",
+    "description": "Показує спрайт на весь екран і призупиняє гру, доки гравець його не закриє",
+    "parameters": {
+     "image": {
+      "label": "Спрайт",
+      "description": "Спрайт, який показується на весь екран"
+     }
+    }
+   },
+   "save_game": {
+    "label": "Зберегти гру",
+    "description": "Зберігає у файл поточну кімнату, очки, життя, здоров'я, глобальні змінні та стан екземплярів",
+    "parameters": {
+     "filename": {
+      "label": "Ім'я файлу",
+      "description": "Назва файлу збереження (записується до теки saves/ проєкту)"
+     }
+    }
+   },
+   "load_game": {
+    "label": "Завантажити гру",
+    "description": "Відновлює кімнату, очки, життя, здоров'я, глобальні змінні та стан екземплярів із файлу збереження",
+    "parameters": {
+     "filename": {
+      "label": "Ім'я файлу",
+      "description": "Назва файлу збереження для завантаження (з теки saves/ проєкту)"
+     }
+    }
+   },
+   "set_room_caption": {
+    "label": "Задати заголовок кімнати",
+    "description": "Задати заголовок вікна гри",
+    "parameters": {
+     "caption": {
+      "label": "Заголовок",
+      "description": "Текст заголовка вікна"
+     }
+    }
+   },
+   "clear_highscore": {
+    "label": "Очистити таблицю рекордів",
+    "description": "Очистити всі записи таблиці рекордів"
+   },
+   "create_particle_system": {
+    "label": "Створити систему часток",
+    "description": "Створює систему часток, прив'язану до цього екземпляра (замінює наявну)",
+    "parameters": {
+     "depth": {
+      "label": "Глибина",
+      "description": "Глибина малювання системи часток (для порядку між екземплярами поки не використовується)"
+     }
+    }
+   },
+   "destroy_particle_system": {
+    "label": "Видалити систему часток",
+    "description": "Вилучає систему часток цього екземпляра разом з усіма частками та випромінювачами"
+   },
+   "clear_particles": {
+    "label": "Очистити частки",
+    "description": "Вилучає всі активні частки, але зберігає типи часток і випромінювачі"
+   },
+   "create_particle_type": {
+    "label": "Створити тип часток",
+    "description": "Визначає новий вигляд або поведінку часток (повернений ідентифікатор типу запам'ятовується для наступної дії, що використовує тип часток)",
+    "parameters": {
+     "sprite": {
+      "label": "Спрайт",
+      "description": "Спрайт, яким малюється кожна частка; залиште порожнім для простого кольорового кола"
+     },
+     "size_min": {
+      "label": "Мін. розмір",
+      "description": "Найменший розмір частки (коефіцієнт масштабу)"
+     },
+     "size_max": {
+      "label": "Макс. розмір",
+      "description": "Найбільший розмір частки (коефіцієнт масштабу)"
+     },
+     "size_increase": {
+      "label": "Зміна розміру/крок",
+      "description": "Зміна розміру за крок (від'ємна зменшує, не нижче 0)"
+     },
+     "color": {
+      "label": "Колір",
+      "description": "Колір частки (використовується, коли спрайт не задано)"
+     },
+     "alpha": {
+      "label": "Прозорість",
+      "description": "Прозорість (0 — невидима, 1 — непрозора)"
+     },
+     "speed_min": {
+      "label": "Мін. швидкість",
+      "description": "Найменша швидкість руху"
+     },
+     "speed_max": {
+      "label": "Макс. швидкість",
+      "description": "Найбільша швидкість руху"
+     },
+     "direction_min": {
+      "label": "Мін. напрямок",
+      "description": "Найменший кут напрямку (0 — праворуч, 90 — вгору)"
+     },
+     "direction_max": {
+      "label": "Макс. напрямок",
+      "description": "Найбільший кут напрямку"
+     },
+     "life_min": {
+      "label": "Мін. час життя (кроки)",
+      "description": "Найменший час життя, у кроках"
+     },
+     "life_max": {
+      "label": "Макс. час життя (кроки)",
+      "description": "Найбільший час життя, у кроках"
+     }
+    }
+   },
+   "create_emitter": {
+    "label": "Створити випромінювач",
+    "description": "Створює область-випромінювач часток (повернений ідентифікатор запам'ятовується для наступної дії, що використовує випромінювач)",
+    "parameters": {
+     "x": {
+      "description": "X центру випромінювача (координати кімнати)"
+     },
+     "y": {
+      "description": "Y центру випромінювача (координати кімнати)"
+     },
+     "width": {
+      "label": "Ширина",
+      "description": "Ширина області випромінювача"
+     },
+     "height": {
+      "label": "Висота",
+      "description": "Висота області випромінювача"
+     },
+     "shape": {
+      "label": "Форма",
+      "description": "Форма області випромінювача, у якій з'являються частки",
+      "choices": [
+       "прямокутник",
+       "еліпс",
+       "ромб",
+       "лінія"
+      ]
+     }
+    }
+   },
+   "destroy_emitter": {
+    "label": "Видалити випромінювач",
+    "description": "Вилучає останній створений випромінювач"
+   },
+   "burst_particles": {
+    "label": "Випустити частки",
+    "description": "Випускає одиничний залп часток з останнього створеного випромінювача",
+    "parameters": {
+     "particle_type": {
+      "label": "Тип часток",
+      "description": "Ідентифікатор типу часток (з «Створити тип часток»)"
+     },
+     "number": {
+      "label": "Число",
+      "description": "Скільки часток випустити"
+     }
+    }
+   },
+   "stream_particles": {
+    "label": "Випускати частки потоком",
+    "description": "Безперервно випускає частки на кожному кроці з останнього створеного випромінювача (0 — зупинити)",
+    "parameters": {
+     "particle_type": {
+      "label": "Тип часток",
+      "description": "Ідентифікатор типу часток (з «Створити тип часток»)"
+     },
+     "number": {
+      "label": "Кількість/крок",
+      "description": "Часток за крок (0 зупиняє потік)"
+     }
+    }
+   },
+   "set_timeline": {
+    "label": "Задати часову шкалу",
+    "description": "Задає позначку часової шкали цього екземпляра і скидає його позицію до 0 (лише облік — див. примітку до категорії)",
+    "parameters": {
+     "timeline": {
+      "label": "Часова шкала",
+      "description": "Позначка для власного вжитку; це не пошук ресурсу"
+     }
+    }
+   },
+   "set_timeline_position": {
+    "label": "Задати позицію на шкалі",
+    "description": "Задає (або зсуває) позицію цього екземпляра на часовій шкалі",
+    "parameters": {
+     "position": {
+      "label": "Позиція",
+      "description": "Позиція в кроках"
+     },
+     "relative": {
+      "label": "Відносно",
+      "description": "Додати до поточної позиції замість задавати її абсолютно"
+     }
+    }
+   },
+   "set_timeline_speed": {
+    "label": "Задати швидкість шкали",
+    "description": "Задає множник швидкості відтворення часової шкали",
+    "parameters": {
+     "speed": {
+      "label": "Швидкість",
+      "description": "1.0 — звичайна, 0.5 — удвічі повільніше, 2.0 — удвічі швидше"
+     }
+    }
+   },
+   "start_timeline": {
+    "label": "Запустити шкалу",
+    "description": "Запускає або продовжує відтворення часової шкали з поточної позиції"
+   },
+   "pause_timeline": {
+    "label": "Призупинити шкалу",
+    "description": "Призупиняє відтворення часової шкали на поточній позиції"
+   },
+   "stop_timeline": {
+    "label": "Зупинити шкалу",
+    "description": "Зупиняє відтворення часової шкали і скидає позицію до 0"
+   },
+   "play_sound": {
+    "label": "Відтворити звук",
+    "description": "Відтворити звуковий ефект один раз",
+    "parameters": {
+     "sound": {
+      "label": "Звук",
+      "description": "Звук для відтворення"
+     },
+     "volume": {
+      "label": "Гучність",
+      "description": "Гучність (0.0 до 1.0)"
+     }
+    }
+   },
+   "play_music": {
+    "label": "Відтворити музику",
+    "description": "Відтворити фонову музику (циклічно)",
+    "parameters": {
+     "music": {
+      "label": "Музика",
+      "description": "Музичний файл для відтворення"
+     },
+     "loop": {
+      "label": "Повторювати",
+      "description": "Зациклити музику"
+     },
+     "volume": {
+      "label": "Гучність",
+      "description": "Гучність (0.0 до 1.0)"
+     }
+    }
+   },
+   "stop_music": {
+    "label": "Зупинити музику",
+    "description": "Зупинити фонову музику"
+   },
+   "set_volume": {
+    "label": "Задати гучність",
+    "description": "Задати загальну гучність звуку/музики",
+    "parameters": {
+     "volume": {
+      "label": "Гучність",
+      "description": "Гучність (0.0 до 1.0)"
+     }
+    }
+   }
+  },
+  "categories": {
+   "Movement": "Рух",
+   "Grid": "Сітка",
+   "Control": "Керування",
+   "Game": "Гра",
+   "Room": "Кімната",
+   "Views": "Вигляди",
+   "Timing": "Час",
+   "Score": "Рахунок",
+   "Instance": "Екземпляр",
+   "Score/Lives/Health": "Рахунок/Життя/Здоров'я",
+   "Drawing": "Малювання",
+   "Audio": "Аудіо",
+   "Particles": "Частки"
+  },
+  "events": {
+   "create": "Створення",
+   "step": "Крок",
+   "destroy": "Знищення",
+   "collision": "Зіткнення з…",
+   "keyboard": "Клавіатура (утримання)",
+   "keyboard_press": "Натискання клавіші",
+   "keyboard_release": "Відпускання клавіші",
+   "keyboard_no_key": "Клавіатура <без клавіші>",
+   "mouse": "Миша",
+   "begin_step": "Початок кроку",
+   "end_step": "Кінець кроку",
+   "draw": "Малювання",
+   "draw_gui": "Малювання інтерфейсу",
+   "alarm": "Будильник",
+   "room_start": "Початок кімнати",
+   "room_end": "Кінець кімнати",
+   "game_start": "Початок гри",
+   "game_end": "Кінець гри",
+   "outside_room": "Поза кімнатою",
+   "intersect_boundary": "Дотик до межі кімнати",
+   "no_more_lives": "Життя скінчилися",
+   "no_more_health": "Здоров'я скінчилося",
+   "animation_end": "Кінець анімації"
+  }
+ }
+}

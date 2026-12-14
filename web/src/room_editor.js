@@ -1,6 +1,7 @@
 // The room editor: place, move and delete instances on a grid, set size and background colour, change the drawing
 // order, undo/redo. Pointer events throughout, so a tablet works like a mouse.
 
+import { t } from './i18n.js';
 import { History, addCommand, removeCommand, moveCommand, reorderCommand, propertyCommand, newInstance,
   instancesAt, footprint, objectOf, clampSize, snap } from './room_model.js';
 
@@ -41,16 +42,16 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   const height = el('input', { type: 'number', className: 'roomHeight' });
   const color = el('input', { type: 'color', className: 'roomColor' });
   const info = el('p', { className: 'muted roomInfo' });
-  const undo = button('Undo', () => step(() => history.undo()), 'Ctrl+Z');
-  const redo = button('Redo', () => step(() => history.redo()), 'Ctrl+Y');
-  const erase = button('Erase', () => { tool = tool === 'erase' ? 'place' : 'erase'; draw(); }, 'Remove by clicking or dragging (or use the right button)');
-  const del = button('Delete', () => removeSelected());
-  const front = button('To front', () => reorder(true));
-  const back = button('To back', () => reorder(false));
-  const labelled = (text, input) => el('label', {}, text, input);
+  const undo = button(t('undo'), () => step(() => history.undo()), 'Ctrl+Z');
+  const redo = button(t('redo'), () => step(() => history.redo()), 'Ctrl+Y');
+  const erase = button(t('erase'), () => { tool = tool === 'erase' ? 'place' : 'erase'; draw(); }, t('eraseHint'));
+  const del = button(t('delete'), () => removeSelected());
+  const front = button(t('toFront'), () => reorder(true));
+  const back = button(t('toBack'), () => reorder(false));
+  const labelled = (text, input) => el('label', {}, `${text} `, input);
   const root = el('div', { className: 'roomEditor' },
-    el('div', { className: 'row' }, labelled('Object ', palette), erase, undo, redo, del, front, back),
-    el('div', { className: 'row' }, labelled('Grid ', grid), labelled('Snap ', snapBox), labelled('Width ', width), labelled('Height ', height), labelled('Background ', color)),
+    el('div', { className: 'row' }, labelled(t('roomObject'), palette), erase, undo, redo, del, front, back),
+    el('div', { className: 'row' }, labelled(t('roomGrid'), grid), labelled(t('roomSnap'), snapBox), labelled(t('roomWidth'), width), labelled(t('roomHeight'), height), labelled(t('roomBackground'), color)),
     el('div', { className: 'roomScroll' }, canvas), info);
 
   const infoOf = (object) => looks.get(object) || plain;
@@ -138,7 +139,8 @@ export async function openRoomEditor(project, assets, name, container, { onChang
     undo.disabled = !history.canUndo; redo.disabled = !history.canRedo;
     del.disabled = front.disabled = back.disabled = !selected;
     erase.setAttribute('aria-pressed', String(tool === 'erase'));
-    info.textContent = `${(room.instances || []).length} instances${selected ? ` · ${objectOf(selected)} at ${selected.x}, ${selected.y}` : ''}`;
+    const n = (room.instances || []).length;
+    info.textContent = selected ? t('roomInfoSelected', { n, object: objectOf(selected), x: selected.x, y: selected.y }) : t('roomInfo', { n });
   }
 
   // ---- pointer gestures: one gesture is one undo step

@@ -1,0 +1,3437 @@
+{
+ "format": 1,
+ "language": "ru",
+ "blockly": {
+  "move_grid": {
+   "display_name": "Движение по сетке",
+   "description": "Переместиться на одну клетку сетки в указанном направлении",
+   "parameters": {
+    "direction": {
+     "display_name": "Направление",
+     "default_label": "вправо",
+     "choice_labels": [
+      "влево",
+      "вправо",
+      "вверх",
+      "вниз"
+     ]
+    },
+    "grid_size": {
+     "display_name": "Размер сетки"
+    }
+   }
+  },
+  "set_hspeed": {
+   "display_name": "Задать горизонтальную скорость",
+   "description": "Задать горизонтальную скорость движения",
+   "parameters": {
+    "speed": {
+     "display_name": "Горизонтальная скорость"
+    }
+   }
+  },
+  "set_vspeed": {
+   "display_name": "Задать вертикальную скорость",
+   "description": "Задать вертикальную скорость движения",
+   "parameters": {
+    "speed": {
+     "display_name": "Вертикальная скорость"
+    }
+   }
+  },
+  "stop_movement": {
+   "display_name": "Остановить движение",
+   "description": "Обнулить обе скорости"
+  },
+  "snap_to_grid": {
+   "display_name": "Привязать к сетке",
+   "description": "Выровнять позицию экземпляра по сетке",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Размер сетки"
+    }
+   }
+  },
+  "if_on_grid": {
+   "display_name": "Если на сетке",
+   "description": "Проверить, выровнен ли объект по сетке",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Размер сетки"
+    },
+    "then_actions": {
+     "display_name": "Действия «тогда»"
+    },
+    "else_actions": {
+     "display_name": "Действия «иначе»"
+    }
+   }
+  },
+  "stop_if_no_keys": {
+   "display_name": "Остановить, если нет нажатых клавиш",
+   "description": "Остановить движение по сетке, когда не нажата ни одна клавиша движения (идеально для плавной привязки к сетке)",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Размер сетки"
+    }
+   }
+  },
+  "if_condition": {
+   "display_name": "Если условие",
+   "description": "Условная проверка с действиями тогда/иначе"
+  },
+  "if_collision_at": {
+   "display_name": "Если столкновение в",
+   "description": "Проверить столкновение в позиции",
+   "parameters": {
+    "x": {
+     "display_name": "Позиция X"
+    },
+    "y": {
+     "display_name": "Позиция Y"
+    },
+    "object_type": {
+     "display_name": "Тип объекта",
+     "default_label": "любой",
+     "choice_labels": [
+      "любой",
+      "твёрдый"
+     ]
+    },
+    "then_actions": {
+     "display_name": "Действия «тогда»"
+    },
+    "else_actions": {
+     "display_name": "Действия «иначе»"
+    }
+   }
+  },
+  "if_can_push": {
+   "display_name": "Если можно толкнуть",
+   "description": "Проверить, можно ли толкнуть ящик/объект в текущем направлении (в стиле Sokoban)",
+   "parameters": {
+    "direction": {
+     "display_name": "Направление",
+     "default_label": "вперёд",
+     "choice_labels": [
+      "вперёд"
+     ]
+    },
+    "object_type": {
+     "display_name": "Тип объекта"
+    },
+    "then_action": {
+     "display_name": "Действие «тогда»",
+     "choice_labels": [
+      "push_and_move",
+      "нет"
+     ]
+    },
+    "else_action": {
+     "display_name": "Действие «иначе»",
+     "choice_labels": [
+      "stop_movement",
+      "нет"
+     ]
+    }
+   }
+  },
+  "set_variable": {
+   "display_name": "Задать переменную",
+   "description": "Задать переменную экземпляра или глобальную",
+   "parameters": {
+    "variable": {
+     "display_name": "Переменная"
+    },
+    "value": {
+     "display_name": "Значение"
+    },
+    "scope": {
+     "display_name": "Область",
+     "default_label": "сам",
+     "choice_labels": [
+      "сам",
+      "другой",
+      "глобальная"
+     ]
+    },
+    "relative": {
+     "display_name": "Относительно"
+    }
+   }
+  },
+  "test_variable": {
+   "display_name": "Проверить переменную",
+   "description": "Проверить значение переменной экземпляра или глобальной",
+   "parameters": {
+    "variable": {
+     "display_name": "Переменная"
+    },
+    "value": {
+     "display_name": "Значение"
+    },
+    "scope": {
+     "display_name": "Область",
+     "default_label": "сам",
+     "choice_labels": [
+      "сам",
+      "другой",
+      "глобальная"
+     ]
+    },
+    "operation": {
+     "display_name": "Операция",
+     "default_label": "равно",
+     "choice_labels": [
+      "равно",
+      "меньше",
+      "больше",
+      "меньше или равно",
+      "больше или равно",
+      "не равно"
+     ]
+    }
+   }
+  },
+  "show_message": {
+   "display_name": "Показать сообщение",
+   "description": "Показать сообщение",
+   "parameters": {
+    "message": {
+     "display_name": "Сообщение"
+    }
+   }
+  },
+  "restart_room": {
+   "display_name": "Перезапустить комнату",
+   "description": "Перезапустить текущую комнату"
+  },
+  "next_room": {
+   "display_name": "Следующая комната",
+   "description": "Перейти к следующей комнате"
+  },
+  "enable_views": {
+   "display_name": "Включить виды",
+   "description": "Включить или выключить систему камеры/вида комнаты (позволяет уровню прокручиваться, когда он больше окна)",
+   "parameters": {
+    "enable": {
+     "display_name": "Включить"
+    }
+   }
+  },
+  "set_view": {
+   "display_name": "Настроить вид",
+   "description": "Настроить вид камеры: какую часть комнаты он показывает, где рисуется на экране, и объект для слежения",
+   "parameters": {
+    "view": {
+     "display_name": "Вид (0-7)"
+    },
+    "visible": {
+     "display_name": "Видимый"
+    },
+    "view_x": {
+     "display_name": "Вид X (комната)"
+    },
+    "view_y": {
+     "display_name": "Вид Y (комната)"
+    },
+    "view_w": {
+     "display_name": "Ширина вида"
+    },
+    "view_h": {
+     "display_name": "Высота вида"
+    },
+    "port_x": {
+     "display_name": "Порт X (экран)"
+    },
+    "port_y": {
+     "display_name": "Порт Y (экран)"
+    },
+    "port_w": {
+     "display_name": "Ширина порта"
+    },
+    "port_h": {
+     "display_name": "Высота порта"
+    },
+    "follow": {
+     "display_name": "Следовать за объектом"
+    },
+    "hborder": {
+     "display_name": "Граница по горизонтали"
+    },
+    "vborder": {
+     "display_name": "Граница по вертикали"
+    },
+    "hspeed": {
+     "display_name": "Макс. прокрутка по горизонтали"
+    },
+    "vspeed": {
+     "display_name": "Макс. прокрутка по вертикали"
+    }
+   }
+  },
+  "previous_room": {
+   "display_name": "Предыдущая комната",
+   "description": "Перейти к предыдущей комнате"
+  },
+  "if_next_room_exists": {
+   "display_name": "Если следующая комната существует",
+   "description": "Проверить, есть ли следующая комната после текущей",
+   "parameters": {
+    "then_actions": {
+     "display_name": "Действия «тогда»"
+    },
+    "else_actions": {
+     "display_name": "Действия «иначе»"
+    }
+   }
+  },
+  "if_previous_room_exists": {
+   "display_name": "Если предыдущая комната существует",
+   "description": "Проверить, есть ли предыдущая комната перед текущей",
+   "parameters": {
+    "then_actions": {
+     "display_name": "Действия «тогда»"
+    },
+    "else_actions": {
+     "display_name": "Действия «иначе»"
+    }
+   }
+  },
+  "move_free": {
+   "display_name": "Свободное движение",
+   "description": "Движение в точном направлении (0-360 градусов)",
+   "parameters": {
+    "direction": {
+     "display_name": "Направление"
+    },
+    "speed": {
+     "display_name": "Скорость"
+    }
+   }
+  },
+  "set_gravity": {
+   "display_name": "Задать гравитацию",
+   "description": "Задать направление и силу гравитации",
+   "parameters": {
+    "direction": {
+     "display_name": "Направление"
+    },
+    "gravity": {
+     "display_name": "Гравитация"
+    }
+   }
+  },
+  "set_friction": {
+   "display_name": "Задать трение",
+   "description": "Задать трение (замедление)",
+   "parameters": {
+    "friction": {
+     "display_name": "Трение"
+    }
+   }
+  },
+  "reverse_horizontal": {
+   "display_name": "Обратить горизонтально",
+   "description": "Обратить направление горизонтального движения"
+  },
+  "reverse_vertical": {
+   "display_name": "Обратить вертикально",
+   "description": "Обратить направление вертикального движения"
+  },
+  "bounce": {
+   "display_name": "Отскок",
+   "description": "Отскакивать от сплошных объектов"
+  },
+  "move_to_contact": {
+   "display_name": "Движение до контакта",
+   "description": "Двигаться в направлении, пока не коснётся объекта (или максимального расстояния)",
+   "parameters": {
+    "direction": {
+     "display_name": "Направление"
+    },
+    "max_distance": {
+     "display_name": "Макс. расстояние"
+    },
+    "object": {
+     "display_name": "Против",
+     "default_label": "все",
+     "choice_labels": [
+      "все",
+      "твёрдый"
+     ]
+    }
+   }
+  },
+  "wrap_around_room": {
+   "display_name": "Оборачивание вокруг комнаты",
+   "description": "Появиться с противоположной стороны комнаты"
+  },
+  "set_speed": {
+   "display_name": "Задать скорость",
+   "description": "Задать скорость движения (величину)",
+   "parameters": {
+    "speed": {
+     "display_name": "Скорость"
+    }
+   }
+  },
+  "set_direction": {
+   "display_name": "Задать направление",
+   "description": "Задать направление движения",
+   "parameters": {
+    "direction": {
+     "display_name": "Направление"
+    }
+   }
+  },
+  "test_expression": {
+   "display_name": "Проверить выражение",
+   "description": "Проверить, истинно ли выражение",
+   "parameters": {
+    "expression": {
+     "display_name": "Выражение"
+    },
+    "then_actions": {
+     "display_name": "Действия «тогда»"
+    },
+    "else_actions": {
+     "display_name": "Действия «иначе»"
+    }
+   }
+  },
+  "check_empty": {
+   "display_name": "Проверить на пустоту",
+   "description": "Истина, когда (x, y) свободно от столкновений. Используйте со start_block/end_block, чтобы управлять следующим(и) действием(ями), в стиле GM.",
+   "parameters": {
+    "relative": {
+     "display_name": "Относительно"
+    },
+    "objects": {
+     "display_name": "Объекты",
+     "default_label": "твёрдый",
+     "choice_labels": [
+      "твёрдый",
+      "все"
+     ]
+    }
+   }
+  },
+  "start_block": {
+   "display_name": "Начало блока",
+   "description": "Начать блок действий (для группировки)"
+  },
+  "end_block": {
+   "display_name": "Конец блока",
+   "description": "Завершить блок действий"
+  },
+  "else_action": {
+   "display_name": "Иначе",
+   "description": "Обозначает ветвь «иначе» условия"
+  },
+  "repeat": {
+   "display_name": "Повторить",
+   "description": "Повторить следующее действие/блок N раз",
+   "parameters": {
+    "times": {
+     "display_name": "Раз"
+    },
+    "actions": {
+     "display_name": "Действия"
+    }
+   }
+  },
+  "exit_event": {
+   "display_name": "Выйти из события",
+   "description": "Прекратить выполнение оставшихся действий в этом событии"
+  },
+  "set_alarm": {
+   "display_name": "Установить будильник",
+   "description": "Установить будильник",
+   "parameters": {
+    "alarm_number": {
+     "display_name": "Номер будильника"
+    },
+    "steps": {
+     "display_name": "Шаги"
+    }
+   }
+  },
+  "sleep": {
+   "display_name": "Пауза",
+   "description": "Приостановить игру на определённое количество миллисекунд, затем продолжить. Звуки продолжают воспроизводиться во время паузы (например, чтобы звук завершился перед сменой комнаты). Примечание: рендеринг и ввод заморожены во время паузы, поэтому держите длительность короткой.",
+   "parameters": {
+    "milliseconds": {
+     "display_name": "Миллисекунды"
+    }
+   }
+  },
+  "set_score": {
+   "display_name": "Задать счёт",
+   "description": "Задать счёт или добавить к нему с помощью «Относительно»",
+   "parameters": {
+    "value": {
+     "display_name": "Значение счёта"
+    },
+    "relative": {
+     "display_name": "Относительно"
+    }
+   }
+  },
+  "set_lives": {
+   "display_name": "Задать жизни",
+   "description": "Задать жизни или добавить к ним с помощью «Относительно»",
+   "parameters": {
+    "value": {
+     "display_name": "Жизни"
+    },
+    "relative": {
+     "display_name": "Относительно"
+    }
+   }
+  },
+  "set_health": {
+   "display_name": "Задать здоровье",
+   "description": "Задать здоровье или добавить к нему с помощью «Относительно»",
+   "parameters": {
+    "value": {
+     "display_name": "Здоровье"
+    },
+    "relative": {
+     "display_name": "Относительно"
+    }
+   }
+  },
+  "set_window_caption": {
+   "display_name": "Задать заголовок окна",
+   "description": "Настроить отображение счёта/жизней/здоровья в заголовке окна",
+   "parameters": {
+    "show_score": {
+     "display_name": "Показывать счёт"
+    },
+    "show_lives": {
+     "display_name": "Показывать жизни"
+    },
+    "show_health": {
+     "display_name": "Показывать здоровье"
+    },
+    "caption": {
+     "display_name": "Префикс заголовка"
+    }
+   }
+  },
+  "destroy_instance": {
+   "display_name": "Уничтожить экземпляр",
+   "description": "Уничтожить экземпляр"
+  },
+  "destroy_at_position": {
+   "display_name": "Уничтожить в позиции",
+   "description": "Уничтожить экземпляры в радиусе от (x, y)",
+   "parameters": {
+    "object": {
+     "display_name": "Объект",
+     "default_label": "все",
+     "choice_labels": [
+      "все",
+      "твёрдый",
+      "нетвёрдый"
+     ]
+    },
+    "relative": {
+     "display_name": "Относительно"
+    },
+    "radius": {
+     "display_name": "Радиус"
+    }
+   }
+  },
+  "create_instance": {
+   "display_name": "Создать экземпляр",
+   "description": "Создать новый экземпляр",
+   "parameters": {
+    "object": {
+     "display_name": "Объект"
+    },
+    "relative": {
+     "display_name": "Относительно"
+    }
+   }
+  },
+  "change_instance": {
+   "display_name": "Изменить экземпляр",
+   "description": "Превратить в другой тип объекта",
+   "parameters": {
+    "object": {
+     "display_name": "Превратить в"
+    },
+    "perform_events": {
+     "display_name": "Выполнять события"
+    }
+   }
+  },
+  "set_sprite": {
+   "display_name": "Задать спрайт",
+   "description": "Изменить спрайт и/или кадр/скорость анимации экземпляра",
+   "parameters": {
+    "sprite": {
+     "display_name": "Спрайт"
+    },
+    "subimage": {
+     "display_name": "Кадр"
+    },
+    "speed": {
+     "display_name": "Скорость"
+    }
+   }
+  },
+  "jump_to_position": {
+   "display_name": "Перейти к позиции",
+   "description": "Мгновенно переместить в позицию",
+   "parameters": {
+    "relative": {
+     "display_name": "Относительно"
+    }
+   }
+  },
+  "game_end": {
+   "display_name": "Завершить игру",
+   "description": "Завершить игру"
+  },
+  "comment": {
+   "display_name": "Комментарий",
+   "description": "Комментарий в списке действий (без влияния во время выполнения)",
+   "parameters": {
+    "text": {
+     "display_name": "Комментарий"
+    }
+   }
+  },
+  "goto_room": {
+   "display_name": "Перейти в комнату",
+   "description": "Переключиться на конкретную комнату",
+   "parameters": {
+    "room": {
+     "display_name": "Комната"
+    },
+    "transition": {
+     "display_name": "Переход",
+     "default_label": "нет",
+     "choice_labels": [
+      "нет"
+     ]
+    }
+   }
+  },
+  "set_room_speed": {
+   "display_name": "Задать скорость комнаты",
+   "description": "Изменить частоту кадров игры (кадров в секунду)",
+   "parameters": {
+    "speed": {
+     "display_name": "Скорость (FPS)"
+    }
+   }
+  },
+  "set_room_persistent": {
+   "display_name": "Задать постоянство комнаты",
+   "description": "Сохраняет ли текущая комната своё активное состояние (позиции экземпляров, уничтоженные экземпляры и т. д.) при выходе игрока и последующем возвращении, вместо пересборки заново из исходной раскладки при каждом посещении",
+   "parameters": {
+    "persistent": {
+     "display_name": "Постоянный"
+    }
+   }
+  },
+  "set_background_color": {
+   "display_name": "Задать цвет фона",
+   "description": "Изменить цвет фона текущей комнаты",
+   "parameters": {
+    "color": {
+     "display_name": "Цвет"
+    },
+    "show_color": {
+     "display_name": "Показывать цвет"
+    }
+   }
+  },
+  "set_background": {
+   "display_name": "Задать фон",
+   "description": "Задать фоновое изображение текущей комнаты с параметрами повтора и прокрутки",
+   "parameters": {
+    "background": {
+     "display_name": "Фон"
+    },
+    "visible": {
+     "display_name": "Видимый"
+    },
+    "foreground": {
+     "display_name": "Передний план"
+    },
+    "tiled_h": {
+     "display_name": "Повторять по горизонтали"
+    },
+    "tiled_v": {
+     "display_name": "Повторять по вертикали"
+    },
+    "hspeed": {
+     "display_name": "Скорость прокрутки по горизонтали"
+    },
+    "vspeed": {
+     "display_name": "Скорость прокрутки по вертикали"
+    }
+   }
+  },
+  "create_random_instance": {
+   "display_name": "Создать случайный экземпляр",
+   "description": "Создать один из нескольких типов объектов, выбранный случайно",
+   "parameters": {
+    "object1": {
+     "display_name": "Объект 1"
+    },
+    "object2": {
+     "display_name": "Объект 2"
+    },
+    "object3": {
+     "display_name": "Объект 3"
+    },
+    "object4": {
+     "display_name": "Объект 4"
+    }
+   }
+  },
+  "start_moving_direction": {
+   "display_name": "Начать движение (направление)",
+   "description": "Начать движение в направлении с заданной скоростью",
+   "parameters": {
+    "directions": {
+     "display_name": "Направления",
+     "choice_labels": [
+      "вверх-влево",
+      "вверх",
+      "вверх-вправо",
+      "влево",
+      "стоп",
+      "вправо",
+      "вниз-влево",
+      "вниз",
+      "вниз-вправо"
+     ]
+    },
+    "direction_expr": {
+     "display_name": "Выражение направления"
+    },
+    "speed": {
+     "display_name": "Скорость"
+    }
+   }
+  },
+  "execute_code": {
+   "display_name": "Выполнить код",
+   "description": "Выполнить встроенный блок кода Python",
+   "parameters": {
+    "code": {
+     "display_name": "Код"
+    }
+   }
+  },
+  "execute_script": {
+   "display_name": "Выполнить скрипт",
+   "description": "Выполнить один из скриптов проекта",
+   "parameters": {
+    "script": {
+     "display_name": "Скрипт"
+    },
+    "arg0": {
+     "display_name": "Аргумент 0"
+    },
+    "arg1": {
+     "display_name": "Аргумент 1"
+    },
+    "arg2": {
+     "display_name": "Аргумент 2"
+    },
+    "arg3": {
+     "display_name": "Аргумент 3"
+    },
+    "arg4": {
+     "display_name": "Аргумент 4"
+    }
+   }
+  },
+  "test_health": {
+   "display_name": "Проверить здоровье",
+   "description": "Условие: сравнить текущее здоровье со значением",
+   "parameters": {
+    "operation": {
+     "display_name": "Операция",
+     "default_label": "равно",
+     "choice_labels": [
+      "равно",
+      "меньше",
+      "больше",
+      "меньше или равно",
+      "больше или равно",
+      "не равно"
+     ]
+    },
+    "value": {
+     "display_name": "Значение"
+    }
+   }
+  },
+  "show_highscore": {
+   "display_name": "Показать таблицу рекордов",
+   "description": "Показать диалог таблицы рекордов",
+   "parameters": {
+    "background": {
+     "display_name": "Цвет фона"
+    },
+    "new_color": {
+     "display_name": "Цвет новой записи"
+    },
+    "other_color": {
+     "display_name": "Цвет остальных записей"
+    },
+    "allow_new_entry": {
+     "display_name": "Разрешить новую запись"
+    }
+   }
+  },
+  "if_object_exists": {
+   "display_name": "Если объект существует",
+   "description": "Условие: истина, если существует хотя бы один экземпляр объекта",
+   "parameters": {
+    "object": {
+     "display_name": "Объект"
+    },
+    "not_flag": {
+     "display_name": "Инвертировать"
+    }
+   }
+  },
+  "restart_game": {
+   "display_name": "Перезапустить игру",
+   "description": "Перезапустить игру со стартовой комнаты"
+  },
+  "jump_to_start": {
+   "display_name": "Перейти к стартовой позиции",
+   "description": "Вернуть экземпляр в позицию создания"
+  },
+  "if_collision": {
+   "display_name": "Если столкновение",
+   "description": "Условие: истина, если экземпляр столкнулся бы со смещением (x, y)",
+   "parameters": {
+    "x": {
+     "display_name": "Смещение X"
+    },
+    "y": {
+     "display_name": "Смещение Y"
+    },
+    "object": {
+     "display_name": "Против",
+     "default_label": "любой",
+     "choice_labels": [
+      "любой",
+      "твёрдый"
+     ]
+    },
+    "not_flag": {
+     "display_name": "Инвертировать"
+    }
+   }
+  },
+  "set_direction_speed": {
+   "display_name": "Задать направление и скорость",
+   "description": "Задать направление (в градусах) и величину скорости экземпляра",
+   "parameters": {
+    "direction": {
+     "display_name": "Направление"
+    },
+    "speed": {
+     "display_name": "Скорость"
+    }
+   }
+  },
+  "create_moving_instance": {
+   "display_name": "Создать движущийся экземпляр",
+   "description": "Создать экземпляр и начать его движение в направлении",
+   "parameters": {
+    "object": {
+     "display_name": "Объект"
+    },
+    "speed": {
+     "display_name": "Скорость"
+    },
+    "direction": {
+     "display_name": "Направление"
+    }
+   }
+  },
+  "draw_score": {
+   "display_name": "Нарисовать счёт",
+   "description": "Нарисовать текущий счёт на экране",
+   "parameters": {
+    "caption": {
+     "display_name": "Заголовок"
+    },
+    "relative": {
+     "display_name": "Относительно"
+    }
+   }
+  },
+  "draw_text": {
+   "display_name": "Нарисовать текст",
+   "description": "Нарисовать текстовую строку в позиции",
+   "parameters": {
+    "text": {
+     "display_name": "Текст"
+    },
+    "relative": {
+     "display_name": "Относительно"
+    },
+    "color": {
+     "display_name": "Цвет"
+    }
+   }
+  },
+  "draw_lives": {
+   "display_name": "Нарисовать жизни",
+   "description": "Нарисовать текущее количество жизней в виде повторяющихся изображений спрайта",
+   "parameters": {
+    "sprite": {
+     "display_name": "Спрайт"
+    },
+    "scale": {
+     "display_name": "Масштаб"
+    },
+    "relative": {
+     "display_name": "Относительно"
+    }
+   }
+  },
+  "set_draw_font": {
+   "display_name": "Задать шрифт рисования",
+   "description": "Задать шрифт и выравнивание для последующего рисования текста",
+   "parameters": {
+    "font": {
+     "display_name": "Шрифт"
+    },
+    "halign": {
+     "display_name": "Выравнивание по горизонтали",
+     "default_label": "влево",
+     "choice_labels": [
+      "влево",
+      "по центру",
+      "вправо"
+     ]
+    },
+    "valign": {
+     "display_name": "Выравнивание по вертикали",
+     "default_label": "сверху",
+     "choice_labels": [
+      "сверху",
+      "посередине",
+      "снизу"
+     ]
+    }
+   }
+  },
+  "test_alignment": {
+   "display_name": "Проверить выравнивание по сетке",
+   "description": "Условие: истина, если экземпляр выровнен по сетке",
+   "parameters": {
+    "hsnap": {
+     "display_name": "Привязка по горизонтали"
+    },
+    "vsnap": {
+     "display_name": "Привязка по вертикали"
+    }
+   }
+  },
+  "set_draw_color": {
+   "display_name": "Задать цвет рисования",
+   "description": "Задать цвет, используемый последующими действиями draw_*",
+   "parameters": {
+    "color": {
+     "display_name": "Цвет"
+    }
+   }
+  },
+  "fill_color": {
+   "display_name": "Заполнить экран цветом",
+   "description": "Заполнить всю область просмотра сплошным цветом",
+   "parameters": {
+    "color": {
+     "display_name": "Цвет"
+    }
+   }
+  },
+  "jump_to_random": {
+   "display_name": "Перейти в случайную позицию",
+   "description": "Телепортироваться в случайную позицию (при желании с привязкой к сетке)",
+   "parameters": {
+    "snap_h": {
+     "display_name": "Привязка по горизонтали"
+    },
+    "snap_v": {
+     "display_name": "Привязка по вертикали"
+    }
+   }
+  },
+  "draw_scaled_text": {
+   "display_name": "Нарисовать масштабированный текст",
+   "description": "Нарисовать текст в произвольном масштабе",
+   "parameters": {
+    "text": {
+     "display_name": "Текст"
+    },
+    "xscale": {
+     "display_name": "Масштаб X"
+    },
+    "yscale": {
+     "display_name": "Масштаб Y"
+    }
+   }
+  },
+  "draw_rectangle": {
+   "display_name": "Нарисовать прямоугольник",
+   "description": "Нарисовать заполненный или контурный прямоугольник",
+   "parameters": {
+    "filled": {
+     "display_name": "Заливка"
+    }
+   }
+  },
+  "draw_circle": {
+   "display_name": "Нарисовать круг",
+   "description": "Нарисовать заполненный или контурный круг",
+   "parameters": {
+    "radius": {
+     "display_name": "Радиус"
+    },
+    "filled": {
+     "display_name": "Заливка"
+    }
+   }
+  },
+  "draw_line": {
+   "display_name": "Нарисовать линию",
+   "description": "Нарисовать линию между двумя точками"
+  },
+  "draw_ellipse": {
+   "display_name": "Нарисовать эллипс",
+   "description": "Нарисовать заполненный или контурный эллипс в пределах рамки",
+   "parameters": {
+    "filled": {
+     "display_name": "Заливка"
+    }
+   }
+  },
+  "draw_arrow": {
+   "display_name": "Нарисовать стрелку",
+   "description": "Нарисовать стрелку от одной точки к другой",
+   "parameters": {
+    "tip_size": {
+     "display_name": "Размер наконечника"
+    }
+   }
+  },
+  "draw_sprite": {
+   "display_name": "Нарисовать спрайт",
+   "description": "Нарисовать кадр спрайта в позиции",
+   "parameters": {
+    "sprite": {
+     "display_name": "Спрайт"
+    },
+    "subimage": {
+     "display_name": "Кадр"
+    }
+   }
+  },
+  "draw_background": {
+   "display_name": "Нарисовать фон",
+   "description": "Нарисовать фоновое изображение, при желании замостив экран",
+   "parameters": {
+    "background": {
+     "display_name": "Фон"
+    },
+    "tiled": {
+     "display_name": "Плиткой"
+    }
+   }
+  },
+  "draw_variable": {
+   "display_name": "Нарисовать переменную",
+   "description": "Нарисовать значение переменной на экране",
+   "parameters": {
+    "variable": {
+     "display_name": "Переменная"
+    }
+   }
+  },
+  "draw_health_bar": {
+   "display_name": "Нарисовать полосу здоровья",
+   "description": "Нарисовать текущее здоровье в виде двухцветной полосы",
+   "parameters": {
+    "back_color": {
+     "display_name": "Цвет фона полосы"
+    },
+    "bar_color": {
+     "display_name": "Цвет полосы"
+    }
+   }
+  },
+  "set_alpha": {
+   "display_name": "Задать прозрачность",
+   "description": "Задать прозрачность рисования для последующих рисований",
+   "parameters": {
+    "alpha": {
+     "display_name": "Прозрачность"
+    }
+   }
+  },
+  "set_color": {
+   "display_name": "Задать цвет",
+   "description": "Задать цвет и прозрачность рисования для последующих рисований",
+   "parameters": {
+    "color": {
+     "display_name": "Цвет"
+    },
+    "alpha": {
+     "display_name": "Прозрачность"
+    }
+   }
+  },
+  "set_image_index": {
+   "display_name": "Задать индекс изображения",
+   "description": "Задать текущий кадр анимации спрайта экземпляра",
+   "parameters": {
+    "frame": {
+     "display_name": "Кадр"
+    }
+   }
+  },
+  "set_image_speed": {
+   "display_name": "Задать скорость изображения",
+   "description": "Задать скорость воспроизведения анимации спрайта экземпляра",
+   "parameters": {
+    "speed": {
+     "display_name": "Скорость"
+    }
+   }
+  },
+  "start_animation": {
+   "display_name": "Запустить анимацию",
+   "description": "Возобновить анимацию спрайта экземпляра (image_speed = 1)"
+  },
+  "stop_animation": {
+   "display_name": "Остановить анимацию",
+   "description": "Приостановить анимацию спрайта экземпляра (image_speed = 0)"
+  },
+  "test_score": {
+   "display_name": "Проверить счёт",
+   "description": "Условие: сравнить счёт со значением",
+   "parameters": {
+    "value": {
+     "display_name": "Значение"
+    },
+    "operation": {
+     "display_name": "Сравнение",
+     "default_label": "равно",
+     "choice_labels": [
+      "равно",
+      "меньше",
+      "больше",
+      "меньше или равно",
+      "больше или равно",
+      "не равно"
+     ]
+    }
+   }
+  },
+  "test_lives": {
+   "display_name": "Проверить жизни",
+   "description": "Условие: сравнить количество жизней со значением",
+   "parameters": {
+    "value": {
+     "display_name": "Значение"
+    },
+    "operation": {
+     "display_name": "Сравнение",
+     "default_label": "равно",
+     "choice_labels": [
+      "равно",
+      "меньше",
+      "больше",
+      "меньше или равно",
+      "больше или равно",
+      "не равно"
+     ]
+    }
+   }
+  },
+  "test_chance": {
+   "display_name": "Проверить шанс",
+   "description": "Условие: истина с вероятностью 1 из «sides»",
+   "parameters": {
+    "sides": {
+     "display_name": "Стороны"
+    }
+   }
+  },
+  "test_question": {
+   "display_name": "Задать вопрос",
+   "description": "Условие: показать диалог да/нет; истина, если пользователь отвечает «да»",
+   "parameters": {
+    "question": {
+     "display_name": "Вопрос"
+    }
+   }
+  },
+  "test_instance_count": {
+   "display_name": "Проверить количество экземпляров",
+   "description": "Условие: сравнить количество экземпляров объекта",
+   "parameters": {
+    "object": {
+     "display_name": "Объект"
+    },
+    "number": {
+     "display_name": "Число"
+    },
+    "operation": {
+     "display_name": "Сравнение",
+     "default_label": "равно",
+     "choice_labels": [
+      "равно",
+      "меньше",
+      "больше",
+      "меньше или равно",
+      "больше или равно",
+      "не равно"
+     ]
+    }
+   }
+  },
+  "check_sound": {
+   "display_name": "Проверить воспроизведение звука",
+   "description": "Условие: истина, если указанный звук сейчас воспроизводится",
+   "parameters": {
+    "sound": {
+     "display_name": "Звук"
+    },
+    "not_flag": {
+     "display_name": "Инвертировать"
+    }
+   }
+  },
+  "check_room": {
+   "display_name": "Проверить комнату",
+   "description": "Условие: истина, если текущая комната совпадает",
+   "parameters": {
+    "room": {
+     "display_name": "Комната"
+    },
+    "not_flag": {
+     "display_name": "Инвертировать"
+    }
+   }
+  },
+  "stop_sound": {
+   "display_name": "Остановить звук",
+   "description": "Остановить воспроизводимый звук",
+   "parameters": {
+    "sound": {
+     "display_name": "Звук"
+    }
+   }
+  },
+  "move_towards_point": {
+   "display_name": "Движение к точке",
+   "description": "Двигаться к точке с заданной скоростью",
+   "parameters": {
+    "speed": {
+     "display_name": "Скорость"
+    }
+   }
+  },
+  "open_webpage": {
+   "display_name": "Открыть веб-страницу",
+   "description": "Открыть URL в браузере по умолчанию"
+  },
+  "show_video": {
+   "display_name": "Показать видео",
+   "description": "Проигрывает видеофайл в стандартном видеоплеере системы: он открывается в отдельном окне, а не рисуется внутри самой игры",
+   "parameters": {
+    "filename": {
+     "display_name": "Видеофайл"
+    },
+    "fullscreen": {
+     "display_name": "Полный экран"
+    }
+   }
+  },
+  "show_info": {
+   "display_name": "Показать информацию об игре",
+   "description": "Показать экран информации об игре"
+  },
+  "splash_show_text": {
+   "display_name": "Заставка: показать текст",
+   "description": "Показывает сообщение и приостанавливает игру, пока игрок его не закроет",
+   "parameters": {
+    "text": {
+     "display_name": "Текст"
+    }
+   }
+  },
+  "splash_show_image": {
+   "display_name": "Заставка: показать изображение",
+   "description": "Показывает спрайт во весь экран и приостанавливает игру, пока игрок его не закроет",
+   "parameters": {
+    "image": {
+     "display_name": "Спрайт"
+    }
+   }
+  },
+  "save_game": {
+   "display_name": "Сохранить игру",
+   "description": "Сохраняет в файл текущую комнату, очки, жизни, здоровье, глобальные переменные и состояние экземпляров",
+   "parameters": {
+    "filename": {
+     "display_name": "Имя файла"
+    }
+   }
+  },
+  "load_game": {
+   "display_name": "Загрузить игру",
+   "description": "Восстанавливает комнату, очки, жизни, здоровье, глобальные переменные и состояние экземпляров из файла сохранения",
+   "parameters": {
+    "filename": {
+     "display_name": "Имя файла"
+    }
+   }
+  },
+  "set_room_caption": {
+   "display_name": "Задать заголовок комнаты",
+   "description": "Задать заголовок окна игры",
+   "parameters": {
+    "caption": {
+     "display_name": "Заголовок"
+    }
+   }
+  },
+  "clear_highscore": {
+   "display_name": "Очистить таблицу рекордов",
+   "description": "Очистить все записи таблицы рекордов"
+  },
+  "create_particle_system": {
+   "display_name": "Создать систему частиц",
+   "description": "Создаёт систему частиц, привязанную к этому экземпляру (заменяет существующую)",
+   "parameters": {
+    "depth": {
+     "display_name": "Глубина"
+    }
+   }
+  },
+  "destroy_particle_system": {
+   "display_name": "Удалить систему частиц",
+   "description": "Удаляет систему частиц этого экземпляра вместе со всеми частицами и источниками"
+  },
+  "clear_particles": {
+   "display_name": "Очистить частицы",
+   "description": "Удаляет все активные частицы, сохраняя типы частиц и источники"
+  },
+  "create_particle_type": {
+   "display_name": "Создать тип частиц",
+   "description": "Задаёт новый внешний вид или поведение частиц (возвращённый идентификатор типа запоминается для следующего действия, использующего тип частиц)",
+   "parameters": {
+    "sprite": {
+     "display_name": "Спрайт"
+    },
+    "size_min": {
+     "display_name": "Мин. размер"
+    },
+    "size_max": {
+     "display_name": "Макс. размер"
+    },
+    "size_increase": {
+     "display_name": "Изменение размера/шаг"
+    },
+    "color": {
+     "display_name": "Цвет"
+    },
+    "alpha": {
+     "display_name": "Прозрачность"
+    },
+    "speed_min": {
+     "display_name": "Мин. скорость"
+    },
+    "speed_max": {
+     "display_name": "Макс. скорость"
+    },
+    "direction_min": {
+     "display_name": "Мин. направление"
+    },
+    "direction_max": {
+     "display_name": "Макс. направление"
+    },
+    "life_min": {
+     "display_name": "Мин. время жизни (шаги)"
+    },
+    "life_max": {
+     "display_name": "Макс. время жизни (шаги)"
+    }
+   }
+  },
+  "create_emitter": {
+   "display_name": "Создать источник",
+   "description": "Создаёт область-источник частиц (возвращённый идентификатор запоминается для следующего действия, использующего источник)",
+   "parameters": {
+    "width": {
+     "display_name": "Ширина"
+    },
+    "height": {
+     "display_name": "Высота"
+    },
+    "shape": {
+     "display_name": "Форма",
+     "default_label": "прямоугольник",
+     "choice_labels": [
+      "прямоугольник",
+      "эллипс",
+      "ромб",
+      "линия"
+     ]
+    }
+   }
+  },
+  "destroy_emitter": {
+   "display_name": "Удалить источник",
+   "description": "Удаляет последний созданный источник"
+  },
+  "burst_particles": {
+   "display_name": "Выпустить частицы",
+   "description": "Выпускает одиночный залп частиц из последнего созданного источника",
+   "parameters": {
+    "particle_type": {
+     "display_name": "Тип частиц"
+    },
+    "number": {
+     "display_name": "Число"
+    }
+   }
+  },
+  "stream_particles": {
+   "display_name": "Испускать частицы потоком",
+   "description": "Непрерывно выпускает частицы на каждом шаге из последнего созданного источника (0 — остановить)",
+   "parameters": {
+    "particle_type": {
+     "display_name": "Тип частиц"
+    },
+    "number": {
+     "display_name": "Количество/шаг"
+    }
+   }
+  },
+  "set_timeline": {
+   "display_name": "Задать временную шкалу",
+   "description": "Задаёт метку временной шкалы этого экземпляра и сбрасывает его позицию в 0 (только учёт — см. примечание к категории)",
+   "parameters": {
+    "timeline": {
+     "display_name": "Временная шкала"
+    }
+   }
+  },
+  "set_timeline_position": {
+   "display_name": "Задать позицию на шкале",
+   "description": "Задаёт (или сдвигает) позицию этого экземпляра на временной шкале",
+   "parameters": {
+    "position": {
+     "display_name": "Позиция"
+    },
+    "relative": {
+     "display_name": "Относительно"
+    }
+   }
+  },
+  "set_timeline_speed": {
+   "display_name": "Задать скорость шкалы",
+   "description": "Задаёт множитель скорости воспроизведения временной шкалы",
+   "parameters": {
+    "speed": {
+     "display_name": "Скорость"
+    }
+   }
+  },
+  "start_timeline": {
+   "display_name": "Запустить шкалу",
+   "description": "Запускает или продолжает воспроизведение временной шкалы с текущей позиции"
+  },
+  "pause_timeline": {
+   "display_name": "Приостановить шкалу",
+   "description": "Приостанавливает воспроизведение временной шкалы на текущей позиции"
+  },
+  "stop_timeline": {
+   "display_name": "Остановить шкалу",
+   "description": "Останавливает воспроизведение временной шкалы и сбрасывает позицию в 0"
+  },
+  "play_sound": {
+   "display_name": "Воспроизвести звук",
+   "description": "Воспроизвести звуковой эффект один раз",
+   "parameters": {
+    "sound": {
+     "display_name": "Звук"
+    },
+    "volume": {
+     "display_name": "Громкость"
+    }
+   }
+  },
+  "play_music": {
+   "display_name": "Воспроизвести музыку",
+   "description": "Воспроизвести фоновую музыку (циклически)",
+   "parameters": {
+    "music": {
+     "display_name": "Музыка"
+    },
+    "loop": {
+     "display_name": "Повторять"
+    },
+    "volume": {
+     "display_name": "Громкость"
+    }
+   }
+  },
+  "stop_music": {
+   "display_name": "Остановить музыку",
+   "description": "Остановить фоновую музыку"
+  },
+  "set_volume": {
+   "display_name": "Задать громкость",
+   "description": "Задать общую громкость звука/музыки",
+   "parameters": {
+    "volume": {
+     "display_name": "Громкость"
+    }
+   }
+  }
+ },
+ "names": {
+  "actions": {
+   "move_grid": {
+    "label": "Движение по сетке",
+    "description": "Переместиться на одну клетку сетки в указанном направлении",
+    "parameters": {
+     "direction": {
+      "label": "Направление",
+      "description": "Направление движения",
+      "choices": [
+       "влево",
+       "вправо",
+       "вверх",
+       "вниз"
+      ]
+     },
+     "grid_size": {
+      "label": "Размер сетки",
+      "description": "Размер клетки сетки в пикселях"
+     }
+    }
+   },
+   "set_hspeed": {
+    "label": "Задать горизонтальную скорость",
+    "description": "Задать горизонтальную скорость движения",
+    "parameters": {
+     "speed": {
+      "label": "Горизонтальная скорость",
+      "description": "Скорость в пикселях за кадр"
+     }
+    }
+   },
+   "set_vspeed": {
+    "label": "Задать вертикальную скорость",
+    "description": "Задать вертикальную скорость движения",
+    "parameters": {
+     "speed": {
+      "label": "Вертикальная скорость",
+      "description": "Скорость в пикселях за кадр"
+     }
+    }
+   },
+   "stop_movement": {
+    "label": "Остановить движение",
+    "description": "Обнулить обе скорости"
+   },
+   "snap_to_grid": {
+    "label": "Привязать к сетке",
+    "description": "Выровнять позицию экземпляра по сетке",
+    "parameters": {
+     "grid_size": {
+      "label": "Размер сетки",
+      "description": "Размер клетки сетки в пикселях"
+     }
+    }
+   },
+   "if_on_grid": {
+    "label": "Если на сетке",
+    "description": "Проверить, выровнен ли объект по сетке",
+    "parameters": {
+     "grid_size": {
+      "label": "Размер сетки",
+      "description": "Размер клетки сетки в пикселях"
+     },
+     "then_actions": {
+      "label": "Действия «тогда»",
+      "description": "Действия, если на сетке"
+     },
+     "else_actions": {
+      "label": "Действия «иначе»",
+      "description": "Действия, если не на сетке"
+     }
+    }
+   },
+   "stop_if_no_keys": {
+    "label": "Остановить, если нет нажатых клавиш",
+    "description": "Остановить движение по сетке, когда не нажата ни одна клавиша движения (идеально для плавной привязки к сетке)",
+    "parameters": {
+     "grid_size": {
+      "label": "Размер сетки",
+      "description": "Размер клетки сетки в пикселях"
+     }
+    }
+   },
+   "if_condition": {
+    "label": "Если условие",
+    "description": "Условная проверка с действиями тогда/иначе"
+   },
+   "if_collision_at": {
+    "label": "Если столкновение в",
+    "description": "Проверить столкновение в позиции",
+    "parameters": {
+     "x": {
+      "label": "Позиция X",
+      "description": "Выражение позиции X"
+     },
+     "y": {
+      "label": "Позиция Y",
+      "description": "Выражение позиции Y"
+     },
+     "object_type": {
+      "label": "Тип объекта",
+      "description": "Тип объекта для проверки",
+      "choices": [
+       "любой",
+       "твёрдый"
+      ]
+     },
+     "then_actions": {
+      "label": "Действия «тогда»",
+      "description": "Действия, если найдено столкновение"
+     },
+     "else_actions": {
+      "label": "Действия «иначе»",
+      "description": "Действия, если столкновения нет"
+     }
+    }
+   },
+   "if_can_push": {
+    "label": "Если можно толкнуть",
+    "description": "Проверить, можно ли толкнуть ящик/объект в текущем направлении (в стиле Sokoban)",
+    "parameters": {
+     "direction": {
+      "label": "Направление",
+      "description": "Направление для проверки толкания",
+      "choices": [
+       "вперёд"
+      ]
+     },
+     "object_type": {
+      "label": "Тип объекта",
+      "description": "Тип толкаемого объекта"
+     },
+     "then_action": {
+      "label": "Действие «тогда»",
+      "description": "Действие, если толкание возможно",
+      "choices": [
+       "push_and_move",
+       "нет"
+      ]
+     },
+     "else_action": {
+      "label": "Действие «иначе»",
+      "description": "Действие, если толкание заблокировано",
+      "choices": [
+       "stop_movement",
+       "нет"
+      ]
+     }
+    }
+   },
+   "set_variable": {
+    "label": "Задать переменную",
+    "description": "Задать переменную экземпляра или глобальную",
+    "parameters": {
+     "variable": {
+      "label": "Переменная",
+      "description": "Имя переменной"
+     },
+     "value": {
+      "label": "Значение",
+      "description": "Значение (число, строка или выражение)"
+     },
+     "scope": {
+      "label": "Область",
+      "description": "Область видимости переменной",
+      "choices": [
+       "сам",
+       "другой",
+       "глобальная"
+      ]
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Добавить к текущему значению вместо замены"
+     }
+    }
+   },
+   "test_variable": {
+    "label": "Проверить переменную",
+    "description": "Проверить значение переменной экземпляра или глобальной",
+    "parameters": {
+     "variable": {
+      "label": "Переменная",
+      "description": "Имя переменной"
+     },
+     "value": {
+      "label": "Значение",
+      "description": "Значение для сравнения"
+     },
+     "scope": {
+      "label": "Область",
+      "description": "Область видимости переменной",
+      "choices": [
+       "сам",
+       "другой",
+       "глобальная"
+      ]
+     },
+     "operation": {
+      "label": "Операция",
+      "description": "Оператор сравнения",
+      "choices": [
+       "равно",
+       "меньше",
+       "больше",
+       "меньше или равно",
+       "больше или равно",
+       "не равно"
+      ]
+     }
+    }
+   },
+   "show_message": {
+    "label": "Показать сообщение",
+    "description": "Показать сообщение",
+    "parameters": {
+     "message": {
+      "label": "Сообщение",
+      "description": "Текст сообщения"
+     }
+    }
+   },
+   "restart_room": {
+    "label": "Перезапустить комнату",
+    "description": "Перезапустить текущую комнату"
+   },
+   "next_room": {
+    "label": "Следующая комната",
+    "description": "Перейти к следующей комнате"
+   },
+   "enable_views": {
+    "label": "Включить виды",
+    "description": "Включить или выключить систему камеры/вида комнаты (позволяет уровню прокручиваться, когда он больше окна)",
+    "parameters": {
+     "enable": {
+      "label": "Включить",
+      "description": "Вкл. = виды камеры; выкл. = рисовать всю комнату сразу"
+     }
+    }
+   },
+   "set_view": {
+    "label": "Настроить вид",
+    "description": "Настроить вид камеры: какую часть комнаты он показывает, где рисуется на экране, и объект для слежения",
+    "parameters": {
+     "view": {
+      "label": "Вид (0-7)",
+      "description": "Какой из 8 видов настроить"
+     },
+     "visible": {
+      "label": "Видимый",
+      "description": "Рисовать этот вид"
+     },
+     "view_x": {
+      "label": "Вид X (комната)",
+      "description": "Левый край показанной области комнаты"
+     },
+     "view_y": {
+      "label": "Вид Y (комната)",
+      "description": "Верхний край показанной области комнаты"
+     },
+     "view_w": {
+      "label": "Ширина вида",
+      "description": "Ширина показанной области комнаты"
+     },
+     "view_h": {
+      "label": "Высота вида",
+      "description": "Высота показанной области комнаты"
+     },
+     "port_x": {
+      "label": "Порт X (экран)",
+      "description": "Левый край на экране"
+     },
+     "port_y": {
+      "label": "Порт Y (экран)",
+      "description": "Верхний край на экране"
+     },
+     "port_w": {
+      "label": "Ширина порта",
+      "description": "Ширина, нарисованная на экране"
+     },
+     "port_h": {
+      "label": "Высота порта",
+      "description": "Высота, нарисованная на экране"
+     },
+     "follow": {
+      "label": "Следовать за объектом",
+      "description": "Объект, за которым следит камера (пусто = фиксированный вид)"
+     },
+     "hborder": {
+      "label": "Граница по горизонтали",
+      "description": "Горизонтальная граница перед прокруткой камеры"
+     },
+     "vborder": {
+      "label": "Граница по вертикали",
+      "description": "Вертикальная граница перед прокруткой камеры"
+     },
+     "hspeed": {
+      "label": "Макс. прокрутка по горизонтали",
+      "description": "Макс. горизонтальная скорость прокрутки (-1 = мгновенно)"
+     },
+     "vspeed": {
+      "label": "Макс. прокрутка по вертикали",
+      "description": "Макс. вертикальная скорость прокрутки (-1 = мгновенно)"
+     }
+    }
+   },
+   "previous_room": {
+    "label": "Предыдущая комната",
+    "description": "Перейти к предыдущей комнате"
+   },
+   "if_next_room_exists": {
+    "label": "Если следующая комната существует",
+    "description": "Проверить, есть ли следующая комната после текущей",
+    "parameters": {
+     "then_actions": {
+      "label": "Действия «тогда»",
+      "description": "Действия, если следующая комната существует"
+     },
+     "else_actions": {
+      "label": "Действия «иначе»",
+      "description": "Действия, если следующей комнаты не существует"
+     }
+    }
+   },
+   "if_previous_room_exists": {
+    "label": "Если предыдущая комната существует",
+    "description": "Проверить, есть ли предыдущая комната перед текущей",
+    "parameters": {
+     "then_actions": {
+      "label": "Действия «тогда»",
+      "description": "Действия, если предыдущая комната существует"
+     },
+     "else_actions": {
+      "label": "Действия «иначе»",
+      "description": "Действия, если предыдущей комнаты не существует"
+     }
+    }
+   },
+   "move_free": {
+    "label": "Свободное движение",
+    "description": "Движение в точном направлении (0-360 градусов)",
+    "parameters": {
+     "direction": {
+      "label": "Направление",
+      "description": "Направление в градусах (0=вправо, 90=вверх, против часовой стрелки)"
+     },
+     "speed": {
+      "label": "Скорость",
+      "description": "Скорость движения"
+     }
+    }
+   },
+   "set_gravity": {
+    "label": "Задать гравитацию",
+    "description": "Задать направление и силу гравитации",
+    "parameters": {
+     "direction": {
+      "label": "Направление",
+      "description": "Направление гравитации в градусах (270=вниз)"
+     },
+     "gravity": {
+      "label": "Гравитация",
+      "description": "Сила гравитации (добавляется каждый шаг)"
+     }
+    }
+   },
+   "set_friction": {
+    "label": "Задать трение",
+    "description": "Задать трение (замедление)",
+    "parameters": {
+     "friction": {
+      "label": "Трение",
+      "description": "Величина трения (вычитается из скорости каждый шаг)"
+     }
+    }
+   },
+   "reverse_horizontal": {
+    "label": "Обратить горизонтально",
+    "description": "Обратить направление горизонтального движения"
+   },
+   "reverse_vertical": {
+    "label": "Обратить вертикально",
+    "description": "Обратить направление вертикального движения"
+   },
+   "bounce": {
+    "label": "Отскок",
+    "description": "Отскакивать от сплошных объектов"
+   },
+   "move_to_contact": {
+    "label": "Движение до контакта",
+    "description": "Двигаться в направлении, пока не коснётся объекта (или максимального расстояния)",
+    "parameters": {
+     "direction": {
+      "label": "Направление",
+      "description": "Направление в градусах (0=вправо, 90=вверх, 180=влево, 270=вниз) или выражение. По умолчанию «direction» = текущее направление экземпляра (привязка к столкновению)."
+     },
+     "max_distance": {
+      "label": "Макс. расстояние",
+      "description": "Максимальное расстояние движения, в пикселях"
+     },
+     "object": {
+      "label": "Против",
+      "description": "Остановиться при контакте с: «all» всеми экземплярами, «solid» только сплошными объектами или конкретным именем объекта.",
+      "choices": [
+       "все",
+       "твёрдый"
+      ]
+     }
+    }
+   },
+   "wrap_around_room": {
+    "label": "Оборачивание вокруг комнаты",
+    "description": "Появиться с противоположной стороны комнаты"
+   },
+   "set_speed": {
+    "label": "Задать скорость",
+    "description": "Задать скорость движения (величину)",
+    "parameters": {
+     "speed": {
+      "label": "Скорость",
+      "description": "Скорость движения"
+     }
+    }
+   },
+   "set_direction": {
+    "label": "Задать направление",
+    "description": "Задать направление движения",
+    "parameters": {
+     "direction": {
+      "label": "Направление",
+      "description": "Направление в градусах (0=вправо, 90=вверх)"
+     }
+    }
+   },
+   "test_expression": {
+    "label": "Проверить выражение",
+    "description": "Проверить, истинно ли выражение",
+    "parameters": {
+     "expression": {
+      "label": "Выражение",
+      "description": "Выражение для вычисления (истина, если >= 0.5)"
+     },
+     "then_actions": {
+      "label": "Действия «тогда»",
+      "description": "Действия, если истина"
+     },
+     "else_actions": {
+      "label": "Действия «иначе»",
+      "description": "Действия, если ложь"
+     }
+    }
+   },
+   "check_empty": {
+    "label": "Проверить на пустоту",
+    "description": "Истина, когда (x, y) свободно от столкновений. Используйте со start_block/end_block, чтобы управлять следующим(и) действием(ями), в стиле GM.",
+    "parameters": {
+     "x": {
+      "description": "Позиция X для проверки (выражение допустимо, напр. self.x + 32)"
+     },
+     "y": {
+      "description": "Позиция Y для проверки (выражение допустимо, напр. self.y + 32)"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Трактовать X/Y как смещения от позиции этого экземпляра вместо абсолютных координат"
+     },
+     "objects": {
+      "label": "Объекты",
+      "description": "Какие экземпляры считаются занимающими позицию",
+      "choices": [
+       "твёрдый",
+       "все"
+      ]
+     }
+    }
+   },
+   "start_block": {
+    "label": "Начало блока",
+    "description": "Начать блок действий (для группировки)"
+   },
+   "end_block": {
+    "label": "Конец блока",
+    "description": "Завершить блок действий"
+   },
+   "else_action": {
+    "label": "Иначе",
+    "description": "Обозначает ветвь «иначе» условия"
+   },
+   "repeat": {
+    "label": "Повторить",
+    "description": "Повторить следующее действие/блок N раз",
+    "parameters": {
+     "times": {
+      "label": "Раз",
+      "description": "Количество повторений"
+     },
+     "actions": {
+      "label": "Действия",
+      "description": "Действия для повторения"
+     }
+    }
+   },
+   "exit_event": {
+    "label": "Выйти из события",
+    "description": "Прекратить выполнение оставшихся действий в этом событии"
+   },
+   "set_alarm": {
+    "label": "Установить будильник",
+    "description": "Установить будильник",
+    "parameters": {
+     "alarm_number": {
+      "label": "Номер будильника",
+      "description": "Какой будильник (0-11)"
+     },
+     "steps": {
+      "label": "Шаги",
+      "description": "Количество шагов до срабатывания будильника (30 = 0,5 с при 60 FPS)"
+     }
+    }
+   },
+   "sleep": {
+    "label": "Пауза",
+    "description": "Приостановить игру на определённое количество миллисекунд, затем продолжить. Звуки продолжают воспроизводиться во время паузы (например, чтобы звук завершился перед сменой комнаты). Примечание: рендеринг и ввод заморожены во время паузы, поэтому держите длительность короткой.",
+    "parameters": {
+     "milliseconds": {
+      "label": "Миллисекунды",
+      "description": "Длительность паузы в миллисекундах (1000 = 1 секунда)"
+     }
+    }
+   },
+   "set_score": {
+    "label": "Задать счёт",
+    "description": "Задать счёт или добавить к нему с помощью «Относительно»",
+    "parameters": {
+     "value": {
+      "label": "Значение счёта",
+      "description": "Значение счёта для установки"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Добавить к текущему счёту вместо замены"
+     }
+    }
+   },
+   "set_lives": {
+    "label": "Задать жизни",
+    "description": "Задать жизни или добавить к ним с помощью «Относительно»",
+    "parameters": {
+     "value": {
+      "label": "Жизни",
+      "description": "Количество жизней"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Добавить к текущим жизням вместо замены"
+     }
+    }
+   },
+   "set_health": {
+    "label": "Задать здоровье",
+    "description": "Задать здоровье или добавить к нему с помощью «Относительно»",
+    "parameters": {
+     "value": {
+      "label": "Здоровье",
+      "description": "Значение здоровья (0-100)"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Добавить к текущему здоровью вместо замены"
+     }
+    }
+   },
+   "set_window_caption": {
+    "label": "Задать заголовок окна",
+    "description": "Настроить отображение счёта/жизней/здоровья в заголовке окна",
+    "parameters": {
+     "show_score": {
+      "label": "Показывать счёт",
+      "description": "Добавить текущий счёт в заголовок окна"
+     },
+     "show_lives": {
+      "label": "Показывать жизни",
+      "description": "Добавить текущее количество жизней в заголовок окна"
+     },
+     "show_health": {
+      "label": "Показывать здоровье",
+      "description": "Добавить текущее значение здоровья в заголовок окна"
+     },
+     "caption": {
+      "label": "Префикс заголовка",
+      "description": "Необязательный префикс заголовка, показываемый перед счётчиками"
+     }
+    }
+   },
+   "destroy_instance": {
+    "label": "Уничтожить экземпляр",
+    "description": "Уничтожить экземпляр"
+   },
+   "destroy_at_position": {
+    "label": "Уничтожить в позиции",
+    "description": "Уничтожить экземпляры в радиусе от (x, y)",
+    "parameters": {
+     "object": {
+      "label": "Объект",
+      "description": "Какой тип объекта уничтожить. «all» уничтожает каждый экземпляр в радиусе; «solid» только сплошные (напр. стены); «non-solid» всё, кроме сплошных.",
+      "choices": [
+       "все",
+       "твёрдый",
+       "нетвёрдый"
+      ]
+     },
+     "x": {
+      "description": "Позиция X (выражение допустимо, напр. self.x)"
+     },
+     "y": {
+      "description": "Позиция Y (выражение допустимо, напр. self.y)"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Трактовать X/Y как смещения от позиции этого экземпляра вместо абсолютных координат"
+     },
+     "radius": {
+      "label": "Радиус",
+      "description": "Радиус в пикселях вокруг (x, y). По умолчанию 32 = ~одна клетка сетки."
+     }
+    }
+   },
+   "create_instance": {
+    "label": "Создать экземпляр",
+    "description": "Создать новый экземпляр",
+    "parameters": {
+     "object": {
+      "label": "Объект",
+      "description": "Объект для создания"
+     },
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Позиция относительно текущего экземпляра"
+     }
+    }
+   },
+   "change_instance": {
+    "label": "Изменить экземпляр",
+    "description": "Превратить в другой тип объекта",
+    "parameters": {
+     "object": {
+      "label": "Превратить в",
+      "description": "Новый тип объекта"
+     },
+     "perform_events": {
+      "label": "Выполнять события",
+      "description": "Выполнить события уничтожения/создания"
+     }
+    }
+   },
+   "set_sprite": {
+    "label": "Задать спрайт",
+    "description": "Изменить спрайт и/или кадр/скорость анимации экземпляра",
+    "parameters": {
+     "sprite": {
+      "label": "Спрайт",
+      "description": "Спрайт для использования (или «<self>», чтобы сохранить текущий)"
+     },
+     "subimage": {
+      "label": "Кадр",
+      "description": "Индекс кадра для установки; -1 оставляет без изменений"
+     },
+     "speed": {
+      "label": "Скорость",
+      "description": "Скорость анимации; -1 оставляет без изменений"
+     }
+    }
+   },
+   "jump_to_position": {
+    "label": "Перейти к позиции",
+    "description": "Мгновенно переместить в позицию",
+    "parameters": {
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Добавить к текущей позиции вместо установки абсолютной"
+     }
+    }
+   },
+   "game_end": {
+    "label": "Завершить игру",
+    "description": "Завершить игру"
+   },
+   "comment": {
+    "label": "Комментарий",
+    "description": "Комментарий в списке действий (без влияния во время выполнения)",
+    "parameters": {
+     "text": {
+      "label": "Комментарий",
+      "description": "Произвольный текст комментария"
+     }
+    }
+   },
+   "goto_room": {
+    "label": "Перейти в комнату",
+    "description": "Переключиться на конкретную комнату",
+    "parameters": {
+     "room": {
+      "label": "Комната",
+      "description": "Имя целевой комнаты"
+     },
+     "transition": {
+      "label": "Переход",
+      "description": "Эффект перехода (сейчас принимается, но не отображается)",
+      "choices": [
+       "нет"
+      ]
+     }
+    }
+   },
+   "set_room_speed": {
+    "label": "Задать скорость комнаты",
+    "description": "Изменить частоту кадров игры (кадров в секунду)",
+    "parameters": {
+     "speed": {
+      "label": "Скорость (FPS)",
+      "description": "Целевая частота кадров в секунду (1-240)"
+     }
+    }
+   },
+   "set_room_persistent": {
+    "label": "Задать постоянство комнаты",
+    "description": "Сохраняет ли текущая комната своё активное состояние (позиции экземпляров, уничтоженные экземпляры и т. д.) при выходе игрока и последующем возвращении, вместо пересборки заново из исходной раскладки при каждом посещении",
+    "parameters": {
+     "persistent": {
+      "label": "Постоянный",
+      "description": "Сохранять состояние этой комнаты при повторном посещении"
+     }
+    }
+   },
+   "set_background_color": {
+    "label": "Задать цвет фона",
+    "description": "Изменить цвет фона текущей комнаты",
+    "parameters": {
+     "color": {
+      "label": "Цвет",
+      "description": "Цвет фона"
+     },
+     "show_color": {
+      "label": "Показывать цвет",
+      "description": "Виден ли цвет фона (при выключении заливается чёрным)"
+     }
+    }
+   },
+   "set_background": {
+    "label": "Задать фон",
+    "description": "Задать фоновое изображение текущей комнаты с параметрами повтора и прокрутки",
+    "parameters": {
+     "background": {
+      "label": "Фон",
+      "description": "Имя ресурса фона или спрайта"
+     },
+     "visible": {
+      "label": "Видимый",
+      "description": "Показывать фон"
+     },
+     "foreground": {
+      "label": "Передний план",
+      "description": "Рисовать перед экземплярами вместо позади них"
+     },
+     "tiled_h": {
+      "label": "Повторять по горизонтали",
+      "description": "Повторять фон по ширине комнаты"
+     },
+     "tiled_v": {
+      "label": "Повторять по вертикали",
+      "description": "Повторять фон по высоте комнаты"
+     },
+     "hspeed": {
+      "label": "Скорость прокрутки по горизонтали",
+      "description": "Скорость автопрокрутки по горизонтали в пикселях/кадр"
+     },
+     "vspeed": {
+      "label": "Скорость прокрутки по вертикали",
+      "description": "Скорость автопрокрутки по вертикали в пикселях/кадр"
+     }
+    }
+   },
+   "create_random_instance": {
+    "label": "Создать случайный экземпляр",
+    "description": "Создать один из нескольких типов объектов, выбранный случайно",
+    "parameters": {
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "object1": {
+      "label": "Объект 1",
+      "description": "Первый объект-кандидат"
+     },
+     "object2": {
+      "label": "Объект 2",
+      "description": "Второй объект-кандидат"
+     },
+     "object3": {
+      "label": "Объект 3",
+      "description": "Третий объект-кандидат"
+     },
+     "object4": {
+      "label": "Объект 4",
+      "description": "Четвёртый объект-кандидат"
+     }
+    }
+   },
+   "start_moving_direction": {
+    "label": "Начать движение (направление)",
+    "description": "Начать движение в направлении с заданной скоростью",
+    "parameters": {
+     "directions": {
+      "label": "Направления",
+      "description": "Направление(я) движения — отметьте одно или несколько, чтобы каждый шаг выбирать случайное. Центральная клетка — остановка.",
+      "choices": [
+       "вверх-влево",
+       "вверх",
+       "вверх-вправо",
+       "влево",
+       "стоп",
+       "вправо",
+       "вниз-влево",
+       "вниз",
+       "вниз-вправо"
+      ]
+     },
+     "direction_expr": {
+      "label": "Выражение направления",
+      "description": "Альтернатива: произвольное выражение, вычисляемое как градусы"
+     },
+     "speed": {
+      "label": "Скорость",
+      "description": "Скорость в пикселях за кадр"
+     }
+    }
+   },
+   "execute_code": {
+    "label": "Выполнить код",
+    "description": "Выполнить встроенный блок кода Python",
+    "parameters": {
+     "code": {
+      "label": "Код",
+      "description": "Код Python для вычисления относительно экземпляра"
+     }
+    }
+   },
+   "execute_script": {
+    "label": "Выполнить скрипт",
+    "description": "Выполнить один из скриптов проекта",
+    "parameters": {
+     "script": {
+      "label": "Скрипт",
+      "description": "Имя скрипта проекта для запуска"
+     },
+     "arg0": {
+      "label": "Аргумент 0",
+      "description": "Доступно в скрипте как argument0"
+     },
+     "arg1": {
+      "label": "Аргумент 1",
+      "description": "Доступно в скрипте как argument1"
+     },
+     "arg2": {
+      "label": "Аргумент 2",
+      "description": "Доступно в скрипте как argument2"
+     },
+     "arg3": {
+      "label": "Аргумент 3",
+      "description": "Доступно в скрипте как argument3"
+     },
+     "arg4": {
+      "label": "Аргумент 4",
+      "description": "Доступно в скрипте как argument4"
+     }
+    }
+   },
+   "test_health": {
+    "label": "Проверить здоровье",
+    "description": "Условие: сравнить текущее здоровье со значением",
+    "parameters": {
+     "operation": {
+      "label": "Операция",
+      "description": "Оператор сравнения",
+      "choices": [
+       "равно",
+       "меньше",
+       "больше",
+       "меньше или равно",
+       "больше или равно",
+       "не равно"
+      ]
+     },
+     "value": {
+      "label": "Значение",
+      "description": "Значение для сравнения"
+     }
+    }
+   },
+   "show_highscore": {
+    "label": "Показать таблицу рекордов",
+    "description": "Показать диалог таблицы рекордов",
+    "parameters": {
+     "background": {
+      "label": "Цвет фона",
+      "description": "Цвет фона диалога"
+     },
+     "new_color": {
+      "label": "Цвет новой записи",
+      "description": "Цвет для новой (квалифицированной) записи"
+     },
+     "other_color": {
+      "label": "Цвет остальных записей",
+      "description": "Цвет для остальных записей"
+     },
+     "allow_new_entry": {
+      "label": "Разрешить новую запись",
+      "description": "Запросить имя, если текущий счёт квалифицируется"
+     }
+    }
+   },
+   "if_object_exists": {
+    "label": "Если объект существует",
+    "description": "Условие: истина, если существует хотя бы один экземпляр объекта",
+    "parameters": {
+     "object": {
+      "label": "Объект",
+      "description": "Тип объекта для проверки"
+     },
+     "not_flag": {
+      "label": "Инвертировать",
+      "description": "Инвертировать результат (действовать, когда объект НЕ существует)"
+     }
+    }
+   },
+   "restart_game": {
+    "label": "Перезапустить игру",
+    "description": "Перезапустить игру со стартовой комнаты"
+   },
+   "jump_to_start": {
+    "label": "Перейти к стартовой позиции",
+    "description": "Вернуть экземпляр в позицию создания"
+   },
+   "if_collision": {
+    "label": "Если столкновение",
+    "description": "Условие: истина, если экземпляр столкнулся бы со смещением (x, y)",
+    "parameters": {
+     "x": {
+      "label": "Смещение X",
+      "description": "Горизонтальное смещение для проверки"
+     },
+     "y": {
+      "label": "Смещение Y",
+      "description": "Вертикальное смещение для проверки"
+     },
+     "object": {
+      "label": "Против",
+      "description": "«any», «solid» или имя объекта",
+      "choices": [
+       "любой",
+       "твёрдый"
+      ]
+     },
+     "not_flag": {
+      "label": "Инвертировать",
+      "description": "Инвертировать результат"
+     }
+    }
+   },
+   "set_direction_speed": {
+    "label": "Задать направление и скорость",
+    "description": "Задать направление (в градусах) и величину скорости экземпляра",
+    "parameters": {
+     "direction": {
+      "label": "Направление",
+      "description": "Направление в градусах (0=вправо, 90=вверх)"
+     },
+     "speed": {
+      "label": "Скорость",
+      "description": "Скорость в пикселях за кадр"
+     }
+    }
+   },
+   "create_moving_instance": {
+    "label": "Создать движущийся экземпляр",
+    "description": "Создать экземпляр и начать его движение в направлении",
+    "parameters": {
+     "object": {
+      "label": "Объект",
+      "description": "Объект для создания"
+     },
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "speed": {
+      "label": "Скорость",
+      "description": "Начальная величина скорости"
+     },
+     "direction": {
+      "label": "Направление",
+      "description": "Начальное направление в градусах"
+     }
+    }
+   },
+   "draw_score": {
+    "label": "Нарисовать счёт",
+    "description": "Нарисовать текущий счёт на экране",
+    "parameters": {
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "caption": {
+      "label": "Заголовок",
+      "description": "Текст, показываемый перед значением счёта"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Рисовать относительно позиции этого экземпляра вместо абсолютных экранных координат"
+     }
+    }
+   },
+   "draw_text": {
+    "label": "Нарисовать текст",
+    "description": "Нарисовать текстовую строку в позиции",
+    "parameters": {
+     "text": {
+      "label": "Текст",
+      "description": "Текст для рисования (поддерживает выражения)"
+     },
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Рисовать относительно позиции этого экземпляра вместо абсолютных экранных координат"
+     },
+     "color": {
+      "label": "Цвет",
+      "description": "Цвет текста (например, #ffffff). Пусто — активный цвет рисования, иначе чёрный."
+     }
+    }
+   },
+   "draw_lives": {
+    "label": "Нарисовать жизни",
+    "description": "Нарисовать текущее количество жизней в виде повторяющихся изображений спрайта",
+    "parameters": {
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "sprite": {
+      "label": "Спрайт",
+      "description": "Спрайт, рисуемый один раз на каждую оставшуюся жизнь"
+     },
+     "scale": {
+      "label": "Масштаб",
+      "description": "Равномерный коэффициент масштаба для иконки жизни (1.0 = родной размер)"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Рисовать относительно позиции этого экземпляра вместо абсолютных экранных координат"
+     }
+    }
+   },
+   "set_draw_font": {
+    "label": "Задать шрифт рисования",
+    "description": "Задать шрифт и выравнивание для последующего рисования текста",
+    "parameters": {
+     "font": {
+      "label": "Шрифт",
+      "description": "Имя ресурса шрифта (пусто = шрифт по умолчанию)"
+     },
+     "halign": {
+      "label": "Выравнивание по горизонтали",
+      "description": "Горизонтальное выравнивание текста",
+      "choices": [
+       "влево",
+       "по центру",
+       "вправо"
+      ]
+     },
+     "valign": {
+      "label": "Выравнивание по вертикали",
+      "description": "Вертикальное выравнивание текста",
+      "choices": [
+       "сверху",
+       "посередине",
+       "снизу"
+      ]
+     }
+    }
+   },
+   "test_alignment": {
+    "label": "Проверить выравнивание по сетке",
+    "description": "Условие: истина, если экземпляр выровнен по сетке",
+    "parameters": {
+     "hsnap": {
+      "label": "Привязка по горизонтали",
+      "description": "Горизонтальный шаг сетки в пикселях"
+     },
+     "vsnap": {
+      "label": "Привязка по вертикали",
+      "description": "Вертикальный шаг сетки в пикселях"
+     }
+    }
+   },
+   "set_draw_color": {
+    "label": "Задать цвет рисования",
+    "description": "Задать цвет, используемый последующими действиями draw_*",
+    "parameters": {
+     "color": {
+      "label": "Цвет",
+      "description": "Цвет RGB в шестнадцатеричном формате"
+     }
+    }
+   },
+   "fill_color": {
+    "label": "Заполнить экран цветом",
+    "description": "Заполнить всю область просмотра сплошным цветом",
+    "parameters": {
+     "color": {
+      "label": "Цвет",
+      "description": "Цвет RGB в шестнадцатеричном формате"
+     }
+    }
+   },
+   "jump_to_random": {
+    "label": "Перейти в случайную позицию",
+    "description": "Телепортироваться в случайную позицию (при желании с привязкой к сетке)",
+    "parameters": {
+     "snap_h": {
+      "label": "Привязка по горизонтали",
+      "description": "Горизонтальная привязка к сетке (1 = без привязки)"
+     },
+     "snap_v": {
+      "label": "Привязка по вертикали",
+      "description": "Вертикальная привязка к сетке (1 = без привязки)"
+     }
+    }
+   },
+   "draw_scaled_text": {
+    "label": "Нарисовать масштабированный текст",
+    "description": "Нарисовать текст в произвольном масштабе",
+    "parameters": {
+     "text": {
+      "label": "Текст",
+      "description": "Текст для рисования"
+     },
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "xscale": {
+      "label": "Масштаб X",
+      "description": "Коэффициент горизонтального масштаба"
+     },
+     "yscale": {
+      "label": "Масштаб Y",
+      "description": "Коэффициент вертикального масштаба"
+     }
+    }
+   },
+   "draw_rectangle": {
+    "label": "Нарисовать прямоугольник",
+    "description": "Нарисовать заполненный или контурный прямоугольник",
+    "parameters": {
+     "x1": {
+      "description": "Левое X"
+     },
+     "y1": {
+      "description": "Верхнее Y"
+     },
+     "x2": {
+      "description": "Правое X"
+     },
+     "y2": {
+      "description": "Нижнее Y"
+     },
+     "filled": {
+      "label": "Заливка",
+      "description": "Заполненный или только контур"
+     }
+    }
+   },
+   "draw_circle": {
+    "label": "Нарисовать круг",
+    "description": "Нарисовать заполненный или контурный круг",
+    "parameters": {
+     "x": {
+      "description": "Центр X"
+     },
+     "y": {
+      "description": "Центр Y"
+     },
+     "radius": {
+      "label": "Радиус",
+      "description": "Радиус круга"
+     },
+     "filled": {
+      "label": "Заливка",
+      "description": "Заполненный или только контур"
+     }
+    }
+   },
+   "draw_line": {
+    "label": "Нарисовать линию",
+    "description": "Нарисовать линию между двумя точками",
+    "parameters": {
+     "x1": {
+      "description": "Начальное X"
+     },
+     "y1": {
+      "description": "Начальное Y"
+     },
+     "x2": {
+      "description": "Конечное X"
+     },
+     "y2": {
+      "description": "Конечное Y"
+     }
+    }
+   },
+   "draw_ellipse": {
+    "label": "Нарисовать эллипс",
+    "description": "Нарисовать заполненный или контурный эллипс в пределах рамки",
+    "parameters": {
+     "x1": {
+      "description": "Левое X"
+     },
+     "y1": {
+      "description": "Верхнее Y"
+     },
+     "x2": {
+      "description": "Правое X"
+     },
+     "y2": {
+      "description": "Нижнее Y"
+     },
+     "filled": {
+      "label": "Заливка",
+      "description": "Заполненный или только контур"
+     }
+    }
+   },
+   "draw_arrow": {
+    "label": "Нарисовать стрелку",
+    "description": "Нарисовать стрелку от одной точки к другой",
+    "parameters": {
+     "x1": {
+      "description": "Начальное X"
+     },
+     "y1": {
+      "description": "Начальное Y"
+     },
+     "x2": {
+      "description": "X острия"
+     },
+     "y2": {
+      "description": "Y острия"
+     },
+     "tip_size": {
+      "label": "Размер наконечника",
+      "description": "Размер острия стрелки в пикселях"
+     }
+    }
+   },
+   "draw_sprite": {
+    "label": "Нарисовать спрайт",
+    "description": "Нарисовать кадр спрайта в позиции",
+    "parameters": {
+     "sprite": {
+      "label": "Спрайт",
+      "description": "Спрайт для рисования"
+     },
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "subimage": {
+      "label": "Кадр",
+      "description": "Индекс кадра для рисования"
+     }
+    }
+   },
+   "draw_background": {
+    "label": "Нарисовать фон",
+    "description": "Нарисовать фоновое изображение, при желании замостив экран",
+    "parameters": {
+     "background": {
+      "label": "Фон",
+      "description": "Имя ресурса фона"
+     },
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "tiled": {
+      "label": "Плиткой",
+      "description": "Замостить экран"
+     }
+    }
+   },
+   "draw_variable": {
+    "label": "Нарисовать переменную",
+    "description": "Нарисовать значение переменной на экране",
+    "parameters": {
+     "x": {
+      "description": "Позиция X"
+     },
+     "y": {
+      "description": "Позиция Y"
+     },
+     "variable": {
+      "label": "Переменная",
+      "description": "Имя переменной (self.var, global.var или простое имя)"
+     }
+    }
+   },
+   "draw_health_bar": {
+    "label": "Нарисовать полосу здоровья",
+    "description": "Нарисовать текущее здоровье в виде двухцветной полосы",
+    "parameters": {
+     "x1": {
+      "description": "Левое X"
+     },
+     "y1": {
+      "description": "Верхнее Y"
+     },
+     "x2": {
+      "description": "Правое X"
+     },
+     "y2": {
+      "description": "Нижнее Y"
+     },
+     "back_color": {
+      "label": "Цвет фона полосы",
+      "description": "Цвет фона (пустой)"
+     },
+     "bar_color": {
+      "label": "Цвет полосы",
+      "description": "Цвет заполнения (здоровье)"
+     }
+    }
+   },
+   "set_alpha": {
+    "label": "Задать прозрачность",
+    "description": "Задать прозрачность рисования для последующих рисований",
+    "parameters": {
+     "alpha": {
+      "label": "Прозрачность",
+      "description": "Непрозрачность от 0.0 (прозрачно) до 1.0 (непрозрачно)"
+     }
+    }
+   },
+   "set_color": {
+    "label": "Задать цвет",
+    "description": "Задать цвет и прозрачность рисования для последующих рисований",
+    "parameters": {
+     "color": {
+      "label": "Цвет",
+      "description": "Цвет RGB в шестнадцатеричном формате"
+     },
+     "alpha": {
+      "label": "Прозрачность",
+      "description": "Непрозрачность 0.0–1.0"
+     }
+    }
+   },
+   "set_image_index": {
+    "label": "Задать индекс изображения",
+    "description": "Задать текущий кадр анимации спрайта экземпляра",
+    "parameters": {
+     "frame": {
+      "label": "Кадр",
+      "description": "Индекс кадра"
+     }
+    }
+   },
+   "set_image_speed": {
+    "label": "Задать скорость изображения",
+    "description": "Задать скорость воспроизведения анимации спрайта экземпляра",
+    "parameters": {
+     "speed": {
+      "label": "Скорость",
+      "description": "Кадров за шаг (0 = приостановлено)"
+     }
+    }
+   },
+   "start_animation": {
+    "label": "Запустить анимацию",
+    "description": "Возобновить анимацию спрайта экземпляра (image_speed = 1)"
+   },
+   "stop_animation": {
+    "label": "Остановить анимацию",
+    "description": "Приостановить анимацию спрайта экземпляра (image_speed = 0)"
+   },
+   "test_score": {
+    "label": "Проверить счёт",
+    "description": "Условие: сравнить счёт со значением",
+    "parameters": {
+     "value": {
+      "label": "Значение",
+      "description": "Значение для сравнения"
+     },
+     "operation": {
+      "label": "Сравнение",
+      "description": "Оператор сравнения",
+      "choices": [
+       "равно",
+       "меньше",
+       "больше",
+       "меньше или равно",
+       "больше или равно",
+       "не равно"
+      ]
+     }
+    }
+   },
+   "test_lives": {
+    "label": "Проверить жизни",
+    "description": "Условие: сравнить количество жизней со значением",
+    "parameters": {
+     "value": {
+      "label": "Значение",
+      "description": "Значение для сравнения"
+     },
+     "operation": {
+      "label": "Сравнение",
+      "description": "Оператор сравнения",
+      "choices": [
+       "равно",
+       "меньше",
+       "больше",
+       "меньше или равно",
+       "больше или равно",
+       "не равно"
+      ]
+     }
+    }
+   },
+   "test_chance": {
+    "label": "Проверить шанс",
+    "description": "Условие: истина с вероятностью 1 из «sides»",
+    "parameters": {
+     "sides": {
+      "label": "Стороны",
+      "description": "Шанс 1 из N быть истиной"
+     }
+    }
+   },
+   "test_question": {
+    "label": "Задать вопрос",
+    "description": "Условие: показать диалог да/нет; истина, если пользователь отвечает «да»",
+    "parameters": {
+     "question": {
+      "label": "Вопрос",
+      "description": "Вопрос, показываемый игроку"
+     }
+    }
+   },
+   "test_instance_count": {
+    "label": "Проверить количество экземпляров",
+    "description": "Условие: сравнить количество экземпляров объекта",
+    "parameters": {
+     "object": {
+      "label": "Объект",
+      "description": "Объект для подсчёта"
+     },
+     "number": {
+      "label": "Число",
+      "description": "Значение для сравнения"
+     },
+     "operation": {
+      "label": "Сравнение",
+      "description": "Оператор сравнения",
+      "choices": [
+       "равно",
+       "меньше",
+       "больше",
+       "меньше или равно",
+       "больше или равно",
+       "не равно"
+      ]
+     }
+    }
+   },
+   "check_sound": {
+    "label": "Проверить воспроизведение звука",
+    "description": "Условие: истина, если указанный звук сейчас воспроизводится",
+    "parameters": {
+     "sound": {
+      "label": "Звук",
+      "description": "Звук для проверки"
+     },
+     "not_flag": {
+      "label": "Инвертировать",
+      "description": "Инвертировать результат"
+     }
+    }
+   },
+   "check_room": {
+    "label": "Проверить комнату",
+    "description": "Условие: истина, если текущая комната совпадает",
+    "parameters": {
+     "room": {
+      "label": "Комната",
+      "description": "Комната для сравнения"
+     },
+     "not_flag": {
+      "label": "Инвертировать",
+      "description": "Инвертировать результат"
+     }
+    }
+   },
+   "stop_sound": {
+    "label": "Остановить звук",
+    "description": "Остановить воспроизводимый звук",
+    "parameters": {
+     "sound": {
+      "label": "Звук",
+      "description": "Звук для остановки"
+     }
+    }
+   },
+   "move_towards_point": {
+    "label": "Движение к точке",
+    "description": "Двигаться к точке с заданной скоростью",
+    "parameters": {
+     "x": {
+      "description": "Целевое X"
+     },
+     "y": {
+      "description": "Целевое Y"
+     },
+     "speed": {
+      "label": "Скорость",
+      "description": "Скорость движения"
+     }
+    }
+   },
+   "open_webpage": {
+    "label": "Открыть веб-страницу",
+    "description": "Открыть URL в браузере по умолчанию",
+    "parameters": {
+     "url": {
+      "description": "Веб-адрес для открытия"
+     }
+    }
+   },
+   "show_video": {
+    "label": "Показать видео",
+    "description": "Проигрывает видеофайл в стандартном видеоплеере системы: он открывается в отдельном окне, а не рисуется внутри самой игры",
+    "parameters": {
+     "filename": {
+      "label": "Видеофайл",
+      "description": "Путь к видеофайлу"
+     },
+     "fullscreen": {
+      "label": "Полный экран",
+      "description": "Запросить воспроизведение во весь экран (зависит от проигрывателя вашей системы)"
+     }
+    }
+   },
+   "show_info": {
+    "label": "Показать информацию об игре",
+    "description": "Показать экран информации об игре"
+   },
+   "splash_show_text": {
+    "label": "Заставка: показать текст",
+    "description": "Показывает сообщение и приостанавливает игру, пока игрок его не закроет",
+    "parameters": {
+     "text": {
+      "label": "Текст",
+      "description": "Показываемое сообщение"
+     }
+    }
+   },
+   "splash_show_image": {
+    "label": "Заставка: показать изображение",
+    "description": "Показывает спрайт во весь экран и приостанавливает игру, пока игрок его не закроет",
+    "parameters": {
+     "image": {
+      "label": "Спрайт",
+      "description": "Спрайт, показываемый во весь экран"
+     }
+    }
+   },
+   "save_game": {
+    "label": "Сохранить игру",
+    "description": "Сохраняет в файл текущую комнату, очки, жизни, здоровье, глобальные переменные и состояние экземпляров",
+    "parameters": {
+     "filename": {
+      "label": "Имя файла",
+      "description": "Имя файла сохранения (записывается в папку saves/ проекта)"
+     }
+    }
+   },
+   "load_game": {
+    "label": "Загрузить игру",
+    "description": "Восстанавливает комнату, очки, жизни, здоровье, глобальные переменные и состояние экземпляров из файла сохранения",
+    "parameters": {
+     "filename": {
+      "label": "Имя файла",
+      "description": "Имя загружаемого файла сохранения (из папки saves/ проекта)"
+     }
+    }
+   },
+   "set_room_caption": {
+    "label": "Задать заголовок комнаты",
+    "description": "Задать заголовок окна игры",
+    "parameters": {
+     "caption": {
+      "label": "Заголовок",
+      "description": "Текст заголовка окна"
+     }
+    }
+   },
+   "clear_highscore": {
+    "label": "Очистить таблицу рекордов",
+    "description": "Очистить все записи таблицы рекордов"
+   },
+   "create_particle_system": {
+    "label": "Создать систему частиц",
+    "description": "Создаёт систему частиц, привязанную к этому экземпляру (заменяет существующую)",
+    "parameters": {
+     "depth": {
+      "label": "Глубина",
+      "description": "Глубина отрисовки системы частиц (пока не используется для порядка между экземплярами)"
+     }
+    }
+   },
+   "destroy_particle_system": {
+    "label": "Удалить систему частиц",
+    "description": "Удаляет систему частиц этого экземпляра вместе со всеми частицами и источниками"
+   },
+   "clear_particles": {
+    "label": "Очистить частицы",
+    "description": "Удаляет все активные частицы, сохраняя типы частиц и источники"
+   },
+   "create_particle_type": {
+    "label": "Создать тип частиц",
+    "description": "Задаёт новый внешний вид или поведение частиц (возвращённый идентификатор типа запоминается для следующего действия, использующего тип частиц)",
+    "parameters": {
+     "sprite": {
+      "label": "Спрайт",
+      "description": "Спрайт, которым рисуется каждая частица; оставьте пустым для простого цветного круга"
+     },
+     "size_min": {
+      "label": "Мин. размер",
+      "description": "Наименьший размер частицы (коэффициент масштаба)"
+     },
+     "size_max": {
+      "label": "Макс. размер",
+      "description": "Наибольший размер частицы (коэффициент масштаба)"
+     },
+     "size_increase": {
+      "label": "Изменение размера/шаг",
+      "description": "Изменение размера за шаг (отрицательное уменьшает, не ниже 0)"
+     },
+     "color": {
+      "label": "Цвет",
+      "description": "Цвет частицы (используется, когда спрайт не задан)"
+     },
+     "alpha": {
+      "label": "Прозрачность",
+      "description": "Прозрачность (0 — невидимая, 1 — непрозрачная)"
+     },
+     "speed_min": {
+      "label": "Мин. скорость",
+      "description": "Наименьшая скорость движения"
+     },
+     "speed_max": {
+      "label": "Макс. скорость",
+      "description": "Наибольшая скорость движения"
+     },
+     "direction_min": {
+      "label": "Мин. направление",
+      "description": "Наименьший угол направления (0 — вправо, 90 — вверх)"
+     },
+     "direction_max": {
+      "label": "Макс. направление",
+      "description": "Наибольший угол направления"
+     },
+     "life_min": {
+      "label": "Мин. время жизни (шаги)",
+      "description": "Наименьшее время жизни, в шагах"
+     },
+     "life_max": {
+      "label": "Макс. время жизни (шаги)",
+      "description": "Наибольшее время жизни, в шагах"
+     }
+    }
+   },
+   "create_emitter": {
+    "label": "Создать источник",
+    "description": "Создаёт область-источник частиц (возвращённый идентификатор запоминается для следующего действия, использующего источник)",
+    "parameters": {
+     "x": {
+      "description": "X центра источника (координаты комнаты)"
+     },
+     "y": {
+      "description": "Y центра источника (координаты комнаты)"
+     },
+     "width": {
+      "label": "Ширина",
+      "description": "Ширина области источника"
+     },
+     "height": {
+      "label": "Высота",
+      "description": "Высота области источника"
+     },
+     "shape": {
+      "label": "Форма",
+      "description": "Форма области источника, внутри которой появляются частицы",
+      "choices": [
+       "прямоугольник",
+       "эллипс",
+       "ромб",
+       "линия"
+      ]
+     }
+    }
+   },
+   "destroy_emitter": {
+    "label": "Удалить источник",
+    "description": "Удаляет последний созданный источник"
+   },
+   "burst_particles": {
+    "label": "Выпустить частицы",
+    "description": "Выпускает одиночный залп частиц из последнего созданного источника",
+    "parameters": {
+     "particle_type": {
+      "label": "Тип частиц",
+      "description": "Идентификатор типа частиц (из «Создать тип частиц»)"
+     },
+     "number": {
+      "label": "Число",
+      "description": "Сколько частиц выпустить"
+     }
+    }
+   },
+   "stream_particles": {
+    "label": "Испускать частицы потоком",
+    "description": "Непрерывно выпускает частицы на каждом шаге из последнего созданного источника (0 — остановить)",
+    "parameters": {
+     "particle_type": {
+      "label": "Тип частиц",
+      "description": "Идентификатор типа частиц (из «Создать тип частиц»)"
+     },
+     "number": {
+      "label": "Количество/шаг",
+      "description": "Частиц за шаг (0 останавливает поток)"
+     }
+    }
+   },
+   "set_timeline": {
+    "label": "Задать временную шкалу",
+    "description": "Задаёт метку временной шкалы этого экземпляра и сбрасывает его позицию в 0 (только учёт — см. примечание к категории)",
+    "parameters": {
+     "timeline": {
+      "label": "Временная шкала",
+      "description": "Метка для вашего собственного использования; это не поиск ресурса"
+     }
+    }
+   },
+   "set_timeline_position": {
+    "label": "Задать позицию на шкале",
+    "description": "Задаёт (или сдвигает) позицию этого экземпляра на временной шкале",
+    "parameters": {
+     "position": {
+      "label": "Позиция",
+      "description": "Позиция в шагах"
+     },
+     "relative": {
+      "label": "Относительно",
+      "description": "Прибавить к текущей позиции, а не задать её абсолютно"
+     }
+    }
+   },
+   "set_timeline_speed": {
+    "label": "Задать скорость шкалы",
+    "description": "Задаёт множитель скорости воспроизведения временной шкалы",
+    "parameters": {
+     "speed": {
+      "label": "Скорость",
+      "description": "1.0 — обычная, 0.5 — вдвое медленнее, 2.0 — вдвое быстрее"
+     }
+    }
+   },
+   "start_timeline": {
+    "label": "Запустить шкалу",
+    "description": "Запускает или продолжает воспроизведение временной шкалы с текущей позиции"
+   },
+   "pause_timeline": {
+    "label": "Приостановить шкалу",
+    "description": "Приостанавливает воспроизведение временной шкалы на текущей позиции"
+   },
+   "stop_timeline": {
+    "label": "Остановить шкалу",
+    "description": "Останавливает воспроизведение временной шкалы и сбрасывает позицию в 0"
+   },
+   "play_sound": {
+    "label": "Воспроизвести звук",
+    "description": "Воспроизвести звуковой эффект один раз",
+    "parameters": {
+     "sound": {
+      "label": "Звук",
+      "description": "Звук для воспроизведения"
+     },
+     "volume": {
+      "label": "Громкость",
+      "description": "Громкость (0.0 до 1.0)"
+     }
+    }
+   },
+   "play_music": {
+    "label": "Воспроизвести музыку",
+    "description": "Воспроизвести фоновую музыку (циклически)",
+    "parameters": {
+     "music": {
+      "label": "Музыка",
+      "description": "Музыкальный файл для воспроизведения"
+     },
+     "loop": {
+      "label": "Повторять",
+      "description": "Зациклить музыку"
+     },
+     "volume": {
+      "label": "Громкость",
+      "description": "Громкость (0.0 до 1.0)"
+     }
+    }
+   },
+   "stop_music": {
+    "label": "Остановить музыку",
+    "description": "Остановить фоновую музыку"
+   },
+   "set_volume": {
+    "label": "Задать громкость",
+    "description": "Задать общую громкость звука/музыки",
+    "parameters": {
+     "volume": {
+      "label": "Громкость",
+      "description": "Громкость (0.0 до 1.0)"
+     }
+    }
+   }
+  },
+  "categories": {
+   "Movement": "Движение",
+   "Grid": "Сетка",
+   "Control": "Управление",
+   "Game": "Игра",
+   "Room": "Комната",
+   "Views": "Виды",
+   "Timing": "Время",
+   "Score": "Счёт",
+   "Instance": "Экземпляр",
+   "Score/Lives/Health": "Счёт/Жизни/Здоровье",
+   "Drawing": "Рисование",
+   "Audio": "Аудио",
+   "Particles": "Частицы"
+  },
+  "events": {
+   "create": "Создание",
+   "step": "Шаг",
+   "destroy": "Уничтожение",
+   "collision": "Столкновение с…",
+   "keyboard": "Клавиатура (удержание)",
+   "keyboard_press": "Нажатие клавиши",
+   "keyboard_release": "Отпускание клавиши",
+   "keyboard_no_key": "Клавиатура <нет клавиши>",
+   "mouse": "Мышь",
+   "begin_step": "Начало шага",
+   "end_step": "Конец шага",
+   "draw": "Рисование",
+   "draw_gui": "Рисование интерфейса",
+   "alarm": "Будильник",
+   "room_start": "Начало комнаты",
+   "room_end": "Конец комнаты",
+   "game_start": "Начало игры",
+   "game_end": "Конец игры",
+   "outside_room": "Вне комнаты",
+   "intersect_boundary": "Касание границы комнаты",
+   "no_more_lives": "Жизни закончились",
+   "no_more_health": "Здоровье закончилось",
+   "animation_end": "Конец анимации"
+  }
+ }
+}

@@ -2,6 +2,7 @@
 // A parameter is written only when the student changes its field, so everything else stays exactly as stored.
 // Text from the project goes through textContent / .value only.
 
+import { t } from './i18n.js';
 import { listEvents, eventLabel, addableEvents, addEvent, removeEvent, newAction, moveItem, parseValue } from './event_model.js';
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -22,7 +23,7 @@ function select(options, value, onchange) {
   const s = el('select', { onchange: () => onchange(s.value) });
   for (const [v, label] of options) s.append(el('option', { value: v, textContent: label }));
   if (value !== undefined) {
-    if (!options.some(([v]) => v === value)) s.append(el('option', { value, textContent: value || '(none)' }));   // keep what is stored
+    if (!options.some(([v]) => v === value)) s.append(el('option', { value, textContent: value || t('none') }));   // keep what is stored
     s.value = value;
   }
   return s;
@@ -71,7 +72,7 @@ export function openListEditor(project, assets, name, container, { actions, cata
     if (ASSET_KIND[type]) {
       const names = assets.names(ASSET_KIND[type]);
       const special = type === 'sprite' ? ['<self>'] : type === 'object' ? ['self', 'other'] : [];
-      return select([['', '(none)'], ...[...special, ...names].map((n) => [n, n])], String(value ?? ''), set);
+      return select([['', t('none')], ...[...special, ...names].map((n) => [n, n])], String(value ?? ''), set);
     }
     if (type === 'code' || type === 'text') {
       return el('textarea', { rows: 3, value: String(value ?? ''), onchange(ev) { set(ev.target.value); } });
@@ -86,15 +87,15 @@ export function openListEditor(project, assets, name, container, { actions, cata
 
   function appliesTo(params) {
     const current = ['self', 'other', 'object'].includes(params.target) ? params.target : 'self';
-    const which = select([['', '(none)'], ...assets.names('objects').map((n) => [n, n])], String(params.target_object ?? ''),
+    const which = select([['', t('none')], ...assets.names('objects').map((n) => [n, n])], String(params.target_object ?? ''),
       (v) => { params.target_object = v; changed(); });
     which.hidden = current !== 'object';
-    const who = select([['self', 'Self'], ['other', 'Other'], ['object', 'Object']], current, (v) => {
+    const who = select([['self', t('target_self')], ['other', t('target_other')], ['object', t('target_object')]], current, (v) => {
       params.target = v;
       if (v !== 'object') params.target_object = '';
       changed(true);
     });
-    return el('label', {}, el('span', { textContent: 'Applies to' }), who, which);
+    return el('label', {}, el('span', { textContent: t('appliesTo') }), who, which);
   }
 
   function branch(holder, key, label) {
@@ -109,12 +110,12 @@ export function openListEditor(project, assets, name, container, { actions, cata
       const type = action?.action || action?.type || '';
       const def = defs.get(type);
       const head = el('div', { className: 'actionHead' }, el('strong', { textContent: def ? `${def.icon || ''} ${def.display_name}` : type }),
-        button('▲', 'Move up', () => { if (moveItem(list, i, -1)) changed(true); }),
-        button('▼', 'Move down', () => { if (moveItem(list, i, 1)) changed(true); }),
-        button('✕', 'Remove action', () => { list.splice(i, 1); changed(true); }));
+        button('▲', t('moveUp'), () => { if (moveItem(list, i, -1)) changed(true); }),
+        button('▼', t('moveDown'), () => { if (moveItem(list, i, 1)) changed(true); }),
+        button('✕', t('removeAction'), () => { list.splice(i, 1); changed(true); }));
       const item = el('div', { className: 'action' }, head);
       item.dataset.action = type;
-      if (!def) item.append(el('p', { className: 'muted', textContent: 'This action cannot be edited here. Its settings are kept.' }));
+      if (!def) item.append(el('p', { className: 'muted', textContent: t('cannotEditAction') }));
       else {
         if (!isObj(action.parameters)) action.parameters = {};
         if (def.supports_applies_to) item.append(appliesTo(action.parameters));
@@ -127,23 +128,23 @@ export function openListEditor(project, assets, name, container, { actions, cata
         }
         if (NOT_OFFERED.has(type)) {
           const settings = Object.entries(action.parameters).filter(([k]) => !BRANCHES.includes(k) && !['target', 'target_object'].includes(k));
-          item.append(el('p', { className: 'muted', textContent: `Condition (change it in Blocks): ${settings.map(([k, v]) => `${k} = ${JSON.stringify(v)}`).join(', ')}` }));
+          item.append(el('p', { className: 'muted', textContent: t('conditionReadOnly', { settings: settings.map(([k, v]) => `${k} = ${JSON.stringify(v)}`).join(', ') }) }));
         }
       }
       // branches: the ones the action declares, plus any the project already stores on it
       const declared = new Map((def?.parameters || []).filter((p) => p.param_type === 'action_list').map((p) => [p.name, p.display_name]));
       for (const holder2 of [action.parameters, action]) {
         if (!isObj(holder2)) continue;
-        for (const k of BRANCHES) if (Array.isArray(holder2[k]) && !declared.has(k)) item.append(branch(holder2, k, k.replace('_', ' ')));
+        for (const k of BRANCHES) if (Array.isArray(holder2[k]) && !declared.has(k)) item.append(branch(holder2, k, t(`branch_${k}`)));
       }
       if (isObj(action.parameters)) for (const [k, label] of declared) item.append(branch(action.parameters, k, label));
       box.append(item);
     });
     const groups = new Map();
     for (const a of offered) groups.set(a.category, [...(groups.get(a.category) || []), a]);
-    const add = el('select', { className: 'addAction' }, el('option', { value: '', textContent: '+ Add action…' }));
+    const add = el('select', { className: 'addAction' }, el('option', { value: '', textContent: t('addAction') }));
     for (const [category, items] of groups) {
-      add.append(el('optgroup', { label: category }, ...items.map((a) => el('option', { value: a.name, textContent: `${a.icon || ''} ${a.display_name}` }))));
+      add.append(el('optgroup', { label: items[0].category_label ?? category }, ...items.map((a) => el('option', { value: a.name, textContent: `${a.icon || ''} ${a.display_name}` }))));
     }
     add.onchange = () => {
       if (!add.value) return;
@@ -160,7 +161,7 @@ export function openListEditor(project, assets, name, container, { actions, cata
     const groups = addableEvents(events, catalog, preset, assets.names('objects'));
     const specs = groups.flatMap((g) => g.items.map((i) => i.spec));
     let n = 0;
-    const adder = el('select', { className: 'addEvent' }, el('option', { value: '', textContent: '+ Add event…' }),
+    const adder = el('select', { className: 'addEvent' }, el('option', { value: '', textContent: t('addEvent') }),
       ...groups.map((g) => el('optgroup', { label: g.group }, ...g.items.map((i) => el('option', { value: String(n++), textContent: i.label })))));
     adder.onchange = () => {
       if (adder.value === '') return;
@@ -171,8 +172,8 @@ export function openListEditor(project, assets, name, container, { actions, cata
     const sections = listEvents(events).map(({ path, data }) => {
       const label = eventLabel(path, catalog);
       const section = el('section', { className: 'event' }, el('h3', { textContent: label }),
-        button('Remove event', `Remove ${label}`, () => {
-          if (Array.isArray(data.actions) && data.actions.length && !window.confirm(`Remove the event "${label}" and its actions?`)) return;
+        button(t('removeEvent'), t('removeEventTitle', { label }), () => {
+          if (Array.isArray(data.actions) && data.actions.length && !window.confirm(t('removeEventAsk', { label }))) return;
           removeEvent(body.events, path);
           changed(true);
         }),

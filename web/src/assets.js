@@ -6,6 +6,7 @@
 // (ProjectManager._prepare_project_data_for_save): rooms always keep instances in their own file; objects and
 // sprites do when the project already has an objects/ or sprites/ folder. Assets nobody touched are never rewritten.
 
+import { t } from './i18n.js';
 import { validateNewAssetName, uniqueAssetName } from './asset_name.js';
 import { KNOWN_FILE_KEYS, MERGERS } from './project_merge.js';
 import { findReferences, paramTypesFrom, renameReferences } from './references.js';
@@ -185,7 +186,7 @@ export class Assets {
     if (main) {
       const dir = main.slice(0, main.lastIndexOf('/') + 1);
       const ext = main.includes('.') ? main.slice(main.lastIndexOf('.')) : '';
-      if (files.has(`${dir}${newName}${ext}`)) throw new AssetError('file-exists', `a file ${dir}${newName}${ext} already exists`);
+      if (files.has(`${dir}${newName}${ext}`)) throw new AssetError('file-exists', t('fileExists', { file: `${dir}${newName}${ext}` }));
       move(main, `${dir}${newName}${ext}`);
       body.file_path = `${dir}${newName}${ext}`;
     }

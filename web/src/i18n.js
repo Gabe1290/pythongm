@@ -1,84 +1,34 @@
-// All text shown to the user goes through t(). English only for now; the translation pass is unit W10
-// (docs/WEB_IDE_LITE_PLAN.md), which will add the other languages here.
+// All text shown to the user goes through t(). One catalogue per language in i18n/<lang>.js, each with
+// exactly the keys of English (tests/test_web_i18n.py); a missing key falls back to English.
+// Action, event and category names are not here: they come from the desktop's own tables via
+// data/i18n/<lang>.json (tools/gen_web_data.py, localize.js).
 
-const EN = {
-  title: 'PyGameMaker Web',
-  open: 'Open a project (.zip)',
-  save: 'Save as .zip',
-  dropHint: 'or drop a project .zip, pictures or sounds here',
-  noProject: 'No project open yet.',
-  summary: '{name}: {counts}',
-  noAssets: 'no assets',
-  saved: 'Saved {file}.',
-  unsaved: 'Unsaved changes',
-  kind_objects: 'Objects', kind_sprites: 'Sprites', kind_rooms: 'Rooms', kind_sounds: 'Sounds', kind_backgrounds: 'Backgrounds',
-  play: '▶ Play', stop: '■ Stop', playFailed: 'The game could not be started: {detail}',
-  tabBlocks: 'Blocks', tabList: 'List',
-  edit: 'Edit', close: 'Close', editing: 'Object: {name}', editorFailed: 'The editor could not be opened: {detail}', editingRoom: 'Room: {name}',
-  new: 'New', rename: 'Rename', delete: 'Delete',
-  newName: 'Name of the new {kind}:',
-  renameTo: 'New name for {name}:',
-  deleteAsk: 'Delete {name}? This cannot be undone here.',
-  deleteUsed: '{name} is used in {n} place(s). Delete it anyway? This cannot be undone here.',
-  discardChanges: 'The open project has unsaved changes. Open another project and lose them?',
-  keepsInBrowser: 'Your work is kept in this browser while you edit. Use "Save as .zip" to keep a copy; the zip also opens in the desktop PyGameMaker.',
-  autosaveOn: 'Autosave: on',
-  autosaveOff: 'Autosave is not available here, so save a .zip often.',
-  recoverTitle: 'Unsaved work found',
-  recoverText: 'A project called "{name}" was kept in this browser ({when}).',
-  recover: 'Restore it',
-  discard: 'Discard',
-  tooNew: 'This project was saved by a newer version of PyGameMaker (format {fmt}); this editor understands up to {max}. It was not opened, so nothing can be overwritten.',
-  noProjectJson: 'This zip does not contain a project.json file.',
-  ambiguous: 'This zip contains several projects; open one project at a time.',
-  badJson: 'project.json is damaged and cannot be read.',
-  badZip: 'This file could not be read as a zip: {detail}',
-  readError: 'Could not open this file.',
-  importFiles: 'Import pictures or sounds',
-  import_type: '"{file}" cannot be imported. Use a picture (PNG, JPG, GIF, BMP, WEBP) or a sound (WAV, OGG, MP3, M4A).',
-  import_unreadable: '"{file}" could not be read.',
-  import_big: '"{file}" is too large (the limit is {mb} MB).',
-  import_large: '"{file}" is too large (the limit is {side} x {side} pixels).',
-  imported: 'Imported: {names}',
-  importNeedsProject: 'Open a project first, then add pictures and sounds to it.',
-  editingSprite: 'Sprite: {name}',
-  frames: 'Frames (side by side)',
-  speed: 'Frames per second',
-  originX: 'Origin X',
-  originY: 'Origin Y',
-  originCenter: 'Center',
-  originTopLeft: 'Top left',
-  originHint: 'The origin is the point of the picture placed at an object\'s position. Click the picture to set it.',
-  spriteSize: 'Picture {w} x {h} pixels; one frame {fw} x {fh}.',
-  spriteNoImage: 'the picture {file} is missing',
-  propSprite: 'Sprite',
-  noSprite: '(none)',
-  propVisible: 'Visible',
-  propSolid: 'Solid',
-  propPersistent: 'Persistent',
-  newProject: 'New project',
-  projectName: 'Name of the new project:',
-  lessons: 'Lessons',
-  lesson: 'Lesson',
-  language: 'Language',
-  previous: 'Previous',
-  next: 'Next',
-  pageOf: 'Page {n} of {total}',
-  tutorialNote: 'These lessons were written for the desktop app. Here: "New project" makes a project; you cannot draw, so use "Add this lesson\'s pictures" or import your own; "New" and "Edit" in the lists below make and open objects and rooms; "Play" tests the game.',
-  addPictures: 'Add this lesson\'s pictures',
-  picturesPresent: 'This lesson\'s pictures are already in the project.',
-  lessonMissing: 'This page could not be loaded.',
-  name_empty: 'Asset name cannot be empty.',
-  name_chars: 'Asset name contains invalid characters: {chars}',
-  name_reserved: "'{name}' is a reserved system name.",
-  name_long: 'Asset name is too long (maximum 100 characters).',
-  name_dot: 'Asset name cannot start or end with a dot.',
-  name_digits: 'A name cannot be made only of digits; add a letter (for example room_1).',
-  name_exists: 'An asset called "{name}" already exists.',
-  name_exists_case: 'A name differing only by capital letters already exists ("{other}"); choose another name.',
-};
+import en from './i18n/en.js';
+import fr from './i18n/fr.js';
+
+export const CATALOGS = { en, fr };
+/** Each language in its own name, for the language menu. */
+export const LANGUAGE_NAMES = { en: 'English', fr: 'Français' };
+export const LANGUAGES = Object.keys(CATALOGS);
+
+let current = 'en';
+
+/** The catalogue language for a wanted code ("fr-CH" -> "fr"); English when there is none. */
+export function pickLanguage(wanted) {
+  const code = String(wanted || '').trim().toLowerCase().replace('_', '-');
+  if (CATALOGS[code]) return code;
+  const base = code.split('-')[0];
+  return CATALOGS[base] ? base : 'en';
+}
+
+export function setLanguage(code) {
+  current = pickLanguage(code);
+  return current;
+}
+
+export function getLanguage() { return current; }
 
 export function t(key, vars = {}) {
-  const text = EN[key] ?? key;
+  const text = CATALOGS[current][key] ?? en[key] ?? key;
   return text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }

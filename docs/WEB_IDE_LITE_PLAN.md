@@ -7,7 +7,8 @@ each; the checkboxes are the resume state.
 
 ## Where to pick up (2026-12-14)
 
-W1-W9 are done, committed and pushed; **W10 (translate the interface, French first) is next**.
+W1-W9 are done, committed and pushed; **W10 is under way: French is done (2026-12-14), the other
+languages are next** (each needs only its catalogue `web/src/i18n/<lang>.js`; see W10 below).
 Suggested to the owner, not yet decided: publish a test copy early so W0b (Google Sites embed) can
 be checked (needs explicit approval), and write web versions of lessons 1-4 (FR + EN), because the
 lesson texts describe the desktop app.
@@ -20,7 +21,7 @@ Running the tests (from the repo root):
 - After changing anything `web/data/` is generated from: `python tools/gen_web_data.py` (`--check`).
 - Try the editor: `python -m http.server -d web` and open `http://localhost:8000/`.
 
-Last full web run: 47 Python tests passed, none skipped; 62 Node tests passed. The rest of the
+Last full web run (2026-12-14, W10 French): 70 Python tests passed, none skipped; 68 Node tests passed. The rest of the
 repository's test suite was not run during this work.
 
 ## Goal
@@ -324,6 +325,26 @@ play, sound). Until then the table above is a stand-in, not a verdict.
 **Stage W-D — polish and release**
 - [ ] **W10** i18n pass (D6): FR first, then de/es/it/pt/ru/sl/uk; guard test that no shown
   string is missing from a language's catalog.
+  *Progress:* **French done 2026-12-14**; next de/es/it/pt/ru/sl/uk, then pl (the lessons exist in Polish).
+  - Interface text: one catalogue per language, `web/src/i18n/<lang>.js` (exactly English's keys; the text that
+    was written into the editors moved there). Language: `?lang=`, else the one chosen last time
+    (localStorage), else the browser's, else English; a menu on the page switches live (no reload, so an
+    unsaved project is untouched) and reopens the open editor and lesson.
+  - Action, event and category names are **not** in the catalogues: `tools/gen_web_data.py` writes
+    `web/data/i18n/<lang>.json` (only what differs from English) from the desktop's own tables, and
+    `web/src/localize.js` applies it. Blockly gets exactly `build_action_defs(lang)`; the List tab gets the
+    desktop events panel's names (`core/ui_names`). Blockly also loads its own message file
+    (`lib/msg/<lang>.js`, now copied for these languages) before `setBlocklyLanguage`, in the desktop's order.
+    The overlays are generated for all nine languages already, so a new language needs only its catalogue.
+  - Play bakes the game's texts (authored translations, room-end notices) in the interface language, as the
+    desktop's Test Game does with the IDE language.
+  - Tests: `web/test/i18n.test.js` (keys, placeholders, nothing left in English, French accents, no English
+    written into the code), `tests/test_web_i18n.py` (the overlays give exactly the desktop's names in all nine
+    languages; the page, the List tab, Blockly and the room editor in French; live switch back to English).
+  - Kept in English, as on the desktop: key names in the event menu, mouse-event names (neither edition
+    offers mouse events), the round-trip lock's parity labels in `blockly_sync.js` (the page passes translated
+    ones). Spanish and Portuguese get no Blockly action-block overlay until their Blockly workspace exists
+    (OPEN_WORK_2026-11-22 A1).
 - [ ] **W11** Export HTML5 game (zip or single file) from the web editor.
 - [ ] **W12** Acceptance: every project in `tools/tutorial_reference_projects.py` for tutorials
   1–4 opens, plays and re-saves in the web editor; re-opened in the **desktop** IDE with no

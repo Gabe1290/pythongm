@@ -216,10 +216,11 @@ const LABELS = {
   'param-changed': "{a}'s {b}",
 };
 
-export function summarizeIssues(issues, limit = 3) {
+/** `labels` replaces LABELS (the desktop's English, kept for the parity tests) with the interface language's. */
+export function summarizeIssues(issues, limit = 3, labels = LABELS) {
   const seen = [];
   for (const [, kind, a, b] of issues) {
-    const label = (LABELS[kind] ?? '{a}/{b}').replace('{a}', () => String(a ?? 'None')).replace('{b}', () => String(b ?? 'None'));
+    const label = (labels[kind] ?? '{a}/{b}').replace('{a}', () => String(a ?? 'None')).replace('{b}', () => String(b ?? 'None'));
     if (!seen.includes(label)) seen.push(label);
     if (seen.length >= limit) break;
   }
