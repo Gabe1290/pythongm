@@ -163,9 +163,17 @@ play, sound). Until then the table above is a stand-in, not a verdict.
 - [ ] **W0b** (human, after W1 is on GitHub Pages) Embed it in a real Google Site and run the probe
   (storage, download on click, file upload, play, sound). Record which sandbox flags Sites really
   grants; adjust D4 and the Save route if downloads are blocked.
-- [ ] **W1** Skeleton: static `web/` folder, ES modules, Node test runner wired into
+- [x] **W1** (done 2026-12-14) Skeleton: static `web/` folder, ES modules, Node test runner wired into
   `.github/workflows/tests.yml` as its own job (O3), project model in memory, open/save zip,
   IndexedDB autosave, format-version guard ported (refuse a newer project, never overwrite).
+  Built as `web/src/{project_format,zip,project,store,i18n,app}.js` + `index.html` (see `web/README.md`);
+  27 Node tests (`cd web && node --test`), `tests/test_web_skeleton.py` (guard parity with
+  `core/project_format.py` over 29 values, and zips both ways with the desktop: every byte of
+  maze_1 / plateforme_3 / microbit_1 survives a web round trip), `tests/test_web_app_browser.py`
+  (real page: open, autosave, restore after reload, save, refuse a newer format).
+  Notes for later units: a draft is re-validated on restore (the guard cannot be bypassed through it);
+  Python's `int()` accepts digits of any script, so the guard does too (`"٢.٠"` is 2.0, too new);
+  the zip reader drops `.trash/`, `__MACOSX/` and `.DS_Store` like the desktop's own zip export.
 - [ ] **W4a** Port the exporter's project assembly to JS (the part of W0 that already worked): side-file
   merge kernels, bbox scan, translations, data-URL encoding, **plus** what the spike skipped
   (extension export data, window-size rule, touch controls, room-end notices, Pyodide wiring). Acceptance:

@@ -231,6 +231,30 @@ jobs:
 
 
   # ============================================================================
+  # Web editor tests (web/, docs/WEB_IDE_LITE_PLAN.md) -- plain Node, no install step
+  # ============================================================================
+  web-tests:
+    name: Web editor (Node)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # No pipe to tee: a piped run would report tee's status and hide a failing test
+      # (the 2026-12 CI exit-status landmine in CLAUDE.md).
+      - name: Run the web editor's tests
+        working-directory: web
+        run: node --test
+
+
+  # ============================================================================
   # Windows Tests (Optional)
   # ============================================================================
   windows-tests:

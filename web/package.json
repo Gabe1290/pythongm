@@ -1,0 +1,13 @@
+{
+  "name": "pygm-web",
+  "private": true,
+  "version": "0.0.0",
+  "description": "PyGameMaker Web (Lite): a browser-only editor for juniors and beginners. See docs/WEB_IDE_LITE_PLAN.md.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

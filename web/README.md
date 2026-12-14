@@ -1,0 +1,44 @@
+# PyGameMaker Web (Lite)
+
+A browser-only editor for juniors and beginners. Plan, decisions and unit list:
+[`docs/WEB_IDE_LITE_PLAN.md`](../docs/WEB_IDE_LITE_PLAN.md). **Status: unit W1 (skeleton)** — it opens a
+project `.zip`, keeps an autosaved draft in the browser, and saves the project back as a `.zip` the
+desktop PyGameMaker opens unchanged. There are no editors yet.
+
+## Run it
+
+It is plain static files and ES modules (no build step), so any static server works:
+
+```
+cd web && python3 -m http.server 8000      # then open http://localhost:8000/
+```
+
+Opening `index.html` straight from disk does not work (browsers block ES modules over `file://`).
+
+## Test it
+
+```
+cd web && node --test                      # Node >= 20, no install step, no dependencies
+```
+
+CI runs the same command as its own job (`web-tests` in `.github/workflows/tests.yml`).
+`tests/test_web_skeleton.py` (needs `node`) pins what must match the desktop build — the
+format-version guard and zip interoperability — and `tests/test_web_app_browser.py` drives the real
+page in Chromium (skipped where Playwright is absent).
+
+## Layout
+
+| File | Role |
+|---|---|
+| `src/project_format.js` | Port of `core/project_format.py`: refuse a project saved by a newer format. |
+| `src/zip.js` | Zip reader/writer, no dependency; refuses unsafe names, encryption, bombs, bad CRCs. |
+| `src/project.js` | The in-memory project; untouched files are saved back byte-for-byte. |
+| `src/store.js` | Autosaved draft in IndexedDB (degrades quietly where storage is blocked). |
+| `src/i18n.js` | Every user-visible string goes through `t()`; translations come in unit W10. |
+| `src/app.js`, `index.html` | The page. |
+
+## Rules
+
+- A project is never overwritten: saving always produces a new download.
+- A project from a newer format is refused at open *and* when a draft is restored.
+- Text shown to the user goes through `t()`; French needs proper accents.

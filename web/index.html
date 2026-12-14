@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyGameMaker Web</title>
+  <style>
+    body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: #f4f5f8; color: #1d2230; }
+    main { max-width: 52rem; margin: 0 auto; padding: 1.5rem; }
+    h1 { margin-top: 0; }
+    button { font: inherit; padding: .5rem 1rem; border-radius: .4rem; border: 1px solid #5b6b99; background: #fff; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    .row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+    #status[data-kind="error"] { color: #a40e26; font-weight: 600; }
+    #recover { background: #fff7d6; border: 1px solid #d9b93b; padding: .75rem 1rem; border-radius: .4rem; }
+    .muted { color: #5a6275; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1 id="title">PyGameMaker Web</h1>
+  <div id="recover" hidden>
+    <strong id="recoverTitle"></strong>
+    <p id="recoverText"></p>
+    <button id="restore" type="button"></button> <button id="discard" type="button"></button>
+  </div>
+  <div class="row">
+    <button id="open" type="button"></button>
+    <button id="save" type="button" disabled></button>
+    <span id="dropHint" class="muted"></span>
+    <input id="file" type="file" accept=".zip,application/zip" hidden>
+  </div>
+  <p id="summary" aria-live="polite"></p>
+  <p id="dirty" class="muted"></p>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p id="note" class="muted"></p>
+  <p id="autosave" class="muted"></p>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
