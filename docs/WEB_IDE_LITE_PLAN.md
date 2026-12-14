@@ -47,8 +47,8 @@ reference projects (`tools/tutorial_reference_projects.py`) become the parity ya
 | O1 Audience | **Juniors and beginners only.** The full IDE is not a goal. |
 | O2 Location | A **`web/` folder in this repo**, released with the IDE. |
 | O3 Tests | **A Node test tier is allowed in CI** (new dependency accepted). |
-| O4 Hosting | Teachers will reach it from **Google Sites**. Google Sites cannot host a JS app itself, only embed an external page, so the app lives on a static host (GitHub Pages is the default candidate) and the site embeds it by link or iframe. **Requirement: the editor must work inside an iframe** (file open/save, storage and audio may be restricted there) and survive a school Workspace's embedding rules. Tested in W0. |
-| O5 Dependencies | **Recommended, owner has not objected:** *vendor Blockly* (the editor cannot work without it; the desktop IDE already ships a copy in `editors/object_editor/blockly/lib`), *load Pyodide from a CDN* (needed only by `execute_code`, which beginners rarely use; the HTML5 export already does this). Revisit if a school filter blocks the CDN. |
+| O4 Hosting | Teachers will reach it from **Google Sites**. Google Sites cannot host a JS app itself, only embed an external page, so the app lives on a static host (**GitHub Pages, confirmed 2026-12-14**) and the site embeds it by link or iframe. **Requirement: the editor must work inside an iframe** (file open/save, storage and audio may be restricted there) and survive a school Workspace's embedding rules. Tested in W0. |
+| O5 Dependencies | **Confirmed by the owner 2026-12-14:** *vendor Blockly* (the editor cannot work without it; the desktop IDE already ships a copy in `editors/object_editor/blockly/lib`), *load Pyodide from a CDN* (needed only by `execute_code`, which beginners rarely use; the HTML5 export already does this). Revisit if a school filter blocks the CDN. |
 | O6 Assets | **Import-only is acceptable for release 1** (no sprite drawing, no sound editing). |
 
 ## Design decisions
@@ -142,9 +142,8 @@ offline bundle, TODO.md).
 
 ## Open questions
 
-All six were answered 2026-12-14 (see "Decisions taken"). Still to confirm when the owner next
-looks: that vendoring Blockly + CDN Pyodide (O5) is wanted, and which static host (GitHub Pages
-assumed) will serve the page the Google Site embeds.
+None. All six were answered 2026-12-14, and the two leftovers (vendored Blockly + CDN Pyodide,
+GitHub Pages) were confirmed the same day. Next: spike W0.
 
 ## Effort expectation (rough, in sessions of this repo's size)
 
