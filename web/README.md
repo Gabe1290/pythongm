@@ -14,7 +14,10 @@ It is plain static files and ES modules (no build step), so any static server wo
 cd web && python3 -m http.server 8000      # then open http://localhost:8000/
 ```
 
-Opening `index.html` straight from disk does not work (browsers block ES modules over `file://`).
+Opening `index.html` straight from disk does not work (browsers block ES modules over `file://`). On a computer
+with Python but no web server (a USB stick, a shared drive), `python3 serve.py` in this folder serves it on
+127.0.0.1 and opens the browser. Hosting it for a class (GitHub Pages, any static host, Google Sites):
+[`docs/WEB_HOSTING.md`](../docs/WEB_HOSTING.md).
 
 ## Test it
 

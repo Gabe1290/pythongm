@@ -1,0 +1,116 @@
+"""W13 of docs/WEB_IDE_LITE_PLAN.md: the wiki's Web Editor page (English and French) and docs/WEB_HOSTING.md
+say what the web editor really has.
+
+- The pages name the buttons as the interface does: the texts are read from the editor's own catalogues
+  (web/src/i18n/en.js, fr.js), so renaming a button without the page fails here.
+- Same shape in both languages, links that resolve, linked from Home, French with its accents, no mojibake.
+- The hosting guide's files exist and its language list is the editor's.
+"""
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+WIKI = ROOT / "wiki"
+PAGES = {"en": WIKI / "Web-Editor.md", "fr": WIKI / "Web-Editor_fr.md"}
+HOSTING = ROOT / "docs" / "WEB_HOSTING.md"
+# interface texts each page must quote exactly (catalogue keys)
+QUOTED = ["newProject", "open", "save", "importFiles", "edit", "tabBlocks", "tabList", "propVisible", "propSolid", "propPersistent",
+          "undo", "redo", "play", "exportGame", "lessons"]
+
+
+def _catalogue(lang):
+    """{key: text} from web/src/i18n/<lang>.js, read without a JS engine (one `key: 'text'` per entry)."""
+    text = (ROOT / "web" / "src" / "i18n" / f"{lang}.js").read_text(encoding="utf-8")
+    out = {}
+    for m in re.finditer(r"""(\w+): (?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")""", text):
+        out[m.group(1)] = (m.group(2) if m.group(2) is not None else m.group(3)).replace("\\'", "'")
+    return out
+
+
+def _page(lang):
+    return PAGES[lang].read_text(encoding="utf-8")
+
+
+def _plain(text):
+    return re.sub(r"[*_`]", "", text)
+
+
+@pytest.mark.parametrize("lang", PAGES)
+def test_the_page_quotes_the_interface(lang):
+    cat, page = _catalogue(lang), _plain(_page(lang))
+    missing = [f"{k}: {cat[k]!r}" for k in QUOTED if cat[k] not in page]
+    assert not missing, missing
+    assert cat["open"] in page and cat["save"] in page          # "Open a project (.zip)", "Save as .zip"
+
+
+def test_the_catalogue_reader_reads_real_entries():
+    assert _catalogue("en")["exportGame"] == "Export game (.html)"
+    assert _catalogue("fr")["autosaveOn"] == "Enregistrement automatique : activé"
+
+
+def test_the_language_menu_on_the_page_is_the_editors():
+    i18n = (ROOT / "web" / "src" / "i18n.js").read_text(encoding="utf-8")
+    names = re.findall(r"\w+: '([^']+)'", re.search(r"LANGUAGE_NAMES = \{([^}]*)\}", i18n).group(1))
+    assert len(names) == 10
+    for lang in PAGES:
+        assert ", ".join(names) in _page(lang), lang
+
+
+def _shape(text):
+    return {"headings": len(re.findall(r"^#{1,3} ", text, re.M)), "table_rows": len(re.findall(r"^\|", text, re.M)),
+            "bullets": len(re.findall(r"^- ", text, re.M))}
+
+
+def test_same_shape_in_both_languages():
+    assert _shape(_page("fr")) == _shape(_page("en"))
+
+
+@pytest.mark.parametrize("lang", PAGES)
+def test_links_resolve(lang):
+    links = re.findall(r"\]\(([^)#\s]+)\)", _page(lang))
+    assert links
+    for target in links:
+        if target.startswith("https://github.com/Gabe1290/pythongm/blob/main/"):
+            assert (ROOT / target.split("/blob/main/", 1)[1]).is_file(), target
+        else:
+            assert (WIKI / f"{target}.md").is_file(), target
+            if lang == "fr":
+                assert target.endswith("_fr"), target
+
+
+@pytest.mark.parametrize("lang,home,target", [("en", "Home.md", "Web-Editor"), ("fr", "Home_fr.md", "Web-Editor_fr")])
+def test_home_links_to_the_page(lang, home, target):
+    assert f"]({target})" in (WIKI / home).read_text(encoding="utf-8")
+
+
+def test_french_keeps_its_accents_and_has_no_mojibake():
+    fr = _page("fr")
+    for word in ["Éditeur", "été" if "été" in fr else "créez", "à", "Leçons", "Démarrage", "débutant", "modifié"]:
+        assert word in fr, word
+    for bad in [r"\bediteur\b", r"\blecons?\b", r"\bdebutant", r"\benregistre\b", r"\bdeja\b", r"\bevenement"]:
+        assert not re.search(bad, fr, re.I), bad
+    for lang in PAGES:
+        assert "Ã" not in _page(lang) and "â€" not in _page(lang), lang
+
+
+def test_the_hosting_guide_names_real_files_and_the_editors_languages():
+    text = HOSTING.read_text(encoding="utf-8")
+    for path in re.findall(r"`((?:web|docs|tools|tests|\.github)/[\w./-]+)`", text):
+        assert (ROOT / path.rstrip("/")).exists(), path
+    assert "serve.py" in text and (ROOT / "web" / "serve.py").is_file()
+    codes = re.search(r"`\?lang=fr` \(or ([^)]*)\)", text).group(1)
+    listed = {"fr", *re.findall(r"`(\w\w)`", codes)}
+    i18n = (ROOT / "web" / "src" / "i18n.js").read_text(encoding="utf-8")
+    catalogues = set(re.findall(r"\b(\w\w): '", re.search(r"LANGUAGE_NAMES = \{([^}]*)\}", i18n).group(1)))
+    assert listed == catalogues
+
+
+def test_the_web_folder_size_quoted_in_the_guide_is_about_right():
+    """The guide says "about 5.5 MB": keep it honest as the folder grows (git-tracked files only)."""
+    files = subprocess.run(["git", "ls-files", "web"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    size_mb = sum((ROOT / f).stat().st_size for f in files) / 1e6
+    quoted = float(re.search(r"about ([\d.]+) MB", HOSTING.read_text(encoding="utf-8")).group(1))
+    assert abs(size_mb - quoted) / quoted < 0.3, f"web/ is {size_mb:.1f} MB, the guide says {quoted} MB"

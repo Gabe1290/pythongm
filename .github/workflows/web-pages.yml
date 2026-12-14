@@ -1,0 +1,46 @@
+# Publish the web editor (web/) to GitHub Pages.
+#
+# MANUAL ONLY: it runs when someone presses "Run workflow" on the Actions tab, never on a push, because
+# publishing is outward-facing and needs the owner's decision each time (docs/WEB_HOSTING.md).
+# tests/test_web_hosting.py fails if a push/schedule trigger is ever added here.
+# One-time set-up: Settings -> Pages -> Source: "GitHub Actions".
+name: Publish web editor
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: web-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Web editor tests
+        working-directory: web
+        run: node --test
+      - name: Site folder (the editor without its tests)
+        run: |
+          mkdir -p _site
+          cp -r web/. _site/
+          rm -rf _site/test _site/package.json
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

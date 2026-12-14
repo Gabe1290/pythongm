@@ -7,7 +7,11 @@ each; the checkboxes are the resume state.
 
 ## Where to pick up (2026-12-14)
 
-W1-W12 are done, committed and pushed; **W13 (hosting docs + wiki page; publishing needs the owner's approval) is next**.
+W1-W13 are done, committed and pushed. **Nothing is published yet**: both steps wait for the owner's decision --
+running *Publish web editor* (`.github/workflows/web-pages.yml`, manual only; one-time *Settings → Pages → Source:
+GitHub Actions*) and pushing the wiki (`scripts/sync_wiki.sh push`, new pages `Web-Editor`/`Web-Editor_fr`). After
+a publish, W0b (a real Google Site embed) becomes possible; it is a human step. The later stages below are not
+scheduled.
 W10 put the interface in ten languages (en, fr, de, es, it, pl, pt, ru, sl, uk); none of the
 non-French catalogues has had a native speaker's read.
 Suggested to the owner, not yet decided: publish a test copy early so W0b (Google Sites embed) can
@@ -22,7 +26,7 @@ Running the tests (from the repo root):
 - After changing anything `web/data/` is generated from: `python tools/gen_web_data.py` (`--check`).
 - Try the editor: `python -m http.server -d web` and open `http://localhost:8000/`.
 
-Last full web run (2026-12-14, W12): 88 Python tests passed, 1 skipped (WebKit, see W12); 68 Node tests passed. The rest of the
+Last full web run (2026-12-14, W13): 106 Python tests passed (`tests/test_web_*.py` + `test_wiki_web_editor_page.py`), 1 skipped (WebKit, see W12); 68 Node tests passed. The rest of the
 repository's test suite was not run during this work.
 
 ## Goal
@@ -282,7 +286,7 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   come back). Tests: `web/test/event_model.test.js`, `tests/test_web_list_editor.py`.
   - Limits: `if_condition` cannot be added or its condition changed here (the desktop uses a dedicated
     dialog); existing ones show the condition read-only with editable branches. No "copy/paste", no drag
-    reorder, English only.
+    reorder.
 
 **Stage W-C — rooms and assets**
 - [x] **W7** Room editor: place/move/delete instances, grid snap, background colour, room size,
@@ -380,8 +384,29 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   - **Found, not fixed:** the Breakout lesson page (`07_game_controller.html`) says *End Game* is "from
     *Game*"; the toolbox has it under *Room* (`config/blockly_config.py`, BLOCKLY_CATEGORY_MISMATCH_2026-10-15).
     Logged in `TODO.md`.
-- [ ] **W13** Hosting docs (GitHub Pages / any static host / opened from a USB stick) and a wiki
+- [x] **W13** Hosting docs (GitHub Pages / any static host / opened from a USB stick) and a wiki
   page; **publishing is outward-facing — needs explicit approval.**
+  Done 2026-12-14 (written, tested, committed; **not published**, see "Where to pick up").
+  - `docs/WEB_HOSTING.md`: what there is to host (5.5 MB of files, no server program, nothing sent anywhere,
+    internet only for Pyodide games), `?lang=` / `?edition=junior` links, drafts tied to one address, then
+    GitHub Pages, any static host, USB stick / shared drive, Google Sites (link recommended; the embed's real
+    sandbox is W0b), troubleshooting.
+  - `.github/workflows/web-pages.yml`: publishes `web/` minus `test/` and `package.json` after `node --test`;
+    **`workflow_dispatch` only**, pinned by `tests/test_web_hosting.py` (a push/schedule trigger, even one-line,
+    fails it).
+  - **USB stick: double-clicking `index.html` does not work** (measured: Chromium blocks the modules from
+    `file://`; Firefox starts but cannot fetch its data). New `web/serve.py` (stdlib, Python 3.7+): serves its
+    own folder on 127.0.0.1 only, port 8000 or any free one, opens the browser, and always sends `.js` as
+    JavaScript -- a plain `python -m http.server` can send `text/plain` on Windows (types from the registry),
+    which leaves the page blank; the test reproduces that trap and shows serve.py avoids it. No route on a
+    Chromebook (no Python).
+  - Wiki: `wiki/Web-Editor.md` + `_fr` (what it does, saving and drafts, moving to/from the desktop, limits),
+    linked from both Home pages; other wiki languages not written. `tests/test_wiki_web_editor_page.py`
+    checks the button names against the editor's catalogues -- it caught "Open project (.zip)" (the button
+    says "Open a project (.zip)").
+  - Measured while writing: projects with fonts or scripts (maze_2-4, treasure) **do** open, play and save
+    back -- the earlier "do not open" (W2 notes, `samples.json`) is too strong; fonts/scripts are simply not
+    listed or editable, and Play skips `execute_script` ("Unknown action" in the game's messages).
 
 **Later stages (not scheduled)**: sprite pixel editor; background editor; extensions one by one
 (each needs a JS-side action schema + the existing `export_html5.js`); WebSerial/WebUSB for
