@@ -7,8 +7,9 @@ each; the checkboxes are the resume state.
 
 ## Where to pick up (2026-12-14)
 
-W1-W9 are done, committed and pushed; **W10 is under way: French is done (2026-12-14), the other
-languages are next** (each needs only its catalogue `web/src/i18n/<lang>.js`; see W10 below).
+W1-W10 are done, committed and pushed; **W11 (export an HTML5 game from the web editor) is next**.
+W10 put the interface in ten languages (en, fr, de, es, it, pl, pt, ru, sl, uk); none of the
+non-French catalogues has had a native speaker's read.
 Suggested to the owner, not yet decided: publish a test copy early so W0b (Google Sites embed) can
 be checked (needs explicit approval), and write web versions of lessons 1-4 (FR + EN), because the
 lesson texts describe the desktop app.
@@ -21,7 +22,7 @@ Running the tests (from the repo root):
 - After changing anything `web/data/` is generated from: `python tools/gen_web_data.py` (`--check`).
 - Try the editor: `python -m http.server -d web` and open `http://localhost:8000/`.
 
-Last full web run (2026-12-14, W10 French): 70 Python tests passed, none skipped; 68 Node tests passed. The rest of the
+Last full web run (2026-12-14, W10 all languages): 70 Python tests passed, none skipped; 68 Node tests passed. The rest of the
 repository's test suite was not run during this work.
 
 ## Goal
@@ -318,14 +319,17 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   Tests: `web/test/tutorial.test.js`, `tests/test_web_tutorials.py` (Lesson 1 from an empty project,
   then opened by the desktop's loader).
   - Limits: the lesson texts are the desktop's, so they name desktop menus, F5 and the Sprite Editor
-    (a note at the top of the panel, English only until W10, maps them). Lessons 2–4 have not been
+    (a note at the top of the panel, translated since W10, maps them). Lessons 2–4 have not been
     followed through step by step here (W12). Lessons 15/16 are not included (one entry each in
     `WEB_LESSONS`, plus their pictures). The open lesson and page are not remembered after a reload.
 
 **Stage W-D — polish and release**
-- [ ] **W10** i18n pass (D6): FR first, then de/es/it/pt/ru/sl/uk; guard test that no shown
+- [x] **W10** i18n pass (D6): FR first, then de/es/it/pt/ru/sl/uk; guard test that no shown
   string is missing from a language's catalog.
-  *Progress:* **French done 2026-12-14**; next de/es/it/pt/ru/sl/uk, then pl (the lessons exist in Polish).
+  *Done 2026-12-14:* French (`c8ad3eae`), then de/es/it/pt (`d8f76781`), then pl/ru/sl/uk. Each catalogue
+  uses the desktop's own terms; words identical to English are allowlisted per language in
+  `web/test/i18n.test.js` only where the desktop uses the same word. In pl/ru/sl/uk counts read
+  "objekti: {n}" so they need no plural forms. No native speaker has read any catalogue but French.
   - Interface text: one catalogue per language, `web/src/i18n/<lang>.js` (exactly English's keys; the text that
     was written into the editors moved there). Language: `?lang=`, else the one chosen last time
     (localStorage), else the browser's, else English; a menu on the page switches live (no reload, so an

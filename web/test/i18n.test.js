@@ -20,6 +20,8 @@ const SAME = {
   es: new Set(['kind_sprites', 'count_sprites', 'propVisible']),
   it: new Set(['group_mouse']),
   pt: new Set(['kind_sprites', 'count_sprites', 'group_mouse']),
+  pl: new Set(['stop', 'group_alarm', 'alarmN']),
+  sl: new Set(['group_alarm', 'alarmN']),
 };
 
 test('every language has exactly the English keys and the same placeholders', () => {
