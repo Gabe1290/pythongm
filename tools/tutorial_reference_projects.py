@@ -277,7 +277,7 @@ def build_t04(root, phase=4):
             "draw": {"actions": [act("draw_score", x=10, y=10, caption="Score: "),
                                  act("draw_lives", x=200, y=10)]},
             "no_more_lives": {"actions": [act("show_message", message="Game Over!"),
-                                          act("show_highscore"), act("end_game")]}})
+                                          act("show_highscore"), act("game_end")]}})
         placements.append(("obj_game_controller", 300, 200))
     p.obj("obj_ball", "spr_ball", ball_ev)
     p.room("room_breakout", 640, 480, placements)

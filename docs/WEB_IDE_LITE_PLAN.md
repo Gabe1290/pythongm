@@ -7,7 +7,7 @@ each; the checkboxes are the resume state.
 
 ## Where to pick up (2026-12-14)
 
-W1-W11 are done, committed and pushed; **W12 (acceptance: tutorials 1-4 round-trip web <-> desktop) is next**.
+W1-W12 are done, committed and pushed; **W13 (hosting docs + wiki page; publishing needs the owner's approval) is next**.
 W10 put the interface in ten languages (en, fr, de, es, it, pl, pt, ru, sl, uk); none of the
 non-French catalogues has had a native speaker's read.
 Suggested to the owner, not yet decided: publish a test copy early so W0b (Google Sites embed) can
@@ -22,7 +22,7 @@ Running the tests (from the repo root):
 - After changing anything `web/data/` is generated from: `python tools/gen_web_data.py` (`--check`).
 - Try the editor: `python -m http.server -d web` and open `http://localhost:8000/`.
 
-Last full web run (2026-12-14, W11): 74 Python tests passed, none skipped; 68 Node tests passed. The rest of the
+Last full web run (2026-12-14, W12): 88 Python tests passed, 1 skipped (WebKit, see W12); 68 Node tests passed. The rest of the
 repository's test suite was not run during this work.
 
 ## Goal
@@ -358,9 +358,28 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   download equals `HTML5Exporter`'s file (same name, same data, page byte for byte); the downloaded file run from
   `file://` draws with no page error. Not offered (desktop options): the folder export (`external_assets`), PWA,
   offline Pyodide (match3 games load Pyodide from the CDN, as the desktop's default export does).
-- [ ] **W12** Acceptance: every project in `tools/tutorial_reference_projects.py` for tutorials
+- [x] **W12** Acceptance: every project in `tools/tutorial_reference_projects.py` for tutorials
   1–4 opens, plays and re-saves in the web editor; re-opened in the **desktop** IDE with no
   diff beyond key order/whitespace (a script compares them). Chromium + Firefox + Safari smoke.
+  Done 2026-12-14. `tests/test_web_tutorial_roundtrip.py`: all 11 checkpoint projects of tutorials 2–4 (every
+  phase) open in the real page with no message, play with no error and a drawn canvas, open in every editor
+  (each object in Blocks -- not locked -- then List, each room, each sprite) without marking the project
+  changed, and save; `tools/compare_projects.py` (new; also a command-line tool) then finds no difference in the
+  files beyond key order/whitespace and none in what the desktop's `ProjectManager` builds from them. Tutorial 1
+  has no reference builder; `test_web_tutorials.py` already follows it from an empty project into the desktop
+  loader. `tests/test_web_browsers.py` runs the same round trip on the finished First Game in Chromium, Firefox
+  and WebKit: Chromium and Firefox pass here; **WebKit is skipped on this Linux box** (its host libraries need
+  `sudo playwright install-deps`), so Safari is still unchecked -- a human on a Mac, or a box with those libraries.
+  Five mutations (save flips a flag / drops a picture; the comparison ignores numbers / missing files) are caught.
+  - **Found and fixed:** Breakout's finished game opened *locked* in Blocks, because the reference builder wrote
+    the runtime alias `end_game`, which no block represents. A student following the lesson adds the *End Game*
+    block, which saves `game_end` (the runtime maps it to the same handler). The builder now writes `game_end`;
+    `wiki/downloads/solutions/04_breakout_checkpoints.zip` was regenerated (the live wiki still has the old one
+    until the next approved publish). The desktop's own Blockly has the same limit for `end_game` (e.g. GMK
+    imports) -- unchanged, the web editor mirrors it.
+  - **Found, not fixed:** the Breakout lesson page (`07_game_controller.html`) says *End Game* is "from
+    *Game*"; the toolbox has it under *Room* (`config/blockly_config.py`, BLOCKLY_CATEGORY_MISMATCH_2026-10-15).
+    Logged in `TODO.md`.
 - [ ] **W13** Hosting docs (GitHub Pages / any static host / opened from a USB stick) and a wiki
   page; **publishing is outward-facing — needs explicit approval.**
 

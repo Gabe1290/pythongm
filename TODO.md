@@ -919,6 +919,17 @@ Other:
     top of the newly switched scene, and that `next_room`/`restart_room`
     are unaffected). Full suite: 6305 passed, 0 failed.
 
+## Tutorials
+
+### Breakout lesson names the wrong toolbox categories (found 2026-12-14, W12 of WEB_IDE_LITE_PLAN)
+
+`Tutorials/04_breakout/07_game_controller.html` (and its translations, at least `es/` and `pt/`) says
+*Show High-Score Table* and *End Game* are "from *Game*". The toolbox has them under *Score/Lives/Health*
+(`show_highscore`) and *Room* (`game_end`) since the 2026-10 category clean-ups
+(`docs/BLOCKLY_CATEGORY_MISMATCH_2026-10-15.md`, the 2026-10-08 Score/Lives/Health merge). Fix the English page,
+then every translated copy (and the generated web lesson data: `python tools/gen_web_data.py`). Other lessons
+were not checked for the same drift.
+
 ## Translations / i18n
 
 ### Thymio events panel / action list, and core action & event names, mostly untranslated (found 2026-11-22)
