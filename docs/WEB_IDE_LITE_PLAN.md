@@ -235,10 +235,23 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   stops the game. Test: `test_play_runs_the_game_sandboxed_and_reports_errors` (canvas drawn, parent
   unreachable, error forwarded, Stop). Not verified: a real Google Sites embed (W0b) and Pyodide games
   (match3) running offline-less; both need a human/network.
-- [ ] **W5** Object editor, Blockly tab: `blocklyApi` bridge replaced (W0: one assignment) and
+- [x] **W5** Object editor, Blockly tab: `blocklyApi` bridge replaced (W0: one assignment) and
   `fold_events` + `diff_events` + the lock/unlock rule ported to JS; workspace XML round-trips
   into the object's events exactly as the desktop does (`editors/object_editor/blockly_roundtrip.py`
   is the reference — port its tests as fixtures, run in CI via Python against saved projects).
+  Done: `web/src/object_editor.js` + an Edit button per object. The desktop's Blockly page is copied
+  unchanged into `web/data/blockly/` (generated, freshness-checked) and driven through `blocklyApi`.
+  `web/src/blockly_sync.js` ports `fold_events` and `diff_events`; `tests/test_web_blockly_sync.py`
+  compares both with Python on every sample object and thousands of random inputs.
+  `tests/test_web_object_editor.py` (Chromium): opening every maze_1 / plateforme_3 object changes
+  nothing (saved zip byte-identical), an edit reaches the side file, the workspace XML and the summary,
+  and an unsupported action locks the object.
+  - Difference from the desktop: a saved workspace XML is used only if its code matches the events;
+    otherwise the blocks are rebuilt from the events (the desktop trusts the XML and skips the check).
+  - Found on the way, fixed in the desktop too: `diff_events` raised `KeyError` when Blockly added an
+    `operation`/`directions` parameter, leaving the lock undecided.
+  - Limits: English only; no Python/code view; toolbox follows the edition (`?edition=junior`); the
+    browser logs one harmless failed load of the Qt bridge script.
 - [ ] **W6** Object editor, event list tab (non-Blockly): add/remove events and actions, parameter
   forms generated from `actions.json` param types.
 

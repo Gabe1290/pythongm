@@ -1,0 +1,105 @@
+// The object editor's Blockly tab: the desktop's own Blockly page (data/blockly/, unchanged) in a same-origin
+// iframe, driven through window.blocklyApi, with the desktop's two safety rules (blockly_sync.js):
+//   - questions stored flat are shown as if/else blocks;
+//   - an object whose events the blocks cannot reproduce is locked, so editing can never lose them.
+// The object's events are replaced only when the blocks differ from what was loaded.
+
+import { foldEvents, diffEvents, summarizeIssues, equal } from './blockly_sync.js';
+
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+async function waitFor(test, timeout = 20000) {
+  const end = Date.now() + timeout;
+  for (;;) {
+    let v;
+    try { v = test(); } catch { v = null; }
+    if (v) return v;
+    if (Date.now() > end) throw new Error('the block editor did not load');
+    await new Promise((r) => setTimeout(r, 30));
+  }
+}
+
+/** core/project_manager.py update_custom_blocks_registry: this object's "My Blocks" replace its earlier ones. */
+export function updateCustomBlocks(projectData, source, exported) {
+  const registry = isObj(projectData.custom_blocks) ? projectData.custom_blocks : {};
+  const before = JSON.stringify(registry);
+  for (const [name, entry] of Object.entries(registry)) if (isObj(entry) && entry.source_object === source) delete registry[name];
+  for (const [name, entry] of Object.entries(exported || {})) if (isObj(entry)) registry[name] = { ...entry, source_object: source };
+  const changed = JSON.stringify(registry) !== before;
+  if (changed || projectData.custom_blocks) projectData.custom_blocks = registry;
+  return changed;
+}
+
+export function assetLists(assets) {
+  return { objects: assets.names('objects'), sprites: assets.names('sprites'), sounds: assets.names('sounds'), rooms: assets.names('rooms') };
+}
+
+/**
+ * Opens object `name` in `container`. config: { actions (actions.json list), preset (toolbox preset), junior, base }.
+ * onChange() runs after the object was changed. Returns { locked, frame, refreshAssets(), close() }.
+ */
+export async function openObjectEditor(project, assets, name, container, { actions, preset, junior = false, base = document.baseURI, onChange = () => {} }) {
+  const body = assets.get('objects', name);
+  if (!body) throw new Error(`no object called ${name}`);
+  const frame = document.createElement('iframe');
+  frame.title = `Blocks of ${name}`;
+  frame.style.cssText = 'width:100%;height:36rem;border:1px solid #5b6b99;border-radius:.4rem;background:#fff';
+  frame.src = new URL(`data/blockly/blockly_workspace.html?lang=en${junior ? '&junior=1' : ''}`, base).href;
+  container.replaceChildren(frame);
+  const win = frame.contentWindow && await waitFor(() => (frame.contentWindow.blocklyApi?.loadEvents ? frame.contentWindow : null));
+  const api = win.blocklyApi;
+  api.registerCustomBlocks(structuredClone(actions));
+  api.setAssetLists(assetLists(assets));
+  api.setSharedCustomBlocks(isObj(project.data.custom_blocks) ? structuredClone(project.data.custom_blocks) : {});
+  if (preset) api.reconfigureToolbox(structuredClone(preset));
+
+  const original = { events: structuredClone(body.events || {}), xml: body.blockly_workspace };
+  const code = () => JSON.parse(api.getCode() || '{}');
+  let baseline = null;
+  let locked = false;
+
+  // A saved layout is used only when it says the same as the events (the events may have been edited elsewhere).
+  if (original.xml) {
+    api.loadXml(original.xml);
+    const got = code();
+    if (!diffEvents(foldEvents(original.events), got).length) baseline = got;
+  }
+  if (baseline === null) {
+    const shown = foldEvents(original.events);
+    api.clear();
+    if (Object.keys(shown).length) api.loadEvents(shown);
+    baseline = code();
+    const issues = diffEvents(shown, baseline);
+    if (issues.length) {
+      locked = true;
+      api.setLocked(true, `This object uses features the visual blocks can't fully represent yet, so editing here would permanently lose: ${summarizeIssues(issues).join('; ')}.`);
+    }
+  }
+  if (!locked) api.setLocked(false, '');
+
+  win.pyBridge = {
+    onBlocksChanged(json) {
+      if (locked || !frame.isConnected || !assets.has('objects', name)) return;
+      let parsed;
+      try { parsed = JSON.parse(json); } catch { return; }          // a half-typed field: keep the last good state
+      const back = equal(parsed, baseline);
+      const events = back ? structuredClone(original.events) : parsed;
+      const xml = back ? original.xml : api.getXml();
+      const blocks = updateCustomBlocks(project.data, name, JSON.parse(api.getCustomBlocksExport() || '{}'));
+      if (equal(events, body.events || {}) && (back ? body.blockly_workspace === xml : true) && !blocks) return;
+      body.events = events;
+      if (xml) body.blockly_workspace = xml; else delete body.blockly_workspace;
+      assets.touch('objects', name);
+      if (blocks) project.touch();
+      onChange();
+    },
+  };
+
+  return {
+    frame,
+    name,
+    locked,
+    refreshAssets() { api.setAssetLists(assetLists(assets)); },
+    close() { win.pyBridge = null; frame.remove(); },
+  };
+}

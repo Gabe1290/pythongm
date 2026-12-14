@@ -6,7 +6,7 @@
   <title>PyGameMaker Web</title>
   <style>
     body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: #f4f5f8; color: #1d2230; }
-    main { max-width: 52rem; margin: 0 auto; padding: 1.5rem; }
+    main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; }
     h1 { margin-top: 0; }
     button { font: inherit; padding: .5rem 1rem; border-radius: .4rem; border: 1px solid #5b6b99; background: #fff; cursor: pointer; }
     button:disabled { opacity: .5; cursor: default; }
@@ -48,6 +48,10 @@
   <section id="playArea" hidden>
     <div id="game"></div>
     <ul id="console" aria-label="Game messages"></ul>
+  </section>
+  <section id="editorArea" hidden>
+    <div class="row"><h2 id="editorTitle"></h2><button id="closeEditor" type="button"></button></div>
+    <div id="blocks"></div>
   </section>
   <div id="assets"></div>
   <p id="note" class="muted"></p>

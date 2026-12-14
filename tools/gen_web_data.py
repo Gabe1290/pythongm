@@ -258,6 +258,25 @@ def generate_runtime():
     }
 
 
+BLOCKLY_SOURCE = ROOT / "editors" / "object_editor" / "blockly"
+BLOCKLY_DIR = OUT_DIR / "blockly"
+
+
+def generate_blockly():
+    """The desktop's own Blockly page, unchanged (W5): {relative path: bytes}. The editor drives it through
+    window.blocklyApi. lib/msg/ is left out (the web editor is English-only so far)."""
+    out = {}
+    for f in sorted(BLOCKLY_SOURCE.rglob("*")):
+        rel = f.relative_to(BLOCKLY_SOURCE).as_posix()
+        if not f.is_file() or rel.startswith("lib/msg/") or rel.endswith(".md"):
+            continue
+        data = f.read_bytes()
+        if f.suffix in (".js", ".html"):
+            data = data.replace(b"\r\n", b"\n")
+        out[rel] = data
+    return out
+
+
 def render(data):
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 
@@ -293,6 +312,11 @@ def main(argv=None):
             if not f.exists() or f.read_bytes() != text.encode("utf-8"):
                 stale.append(n)
                 print(f"STALE: web/data/runtime/{n} -- run: python tools/gen_web_data.py")
+        for n, data in generate_blockly().items():
+            f = BLOCKLY_DIR / n
+            if not f.exists() or f.read_bytes() != data:
+                stale.append(n)
+                print(f"STALE: web/data/blockly/{n} -- run: python tools/gen_web_data.py")
         return 1 if stale else 0
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -305,6 +329,10 @@ def main(argv=None):
         with open(RUNTIME_DIR / name, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
         print(f"wrote web/data/runtime/{name}")
+    for name, data in generate_blockly().items():
+        (BLOCKLY_DIR / name).parent.mkdir(parents=True, exist_ok=True)
+        (BLOCKLY_DIR / name).write_bytes(data)
+    print("wrote web/data/blockly/")
     if args.zips:
         dest = Path(args.zips)
         dest.mkdir(parents=True, exist_ok=True)

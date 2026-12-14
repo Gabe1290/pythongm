@@ -7,10 +7,11 @@ import { SUPPORTED_FORMAT } from './project_format.js';
 import { DraftStore, createAutosaver, openBrowserBackend } from './store.js';
 import { AssetError, KINDS } from './assets.js';
 import { play } from './play.js';
+import { openObjectEditor } from './object_editor.js';
 import { t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null };
+const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, editor: null };
 const CREATABLE = ['objects', 'rooms'];
 
 function say(text, kind = 'info') {
@@ -64,14 +65,17 @@ function renderAssets() {
       const li = document.createElement('li');
       const label = document.createElement('span');
       label.className = 'name'; label.textContent = name;           // never innerHTML: names come from the file
-      li.append(label,
+      li.append(label);
+      if (kind === 'objects') li.append(button(t('edit'), () => editObject(name)));
+      li.append(
         button(t('rename'), () => assetAction(() => {
           const to = window.prompt(t('renameTo', { name }), name);
-          if (to !== null && to.trim() !== name) assets.rename(kind, name, to);
+          if (to !== null && to.trim() !== name) { closeEditor(); assets.rename(kind, name, to); }
         })),
         button(t('delete'), () => assetAction(() => {
           const uses = assets.usages(kind, name);
           if (!window.confirm(uses.length ? t('deleteUsed', { name, n: uses.length }) : t('deleteAsk', { name }))) return;
+          closeEditor();
           assets.remove(kind, name);
         })));
       ul.append(li);
@@ -87,8 +91,37 @@ function button(text, onClick) {
   return b;
 }
 
+function closeEditor() {
+  state.editor?.close();
+  state.editor = null;
+  $('editorArea').hidden = true;
+}
+
+async function editObject(name) {
+  const p = state.project;
+  closeEditor();
+  $('editorArea').hidden = false;
+  $('editorTitle').textContent = t('editing', { name });
+  const edition = new URLSearchParams(location.search).get('edition') || state.editions?.default;
+  const info = state.editions?.editions?.[edition];
+  try {
+    const editor = await openObjectEditor(p, assetsOf(p), name, $('blocks'), {
+      actions: state.actions,
+      preset: state.editions?.blockly_presets?.[info?.default_blockly_preset],
+      junior: Boolean(info?.simplify_blockly_chrome),
+      onChange: render,
+    });
+    if (state.project !== p) { editor.close(); return; }
+    state.editor = editor;
+    say('');
+  } catch (e) {
+    closeEditor();
+    say(t('editorFailed', { detail: e.message }), 'error');
+  }
+}
+
 function assetAction(fn) {
-  try { fn(); say(''); } catch (e) {
+  try { fn(); state.editor?.refreshAssets(); say(''); } catch (e) {
     if (e instanceof AssetError) say(e.message, 'error'); else throw e;
   }
   render();
@@ -96,6 +129,7 @@ function assetAction(fn) {
 
 async function setProject(project) {
   stopGame();
+  closeEditor();
   await state.actionsReady;                          // the asset model reads the action list once
   state.project = project;
   project.onChange(() => { render(); state.autosaver?.notify(); });
@@ -174,6 +208,7 @@ async function init() {
 
   state.actionsReady = fetch('data/actions.json').then((r) => r.json()).then((d) => { state.actions = d.actions || []; })
     .catch(() => { state.actions = []; });           // needed for reference tracking when renaming
+  fetch('data/editions.json').then((r) => r.json()).then((d) => { state.editions = d; }).catch(() => {});
   const backend = await openBrowserBackend();
   state.store = new DraftStore(backend);
   state.autosaver = createAutosaver(state.store, () => state.project,
@@ -185,6 +220,8 @@ async function init() {
   $('save').addEventListener('click', saveZip);
   $('play').addEventListener('click', playGame);
   $('stop').addEventListener('click', stopGame);
+  $('closeEditor').textContent = t('close');
+  $('closeEditor').addEventListener('click', closeEditor);
   document.addEventListener('dragover', (ev) => ev.preventDefault());
   document.addEventListener('drop', (ev) => { ev.preventDefault(); const f = ev.dataTransfer?.files?.[0]; if (f) openFile(f); });
   $('restore').addEventListener('click', async () => {

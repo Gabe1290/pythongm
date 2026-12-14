@@ -21,3 +21,4 @@ extensions/microbit/export/firmware/*.hex binary
 *.sh text eol=lf
 web/data/*.json text eol=lf
 web/data/runtime/* text eol=lf
+web/data/blockly/** -text
