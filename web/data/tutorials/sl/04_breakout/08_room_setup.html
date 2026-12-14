@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #7f8c8d; font-size: 13px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Korak 7: Nastavi sobo</h1>
+
+    <p>Čas je za ustvarjanje sobe igre in postavitev vseh objektov!</p>
+
+    <h2>Ustvari sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Desno klikni na <strong>Rooms</strong> in izberi <strong>Ustvari sobo</strong></li>
+            <li>Poimenuj jo <code>room_breakout</code></li>
+            <li>Nastavi velikost na 640x480 pikslov</li>
+        </ol>
+    </div>
+
+    <h2>Razporeditev sobe</h2>
+    <pre>
++--[STENA]--------------------[STENA]--+
+|  [STENA]  [R][R][R][R][R]   [STENA]  |
+|  [STENA]  [O][O][O][O][O]   [STENA]  |
+|  [STENA]  [R][R][R][R][R]   [STENA]  |
+|  [STENA]  [Z][Z][Z][Z][Z]   [STENA]  |
+|  [STENA]                    [STENA]  |
+|  [STENA]        (o)         [STENA]  |
+|  [STENA]                    [STENA]  |
+|  [STENA]      [LOPAR]       [STENA]  |
++--[SMRTNA CONA SMRTNA CONA SMRTNA]----+
+    </pre>
+
+    <h2>Postavi objekte</h2>
+
+    <h3>1. Stene</h3>
+    <div class="step">
+        <p>Postavi <code>obj_wall</code> vzdolž zgornjega, levega in desnega roba.</p>
+    </div>
+
+    <h3>2. Smrtna cona</h3>
+    <div class="step">
+        <p>Postavi <code>obj_death_zone</code> vzdolž spodnjega roba (je nevidna).</p>
+    </div>
+
+    <h3>3. Opeke</h3>
+    <div class="step">
+        <p>Razporedi opeke v vrstah blizu vrha:</p>
+        <ul>
+            <li>Zgornja vrsta: Rdeče opeke (<code>obj_brick_red</code>)</li>
+            <li>Druga vrsta: Oranžne opeke</li>
+            <li>Tretja vrsta: Rumene opeke</li>
+            <li>Četrta vrsta: Zelene opeke</li>
+        </ul>
+    </div>
+
+    <h3>4. Lopar</h3>
+    <div class="step">
+        <p>Postavi <code>obj_paddle</code> blizu dna, sredinsko vodoravno.</p>
+    </div>
+
+    <h3>5. Žoga</h3>
+    <div class="step">
+        <p>Postavi <code>obj_ball</code> tik nad loparjem.</p>
+    </div>
+
+    <h3>6. Krmilnik igre</h3>
+    <div class="step">
+        <p>Postavi <code>obj_game_controller</code> kamorkoli (nima sprita).</p>
+    </div>
+
+    <div class="success">
+        <strong>Čestitke!</strong> Tvoja igra Breakout je pripravljena!
+    </div>
+
+    <h2>Preizkusi svojo igro</h2>
+    <ul>
+        <li>Pritisni <strong>F5</strong> ali klikni <strong>Zaženi</strong></li>
+        <li>Uporabi puščični tipki <strong>Levo</strong> in <strong>Desno</strong> za premikanje</li>
+        <li>Razbij vse opeke za zmago!</li>
+    </ul>
+
+    <div class="info">
+        <strong>Odlično opravljeno!</strong> Ustvaril si klasično igro Breakout!
+    </div>
+</body>
+</html>

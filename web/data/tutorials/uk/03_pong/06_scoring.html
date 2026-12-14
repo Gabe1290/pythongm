@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Крок 5: Додавання воріт для рахунку</h1>
+
+    <p>Нам потрібні невидимі ворота позаду кожної ракетки, щоб визначати, коли хтось забиває.</p>
+
+    <h2>Створення спрайта воріт</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт з назвою <code>spr_goal</code></li>
+            <li>Зробіть його 32x32 пікселів будь-якого кольору</li>
+            <li>(У грі він буде невидимим)</li>
+        </ol>
+    </div>
+
+    <h2>Створення об'єкта лівих воріт</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть об'єкт <code>obj_goal_left</code></li>
+            <li>Встановіть спрайт <code>spr_goal</code></li>
+            <li><strong>Зніміть прапорець "Видимий"</strong> - ворота повинні бути невидимими</li>
+            <li>Поставте прапорець "Твердий"</li>
+        </ol>
+    </div>
+
+    <h2>Створення об'єкта правих воріт</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть об'єкт <code>obj_goal_right</code></li>
+            <li>Встановіть спрайт <code>spr_goal</code></li>
+            <li><strong>Зніміть прапорець "Видимий"</strong></li>
+            <li>Поставте прапорець "Твердий"</li>
+        </ol>
+    </div>
+
+    <h2>М'яч зіткнувся з лівими воротами (Гравець 2 забиває)</h2>
+    <div class="step">
+        <p>Поверніться до <code>obj_ball</code>:</p>
+        <ol>
+            <li>Додайте подію: <strong>Зіткнення &gt; obj_goal_left</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Перейти на початкову позицію</strong></li>
+            <li>Додайте дію: <strong>Рахунок &gt; Встановити змінну</strong></li>
+            <li>Змінна: <code>global.p2score</code></li>
+            <li>Значення: <code>1</code></li>
+            <li><strong>Поставте прапорець "Відносно"</strong> (додає 1 до поточного рахунку)</li>
+        </ol>
+    </div>
+
+    <h2>М'яч зіткнувся з правими воротами (Гравець 1 забиває)</h2>
+    <div class="step">
+        <ol>
+            <li>Додайте подію: <strong>Зіткнення &gt; obj_goal_right</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Перейти на початкову позицію</strong></li>
+            <li>Додайте дію: <strong>Рахунок &gt; Встановити змінну</strong></li>
+            <li>Змінна: <code>global.p1score</code></li>
+            <li>Значення: <code>1</code></li>
+            <li><strong>Поставте прапорець "Відносно"</strong></li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Примітка:</strong> Префікс <code>global.</code> означає, що ці змінні доступні з будь-якого об'єкта!
+    </div>
+
+    <div class="info">
+        Натисніть "Далі", щоб відобразити рахунок на екрані.
+    </div>
+</body>
+</html>

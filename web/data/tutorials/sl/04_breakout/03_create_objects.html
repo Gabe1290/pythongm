@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Korak 2: Ustvari objekte</h1>
+
+    <p>Zdaj bomo ustvarili vse objekte igre.</p>
+
+    <h2>Ustvari objekt za steno</h2>
+    <div class="step">
+        <ol>
+            <li>Desno klikni na <strong>Objects</strong> in izberi <strong>Ustvari objekt</strong></li>
+            <li>Poimenuj ga <code>obj_wall</code></li>
+            <li>Nastavi sprite na <code>spr_wall</code></li>
+            <li><strong>Označi "Solid"</strong></li>
+            <li>Dogodki niso potrebni</li>
+        </ol>
+    </div>
+
+    <h2>Ustvari nadrejeni objekt za opeke</h2>
+    <p>Uporabili bomo nadrejeni objekt, da vse opeke delijo enako obnašanje ob trku.</p>
+    <div class="step">
+        <ol>
+            <li>Ustvari objekt <code>obj_brick_parent</code></li>
+            <li>Sprite ni potreben (je samo predloga)</li>
+            <li><strong>Označi "Solid"</strong></li>
+        </ol>
+    </div>
+
+    <h2>Ustvari barvne objekte opek</h2>
+    <div class="step">
+        <p>Za vsako barvo opeke:</p>
+        <ol>
+            <li>Ustvari <code>obj_brick_red</code> s spritom <code>spr_brick_red</code></li>
+            <li>Nastavi <strong>Parent</strong> na <code>obj_brick_parent</code></li>
+            <li>Označi "Solid"</li>
+        </ol>
+        <p>Ponovi za <code>obj_brick_orange</code>, <code>obj_brick_yellow</code> in <code>obj_brick_green</code>.</p>
+    </div>
+
+    <h2>Ustvari objekt za lopar</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvari objekt <code>obj_paddle</code></li>
+            <li>Nastavi sprite na <code>spr_paddle</code></li>
+            <li><strong>Označi "Solid"</strong></li>
+        </ol>
+    </div>
+
+    <h2>Ustvari objekt za žogo</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvari objekt <code>obj_ball</code></li>
+            <li>Nastavi sprite na <code>spr_ball</code></li>
+            <li>Pusti "Solid" neoznačeno</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Nadrejeni objekti:</strong> Ko žoga trči v <code>obj_brick_parent</code>, bo zaznala trke z VSEMI vrstami opek!
+    </div>
+
+    <div class="info">
+        Klikni "Naprej" za dodajanje premikanja loparja.
+    </div>
+</body>
+</html>

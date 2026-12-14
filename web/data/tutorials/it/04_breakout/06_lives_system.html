@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Passo 5: Aggiungi il Sistema di Vite</h1>
+
+    <p>Il giocatore perde una vita quando la palla cade oltre il bordo inferiore dello schermo.</p>
+
+    <h2>Crea una Zona di Morte</h2>
+    <div class="step">
+        <ol>
+            <li>Crea uno sprite <code>spr_death_zone</code> (32x32, qualsiasi colore)</li>
+            <li>Crea l'oggetto <code>obj_death_zone</code></li>
+            <li><strong>Deseleziona "Visibile"</strong> - deve essere invisibile</li>
+            <li>Spunta "Solido"</li>
+        </ol>
+    </div>
+
+    <h2>La Palla Cade nella Zona di Morte</h2>
+    <div class="step">
+        <p>In <code>obj_ball</code>:</p>
+        <ol>
+            <li>Aggiungi Evento: <strong>Collisione &gt; obj_death_zone</strong></li>
+            <li>Aggiungi Azione: <strong>Punteggio &gt; Sottrai dalle Vite</strong></li>
+            <li>Valore: <code>1</code></li>
+            <li>Aggiungi Azione: <strong>Movimento &gt; Salta alla Posizione Iniziale</strong></li>
+        </ol>
+    </div>
+
+    <h2>Crea un Controllore di Gioco</h2>
+    <div class="step">
+        <ol>
+            <li>Crea l'oggetto <code>obj_game_controller</code></li>
+            <li>Non serve uno sprite</li>
+        </ol>
+    </div>
+
+    <h2>Inizializza le Vite (Evento Creazione)</h2>
+    <div class="step">
+        <p>In <code>obj_game_controller</code>:</p>
+        <ol>
+            <li>Aggiungi Evento: <strong>Creazione</strong></li>
+            <li>Aggiungi Azione: <strong>Punteggio &gt; Imposta Vite</strong></li>
+            <li>Valore: <code>3</code></li>
+            <li>Aggiungi Azione: <strong>Punteggio &gt; Imposta Punteggio</strong></li>
+            <li>Valore: <code>0</code></li>
+        </ol>
+    </div>
+
+    <h2>Controlla il Game Over (Evento Step)</h2>
+    <div class="step">
+        <ol>
+            <li>Aggiungi Evento: <strong>Step</strong></li>
+            <li>Aggiungi Azione: <strong>Controllo &gt; Verifica Vite</strong></li>
+            <li>Controlla se le vite sono minori o uguali a 0</li>
+            <li>Aggiungi Azione: <strong>Main2 &gt; Mostra Messaggio</strong></li>
+            <li>Messaggio: <code>Game Over!</code></li>
+            <li>Aggiungi Azione: <strong>Main2 &gt; Riavvia Stanza</strong></li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Ricorda:</strong> Posiziona <code>obj_game_controller</code> nella tua stanza!
+    </div>
+
+    <div class="info">
+        Clicca "Avanti" per aggiungere la visualizzazione del punteggio.
+    </div>
+</body>
+</html>

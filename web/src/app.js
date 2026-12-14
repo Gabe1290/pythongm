@@ -13,10 +13,13 @@ import { openRoomEditor } from './room_editor.js';
 import { openSpriteEditor } from './sprite_editor.js';
 import { ACCEPT, importFile, kindOfFile } from './asset_import.js';
 import { browserProbe, browserThumbnail } from './image_probe.js';
+import { newProject } from './new_project.js';
+import { openTutorialPanel } from './tutorial_panel.js';
+import { validateNewAssetName } from './asset_name.js';
 import { t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0 };
+const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null };
 const CREATABLE = ['objects', 'rooms'];
 
 function say(text, kind = 'info') {
@@ -250,6 +253,66 @@ async function setProject(project) {
   render();
 }
 
+async function createProject() {
+  if (state.project?.dirty && !window.confirm(t('discardChanges'))) return;
+  const asked = window.prompt(t('projectName'), 'my_game');
+  if (asked === null) return;
+  const name = validateNewAssetName(asked);                  // it becomes the zip's (and folder's) name
+  if (!name.valid) { say(name.message, 'error'); return; }
+  try {
+    const blank = await (await fetch('data/blank_project.json')).json();
+    const edition = new URLSearchParams(location.search).get('edition') || state.editions?.default;
+    const preset = state.editions?.editions?.[edition]?.default_blockly_preset;
+    await setProject(newProject(blank, name.name, { preset }));
+    say('');
+    await state.autosaver?.flush();
+  } catch (e) {
+    say(describeError(e), 'error');
+  }
+}
+
+function closeTutorial() {
+  state.tutorial?.close();
+  state.tutorial = null;
+  $('tutorial').hidden = true;
+}
+
+async function toggleTutorial() {
+  if (state.tutorial) { closeTutorial(); return; }
+  try {
+    const index = await (await fetch('data/tutorials/index.json')).json();
+    if (state.tutorial) return;
+    $('tutorial').hidden = false;
+    const language = new URLSearchParams(location.search).get('lang') || navigator.language;
+    state.tutorial = openTutorialPanel($('tutorial'), index, { language, addPictures, onClose: closeTutorial });
+  } catch (e) {
+    say(describeError(e), 'error');
+  }
+}
+
+/** Imports a lesson's pictures, leaving alone any sprite the project already has under that name. */
+let addingPictures = false;
+async function addPictures(pictures) {
+  if (addingPictures) return;
+  const p = state.project;
+  if (!p) { say(t('importNeedsProject'), 'error'); return; }
+  const missing = pictures.filter((pic) => !assetsOf(p).has('sprites', pic.name.replace(/\.png$/, '')));
+  if (!missing.length) { say(t('picturesPresent')); return; }
+  addingPictures = true;
+  try {
+    const files = await Promise.all(missing.map(async (pic) => {
+      const r = await fetch(pic.url);
+      if (!r.ok) throw new Error(r.status);
+      return new File([await r.blob()], pic.name, { type: 'image/png' });
+    }));
+    if (state.project === p) await importFiles(files);
+  } catch {
+    say(t('readError'), 'error');
+  } finally {
+    addingPictures = false;
+  }
+}
+
 async function openFile(file) {
   if (state.project?.dirty && !window.confirm(t('discardChanges'))) return;
   try {
@@ -315,6 +378,8 @@ async function init() {
   $('open').textContent = t('open'); $('save').textContent = t('save');
   $('play').textContent = t('play'); $('stop').textContent = t('stop');
   $('import').textContent = t('importFiles');
+  $('newProject').textContent = t('newProject');
+  $('lessons').textContent = t('lessons');
   $('importInput').accept = ACCEPT;
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
@@ -335,6 +400,8 @@ async function init() {
   $('open').addEventListener('click', () => $('file').click());
   $('import').addEventListener('click', () => $('importInput').click());
   $('importInput').addEventListener('change', (ev) => { const files = [...ev.target.files]; ev.target.value = ''; if (files.length) importFiles(files); });
+  $('newProject').addEventListener('click', createProject);
+  $('lessons').addEventListener('click', toggleTutorial);
   $('save').addEventListener('click', saveZip);
   $('play').addEventListener('click', playGame);
   $('stop').addEventListener('click', stopGame);

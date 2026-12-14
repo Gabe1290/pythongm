@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Korak 5: Dodaj sistem Življenj</h1>
+
+    <p>Igralec izgubi Življenje, ko žoga pade z dna zaslona.</p>
+
+    <h2>Ustvari smrtno cono</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvari Sprite <code>spr_death_zone</code> (32x32, poljubna barva)</li>
+            <li>Ustvari Objekt <code>obj_death_zone</code></li>
+            <li><strong>Odznači "Visible"</strong> - mora biti neviden</li>
+            <li>Označi "Solid"</li>
+        </ol>
+    </div>
+
+    <h2>Žoga pade v smrtno cono</h2>
+    <div class="step">
+        <p>V <code>obj_ball</code>:</p>
+        <ol>
+            <li>Dodaj Dogodek: <strong>Trk &gt; obj_death_zone</strong></li>
+            <li>Dodaj Akcijo: <strong>Score &gt; Subtract from Lives</strong></li>
+            <li>Vrednost: <code>1</code></li>
+            <li>Dodaj Akcijo: <strong>Move &gt; Jump to Start Position</strong></li>
+        </ol>
+    </div>
+
+    <h2>Ustvari krmilnik igre</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvari Objekt <code>obj_game_controller</code></li>
+            <li>Sprite ni potreben</li>
+        </ol>
+    </div>
+
+    <h2>Inicializiraj Življenja (Dogodek Create)</h2>
+    <div class="step">
+        <p>V <code>obj_game_controller</code>:</p>
+        <ol>
+            <li>Dodaj Dogodek: <strong>Create</strong></li>
+            <li>Dodaj Akcijo: <strong>Score &gt; Set Lives</strong></li>
+            <li>Vrednost: <code>3</code></li>
+            <li>Dodaj Akcijo: <strong>Score &gt; Set Score</strong></li>
+            <li>Vrednost: <code>0</code></li>
+        </ol>
+    </div>
+
+    <h2>Preveri konec igre (Dogodek Step)</h2>
+    <div class="step">
+        <ol>
+            <li>Dodaj Dogodek: <strong>Step</strong></li>
+            <li>Dodaj Akcijo: <strong>Control &gt; Test Lives</strong></li>
+            <li>Preveri, ali so Življenja manjša ali enaka 0</li>
+            <li>Dodaj Akcijo: <strong>Main2 &gt; Show Message</strong></li>
+            <li>Sporočilo: <code>Konec igre!</code></li>
+            <li>Dodaj Akcijo: <strong>Main2 &gt; Restart Room</strong></li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Zapomni si:</strong> Postavi <code>obj_game_controller</code> v svojo Sobo!
+    </div>
+
+    <div class="info">
+        Klikni "Naprej" za dodajanje prikaza rezultata.
+    </div>
+</body>
+</html>

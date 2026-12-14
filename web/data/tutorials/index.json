@@ -1,0 +1,558 @@
+{
+ "format": 1,
+ "languages": {
+  "en": [
+   {
+    "folder": "01_getting_started",
+    "title": "Getting Started with PyGameMaker",
+    "description": "Learn the basics of PyGameMaker IDE",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Your First Game: Catch the Star",
+    "description": "Create a simple game where you catch falling stars",
+    "pages": [
+     "01_introduction.html",
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Classic Pong: Two-Player Game",
+    "description": "Create the classic two-player Pong arcade game",
+    "pages": [
+     "01_introduction.html",
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Brick Breaker",
+    "description": "Build a classic brick-breaking arcade game",
+    "pages": [
+     "01_introduction.html",
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
+    ]
+   }
+  ],
+  "de": [
+   {
+    "folder": "01_getting_started",
+    "title": "Erste Schritte mit PyGameMaker",
+    "description": "Lernen Sie die Grundlagen der PyGameMaker-IDE",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Dein erstes Spiel: Fange den Stern",
+    "description": "Erstelle ein einfaches Spiel, in dem du fallende Sterne fängst",
+    "pages": [
+     "01_introduction.html",
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Klassisches Pong: Zwei-Spieler-Spiel",
+    "description": "Erstelle das klassische Zwei-Spieler-Arcade-Spiel Pong",
+    "pages": [
+     "01_introduction.html",
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Ziegelbrecher",
+    "description": "Baue ein klassisches Ziegelbrecher-Arcade-Spiel",
+    "pages": [
+     "01_introduction.html",
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
+    ]
+   }
+  ],
+  "es": [
+   {
+    "folder": "01_getting_started",
+    "title": "Primeros pasos con PyGameMaker",
+    "description": "Aprende los conceptos básicos de la IDE PyGameMaker",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Tu primer juego: Atrapa la estrella",
+    "description": "Crea un juego sencillo donde atrapas estrellas que caen",
+    "pages": [
+     "01_introduction.html",
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Pong Clásico: Juego para Dos Jugadores",
+    "description": "Crea el clásico juego de arcade Pong para dos jugadores",
+    "pages": [
+     "01_introduction.html",
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Juego de Romper Ladrillos",
+    "description": "Construye un clásico juego de arcade de romper ladrillos",
+    "pages": [
+     "01_introduction.html",
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
+    ]
+   }
+  ],
+  "fr": [
+   {
+    "folder": "01_getting_started",
+    "title": "Premiers pas avec PyGameMaker",
+    "description": "Apprenez les bases de l'IDE PyGameMaker",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Votre premier jeu : Attrapez l'étoile",
+    "description": "Créez un jeu simple où vous attrapez des étoiles qui tombent",
+    "pages": [
+     "01_introduction.html",
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Pong Classique : Jeu à Deux Joueurs",
+    "description": "Créez le jeu d'arcade Pong classique à deux joueurs",
+    "pages": [
+     "01_introduction.html",
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout : Casse-Briques",
+    "description": "Construisez un jeu d'arcade classique de casse-briques",
+    "pages": [
+     "01_introduction.html",
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
+    ]
+   }
+  ],
+  "it": [
+   {
+    "folder": "01_getting_started",
+    "title": "Per Iniziare",
+    "description": "Impara le basi dell'IDE PyGameMaker",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Il Tuo Primo Gioco",
+    "description": "Crea un semplice gioco dove catturi stelle cadenti",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_add_movement.html",
+     "05_add_star.html",
+     "06_scoring.html",
+     "07_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Pong Classico: Gioco a Due Giocatori",
+    "description": "Crea il classico gioco arcade Pong a due giocatori",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_paddle_movement.html",
+     "05_ball_movement.html",
+     "06_scoring.html",
+     "07_score_display.html",
+     "08_room_setup.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Distruggi i Mattoni",
+    "description": "Costruisci un classico gioco arcade di distruzione mattoni",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_paddle_movement.html",
+     "05_ball_movement.html",
+     "06_lives_system.html",
+     "07_score_display.html",
+     "08_room_setup.html"
+    ]
+   }
+  ],
+  "pl": [
+   {
+    "folder": "01_getting_started",
+    "title": "Pierwsze kroki z PyGameMaker",
+    "description": "Poznaj podstawy środowiska PyGameMaker IDE",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Twoja pierwsza gra: Złap gwiazdę",
+    "description": "Stwórz prostą grę, w której łapiesz spadające gwiazdy",
+    "pages": [
+     "01_introduction.html",
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Klasyczny Pong: Gra dla dwóch graczy",
+    "description": "Stwórz klasyczną grę arcade Pong dla dwóch graczy",
+    "pages": [
+     "01_introduction.html",
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Niszczyciel cegieł",
+    "description": "Zbuduj klasyczną grę arcade polegającą na niszczeniu cegieł",
+    "pages": [
+     "01_introduction.html",
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
+    ]
+   }
+  ],
+  "pt": [
+   {
+    "folder": "01_getting_started",
+    "title": "Primeiros Passos com o PyGameMaker",
+    "description": "Aprenda o básico do IDE do PyGameMaker",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Seu Primeiro Jogo: Pegue a Estrela",
+    "description": "Crie um jogo simples onde você pega estrelas caindo",
+    "pages": [
+     "01_introduction.html",
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Pong Clássico: Jogo de Dois Jogadores",
+    "description": "Crie o clássico jogo de fliperama Pong para dois jogadores",
+    "pages": [
+     "01_introduction.html",
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Quebra-Blocos",
+    "description": "Construa um jogo clássico de quebrar blocos",
+    "pages": [
+     "01_introduction.html",
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
+    ]
+   }
+  ],
+  "ru": [
+   {
+    "folder": "01_getting_started",
+    "title": "Начало работы с PyGameMaker",
+    "description": "Изучите основы IDE PyGameMaker",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Ваша первая игра: Поймай звезду",
+    "description": "Создайте простую игру, где вы ловите падающие звёзды",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_add_movement.html",
+     "05_add_star.html",
+     "06_scoring.html",
+     "07_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Классический Понг: Игра на двоих",
+    "description": "Создайте классическую аркадную игру Понг для двух игроков",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_paddle_movement.html",
+     "05_ball_movement.html",
+     "06_scoring.html",
+     "07_score_display.html",
+     "08_room_setup.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Игра «Разбей кирпичи»",
+    "description": "Создайте классическую аркадную игру по разбиванию кирпичей",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_paddle_movement.html",
+     "05_ball_movement.html",
+     "06_lives_system.html",
+     "07_score_display.html",
+     "08_room_setup.html"
+    ]
+   }
+  ],
+  "sl": [
+   {
+    "folder": "01_getting_started",
+    "title": "Uvod",
+    "description": "Spoznajte osnove IDE PyGameMaker",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Tvoja prva igra",
+    "description": "Ustvari preprosto igro, kjer loviš padajoče zvezde",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_add_movement.html",
+     "05_add_star.html",
+     "06_scoring.html",
+     "07_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Klasični Pong: Igra za Dva Igralca",
+    "description": "Ustvari klasično arkadno igro Pong za dva igralca",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_paddle_movement.html",
+     "05_ball_movement.html",
+     "06_scoring.html",
+     "07_score_display.html",
+     "08_room_setup.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Razbijač Opek",
+    "description": "Zgradi klasično arkadno igro razbijanja opek",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_paddle_movement.html",
+     "05_ball_movement.html",
+     "06_lives_system.html",
+     "07_score_display.html",
+     "08_room_setup.html"
+    ]
+   }
+  ],
+  "uk": [
+   {
+    "folder": "01_getting_started",
+    "title": "Початок роботи",
+    "description": "Вивчіть основи IDE PyGameMaker",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Твоя перша гра",
+    "description": "Створіть просту гру, де ви ловите падаючі зірки",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_add_movement.html",
+     "05_add_star.html",
+     "06_scoring.html",
+     "07_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Класичний Pong: Гра на Двох",
+    "description": "Створіть класичну аркадну гру Pong на двох гравців",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_paddle_movement.html",
+     "05_ball_movement.html",
+     "06_scoring.html",
+     "07_score_display.html",
+     "08_room_setup.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Розбивач Цегли",
+    "description": "Створіть класичну аркадну гру з розбиванням цегли",
+    "pages": [
+     "01_introduction.html",
+     "02_create_sprites.html",
+     "03_create_objects.html",
+     "04_paddle_movement.html",
+     "05_ball_movement.html",
+     "06_lives_system.html",
+     "07_score_display.html",
+     "08_room_setup.html"
+    ]
+   }
+  ]
+ },
+ "pictures": {
+  "01_getting_started": [
+   "spr_player.png"
+  ],
+  "02_first_game": [
+   "spr_player.png",
+   "spr_star.png"
+  ],
+  "03_pong": [
+   "spr_ball.png",
+   "spr_goal.png",
+   "spr_paddle.png",
+   "spr_wall.png"
+  ],
+  "04_breakout": [
+   "spr_ball.png",
+   "spr_brick_green.png",
+   "spr_brick_orange.png",
+   "spr_brick_red.png",
+   "spr_brick_yellow.png",
+   "spr_death_zone.png",
+   "spr_paddle.png",
+   "spr_wall.png"
+  ]
+ }
+}

@@ -288,8 +288,20 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   - Limits: horizontal strips only (no grid sheets); a GIF is one still picture, as on the desktop; no
     background import; replacing an asset's file means delete and re-import; no sound preview; no
     object parent or collision-mask editing.
-- [ ] **W9** Tutorials 1–4 panel: render `Tutorials/` pages (already HTML/Markdown) beside the
+- [x] **W9** Tutorials 1–4 panel: render `Tutorials/` pages (already HTML/Markdown) beside the
   editor; language fallback to English as the desktop does.
+  Done: a "Lessons" side panel (`web/src/tutorial_panel.js`), pages generated unchanged into
+  `web/data/tutorials/` in every language the lessons exist in (en de es fr it pl pt ru sl uk;
+  `?lang=` or the browser's language, else English), shown in a sandboxed, script-free iframe.
+  Lesson 1 could not be followed without two more things, added here: **New project** (the desktop's
+  blank project, `data/blank_project.json` + `new_project.js`) and **Add this lesson's pictures**
+  (the reference projects' art for lessons 1–3, lesson 4's own files), since the web editor cannot draw.
+  Tests: `web/test/tutorial.test.js`, `tests/test_web_tutorials.py` (Lesson 1 from an empty project,
+  then opened by the desktop's loader).
+  - Limits: the lesson texts are the desktop's, so they name desktop menus, F5 and the Sprite Editor
+    (a note at the top of the panel, English only until W10, maps them). Lessons 2–4 have not been
+    followed through step by step here (W12). Lessons 15/16 are not included (one entry each in
+    `WEB_LESSONS`, plus their pictures). The open lesson and page are not remembered after a reload.
 
 **Stage W-D — polish and release**
 - [ ] **W10** i18n pass (D6): FR first, then de/es/it/pt/ru/sl/uk; guard test that no shown

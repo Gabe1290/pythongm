@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Крок 4: Рух м'яча та відскоки</h1>
+
+    <p>М'яч повинен рухатися автоматично та відскакувати від стін і ракеток.</p>
+
+    <h2>Початок руху м'яча (Подія створення)</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>obj_ball</code></li>
+            <li>Додайте подію: <strong>Створити</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Почати рух у напрямку</strong></li>
+            <li>Виберіть діагональний напрямок (не прямо вгору/вниз)</li>
+            <li>Встановіть швидкість <code>6</code></li>
+        </ol>
+    </div>
+
+    <h2>Відскок від стін</h2>
+    <div class="step">
+        <ol>
+            <li>Додайте подію: <strong>Зіткнення &gt; obj_wall</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Відскочити від об'єктів</strong></li>
+            <li>Виберіть "Від твердих об'єктів"</li>
+        </ol>
+    </div>
+
+    <h2>Відскок від лівої ракетки</h2>
+    <div class="step">
+        <ol>
+            <li>Додайте подію: <strong>Зіткнення &gt; obj_paddle_left</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Відскочити від об'єктів</strong></li>
+            <li>Виберіть "Від твердих об'єктів"</li>
+        </ol>
+    </div>
+
+    <h2>Відскок від правої ракетки</h2>
+    <div class="step">
+        <ol>
+            <li>Додайте подію: <strong>Зіткнення &gt; obj_paddle_right</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Відскочити від об'єктів</strong></li>
+            <li>Виберіть "Від твердих об'єктів"</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Порада для тестування:</strong> Ви можете протестувати гру зараз! М'яч повинен відскакувати, але підрахунок рахунку ще не працюватиме.
+    </div>
+
+    <div class="info">
+        Натисніть "Далі", щоб додати ворота для підрахунку рахунку.
+    </div>
+</body>
+</html>

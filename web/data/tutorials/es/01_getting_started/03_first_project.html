@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 18px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        h2 {
+            color: #34495e;
+            font-size: 14px;
+        }
+        .step {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .step-number {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            padding: 10px;
+            border-left: 4px solid #28a745;
+            margin: 10px 0;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Creando tu primer proyecto</h1>
+
+    <p>Vamos a crear un proyecto sencillo paso a paso.</p>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <span class="step-title">Crear un nuevo proyecto</span>
+        <p>Ve a <code>Archivo &gt; Nuevo proyecto</code> (o presiona <code>Ctrl+N</code>).</p>
+        <p>Ingresa un nombre para tu proyecto y elige donde guardarlo.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <span class="step-title">Crear un Sprite</span>
+        <p>Haz clic derecho en <strong>Sprites</strong> en el árbol de recursos y selecciona
+        <code>Crear nuevo Sprite</code>.</p>
+        <p>Nómbralo "spr_jugador" e importa un archivo de imagen para tu personaje jugador.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <span class="step-title">Crear un Objeto</span>
+        <p>Haz clic derecho en <strong>Objetos</strong> y selecciona <code>Crear nuevo Objeto</code>.</p>
+        <p>Nómbralo "obj_jugador" y asignale el sprite que acabas de crear.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <span class="step-title">Renombrar la Habitación</span>
+        <p>Cada proyecto nuevo ya contiene una habitación llamada <code>room0</code>. Haz clic derecho en ella, dentro de <strong>Habitaciones</strong>, y selecciona <code>Renombrar</code>.</p>
+        <p>Cámbiale el nombre a "room_juego". Este será tu primer nivel de juego.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <span class="step-title">Colocar tu Objeto</span>
+        <p>Haz doble clic en tu habitación para abrir el Editor de Habitaciones.</p>
+        <p>Selecciona tu objeto de la lista y haz clic en la habitación para colocarlo.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">6</span>
+        <span class="step-title">Probar tu juego</span>
+        <p>Presiona <code>F5</code> o ve a <code>Compilar &gt; Probar juego</code>.</p>
+        <p>Se abrirá una ventana mostrando tu juego con el objeto que colocaste.</p>
+    </div>
+
+    <div class="success">
+        <strong>Felicidades!</strong> Has creado tu primer proyecto en PyGameMaker.
+        Todavía no hace mucho, pero aprenderás como agregar comportamientos en los siguientes tutoriales.
+    </div>
+</body>
+</html>

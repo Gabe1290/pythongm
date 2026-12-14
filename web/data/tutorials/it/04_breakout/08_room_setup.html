@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #7f8c8d; font-size: 13px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Passo 7: Configura la Stanza</h1>
+
+    <p>E ora di creare la stanza di gioco e posizionare tutti gli oggetti!</p>
+
+    <h2>Crea la Stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Clicca col tasto destro su <strong>Rooms</strong> e seleziona <strong>Crea nuova Stanza</strong></li>
+            <li>Chiamala <code>room_breakout</code></li>
+            <li>Imposta le dimensioni a 640x480 pixel</li>
+        </ol>
+    </div>
+
+    <h2>Layout della Stanza</h2>
+    <pre>
++--[MURO]---------------------[MURO]--+
+|  [MURO]  [R][R][R][R][R]   [MURO]  |
+|  [MURO]  [A][A][A][A][A]   [MURO]  |
+|  [MURO]  [G][G][G][G][G]   [MURO]  |
+|  [MURO]  [V][V][V][V][V]   [MURO]  |
+|  [MURO]                    [MURO]  |
+|  [MURO]        (o)         [MURO]  |
+|  [MURO]                    [MURO]  |
+|  [MURO]    [RACCHETTA]     [MURO]  |
++--[ZONA MORTE ZONA MORTE ZONA]------+
+    </pre>
+
+    <h2>Posiziona gli Oggetti</h2>
+
+    <h3>1. Muri</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_wall</code> lungo i bordi superiore, sinistro e destro.</p>
+    </div>
+
+    <h3>2. Zona di Morte</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_death_zone</code> lungo il bordo inferiore (e invisibile).</p>
+    </div>
+
+    <h3>3. Mattoni</h3>
+    <div class="step">
+        <p>Disponi i mattoni in file vicino alla parte superiore:</p>
+        <ul>
+            <li>Prima fila: Mattoni rossi (<code>obj_brick_red</code>)</li>
+            <li>Seconda fila: Mattoni arancioni</li>
+            <li>Terza fila: Mattoni gialli</li>
+            <li>Quarta fila: Mattoni verdi</li>
+        </ul>
+    </div>
+
+    <h3>4. Racchetta</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_paddle</code> vicino alla parte inferiore, centrata orizzontalmente.</p>
+    </div>
+
+    <h3>5. Palla</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_ball</code> appena sopra la racchetta.</p>
+    </div>
+
+    <h3>6. Controllore di Gioco</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_game_controller</code> ovunque (non ha sprite).</p>
+    </div>
+
+    <div class="success">
+        <strong>Congratulazioni!</strong> Il tuo gioco Breakout e pronto!
+    </div>
+
+    <h2>Testa il Tuo Gioco</h2>
+    <ul>
+        <li>Premi <strong>F5</strong> o clicca <strong>Esegui</strong></li>
+        <li>Usa i tasti freccia <strong>Sinistra</strong> e <strong>Destra</strong> per muoverti</li>
+        <li>Rompi tutti i mattoni per vincere!</li>
+    </ul>
+
+    <div class="info">
+        <strong>Ottimo lavoro!</strong> Hai creato un classico gioco Breakout!
+    </div>
+</body>
+</html>

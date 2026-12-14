@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Крок 3: Додавання руху ракеток</h1>
+
+    <p>Ми налаштуємо керування для двох гравців, використовуючи різні клавіші для кожної ракетки.</p>
+
+    <h2>Схема керування</h2>
+    <table>
+        <tr>
+            <th>Гравець</th>
+            <th>Рух вгору</th>
+            <th>Рух вниз</th>
+        </tr>
+        <tr>
+            <td>Гравець 1 (Лівий)</td>
+            <td>Клавіша W</td>
+            <td>Клавіша S</td>
+        </tr>
+        <tr>
+            <td>Гравець 2 (Правий)</td>
+            <td>Стрілка вгору</td>
+            <td>Стрілка вниз</td>
+        </tr>
+    </table>
+
+    <h2>Керування лівою ракеткою (obj_paddle_left)</h2>
+    <div class="step">
+        <p><strong>Рух вгору (клавіша W):</strong></p>
+        <ol>
+            <li>Відкрийте <code>obj_paddle_left</code></li>
+            <li>Додайте подію: <strong>Клавіатура &gt; Натиснути W</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Встановити вертикальну швидкість</strong></li>
+            <li>Встановіть швидкість <code>-8</code> (від'ємне = вгору)</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>Зупинка руху (Відпустити W):</strong></p>
+        <ol>
+            <li>Додайте подію: <strong>Клавіатура &gt; Відпустити W</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Встановити вертикальну швидкість</strong></li>
+            <li>Встановіть швидкість <code>0</code></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>Рух вниз (клавіша S):</strong></p>
+        <ol>
+            <li>Додайте подію: <strong>Клавіатура &gt; Натиснути S</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Встановити вертикальну швидкість</strong></li>
+            <li>Встановіть швидкість <code>8</code> (додатне = вниз)</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>Зупинка руху (Відпустити S):</strong></p>
+        <ol>
+            <li>Додайте подію: <strong>Клавіатура &gt; Відпустити S</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Встановити вертикальну швидкість</strong></li>
+            <li>Встановіть швидкість <code>0</code></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>Зіткнення зі стіною:</strong></p>
+        <ol>
+            <li>Додайте подію: <strong>Зіткнення &gt; obj_wall</strong></li>
+            <li>Додайте дію: <strong>Рух &gt; Відскочити від об'єктів</strong></li>
+            <li>Виберіть "Від твердих об'єктів"</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Тепер зробіть те саме для obj_paddle_right</strong>, але використовуйте стрілку вгору та стрілку вниз замість W та S!
+    </div>
+
+    <div class="info">
+        Натисніть "Далі", щоб додати рух м'яча та відскоки.
+    </div>
+</body>
+</html>

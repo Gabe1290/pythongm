@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Крок 2: Створення об'єктів</h1>
+
+    <p>Тепер ми створимо всі ігрові об'єкти.</p>
+
+    <h2>Створення об'єкта стіни</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою миші на <strong>Objects</strong> і виберіть <strong>Створити новий об'єкт</strong></li>
+            <li>Назвіть його <code>obj_wall</code></li>
+            <li>Встановіть спрайт <code>spr_wall</code></li>
+            <li><strong>Поставте галочку "Solid"</strong></li>
+            <li>Події не потрібні</li>
+        </ol>
+    </div>
+
+    <h2>Створення батьківського об'єкта цегли</h2>
+    <p>Ми використаємо батьківський об'єкт, щоб уся цегла мала однакову поведінку при зіткненні.</p>
+    <div class="step">
+        <ol>
+            <li>Створіть об'єкт <code>obj_brick_parent</code></li>
+            <li>Спрайт не потрібен (це лише шаблон)</li>
+            <li><strong>Поставте галочку "Solid"</strong></li>
+        </ol>
+    </div>
+
+    <h2>Створення кольорових об'єктів цегли</h2>
+    <div class="step">
+        <p>Для кожного кольору цегли:</p>
+        <ol>
+            <li>Створіть <code>obj_brick_red</code> зі спрайтом <code>spr_brick_red</code></li>
+            <li>Встановіть <strong>Parent</strong> на <code>obj_brick_parent</code></li>
+            <li>Поставте галочку "Solid"</li>
+        </ol>
+        <p>Повторіть для <code>obj_brick_orange</code>, <code>obj_brick_yellow</code> та <code>obj_brick_green</code>.</p>
+    </div>
+
+    <h2>Створення об'єкта ракетки</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть об'єкт <code>obj_paddle</code></li>
+            <li>Встановіть спрайт <code>spr_paddle</code></li>
+            <li><strong>Поставте галочку "Solid"</strong></li>
+        </ol>
+    </div>
+
+    <h2>Створення об'єкта м'яча</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть об'єкт <code>obj_ball</code></li>
+            <li>Встановіть спрайт <code>spr_ball</code></li>
+            <li>Залиште "Solid" без галочки</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Батьківські об'єкти:</strong> Коли м'яч зіткнеться з <code>obj_brick_parent</code>, він виявить зіткнення з УСІМА типами цегли!
+    </div>
+
+    <div class="info">
+        Натисніть "Далі", щоб додати рух ракетки.
+    </div>
+</body>
+</html>

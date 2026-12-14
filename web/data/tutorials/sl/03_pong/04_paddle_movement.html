@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Korak 3: Dodaj premikanje loparjev</h1>
+
+    <p>Nastavili bomo upravljanje za dva igralca z uporabo razlicnih tipk za vsak lopar.</p>
+
+    <h2>Shema upravljanja</h2>
+    <table>
+        <tr>
+            <th>Igralec</th>
+            <th>Premik gor</th>
+            <th>Premik dol</th>
+        </tr>
+        <tr>
+            <td>Igralec 1 (levi)</td>
+            <td>Tipka W</td>
+            <td>Tipka S</td>
+        </tr>
+        <tr>
+            <td>Igralec 2 (desni)</td>
+            <td>Puscica gor</td>
+            <td>Puscica dol</td>
+        </tr>
+    </table>
+
+    <h2>Upravljanje levega loparja (obj_paddle_left)</h2>
+    <div class="step">
+        <p><strong>Premik gor (tipka W):</strong></p>
+        <ol>
+            <li>Odpri <code>obj_paddle_left</code></li>
+            <li>Dodaj dogodek: <strong>Tipkovnica &gt; Pritisni W</strong></li>
+            <li>Dodaj akcijo: <strong>Premikanje &gt; Nastavi navpicno hitrost</strong></li>
+            <li>Nastavi hitrost na <code>-8</code> (negativno = gor)</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>Ustavi premikanje (sprosti W):</strong></p>
+        <ol>
+            <li>Dodaj dogodek: <strong>Tipkovnica &gt; Sprosti W</strong></li>
+            <li>Dodaj akcijo: <strong>Premikanje &gt; Nastavi navpicno hitrost</strong></li>
+            <li>Nastavi hitrost na <code>0</code></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>Premik dol (tipka S):</strong></p>
+        <ol>
+            <li>Dodaj dogodek: <strong>Tipkovnica &gt; Pritisni S</strong></li>
+            <li>Dodaj akcijo: <strong>Premikanje &gt; Nastavi navpicno hitrost</strong></li>
+            <li>Nastavi hitrost na <code>8</code> (pozitivno = dol)</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>Ustavi premikanje (sprosti S):</strong></p>
+        <ol>
+            <li>Dodaj dogodek: <strong>Tipkovnica &gt; Sprosti S</strong></li>
+            <li>Dodaj akcijo: <strong>Premikanje &gt; Nastavi navpicno hitrost</strong></li>
+            <li>Nastavi hitrost na <code>0</code></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>Trk s steno:</strong></p>
+        <ol>
+            <li>Dodaj dogodek: <strong>Trk &gt; obj_wall</strong></li>
+            <li>Dodaj akcijo: <strong>Premikanje &gt; Odbij se od objektov</strong></li>
+            <li>Izberi "Od trdnih objektov"</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Zdaj naredi enako za obj_paddle_right</strong>, vendar uporabi puscico gor in puscico dol namesto W in S!
+    </div>
+
+    <div class="info">
+        Klikni "Naprej" za dodajanje premikanja zoge in odbijanja.
+    </div>
+</body>
+</html>

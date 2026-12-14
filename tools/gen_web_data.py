@@ -264,6 +264,7 @@ def generate():
         "editions.json": build_editions(),
         "events.json": build_events(),
         "samples.json": build_samples(names),
+        "blank_project.json": build_blank_project(),
     }
 
 
@@ -308,6 +309,98 @@ def generate_blockly():
     return out
 
 
+# ---------------------------------------------------------------- tutorials and the blank project (W9)
+
+TUTORIALS_SOURCE = ROOT / "Tutorials"
+TUTORIALS_DIR = OUT_DIR / "tutorials"
+WEB_LESSONS = ("01_getting_started", "02_first_game", "03_pong", "04_breakout")
+# The web editor cannot draw, so the lessons that ship no picture files get the reference projects' art
+# (tools/tutorial_reference_projects.py). Lesson 4 ships its own in Tutorials/04_breakout/assets/.
+LESSON_ART = {
+    "01_getting_started": {"spr_player": ("ship", 32, 32, (70, 200, 240, 255))},
+    "02_first_game": {"spr_player": ("ship", 32, 32, (70, 200, 240, 255)),
+                      "spr_star": ("star", 32, 32, (250, 220, 40, 255))},
+    "03_pong": {"spr_ball": ("circle", 16, 16, (255, 255, 255, 255)),
+                "spr_paddle": ("rect", 16, 64, (255, 255, 255, 255)),
+                "spr_wall": ("rect", 32, 32, (128, 128, 128, 255)),
+                "spr_goal": ("rect", 32, 32, (200, 0, 0, 255))},
+}
+
+
+def lesson_pictures(folder):
+    """{file name: PIL image} for one lesson."""
+    from PIL import Image
+    from tools.tutorial_reference_projects import _art
+    shipped = TUTORIALS_SOURCE / folder / "assets"
+    if shipped.is_dir():
+        return {f.name: Image.open(f) for f in sorted(shipped.glob("*.png"))}
+    return {f"{name}.png": _art(*spec) for name, spec in LESSON_ART.get(folder, {}).items()}
+
+
+def generate_tutorials():
+    """(text files {path: str}, pictures {path: PIL image}) for web/data/tutorials/."""
+    text, images = {}, {}
+    index = {"format": FORMAT, "languages": {}, "pictures": {}}
+    dirs = [("en", TUTORIALS_SOURCE)] + [(d.name, d) for d in sorted(TUTORIALS_SOURCE.iterdir())
+                                         if (d / "index.json").is_file()]
+    for lang, source in dirs:
+        listed = {t["folder"]: t for t in
+                  json.loads((source / "index.json").read_text(encoding="utf-8"))["tutorials"]}
+        lessons = []
+        for folder in WEB_LESSONS:
+            entry = listed[folder]
+            lessons.append({k: entry[k] for k in ("folder", "title", "description", "pages")})
+            for page in entry["pages"]:
+                text[f"{lang}/{folder}/{page}"] = (source / folder / page).read_text(encoding="utf-8")
+        index["languages"][lang] = lessons
+    for folder in WEB_LESSONS:
+        pictures = lesson_pictures(folder)
+        index["pictures"][folder] = sorted(pictures)
+        for name, image in pictures.items():
+            images[f"pictures/{folder}/{name}"] = image
+        images[f"thumbnails/{folder}.png"] = __import__("PIL.Image").Image.open(
+            TUTORIALS_SOURCE / "thumbnails" / f"{folder}.png")
+    text["index.json"] = render(index)
+    return text, images
+
+
+def stale_tutorials():
+    from PIL import Image
+    text, images = generate_tutorials()
+    stale = [n for n, s in text.items()
+             if not (TUTORIALS_DIR / n).is_file() or (TUTORIALS_DIR / n).read_bytes() != s.encode("utf-8")]
+    for n, image in images.items():                  # pixels, not bytes: PNG encoders differ between versions
+        f = TUTORIALS_DIR / n
+        if not f.is_file() or Image.open(f).convert("RGBA").tobytes() != image.convert("RGBA").tobytes():
+            stale.append(n)
+    if TUTORIALS_DIR.is_dir():
+        stale += [f.relative_to(TUTORIALS_DIR).as_posix() for f in TUTORIALS_DIR.rglob("*")
+                  if f.is_file() and f.relative_to(TUTORIALS_DIR).as_posix() not in {**text, **images}]
+    return stale
+
+
+def write_tutorials():
+    text, images = generate_tutorials()
+    for n, s in text.items():
+        (TUTORIALS_DIR / n).parent.mkdir(parents=True, exist_ok=True)
+        (TUTORIALS_DIR / n).write_bytes(s.encode("utf-8"))
+    for n, image in images.items():
+        (TUTORIALS_DIR / n).parent.mkdir(parents=True, exist_ok=True)
+        image.save(TUTORIALS_DIR / n)
+
+
+def build_blank_project():
+    """The desktop's New Project, with the date and name left to the web editor (src/new_project.js)."""
+    from core.project_manager import ProjectManager
+    data = ProjectManager()._create_default_project_data("project")
+    data["settings"]["blockly_preset"] = "beginner"          # not this machine's preference
+    data["created"] = data["modified"] = ""
+    for table in data["assets"].values():
+        for entry in table.values():
+            entry["created"] = entry["modified"] = ""
+    return data
+
+
 def render(data):
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 
@@ -348,6 +441,9 @@ def main(argv=None):
             if not f.exists() or f.read_bytes() != data:
                 stale.append(n)
                 print(f"STALE: web/data/blockly/{n} -- run: python tools/gen_web_data.py")
+        for n in stale_tutorials():
+            stale.append(n)
+            print(f"STALE: web/data/tutorials/{n} -- run: python tools/gen_web_data.py")
         return 1 if stale else 0
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -364,6 +460,8 @@ def main(argv=None):
         (BLOCKLY_DIR / name).parent.mkdir(parents=True, exist_ok=True)
         (BLOCKLY_DIR / name).write_bytes(data)
     print("wrote web/data/blockly/")
+    write_tutorials()
+    print("wrote web/data/tutorials/")
     if args.zips:
         dest = Path(args.zips)
         dest.mkdir(parents=True, exist_ok=True)

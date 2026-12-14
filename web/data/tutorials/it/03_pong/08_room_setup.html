@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #7f8c8d; font-size: 13px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Passo 7: Configurare la Stanza</h1>
+
+    <p>Ora creiamo la stanza di gioco e posizioniamo tutti i nostri oggetti!</p>
+
+    <h2>Creare la Stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic destro su <strong>Stanze</strong> e seleziona <strong>Crea nuova Stanza</strong></li>
+            <li>Chiamala <code>room_pong</code></li>
+            <li>Imposta la dimensione a 640x480 pixel</li>
+        </ol>
+    </div>
+
+    <h2>Layout della Stanza</h2>
+    <pre>
++--[MURO MURO MURO MURO MURO MURO]--+
+|                                   |
+[P]  [G1]                    [G2]  [P]
+[O]  [  ]       (o)          [  ]  [O]
+[R]  [  ]                    [  ]  [R]
+[T]                                [T]
+|                                   |
++--[MURO MURO MURO MURO MURO MURO]--+
+    </pre>
+
+    <h2>Posizionare gli Oggetti</h2>
+
+    <h3>1. Muri (Sopra e Sotto)</h3>
+    <div class="step">
+        <p>Posiziona le istanze di <code>obj_wall</code> lungo i bordi superiore e inferiore.</p>
+    </div>
+
+    <h3>2. Racchette</h3>
+    <div class="step">
+        <ul>
+            <li><code>obj_paddle_left</code> - Vicino al bordo sinistro, centrata verticalmente</li>
+            <li><code>obj_paddle_right</code> - Vicino al bordo destro, centrata verticalmente</li>
+        </ul>
+    </div>
+
+    <h3>3. Palla</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_ball</code> al centro della stanza.</p>
+    </div>
+
+    <h3>4. Porte</h3>
+    <div class="step">
+        <ul>
+            <li><code>obj_goal_left</code> - Impila lungo il bordo sinistro (dietro la racchetta)</li>
+            <li><code>obj_goal_right</code> - Impila lungo il bordo destro (dietro la racchetta)</li>
+        </ul>
+    </div>
+
+    <h3>5. Visualizzazione Punteggio</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_score</code> ovunque (non ha sprite, disegna solo testo).</p>
+    </div>
+
+    <div class="success">
+        <strong>Congratulazioni!</strong> Il tuo gioco di Pong e pronto per essere giocato!
+    </div>
+
+    <h2>Testa il Tuo Gioco</h2>
+    <ul>
+        <li>Premi <strong>F5</strong> o clicca <strong>Esegui</strong></li>
+        <li>Giocatore 1: <strong>W</strong> (su) e <strong>S</strong> (giu)</li>
+        <li>Giocatore 2: <strong>Freccia Su</strong> e <strong>Freccia Giu</strong></li>
+    </ul>
+
+    <div class="info">
+        <strong>Ottimo lavoro!</strong> Hai creato un classico gioco di Pong per due giocatori!
+    </div>
+</body>
+</html>

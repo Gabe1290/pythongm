@@ -6,7 +6,15 @@
   <title>PyGameMaker Web</title>
   <style>
     body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: #f4f5f8; color: #1d2230; }
-    main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; }
+    .layout { display: flex; align-items: flex-start; }
+    main { flex: 1; min-width: 0; max-width: 72rem; margin: 0 auto; padding: 1.5rem; }
+    #tutorial { width: 28rem; flex: none; position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding: .5rem .75rem; display: flex; flex-direction: column; border-left: 1px solid #c3c9dd; background: #fff; }
+    #tutorial[hidden] { display: none; }
+    #tutorial .row { margin: .25rem 0; gap: .4rem; }
+    #tutorial select.lesson { flex: 1; min-width: 0; }
+    #tutorial iframe { flex: 1; min-height: 20rem; width: 100%; border: 1px solid #c3c9dd; background: #fff; }
+    #tutorial p { margin: .25rem 0; }
+    @media (max-width: 62rem) { .layout { flex-direction: column; align-items: stretch; } #tutorial { width: auto; position: static; height: 80vh; border-left: 0; } }
     h1 { margin-top: 0; }
     button { font: inherit; padding: .5rem 1rem; border-radius: .4rem; border: 1px solid #5b6b99; background: #fff; cursor: pointer; }
     button:disabled { opacity: .5; cursor: default; }
@@ -45,6 +53,7 @@
   </style>
 </head>
 <body>
+<div class="layout">
 <main>
   <h1 id="title">PyGameMaker Web</h1>
   <div id="recover" hidden>
@@ -53,12 +62,14 @@
     <button id="restore" type="button"></button> <button id="discard" type="button"></button>
   </div>
   <div class="row">
+    <button id="newProject" type="button"></button>
     <button id="open" type="button"></button>
     <button id="save" type="button" disabled></button>
     <button id="play" type="button" disabled></button>
     <button id="stop" type="button" hidden></button>
     <button id="import" type="button" disabled></button>
     <input id="importInput" type="file" multiple hidden>
+    <button id="lessons" type="button"></button>
     <span id="dropHint" class="muted"></span>
     <input id="file" type="file" accept=".zip,application/zip" hidden>
   </div>
@@ -78,6 +89,8 @@
   <p id="note" class="muted"></p>
   <p id="autosave" class="muted"></p>
 </main>
+<aside id="tutorial" hidden></aside>
+</div>
 <script type="module" src="src/app.js"></script>
 </body>
 </html>

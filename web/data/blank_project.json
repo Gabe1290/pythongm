@@ -1,0 +1,37 @@
+{
+ "name": "project",
+ "version": "1.0.0",
+ "created": "",
+ "modified": "",
+ "settings": {
+  "window_title": "project",
+  "window_width": 1024,
+  "window_height": 768,
+  "room_speed": 60,
+  "fullscreen": false,
+  "blockly_preset": "beginner"
+ },
+ "assets": {
+  "sprites": {},
+  "sounds": {},
+  "backgrounds": {},
+  "objects": {},
+  "rooms": {
+   "room0": {
+    "name": "room0",
+    "asset_type": "room",
+    "width": 1024,
+    "height": 768,
+    "background_color": "#000000",
+    "instances": [],
+    "creation_code": "",
+    "created": "",
+    "modified": "",
+    "imported": true
+   }
+  },
+  "scripts": {},
+  "fonts": {},
+  "data": {}
+ }
+}

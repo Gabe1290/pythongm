@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Крок 1: Створення спрайтів</h1>
+
+    <p>Нам потрібні спрайти для ракетки, м'яча, цегли та стін.</p>
+
+    <h2>Створення спрайту м'яча</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою миші на <strong>Sprites</strong> у дереві ресурсів</li>
+            <li>Виберіть <strong>Створити новий спрайт</strong></li>
+            <li>Назвіть його <code>spr_ball</code></li>
+            <li>Двічі клацніть на спрайті у дереві ресурсів, щоб відкрити Редактор спрайтів</li>
+            <li>Намалюйте маленьке біле або жовте коло (16x16 пікселів)</li>
+            <li>Натисніть <strong>OK</strong>, щоб зберегти</li>
+        </ol>
+    </div>
+
+    <h2>Створення спрайту ракетки</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт з назвою <code>spr_paddle</code></li>
+            <li>Намалюйте широкий плоский прямокутник (64x16 пікселів)</li>
+            <li>Використовуйте яскравий колір, наприклад синій</li>
+        </ol>
+    </div>
+
+    <h2>Створення спрайтів цегли</h2>
+    <p>Створіть кольорову цеглу для різних значень балів:</p>
+
+    <div class="step">
+        <ol>
+            <li>Створіть <code>spr_brick_red</code> - Червона цегла (32x16 пікселів)</li>
+            <li>Створіть <code>spr_brick_orange</code> - Помаранчева цегла</li>
+            <li>Створіть <code>spr_brick_yellow</code> - Жовта цегла</li>
+            <li>Створіть <code>spr_brick_green</code> - Зелена цегла</li>
+        </ol>
+    </div>
+
+    <h2>Створення спрайту стіни</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт з назвою <code>spr_wall</code></li>
+            <li>Намалюйте суцільний сірий прямокутник (32x32 пікселі)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Порада:</strong> Зберігайте однаковий розмір цегли, щоб вона гарно вирівнювалась у кімнаті!
+    </div>
+
+    <div class="info">
+        Натисніть "Далі", щоб створити ігрові об'єкти.
+    </div>
+</body>
+</html>
