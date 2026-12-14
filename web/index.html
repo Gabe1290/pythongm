@@ -19,6 +19,10 @@
     #assets li { display: flex; gap: .5rem; align-items: center; padding: .15rem 0; }
     #assets li span.name { flex: 1; overflow-wrap: anywhere; }
     #assets li button, #assets h2 button { padding: .1rem .5rem; font-size: .85rem; }
+    #play { margin: 1rem 0; }
+    #console { list-style: none; margin: .5rem 0; padding: 0; font: .85rem/1.3 ui-monospace, monospace; max-height: 9rem; overflow: auto; }
+    #console li[data-level="error"] { color: #a40e26; }
+    #console li[data-level="warn"] { color: #8a5a00; }
     .muted { color: #5a6275; font-size: .9rem; }
   </style>
 </head>
@@ -33,12 +37,18 @@
   <div class="row">
     <button id="open" type="button"></button>
     <button id="save" type="button" disabled></button>
+    <button id="play" type="button" disabled></button>
+    <button id="stop" type="button" hidden></button>
     <span id="dropHint" class="muted"></span>
     <input id="file" type="file" accept=".zip,application/zip" hidden>
   </div>
   <p id="summary" aria-live="polite"></p>
   <p id="dirty" class="muted"></p>
   <p id="status" role="status" aria-live="polite"></p>
+  <section id="playArea" hidden>
+    <div id="game"></div>
+    <ul id="console" aria-label="Game messages"></ul>
+  </section>
   <div id="assets"></div>
   <p id="note" class="muted"></p>
   <p id="autosave" class="muted"></p>

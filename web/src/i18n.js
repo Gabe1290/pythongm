@@ -12,6 +12,7 @@ const EN = {
   saved: 'Saved {file}.',
   unsaved: 'Unsaved changes',
   kind_objects: 'Objects', kind_sprites: 'Sprites', kind_rooms: 'Rooms', kind_sounds: 'Sounds', kind_backgrounds: 'Backgrounds',
+  play: '▶ Play', stop: '■ Stop', playFailed: 'The game could not be started: {detail}',
   new: 'New', rename: 'Rename', delete: 'Delete',
   newName: 'Name of the new {kind}:',
   renameTo: 'New name for {name}:',

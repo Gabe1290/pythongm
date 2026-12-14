@@ -110,6 +110,7 @@ def test_open_autosave_restore_save_and_refuse(site, tmp_path):
         page.reload()
         page.wait_for_selector("#recover:not([hidden])")
         page.click("#discard")
+        page.wait_for_selector("#recover", state="hidden")             # the draft is cleared once the banner goes
         page.reload()
         page.wait_for_function("document.getElementById('summary').textContent === 'No project open yet.'")
         assert page.is_hidden("#recover")
@@ -161,5 +162,47 @@ def test_asset_list_new_rename_delete(site, tmp_path):
         page.wait_for_function("!document.querySelector('#assets section[data-kind=rooms]').textContent.includes('renamed_room')")
         after = page.eval_on_selector_all("#assets section[data-kind=rooms] .name", "els => els.map(e => e.textContent)")
         assert after == before
+        assert errors == []
+        browser.close()
+
+
+def test_play_runs_the_game_sandboxed_and_reports_errors(site, tmp_path):
+    from playwright.sync_api import sync_playwright
+    good = tmp_path / "maze_1.zip"
+    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_context().new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(site)
+        assert page.is_disabled("#play")
+        page.set_input_files("#file", str(good))
+        page.wait_for_selector("#assets section[data-kind=objects]")
+        page.click("#play")
+        page.wait_for_selector("#game iframe")
+        assert page.get_attribute("#game iframe", "sandbox") == "allow-scripts"
+        frame = next(f for f in page.frames if f != page.main_frame)
+        frame.wait_for_function("window.game && game.currentRoom", timeout=20000)
+
+        shot = frame.locator("#gameCanvas").screenshot()          # something was drawn: more than one colour
+        from PIL import Image
+        img = Image.open(io.BytesIO(shot)).convert("RGB")
+        assert len(set(img.resize((48, 48)).getdata())) > 3
+
+        assert frame.evaluate("(() => { try { return typeof window.parent.document.title; } catch (e) { return 'blocked'; } })()") == "blocked"
+
+        frame.evaluate("console.error('boom from the game <b>x</b>')")
+        page.wait_for_selector("#console li[data-level=error]")
+        assert page.inner_text("#console li") == "boom from the game <b>x</b>"   # text, not markup
+        assert page.eval_on_selector("#console li", "e => e.children.length") == 0
+
+        page.click("#stop")
+        assert page.query_selector("#game iframe") is None and page.is_hidden("#stop")
+        page.click("#play")                                       # again, then replaced by opening another project
+        page.wait_for_selector("#game iframe")
+        page.set_input_files("#file", str(good))
+        page.wait_for_function("document.querySelector('#game iframe') === null")
         assert errors == []
         browser.close()

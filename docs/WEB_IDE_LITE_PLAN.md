@@ -226,7 +226,15 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   - Rename finds references the desktop misses: `sub_actions` nesting and typed parameters from `actions.json`.
   - Limits: delete has no trash and no undo; backgrounds referenced by a `set_background` parameter or by
     tiles are not renamed; sprites/sounds/backgrounds can be renamed and deleted but not created (import is W-later).
-- [ ] **W4** Play: iframe + export-equivalent bundle; Stop; console errors surfaced to the page.
+- [x] **W4** Play: iframe + export-equivalent bundle; Stop; console errors surfaced to the page.
+  Done: `web/src/play.js` + Play/Stop buttons and a message list on the page. Play builds the page from the
+  project **in memory** (unsaved edits included) with `bundle.js`, and runs it with the export's own engine in
+  an iframe sandboxed with `allow-scripts` only: an opaque origin, so a game (or a student's `execute_code`)
+  cannot reach the editor, its drafts or its storage. `error`/`warn` output, uncaught errors and unhandled
+  rejections are forwarded to the page (shown as text, never markup; 200 lines kept). Opening another project
+  stops the game. Test: `test_play_runs_the_game_sandboxed_and_reports_errors` (canvas drawn, parent
+  unreachable, error forwarded, Stop). Not verified: a real Google Sites embed (W0b) and Pyodide games
+  (match3) running offline-less; both need a human/network.
 - [ ] **W5** Object editor, Blockly tab: `blocklyApi` bridge replaced (W0: one assignment) and
   `fold_events` + `diff_events` + the lock/unlock rule ported to JS; workspace XML round-trips
   into the object's events exactly as the desktop does (`editors/object_editor/blockly_roundtrip.py`

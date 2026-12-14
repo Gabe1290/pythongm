@@ -6,10 +6,11 @@ import { ZipError } from './zip.js';
 import { SUPPORTED_FORMAT } from './project_format.js';
 import { DraftStore, createAutosaver, openBrowserBackend } from './store.js';
 import { AssetError, KINDS } from './assets.js';
+import { play } from './play.js';
 import { t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null };
+const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null };
 const CREATABLE = ['objects', 'rooms'];
 
 function say(text, kind = 'info') {
@@ -30,6 +31,7 @@ function describeError(e) {
 function render() {
   const p = state.project;
   $('save').disabled = !p;
+  $('play').disabled = !p;
   if (!p) { $('summary').textContent = t('noProject'); $('dirty').textContent = ''; return; }
   const counts = Object.entries(p.assetCounts()).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(', ');
   $('summary').textContent = t('summary', { name: p.name, counts: counts || t('noAssets') });
@@ -93,6 +95,7 @@ function assetAction(fn) {
 }
 
 async function setProject(project) {
+  stopGame();
   await state.actionsReady;                          // the asset model reads the action list once
   state.project = project;
   project.onChange(() => { render(); state.autosaver?.notify(); });
@@ -109,6 +112,33 @@ async function openFile(file) {
     await state.autosaver?.flush();          // the opened project becomes the draft straight away
   } catch (e) {
     say(describeError(e), 'error');          // state.project is left exactly as it was
+  }
+}
+
+function stopGame() {
+  state.game?.stop();
+  state.game = null;
+  $('playArea').hidden = true; $('stop').hidden = true;
+  $('console').replaceChildren();
+}
+
+async function playGame() {
+  const p = state.project;
+  if (!p) return;
+  stopGame();
+  $('playArea').hidden = false; $('stop').hidden = false;
+  const log = $('console');
+  try {
+    state.game = await play(p, $('game'), { onConsole: ({ level, text }) => {
+      if (log.children.length >= 200) log.firstChild.remove();
+      const li = document.createElement('li');
+      li.dataset.level = level; li.textContent = text;        // text from the game: never innerHTML
+      log.append(li);
+    } });
+    say('');
+  } catch (e) {
+    stopGame();
+    say(t('playFailed', { detail: e.message }), 'error');
   }
 }
 
@@ -136,9 +166,11 @@ async function offerRecovery() {
 async function init() {
   $('title').textContent = t('title');
   $('open').textContent = t('open'); $('save').textContent = t('save');
+  $('play').textContent = t('play'); $('stop').textContent = t('stop');
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
   $('restore').textContent = t('recover'); $('discard').textContent = t('discard');
+  render();                                        // the page is usable text before the storage backend answers
 
   state.actionsReady = fetch('data/actions.json').then((r) => r.json()).then((d) => { state.actions = d.actions || []; })
     .catch(() => { state.actions = []; });           // needed for reference tracking when renaming
@@ -151,6 +183,8 @@ async function init() {
   $('file').addEventListener('change', (ev) => { if (ev.target.files[0]) openFile(ev.target.files[0]); ev.target.value = ''; });
   $('open').addEventListener('click', () => $('file').click());
   $('save').addEventListener('click', saveZip);
+  $('play').addEventListener('click', playGame);
+  $('stop').addEventListener('click', stopGame);
   document.addEventListener('dragover', (ev) => ev.preventDefault());
   document.addEventListener('drop', (ev) => { ev.preventDefault(); const f = ev.dataTransfer?.files?.[0]; if (f) openFile(f); });
   $('restore').addEventListener('click', async () => {

@@ -1,0 +1,63 @@
+// Play: run the open project with the HTML5 export's own engine, in a sandboxed iframe.
+//
+// The page is built from the project in memory (bundle.js), so Play shows unsaved edits and never needs a download.
+// The iframe is sandboxed WITHOUT allow-same-origin: the game runs in an opaque origin and cannot reach the editor,
+// its storage or the drafts, even if a student's Python code tries (execute_code runs real Python in Pyodide).
+
+import { buildBundle, buildPage } from './bundle.js';
+import { browserProbe } from './image_probe.js';
+
+// Runs before the engine: forwards errors and console output to the editor.
+const REPORTER = `<script>
+(function () {
+  function send(level, text) { try { parent.postMessage({ pygmConsole: true, level: level, text: String(text) }, '*'); } catch (e) {} }
+  window.addEventListener('error', function (e) { send('error', e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')); });
+  window.addEventListener('unhandledrejection', function (e) { send('error', 'Unhandled: ' + (e.reason && e.reason.message || e.reason)); });
+  ['error', 'warn'].forEach(function (level) {
+    var original = console[level];
+    console[level] = function () { send(level, Array.prototype.slice.call(arguments).join(' ')); original.apply(console, arguments); };
+  });
+})();
+</script>`;
+
+let runtimeCache = null;
+async function loadRuntime(base) {
+  if (!runtimeCache) {
+    const text = async (name) => {
+      const res = await fetch(new URL(`data/runtime/${name}`, base));
+      if (!res.ok) throw new Error(`${name}: ${res.status}`);
+      return res.text();
+    };
+    const [template, engine, pako, notices] = await Promise.all(['template.html', 'engine.js', 'pako.min.js', 'notices.json'].map(text));
+    runtimeCache = { template, engine, pako, notices: JSON.parse(notices) };
+  }
+  return runtimeCache;
+}
+
+/**
+ * Starts the project in `container` (replacing any game already there).
+ * Returns { frame, bundle, stop }. onConsole({level, text}) receives errors and warnings from the game.
+ */
+export async function play(project, container, { onConsole = () => {}, language = 'en', base = document.baseURI } = {}) {
+  const runtime = await loadRuntime(base);
+  const bundle = await buildBundle(project.toFiles(), { language, notices: runtime.notices, probe: browserProbe });
+  const html = await buildPage(bundle, runtime, { headExtra: REPORTER });
+  container.replaceChildren();
+  const frame = document.createElement('iframe');
+  frame.setAttribute('sandbox', 'allow-scripts');
+  frame.setAttribute('title', bundle.name);
+  frame.style.cssText = `width:100%;max-width:${bundle.width + 40}px;height:${bundle.height + 170}px;border:1px solid #5b6b99;border-radius:.4rem;background:#111`;
+  const listener = (ev) => {
+    if (ev.source !== frame.contentWindow || !ev.data || ev.data.pygmConsole !== true) return;
+    onConsole({ level: ev.data.level === 'warn' ? 'warn' : 'error', text: String(ev.data.text).slice(0, 2000) });
+  };
+  window.addEventListener('message', listener);
+  frame.srcdoc = html;
+  container.append(frame);
+  frame.addEventListener('load', () => frame.focus());
+  for (const w of bundle.warnings) onConsole({ level: 'warn', text: w });
+  return {
+    frame, bundle,
+    stop() { window.removeEventListener('message', listener); frame.remove(); },
+  };
+}
