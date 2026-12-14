@@ -129,6 +129,16 @@ export class Assets {
     return v.name;
   }
 
+  /** Put an already-built asset (an imported sprite or sound) into the project. The name must be free. */
+  add(kind, name, data) {
+    this._bucket(kind)[name] = SIDE_KINDS.includes(kind) ? {} : data;
+    if (SIDE_KINDS.includes(kind)) {
+      this._loaded(kind).set(name, data);
+      this.touched.add(`${kind}/${name}`);
+    }
+    this.project.touch();
+  }
+
   /** Rename an asset and every reference to it. Returns { objects: [...], rooms: [...] } of the other assets changed. */
   rename(kind, oldName, rawNew) {
     if (!this.has(kind, oldName)) throw new AssetError('missing', `no ${SINGULAR[kind]} called ${oldName}`);

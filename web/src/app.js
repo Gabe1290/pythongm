@@ -10,6 +10,9 @@ import { play } from './play.js';
 import { openObjectEditor } from './object_editor.js';
 import { openListEditor } from './list_editor.js';
 import { openRoomEditor } from './room_editor.js';
+import { openSpriteEditor } from './sprite_editor.js';
+import { ACCEPT, importFile, kindOfFile } from './asset_import.js';
+import { browserProbe, browserThumbnail } from './image_probe.js';
 import { t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -35,6 +38,8 @@ function render() {
   const p = state.project;
   $('save').disabled = !p;
   $('play').disabled = !p;
+  $('import').disabled = !p;
+  renderObjectProps();
   if (!p) { $('summary').textContent = t('noProject'); $('dirty').textContent = ''; return; }
   const counts = Object.entries(p.assetCounts()).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(', ');
   $('summary').textContent = t('summary', { name: p.name, counts: counts || t('noAssets') });
@@ -70,6 +75,7 @@ function renderAssets() {
       li.append(label);
       if (kind === 'objects') li.append(button(t('edit'), () => editObject(name)));
       if (kind === 'rooms') li.append(button(t('edit'), () => editRoom(name)));
+      if (kind === 'sprites') li.append(button(t('edit'), () => editSprite(name)));
       li.append(
         button(t('rename'), () => assetAction(() => {
           const to = window.prompt(t('renameTo', { name }), name);
@@ -99,6 +105,81 @@ function closeEditor() {
   state.editor?.close();
   state.editor = null;
   $('editorArea').hidden = true;
+  $('objectProps').replaceChildren();
+}
+
+/** Sprite and flags of the object being edited (the blocks cover its events only). */
+function renderObjectProps() {
+  const box = $('objectProps');
+  const name = state.editor && (state.editor.mode === 'blocks' || state.editor.mode === 'list') ? state.editor.name : null;
+  const assets = state.project && name !== null ? assetsOf(state.project) : null;
+  if (!assets?.has('objects', name)) { box.replaceChildren(); return; }
+  const focused = box.contains(document.activeElement) ? document.activeElement.dataset.prop : null;
+  const body = assets.get('objects', name);
+  const set = (key, value) => { body[key] = value; assets.touch('objects', name); };
+  const sprite = document.createElement('select');
+  sprite.dataset.prop = 'sprite';
+  const sprites = assets.names('sprites');
+  const current = body.sprite || '';
+  for (const value of ['', ...sprites, ...(current && !sprites.includes(current) ? [current] : [])]) {
+    const o = document.createElement('option');
+    o.value = value; o.textContent = value || t('noSprite');
+    sprite.append(o);
+  }
+  sprite.value = current;
+  sprite.addEventListener('change', () => set('sprite', sprite.value));
+  const label = document.createElement('label');
+  label.append(`${t('propSprite')} `, sprite);
+  box.replaceChildren(label);
+  for (const [key, text, fallback] of [['visible', 'propVisible', true], ['solid', 'propSolid', false], ['persistent', 'propPersistent', false]]) {
+    const check = document.createElement('input');
+    check.type = 'checkbox'; check.dataset.prop = key;
+    check.checked = Boolean(body[key] ?? fallback);
+    check.addEventListener('change', () => set(key, check.checked));
+    const l = document.createElement('label');
+    l.append(check, ` ${t(text)}`);
+    box.append(l);
+  }
+  if (focused) box.querySelector(`[data-prop="${focused}"]`)?.focus();
+}
+
+async function editSprite(name) {
+  const p = state.project;
+  closeEditor();
+  $('editorArea').hidden = false;
+  $('editorTitle').textContent = t('editingSprite', { name });
+  $('tabBlocks').hidden = $('tabList').hidden = true;
+  const ticket = ++state.editTicket;
+  try {
+    const editor = await openSpriteEditor(p, assetsOf(p), name, $('blocks'), { onChange: render, thumbnail: browserThumbnail });
+    if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }
+    state.editor = Object.assign(editor, { mode: 'sprite' });
+    say('');
+  } catch (e) {
+    closeEditor();
+    say(t('editorFailed', { detail: e.message }), 'error');
+  }
+}
+
+async function importFiles(files) {
+  const p = state.project;
+  if (!p) { say(t('importNeedsProject'), 'error'); return; }
+  const assets = assetsOf(p);
+  const done = []; const failed = [];
+  for (const file of files) {
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (state.project !== p) return;                      // another project was opened meanwhile
+      done.push((await importFile(assets, file.name, bytes, { probe: browserProbe, thumbnail: browserThumbnail })).name);
+    } catch (e) {
+      if (!(e instanceof AssetError)) throw e;
+      failed.push(e.message);
+    }
+  }
+  if (state.project !== p) return;
+  state.editor?.refreshAssets();
+  render();
+  say([done.length ? t('imported', { names: done.join(', ') }) : '', ...failed].filter(Boolean).join(' '), failed.length ? 'error' : 'info');
 }
 
 async function editRoom(name) {
@@ -144,6 +225,7 @@ async function editObject(name, mode = 'blocks') {
       });
     if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }    // closed or switched meanwhile
     state.editor = Object.assign(editor, { mode });
+    renderObjectProps();
     say('');
   } catch (e) {
     closeEditor();
@@ -232,6 +314,8 @@ async function init() {
   $('title').textContent = t('title');
   $('open').textContent = t('open'); $('save').textContent = t('save');
   $('play').textContent = t('play'); $('stop').textContent = t('stop');
+  $('import').textContent = t('importFiles');
+  $('importInput').accept = ACCEPT;
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
   $('restore').textContent = t('recover'); $('discard').textContent = t('discard');
@@ -249,6 +333,8 @@ async function init() {
 
   $('file').addEventListener('change', (ev) => { if (ev.target.files[0]) openFile(ev.target.files[0]); ev.target.value = ''; });
   $('open').addEventListener('click', () => $('file').click());
+  $('import').addEventListener('click', () => $('importInput').click());
+  $('importInput').addEventListener('change', (ev) => { const files = [...ev.target.files]; ev.target.value = ''; if (files.length) importFiles(files); });
   $('save').addEventListener('click', saveZip);
   $('play').addEventListener('click', playGame);
   $('stop').addEventListener('click', stopGame);
@@ -256,7 +342,13 @@ async function init() {
   $('tabBlocks').textContent = t('tabBlocks'); $('tabList').textContent = t('tabList');
   $('closeEditor').addEventListener('click', closeEditor);
   document.addEventListener('dragover', (ev) => ev.preventDefault());
-  document.addEventListener('drop', (ev) => { ev.preventDefault(); const f = ev.dataTransfer?.files?.[0]; if (f) openFile(f); });
+  document.addEventListener('drop', (ev) => {
+    ev.preventDefault();
+    const files = [...(ev.dataTransfer?.files || [])];
+    if (!files.length) return;
+    if (files.some((f) => kindOfFile(f.name))) importFiles(files);      // pictures/sounds are added; a zip is opened
+    else openFile(files[0]);
+  });
   $('restore').addEventListener('click', async () => {
     try { const draft = await state.store.load(); draft.dirty = true; await setProject(draft); say(''); } catch (e) { say(describeError(e), 'error'); }
   });

@@ -275,9 +275,19 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   - Limits: one selected instance at a time (no multi-select, copy/paste); no editing of rotation/scale,
     views, backgrounds or tiles (kept and drawn); history is lost when the editor closes; room order (which
     room starts) cannot be changed. Not tried on a real tablet.
-- [ ] **W8** Sprite/sound import: drag-drop PNG/GIF/WAV/OGG/MP3, spritesheet frame count, origin
+- [x] **W8** Sprite/sound import: drag-drop PNG/GIF/WAV/OGG/MP3, spritesheet frame count, origin
   picker, size caps (desktop caps sprites ≤ 64 px in the room canvas only — check what the
   runtime needs before copying that).
+  Done: `web/src/asset_import.js` (same entry shape and paths as `core/asset_manager.py`, desktop
+  thumbnail included), `sprite_editor.js` (frames, speed, origin), Import button and drag-drop (a dropped
+  zip still opens as a project). The object editor also got the object's sprite / visible / solid /
+  persistent, without which an imported picture could not be used. Also PNG/JPG/BMP/WEBP and M4A.
+  The runtime needs no 64 px cap; limits are 4 MB and 4096 px for a picture, 10 MB for a sound.
+  Tests: `web/test/asset_import.test.js`, `tests/test_web_asset_import.py` (parity with the desktop
+  import, desktop load, the picture visible in the running game).
+  - Limits: horizontal strips only (no grid sheets); a GIF is one still picture, as on the desktop; no
+    background import; replacing an asset's file means delete and re-import; no sound preview; no
+    object parent or collision-mask editing.
 - [ ] **W9** Tutorials 1–4 panel: render `Tutorials/` pages (already HTML/Markdown) beside the
   editor; language fallback to English as the desktop does.
 

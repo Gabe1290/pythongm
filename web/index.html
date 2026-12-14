@@ -38,6 +38,9 @@
     .roomCanvas { display: block; touch-action: none; }
     .roomEditor .row { margin: .5rem 0; }
     .roomEditor input[type="number"] { width: 5rem; }
+    .spriteScroll { max-height: 60vh; overflow: auto; }
+    .spriteCanvas { display: block; touch-action: none; cursor: crosshair; background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 16px 16px; }
+    .spriteEditor input[type="number"] { width: 5rem; }
     .muted { color: #5a6275; font-size: .9rem; }
   </style>
 </head>
@@ -54,6 +57,8 @@
     <button id="save" type="button" disabled></button>
     <button id="play" type="button" disabled></button>
     <button id="stop" type="button" hidden></button>
+    <button id="import" type="button" disabled></button>
+    <input id="importInput" type="file" multiple hidden>
     <span id="dropHint" class="muted"></span>
     <input id="file" type="file" accept=".zip,application/zip" hidden>
   </div>
@@ -66,6 +71,7 @@
   </section>
   <section id="editorArea" hidden>
     <div class="row"><h2 id="editorTitle"></h2><button id="tabBlocks" type="button"></button><button id="tabList" type="button"></button><button id="closeEditor" type="button"></button></div>
+    <div id="objectProps" class="row"></div>
     <div id="blocks"></div>
   </section>
   <div id="assets"></div>
