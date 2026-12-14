@@ -2901,3 +2901,22 @@ walkability check): two 48 x 48 rooms, three seamless junctions, stairs + low ce
   silent 0s (give `main._game_app` a stand-in with `.globals`); (5) HTML5 and Kivy run 60 steps/s while
   desktop runs `room_speed` (30 in these samples), so step-counted logic is 2x faster there -- not fixed,
   stated in the guide. Nobody has played raycast_7/8 by hand yet (QA checklist items).
+
+**2026-12-14 — Web editor (`web/`, plan `docs/WEB_IDE_LITE_PLAN.md`): W10–W13 done, nothing published.**
+The plan's "Where to pick up" is the resume state (next candidates, and how to set up the browser tests on a new
+machine). W10: ten interface languages (`web/src/i18n/<lang>.js`, action/event names generated from the desktop's
+tables). W11: *Export game* = the desktop HTML5 export's single file, byte-identical. W12: every tutorial 2–4
+checkpoint round-trips web → desktop unchanged (`tools/compare_projects.py`); Chromium + Firefox pass, WebKit
+needs `sudo playwright install-deps` on Linux. W13: `docs/WEB_HOSTING.md`, `web/serve.py`, a **manual-only**
+Pages workflow (`.github/workflows/web-pages.yml`), wiki `Web-Editor` (+ `_fr`).
+- **Waiting for the owner:** running *Publish web editor* (one-time *Settings → Pages → Source: GitHub Actions*)
+  and `scripts/sync_wiki.sh push` (new Web-Editor pages + the regenerated Breakout checkpoint zip). Never run either
+  without explicit approval.
+- **Landmines:** the browser tests **skip silently** without Playwright and `node` -- read `-rs`. The editor never
+  runs from `file://` (Chromium blocks the modules; Firefox cannot fetch data): use `web/serve.py`, which also
+  stops Windows' registry from serving `.js` as `text/plain`. `test_web_app_browser.site` is function-scoped; a
+  module-scoped page fixture needs `test_web_bundle.site`. A server's `shutdown()` blocks forever if
+  `serve_forever()` never started (a test once hung 300 s that way).
+- **Found on the way:** the Breakout reference project used the alias `end_game`, which no block represents
+  (fixed to `game_end`, the End Game block's action); the Breakout lesson names the wrong toolbox categories
+  (`TODO.md` "Tutorials", not fixed). No native speaker has read any web catalogue but French.

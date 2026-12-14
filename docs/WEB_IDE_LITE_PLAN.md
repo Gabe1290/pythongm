@@ -14,17 +14,28 @@ a publish, W0b (a real Google Site embed) becomes possible; it is a human step. 
 scheduled.
 W10 put the interface in ten languages (en, fr, de, es, it, pl, pt, ru, sl, uk); none of the
 non-French catalogues has had a native speaker's read.
-Suggested to the owner, not yet decided: publish a test copy early so W0b (Google Sites embed) can
-be checked (needs explicit approval), and write web versions of lessons 1-4 (FR + EN), because the
-lesson texts describe the desktop app.
+Open candidates for the next unit (none decided; ask the owner):
+- Publish (above), then W0b.
+- Web versions of lessons 1-4 (FR + EN): the lesson texts describe the desktop app (menus, F5, the Sprite Editor).
+- Wiki `Web-Editor` page in the other seven languages (de, es, it, pt, ru, sl, uk).
+- The Breakout lesson's wrong toolbox categories (`TODO.md` "Tutorials", found in W12).
+- Fonts/scripts in the web editor (maze_2 is a junior sample; today fonts are kept but not editable).
 
-Running the tests (from the repo root):
-- `python -m pytest tests/test_web_*.py -q -rs` needs Playwright + Chromium; with `node` missing from
-  `PATH` several tests **skip** silently, so read the skip list. About 90 s for the whole web set.
-- `cd web && node --test` (no directory argument). This Linux box had no `node`; Playwright's bundled
-  one (`venv/lib/python*/site-packages/playwright/driver/node`), symlinked onto `PATH`, worked.
+Running the tests (from the repo root). **The browser tests skip silently without Playwright and `node`**, so on a
+new machine set them up first and read the skip list (`-rs`):
+- Playwright + browsers, without touching the project venv (what this Linux box used; any pip works):
+  `pip install --target <scratch>/pw --python-version 3.12 --only-binary=:all: playwright`, then
+  `PYTHONPATH=<scratch>/pw python -m playwright install chromium firefox` (add `webkit`; on Linux it also needs
+  `sudo playwright install-deps`, otherwise `test_web_browsers.py` skips it, which is fine). Or simply
+  `pip install playwright` into the venv.
+- `node` (>= 20): if none is installed, Playwright's bundled one works when put on `PATH`
+  (`ln -s <scratch>/pw/playwright/driver/node <dir on PATH>/node`, or the same file under the venv's
+  `site-packages/playwright/driver/` when installed there). On Windows, install Node normally.
+- Then: `PYTHONPATH=<scratch>/pw python -m pytest tests/test_web_*.py tests/test_wiki_web_editor_page.py -q -rs`
+  (about 2 min) and `cd web && node --test` (no directory argument).
 - After changing anything `web/data/` is generated from: `python tools/gen_web_data.py` (`--check`).
-- Try the editor: `python -m http.server -d web` and open `http://localhost:8000/`.
+- Try the editor: `python web/serve.py` (opens the browser), or `python -m http.server -d web`.
+- Compare two projects by hand: `python tools/compare_projects.py a/ b.zip --desktop`.
 
 Last full web run (2026-12-14, W13): 106 Python tests passed (`tests/test_web_*.py` + `test_wiki_web_editor_page.py`), 1 skipped (WebKit, see W12); 68 Node tests passed. The rest of the
 repository's test suite was not run during this work.
