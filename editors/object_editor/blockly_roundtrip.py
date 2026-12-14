@@ -134,6 +134,8 @@ def walk(a_list, b_list, where: str, issues: List[Issue]):
                 walk(ap.get(k), bp.get(k), f"{where}>{an}.{k}", issues)
             elif k not in bp:
                 issues.append((where, 'param-dropped', an, k))
+            elif k not in ap:
+                continue  # a default Blockly added: nothing of the author's is lost
             elif k == 'directions' and _direction_set(ap[k]) is not None \
                     and _direction_set(ap[k]) == _direction_set(bp[k]):
                 continue
@@ -141,7 +143,7 @@ def walk(a_list, b_list, where: str, issues: List[Issue]):
                     GM_OPERATION_CODES.get(str(ap[k]).strip(), ap[k])
                     == GM_OPERATION_CODES.get(str(bp[k]).strip(), bp[k])):
                 continue
-            elif k in ap and norm(ap[k]) != norm(bp[k]):
+            elif norm(ap[k]) != norm(bp[k]):
                 issues.append((where, 'param-changed', an, f"{k}: {ap[k]!r} -> {bp[k]!r}"))
 
 
