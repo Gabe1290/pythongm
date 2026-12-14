@@ -1,0 +1,983 @@
+{
+ "format": 1,
+ "events": [
+  {
+   "name": "create",
+   "label": "Create",
+   "icon": "🎯",
+   "kind": "plain"
+  },
+  {
+   "name": "step",
+   "label": "Step",
+   "icon": "⭐",
+   "kind": "plain"
+  },
+  {
+   "name": "destroy",
+   "label": "Destroy",
+   "icon": "💥",
+   "kind": "plain"
+  },
+  {
+   "name": "collision",
+   "label": "Collision With...",
+   "icon": "💥",
+   "kind": "collision"
+  },
+  {
+   "name": "keyboard",
+   "label": "Keyboard (held)",
+   "icon": "⌨️",
+   "kind": "keyboard"
+  },
+  {
+   "name": "keyboard_press",
+   "label": "Keyboard Press",
+   "icon": "🔘",
+   "kind": "keyboard"
+  },
+  {
+   "name": "keyboard_release",
+   "label": "Keyboard Release",
+   "icon": "⬆️",
+   "kind": "keyboard"
+  },
+  {
+   "name": "keyboard_no_key",
+   "label": "Keyboard <No Key>",
+   "icon": "⌨️",
+   "kind": "nokey"
+  },
+  {
+   "name": "mouse",
+   "label": "Mouse",
+   "icon": "🖱️",
+   "kind": "mouse"
+  },
+  {
+   "name": "begin_step",
+   "label": "Begin Step",
+   "icon": "▶️",
+   "kind": "plain"
+  },
+  {
+   "name": "end_step",
+   "label": "End Step",
+   "icon": "⏹️",
+   "kind": "plain"
+  },
+  {
+   "name": "draw",
+   "label": "Draw",
+   "icon": "🎨",
+   "kind": "plain"
+  },
+  {
+   "name": "draw_gui",
+   "label": "Draw GUI",
+   "icon": "🖼️",
+   "kind": "plain"
+  },
+  {
+   "name": "alarm",
+   "label": "Alarm",
+   "icon": "⏰",
+   "kind": "alarm"
+  },
+  {
+   "name": "room_start",
+   "label": "Room Start",
+   "icon": "🚪",
+   "kind": "plain"
+  },
+  {
+   "name": "room_end",
+   "label": "Room End",
+   "icon": "🚪",
+   "kind": "plain"
+  },
+  {
+   "name": "game_start",
+   "label": "Game Start",
+   "icon": "🎮",
+   "kind": "plain"
+  },
+  {
+   "name": "game_end",
+   "label": "Game End",
+   "icon": "🎮",
+   "kind": "plain"
+  },
+  {
+   "name": "outside_room",
+   "label": "Outside Room",
+   "icon": "🚫",
+   "kind": "plain"
+  },
+  {
+   "name": "intersect_boundary",
+   "label": "Intersect Boundary",
+   "icon": "⚠️",
+   "kind": "plain"
+  },
+  {
+   "name": "no_more_lives",
+   "label": "No More Lives",
+   "icon": "💀",
+   "kind": "plain"
+  },
+  {
+   "name": "no_more_health",
+   "label": "No More Health",
+   "icon": "💔",
+   "kind": "plain"
+  },
+  {
+   "name": "animation_end",
+   "label": "Animation End",
+   "icon": "🎬",
+   "kind": "plain"
+  }
+ ],
+ "keys": [
+  {
+   "key": "A",
+   "code": 97,
+   "label": "Keyboard <A>"
+  },
+  {
+   "key": "B",
+   "code": 98,
+   "label": "Keyboard <B>"
+  },
+  {
+   "key": "C",
+   "code": 99,
+   "label": "Keyboard <C>"
+  },
+  {
+   "key": "D",
+   "code": 100,
+   "label": "Keyboard <D>"
+  },
+  {
+   "key": "E",
+   "code": 101,
+   "label": "Keyboard <E>"
+  },
+  {
+   "key": "F",
+   "code": 102,
+   "label": "Keyboard <F>"
+  },
+  {
+   "key": "G",
+   "code": 103,
+   "label": "Keyboard <G>"
+  },
+  {
+   "key": "H",
+   "code": 104,
+   "label": "Keyboard <H>"
+  },
+  {
+   "key": "I",
+   "code": 105,
+   "label": "Keyboard <I>"
+  },
+  {
+   "key": "J",
+   "code": 106,
+   "label": "Keyboard <J>"
+  },
+  {
+   "key": "K",
+   "code": 107,
+   "label": "Keyboard <K>"
+  },
+  {
+   "key": "L",
+   "code": 108,
+   "label": "Keyboard <L>"
+  },
+  {
+   "key": "M",
+   "code": 109,
+   "label": "Keyboard <M>"
+  },
+  {
+   "key": "N",
+   "code": 110,
+   "label": "Keyboard <N>"
+  },
+  {
+   "key": "O",
+   "code": 111,
+   "label": "Keyboard <O>"
+  },
+  {
+   "key": "P",
+   "code": 112,
+   "label": "Keyboard <P>"
+  },
+  {
+   "key": "Q",
+   "code": 113,
+   "label": "Keyboard <Q>"
+  },
+  {
+   "key": "R",
+   "code": 114,
+   "label": "Keyboard <R>"
+  },
+  {
+   "key": "S",
+   "code": 115,
+   "label": "Keyboard <S>"
+  },
+  {
+   "key": "T",
+   "code": 116,
+   "label": "Keyboard <T>"
+  },
+  {
+   "key": "U",
+   "code": 117,
+   "label": "Keyboard <U>"
+  },
+  {
+   "key": "V",
+   "code": 118,
+   "label": "Keyboard <V>"
+  },
+  {
+   "key": "W",
+   "code": 119,
+   "label": "Keyboard <W>"
+  },
+  {
+   "key": "X",
+   "code": 120,
+   "label": "Keyboard <X>"
+  },
+  {
+   "key": "Y",
+   "code": 121,
+   "label": "Keyboard <Y>"
+  },
+  {
+   "key": "Z",
+   "code": 122,
+   "label": "Keyboard <Z>"
+  },
+  {
+   "key": "0",
+   "code": 48,
+   "label": "Keyboard <0>"
+  },
+  {
+   "key": "1",
+   "code": 49,
+   "label": "Keyboard <1>"
+  },
+  {
+   "key": "2",
+   "code": 50,
+   "label": "Keyboard <2>"
+  },
+  {
+   "key": "3",
+   "code": 51,
+   "label": "Keyboard <3>"
+  },
+  {
+   "key": "4",
+   "code": 52,
+   "label": "Keyboard <4>"
+  },
+  {
+   "key": "5",
+   "code": 53,
+   "label": "Keyboard <5>"
+  },
+  {
+   "key": "6",
+   "code": 54,
+   "label": "Keyboard <6>"
+  },
+  {
+   "key": "7",
+   "code": 55,
+   "label": "Keyboard <7>"
+  },
+  {
+   "key": "8",
+   "code": 56,
+   "label": "Keyboard <8>"
+  },
+  {
+   "key": "9",
+   "code": 57,
+   "label": "Keyboard <9>"
+  },
+  {
+   "key": "UP",
+   "code": 273,
+   "label": "Keyboard <UP>"
+  },
+  {
+   "key": "DOWN",
+   "code": 274,
+   "label": "Keyboard <DOWN>"
+  },
+  {
+   "key": "LEFT",
+   "code": 276,
+   "label": "Keyboard <LEFT>"
+  },
+  {
+   "key": "RIGHT",
+   "code": 275,
+   "label": "Keyboard <RIGHT>"
+  },
+  {
+   "key": "ANYKEY",
+   "code": -1,
+   "label": "Keyboard <Any Key>"
+  },
+  {
+   "key": "SPACE",
+   "code": 32,
+   "label": "Keyboard <SPACE>"
+  },
+  {
+   "key": "ENTER",
+   "code": 13,
+   "label": "Keyboard <ENTER>"
+  },
+  {
+   "key": "ESCAPE",
+   "code": 27,
+   "label": "Keyboard <ESCAPE>"
+  },
+  {
+   "key": "BACKSPACE",
+   "code": 8,
+   "label": "Keyboard <BACKSPACE>"
+  },
+  {
+   "key": "TAB",
+   "code": 9,
+   "label": "Keyboard <TAB>"
+  },
+  {
+   "key": "DELETE",
+   "code": 127,
+   "label": "Keyboard <DELETE>"
+  },
+  {
+   "key": "F1",
+   "code": 282,
+   "label": "Keyboard <F1>"
+  },
+  {
+   "key": "F2",
+   "code": 283,
+   "label": "Keyboard <F2>"
+  },
+  {
+   "key": "F3",
+   "code": 284,
+   "label": "Keyboard <F3>"
+  },
+  {
+   "key": "F4",
+   "code": 285,
+   "label": "Keyboard <F4>"
+  },
+  {
+   "key": "F5",
+   "code": 286,
+   "label": "Keyboard <F5>"
+  },
+  {
+   "key": "F6",
+   "code": 287,
+   "label": "Keyboard <F6>"
+  },
+  {
+   "key": "F7",
+   "code": 288,
+   "label": "Keyboard <F7>"
+  },
+  {
+   "key": "F8",
+   "code": 289,
+   "label": "Keyboard <F8>"
+  },
+  {
+   "key": "F9",
+   "code": 290,
+   "label": "Keyboard <F9>"
+  },
+  {
+   "key": "F10",
+   "code": 291,
+   "label": "Keyboard <F10>"
+  },
+  {
+   "key": "F11",
+   "code": 292,
+   "label": "Keyboard <F11>"
+  },
+  {
+   "key": "F12",
+   "code": 293,
+   "label": "Keyboard <F12>"
+  },
+  {
+   "key": "NUMPAD_0",
+   "code": 256,
+   "label": "Keyboard <Numpad 0>"
+  },
+  {
+   "key": "NUMPAD_1",
+   "code": 257,
+   "label": "Keyboard <Numpad 1>"
+  },
+  {
+   "key": "NUMPAD_2",
+   "code": 258,
+   "label": "Keyboard <Numpad 2>"
+  },
+  {
+   "key": "NUMPAD_3",
+   "code": 259,
+   "label": "Keyboard <Numpad 3>"
+  },
+  {
+   "key": "NUMPAD_4",
+   "code": 260,
+   "label": "Keyboard <Numpad 4>"
+  },
+  {
+   "key": "NUMPAD_5",
+   "code": 261,
+   "label": "Keyboard <Numpad 5>"
+  },
+  {
+   "key": "NUMPAD_6",
+   "code": 262,
+   "label": "Keyboard <Numpad 6>"
+  },
+  {
+   "key": "NUMPAD_7",
+   "code": 263,
+   "label": "Keyboard <Numpad 7>"
+  },
+  {
+   "key": "NUMPAD_8",
+   "code": 264,
+   "label": "Keyboard <Numpad 8>"
+  },
+  {
+   "key": "NUMPAD_9",
+   "code": 265,
+   "label": "Keyboard <Numpad 9>"
+  }
+ ],
+ "mouse": [
+  {
+   "key": "mouse_left_press",
+   "label": "Mouse <Left Button>",
+   "data": {
+    "name": "Mouse Left Button",
+    "type": "mouse",
+    "button": "LEFT",
+    "button_code": 1,
+    "event_type": "press",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Left Button>",
+    "description": "Left mouse button pressed",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_left_release",
+   "label": "Mouse <Left Released>",
+   "data": {
+    "name": "Mouse Left Released",
+    "type": "mouse",
+    "button": "LEFT",
+    "button_code": 1,
+    "event_type": "release",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Left Released>",
+    "description": "Left mouse button released",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_left_down",
+   "label": "Mouse <Left Down>",
+   "data": {
+    "name": "Mouse Left Down",
+    "type": "mouse",
+    "button": "LEFT",
+    "button_code": 1,
+    "event_type": "down",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Left Down>",
+    "description": "Left mouse button held down",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_right_press",
+   "label": "Mouse <Right Button>",
+   "data": {
+    "name": "Mouse Right Button",
+    "type": "mouse",
+    "button": "RIGHT",
+    "button_code": 3,
+    "event_type": "press",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Right Button>",
+    "description": "Right mouse button pressed",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_right_release",
+   "label": "Mouse <Right Released>",
+   "data": {
+    "name": "Mouse Right Released",
+    "type": "mouse",
+    "button": "RIGHT",
+    "button_code": 3,
+    "event_type": "release",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Right Released>",
+    "description": "Right mouse button released",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_right_down",
+   "label": "Mouse <Right Down>",
+   "data": {
+    "name": "Mouse Right Down",
+    "type": "mouse",
+    "button": "RIGHT",
+    "button_code": 3,
+    "event_type": "down",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Right Down>",
+    "description": "Right mouse button held down",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_middle_press",
+   "label": "Mouse <Middle Button>",
+   "data": {
+    "name": "Mouse Middle Button",
+    "type": "mouse",
+    "button": "MIDDLE",
+    "button_code": 2,
+    "event_type": "press",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Middle Button>",
+    "description": "Middle mouse button pressed",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_middle_release",
+   "label": "Mouse <Middle Released>",
+   "data": {
+    "name": "Mouse Middle Released",
+    "type": "mouse",
+    "button": "MIDDLE",
+    "button_code": 2,
+    "event_type": "release",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Middle Released>",
+    "description": "Middle mouse button released",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_wheel_up_wheel",
+   "label": "Mouse <Wheel Up>",
+   "data": {
+    "name": "Mouse Wheel Up",
+    "type": "mouse",
+    "button": "WHEEL_UP",
+    "button_code": 4,
+    "event_type": "wheel",
+    "category": "Mouse Wheel",
+    "display_name": "Mouse <Wheel Up>",
+    "description": "Mouse wheel scrolled up",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_wheel_down_wheel",
+   "label": "Mouse <Wheel Down>",
+   "data": {
+    "name": "Mouse Wheel Down",
+    "type": "mouse",
+    "button": "WHEEL_DOWN",
+    "button_code": 5,
+    "event_type": "wheel",
+    "category": "Mouse Wheel",
+    "display_name": "Mouse <Wheel Down>",
+    "description": "Mouse wheel scrolled down",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_enter",
+   "label": "Mouse <Enter>",
+   "data": {
+    "name": "Mouse Enter",
+    "type": "mouse",
+    "event_type": "enter",
+    "category": "Mouse Movement",
+    "display_name": "Mouse <Enter>",
+    "description": "Mouse cursor enters the object",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_leave",
+   "label": "Mouse <Leave>",
+   "data": {
+    "name": "Mouse Leave",
+    "type": "mouse",
+    "event_type": "leave",
+    "category": "Mouse Movement",
+    "display_name": "Mouse <Leave>",
+    "description": "Mouse cursor leaves the object",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_hover",
+   "label": "Mouse <Hover>",
+   "data": {
+    "name": "Mouse Hover",
+    "type": "mouse",
+    "event_type": "hover",
+    "category": "Mouse Movement",
+    "display_name": "Mouse <Hover>",
+    "description": "Mouse cursor over the object",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_move",
+   "label": "Mouse <Move>",
+   "data": {
+    "name": "Mouse Move",
+    "type": "mouse",
+    "event_type": "move",
+    "category": "Mouse Movement",
+    "display_name": "Mouse <Move>",
+    "description": "Mouse cursor moves",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_left_global_press",
+   "label": "Global Mouse <Left Button>",
+   "data": {
+    "name": "Global Left Button",
+    "type": "mouse",
+    "button": "LEFT",
+    "button_code": 1,
+    "event_type": "global_press",
+    "category": "Global Mouse",
+    "display_name": "Global Mouse <Left Button>",
+    "description": "Left button pressed anywhere",
+    "icon": "🌐"
+   }
+  },
+  {
+   "key": "mouse_left_global_release",
+   "label": "Global Mouse <Left Released>",
+   "data": {
+    "name": "Global Left Released",
+    "type": "mouse",
+    "button": "LEFT",
+    "button_code": 1,
+    "event_type": "global_release",
+    "category": "Global Mouse",
+    "display_name": "Global Mouse <Left Released>",
+    "description": "Left button released anywhere",
+    "icon": "🌐"
+   }
+  },
+  {
+   "key": "mouse_right_global_press",
+   "label": "Global Mouse <Right Button>",
+   "data": {
+    "name": "Global Right Button",
+    "type": "mouse",
+    "button": "RIGHT",
+    "button_code": 3,
+    "event_type": "global_press",
+    "category": "Global Mouse",
+    "display_name": "Global Mouse <Right Button>",
+    "description": "Right button pressed anywhere",
+    "icon": "🌐"
+   }
+  },
+  {
+   "key": "mouse_right_global_release",
+   "label": "Global Mouse <Right Released>",
+   "data": {
+    "name": "Global Right Released",
+    "type": "mouse",
+    "button": "RIGHT",
+    "button_code": 3,
+    "event_type": "global_release",
+    "category": "Global Mouse",
+    "display_name": "Global Mouse <Right Released>",
+    "description": "Right button released anywhere",
+    "icon": "🌐"
+   }
+  },
+  {
+   "key": "mouse_left_double_click",
+   "label": "Mouse <Left Double Click>",
+   "data": {
+    "name": "Mouse Left Double Click",
+    "type": "mouse",
+    "button": "LEFT",
+    "button_code": 1,
+    "event_type": "double_click",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Left Double Click>",
+    "description": "Left button double clicked",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_right_double_click",
+   "label": "Mouse <Right Double Click>",
+   "data": {
+    "name": "Mouse Right Double Click",
+    "type": "mouse",
+    "button": "RIGHT",
+    "button_code": 3,
+    "event_type": "double_click",
+    "category": "Mouse Buttons",
+    "display_name": "Mouse <Right Double Click>",
+    "description": "Right button double clicked",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_drag_start",
+   "label": "Mouse <Drag Start>",
+   "data": {
+    "name": "Mouse Drag Start",
+    "type": "mouse",
+    "event_type": "drag_start",
+    "category": "Mouse Drag",
+    "display_name": "Mouse <Drag Start>",
+    "description": "Mouse drag started",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_drag",
+   "label": "Mouse <Drag>",
+   "data": {
+    "name": "Mouse Drag",
+    "type": "mouse",
+    "event_type": "drag",
+    "category": "Mouse Drag",
+    "display_name": "Mouse <Drag>",
+    "description": "Mouse being dragged",
+    "icon": "🖱️"
+   }
+  },
+  {
+   "key": "mouse_drag_end",
+   "label": "Mouse <Drag End>",
+   "data": {
+    "name": "Mouse Drag End",
+    "type": "mouse",
+    "event_type": "drag_end",
+    "category": "Mouse Drag",
+    "display_name": "Mouse <Drag End>",
+    "description": "Mouse drag ended",
+    "icon": "🖱️"
+   }
+  }
+ ],
+ "presets": {
+  "junior": {
+   "events": [
+    "alarm",
+    "animation_end",
+    "begin_step",
+    "collision",
+    "create",
+    "draw",
+    "draw_gui",
+    "end_step",
+    "game_end",
+    "game_start",
+    "intersect_boundary",
+    "keyboard",
+    "keyboard_no_key",
+    "keyboard_press",
+    "no_more_health",
+    "no_more_lives",
+    "outside_room",
+    "room_end",
+    "room_start",
+    "step"
+   ],
+   "actions": [
+    "bounce",
+    "check_sound",
+    "create_instance",
+    "destroy_instance",
+    "draw_lives",
+    "draw_score",
+    "draw_text",
+    "draw_variable",
+    "else_action",
+    "end_block",
+    "game_end",
+    "goto_room",
+    "if_condition",
+    "jump_to_position",
+    "jump_to_start",
+    "play_music",
+    "play_sound",
+    "restart_game",
+    "restart_room",
+    "reverse_horizontal",
+    "reverse_vertical",
+    "set_alarm",
+    "set_draw_color",
+    "set_hspeed",
+    "set_lives",
+    "set_score",
+    "set_sprite",
+    "set_variable",
+    "set_volume",
+    "set_vspeed",
+    "show_highscore",
+    "show_message",
+    "start_block",
+    "start_moving_direction",
+    "stop_movement",
+    "stop_music",
+    "stop_sound",
+    "test_instance_count"
+   ]
+  },
+  "beginner": {
+   "events": [
+    "alarm",
+    "animation_end",
+    "begin_step",
+    "collision",
+    "create",
+    "draw",
+    "draw_gui",
+    "end_step",
+    "game_end",
+    "game_start",
+    "intersect_boundary",
+    "keyboard",
+    "keyboard_no_key",
+    "keyboard_press",
+    "no_more_health",
+    "no_more_lives",
+    "outside_room",
+    "room_end",
+    "room_start",
+    "step"
+   ],
+   "actions": [
+    "bounce",
+    "change_instance",
+    "check_empty",
+    "check_sound",
+    "comment",
+    "create_instance",
+    "destroy_at_position",
+    "destroy_instance",
+    "draw_lives",
+    "draw_score",
+    "draw_sprite",
+    "draw_text",
+    "draw_variable",
+    "else_action",
+    "enable_views",
+    "end_block",
+    "execute_code",
+    "execute_script",
+    "exit_event",
+    "game_end",
+    "goto_room",
+    "if_collision",
+    "if_condition",
+    "if_next_room_exists",
+    "if_object_exists",
+    "if_previous_room_exists",
+    "jump_to_position",
+    "jump_to_start",
+    "move_to_contact",
+    "next_room",
+    "play_music",
+    "play_sound",
+    "restart_game",
+    "restart_room",
+    "reverse_horizontal",
+    "reverse_vertical",
+    "set_alarm",
+    "set_background",
+    "set_direction_speed",
+    "set_draw_color",
+    "set_draw_font",
+    "set_gravity",
+    "set_health",
+    "set_hspeed",
+    "set_lives",
+    "set_score",
+    "set_speed",
+    "set_sprite",
+    "set_variable",
+    "set_view",
+    "set_volume",
+    "set_vspeed",
+    "set_window_caption",
+    "show_highscore",
+    "show_message",
+    "sleep",
+    "snap_to_grid",
+    "start_block",
+    "start_moving_direction",
+    "stop_movement",
+    "stop_music",
+    "stop_sound",
+    "test_alignment",
+    "test_chance",
+    "test_expression",
+    "test_instance_count",
+    "test_variable",
+    "wrap_around_room"
+   ]
+  }
+ }
+}

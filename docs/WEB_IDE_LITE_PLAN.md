@@ -252,8 +252,17 @@ play, sound). Until then the table above is a stand-in, not a verdict.
     `operation`/`directions` parameter, leaving the lock undecided.
   - Limits: English only; no Python/code view; toolbox follows the edition (`?edition=junior`); the
     browser logs one harmless failed load of the Qt bridge script.
-- [ ] **W6** Object editor, event list tab (non-Blockly): add/remove events and actions, parameter
+- [x] **W6** Object editor, event list tab (non-Blockly): add/remove events and actions, parameter
   forms generated from `actions.json` param types.
+  Done: Blocks / List tabs; `web/src/event_model.js` (event shapes as the desktop stores them) and
+  `list_editor.js`; `web/data/events.json` (generated: event labels/kinds, keys, mouse events, what each
+  edition's preset offers). Add/remove events, add/remove/reorder actions, branches, "Applies to". A
+  parameter is written only when its field changes. A list edit drops the object's saved block layout, and
+  a saved layout is now also rejected when its set of events differs (a removed event could otherwise
+  come back). Tests: `web/test/event_model.test.js`, `tests/test_web_list_editor.py`.
+  - Limits: `if_condition` cannot be added or its condition changed here (the desktop uses a dedicated
+    dialog); existing ones show the condition read-only with editable branches. No "copy/paste", no drag
+    reorder, English only.
 
 **Stage W-C — rooms and assets**
 - [ ] **W7** Room editor: place/move/delete instances, grid snap, background colour, room size,

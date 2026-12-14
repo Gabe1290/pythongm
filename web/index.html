@@ -23,6 +23,17 @@
     #console { list-style: none; margin: .5rem 0; padding: 0; font: .85rem/1.3 ui-monospace, monospace; max-height: 9rem; overflow: auto; }
     #console li[data-level="error"] { color: #a40e26; }
     #console li[data-level="warn"] { color: #8a5a00; }
+    button[aria-pressed="true"] { background: #dbe3ff; font-weight: 600; }
+    .listEditor section.event, .listEditor .action { border: 1px solid #c3c9dd; border-radius: .4rem; padding: .5rem .75rem; margin: .5rem 0; background: #fff; }
+    .listEditor .action { background: #f8f9fd; }
+    .listEditor h3 { margin: 0 0 .25rem; font-size: 1rem; }
+    .listEditor .actionHead { display: flex; gap: .4rem; align-items: center; }
+    .listEditor .actionHead strong { flex: 1; }
+    .listEditor button { padding: .1rem .5rem; font-size: .85rem; }
+    .listEditor label { display: flex; gap: .5rem; align-items: center; margin: .25rem 0; }
+    .listEditor label > span:first-child { min-width: 10rem; }
+    .listEditor .grid3 { display: grid; grid-template-columns: repeat(3, 7rem); }
+    .listEditor .branch { margin-left: 1rem; border-left: 3px solid #c3c9dd; padding-left: .5rem; }
     .muted { color: #5a6275; font-size: .9rem; }
   </style>
 </head>
@@ -50,7 +61,7 @@
     <ul id="console" aria-label="Game messages"></ul>
   </section>
   <section id="editorArea" hidden>
-    <div class="row"><h2 id="editorTitle"></h2><button id="closeEditor" type="button"></button></div>
+    <div class="row"><h2 id="editorTitle"></h2><button id="tabBlocks" type="button"></button><button id="tabList" type="button"></button><button id="closeEditor" type="button"></button></div>
     <div id="blocks"></div>
   </section>
   <div id="assets"></div>

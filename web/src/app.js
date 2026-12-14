@@ -8,10 +8,11 @@ import { DraftStore, createAutosaver, openBrowserBackend } from './store.js';
 import { AssetError, KINDS } from './assets.js';
 import { play } from './play.js';
 import { openObjectEditor } from './object_editor.js';
+import { openListEditor } from './list_editor.js';
 import { t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, editor: null };
+const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0 };
 const CREATABLE = ['objects', 'rooms'];
 
 function say(text, kind = 'info') {
@@ -92,27 +93,36 @@ function button(text, onClick) {
 }
 
 function closeEditor() {
+  state.editTicket++;
   state.editor?.close();
   state.editor = null;
   $('editorArea').hidden = true;
 }
 
-async function editObject(name) {
+async function editObject(name, mode = 'blocks') {
   const p = state.project;
   closeEditor();
   $('editorArea').hidden = false;
   $('editorTitle').textContent = t('editing', { name });
+  for (const [id, m] of [['tabBlocks', 'blocks'], ['tabList', 'list']]) {
+    $(id).setAttribute('aria-pressed', String(m === mode));
+    $(id).onclick = () => { if (state.editor?.mode !== m) editObject(name, m); };
+  }
   const edition = new URLSearchParams(location.search).get('edition') || state.editions?.default;
   const info = state.editions?.editions?.[edition];
+  const preset = info?.default_blockly_preset;
+  const ticket = ++state.editTicket;
   try {
-    const editor = await openObjectEditor(p, assetsOf(p), name, $('blocks'), {
-      actions: state.actions,
-      preset: state.editions?.blockly_presets?.[info?.default_blockly_preset],
-      junior: Boolean(info?.simplify_blockly_chrome),
-      onChange: render,
-    });
-    if (state.project !== p) { editor.close(); return; }
-    state.editor = editor;
+    const editor = mode === 'list'
+      ? openListEditor(p, assetsOf(p), name, $('blocks'), { actions: state.actions, catalog: state.events, preset: state.events?.presets?.[preset], onChange: render })
+      : await openObjectEditor(p, assetsOf(p), name, $('blocks'), {
+        actions: state.actions,
+        preset: state.editions?.blockly_presets?.[preset],
+        junior: Boolean(info?.simplify_blockly_chrome),
+        onChange: render,
+      });
+    if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }    // closed or switched meanwhile
+    state.editor = Object.assign(editor, { mode });
     say('');
   } catch (e) {
     closeEditor();
@@ -209,6 +219,7 @@ async function init() {
   state.actionsReady = fetch('data/actions.json').then((r) => r.json()).then((d) => { state.actions = d.actions || []; })
     .catch(() => { state.actions = []; });           // needed for reference tracking when renaming
   fetch('data/editions.json').then((r) => r.json()).then((d) => { state.editions = d; }).catch(() => {});
+  fetch('data/events.json').then((r) => r.json()).then((d) => { state.events = d; }).catch(() => {});
   const backend = await openBrowserBackend();
   state.store = new DraftStore(backend);
   state.autosaver = createAutosaver(state.store, () => state.project,
@@ -221,6 +232,7 @@ async function init() {
   $('play').addEventListener('click', playGame);
   $('stop').addEventListener('click', stopGame);
   $('closeEditor').textContent = t('close');
+  $('tabBlocks').textContent = t('tabBlocks'); $('tabList').textContent = t('tabList');
   $('closeEditor').addEventListener('click', closeEditor);
   document.addEventListener('dragover', (ev) => ev.preventDefault());
   document.addEventListener('drop', (ev) => { ev.preventDefault(); const f = ev.dataTransfer?.files?.[0]; if (f) openFile(f); });

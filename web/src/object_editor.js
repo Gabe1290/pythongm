@@ -4,7 +4,7 @@
 //   - an object whose events the blocks cannot reproduce is locked, so editing can never lose them.
 // The object's events are replaced only when the blocks differ from what was loaded.
 
-import { foldEvents, diffEvents, summarizeIssues, equal } from './blockly_sync.js';
+import { foldEvents, diffEvents, flatEvents, summarizeIssues, equal } from './blockly_sync.js';
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -62,7 +62,9 @@ export async function openObjectEditor(project, assets, name, container, { actio
   if (original.xml) {
     api.loadXml(original.xml);
     const got = code();
-    if (!diffEvents(foldEvents(original.events), got).length) baseline = got;
+    const shown = foldEvents(original.events);
+    const same = Object.keys(flatEvents(shown)).sort().join('\n') === Object.keys(flatEvents(got)).sort().join('\n');
+    if (same && !diffEvents(shown, got).length) baseline = got;       // no event removed or added behind its back
   }
   if (baseline === null) {
     const shown = foldEvents(original.events);

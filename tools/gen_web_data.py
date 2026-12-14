@@ -129,6 +129,36 @@ def build_editions():
     return {"format": FORMAT, "default": default, "editions": editions, "blockly_presets": presets}
 
 
+# ---------------------------------------------------------------- events (W6)
+
+def build_events():
+    """What the event-list editor offers: the core events with their labels and kinds, the keys and mouse
+    events the desktop's selectors list, and which events/actions each web edition's preset shows."""
+    from config.blockly_config import PRESETS
+    from config.toolbox_visibility import visible_actions, visible_events
+    from config.editions import EDITIONS
+    from events.event_types import EVENT_TYPES
+    from events.keyboard_events_complete import get_all_keyboard_events
+    from events.mouse_events_complete import get_all_mouse_events
+
+    kinds = {"collision": "collision", "keyboard": "keyboard", "keyboard_press": "keyboard",
+             "keyboard_release": "keyboard", "keyboard_no_key": "nokey", "mouse": "mouse", "alarm": "alarm"}
+    events = [{"name": n, "label": e.display_name, "icon": e.icon or "", "kind": kinds.get(n, "plain")}
+              for n, e in EVENT_TYPES.items()]
+    keys = [{"key": k["key"], "code": k["key_code"], "label": k["display_name"]} for k in get_all_keyboard_events()]
+    mouse = {}
+    for m in get_all_mouse_events():
+        button, kind = m.get("button", ""), m.get("event_type", "")
+        key = f"mouse_{button.lower()}_{kind}" if button else f"mouse_{kind}"   # as the desktop builds it
+        mouse.setdefault(key, {"key": key, "label": m["display_name"], "data": m})
+    presets = {}
+    for edition in WEB_EDITIONS:
+        name = EDITIONS[edition]["default_blockly_preset"]
+        config = PRESETS[name]
+        presets[name] = {"events": sorted(visible_events(config, None)), "actions": sorted(visible_actions(config, None))}
+    return {"format": FORMAT, "events": events, "keys": keys, "mouse": list(mouse.values()), "presets": presets}
+
+
 # ---------------------------------------------------------------- samples
 
 def _sample_labels():
@@ -232,6 +262,7 @@ def generate():
     return {
         "actions.json": actions,
         "editions.json": build_editions(),
+        "events.json": build_events(),
         "samples.json": build_samples(names),
     }
 
