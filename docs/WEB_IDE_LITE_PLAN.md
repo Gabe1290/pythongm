@@ -1,7 +1,8 @@
 # PyGameMaker Web (Lite) — a browser-only editor — plan
 
-Written 2026-12-14. **Status: PROPOSAL, scope settled 2026-12-14** (owner answered O1–O6, see
-"Decisions taken"). Nothing is built yet; the next step is spike W0. Work it unit by unit, one commit
+Written 2026-12-14. **Status: scope settled 2026-12-14** (owner answered O1–O6, see "Decisions taken").
+**Spike W0 done 2026-12-14: GO** (see "W0 findings"), with one human check left (a real Google Site embed).
+The next unit is W1. Work it unit by unit, one commit
 each; the checkboxes are the resume state.
 
 ## Goal
@@ -77,10 +78,81 @@ reference projects (`tools/tutorial_reference_projects.py`) become the parity ya
   scripts/fonts/playgrounds, Code Editor tab, GMK import, Kivy/desktop export.
   *Export HTML5 game* **is** in scope — it is nearly free (D2).
 
+## W0 findings (spike run 2026-12-14, headless Chromium on the Linux dev box)
+
+The spike was throwaway code kept outside the repo (it served `engine.js`, `game_template.html`,
+`pako.min.js` and a copy of `editors/object_editor/blockly/` from a plain static folder, driven by
+Playwright). Results:
+
+**1. Play from memory: works, and the data matches the Python exporter exactly.**
+- A ~150-line JS reader (central-directory parser + `DecompressionStream('deflate-raw')`, no zip
+  library needed) opened `maze_1.zip` and `maze_2.zip`; a JS port of the exporter's assembly built
+  `gameData` / `spritesData` / `soundsData`. **Deep comparison against the real Python exporter's
+  output: 0 differences** for both samples (ints/floats compared numerically — JSON cannot tell
+  `1` from `1.0`).
+- `engine.js` + the unmodified `game_template.html` ran that data in an iframe at ~60 FPS; a real
+  key press moved the player (`obj_person` 32→106 px). **No engine change was needed.** Data is
+  handed over in memory (`window.parent.__PROJ__`); production should use `postMessage` or a blob.
+- What the exporter does in Python that the web editor must therefore redo (the spike ported the
+  first four; the rest is **W4a** below): the room/object/sprite side-file merge kernels
+  (`utils/project_file_merge.py`, three key whitelists), `_fill_auto_collision_bbox` (PIL → a
+  canvas alpha scan), `resolve_translations`, sprite/sound/background → data-URL encoding;
+  *not yet ported*: `_collect_extension_data` (extension `export_data.py`), the window-size rule,
+  `_detect_keyboard_controls` (touch pad), `room_end_notices_for_export` (the spike copied its
+  output), `execute_code` / Pyodide wiring.
+- Speed: open + build `maze_1` (31 KB zip) 16–25 ms; `maze_2` (5 MB, with sounds) 130–800 ms.
+  With Chromium's CPU throttling at 4× / 6× (a rough Chromebook stand-in, not a real one):
+  maze_1 105 / 306 ms, maze_2 563 / 1431 ms, and the game still ran at 60 FPS. **Real low-end
+  hardware is still unmeasured.**
+
+**2. Blockly runs in a plain browser; replacing the bridge is trivial.**
+- `blockly_workspace.html` is already self-contained (all libraries local, `lib/` is 1.6 MB).
+  Opened from a static server it is ready in ~180 ms; the only failure is the `qrc:///` QWebChannel
+  script, which is harmless. Setting `window.pyBridge = { onBlocksChanged(json) {…} }` was enough:
+  an edit made to the workspace reached the bridge with the new events JSON.
+- Blockly already turns events ⇄ blocks **in JS** (`blocklyApi.loadEvents` / `getCode`). What the
+  Qt widget adds around it is Python: **`fold_events`** (`flat_conditionals.py`, 216 lines),
+  **`diff_events`** (`blockly_roundtrip.py`, 183 lines — the "can the blocks represent this object?"
+  lock) and **`registerCustomBlocks`**, fed from the action schemas.
+- Without the schemas only 2 of 14 sample objects survive the round trip. **With
+  `registerCustomBlocks` fed from a generated `actions.json` (137 actions, 60 KB, 95 blocks created)
+  and the Python `fold_events` + `diff_events` applied, 14 of 14 objects of maze_1, maze_2,
+  plateforme_1 and treasure pass the desktop's own safety check.** This confirms D3: the schema file
+  is the missing link, and W5 reduces to porting those two ~200-line modules plus their tests.
+
+**3. Embedding (a stand-in for Google Sites — *not* a real Site).** A page on one site was embedded
+in a cross-site iframe (`localhost` ⊃ `127.0.0.1`), plain and under three `sandbox` settings:
+
+| | plain iframe | sandbox with `allow-same-origin` + `allow-downloads` | same-origin, **no** `allow-downloads` | `allow-scripts` only (opaque origin) |
+|---|---|---|---|---|
+| Open a `.zip` (file input) / build / play | works | works | works | **fetch fails** (needs CORS) |
+| localStorage, IndexedDB | works | works | works | **blocked** |
+| Download a `.zip` on a user click | works | works | **silently does nothing** | **nothing** |
+| `showOpenFilePicker` / `showSaveFilePicker` | **SecurityError** | **SecurityError** | **SecurityError** | **SecurityError** |
+
+  - **D4 is confirmed:** the File System Access API is refused in *every* cross-origin iframe, so
+    zip upload / download is the only open/save path inside an embed (not a fallback).
+  - **Downloads need `allow-downloads`** if the host sandboxes the frame. If a real Google Site
+    does not grant it, "Save" must offer another route (e.g. open the blob in a new tab, which
+    needs `allow-popups`, or "copy to Drive" later). **Unknown until tested on a real Site.**
+  - **An opaque origin removes IndexedDB**, so autosave would not exist; the editor must detect it
+    and say so. GitHub Pages answers with `access-control-allow-origin: *` (checked), so the
+    opaque-origin `fetch` failure above is only an artefact of the spike's test server.
+  - Audio could not be judged: headless Chromium reports `AudioContext` as `running` without a
+    gesture. Keep the engine's resume-on-first-gesture behaviour and test by ear.
+
+**Go / no-go: GO.** The engine needs no change, Blockly needs only its bridge swapped, and the
+Python it leans on is two small, already-tested, dependency-free modules. The remaining unknown is
+the Google Sites sandbox itself.
+
+**Human step (W0b), cannot be done from here:** once a page is on GitHub Pages (W1), embed it in a
+real Google Site (Embed → by URL) and run a small probe page (storage, download, file upload,
+play, sound). Until then the table above is a stand-in, not a verdict.
+
 ## Units
 
 **Stage W-A — spike (decide go/no-go before anything else)**
-- [ ] **W0** Throwaway spike (not committed, notes in this doc): load `samples/maze_1` zip in a
+- [x] **W0** (done 2026-12-14, findings below) Throwaway spike (not committed, notes in this doc): load `samples/maze_1` zip in a
   static page, play it through `engine.js` in an iframe, host Blockly (vendored) with the
   QWebChannel bridge replaced by a plain JS object. Measure: does tutorial-1's game play and does a
   Blockly edit reach the project JSON? Record load time on a low-end Chromebook-class machine.
@@ -88,16 +160,28 @@ reference projects (`tools/tutorial_reference_projects.py`) become the parity ya
   download/upload, IndexedDB autosave and sound all work inside that iframe?
 
 **Stage W-B — core loop**
+- [ ] **W0b** (human, after W1 is on GitHub Pages) Embed it in a real Google Site and run the probe
+  (storage, download on click, file upload, play, sound). Record which sandbox flags Sites really
+  grants; adjust D4 and the Save route if downloads are blocked.
 - [ ] **W1** Skeleton: static `web/` folder, ES modules, Node test runner wired into
   `.github/workflows/tests.yml` as its own job (O3), project model in memory, open/save zip,
   IndexedDB autosave, format-version guard ported (refuse a newer project, never overwrite).
+- [ ] **W4a** Port the exporter's project assembly to JS (the part of W0 that already worked): side-file
+  merge kernels, bbox scan, translations, data-URL encoding, **plus** what the spike skipped
+  (extension export data, window-size rule, touch controls, room-end notices, Pyodide wiring). Acceptance:
+  deep-equal against `HTML5Exporter`'s own output for every bundled beginner/junior sample, as a
+  Python-driven test (the spike's `oracle.py` approach).
 - [ ] **W2** Generated data: `tools/gen_web_data.py` → `web/data/actions.json`,
-  `editions.json`, `samples.json`; freshness test in `tests/`.
+  `editions.json`, `samples.json`; freshness test in `tests/`. `actions.json` is the input of
+  `blocklyApi.registerCustomBlocks` (what `blockly_widget._register_custom_blocks` builds: name, display
+  name, description, category, icon, parameters with type/default/choices) — W0 proved it makes
+  all sample objects round-trip.
 - [ ] **W3** Asset list (objects, sprites, rooms, sounds) with the shared **name validation**
   (the desktop Create-asset path had a validation gap, see FULL_AUDIT_2026-09-07) and rename that
   updates references (mirror `AssetManager` rename semantics; test against the same fixtures).
 - [ ] **W4** Play: iframe + export-equivalent bundle; Stop; console errors surfaced to the page.
-- [ ] **W5** Object editor, Blockly tab: `blocklyApi` bridge replaced; workspace XML round-trips
+- [ ] **W5** Object editor, Blockly tab: `blocklyApi` bridge replaced (W0: one assignment) and
+  `fold_events` + `diff_events` + the lock/unlock rule ported to JS; workspace XML round-trips
   into the object's events exactly as the desktop does (`editors/object_editor/blockly_roundtrip.py`
   is the reference — port its tests as fixtures, run in CI via Python against saved projects).
 - [ ] **W6** Object editor, event list tab (non-Blockly): add/remove events and actions, parameter
