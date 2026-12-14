@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Generate the data files the browser editor reads (docs/WEB_IDE_LITE_PLAN.md, unit W2, decision D3).
+
+The web editor never re-implements a schema by hand: everything it needs to know about the
+desktop IDE is written here from the live code, and tests/test_web_generated_data.py fails when
+the committed files are stale.
+
+    web/data/actions.json   every action (name, labels, category, typed parameters) -- the input of
+                            blocklyApi.registerCustomBlocks and of the parameter forms
+    web/data/editions.json  the junior and beginner editions + their Blockly presets (visible blocks)
+    web/data/samples.json   the bundled samples the web editor can open, and why it cannot open the rest
+
+Usage (from the repo root):
+    python tools/gen_web_data.py              # rewrite web/data/*.json
+    python tools/gen_web_data.py --check      # exit 1 if a committed file is stale
+    python tools/gen_web_data.py --zips DIR   # also build one zip per supported sample into DIR
+                                              # (deploy step; not committed)
+
+The output is independent of the machine's settings: extensions are forced OFF while the schemas are
+collected (this machine's own config may enable some of them), because the web editor ships the core
+actions and the audio plugin only (plan decision D7). A sample that needs an extension is listed as
+unsupported, with the extension named.
+"""
+import argparse
+import ast
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+OUT_DIR = ROOT / "web" / "data"
+WEB_EDITIONS = ("junior", "beginner")           # D5
+FORMAT = 1
+
+# Sample folders that are not part of the game itself (kept out of the sample zips).
+ZIP_SKIP_ROOT_PREFIXES = ("README",)
+ZIP_SKIP_DIRS = (".trash/", ".trash_orphaned_files/")
+
+
+def _force_extensions_off():
+    """Make plugin_loader load the core + plugins/ actions only, whatever this machine's config says."""
+    import events.plugin_loader as loader
+    loader.is_extension_enabled = lambda folder_name, manifest_default=True: False
+
+
+def _load_core():
+    _force_extensions_off()
+    from events.plugin_loader import load_all_plugins
+    load_all_plugins()
+    from events.action_types import ACTION_TYPES
+    return ACTION_TYPES
+
+
+def extension_owned_names():
+    """{action_or_event_name: extension folder} for every extension on disk, enabled or not."""
+    from events.plugin_loader import list_available_extensions
+    owned = {}
+    for info in list_available_extensions():
+        for name in (info.get("provides_actions") or []) + (info.get("provides_events") or []):
+            owned[name] = info["folder"]
+    return owned
+
+
+# ---------------------------------------------------------------- actions
+
+def build_actions(action_types):
+    from config.blockly_action_defs import build_action_defs
+    owned = extension_owned_names()
+    leaked = sorted(n for n in action_types if n in owned)
+    assert not leaked, f"extension actions leaked into the web action set: {leaked}"
+
+    defs = build_action_defs("en")             # exactly what the desktop sends to Blockly, in English
+    out = []
+    for d in defs:
+        action = action_types[d["name"]]
+        entry = dict(d)
+        entry["supports_applies_to"] = bool(action.supports_applies_to)
+        params = []
+        for pdef, p in zip(d["parameters"], action.parameters or []):
+            pe = dict(pdef)
+            pe["description"] = p.description
+            pe["required"] = bool(p.required)
+            pe["min_value"] = p.min_value
+            pe["max_value"] = p.max_value
+            pe["multi_select"] = bool(p.multi_select)
+            pe["aliases"] = list(p.aliases)
+            params.append(pe)
+        entry["parameters"] = params
+        out.append(entry)
+    categories = []
+    for e in out:
+        if e["category"] not in categories:
+            categories.append(e["category"])
+    return {"format": FORMAT, "actions": out, "categories": categories}
+
+
+# ---------------------------------------------------------------- editions
+
+def build_editions():
+    from config.editions import DEFAULT_EDITION, EDITIONS
+    from config.blockly_config import PRESETS
+    from config.toolbox_visibility import toolbox_enabled_blocks
+
+    editions, presets = {}, {}
+    for key in WEB_EDITIONS:
+        e = EDITIONS[key]
+        editions[key] = {
+            "name": e["name"],
+            "description": e["description"],
+            "default_blockly_preset": e["default_blockly_preset"],
+            "tutorial_folders": list(e["tutorial_folders"]) if e["tutorial_folders"] is not None else None,
+            "sample_folders": list(e["sample_folders"]) if e["sample_folders"] is not None else None,
+            "hide_advanced_object_editor_tabs": bool(e.get("hide_advanced_object_editor_tabs", False)),
+            "simplify_blockly_chrome": bool(e.get("simplify_blockly_chrome", False)),
+            "hidden_asset_categories": sorted(e.get("hidden_asset_categories", ())),
+        }
+        name = e["default_blockly_preset"]
+        config = PRESETS[name]
+        # what BlocklyWidget.apply_configuration sends to the page for a project with no extension active
+        presets[name] = {
+            "preset_name": config.preset_name,
+            "enabled_blocks": sorted(toolbox_enabled_blocks(config, None)),
+            "enabled_categories": sorted(config.enabled_categories),
+        }
+    default = DEFAULT_EDITION if DEFAULT_EDITION in WEB_EDITIONS else WEB_EDITIONS[-1]
+    return {"format": FORMAT, "default": default, "editions": editions, "blockly_presets": presets}
+
+
+# ---------------------------------------------------------------- samples
+
+def _sample_labels():
+    """[(folder, English label)] in the Welcome tab's order, read from its source without importing Qt."""
+    tree = ast.parse((ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        target = node.target if isinstance(node, ast.AnnAssign) else (node.targets[0] if isinstance(node, ast.Assign) else None)
+        if isinstance(target, ast.Name) and target.id == "SAMPLE_PROJECTS":
+            return [(Path(rel).name, label) for rel, label in ast.literal_eval(node.value)]
+    raise RuntimeError("SAMPLE_PROJECTS not found in widgets/welcome_tab.py")
+
+
+def _used_actions(node, found):
+    """Collect the names of every action in an events tree (an action is a dict with an "action" key inside a list)."""
+    if isinstance(node, list):
+        for item in node:
+            if isinstance(item, dict) and isinstance(item.get("action"), str):
+                found.add(item["action"])
+        for item in node:
+            _used_actions(item, found)
+    elif isinstance(node, dict):
+        for v in node.values():
+            _used_actions(v, found)
+
+
+def _merged_project(folder):
+    """project.json with the objects/ side files merged in, as the exporters see it."""
+    from utils.project_file_merge import merge_object_file
+    data = json.loads((folder / "project.json").read_text(encoding="utf-8"))
+    objects = (data.get("assets") or {}).get("objects") or {}
+    for name, obj in list(objects.items()):
+        if isinstance(obj, str):
+            obj = objects[name] = {"name": name, "asset_type": "object"}
+        side = folder / "objects" / f"{name}.json"
+        if side.exists():
+            merge_object_file(obj, json.loads(side.read_text(encoding="utf-8")))
+    return data
+
+
+def analyse_sample(folder, web_actions):
+    """(reasons it cannot open in the web editor, needs_python, asset counts)."""
+    from export.HTML5.html5_exporter import project_needs_python
+    from runtime.action_executor import ActionExecutor
+    aliases = ActionExecutor.ACTION_ALIASES      # old/GameMaker spellings the runtime resolves
+    owned = extension_owned_names()
+    data = _merged_project(folder)
+    assets = data.get("assets") or {}
+    reasons = []
+    for kind in ("scripts", "fonts", "playgrounds"):
+        if assets.get(kind):
+            reasons.append(f"uses {kind} (not in the web editor yet)")
+    if data.get("requires_extensions"):
+        reasons.append("needs extension(s): " + ", ".join(sorted(data["requires_extensions"])))
+    used, events = set(), set()
+    for obj in (assets.get("objects") or {}).values():
+        if isinstance(obj, dict):
+            _used_actions(obj.get("events") or {}, used)
+            events.update((obj.get("events") or {}).keys())
+    for name in sorted(used):
+        if name in owned:
+            reasons.append(f"needs the {owned[name]} extension (action {name})")
+        elif name not in web_actions and aliases.get(name) not in web_actions:
+            reasons.append(f"unknown action {name}")
+    for name in sorted(events):
+        if name in owned:
+            reasons.append(f"needs the {owned[name]} extension (event {name})")
+    counts = {k: len(v) for k, v in assets.items() if isinstance(v, (dict, list)) and v}
+    return sorted(set(reasons)), bool(project_needs_python(data)), counts
+
+
+def build_samples(web_actions):
+    from config.editions import EDITIONS
+    wanted = {}
+    for key in WEB_EDITIONS:
+        for folder in EDITIONS[key]["sample_folders"] or []:
+            wanted.setdefault(folder, []).append(key)
+    samples = []
+    for folder, label in _sample_labels():
+        if folder not in wanted or not (ROOT / "samples" / folder / "project.json").exists():
+            continue
+        reasons, needs_python, counts = analyse_sample(ROOT / "samples" / folder, web_actions)
+        samples.append({
+            "id": folder,
+            "title": label,
+            "editions": wanted[folder],
+            "supported": not reasons,
+            "unsupported_reasons": reasons,
+            "needs_python": needs_python,
+            "assets": counts,
+            "zip": f"samples/{folder}.zip",
+        })
+    return {"format": FORMAT, "samples": samples}
+
+
+# ---------------------------------------------------------------- output
+
+def generate():
+    action_types = _load_core()
+    actions = build_actions(action_types)
+    names = {a["name"] for a in actions["actions"]}
+    return {
+        "actions.json": actions,
+        "editions.json": build_editions(),
+        "samples.json": build_samples(names),
+    }
+
+
+def render(data):
+    return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+
+
+def build_sample_zip(sample_id, dest):
+    """A deterministic zip of one sample (fixed timestamps, sorted names)."""
+    src = ROOT / "samples" / sample_id
+    with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for f in sorted(p for p in src.rglob("*") if p.is_file()):
+            rel = f.relative_to(src).as_posix()
+            if rel.startswith(ZIP_SKIP_DIRS) or ("/" not in rel and rel.startswith(ZIP_SKIP_ROOT_PREFIXES)):
+                continue
+            info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, f.read_bytes(), compresslevel=9)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", action="store_true", help="exit 1 if a committed file differs from what would be written")
+    ap.add_argument("--zips", metavar="DIR", help="also write one zip per supported sample into DIR")
+    args = ap.parse_args(argv)
+
+    files = generate()
+    if args.check:
+        stale = [n for n, d in files.items()
+                 if not (OUT_DIR / n).exists() or json.loads((OUT_DIR / n).read_text(encoding="utf-8")) != d]
+        for n in stale:
+            print(f"STALE: web/data/{n} -- run: python tools/gen_web_data.py")
+        return 1 if stale else 0
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for name, data in files.items():
+        with open(OUT_DIR / name, "w", encoding="utf-8", newline="\n") as f:
+            f.write(render(data))
+        print(f"wrote web/data/{name}")
+    if args.zips:
+        dest = Path(args.zips)
+        dest.mkdir(parents=True, exist_ok=True)
+        for s in files["samples.json"]["samples"]:
+            if s["supported"]:
+                build_sample_zip(s["id"], dest / f"{s['id']}.zip")
+                print(f"zipped {s['id']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

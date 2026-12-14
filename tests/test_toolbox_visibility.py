@@ -251,10 +251,15 @@ def test_register_custom_blocks_sends_every_action_unfiltered():
     body_start = src.index("def _register_custom_blocks")
     body_end = src.index("\n    def ", body_start + 1)
     body = src[body_start:body_end]
-    assert "for name, action_type in ACTION_TYPES.items():" in body
-    assert "visible_actions" not in body
-    assert "PRESETS" not in body
-    assert "project_data" not in body
+    # The loop lives in config/blockly_action_defs.py since the web editor shares it
+    # (docs/WEB_IDE_LITE_PLAN.md, D3); the widget just calls it.
+    assert "build_action_defs(" in body
+    defs_src = (REPO_ROOT / "config" / "blockly_action_defs.py").read_text(encoding="utf-8")
+    assert "for name, action_type in ACTION_TYPES.items():" in defs_src
+    for text in (body, defs_src):
+        assert "visible_actions" not in text
+        assert "PRESETS" not in text
+        assert "project_data" not in text
 
     # And on the JS side: registerCustomBlocks defines Blockly.Blocks[...]
     # unconditionally, with no reference to enabledBlocks/enabledCategories

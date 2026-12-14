@@ -1,0 +1,286 @@
+{
+ "format": 1,
+ "samples": [
+  {
+   "id": "maze_1",
+   "title": "Maze — Level 1",
+   "editions": [
+    "junior",
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": false,
+   "assets": {
+    "sprites": 3,
+    "objects": 3,
+    "rooms": 2
+   },
+   "zip": "samples/maze_1.zip"
+  },
+  {
+   "id": "maze_2",
+   "title": "Maze — Level 2",
+   "editions": [
+    "junior",
+    "beginner"
+   ],
+   "supported": false,
+   "unsupported_reasons": [
+    "uses fonts (not in the web editor yet)"
+   ],
+   "needs_python": false,
+   "assets": {
+    "sprites": 7,
+    "sounds": 4,
+    "backgrounds": 2,
+    "objects": 9,
+    "rooms": 3,
+    "fonts": 1
+   },
+   "zip": "samples/maze_2.zip"
+  },
+  {
+   "id": "maze_3",
+   "title": "Maze — Level 3",
+   "editions": [
+    "beginner"
+   ],
+   "supported": false,
+   "unsupported_reasons": [
+    "uses fonts (not in the web editor yet)"
+   ],
+   "needs_python": false,
+   "assets": {
+    "sprites": 16,
+    "sounds": 8,
+    "backgrounds": 2,
+    "objects": 17,
+    "rooms": 6,
+    "fonts": 1
+   },
+   "zip": "samples/maze_3.zip"
+  },
+  {
+   "id": "maze_4",
+   "title": "Maze — Level 4",
+   "editions": [
+    "beginner"
+   ],
+   "supported": false,
+   "unsupported_reasons": [
+    "uses fonts (not in the web editor yet)"
+   ],
+   "needs_python": false,
+   "assets": {
+    "sprites": 24,
+    "sounds": 10,
+    "backgrounds": 2,
+    "objects": 24,
+    "rooms": 21,
+    "fonts": 1
+   },
+   "zip": "samples/maze_4.zip"
+  },
+  {
+   "id": "plateforme_1",
+   "title": "Platform — Level 1",
+   "editions": [
+    "junior",
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": false,
+   "assets": {
+    "sprites": 2,
+    "objects": 2,
+    "rooms": 1
+   },
+   "zip": "samples/plateforme_1.zip"
+  },
+  {
+   "id": "plateforme_2",
+   "title": "Platform — Level 2",
+   "editions": [
+    "junior",
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": false,
+   "assets": {
+    "sprites": 5,
+    "backgrounds": 2,
+    "objects": 4,
+    "rooms": 1
+   },
+   "zip": "samples/plateforme_2.zip"
+  },
+  {
+   "id": "plateforme_3",
+   "title": "Platform — Level 3",
+   "editions": [
+    "junior",
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": false,
+   "assets": {
+    "sprites": 18,
+    "sounds": 4,
+    "backgrounds": 2,
+    "objects": 15,
+    "rooms": 1
+   },
+   "zip": "samples/plateforme_3.zip"
+  },
+  {
+   "id": "match3_1",
+   "title": "Match-3 — Level 1",
+   "editions": [
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": true,
+   "assets": {
+    "sprites": 4,
+    "objects": 1,
+    "rooms": 1
+   },
+   "zip": "samples/match3_1.zip"
+  },
+  {
+   "id": "match3_2",
+   "title": "Match-3 — Level 2",
+   "editions": [
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": true,
+   "assets": {
+    "sprites": 4,
+    "sounds": 3,
+    "objects": 1,
+    "rooms": 1
+   },
+   "zip": "samples/match3_2.zip"
+  },
+  {
+   "id": "match3_3",
+   "title": "Match-3 — Level 3",
+   "editions": [
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": true,
+   "assets": {
+    "sprites": 4,
+    "sounds": 5,
+    "objects": 1,
+    "rooms": 3
+   },
+   "zip": "samples/match3_3.zip"
+  },
+  {
+   "id": "views_1",
+   "title": "Views — Level 1",
+   "editions": [
+    "junior",
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": false,
+   "assets": {
+    "sprites": 3,
+    "objects": 3,
+    "rooms": 1
+   },
+   "zip": "samples/views_1.zip"
+  },
+  {
+   "id": "views_2",
+   "title": "Views — Level 2",
+   "editions": [
+    "junior",
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": false,
+   "assets": {
+    "sprites": 4,
+    "objects": 5,
+    "rooms": 1
+   },
+   "zip": "samples/views_2.zip"
+  },
+  {
+   "id": "microbit_1",
+   "title": "micro:bit — Dice and Moods",
+   "editions": [
+    "beginner"
+   ],
+   "supported": false,
+   "unsupported_reasons": [
+    "needs the microbit extension (action microbit_scroll_text)",
+    "needs the microbit extension (action microbit_show_image)",
+    "needs the microbit extension (action microbit_show_number)",
+    "needs the microbit extension (event microbit_button_a)",
+    "needs the microbit extension (event microbit_button_b)",
+    "needs the microbit extension (event microbit_gesture_shake)",
+    "needs the microbit extension (event microbit_logo_touched)"
+   ],
+   "needs_python": false,
+   "assets": {
+    "objects": 2,
+    "rooms": 1
+   },
+   "zip": "samples/microbit_1.zip"
+  },
+  {
+   "id": "treasure",
+   "title": "Treasure",
+   "editions": [
+    "beginner"
+   ],
+   "supported": false,
+   "unsupported_reasons": [
+    "uses scripts (not in the web editor yet)"
+   ],
+   "needs_python": false,
+   "assets": {
+    "sprites": 10,
+    "sounds": 6,
+    "backgrounds": 1,
+    "objects": 7,
+    "rooms": 4,
+    "scripts": 1
+   },
+   "zip": "samples/treasure.zip"
+  },
+  {
+   "id": "sky_strike_1",
+   "title": "Sky Strike — Level 1",
+   "editions": [
+    "junior",
+    "beginner"
+   ],
+   "supported": true,
+   "unsupported_reasons": [],
+   "needs_python": false,
+   "assets": {
+    "sprites": 6,
+    "backgrounds": 1,
+    "objects": 5,
+    "rooms": 1
+   },
+   "zip": "samples/sky_strike_1.zip"
+  }
+ ]
+}

@@ -37,6 +37,14 @@ page in Chromium (skipped where Playwright is absent).
 | `src/i18n.js` | Every user-visible string goes through `t()`; translations come in unit W10. |
 | `src/app.js`, `index.html` | The page. |
 
+## Generated data
+
+`data/*.json` is written from the live desktop code by `python tools/gen_web_data.py` (never edit by
+hand): the action schemas (`actions.json`, the input of Blockly's `registerCustomBlocks`), the
+junior/beginner editions and their toolbox presets (`editions.json`) and which bundled samples the web
+editor can open (`samples.json`). `python tools/gen_web_data.py --check` fails when they are stale (a
+test does the same); `--zips web/data/samples` builds the sample zips for local use (not committed).
+
 ## Rules
 
 - A project is never overwritten: saving always produces a new download.

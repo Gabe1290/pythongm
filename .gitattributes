@@ -19,3 +19,4 @@ extensions/microbit/export/firmware/*.hex binary
 # Shell scripts must stay LF: bash on Linux/macOS cannot run a CRLF script
 # (scripts/sync_wiki.sh was stored CRLF and failed with "set: pipefail: invalid option").
 *.sh text eol=lf
+web/data/*.json text eol=lf

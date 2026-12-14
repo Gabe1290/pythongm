@@ -432,48 +432,11 @@ class BlocklyWidget(QWidget):
         config/ui_names).
         """
         try:
-            from events.action_types import ACTION_TYPES
             from core.language_manager import get_language_manager
-            from config.blockly_generated_block_i18n import (
-                get_translated_action_display_name,
-                get_translated_action_description,
-                get_translated_param_label,
-                get_translated_choice_label,
-            )
+            from config.blockly_action_defs import build_action_defs
 
             current_lang = get_language_manager().get_current_language() or 'en'
-
-            action_defs = []
-            for name, action_type in ACTION_TYPES.items():
-                params = []
-                for p in (action_type.parameters or []):
-                    param_dict = {
-                        'name': p.name,
-                        'display_name': get_translated_param_label(p.display_name, current_lang),
-                        'param_type': p.param_type,
-                        'default_value': p.default_value,
-                    }
-                    if isinstance(p.default_value, str) and p.default_value:
-                        # How a generated asset drop-down shows its default
-                        # ("all" -> "tous"); the block still stores the value.
-                        param_dict['default_label'] = get_translated_choice_label(
-                            p.default_value, current_lang)
-                    if hasattr(p, 'choices') and p.choices:
-                        param_dict['choices'] = p.choices
-                        param_dict['choice_labels'] = [
-                            get_translated_choice_label(c, current_lang) for c in p.choices]
-                    params.append(param_dict)
-
-                action_defs.append({
-                    'name': name,
-                    'display_name': get_translated_action_display_name(
-                        name, current_lang, action_type.display_name),
-                    'description': get_translated_action_description(
-                        name, current_lang, action_type.description),
-                    'category': action_type.category,
-                    'icon': action_type.icon or '',
-                    'parameters': params,
-                })
+            action_defs = build_action_defs(current_lang)
 
             defs_json = json.dumps(action_defs)
             escaped = defs_json.replace("\\", "\\\\").replace("'", "\\'").replace("\n", "\\n")

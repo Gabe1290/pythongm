@@ -179,11 +179,33 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   (extension export data, window-size rule, touch controls, room-end notices, Pyodide wiring). Acceptance:
   deep-equal against `HTML5Exporter`'s own output for every bundled beginner/junior sample, as a
   Python-driven test (the spike's `oracle.py` approach).
-- [ ] **W2** Generated data: `tools/gen_web_data.py` → `web/data/actions.json`,
-  `editions.json`, `samples.json`; freshness test in `tests/`. `actions.json` is the input of
-  `blocklyApi.registerCustomBlocks` (what `blockly_widget._register_custom_blocks` builds: name, display
-  name, description, category, icon, parameters with type/default/choices) — W0 proved it makes
-  all sample objects round-trip.
+- [x] **W2** (done 2026-12-14) Generated data: `tools/gen_web_data.py` → `web/data/actions.json`,
+  `editions.json`, `samples.json`; freshness test in `tests/test_web_generated_data.py`
+  (`python tools/gen_web_data.py --check`). `actions.json` is the input of
+  `blocklyApi.registerCustomBlocks` (name, display name, description, category, icon, parameters with
+  type/default/choices) plus the form metadata W6 needs (description, required, min/max, aliases,
+  `supports_applies_to`).
+  - **Single source (D3):** the desktop widget's inline loop moved to `config/blockly_action_defs.py`
+    (`build_action_defs(language)`), used by both the IDE and the generator. Proven identical to the old
+    code in 12 languages × 137 actions before the move.
+  - **128 actions** = core + the audio plugin; extensions are forced **off** during generation (this
+    box's own config would otherwise leak raycast/micro:bit actions in) and the generator asserts none
+    got through. Parameter types the web forms must implement (pinned in the test, no more, no less):
+    number, string, boolean, float, choice, multi_choice, object, action_list, color, sprite, sound,
+    room, text, code, script.
+  - **`editions.json`:** junior + beginner (default beginner), their tutorial and sample lists, the two
+    flags, and the Blockly presets as the desktop sends them (junior 62 blocks, beginner 99).
+  - **`samples.json`:** the 15 samples of the two editions; **10 open in the web editor** (maze_1,
+    plateforme_1–3, match3_1–3, views_1–2, sky_strike_1; the match3 ones need Pyodide), 5 do not, each
+    with its reason: maze_2/3/4 use **fonts**, treasure uses **scripts**, microbit_1 needs the micro:bit
+    extension. **maze_2 is a junior sample, so junior loses it until fonts are supported** (candidate
+    for a later unit). Sample zips are built on demand (`--zips DIR`, deterministic, READMEs left out)
+    and not committed.
+  - **The D3 acceptance test passes:** fed only `actions.json`, the unmodified Blockly page represents
+    every object of every supported sample exactly (the desktop's own `diff_events` finds nothing lost).
+  - Landmines: the runtime's `ACTION_ALIASES` runs *both* ways (`game_end` is the real schema name and
+    maps to the handler `end_game`), so "known action" means the name or its alias target is in the set;
+    `ActionParameter`'s docstring lists `position` but the data uses `text` and `script`.
 - [ ] **W3** Asset list (objects, sprites, rooms, sounds) with the shared **name validation**
   (the desktop Create-asset path had a validation gap, see FULL_AUDIT_2026-09-07) and rename that
   updates references (mirror `AssetManager` rename semantics; test against the same fixtures).

@@ -1,0 +1,4885 @@
+{
+ "format": 1,
+ "actions": [
+  {
+   "name": "move_grid",
+   "display_name": "Move Grid",
+   "description": "Move one grid unit in the specified direction",
+   "category": "Movement",
+   "icon": "▦",
+   "parameters": [
+    {
+     "name": "direction",
+     "display_name": "Direction",
+     "param_type": "choice",
+     "default_value": "right",
+     "default_label": "right",
+     "choices": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ],
+     "choice_labels": [
+      "left",
+      "right",
+      "up",
+      "down"
+     ],
+     "description": "Direction to move",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "grid_size",
+     "display_name": "Grid Size",
+     "param_type": "number",
+     "default_value": 32,
+     "description": "Size of grid unit in pixels",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_hspeed",
+   "display_name": "Set Horizontal Speed",
+   "description": "Set horizontal movement speed",
+   "category": "Movement",
+   "icon": "↔️",
+   "parameters": [
+    {
+     "name": "speed",
+     "display_name": "Horizontal Speed",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Speed in pixels per frame",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_vspeed",
+   "display_name": "Set Vertical Speed",
+   "description": "Set vertical movement speed",
+   "category": "Movement",
+   "icon": "↕️",
+   "parameters": [
+    {
+     "name": "speed",
+     "display_name": "Vertical Speed",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Speed in pixels per frame",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "stop_movement",
+   "display_name": "Stop Movement",
+   "description": "Set both speeds to zero",
+   "category": "Movement",
+   "icon": "🛑",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "snap_to_grid",
+   "display_name": "Snap to Grid",
+   "description": "Align instance position to grid",
+   "category": "Grid",
+   "icon": "▦",
+   "parameters": [
+    {
+     "name": "grid_size",
+     "display_name": "Grid Size",
+     "param_type": "number",
+     "default_value": 32,
+     "description": "Grid cell size in pixels",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "if_on_grid",
+   "display_name": "If On Grid",
+   "description": "Check if object is aligned to grid",
+   "category": "Grid",
+   "icon": "▦",
+   "parameters": [
+    {
+     "name": "grid_size",
+     "display_name": "Grid Size",
+     "param_type": "number",
+     "default_value": 32,
+     "description": "Grid cell size in pixels",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "then_actions",
+     "display_name": "Then Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if on grid",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "else_actions",
+     "display_name": "Else Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if not on grid",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "stop_if_no_keys",
+   "display_name": "Stop If No Keys Pressed",
+   "description": "Stop movement on grid when no movement keys are pressed (perfect for smooth grid snapping)",
+   "category": "Grid",
+   "icon": "▦",
+   "parameters": [
+    {
+     "name": "grid_size",
+     "display_name": "Grid Size",
+     "param_type": "number",
+     "default_value": 32,
+     "description": "Grid cell size in pixels",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "if_condition",
+   "display_name": "If Condition",
+   "description": "Conditional check with then/else actions",
+   "category": "Control",
+   "icon": "❓",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "if_collision_at",
+   "display_name": "If Collision At",
+   "description": "Check for collision at a position",
+   "category": "Control",
+   "icon": "🎯",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X Position",
+     "param_type": "string",
+     "default_value": "self.x + 32",
+     "default_label": "self.x + 32",
+     "description": "X position expression",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y Position",
+     "param_type": "string",
+     "default_value": "self.y",
+     "default_label": "self.y",
+     "description": "Y position expression",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "object_type",
+     "display_name": "Object Type",
+     "param_type": "choice",
+     "default_value": "any",
+     "default_label": "any",
+     "choices": [
+      "any",
+      "solid"
+     ],
+     "choice_labels": [
+      "any",
+      "solid"
+     ],
+     "description": "Object type to check",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "then_actions",
+     "display_name": "Then Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if collision found",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "else_actions",
+     "display_name": "Else Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if no collision",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "if_can_push",
+   "display_name": "If Can Push",
+   "description": "Check if a box/object can be pushed in the current direction (Sokoban-style)",
+   "category": "Control",
+   "icon": "📦",
+   "parameters": [
+    {
+     "name": "direction",
+     "display_name": "Direction",
+     "param_type": "choice",
+     "default_value": "facing",
+     "default_label": "facing",
+     "choices": [
+      "facing"
+     ],
+     "choice_labels": [
+      "facing"
+     ],
+     "description": "Direction to check for push",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "object_type",
+     "display_name": "Object Type",
+     "param_type": "string",
+     "default_value": "box",
+     "default_label": "box",
+     "description": "Type of object being pushed",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "then_action",
+     "display_name": "Then Action",
+     "param_type": "choice",
+     "default_value": "push_and_move",
+     "default_label": "push_and_move",
+     "choices": [
+      "push_and_move",
+      "none"
+     ],
+     "choice_labels": [
+      "push_and_move",
+      "none"
+     ],
+     "description": "Action if push is possible",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "else_action",
+     "display_name": "Else Action",
+     "param_type": "choice",
+     "default_value": "stop_movement",
+     "default_label": "stop_movement",
+     "choices": [
+      "stop_movement",
+      "none"
+     ],
+     "choice_labels": [
+      "stop_movement",
+      "none"
+     ],
+     "description": "Action if push is blocked",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_variable",
+   "display_name": "Set Variable",
+   "description": "Set an instance or global variable",
+   "category": "Control",
+   "icon": "📝",
+   "parameters": [
+    {
+     "name": "variable",
+     "display_name": "Variable",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Variable name",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": [
+      "variable_name"
+     ]
+    },
+    {
+     "name": "value",
+     "display_name": "Value",
+     "param_type": "string",
+     "default_value": "0",
+     "default_label": "0",
+     "description": "Value (number, string, or expression)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "scope",
+     "display_name": "Scope",
+     "param_type": "choice",
+     "default_value": "self",
+     "default_label": "self",
+     "choices": [
+      "self",
+      "other",
+      "global"
+     ],
+     "choice_labels": [
+      "self",
+      "other",
+      "global"
+     ],
+     "description": "Variable scope",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Add to current value instead of replacing",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "test_variable",
+   "display_name": "Test Variable",
+   "description": "Test an instance or global variable value",
+   "category": "Control",
+   "icon": "❓",
+   "parameters": [
+    {
+     "name": "variable",
+     "display_name": "Variable",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Variable name",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": [
+      "variable_name"
+     ]
+    },
+    {
+     "name": "value",
+     "display_name": "Value",
+     "param_type": "string",
+     "default_value": "0",
+     "default_label": "0",
+     "description": "Value to compare",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "scope",
+     "display_name": "Scope",
+     "param_type": "choice",
+     "default_value": "self",
+     "default_label": "self",
+     "choices": [
+      "self",
+      "other",
+      "global"
+     ],
+     "choice_labels": [
+      "self",
+      "other",
+      "global"
+     ],
+     "description": "Variable scope",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "operation",
+     "display_name": "Operation",
+     "param_type": "choice",
+     "default_value": "equal",
+     "default_label": "equal",
+     "choices": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "choice_labels": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "description": "Comparison operator",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "show_message",
+   "display_name": "Show Message",
+   "description": "Display a message",
+   "category": "Game",
+   "icon": "💬",
+   "parameters": [
+    {
+     "name": "message",
+     "display_name": "Message",
+     "param_type": "string",
+     "default_value": "Hello!",
+     "default_label": "Hello!",
+     "description": "Message text",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "restart_room",
+   "display_name": "Restart Room",
+   "description": "Restart current room",
+   "category": "Room",
+   "icon": "🔄",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "next_room",
+   "display_name": "Next Room",
+   "description": "Go to next room",
+   "category": "Room",
+   "icon": "➡️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "enable_views",
+   "display_name": "Enable Views",
+   "description": "Turn the room's camera/view system on or off (lets a level scroll when it is larger than the window)",
+   "category": "Views",
+   "icon": "🎥",
+   "parameters": [
+    {
+     "name": "enable",
+     "display_name": "Enable",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "On = camera views; off = draw the whole room at once",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": [
+      "enabled"
+     ]
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_view",
+   "display_name": "Set View",
+   "description": "Configure a camera view: which part of the room it shows, where on screen it draws, and an object to follow",
+   "category": "Views",
+   "icon": "🎥",
+   "parameters": [
+    {
+     "name": "view",
+     "display_name": "View (0-7)",
+     "param_type": "choice",
+     "default_value": "0",
+     "default_label": "0",
+     "choices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "choice_labels": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "description": "Which of the 8 views to configure",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "visible",
+     "display_name": "Visible",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Draw this view",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "view_x",
+     "display_name": "View X (room)",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Left edge of the room region shown",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "view_y",
+     "display_name": "View Y (room)",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Top edge of the room region shown",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "view_w",
+     "display_name": "View Width",
+     "param_type": "number",
+     "default_value": 800,
+     "description": "Width of the room region shown",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "view_h",
+     "display_name": "View Height",
+     "param_type": "number",
+     "default_value": 600,
+     "description": "Height of the room region shown",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "port_x",
+     "display_name": "Port X (screen)",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Left edge on screen",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "port_y",
+     "display_name": "Port Y (screen)",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Top edge on screen",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "port_w",
+     "display_name": "Port Width",
+     "param_type": "number",
+     "default_value": 800,
+     "description": "Width drawn on screen",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "port_h",
+     "display_name": "Port Height",
+     "param_type": "number",
+     "default_value": 600,
+     "description": "Height drawn on screen",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "follow",
+     "display_name": "Follow Object",
+     "param_type": "object",
+     "default_value": "",
+     "description": "Object the camera tracks (blank = fixed view)",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "hborder",
+     "display_name": "H Border",
+     "param_type": "number",
+     "default_value": 32,
+     "description": "Horizontal border before the camera scrolls",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "vborder",
+     "display_name": "V Border",
+     "param_type": "number",
+     "default_value": 32,
+     "description": "Vertical border before the camera scrolls",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "hspeed",
+     "display_name": "Max H Scroll",
+     "param_type": "number",
+     "default_value": -1,
+     "description": "Max horizontal scroll speed (-1 = instant)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "vspeed",
+     "display_name": "Max V Scroll",
+     "param_type": "number",
+     "default_value": -1,
+     "description": "Max vertical scroll speed (-1 = instant)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "previous_room",
+   "display_name": "Previous Room",
+   "description": "Go to previous room",
+   "category": "Room",
+   "icon": "⬅️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "if_next_room_exists",
+   "display_name": "If Next Room Exists",
+   "description": "Check if there is a next room after the current one",
+   "category": "Room",
+   "icon": "❓➡️",
+   "parameters": [
+    {
+     "name": "then_actions",
+     "display_name": "Then Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if next room exists",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "else_actions",
+     "display_name": "Else Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if next room does not exist",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "if_previous_room_exists",
+   "display_name": "If Previous Room Exists",
+   "description": "Check if there is a previous room before the current one",
+   "category": "Room",
+   "icon": "❓⬅️",
+   "parameters": [
+    {
+     "name": "then_actions",
+     "display_name": "Then Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if previous room exists",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "else_actions",
+     "display_name": "Else Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if previous room does not exist",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "move_free",
+   "display_name": "Move Free",
+   "description": "Move in a precise direction (0-360 degrees)",
+   "category": "Movement",
+   "icon": "🧭",
+   "parameters": [
+    {
+     "name": "direction",
+     "display_name": "Direction",
+     "param_type": "float",
+     "default_value": 0,
+     "description": "Direction in degrees (0=right, 90=up, counter-clockwise)",
+     "required": true,
+     "min_value": 0,
+     "max_value": 360,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "speed",
+     "display_name": "Speed",
+     "param_type": "float",
+     "default_value": 4.0,
+     "description": "Movement speed",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_gravity",
+   "display_name": "Set Gravity",
+   "description": "Set gravity direction and strength",
+   "category": "Movement",
+   "icon": "⬇️",
+   "parameters": [
+    {
+     "name": "direction",
+     "display_name": "Direction",
+     "param_type": "float",
+     "default_value": 270,
+     "description": "Gravity direction in degrees (270=down)",
+     "required": true,
+     "min_value": 0,
+     "max_value": 360,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "gravity",
+     "display_name": "Gravity",
+     "param_type": "float",
+     "default_value": 0.5,
+     "description": "Gravity strength (added each step)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_friction",
+   "display_name": "Set Friction",
+   "description": "Set friction (deceleration)",
+   "category": "Movement",
+   "icon": "🛑",
+   "parameters": [
+    {
+     "name": "friction",
+     "display_name": "Friction",
+     "param_type": "float",
+     "default_value": 0.1,
+     "description": "Friction amount (subtracted from speed each step)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "reverse_horizontal",
+   "display_name": "Reverse Horizontal",
+   "description": "Reverse horizontal movement direction",
+   "category": "Movement",
+   "icon": "↔️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "reverse_vertical",
+   "display_name": "Reverse Vertical",
+   "description": "Reverse vertical movement direction",
+   "category": "Movement",
+   "icon": "↕️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "bounce",
+   "display_name": "Bounce",
+   "description": "Bounce off solid objects",
+   "category": "Movement",
+   "icon": "",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "move_to_contact",
+   "display_name": "Move to Contact",
+   "description": "Move in a direction until touching an object (or max distance)",
+   "category": "Movement",
+   "icon": "🎯",
+   "parameters": [
+    {
+     "name": "direction",
+     "display_name": "Direction",
+     "param_type": "string",
+     "default_value": "direction",
+     "default_label": "direction",
+     "description": "Direction in degrees (0=right, 90=up, 180=left, 270=down), or an expression. Defaults to 'direction' = the instance's current heading (collision snap).",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "max_distance",
+     "display_name": "Max Distance",
+     "param_type": "number",
+     "default_value": 1000,
+     "description": "Maximum distance to move, in pixels",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "object",
+     "display_name": "Against",
+     "param_type": "object",
+     "default_value": "all",
+     "default_label": "all",
+     "choices": [
+      "all",
+      "solid"
+     ],
+     "choice_labels": [
+      "all",
+      "solid"
+     ],
+     "description": "Stop on contact with: 'all' instances, 'solid' objects only, or a specific object name.",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "wrap_around_room",
+   "display_name": "Wrap Around Room",
+   "description": "Wrap to opposite side of the room",
+   "category": "Movement",
+   "icon": "🔄",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_speed",
+   "display_name": "Set Speed",
+   "description": "Set movement speed (magnitude)",
+   "category": "Movement",
+   "icon": "⚡",
+   "parameters": [
+    {
+     "name": "speed",
+     "display_name": "Speed",
+     "param_type": "float",
+     "default_value": 0,
+     "description": "Movement speed",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_direction",
+   "display_name": "Set Direction",
+   "description": "Set movement direction",
+   "category": "Movement",
+   "icon": "🧭",
+   "parameters": [
+    {
+     "name": "direction",
+     "display_name": "Direction",
+     "param_type": "float",
+     "default_value": 0,
+     "description": "Direction in degrees (0=right, 90=up)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "test_expression",
+   "display_name": "Test Expression",
+   "description": "Test if an expression is true",
+   "category": "Control",
+   "icon": "❓",
+   "parameters": [
+    {
+     "name": "expression",
+     "display_name": "Expression",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Expression to evaluate (true if >= 0.5)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "then_actions",
+     "display_name": "Then Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if true",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "else_actions",
+     "display_name": "Else Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions if false",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "check_empty",
+   "display_name": "Check Empty",
+   "description": "True when (x, y) is collision-free. Use with start_block/end_block to gate the following action(s), GM-style.",
+   "category": "Control",
+   "icon": "🔍",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "string",
+     "default_value": "self.x",
+     "default_label": "self.x",
+     "description": "X position to check (expression OK, e.g. self.x + 32)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "string",
+     "default_value": "self.y",
+     "default_label": "self.y",
+     "description": "Y position to check (expression OK, e.g. self.y + 32)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Treat X/Y as offsets from this instance's position instead of absolute coordinates",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "objects",
+     "display_name": "Objects",
+     "param_type": "choice",
+     "default_value": "solid",
+     "default_label": "solid",
+     "choices": [
+      "solid",
+      "all"
+     ],
+     "choice_labels": [
+      "solid",
+      "all"
+     ],
+     "description": "Which instances count as occupying the position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "start_block",
+   "display_name": "Start Block",
+   "description": "Start a block of actions (for grouping)",
+   "category": "Control",
+   "icon": "📂",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "end_block",
+   "display_name": "End Block",
+   "description": "End a block of actions",
+   "category": "Control",
+   "icon": "📁",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "else_action",
+   "display_name": "Else",
+   "description": "Marks the else branch of a conditional",
+   "category": "Control",
+   "icon": "⚡",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "repeat",
+   "display_name": "Repeat",
+   "description": "Repeat next action/block N times",
+   "category": "Control",
+   "icon": "🔁",
+   "parameters": [
+    {
+     "name": "times",
+     "display_name": "Times",
+     "param_type": "number",
+     "default_value": 10,
+     "description": "Number of times to repeat",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "actions",
+     "display_name": "Actions",
+     "param_type": "action_list",
+     "default_value": [],
+     "description": "Actions to repeat",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "exit_event",
+   "display_name": "Exit Event",
+   "description": "Stop executing remaining actions in this event",
+   "category": "Control",
+   "icon": "🚪",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_alarm",
+   "display_name": "Set Alarm",
+   "description": "Set an alarm clock",
+   "category": "Timing",
+   "icon": "⏰",
+   "parameters": [
+    {
+     "name": "alarm_number",
+     "display_name": "Alarm Number",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Which alarm (0-11)",
+     "required": true,
+     "min_value": 0,
+     "max_value": 11,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "steps",
+     "display_name": "Steps",
+     "param_type": "number",
+     "default_value": 30,
+     "description": "Number of steps until alarm triggers (30 = 0.5 sec at 60 FPS)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "sleep",
+   "display_name": "Sleep",
+   "description": "Pause the game for a number of milliseconds, then continue. Sounds keep playing during the pause (e.g. let a sound finish before changing rooms). Note: rendering and input are frozen while sleeping, so keep durations short.",
+   "category": "Timing",
+   "icon": "💤",
+   "parameters": [
+    {
+     "name": "milliseconds",
+     "display_name": "Milliseconds",
+     "param_type": "number",
+     "default_value": 1000,
+     "description": "How long to pause, in milliseconds (1000 = 1 second)",
+     "required": true,
+     "min_value": 0,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_score",
+   "display_name": "Set Score",
+   "description": "Set the score, or add to it with Relative",
+   "category": "Score",
+   "icon": "🏆",
+   "parameters": [
+    {
+     "name": "value",
+     "display_name": "Score Value",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Score value to set",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Add to the current score instead of replacing it",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_lives",
+   "display_name": "Set Lives",
+   "description": "Set the lives, or add to them with Relative",
+   "category": "Score",
+   "icon": "❤️",
+   "parameters": [
+    {
+     "name": "value",
+     "display_name": "Lives",
+     "param_type": "number",
+     "default_value": 3,
+     "description": "Number of lives",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Add to the current lives instead of replacing them",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_health",
+   "display_name": "Set Health",
+   "description": "Set the health, or add to it with Relative",
+   "category": "Score",
+   "icon": "💚",
+   "parameters": [
+    {
+     "name": "value",
+     "display_name": "Health",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Health value (0-100)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Add to the current health instead of replacing it",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_window_caption",
+   "display_name": "Set Window Caption",
+   "description": "Configure score/lives/health display in window title",
+   "category": "Game",
+   "icon": "🪟",
+   "parameters": [
+    {
+     "name": "show_score",
+     "display_name": "Show Score",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Append the current score to the window caption",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "show_lives",
+     "display_name": "Show Lives",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Append the current lives count to the window caption",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "show_health",
+     "display_name": "Show Health",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Append the current health value to the window caption",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "caption",
+     "display_name": "Caption Prefix",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Optional caption prefix shown before the counters",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "destroy_instance",
+   "display_name": "Destroy Instance",
+   "description": "Destroy an instance",
+   "category": "Instance",
+   "icon": "💥",
+   "parameters": [],
+   "supports_applies_to": true
+  },
+  {
+   "name": "destroy_at_position",
+   "display_name": "Destroy at Position",
+   "description": "Destroy instances within radius of (x, y)",
+   "category": "Instance",
+   "icon": "💣",
+   "parameters": [
+    {
+     "name": "object",
+     "display_name": "Object",
+     "param_type": "object",
+     "default_value": "all",
+     "default_label": "all",
+     "choices": [
+      "all",
+      "solid",
+      "non-solid"
+     ],
+     "choice_labels": [
+      "all",
+      "solid",
+      "non-solid"
+     ],
+     "description": "Which object type to destroy. 'all' destroys every instance in range; 'solid' only solid ones (e.g. walls); 'non-solid' everything except solids.",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "string",
+     "default_value": "self.x",
+     "default_label": "self.x",
+     "description": "X position (expression OK, e.g. self.x)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "string",
+     "default_value": "self.y",
+     "default_label": "self.y",
+     "description": "Y position (expression OK, e.g. self.y)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Treat X/Y as offsets from this instance's position instead of absolute coordinates",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "radius",
+     "display_name": "Radius",
+     "param_type": "number",
+     "default_value": 32,
+     "description": "Pixel radius around (x, y). Default 32 = ~one grid cell.",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "create_instance",
+   "display_name": "Create Instance",
+   "description": "Create a new instance",
+   "category": "Instance",
+   "icon": "✨",
+   "parameters": [
+    {
+     "name": "object",
+     "display_name": "Object",
+     "param_type": "object",
+     "default_value": "",
+     "description": "Object to create",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Position relative to current instance",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "change_instance",
+   "display_name": "Change Instance",
+   "description": "Transform into different object type",
+   "category": "Instance",
+   "icon": "🔄",
+   "parameters": [
+    {
+     "name": "object",
+     "display_name": "Change Into",
+     "param_type": "object",
+     "default_value": "",
+     "description": "New object type",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "perform_events",
+     "display_name": "Perform Events",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Execute destroy/create events",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": true
+  },
+  {
+   "name": "set_sprite",
+   "display_name": "Set Sprite",
+   "description": "Change an instance's sprite and/or animation frame/speed",
+   "category": "Instance",
+   "icon": "🖼️",
+   "parameters": [
+    {
+     "name": "sprite",
+     "display_name": "Sprite",
+     "param_type": "sprite",
+     "default_value": "<self>",
+     "default_label": "<self>",
+     "description": "Sprite to use (or '<self>' to keep current)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "subimage",
+     "display_name": "Frame",
+     "param_type": "number",
+     "default_value": -1,
+     "description": "Frame index to set; -1 to leave unchanged",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "speed",
+     "display_name": "Speed",
+     "param_type": "float",
+     "default_value": -1,
+     "description": "Animation speed; -1 to leave unchanged",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "jump_to_position",
+   "display_name": "Jump To Position",
+   "description": "Move instantly to a position",
+   "category": "Movement",
+   "icon": "📍",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Add to current position instead of setting absolute",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "game_end",
+   "display_name": "End Game",
+   "description": "End the game",
+   "category": "Room",
+   "icon": "🛑🎮",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "comment",
+   "display_name": "Comment",
+   "description": "A comment in the action list (no runtime effect)",
+   "category": "Control",
+   "icon": "⚠️",
+   "parameters": [
+    {
+     "name": "text",
+     "display_name": "Comment",
+     "param_type": "text",
+     "default_value": "",
+     "description": "Free-form comment text",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "goto_room",
+   "display_name": "Go to Room",
+   "description": "Switch to a specific room",
+   "category": "Room",
+   "icon": "🚪",
+   "parameters": [
+    {
+     "name": "room",
+     "display_name": "Room",
+     "param_type": "room",
+     "default_value": "",
+     "description": "Target room name",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "transition",
+     "display_name": "Transition",
+     "param_type": "choice",
+     "default_value": "none",
+     "default_label": "none",
+     "choices": [
+      "none"
+     ],
+     "choice_labels": [
+      "none"
+     ],
+     "description": "Transition effect (currently accepted but not rendered)",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_room_speed",
+   "display_name": "Set Room Speed",
+   "description": "Change the game's frame rate (frames per second)",
+   "category": "Room",
+   "icon": "⏱️",
+   "parameters": [
+    {
+     "name": "speed",
+     "display_name": "Speed (FPS)",
+     "param_type": "number",
+     "default_value": 30,
+     "description": "Target frames per second (1-240)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_room_persistent",
+   "display_name": "Set Room Persistent",
+   "description": "Whether the current room keeps its live state (instance positions, destroyed instances, etc.) when the player leaves and later returns to it, instead of rebuilding fresh from its authored layout every revisit",
+   "category": "Room",
+   "icon": "💾",
+   "parameters": [
+    {
+     "name": "persistent",
+     "display_name": "Persistent",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Keep this room's state across a revisit",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_background_color",
+   "display_name": "Set Background Color",
+   "description": "Change the current room's background color",
+   "category": "Room",
+   "icon": "🎨",
+   "parameters": [
+    {
+     "name": "color",
+     "display_name": "Color",
+     "param_type": "color",
+     "default_value": "#87CEEB",
+     "default_label": "#87CEEB",
+     "description": "Background color",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "show_color",
+     "display_name": "Show Color",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Whether the background color is visible (off fills black instead)",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_background",
+   "display_name": "Set Background",
+   "description": "Set the current room's background image, with tiling and scrolling options",
+   "category": "Room",
+   "icon": "🖼️",
+   "parameters": [
+    {
+     "name": "background",
+     "display_name": "Background",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Background or sprite asset name",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "visible",
+     "display_name": "Visible",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Show the background",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "foreground",
+     "display_name": "Foreground",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Draw in front of instances instead of behind them",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "tiled_h",
+     "display_name": "Tile Horizontally",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Repeat the background across the width of the room",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "tiled_v",
+     "display_name": "Tile Vertically",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Repeat the background across the height of the room",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "hspeed",
+     "display_name": "Horizontal Scroll Speed",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Horizontal auto-scroll speed in pixels/frame",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "vspeed",
+     "display_name": "Vertical Scroll Speed",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Vertical auto-scroll speed in pixels/frame",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "create_random_instance",
+   "display_name": "Create Random Instance",
+   "description": "Create one of several object types chosen at random",
+   "category": "Instance",
+   "icon": "🎲",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "object1",
+     "display_name": "Object 1",
+     "param_type": "object",
+     "default_value": "",
+     "description": "First candidate object",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "object2",
+     "display_name": "Object 2",
+     "param_type": "object",
+     "default_value": "",
+     "description": "Second candidate object",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "object3",
+     "display_name": "Object 3",
+     "param_type": "object",
+     "default_value": "",
+     "description": "Third candidate object",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "object4",
+     "display_name": "Object 4",
+     "param_type": "object",
+     "default_value": "",
+     "description": "Fourth candidate object",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "start_moving_direction",
+   "display_name": "Start Moving (Direction)",
+   "description": "Begin moving in a direction at a given speed",
+   "category": "Movement",
+   "icon": "➡️",
+   "parameters": [
+    {
+     "name": "directions",
+     "display_name": "Directions",
+     "param_type": "multi_choice",
+     "default_value": [
+      "right"
+     ],
+     "choices": [
+      "up-left",
+      "up",
+      "up-right",
+      "left",
+      "stop",
+      "right",
+      "down-left",
+      "down",
+      "down-right"
+     ],
+     "choice_labels": [
+      "up-left",
+      "up",
+      "up-right",
+      "left",
+      "stop",
+      "right",
+      "down-left",
+      "down",
+      "down-right"
+     ],
+     "description": "Direction(s) to move — check one, or several to pick a random one each step. The centre cell is stop.",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "direction_expr",
+     "display_name": "Direction Expression",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Alternative: free expression evaluated as degrees",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "speed",
+     "display_name": "Speed",
+     "param_type": "float",
+     "default_value": 4.0,
+     "description": "Speed in pixels per frame",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "execute_code",
+   "display_name": "Execute Code",
+   "description": "Run an inline block of Python code",
+   "category": "Control",
+   "icon": "📜",
+   "parameters": [
+    {
+     "name": "code",
+     "display_name": "Code",
+     "param_type": "code",
+     "default_value": "",
+     "description": "Python source to evaluate against the instance",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "execute_script",
+   "display_name": "Execute Script",
+   "description": "Run one of the project's script assets",
+   "category": "Control",
+   "icon": "📜",
+   "parameters": [
+    {
+     "name": "script",
+     "display_name": "Script",
+     "param_type": "script",
+     "default_value": "",
+     "description": "Name of the project script to run",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "arg0",
+     "display_name": "Argument 0",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Available in the script as argument0",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "arg1",
+     "display_name": "Argument 1",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Available in the script as argument1",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "arg2",
+     "display_name": "Argument 2",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Available in the script as argument2",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "arg3",
+     "display_name": "Argument 3",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Available in the script as argument3",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "arg4",
+     "display_name": "Argument 4",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Available in the script as argument4",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "test_health",
+   "display_name": "Test Health",
+   "description": "Conditional: compare current health against a value",
+   "category": "Score/Lives/Health",
+   "icon": "❓💚",
+   "parameters": [
+    {
+     "name": "operation",
+     "display_name": "Operation",
+     "param_type": "choice",
+     "default_value": "equal",
+     "default_label": "equal",
+     "choices": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "choice_labels": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "description": "Comparison operator",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "value",
+     "display_name": "Value",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Value to compare against",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "show_highscore",
+   "display_name": "Show High-Score Table",
+   "description": "Display the high-score table dialog",
+   "category": "Score/Lives/Health",
+   "icon": "🏆",
+   "parameters": [
+    {
+     "name": "background",
+     "display_name": "Background Color",
+     "param_type": "color",
+     "default_value": "#FFFFDD",
+     "default_label": "#FFFFDD",
+     "description": "Dialog background colour",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "new_color",
+     "display_name": "New Entry Color",
+     "param_type": "color",
+     "default_value": "#FF0000",
+     "default_label": "#FF0000",
+     "description": "Colour used for the new (qualifying) entry",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "other_color",
+     "display_name": "Other Entries Color",
+     "param_type": "color",
+     "default_value": "#000000",
+     "default_label": "#000000",
+     "description": "Colour used for the other entries",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "allow_new_entry",
+     "display_name": "Allow New Entry",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Prompt for name if the current score qualifies",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "if_object_exists",
+   "display_name": "If Object Exists",
+   "description": "Conditional: true if at least one instance of object exists",
+   "category": "Control",
+   "icon": "❓",
+   "parameters": [
+    {
+     "name": "object",
+     "display_name": "Object",
+     "param_type": "object",
+     "default_value": "",
+     "description": "Object type to check",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "not_flag",
+     "display_name": "Negate",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Negate the result (act when the object does NOT exist)",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "restart_game",
+   "display_name": "Restart Game",
+   "description": "Restart the game from the start room",
+   "category": "Game",
+   "icon": "🔁🎮",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "jump_to_start",
+   "display_name": "Jump to Start Position",
+   "description": "Move the instance back to its creation position",
+   "category": "Movement",
+   "icon": "↩️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "if_collision",
+   "display_name": "If Collision",
+   "description": "Conditional: true if the instance would collide at offset (x, y)",
+   "category": "Control",
+   "icon": "❓💥",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X Offset",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Horizontal offset to test",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y Offset",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Vertical offset to test",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "object",
+     "display_name": "Against",
+     "param_type": "string",
+     "default_value": "any",
+     "default_label": "any",
+     "choices": [
+      "any",
+      "solid"
+     ],
+     "choice_labels": [
+      "any",
+      "solid"
+     ],
+     "description": "'any', 'solid', or an object name",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "not_flag",
+     "display_name": "Negate",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Negate the result",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_direction_speed",
+   "display_name": "Set Direction & Speed",
+   "description": "Set the instance's direction (degrees) and speed magnitude",
+   "category": "Movement",
+   "icon": "🧭",
+   "parameters": [
+    {
+     "name": "direction",
+     "display_name": "Direction",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Direction in degrees (0=right, 90=up)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "speed",
+     "display_name": "Speed",
+     "param_type": "float",
+     "default_value": 4.0,
+     "description": "Speed in pixels per frame",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "create_moving_instance",
+   "display_name": "Create Moving Instance",
+   "description": "Create an instance and start it moving in a direction",
+   "category": "Instance",
+   "icon": "✨➡️",
+   "parameters": [
+    {
+     "name": "object",
+     "display_name": "Object",
+     "param_type": "object",
+     "default_value": "",
+     "description": "Object to create",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "speed",
+     "display_name": "Speed",
+     "param_type": "float",
+     "default_value": 0,
+     "description": "Initial speed magnitude",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "direction",
+     "display_name": "Direction",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Initial direction in degrees",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_score",
+   "display_name": "Draw Score",
+   "description": "Draw the current score on screen",
+   "category": "Score",
+   "icon": "🖍️🏆",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "caption",
+     "display_name": "Caption",
+     "param_type": "string",
+     "default_value": "Score: ",
+     "default_label": "Score: ",
+     "description": "Text shown before the score value",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Draw relative to this instance's position instead of absolute screen coordinates",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_text",
+   "display_name": "Draw Text",
+   "description": "Draw a text string at a position",
+   "category": "Game",
+   "icon": "🖍️",
+   "parameters": [
+    {
+     "name": "text",
+     "display_name": "Text",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Text to draw (supports expressions)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Draw relative to this instance's position instead of absolute screen coordinates",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "color",
+     "display_name": "Color",
+     "param_type": "color",
+     "default_value": "",
+     "description": "Text colour (e.g. #ffffff). Blank = the active Set Drawing Color, or black.",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_lives",
+   "display_name": "Draw Lives",
+   "description": "Draw the current life count as repeated sprite images",
+   "category": "Score",
+   "icon": "🖍️❤️",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "sprite",
+     "display_name": "Sprite",
+     "param_type": "sprite",
+     "default_value": "",
+     "description": "Sprite drawn once per remaining life",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": [
+      "image"
+     ]
+    },
+    {
+     "name": "scale",
+     "display_name": "Scale",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Uniform scale factor for the life icon (1.0 = native size)",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Draw relative to this instance's position instead of absolute screen coordinates",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_draw_font",
+   "display_name": "Set Draw Font",
+   "description": "Set the font and alignment for subsequent text drawing",
+   "category": "Drawing",
+   "icon": "🔤",
+   "parameters": [
+    {
+     "name": "font",
+     "display_name": "Font",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Font asset name (blank = default font)",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "halign",
+     "display_name": "Horizontal Align",
+     "param_type": "choice",
+     "default_value": "left",
+     "default_label": "left",
+     "choices": [
+      "left",
+      "center",
+      "right"
+     ],
+     "choice_labels": [
+      "left",
+      "center",
+      "right"
+     ],
+     "description": "Horizontal text alignment",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "valign",
+     "display_name": "Vertical Align",
+     "param_type": "choice",
+     "default_value": "top",
+     "default_label": "top",
+     "choices": [
+      "top",
+      "middle",
+      "bottom"
+     ],
+     "choice_labels": [
+      "top",
+      "middle",
+      "bottom"
+     ],
+     "description": "Vertical text alignment",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "test_alignment",
+   "display_name": "Test Grid Alignment",
+   "description": "Conditional: true if the instance is aligned to a grid",
+   "category": "Movement",
+   "icon": "❓▦",
+   "parameters": [
+    {
+     "name": "hsnap",
+     "display_name": "Horizontal Snap",
+     "param_type": "number",
+     "default_value": 32,
+     "description": "Horizontal grid spacing in pixels",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "vsnap",
+     "display_name": "Vertical Snap",
+     "param_type": "number",
+     "default_value": 32,
+     "description": "Vertical grid spacing in pixels",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_draw_color",
+   "display_name": "Set Draw Color",
+   "description": "Set the colour used by subsequent draw_* actions",
+   "category": "Drawing",
+   "icon": "🎨",
+   "parameters": [
+    {
+     "name": "color",
+     "display_name": "Color",
+     "param_type": "color",
+     "default_value": "#000000",
+     "default_label": "#000000",
+     "description": "RGB hex colour",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "fill_color",
+   "display_name": "Fill Screen Color",
+   "description": "Fill the entire viewport with a solid colour",
+   "category": "Drawing",
+   "icon": "🪣",
+   "parameters": [
+    {
+     "name": "color",
+     "display_name": "Color",
+     "param_type": "color",
+     "default_value": "#000000",
+     "default_label": "#000000",
+     "description": "RGB hex colour",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "jump_to_random",
+   "display_name": "Jump to Random Position",
+   "description": "Teleport to a random position (optionally grid-snapped)",
+   "category": "Movement",
+   "icon": "🎲↪️",
+   "parameters": [
+    {
+     "name": "snap_h",
+     "display_name": "Horizontal Snap",
+     "param_type": "number",
+     "default_value": 1,
+     "description": "Horizontal grid snap (1 = no snap)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "snap_v",
+     "display_name": "Vertical Snap",
+     "param_type": "number",
+     "default_value": 1,
+     "description": "Vertical grid snap (1 = no snap)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_scaled_text",
+   "display_name": "Draw Scaled Text",
+   "description": "Draw text at an arbitrary scale",
+   "category": "Drawing",
+   "icon": "🖍️",
+   "parameters": [
+    {
+     "name": "text",
+     "display_name": "Text",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Text to draw",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "xscale",
+     "display_name": "X Scale",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Horizontal scale factor",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "yscale",
+     "display_name": "Y Scale",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Vertical scale factor",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_rectangle",
+   "display_name": "Draw Rectangle",
+   "description": "Draw a filled or outlined rectangle",
+   "category": "Game",
+   "icon": "🟥",
+   "parameters": [
+    {
+     "name": "x1",
+     "display_name": "X1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Left X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y1",
+     "display_name": "Y1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Top Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x2",
+     "display_name": "X2",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Right X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y2",
+     "display_name": "Y2",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Bottom Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "filled",
+     "display_name": "Filled",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Filled, or outline only",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_circle",
+   "display_name": "Draw Circle",
+   "description": "Draw a filled or outlined circle",
+   "category": "Game",
+   "icon": "⭕",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Centre X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Centre Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "radius",
+     "display_name": "Radius",
+     "param_type": "number",
+     "default_value": 50,
+     "description": "Circle radius",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "filled",
+     "display_name": "Filled",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Filled, or outline only",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_line",
+   "display_name": "Draw Line",
+   "description": "Draw a line between two points",
+   "category": "Drawing",
+   "icon": "📏",
+   "parameters": [
+    {
+     "name": "x1",
+     "display_name": "X1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Start X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y1",
+     "display_name": "Y1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Start Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x2",
+     "display_name": "X2",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "End X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y2",
+     "display_name": "Y2",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "End Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_ellipse",
+   "display_name": "Draw Ellipse",
+   "description": "Draw a filled or outlined ellipse within a bounding box",
+   "category": "Drawing",
+   "icon": "🥚",
+   "parameters": [
+    {
+     "name": "x1",
+     "display_name": "X1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Left X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y1",
+     "display_name": "Y1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Top Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x2",
+     "display_name": "X2",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Right X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y2",
+     "display_name": "Y2",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Bottom Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "filled",
+     "display_name": "Filled",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Filled, or outline only",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_arrow",
+   "display_name": "Draw Arrow",
+   "description": "Draw an arrow from one point to another",
+   "category": "Drawing",
+   "icon": "➡️",
+   "parameters": [
+    {
+     "name": "x1",
+     "display_name": "X1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Start X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y1",
+     "display_name": "Y1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Start Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x2",
+     "display_name": "X2",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Tip X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y2",
+     "display_name": "Y2",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Tip Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "tip_size",
+     "display_name": "Tip Size",
+     "param_type": "number",
+     "default_value": 10,
+     "description": "Arrowhead size in pixels",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_sprite",
+   "display_name": "Draw Sprite",
+   "description": "Draw a sprite frame at a position",
+   "category": "Drawing",
+   "icon": "🖼️",
+   "parameters": [
+    {
+     "name": "sprite",
+     "display_name": "Sprite",
+     "param_type": "sprite",
+     "default_value": "",
+     "description": "Sprite to draw",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "subimage",
+     "display_name": "Frame",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Frame index to draw",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_background",
+   "display_name": "Draw Background",
+   "description": "Draw a background image, optionally tiled across the screen",
+   "category": "Drawing",
+   "icon": "🌄",
+   "parameters": [
+    {
+     "name": "background",
+     "display_name": "Background",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Background asset name",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "tiled",
+     "display_name": "Tiled",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Tile across the screen",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_variable",
+   "display_name": "Draw Variable",
+   "description": "Draw the value of a variable on screen",
+   "category": "Drawing",
+   "icon": "🔢",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "X position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Y position",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "variable",
+     "display_name": "Variable",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Variable name (self.var, global.var, or bare name)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "draw_health_bar",
+   "display_name": "Draw Health Bar",
+   "description": "Draw the current health as a two-colour bar",
+   "category": "Score",
+   "icon": "🩺",
+   "parameters": [
+    {
+     "name": "x1",
+     "display_name": "X1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Left X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y1",
+     "display_name": "Y1",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Top Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "x2",
+     "display_name": "X2",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Right X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y2",
+     "display_name": "Y2",
+     "param_type": "number",
+     "default_value": 20,
+     "description": "Bottom Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "back_color",
+     "display_name": "Back Color",
+     "param_type": "color",
+     "default_value": "#FF0000",
+     "default_label": "#FF0000",
+     "description": "Background (empty) colour",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "bar_color",
+     "display_name": "Bar Color",
+     "param_type": "color",
+     "default_value": "#00FF00",
+     "default_label": "#00FF00",
+     "description": "Filled (health) colour",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_alpha",
+   "display_name": "Set Alpha",
+   "description": "Set the drawing transparency for subsequent draws",
+   "category": "Game",
+   "icon": "🌫️",
+   "parameters": [
+    {
+     "name": "alpha",
+     "display_name": "Alpha",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Opacity 0.0 (clear) to 1.0 (opaque)",
+     "required": true,
+     "min_value": 0,
+     "max_value": 1,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_color",
+   "display_name": "Set Color",
+   "description": "Set the draw colour and alpha for subsequent draws",
+   "category": "Drawing",
+   "icon": "🎨",
+   "parameters": [
+    {
+     "name": "color",
+     "display_name": "Color",
+     "param_type": "color",
+     "default_value": "#FFFFFF",
+     "default_label": "#FFFFFF",
+     "description": "RGB hex colour",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "alpha",
+     "display_name": "Alpha",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Opacity 0.0–1.0",
+     "required": false,
+     "min_value": 0,
+     "max_value": 1,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_image_index",
+   "display_name": "Set Image Index",
+   "description": "Set the current animation frame of the instance's sprite",
+   "category": "Instance",
+   "icon": "🖼️",
+   "parameters": [
+    {
+     "name": "frame",
+     "display_name": "Frame",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Frame index",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_image_speed",
+   "display_name": "Set Image Speed",
+   "description": "Set the animation playback speed of the instance's sprite",
+   "category": "Instance",
+   "icon": "⏩",
+   "parameters": [
+    {
+     "name": "speed",
+     "display_name": "Speed",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Frames advanced per step (0 = paused)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "start_animation",
+   "display_name": "Start Animation",
+   "description": "Resume the instance's sprite animation (image_speed = 1)",
+   "category": "Instance",
+   "icon": "▶️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "stop_animation",
+   "display_name": "Stop Animation",
+   "description": "Pause the instance's sprite animation (image_speed = 0)",
+   "category": "Instance",
+   "icon": "⏸️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "test_score",
+   "display_name": "Test Score",
+   "description": "Conditional: compare the score against a value",
+   "category": "Score/Lives/Health",
+   "icon": "❓🏆",
+   "parameters": [
+    {
+     "name": "value",
+     "display_name": "Value",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Value to compare against",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "operation",
+     "display_name": "Comparison",
+     "param_type": "choice",
+     "default_value": "equal",
+     "default_label": "equal",
+     "choices": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "choice_labels": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "description": "Comparison operator",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "test_lives",
+   "display_name": "Test Lives",
+   "description": "Conditional: compare the life count against a value",
+   "category": "Score/Lives/Health",
+   "icon": "❓❤️",
+   "parameters": [
+    {
+     "name": "value",
+     "display_name": "Value",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Value to compare against",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "operation",
+     "display_name": "Comparison",
+     "param_type": "choice",
+     "default_value": "equal",
+     "default_label": "equal",
+     "choices": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "choice_labels": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "description": "Comparison operator",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "test_chance",
+   "display_name": "Test Chance",
+   "description": "Conditional: true with probability 1 in 'sides'",
+   "category": "Control",
+   "icon": "🎲❓",
+   "parameters": [
+    {
+     "name": "sides",
+     "display_name": "Sides",
+     "param_type": "number",
+     "default_value": 6,
+     "description": "A 1-in-N chance of being true",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "test_question",
+   "display_name": "Test Question",
+   "description": "Conditional: show a yes/no dialog; true if the user answers yes",
+   "category": "Control",
+   "icon": "❓💬",
+   "parameters": [
+    {
+     "name": "question",
+     "display_name": "Question",
+     "param_type": "string",
+     "default_value": "Continue?",
+     "default_label": "Continue?",
+     "description": "Question shown to the player",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "test_instance_count",
+   "display_name": "Test Instance Count",
+   "description": "Conditional: compare the number of instances of an object",
+   "category": "Instance",
+   "icon": "❓🔢",
+   "parameters": [
+    {
+     "name": "object",
+     "display_name": "Object",
+     "param_type": "object",
+     "default_value": "",
+     "description": "Object to count",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "number",
+     "display_name": "Number",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Value to compare against",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "operation",
+     "display_name": "Comparison",
+     "param_type": "choice",
+     "default_value": "equal",
+     "default_label": "equal",
+     "choices": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "choice_labels": [
+      "equal",
+      "less",
+      "greater",
+      "less_equal",
+      "greater_equal",
+      "not_equal"
+     ],
+     "description": "Comparison operator",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "check_sound",
+   "display_name": "Check Sound Playing",
+   "description": "Conditional: true if the given sound is currently playing",
+   "category": "Audio",
+   "icon": "❓🔊",
+   "parameters": [
+    {
+     "name": "sound",
+     "display_name": "Sound",
+     "param_type": "sound",
+     "default_value": "",
+     "description": "Sound to check",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "not_flag",
+     "display_name": "Negate",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Invert the result",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "check_room",
+   "display_name": "Check Room",
+   "description": "Conditional: true if the current room matches",
+   "category": "Room",
+   "icon": "❓🚪",
+   "parameters": [
+    {
+     "name": "room",
+     "display_name": "Room",
+     "param_type": "room",
+     "default_value": "",
+     "description": "Room to compare against",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "not_flag",
+     "display_name": "Negate",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Invert the result",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "stop_sound",
+   "display_name": "Stop Sound",
+   "description": "Stop a playing sound",
+   "category": "Audio",
+   "icon": "🔇",
+   "parameters": [
+    {
+     "name": "sound",
+     "display_name": "Sound",
+     "param_type": "sound",
+     "default_value": "",
+     "description": "Sound to stop",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "move_towards_point",
+   "display_name": "Move Towards Point",
+   "description": "Move towards a point at a given speed",
+   "category": "Movement",
+   "icon": "🎯",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Target X",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Target Y",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "speed",
+     "display_name": "Speed",
+     "param_type": "float",
+     "default_value": 4.0,
+     "description": "Movement speed",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "open_webpage",
+   "display_name": "Open Webpage",
+   "description": "Open a URL in the default browser",
+   "category": "Game",
+   "icon": "🌐",
+   "parameters": [
+    {
+     "name": "url",
+     "display_name": "URL",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Web address to open",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "show_video",
+   "display_name": "Show Video",
+   "description": "Play a video file in your system's default video player -- opens as a separate window, not rendered inside the game itself",
+   "category": "Game",
+   "icon": "🎬",
+   "parameters": [
+    {
+     "name": "filename",
+     "display_name": "Video File",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Path to the video file",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "fullscreen",
+     "display_name": "Fullscreen",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Request fullscreen playback (support depends on your system's player)",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "show_info",
+   "display_name": "Show Game Info",
+   "description": "Display the game information screen",
+   "category": "Game",
+   "icon": "ℹ️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "splash_show_text",
+   "display_name": "Splash: Show Text",
+   "description": "Show a message and pause the game until the player dismisses it",
+   "category": "Game",
+   "icon": "💬",
+   "parameters": [
+    {
+     "name": "text",
+     "display_name": "Text",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Message to display",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "splash_show_image",
+   "display_name": "Splash: Show Image",
+   "description": "Show a sprite full-screen and pause the game until the player dismisses it",
+   "category": "Game",
+   "icon": "🖼️",
+   "parameters": [
+    {
+     "name": "image",
+     "display_name": "Sprite",
+     "param_type": "sprite",
+     "default_value": "",
+     "description": "Sprite to display full-screen",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "save_game",
+   "display_name": "Save Game",
+   "description": "Save the current room, score/lives/health, global variables, and instance states to a file",
+   "category": "Game",
+   "icon": "💾",
+   "parameters": [
+    {
+     "name": "filename",
+     "display_name": "Filename",
+     "param_type": "string",
+     "default_value": "savegame.sav",
+     "default_label": "savegame.sav",
+     "description": "Save file name (written to the project's saves/ folder)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "load_game",
+   "display_name": "Load Game",
+   "description": "Restore room, score/lives/health, global variables, and instance states from a save file",
+   "category": "Game",
+   "icon": "📂",
+   "parameters": [
+    {
+     "name": "filename",
+     "display_name": "Filename",
+     "param_type": "string",
+     "default_value": "savegame.sav",
+     "default_label": "savegame.sav",
+     "description": "Save file name to load (from the project's saves/ folder)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_room_caption",
+   "display_name": "Set Room Caption",
+   "description": "Set the game window's title caption",
+   "category": "Room",
+   "icon": "🏷️",
+   "parameters": [
+    {
+     "name": "caption",
+     "display_name": "Caption",
+     "param_type": "string",
+     "default_value": "",
+     "description": "Window title text",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "clear_highscore",
+   "display_name": "Clear High-Score Table",
+   "description": "Clear all high-score entries",
+   "category": "Score/Lives/Health",
+   "icon": "🗑️🏆",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "create_particle_system",
+   "display_name": "Create Particle System",
+   "description": "Create a particle system attached to this instance (replaces any existing one)",
+   "category": "Particles",
+   "icon": "✨",
+   "parameters": [
+    {
+     "name": "depth",
+     "display_name": "Depth",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Drawing depth for the particle system (not yet used for cross-instance sort order)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "destroy_particle_system",
+   "display_name": "Destroy Particle System",
+   "description": "Remove this instance's particle system, clearing all particles and emitters",
+   "category": "Particles",
+   "icon": "💥",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "clear_particles",
+   "display_name": "Clear Particles",
+   "description": "Remove all active particles but keep particle types and emitters",
+   "category": "Particles",
+   "icon": "🧹",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "create_particle_type",
+   "display_name": "Create Particle Type",
+   "description": "Define a new particle appearance/behavior (returned type id is stored for the next particle_type-using action)",
+   "category": "Particles",
+   "icon": "⚙️",
+   "parameters": [
+    {
+     "name": "sprite",
+     "display_name": "Sprite",
+     "param_type": "sprite",
+     "default_value": "",
+     "description": "Sprite to draw each particle as; leave empty for a plain colored circle",
+     "required": false,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "size_min",
+     "display_name": "Size Min",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Minimum particle size (scale factor)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "size_max",
+     "display_name": "Size Max",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Maximum particle size (scale factor)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "size_increase",
+     "display_name": "Size Change/Step",
+     "param_type": "float",
+     "default_value": 0.0,
+     "description": "Size change per step (negative shrinks, floored at 0)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "color",
+     "display_name": "Color",
+     "param_type": "color",
+     "default_value": "#FFFFFF",
+     "default_label": "#FFFFFF",
+     "description": "Particle color (used when no sprite is set)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "alpha",
+     "display_name": "Alpha",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Transparency (0=invisible, 1=opaque)",
+     "required": true,
+     "min_value": 0,
+     "max_value": 1,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "speed_min",
+     "display_name": "Speed Min",
+     "param_type": "float",
+     "default_value": 0.0,
+     "description": "Minimum movement speed",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "speed_max",
+     "display_name": "Speed Max",
+     "param_type": "float",
+     "default_value": 0.0,
+     "description": "Maximum movement speed",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "direction_min",
+     "display_name": "Direction Min",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Minimum direction angle (0=right, 90=up)",
+     "required": true,
+     "min_value": 0,
+     "max_value": 360,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "direction_max",
+     "display_name": "Direction Max",
+     "param_type": "number",
+     "default_value": 360,
+     "description": "Maximum direction angle",
+     "required": true,
+     "min_value": 0,
+     "max_value": 360,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "life_min",
+     "display_name": "Life Min (steps)",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Minimum lifetime in steps",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "life_max",
+     "display_name": "Life Max (steps)",
+     "param_type": "number",
+     "default_value": 100,
+     "description": "Maximum lifetime in steps",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "create_emitter",
+   "display_name": "Create Emitter",
+   "description": "Create a particle emitter area (returned id is stored for the next emitter-using action)",
+   "category": "Particles",
+   "icon": "🌀",
+   "parameters": [
+    {
+     "name": "x",
+     "display_name": "X",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Emitter center X (room coordinates)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "y",
+     "display_name": "Y",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Emitter center Y (room coordinates)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "width",
+     "display_name": "Width",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Emitter area width",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "height",
+     "display_name": "Height",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Emitter area height",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "shape",
+     "display_name": "Shape",
+     "param_type": "choice",
+     "default_value": "rectangle",
+     "default_label": "rectangle",
+     "choices": [
+      "rectangle",
+      "ellipse",
+      "diamond",
+      "line"
+     ],
+     "choice_labels": [
+      "rectangle",
+      "ellipse",
+      "diamond",
+      "line"
+     ],
+     "description": "Shape of the emitter area particles spawn within",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "destroy_emitter",
+   "display_name": "Destroy Emitter",
+   "description": "Destroy the most recently created emitter",
+   "category": "Particles",
+   "icon": "💥",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "burst_particles",
+   "display_name": "Burst Particles",
+   "description": "Emit a one-time burst of particles from the most recently created emitter",
+   "category": "Particles",
+   "icon": "💥",
+   "parameters": [
+    {
+     "name": "particle_type",
+     "display_name": "Particle Type",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Particle type id (from Create Particle Type)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "number",
+     "display_name": "Number",
+     "param_type": "number",
+     "default_value": 10,
+     "description": "Number of particles to emit",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "stream_particles",
+   "display_name": "Stream Particles",
+   "description": "Continuously emit particles every step from the most recently created emitter (0 to stop)",
+   "category": "Particles",
+   "icon": "🌊",
+   "parameters": [
+    {
+     "name": "particle_type",
+     "display_name": "Particle Type",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Particle type id (from Create Particle Type)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "number",
+     "display_name": "Number/Step",
+     "param_type": "number",
+     "default_value": 1,
+     "description": "Particles to emit per step (0 stops streaming)",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_timeline",
+   "display_name": "Set Timeline",
+   "description": "Set this instance's timeline label and reset its position to 0 (bookkeeping only — see category note)",
+   "category": "Timing",
+   "icon": "⏱️",
+   "parameters": [
+    {
+     "name": "timeline",
+     "display_name": "Timeline",
+     "param_type": "string",
+     "default_value": "",
+     "description": "A label for your own reference; not a resource lookup",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_timeline_position",
+   "display_name": "Set Timeline Position",
+   "description": "Set (or offset) this instance's timeline position",
+   "category": "Timing",
+   "icon": "⏱️",
+   "parameters": [
+    {
+     "name": "position",
+     "display_name": "Position",
+     "param_type": "number",
+     "default_value": 0,
+     "description": "Position in steps",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "relative",
+     "display_name": "Relative",
+     "param_type": "boolean",
+     "default_value": false,
+     "description": "Add to the current position instead of setting it absolutely",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_timeline_speed",
+   "display_name": "Set Timeline Speed",
+   "description": "Set the timeline playback speed multiplier",
+   "category": "Timing",
+   "icon": "⏱️",
+   "parameters": [
+    {
+     "name": "speed",
+     "display_name": "Speed",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "1.0=normal, 0.5=half speed, 2.0=double speed",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "start_timeline",
+   "display_name": "Start Timeline",
+   "description": "Begin or resume timeline playback from the current position",
+   "category": "Timing",
+   "icon": "▶️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "pause_timeline",
+   "display_name": "Pause Timeline",
+   "description": "Pause timeline playback at the current position",
+   "category": "Timing",
+   "icon": "⏸️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "stop_timeline",
+   "display_name": "Stop Timeline",
+   "description": "Stop timeline playback and reset the position to 0",
+   "category": "Timing",
+   "icon": "⏹️",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "play_sound",
+   "display_name": "Play Sound",
+   "description": "Play a sound effect once",
+   "category": "Audio",
+   "icon": "🔊",
+   "parameters": [
+    {
+     "name": "sound",
+     "display_name": "Sound",
+     "param_type": "sound",
+     "default_value": "",
+     "description": "Sound to play",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "volume",
+     "display_name": "Volume",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Volume (0.0 to 1.0)",
+     "required": true,
+     "min_value": 0,
+     "max_value": 1,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "play_music",
+   "display_name": "Play Music",
+   "description": "Play background music (looping)",
+   "category": "Audio",
+   "icon": "🎵",
+   "parameters": [
+    {
+     "name": "music",
+     "display_name": "Music",
+     "param_type": "sound",
+     "default_value": "",
+     "description": "Music file to play",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "loop",
+     "display_name": "Loop",
+     "param_type": "boolean",
+     "default_value": true,
+     "description": "Loop the music",
+     "required": true,
+     "min_value": null,
+     "max_value": null,
+     "multi_select": false,
+     "aliases": []
+    },
+    {
+     "name": "volume",
+     "display_name": "Volume",
+     "param_type": "float",
+     "default_value": 0.7,
+     "description": "Volume (0.0 to 1.0)",
+     "required": true,
+     "min_value": 0,
+     "max_value": 1,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  },
+  {
+   "name": "stop_music",
+   "display_name": "Stop Music",
+   "description": "Stop background music",
+   "category": "Audio",
+   "icon": "🔇",
+   "parameters": [],
+   "supports_applies_to": false
+  },
+  {
+   "name": "set_volume",
+   "display_name": "Set Volume",
+   "description": "Set global sound/music volume",
+   "category": "Audio",
+   "icon": "🔉",
+   "parameters": [
+    {
+     "name": "volume",
+     "display_name": "Volume",
+     "param_type": "float",
+     "default_value": 1.0,
+     "description": "Volume (0.0 to 1.0)",
+     "required": true,
+     "min_value": 0,
+     "max_value": 1,
+     "multi_select": false,
+     "aliases": []
+    }
+   ],
+   "supports_applies_to": false
+  }
+ ],
+ "categories": [
+  "Movement",
+  "Grid",
+  "Control",
+  "Game",
+  "Room",
+  "Views",
+  "Timing",
+  "Score",
+  "Instance",
+  "Score/Lives/Health",
+  "Drawing",
+  "Audio",
+  "Particles"
+ ]
+}

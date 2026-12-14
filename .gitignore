@@ -111,3 +111,6 @@ debug_tests/
 
 # LibreOffice/Writer lock files (appear while a handout .odt is open)
 .~lock.*#
+
+# Sample zips built for local web-editor development (tools/gen_web_data.py --zips web/data/samples)
+web/data/samples/
