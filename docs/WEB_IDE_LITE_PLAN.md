@@ -174,11 +174,19 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   Notes for later units: a draft is re-validated on restore (the guard cannot be bypassed through it);
   Python's `int()` accepts digits of any script, so the guard does too (`"٢.٠"` is 2.0, too new);
   the zip reader drops `.trash/`, `__MACOSX/` and `.DS_Store` like the desktop's own zip export.
-- [ ] **W4a** Port the exporter's project assembly to JS (the part of W0 that already worked): side-file
+- [x] **W4a** Port the exporter's project assembly to JS (the part of W0 that already worked): side-file
   merge kernels, bbox scan, translations, data-URL encoding, **plus** what the spike skipped
   (extension export data, window-size rule, touch controls, room-end notices, Pyodide wiring). Acceptance:
   deep-equal against `HTML5Exporter`'s own output for every bundled beginner/junior sample, as a
   Python-driven test (the spike's `oracle.py` approach).
+  Done: `web/src/bundle.js` (`buildBundle`, `buildPage`) + `image_probe.js` (collision boxes via canvas).
+  `tests/test_web_bundle.py` runs it in Chromium against `HTML5Exporter`: for the 10 supported samples plus a
+  synthetic project (translations in en/fr/de, bare-string entries, a views room, a missing file, a `.mid`
+  sound, a name with quotes) the game data is equal, the art and sound data URLs identical and the **whole
+  page byte for byte identical** (only the gzip blobs are masked). `tools/gen_web_data.py` now also writes
+  `web/data/runtime/` (engine.js with the extension marker emptied, template, pako, room-end notices in 12
+  languages) -- the engine is the export's own, copied verbatim. Not ported: extension data (D7), and
+  collision boxes of formats a browser cannot decode (.tga) -- those keep the box in the project.
 - [x] **W2** (done 2026-12-14) Generated data: `tools/gen_web_data.py` → `web/data/actions.json`,
   `editions.json`, `samples.json`; freshness test in `tests/test_web_generated_data.py`
   (`python tools/gen_web_data.py --check`). `actions.json` is the input of

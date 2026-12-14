@@ -1,0 +1,122 @@
+{
+ "en": {
+  "next": [
+   "Next Room: \"%ROOM%\" is the last room, so nothing happens",
+   "Check first with \"If Next Room Exists\"."
+  ],
+  "previous": [
+   "Previous Room: \"%ROOM%\" is the first room, so nothing happens",
+   "Check first with \"If Previous Room Exists\"."
+  ]
+ },
+ "fr": {
+  "next": [
+   "Salle suivante : « %ROOM% » est la dernière salle, donc rien ne se passe",
+   "Vérifie d'abord avec « Si salle suivante existe »."
+  ],
+  "previous": [
+   "Salle précédente : « %ROOM% » est la première salle, donc rien ne se passe",
+   "Vérifie d'abord avec « Si salle précédente existe »."
+  ]
+ },
+ "de": {
+  "next": [
+   "Nächster Raum: „%ROOM%“ ist der letzte Raum, also passiert nichts",
+   "Prüfe zuerst mit „Wenn nächster Raum existiert“."
+  ],
+  "previous": [
+   "Vorheriger Raum: „%ROOM%“ ist der erste Raum, also passiert nichts",
+   "Prüfe zuerst mit „Wenn vorheriger Raum existiert“."
+  ]
+ },
+ "es": {
+  "next": [
+   "Sala siguiente: «%ROOM%» es la última sala, así que no pasa nada",
+   "Compruébalo antes con «Si existe sala siguiente»."
+  ],
+  "previous": [
+   "Sala anterior: «%ROOM%» es la primera sala, así que no pasa nada",
+   "Compruébalo antes con «Si existe sala anterior»."
+  ]
+ },
+ "it": {
+  "next": [
+   "Stanza successiva: «%ROOM%» è l'ultima stanza, quindi non succede nulla",
+   "Controlla prima con «Se esiste stanza successiva»."
+  ],
+  "previous": [
+   "Stanza precedente: «%ROOM%» è la prima stanza, quindi non succede nulla",
+   "Controlla prima con «Se esiste stanza precedente»."
+  ]
+ },
+ "ja": {
+  "next": [
+   "次のルームへ: 「%ROOM%」は最後のルームなので、何も起こりません",
+   "先に「次のルームがあるなら」で確認しましょう。"
+  ],
+  "previous": [
+   "前のルームへ: 「%ROOM%」は最初のルームなので、何も起こりません",
+   "先に「前のルームがあるなら」で確認しましょう。"
+  ]
+ },
+ "pl": {
+  "next": [
+   "Następna sala: „%ROOM%” to ostatnia sala, więc nic się nie dzieje",
+   "Najpierw sprawdź za pomocą „Jeśli istnieje następna sala”."
+  ],
+  "previous": [
+   "Poprzednia sala: „%ROOM%” to pierwsza sala, więc nic się nie dzieje",
+   "Najpierw sprawdź za pomocą „Jeśli istnieje poprzednia sala”."
+  ]
+ },
+ "pt": {
+  "next": [
+   "Sala seguinte: «%ROOM%» é a última sala, por isso nada acontece",
+   "Verifica primeiro com «Se existe sala seguinte»."
+  ],
+  "previous": [
+   "Sala anterior: «%ROOM%» é a primeira sala, por isso nada acontece",
+   "Verifica primeiro com «Se existe sala anterior»."
+  ]
+ },
+ "ru": {
+  "next": [
+   "Следующая комната: «%ROOM%» — последняя комната, поэтому ничего не происходит",
+   "Сначала проверь с помощью «Если следующая комната существует»."
+  ],
+  "previous": [
+   "Предыдущая комната: «%ROOM%» — первая комната, поэтому ничего не происходит",
+   "Сначала проверь с помощью «Если предыдущая комната существует»."
+  ]
+ },
+ "sl": {
+  "next": [
+   "Naslednja soba: »%ROOM%« je zadnja soba, zato se nič ne zgodi",
+   "Najprej preveri z »Če obstaja naslednja soba«."
+  ],
+  "previous": [
+   "Prejšnja soba: »%ROOM%« je prva soba, zato se nič ne zgodi",
+   "Najprej preveri z »Če obstaja prejšnja soba«."
+  ]
+ },
+ "uk": {
+  "next": [
+   "Наступна кімната: «%ROOM%» — остання кімната, тому нічого не відбувається",
+   "Спочатку перевір за допомогою «Якщо існує наступна кімната»."
+  ],
+  "previous": [
+   "Попередня кімната: «%ROOM%» — перша кімната, тому нічого не відбувається",
+   "Спочатку перевір за допомогою «Якщо існує попередня кімната»."
+  ]
+ },
+ "zh": {
+  "next": [
+   "下一个房间：“%ROOM%”是最后一个房间，所以什么也不会发生",
+   "请先用“如果有下一个房间”检查。"
+  ],
+  "previous": [
+   "上一个房间：“%ROOM%”是第一个房间，所以什么也不会发生",
+   "请先用“如果有上一个房间”检查。"
+  ]
+ }
+}

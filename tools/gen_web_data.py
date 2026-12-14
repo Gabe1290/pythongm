@@ -236,6 +236,28 @@ def generate():
     }
 
 
+RUNTIME_DIR = OUT_DIR / "runtime"
+# Every language of the desktop IDE: the room-end notice is baked in whichever one a game is played in.
+NOTICE_LANGUAGES = ("en", "fr", "de", "es", "it", "ja", "pl", "pt", "ru", "sl", "uk", "zh")
+
+
+def generate_runtime():
+    """The pieces Play assembles a game page from (W4): the HTML5 export's own engine, template and pako,
+    copied verbatim, so a game played in the editor runs the very same engine as an exported one.
+    Extensions contribute nothing (the extension marker is emptied), like the actions (decision D7)."""
+    tpl = ROOT / "export" / "HTML5" / "templates"
+    engine = (tpl / "engine.js").read_text(encoding="utf-8")
+    marker = "// __PYGM_EXTENSION_JS__"
+    assert marker in engine
+    from runtime.room_notice import room_end_notices_for_export
+    return {
+        "engine.js": engine.replace(marker, ""),
+        "template.html": (tpl / "game_template.html").read_text(encoding="utf-8"),
+        "pako.min.js": (ROOT / "resources" / "vendor" / "pako.min.js").read_text(encoding="utf-8"),
+        "notices.json": render({lang: room_end_notices_for_export(lang) for lang in NOTICE_LANGUAGES}),
+    }
+
+
 def render(data):
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 
@@ -266,6 +288,11 @@ def main(argv=None):
                  if not (OUT_DIR / n).exists() or json.loads((OUT_DIR / n).read_text(encoding="utf-8")) != d]
         for n in stale:
             print(f"STALE: web/data/{n} -- run: python tools/gen_web_data.py")
+        for n, text in generate_runtime().items():
+            f = RUNTIME_DIR / n
+            if not f.exists() or f.read_bytes() != text.encode("utf-8"):
+                stale.append(n)
+                print(f"STALE: web/data/runtime/{n} -- run: python tools/gen_web_data.py")
         return 1 if stale else 0
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -273,6 +300,11 @@ def main(argv=None):
         with open(OUT_DIR / name, "w", encoding="utf-8", newline="\n") as f:
             f.write(render(data))
         print(f"wrote web/data/{name}")
+    RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
+    for name, text in generate_runtime().items():
+        with open(RUNTIME_DIR / name, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        print(f"wrote web/data/runtime/{name}")
     if args.zips:
         dest = Path(args.zips)
         dest.mkdir(parents=True, exist_ok=True)

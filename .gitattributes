@@ -20,3 +20,4 @@ extensions/microbit/export/firmware/*.hex binary
 # (scripts/sync_wiki.sh was stored CRLF and failed with "set: pipefail: invalid option").
 *.sh text eol=lf
 web/data/*.json text eol=lf
+web/data/runtime/* text eol=lf
