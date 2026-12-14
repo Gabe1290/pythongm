@@ -431,8 +431,8 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 - `POLISH_I18N_PLAN.md` — P2.4, an offscreen screenshot of the Polish Blockly
   toolbox.
 - `RELEASE_QA_CHECKLIST.md` — the standing manual pass (55 unticked).
-- `WEB_IDE_LITE_PLAN.md` — a browser-only editor; proposal (2026-12-14), awaiting
-  the owner's answers to O1–O6 before spike W0.
+- `WEB_IDE_LITE_PLAN.md` — a browser-only editor for juniors/beginners; scope settled
+  2026-12-14 (O1–O6 answered), next is spike W0.
 
 ## What was deleted, and why it's safe
 

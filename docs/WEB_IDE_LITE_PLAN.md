@@ -1,7 +1,7 @@
 # PyGameMaker Web (Lite) — a browser-only editor — plan
 
-Written 2026-12-14. **Status: PROPOSAL.** Nothing is built and no decision has been taken; the
-open questions (O1–O6) need the owner's answer before unit W1. Work it unit by unit, one commit
+Written 2026-12-14. **Status: PROPOSAL, scope settled 2026-12-14** (owner answered O1–O6, see
+"Decisions taken"). Nothing is built yet; the next step is spike W0. Work it unit by unit, one commit
 each; the checkboxes are the resume state.
 
 ## Goal
@@ -40,6 +40,17 @@ The HTML5 engine is not the desktop engine. Pressing Play in a browser editor wo
 **Consequence:** "Play" in the web editor must be labelled as the web engine, and the tutorials'
 reference projects (`tools/tutorial_reference_projects.py`) become the parity yardstick (D2).
 
+## Decisions taken (owner, 2026-12-14)
+
+| | Decision |
+|---|---|
+| O1 Audience | **Juniors and beginners only.** The full IDE is not a goal. |
+| O2 Location | A **`web/` folder in this repo**, released with the IDE. |
+| O3 Tests | **A Node test tier is allowed in CI** (new dependency accepted). |
+| O4 Hosting | Teachers will reach it from **Google Sites**. Google Sites cannot host a JS app itself, only embed an external page, so the app lives on a static host (GitHub Pages is the default candidate) and the site embeds it by link or iframe. **Requirement: the editor must work inside an iframe** (file open/save, storage and audio may be restricted there) and survive a school Workspace's embedding rules. Tested in W0. |
+| O5 Dependencies | **Recommended, owner has not objected:** *vendor Blockly* (the editor cannot work without it; the desktop IDE already ships a copy in `editors/object_editor/blockly/lib`), *load Pyodide from a CDN* (needed only by `execute_code`, which beginners rarely use; the HTML5 export already does this). Revisit if a school filter blocks the CDN. |
+| O6 Assets | **Import-only is acceptable for release 1** (no sprite drawing, no sound editing). |
+
 ## Design decisions
 
 - **D1 — A new front end, not a port.** Reuse: `engine.js` (play), Blockly (events), the project
@@ -53,7 +64,9 @@ reference projects (`tools/tutorial_reference_projects.py`) become the parity ya
   CI test that the file is fresh. The browser never re-implements schemas by hand.
 - **D4 — Storage.** Working copy in IndexedDB (autosave); *Open/Save* via the File System Access
   API where present (Chromium), otherwise upload/download of a `.zip` (use a small vendored zip
-  library). Round-trip with the desktop IDE is the compatibility test.
+  library). **Inside a Google Sites iframe the File System Access API is usually blocked and
+  storage may be partitioned**, so the zip upload/download path is the *primary* path, not the
+  fallback, and a "your work lives in this browser" warning is shown. Round-trip with the desktop IDE is the compatibility test.
 - **D5 — Edition-aware from day one.** Ship `junior` and `beginner` as the two tiers; the edition
   tables are exported to JSON (like D3) rather than copied.
 - **D6 — Translations.** Export the needed catalogs to JSON with a script (the `.ts` files stay
@@ -68,12 +81,15 @@ reference projects (`tools/tutorial_reference_projects.py`) become the parity ya
 
 **Stage W-A — spike (decide go/no-go before anything else)**
 - [ ] **W0** Throwaway spike (not committed, notes in this doc): load `samples/maze_1` zip in a
-  static page, play it through `engine.js` in an iframe, host Blockly with the QWebChannel bridge
-  replaced by a plain JS object. Measure: does tutorial-1's game play and does a Blockly edit
-  reach the project JSON? Record load time on a low-end Chromebook-class machine.
+  static page, play it through `engine.js` in an iframe, host Blockly (vendored) with the
+  QWebChannel bridge replaced by a plain JS object. Measure: does tutorial-1's game play and does a
+  Blockly edit reach the project JSON? Record load time on a low-end Chromebook-class machine.
+  **Also host the page on a static host and embed it in a real Google Site**: do play, zip
+  download/upload, IndexedDB autosave and sound all work inside that iframe?
 
 **Stage W-B — core loop**
-- [ ] **W1** Skeleton: static `web/` folder, ES modules, project model in memory, open/save zip,
+- [ ] **W1** Skeleton: static `web/` folder, ES modules, Node test runner wired into
+  `.github/workflows/tests.yml` as its own job (O3), project model in memory, open/save zip,
   IndexedDB autosave, format-version guard ported (refuse a newer project, never overwrite).
 - [ ] **W2** Generated data: `tools/gen_web_data.py` → `web/data/actions.json`,
   `editions.json`, `samples.json`; freshness test in `tests/`.
@@ -117,24 +133,18 @@ offline bundle, TODO.md).
 |---|---|
 | Two editors drift (new action/param added to desktop, forgotten on web). | D3 generated data + freshness test; no hand-copied schemas. |
 | Web "Play" differs from desktop "Test Game". | D2 + labelled engine; reference-project parity tests (W12); known differences listed above. |
-| No JS test runner in CI (no Node). | Browser tests behind Playwright, skipped where absent — the pattern the micro:bit HTML5 tests already use (`test_microbit_html5_*.py`); put pure logic in modules testable by loading the **same project fixtures** from Python-side round-trip checks. Decide in O3. |
+| No JS test runner in CI today. | **O3 settled: add a Node tier** for the web editor's pure logic (project model, zip, Blockly↔event round trip, name validation). Keep the Python-side checks that load the *same project fixtures*, and keep browser tests behind Playwright, skipped where absent (the `test_microbit_html5_*.py` pattern). Note CLAUDE.md's CI landmines: a new job must read `${PIPESTATUS[0]}`, never a `tee` status. |
+| Google Sites embedding restricts the iframe (storage, file APIs, audio autoplay, Workspace policy). | D4 zip-first storage; W0 tests a real embed before any other work. |
 | Blockly XML ↔ event JSON round trip is subtle (the desktop has a dedicated module + tests). | W5 ports those tests as fixtures first; never reimplement from memory. |
 | Large unit count tempts fan-out. | One unit ≈ one commit, one agent at a time (CLAUDE.md session-limit rule). |
 | Accessibility of the editors for 8–9 year olds on touch screens. | Pointer-events (not mouse-only) in W7 from the start; test on a tablet. |
 | Browser storage limits / lost work. | Autosave to IndexedDB + prominent "Save .zip" prompt; never overwrite silently. |
 
-## Open questions for the owner
+## Open questions
 
-- **O1** Is the audience **juniors/beginners only** (recommended), or should it eventually reach
-  the full IDE?
-- **O2** Same repo (`web/` folder, released with the IDE) or a separate repo/site?
-- **O3** May we add a **Node-based test tier** for the web editor's logic (new dependency in CI),
-  or stay with Python + optional Playwright?
-- **O4** Hosting target: GitHub Pages, school server, or "open the folder from disk"
-  (the last forbids some APIs: ES modules over `file://` are blocked in Chromium)?
-- **O5** Vendoring: Blockly and Pyodide are large — CDN (needs internet, as the HTML5 export
-  does today) or vendored copies (offline classrooms)?
-- **O6** Sound editing and sprite *drawing* — is import-only acceptable for release 1?
+All six were answered 2026-12-14 (see "Decisions taken"). Still to confirm when the owner next
+looks: that vendoring Blockly + CDN Pyodide (O5) is wanted, and which static host (GitHub Pages
+assumed) will serve the page the Google Site embeds.
 
 ## Effort expectation (rough, in sessions of this repo's size)
 
@@ -144,5 +154,5 @@ the room editor. The pixel editor alone would be several more.
 
 ## Next step
 
-Answer O1–O6, then run **W0**. Its outcome (does the Blockly bridge swap work, does the engine
+Run **W0**. Its outcome (does the Blockly bridge swap work, does the engine
 play a project from memory) is the go/no-go for everything else.
