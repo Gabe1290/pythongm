@@ -15,6 +15,8 @@ export default {
   count_objects: "об'єкти: {n}", count_sprites: 'спрайти: {n}', count_rooms: 'кімнати: {n}', count_sounds: 'звуки: {n}',
   count_backgrounds: 'фони: {n}', count_fonts: 'шрифти: {n}', count_scripts: 'скрипти: {n}', count_timelines: 'часові шкали: {n}',
   play: '▶ Грати', stop: '■ Стоп', playFailed: 'Не вдалося запустити гру: {detail}',
+  exportGame: 'Експорт гри (.html)', exported: 'Гру експортовано як {file}: відкрийте її в будь-якому браузері, щоб грати, або поділіться нею.',
+  exportFailed: 'Не вдалося експортувати гру: {detail}',
   gameMessages: 'Повідомлення гри',
   tabBlocks: 'Блоки', tabList: 'Список',
   edit: 'Змінити', close: 'Закрити', editing: "Об'єкт: {name}", editorFailed: 'Не вдалося відкрити редактор: {detail}', editingRoom: 'Кімната: {name}',

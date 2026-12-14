@@ -1,4 +1,5 @@
 // Play: run the open project with the HTML5 export's own engine, in a sandboxed iframe.
+// Export: the same page as one self-contained .html, exactly what the desktop's HTML5 export writes.
 //
 // The page is built from the project in memory (bundle.js), so Play shows unsaved edits and never needs a download.
 // The iframe is sandboxed WITHOUT allow-same-origin: the game runs in an opaque origin and cannot reach the editor,
@@ -60,4 +61,22 @@ export async function play(project, container, { onConsole = () => {}, language 
     frame, bundle,
     stop() { window.removeEventListener('message', listener); frame.remove(); },
   };
+}
+
+/** The desktop exporter's file name rule (_sanitize_filename): characters a Windows file name cannot hold become
+ * "_", then spaces and dots are trimmed from both ends; "game" when nothing is left. */
+export function gameFileName(name) {
+  const cleaned = String(name).replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').replace(/^[ .]+|[ .]+$/g, '');
+  return `${cleaned || 'game'}.html`;
+}
+
+/**
+ * The open project as a game anyone can play: one .html file with the engine, the art and the sounds inside, the
+ * desktop's default HTML5 export (no console reporter, unlike Play). Returns { html, fileName, warnings }.
+ */
+export async function exportGame(project, { language = 'en', base = document.baseURI } = {}) {
+  const runtime = await loadRuntime(base);
+  const bundle = await buildBundle(project.toFiles(), { language, notices: runtime.notices, probe: browserProbe });
+  const html = await buildPage(bundle, runtime);
+  return { html, fileName: gameFileName(bundle.name), warnings: bundle.warnings };
 }

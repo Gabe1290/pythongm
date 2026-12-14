@@ -15,6 +15,8 @@ export default {
   count_objects: '{n} objects', count_sprites: '{n} sprites', count_rooms: '{n} rooms', count_sounds: '{n} sounds',
   count_backgrounds: '{n} backgrounds', count_fonts: '{n} fonts', count_scripts: '{n} scripts', count_timelines: '{n} timelines',
   play: '▶ Play', stop: '■ Stop', playFailed: 'The game could not be started: {detail}',
+  exportGame: 'Export game (.html)', exported: 'Game exported as {file}: open it in any web browser to play, or share it.',
+  exportFailed: 'The game could not be exported: {detail}',
   gameMessages: 'Game messages',
   tabBlocks: 'Blocks', tabList: 'List',
   edit: 'Edit', close: 'Close', editing: 'Object: {name}', editorFailed: 'The editor could not be opened: {detail}', editingRoom: 'Room: {name}',

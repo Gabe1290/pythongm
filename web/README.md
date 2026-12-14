@@ -1,9 +1,10 @@
 # PyGameMaker Web (Lite)
 
 A browser-only editor for juniors and beginners. Plan, decisions and unit list:
-[`docs/WEB_IDE_LITE_PLAN.md`](../docs/WEB_IDE_LITE_PLAN.md). **Status: unit W1 (skeleton)** — it opens a
-project `.zip`, keeps an autosaved draft in the browser, and saves the project back as a `.zip` the
-desktop PyGameMaker opens unchanged. There are no editors yet.
+[`docs/WEB_IDE_LITE_PLAN.md`](../docs/WEB_IDE_LITE_PLAN.md). **Status: W1–W11 done** — it opens a
+project `.zip` or starts a new one, edits objects (blocks or list), rooms, sprites and imported pictures and
+sounds, plays the game, follows lessons 1–4, keeps an autosaved draft in the browser, saves the project back as
+a `.zip` the desktop PyGameMaker opens unchanged, and exports the game as one `.html` file, in ten languages.
 
 ## Run it
 
@@ -36,6 +37,7 @@ page in Chromium (skipped where Playwright is absent).
 | `src/store.js` | Autosaved draft in IndexedDB (degrades quietly where storage is blocked). |
 | `src/i18n.js`, `src/i18n/<lang>.js` | Every user-visible string goes through `t()`; one catalogue per language (W10). |
 | `src/localize.js` | Applies `data/i18n/<lang>.json` (generated action, event and category names) to the English data. |
+| `src/play.js` | Play (the game in a sandboxed iframe) and Export game (the same page as one `.html`, the desktop's HTML5 export). |
 | `src/app.js`, `index.html` | The page. |
 
 ## Generated data

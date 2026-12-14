@@ -7,7 +7,7 @@ each; the checkboxes are the resume state.
 
 ## Where to pick up (2026-12-14)
 
-W1-W10 are done, committed and pushed; **W11 (export an HTML5 game from the web editor) is next**.
+W1-W11 are done, committed and pushed; **W12 (acceptance: tutorials 1-4 round-trip web <-> desktop) is next**.
 W10 put the interface in ten languages (en, fr, de, es, it, pl, pt, ru, sl, uk); none of the
 non-French catalogues has had a native speaker's read.
 Suggested to the owner, not yet decided: publish a test copy early so W0b (Google Sites embed) can
@@ -22,7 +22,7 @@ Running the tests (from the repo root):
 - After changing anything `web/data/` is generated from: `python tools/gen_web_data.py` (`--check`).
 - Try the editor: `python -m http.server -d web` and open `http://localhost:8000/`.
 
-Last full web run (2026-12-14, W10 all languages): 70 Python tests passed, none skipped; 68 Node tests passed. The rest of the
+Last full web run (2026-12-14, W11): 74 Python tests passed, none skipped; 68 Node tests passed. The rest of the
 repository's test suite was not run during this work.
 
 ## Goal
@@ -349,7 +349,15 @@ play, sound). Until then the table above is a stand-in, not a verdict.
     offers mouse events), the round-trip lock's parity labels in `blockly_sync.js` (the page passes translated
     ones). Spanish and Portuguese get no Blockly action-block overlay until their Blockly workspace exists
     (OPEN_WORK_2026-11-22 A1).
-- [ ] **W11** Export HTML5 game (zip or single file) from the web editor.
+- [x] **W11** Export HTML5 game (zip or single file) from the web editor.
+  Done 2026-12-14: **single file**, the desktop's default HTML5 export. "Export game (.html)" downloads the page Play
+  runs, minus Play's console reporter (`exportGame` in `web/src/play.js`), named by the desktop's
+  `_sanitize_filename` rule (`gameFileName`); game texts are baked in the interface language, as Play does. The
+  file holds the engine, art and sounds and plays straight from disk. Test: `tests/test_web_export.py` -- the file
+  name rule on awkward names, and for maze_1 and plateforme_1 renamed `" Tom & <Jerry>: niveau 2. "` the clicked
+  download equals `HTML5Exporter`'s file (same name, same data, page byte for byte); the downloaded file run from
+  `file://` draws with no page error. Not offered (desktop options): the folder export (`external_assets`), PWA,
+  offline Pyodide (match3 games load Pyodide from the CDN, as the desktop's default export does).
 - [ ] **W12** Acceptance: every project in `tools/tutorial_reference_projects.py` for tutorials
   1–4 opens, plays and re-saves in the web editor; re-opened in the **desktop** IDE with no
   diff beyond key order/whitespace (a script compares them). Chromium + Firefox + Safari smoke.

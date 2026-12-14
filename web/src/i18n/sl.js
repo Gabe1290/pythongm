@@ -15,6 +15,8 @@ export default {
   count_objects: 'objekti: {n}', count_sprites: 'sprite-i: {n}', count_rooms: 'sobe: {n}', count_sounds: 'zvoki: {n}',
   count_backgrounds: 'ozadja: {n}', count_fonts: 'pisave: {n}', count_scripts: 'skripti: {n}', count_timelines: 'časovnice: {n}',
   play: '▶ Igraj', stop: '■ Ustavi', playFailed: 'Igre ni bilo mogoče zagnati: {detail}',
+  exportGame: 'Izvozi igro (.html)', exported: 'Igra je izvožena kot {file}: odprite jo v katerem koli brskalniku za igranje ali jo delite.',
+  exportFailed: 'Igre ni bilo mogoče izvoziti: {detail}',
   gameMessages: 'Sporočila igre',
   tabBlocks: 'Bloki', tabList: 'Seznam',
   edit: 'Uredi', close: 'Zapri', editing: 'Objekt: {name}', editorFailed: 'Urejevalnika ni bilo mogoče odpreti: {detail}', editingRoom: 'Soba: {name}',

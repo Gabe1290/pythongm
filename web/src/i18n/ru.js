@@ -15,6 +15,8 @@ export default {
   count_objects: 'объекты: {n}', count_sprites: 'спрайты: {n}', count_rooms: 'комнаты: {n}', count_sounds: 'звуки: {n}',
   count_backgrounds: 'фоны: {n}', count_fonts: 'шрифты: {n}', count_scripts: 'скрипты: {n}', count_timelines: 'временные шкалы: {n}',
   play: '▶ Играть', stop: '■ Стоп', playFailed: 'Не удалось запустить игру: {detail}',
+  exportGame: 'Экспорт игры (.html)', exported: 'Игра экспортирована как {file}: откройте её в любом браузере, чтобы играть, или поделитесь ею.',
+  exportFailed: 'Не удалось экспортировать игру: {detail}',
   gameMessages: 'Сообщения игры',
   tabBlocks: 'Блоки', tabList: 'Список',
   edit: 'Изменить', close: 'Закрыть', editing: 'Объект: {name}', editorFailed: 'Не удалось открыть редактор: {detail}', editingRoom: 'Комната: {name}',

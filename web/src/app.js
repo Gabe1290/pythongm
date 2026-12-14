@@ -6,7 +6,7 @@ import { ZipError } from './zip.js';
 import { SUPPORTED_FORMAT } from './project_format.js';
 import { DraftStore, createAutosaver, openBrowserBackend } from './store.js';
 import { AssetError, KINDS } from './assets.js';
-import { play } from './play.js';
+import { exportGame, play } from './play.js';
 import { openObjectEditor } from './object_editor.js';
 import { openListEditor } from './list_editor.js';
 import { openRoomEditor } from './room_editor.js';
@@ -43,6 +43,7 @@ function render() {
   const p = state.project;
   $('save').disabled = !p;
   $('play').disabled = !p;
+  $('exportGame').disabled = !p;
   $('import').disabled = !p;
   renderObjectProps();
   if (!p) { $('summary').textContent = t('noProject'); $('dirty').textContent = ''; return; }
@@ -377,6 +378,23 @@ async function saveZip() {
   say(t('saved', { file: p.zipFileName }));
 }
 
+/** Downloads the game as one .html file (the desktop's HTML5 export); the project itself is not saved by this. */
+async function exportGameFile() {
+  const p = state.project;
+  if (!p) return;
+  try {
+    const { html, fileName, warnings } = await exportGame(p, { language: getLanguage() });
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    say([t('exported', { file: fileName }), ...warnings].join(' '));
+  } catch (e) {
+    say(t('exportFailed', { detail: e.message }), 'error');
+  }
+}
+
 async function offerRecovery() {
   const draft = await state.store.peek();
   if (!draft) return;
@@ -390,6 +408,7 @@ function applyTexts() {
   $('title').textContent = t('title');
   $('open').textContent = t('open'); $('save').textContent = t('save');
   $('play').textContent = t('play'); $('stop').textContent = t('stop');
+  $('exportGame').textContent = t('exportGame');
   $('import').textContent = t('importFiles');
   $('newProject').textContent = t('newProject');
   $('lessons').textContent = t('lessons');
@@ -475,6 +494,7 @@ async function init() {
   $('save').addEventListener('click', saveZip);
   $('play').addEventListener('click', playGame);
   $('stop').addEventListener('click', stopGame);
+  $('exportGame').addEventListener('click', exportGameFile);
   $('closeEditor').addEventListener('click', closeEditor);
   document.addEventListener('dragover', (ev) => ev.preventDefault());
   document.addEventListener('drop', (ev) => {
