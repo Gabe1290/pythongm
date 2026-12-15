@@ -5644,6 +5644,15 @@ class GameObject(Widget):
                                     }
                                     events_list.append(key_event)
                                     logger.debug(f"        Added keyboard_release sub-event for '{key_name}' -> '{normalized_key}' with {len(actions)} actions")
+                    elif event_key == 'alarm' and 'actions' not in event_data:
+                        # Alarms nested as the block editors save them (alarm -> alarm_N); the
+                        # desktop runtime reads this form too. Each becomes its own alarm_N event.
+                        for alarm_key, alarm_data in event_data.items():
+                            if isinstance(alarm_data, dict) and alarm_data.get('actions') and alarm_key.startswith('alarm_'):
+                                events_list.append({**alarm_data, 'event_type': alarm_key})
+                    elif event_key.startswith('alarm_') and isinstance(events.get('alarm'), dict) \
+                            and (events['alarm'].get(event_key) or {}).get('actions'):
+                        pass                       # the nested alarm wins, as on the desktop (game_runner)
                     else:
                         # Regular event - add the event type if not present
                         if 'event_type' not in event_data:

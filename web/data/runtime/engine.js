@@ -1391,8 +1391,12 @@ class GameObject {
     }
 
     triggerEvent(eventName) {
-        if (this.events && this.events[eventName]) {
-            const event = this.events[eventName];
+        // An alarm is stored flat (events.alarm_0) or, as the block editors save it, nested
+        // (events.alarm.alarm_0); the desktop runtime reads both (the nested one first), so must this engine.
+        const nested = this.events && eventName.startsWith('alarm_') && this.events.alarm
+            ? this.events.alarm[eventName] : undefined;
+        if (this.events && (this.events[eventName] || nested)) {
+            const event = nested || this.events[eventName];
             const actions = event.actions || [];
             this.executeActions(actions, this._gameRef);
         }
