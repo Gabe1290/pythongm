@@ -1,0 +1,103 @@
+# A desktop-like look for the web editor
+
+Written 2026-12-15. Resume state: the checkboxes below. Related: `docs/WEB_IDE_LITE_PLAN.md` (the web
+editor), `docs/WEB_LESSONS_PLAN.md` (its lessons; L3–L6 wait for this plan, see D8).
+
+## Why
+
+A student who starts in the web editor and moves to the desktop app (or back) should recognise
+everything at once: where the assets are, where an editor opens, where its settings are, which button
+plays the game. Today the two look unrelated:
+
+| | Desktop (`core/ide_window.py`, `core/ide/_menu_builder.py`) | Web (`web/index.html`, `web/src/app.js`) |
+|---|---|---|
+| Layout | 3 panes in a splitter, 250 / 800 / 300 px: asset tree, editor tabs, properties | one centred column |
+| Top | menu bar + toolbar: New, Open, Save · Test, Debug, Export · Import Sprite, Import Sound | a row of text buttons |
+| Assets | a tree (Sprites, Sounds, Objects, Rooms…) with a filter box; right-click to create, rename, delete; double-click to open | flat lists with New / Edit / Rename / Delete buttons |
+| Editors | tabs, a Welcome tab first | one editor at a time, above the lists |
+| Settings | the properties panel on the right (`EnhancedPropertiesPanel`) | a row above the blocks / the room |
+| Lessons | a Tutorials dock on the right | a side panel on the right (already close) |
+| Themes | default, dark, light (`utils/theme_manager.py`) | one light look |
+| Bottom | a status bar | status lines in the column |
+
+The browser cannot run Qt, so the look is rebuilt with HTML and CSS. The block editor is already the same
+Blockly in both.
+
+## Decisions (proposed; confirm before D1)
+
+- **D1 Same layout, same names.** Toolbar on top; asset tree left, editor in the centre, properties right;
+  status bar at the bottom; the Lessons panel docks on the far right, as the desktop's Tutorials dock does.
+  Labels are the desktop's (*Test Game*, *Import Sprite*…) where the web does the same thing; their
+  translations are taken from the desktop's `.ts` files, as W10 did.
+- **D2 Visible actions, right-click as a shortcut.** A browser's right-click is its own menu, and touch
+  screens and many Chromebooks have none. So: a **+** on each tree category creates an asset; selecting a
+  tree row shows *Rename* and *Delete* at the top of the properties pane; right-click (and a long press)
+  opens the same three as a menu. A single click opens the editor (the desktop's double-click also works).
+- **D3 No menu bar.** The toolbar carries everything the web can do; the few desktop menu items with a web
+  equivalent that is not on the toolbar (language, theme, the autosave notice) go in one small
+  ☰ menu at the toolbar's right. Juniors and beginners are the web editor's audience.
+- **D4 Tabs, one live editor.** The centre shows a tab per opened asset plus a **Welcome** tab (New project,
+  Open, the samples, the lessons — what the desktop's Welcome tab offers). Only the active tab's editor is
+  built; switching tabs rebuilds it from the project, which is always up to date (the editors write through
+  to it as they change). No second Blockly frame in memory.
+- **D5 Icons drawn as inline SVG**, shaped like the desktop's (its icons are Qt's standard ones plus a
+  painted floppy disk and green play button, so there are no files to copy). One `web/src/icons.js`.
+- **D6 Themes.** Default, light and dark, with the desktop theme manager's colours as CSS variables;
+  the choice is kept in the browser; the default follows the system's light/dark setting.
+- **D7 Small screens.** Under ~1100 px wide the properties pane folds into a drawer and the tree into a
+  slide-out, so a tablet in portrait still works (the risk table of WEB_IDE_LITE already names tablets).
+- **D8 Lessons follow the look.** Lessons 1–2 (EN + FR) were written for today's layout; they are rewritten
+  in D7 below, and WEB_LESSONS_PLAN's L3–L6 wait, so that lessons 3–4 are written once, for the final look.
+- **D9 Keep the test hooks.** Element ids and `data-kind` attributes the tests use stay where possible
+  (`#assets section[data-kind=objects]` becomes the tree category with the same attribute); what must
+  change is changed once, in shared helpers.
+
+## Units (one commit each, pushed; full web tests + browser tests on a dev box after each)
+
+- [ ] **U0 Reference pictures.** Grab the desktop window offscreen (`QWidget.grab()`, default/light/dark,
+  project open, an object editor open) and the web editor as it is, into `docs/web_look/` (small PNGs), plus
+  the colour tokens read from `utils/theme_manager.py`. Every later unit is compared against these.
+- [ ] **U1 Shell.** CSS grid: toolbar · tree | centre | properties · status bar; panes resizable by drag
+  (sizes kept in the browser); existing elements moved into place with no behaviour change. Test helpers
+  updated (D9).
+- [ ] **U2 Toolbar.** The desktop's order and grouping, SVG icons (D5), tooltips, ▶ / ■ in one place,
+  the ☰ menu (D3). Keyboard: Ctrl+S save .zip, F5 play (the browser's own F5 is reload — only when focus is
+  in the editor, and a test proves the page does not reload).
+- [ ] **U3 Asset tree.** Collapsible categories with counts, sprite thumbnails, the filter box, **+** per
+  category, selection, single-click open, right-click / long-press menu (D2), arrow-key navigation,
+  `role="tree"` for screen readers. Drop-a-file onto the page still works.
+- [ ] **U4 Properties pane.** The selected asset's settings: object (Sprite, Visible, Solid, Persistent; the
+  Parent of WEB_LESSONS_PLAN L4 lands here), room (Width, Height, Grid, Snap, Background), sprite (frames,
+  speed, origin). *Rename* / *Delete* at its top. Removed from above the blocks / the room.
+- [ ] **U5 Tabs + Welcome.** Tab strip (D4), close buttons, unsaved dot, the Welcome tab; the lesson panel's
+  "open this" links still work.
+- [ ] **U6 Themes + small screens.** D6 and D7; Blockly's own theme follows (it is dark today in every
+  theme — match the desktop's choice per theme).
+- [ ] **U7 Lessons 1–2 again (EN + FR).** Rewrite for the new places; `tests/test_web_lesson_follow.py`
+  helpers moved to the new layout; then WEB_LESSONS_PLAN resumes at L3.
+- [ ] **U8 Wrap-up.** All ten interface catalogues complete (`tests/test_web_i18n.py`); wiki `Web-Editor`
+  page (EN + FR) describes the new look; `PROJECT_STATUS.md`, CLAUDE.md. Publishing (Pages workflow,
+  wiki push) only with the owner's go-ahead.
+
+## Checks
+
+- Side-by-side screenshots with U0's after each unit (a person looks; no pixel test — the two toolkits
+  never draw the same pixels).
+- Existing guards stay green: every button word the lessons name exists in the catalogues
+  (`tests/test_web_lessons.py`), the W12 round-trip, the lesson follow-through, Play / Export.
+- New: the tree, menu and tabs are usable with the keyboard alone, and at 1500, 1024 and 768 px wide.
+
+## Risks
+
+- **Test churn.** Many browser tests find buttons by today's layout. D9 limits it; budget for it in U1–U4.
+- **Blockly in a resizable pane.** The block frame must be told to resize when a pane is dragged or a tab
+  changes (Blockly's `svgResize`), or it draws at the old size.
+- **The room canvas** scrolls inside its pane; placing by click must still use room coordinates.
+- **Translations.** New words (Properties, Welcome, Filter, the ☰ menu items) need all ten languages; the
+  desktop's own translations cover most of them.
+- **Lessons 1–2 rewritten twice** if U7 is skipped — don't publish U1–U6 without U7.
+
+## Not in scope
+
+A menu bar copied item for item; drawing editors that the web does not have (sprite pixel editor,
+background editor — WEB_IDE_LITE "Later stages"); changing the desktop app's look.
