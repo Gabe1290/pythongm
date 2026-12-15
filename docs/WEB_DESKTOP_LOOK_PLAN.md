@@ -54,9 +54,14 @@ Blockly in both.
 
 ## Units (one commit each, pushed; full web tests + browser tests on a dev box after each)
 
-- [ ] **U0 Reference pictures.** Grab the desktop window offscreen (`QWidget.grab()`, default/light/dark,
+- [x] **U0 Reference pictures.** Grab the desktop window offscreen (`QWidget.grab()`, default/light/dark,
   project open, an object editor open) and the web editor as it is, into `docs/web_look/` (small PNGs), plus
   the colour tokens read from `utils/theme_manager.py`. Every later unit is compared against these.
+  *Done 2026-12-15:* `tools/capture_web_look.py` → 16 pictures + `colors.json` (default = Fusion's
+  palette, read live; light/dark = `utils/themes.json`), guarded by `tests/test_web_look_references.py`.
+  The desktop's Blockly tab is not captured (QtWebEngine offscreen). Desktop facts seen: the object editor
+  puts Sprite / Parent / Visible / Persistent / Stay destroyed / Solid at the top of its own tab (not in the
+  right-hand pane); the room editor shows Width / Height / Background Color in the right-hand pane.
 - [ ] **U1 Shell.** CSS grid: toolbar · tree | centre | properties · status bar; panes resizable by drag
   (sizes kept in the browser); existing elements moved into place with no behaviour change. Test helpers
   updated (D9).
