@@ -120,4 +120,5 @@ export default {
   roomInfo: '{n} instancia(s)',
   roomInfoSelected: '{n} instancia(s) · {object} en {x}, {y}',
   resizePane: 'Arrastra para cambiar el tamaño',
+  menu: 'Menú',
 };

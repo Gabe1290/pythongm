@@ -121,4 +121,5 @@ export default {
   roomInfo: 'экземпляры: {n}',
   roomInfoSelected: 'экземпляры: {n} · {object} в {x}, {y}',
   resizePane: 'Потяните, чтобы изменить размер',
+  menu: 'Меню',
 };

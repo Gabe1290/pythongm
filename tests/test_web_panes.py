@@ -24,7 +24,7 @@ def test_every_control_sits_in_its_desktop_place():
         <= _region_ids("header")
     assert "assets" in _region_ids("nav")
     assert {"recover", "playArea", "editorArea", "blocks", "objectProps", "note", "dropHint"} <= _region_ids("main")
-    assert {"status", "summary", "dirty", "autosave"} <= _region_ids("footer")
+    assert {"status", "summary", "dirty"} <= _region_ids("footer")               # autosave: the ☰ menu (U2)
     for pane in ("tree", "properties", "tutorial"):
         assert f'class="splitter" data-pane="{pane}"' in INDEX
 
@@ -86,6 +86,7 @@ def test_panes_resize_remember_and_follow_the_lessons(site):  # noqa: F811
         assert page.locator(".splitter[data-pane=tutorial]").is_hidden()
         assert width(centre) == before
 
+        page.click("#menuButton")                                  # the language lives in the ☰ menu (U2)
         page.select_option("#language", "fr")                      # the splitter's name follows the language
         page.wait_for_function("document.documentElement.lang === 'fr'")
         assert page.locator(".splitter[data-pane=tree]").get_attribute("aria-label") == "Glisser pour redimensionner"

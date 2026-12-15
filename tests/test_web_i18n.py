@@ -201,6 +201,7 @@ def test_room_editor_in_french_and_switching_back_to_english_keeps_it_open(site,
     page.wait_for_function("window.pygmWeb.editor && window.pygmWeb.editor.mode === 'room'")
     assert page.get_by_role("button", name="Annuler").count() == 1
     assert "instance(s)" in page.inner_text(".roomInfo")
+    page.click("#menuButton")                                  # the language lives in the ☰ menu (U2)
     page.select_option("#language", "en")
     page.wait_for_function("document.documentElement.lang === 'en' && window.pygmWeb.editor && window.pygmWeb.editor.mode === 'room'")
     page.get_by_role("button", name="Undo").wait_for()

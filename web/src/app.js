@@ -16,6 +16,7 @@ import { browserProbe, browserThumbnail } from './image_probe.js';
 import { newProject } from './new_project.js';
 import { openTutorialPanel } from './tutorial_panel.js';
 import { setupPanes } from './panes.js';
+import { ICONS } from './icons.js';
 import { validateNewAssetName } from './asset_name.js';
 import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
@@ -242,6 +243,7 @@ async function editObject(name, mode = 'blocks') {
       });
     if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }    // closed or switched meanwhile
     state.editor = Object.assign(editor, { mode });
+    editor.frame?.contentWindow?.addEventListener('keydown', (e) => onShortcut(e, true));
     renderObjectProps();
     say('');
   } catch (e) {
@@ -289,6 +291,7 @@ function closeTutorial() {
   state.tutorial?.close();
   state.tutorial = null;
   $('tutorial').hidden = true;
+  $('lessons').setAttribute('aria-pressed', 'false');
 }
 
 async function toggleTutorial() {
@@ -297,6 +300,7 @@ async function toggleTutorial() {
     const index = await (await fetch('data/tutorials/index.json')).json();
     if (state.tutorial) return;
     $('tutorial').hidden = false;
+    $('lessons').setAttribute('aria-pressed', 'true');
     state.tutorial = openTutorialPanel($('tutorial'), index, { language: getLanguage(), addPictures, onClose: closeTutorial });
   } catch (e) {
     say(describeError(e), 'error');
@@ -341,7 +345,7 @@ async function openFile(file) {
 function stopGame() {
   state.game?.stop();
   state.game = null;
-  $('playArea').hidden = true; $('stop').hidden = true;
+  $('playArea').hidden = true; $('stop').hidden = true; $('play').hidden = false;
   $('console').replaceChildren();
 }
 
@@ -349,7 +353,7 @@ async function playGame() {
   const p = state.project;
   if (!p) return;
   stopGame();
-  $('playArea').hidden = false; $('stop').hidden = false;
+  $('playArea').hidden = false; $('stop').hidden = false; $('play').hidden = true;
   const log = $('console');
   try {
     state.game = await play(p, $('game'), { language: getLanguage(), onConsole: ({ level, text }) => {
@@ -403,16 +407,45 @@ async function offerRecovery() {
   $('recover').hidden = false;
 }
 
+/** A toolbar button: its icon, its name (read by screen readers, hidden on screen) and a tooltip. */
+function tool(id, text, shortcut = '') {
+  const b = $(id);
+  if (!b.querySelector('.label')) b.innerHTML = `${ICONS[id] ?? ''}<span class="label"></span>`;   // fixed icon strings only
+  b.querySelector('.label').textContent = text;
+  b.title = shortcut ? `${text} (${shortcut})` : text;
+}
+
+/** Ctrl+S saves the zip anywhere on the page; F5 tests the game only from inside an editor, so that F5
+ *  elsewhere still reloads the page as people expect. inFrame: the key came from the blocks frame. */
+function onShortcut(e, inFrame = false) {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 's') {
+    e.preventDefault();                                  // the browser's "save page" is never what is meant
+    if (state.project) saveZip();
+    return;
+  }
+  if (e.key === 'F5' && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey
+      && (inFrame || e.target?.closest?.('#editorArea')) && state.project) {
+    e.preventDefault();
+    playGame();
+  }
+}
+
+function setMenu(open) {
+  $('mainMenu').hidden = !open;
+  $('menuButton').setAttribute('aria-expanded', String(open));
+}
+
 /** Every fixed text of the page, in the interface language. */
 function applyTexts() {
   document.documentElement.lang = getLanguage();
   $('title').textContent = t('title');
-  $('open').textContent = t('open'); $('save').textContent = t('save');
-  $('play').textContent = t('play'); $('stop').textContent = t('stop');
-  $('exportGame').textContent = t('exportGame');
-  $('import').textContent = t('importFiles');
-  $('newProject').textContent = t('newProject');
-  $('lessons').textContent = t('lessons');
+  tool('newProject', t('newProject')); tool('open', t('open')); tool('save', t('save'), 'Ctrl+S');
+  tool('play', t('play'), 'F5'); tool('stop', t('stop'));
+  tool('exportGame', t('exportGame'));
+  tool('import', t('importFiles'));
+  tool('lessons', t('lessons'));
+  tool('menuButton', t('menu'));
+  $('languageLabel').textContent = t('language');
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
   $('restore').textContent = t('recover'); $('discard').textContent = t('discard');
@@ -499,6 +532,12 @@ async function init() {
   $('stop').addEventListener('click', stopGame);
   $('exportGame').addEventListener('click', exportGameFile);
   $('closeEditor').addEventListener('click', closeEditor);
+  $('menuButton').addEventListener('click', () => setMenu($('mainMenu').hidden));
+  document.addEventListener('click', (e) => { if (!e.target.closest?.('.menuWrap')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('mainMenu').hidden) { setMenu(false); $('menuButton').focus(); return; }
+    onShortcut(e);
+  });
   document.addEventListener('dragover', (ev) => ev.preventDefault());
   document.addEventListener('drop', (ev) => {
     ev.preventDefault();

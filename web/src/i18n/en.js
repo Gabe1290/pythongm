@@ -121,4 +121,5 @@ export default {
   roomInfo: '{n} instance(s)',
   roomInfoSelected: '{n} instance(s) · {object} at {x}, {y}',
   resizePane: 'Drag to resize',
+  menu: 'Menu',
 };

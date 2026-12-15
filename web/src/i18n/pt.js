@@ -120,4 +120,5 @@ export default {
   roomInfo: '{n} instância(s)',
   roomInfoSelected: '{n} instância(s) · {object} em {x}, {y}',
   resizePane: 'Arraste para redimensionar',
+  menu: 'Menu',
 };

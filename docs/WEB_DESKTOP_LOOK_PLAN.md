@@ -71,9 +71,17 @@ Blockly in both.
   window; kept under `pygm-web-panes`); a splitter hides with its hidden pane. Every element id kept, so no
   existing test needed a change. One new word, `resizePane`, in all ten languages. Below 62rem the panes
   stack (U6 replaces this). Guard: `tests/test_web_panes.py`.
-- [ ] **U2 Toolbar.** The desktop's order and grouping, SVG icons (D5), tooltips, ▶ / ■ in one place,
+- [x] **U2 Toolbar.** The desktop's order and grouping, SVG icons (D5), tooltips, ▶ / ■ in one place,
   the ☰ menu (D3). Keyboard: Ctrl+S save .zip, F5 play (the browser's own F5 is reload — only when focus is
   in the editor, and a test proves the page does not reload).
+  *Done 2026-12-15:* icon buttons (`web/src/icons.js`), grouped New / Open / Save | ▶ ■ / Export | Import |
+  Lessons, then ☰ at the right (language + the autosave notice; Escape or a click elsewhere closes it).
+  Each button keeps its old text as a screen-reader name and tooltip, so the lessons' words and the tests'
+  role names still match. **The desktop's names (*Test Game*…, D1) are NOT applied yet**: changing the
+  catalogue words would break lessons 1–2 now, so the rename moves to U7 with their rewrite. ▶ hides while
+  ■ shows. Ctrl+S saves the zip from anywhere (also inside the blocks frame); F5 tests the game only from
+  inside an editor. Ctrl+N / Ctrl+O are not offered (browsers keep them). One new word, `menu`, in ten
+  languages. Guard: `tests/test_web_toolbar.py` (three mutations of the shortcuts each caught).
 - [ ] **U3 Asset tree.** Collapsible categories with counts, sprite thumbnails, the filter box, **+** per
   category, selection, single-click open, right-click / long-press menu (D2), arrow-key navigation,
   `role="tree"` for screen readers. Drop-a-file onto the page still works.

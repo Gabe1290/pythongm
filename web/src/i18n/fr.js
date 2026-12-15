@@ -120,4 +120,5 @@ export default {
   roomInfo: '{n} instance(s)',
   roomInfoSelected: '{n} instance(s) · {object} en {x}, {y}',
   resizePane: 'Glisser pour redimensionner',
+  menu: 'Menu',
 };
