@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1: A Moving Player</h1>
+
+    <p>Let's make a player, put it in a room, and make it move right away!</p>
+
+    <h2>Create a New Project</h2>
+    <div class="step">
+        Click <span class="ui">New project</span> and name it <code>CatchTheStar</code>.
+    </div>
+
+    <h2>Add the Pictures</h2>
+    <div class="step">
+        <ol>
+            <li>Click <span class="ui">Add this lesson's pictures</span> at the top of this panel:
+                <code>spr_player</code> and <code>spr_star</code> appear under <strong>Sprites</strong>.</li>
+            <li>Click <span class="ui">Edit</span> on <code>spr_player</code>, then click
+                <span class="ui">Top left</span> to put its origin in the top-left corner.
+                Close it with <span class="ui">Close</span>.</li>
+            <li>Do the same for <code>spr_star</code>.</li>
+        </ol>
+    </div>
+    <div class="info">
+        <strong>What is the origin?</strong> It is the point of the picture that sits exactly at an
+        object's position. With the origin in the top-left corner, a player at x = 0 touches the left
+        edge of the room. You will use that in Phase 4.
+    </div>
+
+    <h2>Create the Player Object</h2>
+    <div class="step">
+        <ol>
+            <li>Click <span class="ui">New</span> beside <strong>Objects</strong> and name it <code>obj_player</code></li>
+            <li>Click <span class="ui">Edit</span> on <code>obj_player</code></li>
+            <li>Choose <code>spr_player</code> in the <strong>Sprite</strong> list</li>
+        </ol>
+    </div>
+
+    <h2>Prepare the Room</h2>
+    <div class="step">
+        <ol>
+            <li>Click <span class="ui">Rename</span> on <code>room0</code> and call it <code>room_game</code></li>
+            <li>Click <span class="ui">Edit</span> on <code>room_game</code></li>
+            <li>Set <strong>Width</strong> to <code>640</code> and <strong>Height</strong> to <code>480</code></li>
+            <li>Choose <code>obj_player</code> in the <strong>Object</strong> list and click near the
+                <strong>bottom center</strong> of the room to place it</li>
+        </ol>
+    </div>
+
+    <h2>Add Player Movement</h2>
+    <div class="step">
+        Click <span class="ui">Edit</span> on <code>obj_player</code>. Below its settings is the block
+        workspace, with the drawers on its left. Drag blocks from the drawers into the workspace, and
+        snap action blocks inside event blocks.
+    </div>
+
+    <h2>Move Left</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Keyboard: Left Arrow (held)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Set horizontal speed to <span class="num">-5</span></span>
+        </div>
+        Find the <strong>Keyboard (held)</strong> block in <span class="cat">Events</span> and choose
+        <strong>Left Arrow</strong> in it. Snap <strong>Set horizontal speed</strong> from
+        <span class="cat">Motion</span> inside and type <code>-5</code> (negative = left).
+    </div>
+
+    <h2>Move Right</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Keyboard: Right Arrow (held)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Set horizontal speed to <span class="num">5</span></span>
+        </div>
+    </div>
+
+    <h2>Stop When No Key Pressed</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Keyboard: No key</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Stop movement</span>
+        </div>
+        <div class="highlight">You should have <strong>3 event blocks</strong>.</div>
+    </div>
+
+    <h2>Test Your Game!</h2>
+    <div class="success">
+        Click <span class="ui">▶ Play</span>!
+        <ul>
+            <li>Use the <strong>Left</strong> and <strong>Right</strong> arrow keys to move the player
+                (if nothing happens, click once inside the game)</li>
+            <li>The player can go off screen &mdash; we'll fix that later!</li>
+            <li>Click <span class="ui">■ Stop</span> when you are done</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Click <span class="ui">Next</span> to add falling stars.
+    </div>
+</body>
+</html>

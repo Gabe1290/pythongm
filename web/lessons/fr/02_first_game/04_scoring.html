@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3 : Attraper et marquer</h1>
+
+    <p>Faisons attraper les étoiles au joueur, gagnons des points et affichons le score !</p>
+
+    <h2>Attraper les étoiles lors d’une collision</h2>
+    <div class="step">
+        Cliquez sur <span class="ui">Modifier</span> sur la ligne de <code>obj_player</code> et
+        ajoutez ce nouveau bloc d’événement (gardez vos blocs de déplacement) :
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quand collision avec obj_star</span><br>
+            <span class="block b-variables indent" data-block="score_add">Ajouter au score <span class="num">10</span></span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Détruire autre instance</span>
+        </div>
+        Quand le joueur touche une étoile :
+        <ul>
+            <li><strong>Quand collision avec</strong> (tiroir <span class="cat">Événements</span>) :
+                choisissez-y <code>obj_star</code></li>
+            <li><strong>Ajouter au score 10</strong> (tiroir <span class="cat">Variables</span>) &mdash;
+                vous gagnez 10 points</li>
+            <li><strong>Détruire autre instance</strong> (tiroir <span class="cat">Détection</span>)
+                &mdash; l’étoile disparaît, pas le joueur</li>
+        </ul>
+    </div>
+
+    <h2>Afficher le score</h2>
+    <p>Il nous faut un contrôleur de jeu pour afficher le score à l’écran.</p>
+    <div class="step">
+        <ol>
+            <li>Cliquez sur <span class="ui">Nouveau</span> à côté de <strong>Objets</strong> et nommez-le <code>obj_game_controller</code></li>
+            <li>Pas besoin de sprite</li>
+            <li>Cliquez sur <span class="ui">Modifier</span> sur sa ligne et ajoutez ces blocs :</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Quand créé</span><br>
+            <span class="block b-variables indent" data-block="score_set">Définir score à <span class="num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Quand dessiner</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Afficher score à x: <span class="num">10</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Définir score</strong> et <strong>Afficher score</strong> se trouvent dans
+        <span class="cat">Variables</span>.
+    </div>
+
+    <h2>Supprimer les étoiles manquées</h2>
+    <div class="step">
+        Cliquez sur <span class="ui">Modifier</span> sur la ligne de <code>obj_star</code> et ajoutez
+        cet événement (gardez l’événement <strong>Quand créé</strong>) :
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Autre événement : Hors de la salle</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy">Détruire cette instance</span>
+        </div>
+        <div class="highlight">
+            <strong>Où trouver « Hors de la salle » ?</strong> Ce n’est pas un bloc à part. Glissez le
+            bloc <strong>Autre événement</strong> du tiroir <span class="cat">Événements</span>, puis
+            choisissez-y <strong>Hors de la salle</strong>.
+        </div>
+        Les étoiles qui sortent par le bas de l’écran sont détruites, pour ne pas s’accumuler.
+    </div>
+
+    <h2>Placer le contrôleur de jeu</h2>
+    <div class="step">
+        Ouvrez <code>room_game</code> avec <span class="ui">Modifier</span> et placez
+        <code>obj_game_controller</code> n’importe où dans la salle.
+    </div>
+
+    <h2>Testez votre jeu !</h2>
+    <div class="success">
+        Cliquez sur <span class="ui">▶ Jouer</span> !
+        <ul>
+            <li>Attrapez les étoiles qui tombent pour gagner des points</li>
+            <li>Le score s’affiche dans le coin en haut à gauche</li>
+            <li>Les étoiles manquées sortent de l’écran et disparaissent</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Cliquez sur <span class="ui">Suivant</span> pour les finitions et des défis.
+    </div>
+</body>
+</html>

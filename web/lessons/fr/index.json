@@ -4,7 +4,24 @@
             "title": "Premiers pas avec PyGameMaker",
             "folder": "01_getting_started",
             "description": "Apprenez les bases de l’éditeur web PyGameMaker",
-            "pages": ["01_welcome.html", "02_interface.html", "03_first_project.html", "04_next_steps.html"]
+            "pages": [
+                "01_welcome.html",
+                "02_interface.html",
+                "03_first_project.html",
+                "04_next_steps.html"
+            ]
+        },
+        {
+            "title": "Votre premier jeu : Attrapez l'étoile",
+            "folder": "02_first_game",
+            "description": "Créez un jeu simple où vous attrapez des étoiles qui tombent",
+            "pages": [
+                "01_introduction.html",
+                "02_moving_player.html",
+                "03_falling_stars.html",
+                "04_scoring.html",
+                "05_finishing.html"
+            ]
         }
     ]
 }

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2 : Des étoiles qui tombent</h1>
+
+    <p>Faisons maintenant apparaître des étoiles en haut de l’écran, et faisons-les tomber !</p>
+
+    <h2>Créer l’objet étoile</h2>
+    <div class="step">
+        <ol>
+            <li>Cliquez sur <span class="ui">Nouveau</span> à côté de <strong>Objets</strong> et nommez-le <code>obj_star</code></li>
+            <li>Cliquez sur <span class="ui">Modifier</span> sur sa ligne et choisissez <code>spr_star</code> dans la liste <strong>Sprite</strong></li>
+        </ol>
+        (Vous avez déjà ajouté <code>spr_star</code> et réglé son origine à la phase 1.)
+    </div>
+
+    <h2>Faire tomber les étoiles</h2>
+    <div class="step">
+        Dans les blocs de <code>obj_star</code>, ajoutez :
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Quand créé</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">définir vitesse verticale à <span class="num">3</span></span>
+        </div>
+        <strong>Quand créé</strong> se trouve dans <span class="cat">Événements</span>,
+        <strong>définir vitesse verticale</strong> dans <span class="cat">Mouvement</span>.
+        Chaque étoile tombe à la vitesse 3 dès qu’elle apparaît.
+    </div>
+
+    <h2>Créer un générateur</h2>
+    <p>Il nous faut un objet invisible qui crée des étoiles à des positions au hasard.</p>
+    <div class="step">
+        <ol>
+            <li>Cliquez sur <span class="ui">Nouveau</span> à côté de <strong>Objets</strong> et nommez-le <code>obj_spawner</code></li>
+            <li>Pas besoin de sprite (il sera invisible)</li>
+        </ol>
+    </div>
+
+    <h2>Programmer le générateur</h2>
+    <div class="step">
+        Cliquez sur <span class="ui">Modifier</span> sur la ligne de <code>obj_spawner</code> et ajoutez ces blocs :
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Quand créé</span><br>
+            <span class="block b-control indent" data-block="set_alarm">Définir alarme 0 à <span class="num">60</span> étapes</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_alarm">Quand alarme 0 se déclenche</span><br>
+            <span class="block b-sensing indent" data-block="instance_create">Créer obj_star à x:
+                <span class="block b-operators" data-block="math_random_int">entier aléatoire entre <span class="num">0</span> et <span class="num">600</span></span>
+                y: <span class="num">0</span></span><br>
+            <span class="block b-control indent" data-block="set_alarm">Définir alarme 0 à <span class="num">60</span> étapes</span>
+        </div>
+        <ul>
+            <li><strong>Définir alarme</strong> se trouve dans <span class="cat">Contrôle</span> ;
+                <strong>Quand alarme 0 se déclenche</strong> dans <span class="cat">Événements</span></li>
+            <li><strong>Créer obj_star à</strong> se trouve dans <span class="cat">Détection</span> :
+                choisissez-y <code>obj_star</code></li>
+            <li>Pour x, glissez <strong>entier aléatoire entre 0 et 600</strong>, du tiroir
+                <span class="cat">Opérateurs</span>, dans la case x</li>
+        </ul>
+        L’événement <strong>Quand créé</strong> lance un minuteur. Quand l’alarme sonne (chaque
+        seconde), elle crée une étoile à une position x au hasard, en haut de l’écran, puis relance le
+        minuteur.
+    </div>
+
+    <h2>Placer le générateur dans la salle</h2>
+    <div class="step">
+        <ol>
+            <li>Cliquez sur <span class="ui">Modifier</span> sur la ligne de <code>room_game</code></li>
+            <li>Choisissez <code>obj_spawner</code> dans la liste <strong>Objet</strong> et cliquez
+                n’importe où (il est invisible, sa position n’a pas d’importance)</li>
+        </ol>
+    </div>
+
+    <h2>Testez votre jeu !</h2>
+    <div class="success">
+        Cliquez sur <span class="ui">▶ Jouer</span> !
+        <ul>
+            <li>Des étoiles doivent tomber depuis des positions au hasard, en haut</li>
+            <li>Déplacez le joueur pour les éviter ou les atteindre</li>
+            <li>Pour l’instant, les étoiles traversent le joueur &mdash; nous ajouterons la capture ensuite !</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Cliquez sur <span class="ui">Suivant</span> pour ajouter les collisions et le score.
+    </div>
+</body>
+</html>

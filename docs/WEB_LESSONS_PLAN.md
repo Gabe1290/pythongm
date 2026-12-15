@@ -59,7 +59,17 @@ the differences are bigger than the note admits:
   language is not English (it waited for the English "already"); it now opens `?lang=en`. Note for later
   units: Playwright's Chromium takes the system language, so a browser test that reads messages must set
   `?lang=`; several older web browser tests still call `page.goto(site)` bare.
-- [ ] **L2** Lesson 2 *Catch the Star* (EN + FR), followed through in Chromium.
+- [x] **L2** Lesson 2 *Catch the Star* (EN + FR), followed through in Chromium.
+  Done 2026-12-15. The web lesson adds two steps the desktop one lacks: set `room_game` to 640 x 480
+  (a new web room is 1024 x 768) and put both sprites' origin at *Top left* (the lesson's pictures are
+  imported with a centred origin; the reference project and Phase 4's 608 = 640 - 32 assume top-left).
+  The room is `room0` renamed, as in lesson 1 (the desktop lesson makes a second room and leaves the
+  empty `room0` first). New guards: block mock-ups carry `data-block` + a drawer colour class, checked
+  against `web/lessons/toolbox.json` (read from the running editor by `tools/dump_web_toolbox.py`;
+  a browser test keeps it current); `tests/test_web_lesson_follow.py` does the lesson in Chromium and
+  compares the saved project with `build_t02` (same objects, settings, events, actions, values; the
+  blocks' nested alarm and `value` parameter name are treated as the engines treat them), then plays it.
+  **It found a real bug, fixed in `3e4b9684`:** block-built alarms never fired in HTML5 / Kivy.
 - [ ] **L3** Lesson 3 *Pong* (EN + FR), followed through in Chromium.
 - [ ] **L4** Parent setting in the web object editor (drop-down beside Sprite; no cycles; desktop
   loads it; parent collisions work in Play) + tests.

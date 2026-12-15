@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,9 +10,18 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
     </style>
 </head>
 <body>
@@ -20,47 +29,58 @@
 
     <p>Let's add some polish to make your game feel complete!</p>
 
-    <h2>Keep Player on Screen</h2>
+    <h2>Keep the Player on Screen</h2>
     <div class="step">
-        <p>Open <code>obj_player</code> in the Blockly editor and add an <strong>Every step</strong> event
-        with boundary checks:</p>
+        Click <span class="ui">Edit</span> on <code>obj_player</code> and add an
+        <strong>Every step</strong> event (from <span class="cat">Events</span>) with two checks:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_step">Every step</span><br>
+            <span class="block b-control indent" data-block="if_condition">If my position x &lt; <span class="num">0</span> then</span><br>
+            <span class="block b-control indent" style="margin-left: 40px;" data-block="custom_set_variable">Set Variable &nbsp;Variable: x &nbsp;Value: 0</span><br>
+            <span class="block b-control indent" data-block="if_condition">If my position x &gt; <span class="num">608</span> then</span><br>
+            <span class="block b-control indent" style="margin-left: 40px;" data-block="custom_set_variable">Set Variable &nbsp;Variable: x &nbsp;Value: 608</span>
+        </div>
         <ul>
-            <li><strong>If</strong> <em>my position</em>: <em>x position</em> &lt; 0 <em>then</em> <strong>Set variable</strong> x to 0</li>
-            <li><strong>If</strong> <em>my position</em>: <em>x position</em> &gt; 608 <em>then</em> <strong>Set variable</strong> x to 608 (608 = room width 640 &minus; sprite width 32)</li>
+            <li>The <strong>If</strong> block is in <span class="cat">Control</span>. Choose
+                <strong>my position</strong> in its first list, then <strong>x</strong>, the sign
+                (<code>&lt;</code> or <code>&gt;</code>) and the number.</li>
+            <li><strong>Set Variable</strong> is in <span class="cat">Control</span> too: type
+                <code>x</code> as the variable and the same number as the value.</li>
+            <li>608 = room width 640 &minus; sprite width 32. This works because the origin is in the
+                top-left corner (Phase 1).</li>
         </ul>
-        <p>This prevents the player from leaving the screen.</p>
-    </div>
-
-    <div class="step">
+        This stops the player from leaving the screen.
     </div>
 
     <h2>Set a Background Color</h2>
     <div class="step">
-        <p>Open <code>room_game</code> in the Room Editor and set the background color
-        to a nice sky blue or dark space color.</p>
+        Open <code>room_game</code> with <span class="ui">Edit</span>, click the
+        <strong>Background</strong> color box and choose a night-sky blue (for example
+        <code>#101030</code>) or another color you like.
     </div>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Congratulations!</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Your first game is complete!</strong></p>
-        <p>Press <strong>F5</strong> to play the finished game. Catch as many stars as you can!</p>
+        <strong>Congratulations!</strong><br>
+        Your first game is complete! Click <span class="ui">▶ Play</span> and catch as many stars as you can!
+        Then keep a copy with <span class="ui">Save as .zip</span>.
     </div>
 
     <h2>Challenge Ideas</h2>
-    <div class="challenge">
-        <strong>Want to go further? Try these:</strong>
+    <div class="info">
+        Want to go further? Try these:
         <ul>
             <li>Add lives &mdash; lose a life when a star reaches the bottom</li>
             <li>Make stars fall faster as the score increases</li>
             <li>Add different colored stars worth different points</li>
-            <li>Add a "bad" object (bomb) that ends the game if caught</li>
-            <li>Add sound effects when catching stars</li>
+            <li>Add a "bad" object (a bomb) that ends the game if caught</li>
+            <li>Add a sound when you catch a star (<span class="ui">Import pictures or sounds</span>,
+                then a block from <span class="cat">Sound</span>)</li>
         </ul>
     </div>
 
-    <div class="info">
-        <strong>What's Next?</strong><br>
-        Explore more tutorials to learn about bouncing balls, puzzles, and platformers!
+    <div class="highlight">
+        <strong>What's Next?</strong> Choose <strong>Classic Pong: Two-Player Game</strong> in the list
+        at the top of this panel.
     </div>
 </body>
 </html>

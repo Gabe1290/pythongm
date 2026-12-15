@@ -46,17 +46,22 @@ def _catalogue(lang):
     return set(values)
 
 
-def _drawers(lang):
-    """The toolbox drawer names the block editor shows in this language."""
+def _drawer_names(lang):
+    """{English drawer name: the name the block editor shows in this language}."""
     workspace = (WEB / "data" / "blockly" / "blockly_workspace.html").read_text(encoding="utf-8")
     colours = re.search(r"TOOLBOX_GROUP_COLORS = \{(.*?)\}", workspace, re.S).group(1)
     english = re.findall(r"'([^']+)':", colours)
     if lang == "en":
-        return set(english)
+        return {e: e for e in english}
     i18n = (WEB / "data" / "blockly" / "blockly_i18n.js").read_text(encoding="utf-8")
     table = re.search(r"const CATEGORY_MESSAGES = \{(.*?)\n\};", i18n, re.S).group(1)
     block = re.search(rf"'{lang}': \{{(.*?)\}}", table, re.S).group(1)
-    return set(dict(re.findall(r"'([^']+)': '([^']+)'", block)).values())
+    return dict(re.findall(r"'([^']+)': '([^']+)'", block))
+
+
+def _drawers(lang):
+    """The toolbox drawer names the block editor shows in this language."""
+    return set(_drawer_names(lang).values())
 
 
 def _marked(html, cls):
@@ -101,6 +106,42 @@ def test_every_interface_word_is_the_editors_own(lang):
             assert word in drawers, f"{lang}/{folder}/{page}: no toolbox drawer is called {word!r}"
 
 
+TOOLBOX = json.loads((LESSONS / "toolbox.json").read_text(encoding="utf-8"))
+DRAWER_CLASS = {"b-events": "Events", "b-motion": "Motion", "b-looks": "Looks", "b-sound": "Sound",
+                "b-control": "Control", "b-sensing": "Sensing", "b-operators": "Operators", "b-variables": "Variables"}
+
+
+def _first_word(text):
+    return re.sub(r"^[^\w]+", "", text).split()[0].rstrip(":").lower()
+
+
+def _blocks(html):
+    """(drawer class, block type, the mock-up's own text) for each block mock-up."""
+    for m in re.finditer(r'<span class="block (b-[a-z]+)[^"]*"[^>]*data-block="([a-z_]+)"[^>]*>([^<]*)', html):
+        yield m.group(1), m.group(2), unescape(m.group(3)).strip()
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_block_mock_up_is_in_the_drawer_its_colour_says(lang):
+    shown = _drawer_names(lang)
+    count = 0
+    for folder, page, html in _pages(lang):
+        assert html.count("data-block=") == len(list(_blocks(html))), f"{lang}/{folder}/{page}: an unreadable mock-up"
+        for cls, block, text in _blocks(html):
+            drawer = TOOLBOX[lang][shown[DRAWER_CLASS[cls]]]
+            assert block in drawer, f"{lang}/{folder}/{page}: {block} is not in {DRAWER_CLASS[cls]}"
+            assert _first_word(text) == _first_word(drawer[block]), \
+                f"{lang}/{folder}/{page}: {text!r} does not read like the block ({drawer[block]!r})"
+            count += 1
+    assert count or "02_first_game" not in _index(lang)                 # lessons 2-4 do show blocks
+
+
+def test_the_toolbox_record_covers_both_languages():
+    assert set(TOOLBOX) == {"en", "fr"}
+    assert set(TOOLBOX["en"]) == _drawers("en") - {"My Blocks"}
+    assert set(TOOLBOX["fr"]) == _drawers("fr") - {"Mes Blocs"}
+
+
 def test_the_word_checks_catch_a_wrong_word():
     assert "Save as .zip" in _catalogue("en") and "Save as zip" not in _catalogue("en")
     assert "Détection" in _drawers("fr") and "Instance" not in _drawers("fr")
@@ -130,3 +171,15 @@ def test_the_panel_data_marks_web_lessons():
             assert lesson.get("web", False) == (lesson["folder"] in web), (lang, lesson["folder"])
     # a language without web lessons keeps the desktop text
     assert not any(lesson.get("web") for lesson in index["languages"]["de"])
+
+
+def _browser_ok():
+    from test_web_app_browser import _browser_ok as ok
+    return ok()
+
+
+@pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Chromium")
+def test_the_toolbox_record_is_current():
+    """web/lessons/toolbox.json is read from the running editor; regenerate: python tools/dump_web_toolbox.py"""
+    from tools.dump_web_toolbox import OUT, read_toolbox, render
+    assert OUT.read_text(encoding="utf-8") == render(read_toolbox())

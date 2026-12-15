@@ -17,14 +17,15 @@
    {
     "folder": "02_first_game",
     "title": "Your First Game: Catch the Star",
-    "description": "Create a simple game where you catch falling stars",
+    "description": "Make a simple game where you catch falling stars",
     "pages": [
      "01_introduction.html",
      "02_moving_player.html",
      "03_falling_stars.html",
      "04_scoring.html",
      "05_finishing.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "03_pong",
@@ -175,7 +176,8 @@
      "03_falling_stars.html",
      "04_scoring.html",
      "05_finishing.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "03_pong",

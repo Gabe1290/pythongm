@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -12,14 +12,16 @@
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
-
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-move { background-color: #5C81A6; }
-        .block-instance { background-color: #A65C81; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
     </style>
 </head>
 <body>
@@ -27,81 +29,74 @@
 
     <p>Now let's make stars appear at the top of the screen and fall down!</p>
 
-    <h2>Create the Star Sprite</h2>
-    <div class="step">
-        <ol>
-            <li>Create a new sprite named <code>spr_star</code></li>
-            <li>Draw a star or coin (32&times;32 pixels) and save</li>
-        </ol>
-    </div>
-
     <h2>Create the Star Object</h2>
     <div class="step">
         <ol>
-            <li>Create a new object named <code>obj_star</code></li>
-            <li>Set the sprite to <code>spr_star</code></li>
+            <li>Click <span class="ui">New</span> beside <strong>Objects</strong> and name it <code>obj_star</code></li>
+            <li>Click <span class="ui">Edit</span> on it and choose <code>spr_star</code> in the <strong>Sprite</strong> list</li>
         </ol>
+        (You already added <code>spr_star</code> and set its origin in Phase 1.)
     </div>
 
     <h2>Make Stars Fall</h2>
     <div class="step">
-        <ol>
-            <li>Double-click <code>obj_star</code> &rarr; <strong>Blockly</strong> tab</li>
-            <li>Add this block:</li>
-        </ol>
+        In <code>obj_star</code>'s blocks, add:
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">3</span></span>
+            <span class="block b-events" data-block="event_create">When created</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Set vertical speed to <span class="num">3</span></span>
         </div>
-        <p>Each star falls downward at speed 3 as soon as it appears.</p>
-    </div>
-
-    <div class="step">
+        <strong>When created</strong> is in <span class="cat">Events</span>,
+        <strong>Set vertical speed</strong> in <span class="cat">Motion</span>.
+        Each star falls downward at speed 3 as soon as it appears.
     </div>
 
     <h2>Create a Spawner</h2>
     <p>We need an invisible object that creates stars at random positions.</p>
-
     <div class="step">
         <ol>
-            <li>Create a new object named <code>obj_spawner</code></li>
-            <li><strong>No sprite needed</strong> (it will be invisible)</li>
+            <li>Click <span class="ui">New</span> beside <strong>Objects</strong> and name it <code>obj_spawner</code></li>
+            <li>No sprite needed (it will be invisible)</li>
         </ol>
     </div>
 
     <h2>Program the Spawner</h2>
     <div class="step">
-        <ol>
-            <li>Double-click <code>obj_spawner</code> &rarr; <strong>Blockly</strong> tab</li>
-            <li>Add these blocks:</li>
-        </ol>
+        Click <span class="ui">Edit</span> on <code>obj_spawner</code> and add these blocks:
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-move block-indent">Set Alarm 0 to <span class="block-num">60</span> steps</span>
+            <span class="block b-events" data-block="event_create">When created</span><br>
+            <span class="block b-control indent" data-block="set_alarm">Set alarm 0 to <span class="num">60</span> steps</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">When alarm 0 triggers</span><br>
-            <span class="block block-instance block-indent">Create instance of obj_star at x: random y: <span class="block-num">0</span></span><br>
-            <span class="block block-move block-indent">Set Alarm 0 to <span class="block-num">60</span> steps</span>
+            <span class="block b-events" data-block="event_alarm">When alarm 0 triggers</span><br>
+            <span class="block b-sensing indent" data-block="instance_create">Create obj_star at x:
+                <span class="block b-operators" data-block="math_random_int">random integer from <span class="num">0</span> to <span class="num">600</span></span>
+                y: <span class="num">0</span></span><br>
+            <span class="block b-control indent" data-block="set_alarm">Set alarm 0 to <span class="num">60</span> steps</span>
         </div>
-        <p>The When created event starts a timer. When the alarm fires (every second),
-        it creates a star at a random x position at the top of the screen, then restarts the timer.</p>
-    </div>
-
-    <div class="step">
+        <ul>
+            <li><strong>Set alarm</strong> is in <span class="cat">Control</span>;
+                <strong>When alarm 0 triggers</strong> in <span class="cat">Events</span></li>
+            <li><strong>Create obj_star at</strong> is in <span class="cat">Sensing</span>: choose
+                <code>obj_star</code> in it</li>
+            <li>For x, drag <strong>random integer from 0 to 600</strong> from
+                <span class="cat">Operators</span> into the x slot</li>
+        </ul>
+        The <strong>When created</strong> event starts a timer. When the alarm goes off (every second),
+        it creates a star at a random x position at the top of the screen, then starts the timer again.
     </div>
 
     <h2>Place the Spawner in the Room</h2>
     <div class="step">
         <ol>
-            <li>Open <code>room_game</code></li>
-            <li>Place <code>obj_spawner</code> anywhere (it's invisible, location doesn't matter)</li>
+            <li>Click <span class="ui">Edit</span> on <code>room_game</code></li>
+            <li>Choose <code>obj_spawner</code> in the <strong>Object</strong> list and click anywhere
+                (it's invisible, location doesn't matter)</li>
         </ol>
     </div>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Test Your Game!</h1>
+    <h2>Test Your Game!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        Click <span class="ui">▶ Play</span>!
         <ul>
             <li>Stars should fall from random positions at the top</li>
             <li>Move the player to dodge or reach them</li>
@@ -110,7 +105,7 @@
     </div>
 
     <div class="info">
-        Click "Next" to add collision and scoring.
+        Click <span class="ui">Next</span> to add collisions and scoring.
     </div>
 </body>
 </html>
