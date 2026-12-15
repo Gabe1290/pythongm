@@ -15,12 +15,13 @@ import { ACCEPT, importFile, kindOfFile } from './asset_import.js';
 import { browserProbe, browserThumbnail } from './image_probe.js';
 import { newProject } from './new_project.js';
 import { openTutorialPanel } from './tutorial_panel.js';
+import { setupPanes } from './panes.js';
 import { validateNewAssetName } from './asset_name.js';
 import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
+const state = { panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
 const LANGUAGE_KEY = 'pygm-web-language';
 const CREATABLE = ['objects', 'rooms'];
 
@@ -420,6 +421,7 @@ function applyTexts() {
   $('console').setAttribute('aria-label', t('gameMessages'));
   $('language').setAttribute('aria-label', t('language'));
   $('language').title = t('language');
+  state.panes?.relabel(t('resizePane'));
   if (state.store) $('autosave').textContent = state.store.available ? t('autosaveOn') : t('autosaveOff');
 }
 
@@ -471,6 +473,7 @@ async function init() {
   menu.value = getLanguage();
   menu.addEventListener('change', () => changeLanguage(menu.value));
   $('importInput').accept = ACCEPT;
+  state.panes = setupPanes($('shell'), { label: t('resizePane') });
   applyTexts();
   render();                                        // the page is usable text before the storage backend answers
   state.languageReady = loadLanguageData(getLanguage());

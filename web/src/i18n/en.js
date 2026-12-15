@@ -120,4 +120,5 @@ export default {
   roomObject: 'Object', roomGrid: 'Grid', roomSnap: 'Snap', roomWidth: 'Width', roomHeight: 'Height', roomBackground: 'Background',
   roomInfo: '{n} instance(s)',
   roomInfoSelected: '{n} instance(s) · {object} at {x}, {y}',
+  resizePane: 'Drag to resize',
 };

@@ -119,4 +119,5 @@ export default {
   roomObject: 'Objeto', roomGrid: 'Cuadrícula', roomSnap: 'Alinear', roomWidth: 'Ancho', roomHeight: 'Alto', roomBackground: 'Fondo',
   roomInfo: '{n} instancia(s)',
   roomInfoSelected: '{n} instancia(s) · {object} en {x}, {y}',
+  resizePane: 'Arrastra para cambiar el tamaño',
 };

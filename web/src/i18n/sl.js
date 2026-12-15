@@ -120,4 +120,5 @@ export default {
   roomObject: 'Objekt', roomGrid: 'Mreža', roomSnap: 'Pripni', roomWidth: 'Širina', roomHeight: 'Višina', roomBackground: 'Ozadje',
   roomInfo: 'primerki: {n}',
   roomInfoSelected: 'primerki: {n} · {object} na {x}, {y}',
+  resizePane: 'Povlecite za spremembo velikosti',
 };

@@ -120,4 +120,5 @@ export default {
   roomObject: 'Obiekt', roomGrid: 'Siatka', roomSnap: 'Przyciąganie', roomWidth: 'Szerokość', roomHeight: 'Wysokość', roomBackground: 'Tło',
   roomInfo: 'instancje: {n}',
   roomInfoSelected: 'instancje: {n} · {object} w {x}, {y}',
+  resizePane: 'Przeciągnij, aby zmienić rozmiar',
 };

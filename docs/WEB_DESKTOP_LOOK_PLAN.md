@@ -62,9 +62,15 @@ Blockly in both.
   The desktop's Blockly tab is not captured (QtWebEngine offscreen). Desktop facts seen: the object editor
   puts Sprite / Parent / Visible / Persistent / Stay destroyed / Solid at the top of its own tab (not in the
   right-hand pane); the room editor shows Width / Height / Background Color in the right-hand pane.
-- [ ] **U1 Shell.** CSS grid: toolbar · tree | centre | properties · status bar; panes resizable by drag
+- [x] **U1 Shell.** CSS grid: toolbar · tree | centre | properties · status bar; panes resizable by drag
   (sizes kept in the browser); existing elements moved into place with no behaviour change. Test helpers
   updated (D9).
+  *Done 2026-12-15:* `web/index.html` is a flex frame — `header#toolbar` / `nav#treePane` | `main#centre` |
+  `aside#properties` (empty and hidden until U4) | `aside#tutorial` / `footer#statusbar` (status, unsaved,
+  autosave, project summary). `web/src/panes.js`: splitters (drag, ←/→, Home = default; 160 px to half the
+  window; kept under `pygm-web-panes`); a splitter hides with its hidden pane. Every element id kept, so no
+  existing test needed a change. One new word, `resizePane`, in all ten languages. Below 62rem the panes
+  stack (U6 replaces this). Guard: `tests/test_web_panes.py`.
 - [ ] **U2 Toolbar.** The desktop's order and grouping, SVG icons (D5), tooltips, ▶ / ■ in one place,
   the ☰ menu (D3). Keyboard: Ctrl+S save .zip, F5 play (the browser's own F5 is reload — only when focus is
   in the editor, and a test proves the page does not reload).

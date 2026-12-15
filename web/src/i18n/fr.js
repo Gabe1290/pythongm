@@ -119,4 +119,5 @@ export default {
   roomObject: 'Objet', roomGrid: 'Grille', roomSnap: 'Aimanter', roomWidth: 'Largeur', roomHeight: 'Hauteur', roomBackground: 'Fond',
   roomInfo: '{n} instance(s)',
   roomInfoSelected: '{n} instance(s) · {object} en {x}, {y}',
+  resizePane: 'Glisser pour redimensionner',
 };

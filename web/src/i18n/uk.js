@@ -120,4 +120,5 @@ export default {
   roomObject: "Об'єкт", roomGrid: 'Сітка', roomSnap: "Прив'язка", roomWidth: 'Ширина', roomHeight: 'Висота', roomBackground: 'Тло',
   roomInfo: 'екземпляри: {n}',
   roomInfoSelected: 'екземпляри: {n} · {object} у {x}, {y}',
+  resizePane: 'Потягніть, щоб змінити розмір',
 };

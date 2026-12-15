@@ -119,4 +119,5 @@ export default {
   roomObject: 'Oggetto', roomGrid: 'Griglia', roomSnap: 'Aggancia', roomWidth: 'Larghezza', roomHeight: 'Altezza', roomBackground: 'Sfondo',
   roomInfo: '{n} istanza/e',
   roomInfoSelected: '{n} istanza/e · {object} in {x}, {y}',
+  resizePane: 'Trascina per ridimensionare',
 };

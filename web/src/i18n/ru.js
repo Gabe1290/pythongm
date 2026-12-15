@@ -120,4 +120,5 @@ export default {
   roomObject: 'Объект', roomGrid: 'Сетка', roomSnap: 'Привязка', roomWidth: 'Ширина', roomHeight: 'Высота', roomBackground: 'Фон',
   roomInfo: 'экземпляры: {n}',
   roomInfoSelected: 'экземпляры: {n} · {object} в {x}, {y}',
+  resizePane: 'Потяните, чтобы изменить размер',
 };
