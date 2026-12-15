@@ -1,0 +1,70 @@
+# Web versions of lessons 1–4 (EN + FR)
+
+Written 2026-12-15. Resume state: the checkboxes below. Parent plan: `docs/WEB_IDE_LITE_PLAN.md`
+("Open candidates").
+
+## Why
+
+The web editor's Lessons panel shows the desktop lessons (`Tutorials/`, copied by
+`tools/gen_web_data.py`). They describe the desktop app: File menu, right-click in the asset tree,
+F5, the Sprite Editor, *Import Image...* from a folder. The panel opens with a note that maps those
+terms, but a student still has to translate every step. Checked in the running editor (2026-12-15),
+the differences are bigger than the note admits:
+
+- **Toolbox drawers.** The web blocks are grouped like Scratch: Events, Motion, Looks, Sound,
+  Control, Sensing, Operators, Variables, My Blocks (FR: Événements, Mouvement, Apparence, Son,
+  Contrôle, Détection, Opérateurs, Variables, Mes Blocs). The desktop lessons name other places
+  (*Movement*, *Instance*, *Score/Lives/Health*, *Output*, *Game*). *Destroy other instance* is in
+  **Sensing**; *Add to score*, *Draw score*, *Draw lives*, *Show High-Score Table* in **Variables**;
+  *End Game*, *Set Alarm*, *Set Variable* in **Control**; *Show message*, *Draw text*, *Set Draw
+  Color*, *Draw Variable* in **Looks**.
+- **No drawing.** Pictures come from *Add this lesson's pictures* or *Import pictures or sounds*.
+- **Making things.** *New* beside **Objects** / **Rooms**; *Edit*, *Rename*, *Delete* on each row.
+  An object's Sprite / Visible / Solid / Persistent are above its blocks.
+- **Rooms.** A new project's `room0` is 1024 × 768; Width / Height / Grid / Snap / Background
+  (a colour) are above the room. Click or drag to place, *Erase* or the right button to remove.
+  One Grid value (no separate 32 × 16).
+- **Test and keep.** *▶ Play* / *■ Stop* (not F5, not a window); *Save as .zip*; *Export game
+  (.html)*; autosave in the browser.
+- **No Parent.** The web object editor cannot set an object's parent, which Breakout needs.
+
+## Decisions
+
+- **D1 Where the text lives.** `web/lessons/<lang>/index.json` + `web/lessons/<lang>/<folder>/<page>.html`,
+  for `en` and `fr`. Not under `Tutorials/` (the desktop scans that folder for lessons and
+  languages). `gen_web_data.py` uses a web page where one exists and the desktop page otherwise, so
+  de/es/it/pl/pt/ru/sl/uk keep today's behaviour (desktop text + the note). The Pages workflow drops
+  `web/lessons/` from the site (it only needs `data/tutorials/`).
+- **D2 Same lessons, same games.** Same titles, page count, object names, numbers and steps, so the
+  finished projects equal `tools/tutorial_reference_projects.py` and the teacher resources
+  (`docs/handouts/`) still describe the same game. Only *how* a step is done changes. Where the
+  desktop lesson is wrong for both apps (a 640-wide room in a 1024-wide default), the web lesson says
+  to set the size.
+- **D3 Looks.** The desktop pages' own HTML/CSS (step boxes, block mock-ups), so the panel looks
+  the same. No screenshots in the first pass (they could not be checked for freshness in CI).
+- **D4 The note.** `index.json` marks a lesson `"web": true`; the panel hides the
+  "written for the desktop app" note for those.
+- **D5 Checked words.** Interface words are marked `<span class="ui">…</span>` and toolbox drawers
+  `<span class="cat">…</span>`; a test checks each against the editor's catalogue
+  (`web/src/i18n/<lang>.js`) and the drawer names, so a renamed button fails the build.
+- **D6 Parent.** Breakout gets a real **Parent** setting in the web editor (L4) rather than a
+  rewritten lesson: parents are the lesson's teaching point.
+
+## Units (one commit each, pushed)
+
+- [ ] **L1** Infrastructure + lesson 1 (EN + FR): source folder, generator, `"web"` flag, panel
+  note hidden, Pages workflow excludes sources, `tests/test_web_lessons.py` (structure, EN/FR page
+  parity, D5 words, French accents, freshness), lesson 1's four pages.
+- [ ] **L2** Lesson 2 *Catch the Star* (EN + FR), followed through in Chromium.
+- [ ] **L3** Lesson 3 *Pong* (EN + FR), followed through in Chromium.
+- [ ] **L4** Parent setting in the web object editor (drop-down beside Sprite; no cycles; desktop
+  loads it; parent collisions work in Play) + tests.
+- [ ] **L5** Lesson 4 *Breakout* (EN + FR), followed through in Chromium (incl. the high-score
+  table and End Game in Play).
+- [ ] **L6** Wrap-up: parent plan, `PROJECT_STATUS.md`, CLAUDE.md note, wiki `Web-Editor` page
+  mentions the web lessons. Publishing (Pages workflow, wiki push) only with the owner's go-ahead.
+
+## Not in scope
+
+Other languages (they keep the desktop text + note); lessons 15/16; screenshots; changing the
+desktop lessons (their wrong drawer names stay in `TODO.md`).
