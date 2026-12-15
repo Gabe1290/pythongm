@@ -5,17 +5,17 @@ Written 2026-12-14. **Status: scope settled 2026-12-14** (owner answered O1–O6
 The next unit is W1. Work it unit by unit, one commit
 each; the checkboxes are the resume state.
 
-## Where to pick up (2026-12-14)
+## Where to pick up (2026-12-15)
 
-W1-W13 are done, committed and pushed. **Nothing is published yet**: both steps wait for the owner's decision --
-running *Publish web editor* (`.github/workflows/web-pages.yml`, manual only; one-time *Settings → Pages → Source:
-GitHub Actions*) and pushing the wiki (`scripts/sync_wiki.sh push`, new pages `Web-Editor`/`Web-Editor_fr`). After
-a publish, W0b (a real Google Site embed) becomes possible; it is a human step. The later stages below are not
-scheduled.
+W1-W13 are done, committed and pushed. **Published 2026-12-15** (owner's go-ahead): Pages enabled with source
+*GitHub Actions*, *Publish web editor* run once (succeeded) -- the editor is at
+https://gabe1290.github.io/pythongm/ -- and the wiki pushed (`Web-Editor`/`Web-Editor_fr`, Breakout checkpoint
+zip). Re-publish after web changes by running the workflow again (it stays manual). Next is W0b (a real Google
+Site embed), a human step. The later stages below are not scheduled.
 W10 put the interface in ten languages (en, fr, de, es, it, pl, pt, ru, sl, uk); none of the
 non-French catalogues has had a native speaker's read.
 Open candidates for the next unit (none decided; ask the owner):
-- Publish (above), then W0b.
+- W0b (the owner embeds the published editor in a Google Site).
 - Web versions of lessons 1-4 (FR + EN): the lesson texts describe the desktop app (menus, F5, the Sprite Editor).
 - Wiki `Web-Editor` page in the other seven languages (de, es, it, pt, ru, sl, uk).
 - The Breakout lesson's wrong toolbox categories (`TODO.md` "Tutorials", found in W12).
@@ -397,7 +397,7 @@ play, sound). Until then the table above is a stand-in, not a verdict.
     Logged in `TODO.md`.
 - [x] **W13** Hosting docs (GitHub Pages / any static host / opened from a USB stick) and a wiki
   page; **publishing is outward-facing — needs explicit approval.**
-  Done 2026-12-14 (written, tested, committed; **not published**, see "Where to pick up").
+  Done 2026-12-14 (written, tested, committed); published 2026-12-15.
   - `docs/WEB_HOSTING.md`: what there is to host (5.5 MB of files, no server program, nothing sent anywhere,
     internet only for Pyodide games), `?lang=` / `?edition=junior` links, drafts tied to one address, then
     GitHub Pages, any static host, USB stick / shared drive, Google Sites (link recommended; the embed's real

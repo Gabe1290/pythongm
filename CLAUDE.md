@@ -2909,9 +2909,9 @@ tables). W11: *Export game* = the desktop HTML5 export's single file, byte-ident
 checkpoint round-trips web → desktop unchanged (`tools/compare_projects.py`); Chromium + Firefox pass, WebKit
 needs `sudo playwright install-deps` on Linux. W13: `docs/WEB_HOSTING.md`, `web/serve.py`, a **manual-only**
 Pages workflow (`.github/workflows/web-pages.yml`), wiki `Web-Editor` (+ `_fr`).
-- **Waiting for the owner:** running *Publish web editor* (one-time *Settings → Pages → Source: GitHub Actions*)
-  and `scripts/sync_wiki.sh push` (new Web-Editor pages + the regenerated Breakout checkpoint zip). Never run either
-  without explicit approval.
+- **Published 2026-12-15** (owner approved): Pages enabled (source *GitHub Actions*), the editor is at
+  https://gabe1290.github.io/pythongm/, wiki pushed. Re-running *Publish web editor* or `sync_wiki.sh push` still
+  needs the owner's explicit approval each time.
 - **Landmines:** the browser tests **skip silently** without Playwright and `node` -- read `-rs`. The editor never
   runs from `file://` (Chromium blocks the modules; Firefox cannot fetch data): use `web/serve.py`, which also
   stops Windows' registry from serving `.js` as `text/plain`. `test_web_app_browser.site` is function-scoped; a

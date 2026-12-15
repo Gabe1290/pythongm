@@ -433,8 +433,8 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 - `RELEASE_QA_CHECKLIST.md` — the standing manual pass (55 unticked).
 - `WEB_IDE_LITE_PLAN.md` — a browser-only editor for juniors/beginners (`web/`). W0–W13 done
   2026-12-14 (editors, Play, export, lessons 1–4, ten languages, tutorial round-trip, hosting docs).
-  **Not published yet** (GitHub Pages workflow and wiki push wait for the owner); then W0b (real
-  Google Sites embed, a human step). Its "Where to pick up" lists the next candidates.
+  **Published 2026-12-15** at https://gabe1290.github.io/pythongm/ (wiki pushed too); next W0b
+  (real Google Sites embed, a human step). Its "Where to pick up" lists the next candidates.
 
 ## What was deleted, and why it's safe
 
