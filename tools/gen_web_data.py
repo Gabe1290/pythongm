@@ -398,6 +398,10 @@ def generate_blockly():
 # ---------------------------------------------------------------- tutorials and the blank project (W9)
 
 TUTORIALS_SOURCE = ROOT / "Tutorials"
+# Lessons rewritten for the web editor (docs/WEB_LESSONS_PLAN.md): web/lessons/<lang>/index.json + pages.
+# A lesson listed there replaces the desktop text in that language and is marked "web": true (the panel
+# then hides its "written for the desktop app" note); every other lesson and language is the desktop's.
+WEB_LESSONS_SOURCE = ROOT / "web" / "lessons"
 TUTORIALS_DIR = OUT_DIR / "tutorials"
 WEB_LESSONS = ("01_getting_started", "02_first_game", "03_pong", "04_breakout")
 # The web editor cannot draw, so the lessons that ship no picture files get the reference projects' art
@@ -432,12 +436,20 @@ def generate_tutorials():
     for lang, source in dirs:
         listed = {t["folder"]: t for t in
                   json.loads((source / "index.json").read_text(encoding="utf-8"))["tutorials"]}
+        web_source = WEB_LESSONS_SOURCE / lang
+        web_listed = {}
+        if (web_source / "index.json").is_file():
+            web_listed = {t["folder"]: t for t in
+                          json.loads((web_source / "index.json").read_text(encoding="utf-8"))["tutorials"]}
         lessons = []
         for folder in WEB_LESSONS:
-            entry = listed[folder]
-            lessons.append({k: entry[k] for k in ("folder", "title", "description", "pages")})
+            entry, pages_from = (web_listed[folder], web_source) if folder in web_listed else (listed[folder], source)
+            lesson = {k: entry[k] for k in ("folder", "title", "description", "pages")}
+            if folder in web_listed:
+                lesson["web"] = True
+            lessons.append(lesson)
             for page in entry["pages"]:
-                text[f"{lang}/{folder}/{page}"] = (source / folder / page).read_text(encoding="utf-8")
+                text[f"{lang}/{folder}/{page}"] = (pages_from / folder / page).read_text(encoding="utf-8")
         index["languages"][lang] = lessons
     for folder in WEB_LESSONS:
         pictures = lesson_pictures(folder)

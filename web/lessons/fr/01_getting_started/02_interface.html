@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        h3 { color: #34495e; font-size: 14px; }
+        .panel { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .panel-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <h2>L’éditeur</h2>
+    <p>La page a trois parties : les boutons en haut, votre projet au milieu et ce panneau de
+      leçons à droite.</p>
+
+    <div class="panel">
+      <div class="panel-title">1. Les boutons du haut</div>
+      <ul>
+        <li><span class="ui">Nouveau projet</span> commence un projet vide.</li>
+        <li><span class="ui">Ouvrir un projet (.zip)</span> ouvre un projet enregistré auparavant.</li>
+        <li><span class="ui">Enregistrer en .zip</span> télécharge votre projet en un seul fichier.</li>
+        <li><span class="ui">▶ Jouer</span> lance votre jeu dans la page ;
+          <span class="ui">■ Arrêter</span> l’arrête.</li>
+        <li><span class="ui">Exporter le jeu (.html)</span> crée un fichier que tout le monde peut
+          ouvrir dans un navigateur pour jouer.</li>
+        <li><span class="ui">Importer des images ou des sons</span> ajoute vos propres fichiers au projet.</li>
+        <li><span class="ui">Leçons</span> ouvre ce panneau.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">2. Votre projet</div>
+      <p>Sous les boutons, votre projet est rangé par type :</p>
+      <ul>
+        <li><strong>Objets</strong> : les éléments du jeu, avec leurs comportements ;</li>
+        <li><strong>Sprites</strong> : les images que portent les objets ;</li>
+        <li><strong>Salles</strong> : les niveaux et les écrans ;</li>
+        <li><strong>Sons</strong> : bruitages et musiques (dès que vous en ajoutez).</li>
+      </ul>
+      <p><span class="ui">Nouveau</span>, à côté de <strong>Objets</strong> ou de
+        <strong>Salles</strong>, en crée un nouveau. Chaque ligne a les boutons
+        <span class="ui">Modifier</span>, <span class="ui">Renommer</span> et
+        <span class="ui">Supprimer</span>.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">3. Les éditeurs</div>
+      <p><span class="ui">Modifier</span> ouvre un éditeur au-dessus des listes :</p>
+      <ul>
+        <li>un <strong>objet</strong> montre son sprite et ses réglages, puis ses blocs.
+          <span class="ui">Blocs</span> et <span class="ui">Liste</span> montrent les mêmes
+          comportements de deux façons ;</li>
+        <li>une <strong>salle</strong> montre le niveau : choisissez un objet et cliquez pour le
+          placer ;</li>
+        <li>un <strong>sprite</strong> montre son image et la position de son origine.</li>
+      </ul>
+      <p><span class="ui">Fermer</span>, à côté du titre de l’éditeur, le ferme.</p>
+    </div>
+
+    <div class="highlight"> <strong>Votre travail est conservé :</strong> pendant que vous
+      travaillez, votre projet est gardé dans ce navigateur, même si vous fermez la page. Pour en
+      garder une copie ou le continuer sur un autre ordinateur, utilisez
+      <span class="ui">Enregistrer en .zip</span>. </div>
+</body>
+</html>

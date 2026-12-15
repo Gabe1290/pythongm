@@ -79,7 +79,7 @@ def test_panel_pages_and_languages(site, browser_page):
 def test_lesson_one_from_an_empty_project(site, tmp_path, browser_page):
     page = browser_page
     page.set_viewport_size({"width": 1500, "height": 1000})
-    page.goto(site)
+    page.goto(site + "?lang=en")                               # the messages below are English, whatever the machine's language
     page.once("dialog", lambda d: d.accept("bad/name"))
     page.click("#newProject")
     page.wait_for_function("document.getElementById('status').dataset.kind === 'error'")
@@ -90,6 +90,8 @@ def test_lesson_one_from_an_empty_project(site, tmp_path, browser_page):
     page.wait_for_selector("#tutorial .pictures")
     page.click("#tutorial .pictures")
     page.wait_for_function("window.pygmWeb.project.assets().has('sprites', 'spr_player')")
+    # the import is over only once it says so (a click while it runs is ignored, not an "already")
+    page.wait_for_function("document.getElementById('status').textContent.includes('Imported')")
     page.click("#tutorial .pictures")                          # again: nothing is doubled
     page.wait_for_function("document.getElementById('status').textContent.includes('already')")
     assert page.evaluate("window.pygmWeb.project.assets().names('sprites')") == ["spr_player"]
@@ -120,3 +122,21 @@ def test_lesson_one_from_an_empty_project(site, tmp_path, browser_page):
     assert assets["objects"]["obj_player"]["sprite"] == "spr_player"
     assert [i["object_name"] for i in assets["rooms"]["room_game"]["instances"]] == ["obj_player"]
     assert not assets["sprites"]["spr_player"].get("file_missing")
+
+
+@needs_browser
+def test_the_desktop_note_only_shows_on_desktop_lessons(site, browser_page):
+    """docs/WEB_LESSONS_PLAN.md D4: a lesson written for the web editor has no "written for the desktop" note."""
+    page = browser_page
+    page.set_viewport_size({"width": 1400, "height": 900})
+    page.goto(site + "?lang=en")
+    page.click("#lessons")
+    page.wait_for_selector("#tutorial iframe")
+    note = page.locator("#tutorial p.muted").first
+    lessons = json.loads((DATA / "index.json").read_text(encoding="utf-8"))["languages"]
+    for lang in ("en", "de"):
+        page.select_option("#tutorial .language", lang)
+        for i, lesson in enumerate(lessons[lang]):
+            page.select_option("#tutorial .lesson", str(i))
+            assert note.is_hidden() == bool(lesson.get("web")), (lang, lesson["folder"])
+    assert lessons["en"][0].get("web") and not lessons["de"][0].get("web")

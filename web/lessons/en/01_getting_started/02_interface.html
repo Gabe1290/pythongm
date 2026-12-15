@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        h3 { color: #34495e; font-size: 14px; }
+        .panel { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .panel-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <h2>The Editor</h2>
+    <p>The page has three parts: the buttons at the top, your project in the middle, and this
+      lessons panel on the right.</p>
+
+    <div class="panel">
+      <div class="panel-title">1. The Buttons at the Top</div>
+      <ul>
+        <li><span class="ui">New project</span> starts an empty project.</li>
+        <li><span class="ui">Open a project (.zip)</span> opens a project you saved before.</li>
+        <li><span class="ui">Save as .zip</span> downloads your project as one file.</li>
+        <li><span class="ui">▶ Play</span> runs your game on the page;
+          <span class="ui">■ Stop</span> ends it.</li>
+        <li><span class="ui">Export game (.html)</span> makes a file anyone can play in a browser.</li>
+        <li><span class="ui">Import pictures or sounds</span> adds your own files to the project.</li>
+        <li><span class="ui">Lessons</span> opens this panel.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">2. Your Project</div>
+      <p>Below the buttons, your project is listed by type:</p>
+      <ul>
+        <li><strong>Objects</strong>: the things in your game, with their behaviors</li>
+        <li><strong>Sprites</strong>: the pictures objects wear</li>
+        <li><strong>Rooms</strong>: the levels and screens</li>
+        <li><strong>Sounds</strong>: sound effects and music (once you add some)</li>
+      </ul>
+      <p><span class="ui">New</span> beside <strong>Objects</strong> or <strong>Rooms</strong>
+        makes a new one. Each line has <span class="ui">Edit</span>,
+        <span class="ui">Rename</span> and <span class="ui">Delete</span>.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">3. The Editors</div>
+      <p><span class="ui">Edit</span> opens an editor above the lists:</p>
+      <ul>
+        <li>An <strong>object</strong> shows its sprite and settings, then its blocks.
+          <span class="ui">Blocks</span> and <span class="ui">List</span> show the same
+          behaviors in two ways.</li>
+        <li>A <strong>room</strong> shows the level: pick an object and click to place it.</li>
+        <li>A <strong>sprite</strong> shows its picture and where its origin is.</li>
+      </ul>
+      <p><span class="ui">Close</span> beside the editor's title closes it.</p>
+    </div>
+
+    <div class="highlight"> <strong>Your work is kept:</strong> while you edit, your project is
+      kept in this browser, even if you close the page. To keep a copy for yourself or move it to
+      another computer, use <span class="ui">Save as .zip</span>. </div>
+</body>
+</html>

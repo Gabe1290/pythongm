@@ -1,109 +1,67 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            line-height: 1.5;
-            padding: 10px;
-            background-color: #f9f9f9;
-        }
-        h1 {
-            color: #2c3e50;
-            font-size: 18px;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
-        }
-        h2 {
-            color: #34495e;
-            font-size: 14px;
-        }
-        .topic {
-            background-color: #ffffff;
-            border: 1px solid #dee2e6;
-            border-radius: 5px;
-            padding: 10px;
-            margin: 10px 0;
-        }
-        .topic-title {
-            font-weight: bold;
-            color: #3498db;
-            margin-bottom: 5px;
-        }
-        .highlight {
-            background-color: #fff3cd;
-            padding: 10px;
-            border-left: 4px solid #ffc107;
-            margin: 10px 0;
-        }
-        .info {
-            background-color: #d1ecf1;
-            padding: 10px;
-            border-left: 4px solid #17a2b8;
-            margin: 10px 0;
-        }
-        code {
-            background-color: #e9ecef;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-family: monospace;
-        }
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .topic { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .topic-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
     </style>
 </head>
 <body>
     <h1>Next Steps</h1>
 
-    <p>Now that you know the basics, here are some topics to explore:</p>
+    <p>Now that you know the basics, here are some things to explore:</p>
+
+    <div class="topic">
+        <div class="topic-title">Keep Your Work</div>
+        <p><span class="ui">Save as .zip</span> downloads your project. Later,
+        <span class="ui">Open a project (.zip)</span> opens it again, on any computer. The same
+        file also opens in the desktop PyGameMaker.</p>
+    </div>
 
     <div class="topic">
         <div class="topic-title">Adding Movement</div>
-        <p>Open your object and add a <strong>Keyboard</strong> event.
-        Use actions like "Move in Direction" or "Set Speed" to make your
-        object respond to key presses.</p>
+        <p>Open your object with <span class="ui">Edit</span>. In the <span class="cat">Events</span>
+        drawer, drag a <strong>Keyboard (held)</strong> block into the workspace, then snap
+        <strong>Set horizontal speed</strong> from <span class="cat">Motion</span> inside it.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Collision Detection</div>
-        <p>Create another object (like a wall) and add a <strong>Collision</strong>
-        event to your player. Use actions to stop movement or change direction
-        when objects collide.</p>
+        <div class="topic-title">Collisions</div>
+        <p>Make another object (like a wall) and give your player a
+        <strong>When colliding with</strong> event, from <span class="cat">Events</span>. Put
+        blocks inside it to stop or turn around when the two objects touch.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Visual Programming with Blockly</div>
-        <p>PyGameMaker supports Blockly visual programming. In the Object Editor,
-        switch to <strong>Blockly Mode</strong> to create behaviors by connecting
-        blocks instead of writing code.</p>
+        <div class="topic-title">Blocks or List</div>
+        <p>An object's behaviors can be shown as <span class="ui">Blocks</span> or as a
+        <span class="ui">List</span>. Both show the same events; the lessons use blocks.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Multiple Rooms</div>
-        <p>Create more rooms for different levels. Use the "Go to Room" action
-        to switch between them when the player reaches a goal or door.</p>
+        <div class="topic-title">More Rooms</div>
+        <p>Click <span class="ui">New</span> beside <strong>Rooms</strong> to make more levels. The
+        <strong>Go to next room</strong> block, in <span class="cat">Control</span>, moves the
+        player on. The game starts in the first room of the list.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Exporting Your Game</div>
-        <p>When your game is ready, go to <code>File &gt; Export as HTML5</code>
-        to create a web version that can be played in any browser!</p>
+        <div class="topic-title">Sharing Your Game</div>
+        <p>When your game is ready, click <span class="ui">Export game (.html)</span>. You get one
+        file that plays in any web browser: send it to a friend!</p>
     </div>
 
     <div class="info">
-        <strong>More Tutorials Coming Soon!</strong><br>
-        Check back for tutorials on:
-        <ul>
-            <li>Creating animations</li>
-            <li>Adding sounds and music</li>
-            <li>Score and lives systems</li>
-            <li>Enemy AI patterns</li>
-        </ul>
-    </div>
-
-    <div class="highlight">
-        <strong>Need Help?</strong> Press <code>F1</code> for documentation,
-        or visit the PyGameMaker GitHub page for more resources.
+        <strong>Next lesson:</strong> choose <strong>Your First Game: Catch the Star</strong> in the
+        list at the top of this panel, and make a real game.
     </div>
 </body>
 </html>

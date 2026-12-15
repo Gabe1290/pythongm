@@ -52,9 +52,13 @@ the differences are bigger than the note admits:
 
 ## Units (one commit each, pushed)
 
-- [ ] **L1** Infrastructure + lesson 1 (EN + FR): source folder, generator, `"web"` flag, panel
+- [x] **L1** Infrastructure + lesson 1 (EN + FR): source folder, generator, `"web"` flag, panel
   note hidden, Pages workflow excludes sources, `tests/test_web_lessons.py` (structure, EN/FR page
   parity, D5 words, French accents, freshness), lesson 1's four pages.
+  Done 2026-12-15. Also fixed: `test_lesson_one_from_an_empty_project` failed on any machine whose browser
+  language is not English (it waited for the English "already"); it now opens `?lang=en`. Note for later
+  units: Playwright's Chromium takes the system language, so a browser test that reads messages must set
+  `?lang=`; several older web browser tests still call `page.goto(site)` bare.
 - [ ] **L2** Lesson 2 *Catch the Star* (EN + FR), followed through in Chromium.
 - [ ] **L3** Lesson 3 *Pong* (EN + FR), followed through in Chromium.
 - [ ] **L4** Parent setting in the web object editor (drop-down beside Sprite; no cycles; desktop

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .topic { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .topic-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <h1>Et ensuite ?</h1>
+
+    <p>Vous connaissez maintenant les bases. Voici quelques pistes à explorer :</p>
+
+    <div class="topic">
+        <div class="topic-title">Garder votre travail</div>
+        <p><span class="ui">Enregistrer en .zip</span> télécharge votre projet. Plus tard,
+        <span class="ui">Ouvrir un projet (.zip)</span> le rouvre, sur n’importe quel ordinateur.
+        Le même fichier s’ouvre aussi dans PyGameMaker pour ordinateur.</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">Ajouter du mouvement</div>
+        <p>Ouvrez votre objet avec <span class="ui">Modifier</span>. Dans le tiroir
+        <span class="cat">Événements</span>, glissez un bloc <strong>Clavier (maintenue)</strong>
+        dans l’espace de travail, puis emboîtez-y le bloc <strong>définir vitesse horizontale</strong>
+        du tiroir <span class="cat">Mouvement</span>.</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">Les collisions</div>
+        <p>Créez un autre objet (par exemple un mur) et donnez à votre joueur un événement
+        <strong>Quand collision avec</strong>, du tiroir <span class="cat">Événements</span>.
+        Mettez-y des blocs pour s’arrêter ou faire demi-tour quand les deux objets se touchent.</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">Blocs ou liste</div>
+        <p>Les comportements d’un objet s’affichent en <span class="ui">Blocs</span> ou en
+        <span class="ui">Liste</span>. Les deux montrent les mêmes événements ; les leçons
+        utilisent les blocs.</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">Plusieurs salles</div>
+        <p>Cliquez sur <span class="ui">Nouveau</span> à côté de <strong>Salles</strong> pour créer
+        d’autres niveaux. Le bloc <strong>Aller au niveau suivant</strong>, du tiroir
+        <span class="cat">Contrôle</span>, fait passer le joueur au suivant. Le jeu commence dans la
+        première salle de la liste.</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">Partager votre jeu</div>
+        <p>Quand votre jeu est prêt, cliquez sur <span class="ui">Exporter le jeu (.html)</span>.
+        Vous obtenez un seul fichier qui se joue dans n’importe quel navigateur : envoyez-le à un
+        ami !</p>
+    </div>
+
+    <div class="info">
+        <strong>Leçon suivante :</strong> choisissez <strong>Votre premier jeu : Attrapez
+        l'étoile</strong> dans la liste en haut de ce panneau, et créez un vrai jeu.
+    </div>
+</body>
+</html>

@@ -1,119 +1,81 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            line-height: 1.5;
-            padding: 10px;
-            background-color: #f9f9f9;
-        }
-        h1 {
-            color: #2c3e50;
-            font-size: 18px;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
-        }
-        h2 {
-            color: #34495e;
-            font-size: 14px;
-        }
-        .step {
-            background-color: #ffffff;
-            border: 1px solid #dee2e6;
-            border-radius: 5px;
-            padding: 10px;
-            margin: 10px 0;
-        }
-        .step-number {
-            display: inline-block;
-            background-color: #3498db;
-            color: white;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 24px;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-        .step-title {
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        .highlight {
-            background-color: #fff3cd;
-            padding: 10px;
-            border-left: 4px solid #ffc107;
-            margin: 10px 0;
-        }
-        .success {
-            background-color: #d4edda;
-            padding: 10px;
-            border-left: 4px solid #28a745;
-            margin: 10px 0;
-        }
-        code {
-            background-color: #e9ecef;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-family: monospace;
-        }
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .step { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .step-number { display: inline-block; background-color: #3498db; color: white; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; }
+        .step-title { font-weight: bold; color: #2c3e50; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
     </style>
 </head>
 <body>
     <h1>Creating Your First Project</h1>
 
-    <p>Let's create a simple project step by step.</p>
+    <p>Let's make a small project step by step.</p>
 
     <div class="step">
         <span class="step-number">1</span>
         <span class="step-title">Create a New Project</span>
-        <p>Go to <code>File &gt; New Project</code> (or press <code>Ctrl+N</code>).</p>
-        <p>Enter a name for your project and choose where to save it.</p>
+        <p>Click <span class="ui">New project</span> and type a name, for example
+        <code>first_game</code>. Use letters, digits and <code>_</code>, no spaces.</p>
     </div>
 
     <div class="step">
         <span class="step-number">2</span>
-        <span class="step-title">Create a Sprite</span>
-        <p>Right-click on <strong>Sprites</strong> in the asset tree and select
-        <code>Create New Sprite</code>.</p>
-        <p>Name it "spr_player". Double-click it to open the Sprite Editor and draw a simple character, or right-click it and select <strong>Import Image...</strong> to load an existing image file.</p>
+        <span class="step-title">Add a Sprite</span>
+        <p>You cannot draw here, so the pictures come ready-made. Click
+        <span class="ui">Add this lesson's pictures</span> at the top of this panel:
+        <code>spr_player</code> appears under <strong>Sprites</strong>.</p>
+        <p>You can also use a picture of your own: <span class="ui">Import pictures or sounds</span>,
+        or drop the file on the page. The sprite takes the file's name; use
+        <span class="ui">Rename</span> to call it <code>spr_player</code>.</p>
     </div>
 
     <div class="step">
         <span class="step-number">3</span>
         <span class="step-title">Create an Object</span>
-        <p>Right-click on <strong>Objects</strong> and select <code>Create New Object</code>.</p>
-        <p>Name it "obj_player" and assign the sprite you just created.</p>
+        <p>Click <span class="ui">New</span> beside <strong>Objects</strong> and name it
+        <code>obj_player</code>.</p>
+        <p>Click <span class="ui">Edit</span> on <code>obj_player</code>, then choose
+        <code>spr_player</code> in the <strong>Sprite</strong> list above its blocks.</p>
     </div>
 
     <div class="step">
         <span class="step-number">4</span>
         <span class="step-title">Rename the Room</span>
-        <p>Every new project already contains a room called <code>room0</code>. Right-click it under <strong>Rooms</strong> and select <code>Rename</code>.</p>
-        <p>Rename it to "room_game". This will be your first game level.</p>
+        <p>Every new project already contains a room called <code>room0</code>. Click
+        <span class="ui">Rename</span> on its line and call it <code>room_game</code>.
+        This will be your first game level.</p>
     </div>
 
     <div class="step">
         <span class="step-number">5</span>
         <span class="step-title">Place Your Object</span>
-        <p>Double-click your room to open the Room Editor.</p>
-        <p>Select your object from the list and click in the room to place it.</p>
+        <p>Click <span class="ui">Edit</span> on <code>room_game</code> to open the room.</p>
+        <p>Choose <code>obj_player</code> in the <strong>Object</strong> list above the room, then
+        click in the room to place it. Clicked in the wrong place? Click
+        <span class="ui">Undo</span>, or click the object with the right mouse button to remove it.</p>
     </div>
 
     <div class="step">
         <span class="step-number">6</span>
         <span class="step-title">Test Your Game</span>
-        <p>Press <code>F5</code> or go to <code>Build &gt; Test Game</code>.</p>
-        <p>A window will open showing your game with the object you placed!</p>
+        <p>Click <span class="ui">▶ Play</span>. Your game appears on the page with the object you
+        placed! Click <span class="ui">■ Stop</span> when you are done.</p>
     </div>
 
+    <div class="highlight"> <strong>Tip:</strong> if the game does not react to the keyboard
+      later on, click once inside the game. </div>
+
     <div class="success">
-        <strong>Congratulations!</strong> You've created your first PyGameMaker project!
-        It doesn't do much yet, but you'll learn how to add behaviors in the next tutorials.
+        <strong>Congratulations!</strong> You've made your first PyGameMaker project!
+        It doesn't do much yet, but you'll learn how to add behaviors in the next lessons.
     </div>
 </body>
 </html>

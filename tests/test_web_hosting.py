@@ -59,9 +59,9 @@ def test_the_trigger_reader_sees_a_push_trigger():
 
 
 def _site(tmp_path):
-    """The folder the Pages workflow publishes: web/ without test/ and package.json."""
+    """The folder the Pages workflow publishes: web/ without test/, package.json and lessons/."""
     site = tmp_path / "_site"
-    shutil.copytree(WEB, site, ignore=shutil.ignore_patterns("test", "package.json", "__pycache__"))
+    shutil.copytree(WEB, site, ignore=shutil.ignore_patterns("test", "package.json", "lessons", "__pycache__"))
     return site
 
 

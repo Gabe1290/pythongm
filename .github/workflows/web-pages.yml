@@ -36,7 +36,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r web/. _site/
-          rm -rf _site/test _site/package.json
+          rm -rf _site/test _site/package.json _site/lessons   # lessons: sources of data/tutorials/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

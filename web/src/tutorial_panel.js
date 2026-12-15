@@ -1,4 +1,5 @@
-// The lessons of the desktop IDE (data/tutorials/, generated from Tutorials/) beside the editor.
+// The lessons (data/tutorials/, generated from Tutorials/ and, where rewritten for this editor, web/lessons/)
+// beside the editor.
 // A page is shown in a sandboxed iframe with no scripts; its own styles apply to it alone.
 
 import { t } from './i18n.js';
@@ -53,6 +54,7 @@ export function openTutorialPanel(container, index, { language, base = document.
     const current = lessons()[lesson];
     page = Math.max(0, Math.min(page, current.pages.length - 1));
     pictures.hidden = !(index.pictures[current.folder] || []).length;
+    note.hidden = Boolean(current.web);                          // a lesson written for this editor
     prev.disabled = page === 0;
     next.disabled = page === current.pages.length - 1;
     where.textContent = t('pageOf', { n: page + 1, total: current.pages.length });

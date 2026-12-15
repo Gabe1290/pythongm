@@ -1,0 +1,10 @@
+{
+    "tutorials": [
+        {
+            "title": "Premiers pas avec PyGameMaker",
+            "folder": "01_getting_started",
+            "description": "Apprenez les bases de l’éditeur web PyGameMaker",
+            "pages": ["01_welcome.html", "02_interface.html", "03_first_project.html", "04_next_steps.html"]
+        }
+    ]
+}
