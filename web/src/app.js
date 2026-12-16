@@ -16,6 +16,8 @@ import { browserProbe, browserThumbnail } from './image_probe.js';
 import { newProject } from './new_project.js';
 import { openTutorialPanel } from './tutorial_panel.js';
 import { setupPanes } from './panes.js';
+import { setupTheme, THEMES } from './theme.js';
+import { setupDrawers } from './drawers.js';
 import { ICONS } from './icons.js';
 import { renderTree, TREE_ORDER } from './asset_tree.js';
 import { validateNewAssetName } from './asset_name.js';
@@ -23,7 +25,7 @@ import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } 
 import { blocklyActions, listActions, localEvents } from './localize.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
+const state = { theme: null, drawers: null, tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
 const LANGUAGE_KEY = 'pygm-web-language';
 const CREATABLE = ['objects', 'rooms'];
 
@@ -82,7 +84,7 @@ function renderAssets() {
     canOpen: (kind) => Boolean(OPENERS[kind]),
     canAdd: (kind) => CREATABLE.includes(kind) || kind === 'sprites' || kind === 'sounds',
     state: state.tree,
-    onOpen: (kind, name) => OPENERS[kind](name),
+    onOpen: (kind, name) => { state.drawers?.close(); OPENERS[kind](name); },        // a small screen's tree drawer makes way
     onAdd: (kind) => {
       if (!CREATABLE.includes(kind)) { $('importInput').click(); return; }        // pictures and sounds come from files
       assetAction(() => {
@@ -133,7 +135,8 @@ function deleteAsset(kind, name) {
 function renderProperties() {
   const p = state.project;
   $('properties').hidden = !p;
-  if (!p) return;
+  $('propertiesToggle').disabled = !p;
+  if (!p) { if (state.drawers?.current() === 'properties') state.drawers.close(); return; }
   const assets = assetsOf(p);
   const sel = state.tree.selected;
   const ok = Boolean(sel && assets.has(sel.kind, sel.name));
@@ -660,7 +663,10 @@ function applyTexts() {
   tool('import', t('importFiles'));
   tool('lessons', t('lessons'));
   tool('menuButton', t('menu'));
+  tool('treeToggle', t('assetTree')); tool('propertiesToggle', t('paneTitle'));
   $('languageLabel').textContent = t('language');
+  $('themeLabel').textContent = t('theme');
+  for (const o of $('theme').options) o.textContent = t('theme_' + o.value);
   $('assetFilter').placeholder = t('filterAssets');
   $('paneInfoTitle').textContent = t('paneInfo'); $('paneFieldsTitle').textContent = t('paneTitle');
   $('panePreviewTitle').textContent = t('panePreview');
@@ -729,6 +735,15 @@ async function init() {
   menu.addEventListener('change', () => changeLanguage(menu.value));
   $('importInput').accept = ACCEPT;
   state.panes = setupPanes($('shell'), { label: t('resizePane') });
+  const themeMenu = $('theme');
+  for (const name of THEMES) { const o = document.createElement('option'); o.value = name; themeMenu.append(o); }
+  state.theme = setupTheme({ onChange: (name) => { themeMenu.value = name; } });
+  themeMenu.addEventListener('change', () => state.theme.set(themeMenu.value));
+  state.drawers = setupDrawers({
+    buttons: { tree: $('treeToggle'), properties: $('propertiesToggle') },
+    panes: { tree: $('treePane'), properties: $('properties') },
+    keepOpenInside: () => [$('treeMenu')],           // the tree's context menu belongs to the drawer
+  });
   applyTexts();
   render();                                        // the page is usable text before the storage backend answers
   state.languageReady = loadLanguageData(getLanguage());
@@ -764,6 +779,7 @@ async function init() {
   document.addEventListener('click', (e) => { if (!e.target.closest?.('.menuWrap')) setMenu(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('mainMenu').hidden) { setMenu(false); $('menuButton').focus(); return; }
+    if (e.key === 'Escape' && !$('treeMenu') && state.drawers.onEscape()) return;
     onShortcut(e);
   });
   document.addEventListener('dragover', (ev) => ev.preventDefault());

@@ -124,8 +124,23 @@ Blockly in both.
   yet (a separate step, WEB_IDE_LITE). The lesson panel has no "open this" links, so nothing to keep there.
   Object / room titles moved onto the tab (`#editorTitle` stays for screen readers). One new word, `welcome`
   (the desktop's). Guard: `tests/test_web_tabs.py` (four mutations caught).
-- [ ] **U6 Themes + small screens.** D6 and D7; Blockly's own theme follows (it is dark today in every
+- [x] **U6 Themes + small screens.** D6 and D7; Blockly's own theme follows (it is dark today in every
   theme — match the desktop's choice per theme).
+  **Done.** Every colour of `index.html` is a CSS variable; `<html data-theme>` picks Default (Qt's Fusion
+  palette), Light or Dark (`utils/themes.json`), all from `docs/web_look/colors.json`. `web/src/theme.js`
+  keeps the choice (☰ menu → Theme, localStorage `pygm-web-theme`); with none kept the system's dark setting
+  picks Dark, otherwise Default, and a later system change is followed. A tiny inline script in `<head>`
+  applies the same rule before the first paint (no flash; a test pins it to `theme.js`). One deviation:
+  themes.json puts white text on Light's pale blue selection, which cannot be read, so Light selects with dark
+  text. **Blockly stays dark in every theme** — that is the desktop's choice (it only has `pygamemaker_dark`,
+  whatever the IDE theme), so nothing changed there. Small screens: under 1100 px the tree and the properties
+  pane slide in over the editor (`web/src/drawers.js`, `body[data-drawer]`), from two toolbar buttons shown
+  only there (words `assetTree` / `paneTitle`); one at a time; Escape (focus back on the button), a click
+  outside, a second press, opening an asset from the tree, or a wide window closes it; the tree's context
+  menu counts as inside. The lesson pane stays in the row, at most 45 % wide; splitters are hidden; the old
+  62rem stacking rule is gone. Four new words (`theme`, `theme_default/light/dark`) in all ten languages (the
+  desktop has only "Theme:" translated; its theme names are not). Guard: `tests/test_web_themes.py` (six
+  mutations caught).
 - [ ] **U7 Lessons 1–2 again (EN + FR).** Rewrite for the new places; `tests/test_web_lesson_follow.py`
   helpers moved to the new layout; then WEB_LESSONS_PLAN resumes at L3.
 - [ ] **U8 Wrap-up.** All ten interface catalogues complete (`tests/test_web_i18n.py`); wiki `Web-Editor`

@@ -21,5 +21,9 @@ export const ICONS = Object.freeze({
   import: svg('<rect x="1.5" y="3.5" width="9" height="8" fill="#e3f0fb" stroke="currentColor"/><path d="M2.5 10.5l2.5-3 2 2 1.5-1.5 1.5 2.5z" fill="#4a90d9"/><circle cx="4.5" cy="6" r="1" fill="#f2c94c"/><path d="M13.5 5v6.5" stroke="currentColor"/><circle cx="12.3" cy="11.8" r="1.3" fill="currentColor"/><path d="M13.5 5l1.5 1" stroke="currentColor"/>'),
   // Lessons (the desktop's Tutorials): an open book
   lessons: svg('<path d="M8 4c-1.5-1.2-4-1.5-6.5-1v10c2.5-.5 5-.2 6.5 1 1.5-1.2 4-1.5 6.5-1v-10c-2.5-.5-5-.2-6.5 1z" fill="#fff" stroke="currentColor" stroke-linejoin="round"/><path d="M8 4v10" stroke="currentColor"/>'),
+  // Small screens only (D7): the asset tree drawer -- a folder tree
+  treeToggle: svg('<path d="M3 2.5v9.5h3M3 7h3" fill="none" stroke="currentColor"/><rect x="1.5" y="1" width="4" height="3" fill="#f2c94c" stroke="#9a7514"/><rect x="6.5" y="5.5" width="7.5" height="3" fill="#f7dc83" stroke="#9a7514"/><rect x="6.5" y="10.5" width="7.5" height="3" fill="#f7dc83" stroke="#9a7514"/>'),
+  // Small screens only (D7): the properties drawer -- a form with fields
+  propertiesToggle: svg('<rect x="1.5" y="1.5" width="13" height="13" rx="1" fill="none" stroke="currentColor"/><path d="M4 5h3M4 8h3M4 11h3" stroke="currentColor"/><rect x="8.5" y="4" width="4" height="2" fill="#4a90d9"/><rect x="8.5" y="7" width="4" height="2" fill="#4a90d9"/><rect x="8.5" y="10" width="4" height="2" fill="#4a90d9"/>'),
   menuButton: svg('<path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'),
 });

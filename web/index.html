@@ -4,79 +4,131 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PyGameMaker Web</title>
+  <!-- The theme before the first paint; the same rule as pickTheme in src/theme.js. -->
+  <script>try{var t=localStorage.getItem("pygm-web-theme");if(!/^(default|light|dark)$/.test(t||""))t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default";document.documentElement.dataset.theme=t}catch(e){}</script>
   <style>
+    /* U6 (D6): the desktop's three themes as CSS variables. Default = Qt's Fusion palette, Light / Dark =
+       utils/themes.json (docs/web_look/colors.json). <html data-theme> picks one; src/theme.js sets it. */
+    :root, [data-theme="default"] {
+      color-scheme: light;
+      --bg: #efefef; --surface: #ffffff; --text: #000000; --muted: #5a5a5a;
+      --border: #c4c4c4; --border-strong: #8a8a8a; --bar: #e4e4e4; --splitter: #dadada;
+      --hover: #e2e2e2; --pressed: #d3e5f3; --pressed-border: #308cc6;
+      --tab: #dcdcdc; --tab-active: #efefef;
+      --highlight: #308cc6; --highlight-text: #ffffff; --focus: #308cc6;
+      --input: #ffffff; --alt: #f7f7f7; --checker: #e4e4e4;
+      --status-bg: #e4e4e4; --status-text: #000000;
+      --error: #a40e26; --warn: #8a5a00; --dirty: #c8363f;
+      --recover-bg: #fff7d6; --recover-border: #d9b93b; --shadow: rgba(0,0,0,.18);
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f5f5; --surface: #ffffff; --text: #1e1e1e; --muted: #5f5f5f;
+      --border: #cccccc; --border-strong: #a0a0a0; --bar: #e1e1e1; --splitter: #d0d0d0;
+      --hover: #e5e5e5; --pressed: #cce4f7; --pressed-border: #7fb4e0;
+      --tab: #e1e1e1; --tab-active: #c8e1f7;
+      /* themes.json puts white text on #c8e1f7, which cannot be read: dark text here instead. */
+      --highlight: #c8e1f7; --highlight-text: #1e1e1e; --focus: #0066cc;
+      --input: #ffffff; --alt: #f9f9f9; --checker: #e8e8e8;
+      --status-bg: #c8e1f7; --status-text: #1e1e1e;
+      --error: #a40e26; --warn: #8a5a00; --dirty: #c8363f;
+      --recover-bg: #fff7d6; --recover-border: #d9b93b; --shadow: rgba(0,0,0,.18);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #1e1e1e; --surface: #252526; --text: #cccccc; --muted: #9a9a9a;
+      --border: #3e3e42; --border-strong: #505050; --bar: #2d2d30; --splitter: #333337;
+      --hover: #3e3e42; --pressed: #094771; --pressed-border: #569cd6;
+      --tab: #2d2d30; --tab-active: #094771;
+      --highlight: #094771; --highlight-text: #ffffff; --focus: #569cd6;
+      --input: #252526; --alt: #2d2d30; --checker: #3a3a3a;
+      --status-bg: #007acc; --status-text: #ffffff;
+      --error: #f48771; --warn: #d7ba7d; --dirty: #f48771;
+      --recover-bg: #3b3420; --recover-border: #8a7a3a; --shadow: rgba(0,0,0,.5);
+    }
     html, body { height: 100%; }
-    body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: #f4f5f8; color: #1d2230; }
+    body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
     /* The desktop's frame (WEB_DESKTOP_LOOK_PLAN U1): toolbar / tree | centre | right panes / status bar. */
     .shell { display: flex; flex-direction: column; height: 100vh; }
-    #toolbar { flex: none; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; padding: .4rem .6rem; border-bottom: 1px solid #c3c9dd; background: #fff; }
-    #toolbar h1 { font-size: .95rem; margin: 0 .5rem 0 .1rem; color: #5a6275; font-weight: 600; }
+    #toolbar { flex: none; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; padding: .4rem .6rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+    #toolbar h1 { font-size: .95rem; margin: 0 .5rem 0 .1rem; color: var(--muted); font-weight: 600; }
     /* U2: the desktop's icon toolbar -- icons with tooltips, groups split by a line, the ☰ menu at the right. */
-    #toolbar .tool { display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 1px solid transparent; border-radius: .3rem; background: transparent; color: #1d2230; }
-    #toolbar .tool:hover:not(:disabled), #toolbar .tool:focus-visible { background: #e3e8f5; border-color: #c3c9dd; }
-    #toolbar .tool[aria-pressed="true"], #toolbar .tool[aria-expanded="true"] { background: #dbe3ff; border-color: #9fb0dd; }
+    #toolbar .tool { display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 1px solid transparent; border-radius: .3rem; background: transparent; color: var(--text); }
+    #toolbar .tool:hover:not(:disabled), #toolbar .tool:focus-visible { background: var(--hover); border-color: var(--border); }
+    #toolbar .tool[aria-pressed="true"], #toolbar .tool[aria-expanded="true"] { background: var(--pressed); border-color: var(--pressed-border); }
     #toolbar .tool:disabled { opacity: .35; }
     #toolbar .tool[hidden] { display: none; }
     .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    #toolbar .sep { width: 1px; align-self: stretch; margin: .2rem .25rem; background: #c3c9dd; }
+    #toolbar .sep { width: 1px; align-self: stretch; margin: .2rem .25rem; background: var(--border); }
     #toolbar .spacer { flex: 1; }
     .menuWrap { position: relative; }
-    #mainMenu { position: absolute; right: 0; top: calc(100% + .3rem); z-index: 20; min-width: 15rem; padding: .6rem .8rem; background: #fff; border: 1px solid #c3c9dd; border-radius: .4rem; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+    #mainMenu { position: absolute; right: 0; top: calc(100% + .3rem); z-index: 20; min-width: 15rem; padding: .6rem .8rem; background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; box-shadow: 0 4px 14px var(--shadow); }
+    #mainMenu label + label { margin-top: .4rem; }
     #mainMenu label { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
     #mainMenu p { margin: .5rem 0 0; }
     .panes { flex: 1; min-height: 0; display: flex; }
-    .pane { flex: none; overflow: auto; box-sizing: border-box; background: #fff; }
+    .pane { flex: none; overflow: auto; box-sizing: border-box; background: var(--surface); }
     #treePane { width: var(--tree-w, 250px); padding: .5rem .6rem; }
     #centre { flex: 1; min-width: 0; overflow: auto; padding: .75rem 1rem; }
     #properties { width: var(--properties-w, 300px); padding: .5rem .6rem; }
     #tutorial { width: var(--tutorial-w, 448px); padding: .5rem .75rem; display: flex; flex-direction: column; }
     .pane[hidden] { display: none !important; }
-    .splitter { flex: none; width: 6px; cursor: col-resize; background: #dfe3ee; touch-action: none; }
-    .splitter:hover, .splitter:focus-visible { background: #9fb0dd; outline: none; }
+    .splitter { flex: none; width: 6px; cursor: col-resize; background: var(--splitter); touch-action: none; }
+    .splitter:hover, .splitter:focus-visible { background: var(--pressed-border); outline: none; }
     .splitter:has(+ [hidden]) { display: none; }
     body.resizing { cursor: col-resize; user-select: none; }
     body.resizing iframe { pointer-events: none; }
     #centre:has(> #editorArea:not([hidden])) #home, #centre:has(> #playArea:not([hidden])) #home { display: none; }
-    #statusbar { flex: none; display: flex; gap: 1rem; flex-wrap: wrap; align-items: baseline; padding: .2rem .6rem; font-size: .85rem; border-top: 1px solid #c3c9dd; background: #e8ebf3; }
+    #statusbar { flex: none; display: flex; gap: 1rem; flex-wrap: wrap; align-items: baseline; padding: .2rem .6rem; font-size: .85rem; border-top: 1px solid var(--border); background: var(--status-bg); color: var(--status-text); }
     #statusbar #summary { margin-left: auto; }
     #tutorial .row { margin: .25rem 0; gap: .4rem; }
     #tutorial select.lesson { flex: 1; min-width: 0; }
-    #tutorial iframe { flex: 1; min-height: 20rem; width: 100%; border: 1px solid #c3c9dd; background: #fff; }
+    #tutorial iframe { flex: 1; min-height: 20rem; width: 100%; border: 1px solid var(--border); background: #fff; }
     #tutorial p { margin: .25rem 0; }
-    @media (max-width: 62rem) {
-      .shell { height: auto; min-height: 100vh; }
-      .panes { flex-direction: column; }
-      .pane, #centre { width: auto; overflow: visible; }
-      .splitter { display: none; }
-      #tutorial { height: 80vh; }
+    /* U6 (D7): under 1100 px the tree and the properties pane slide in over the editor (src/drawers.js).
+       The lesson pane stays in the row, narrower. */
+    #toolbar .drawerToggle { display: none; }
+    input, select, textarea { color: inherit; }
+    select, input:not([type="color"]):not([type="range"]):not([type="checkbox"]) { background: var(--input); border: 1px solid var(--border-strong); border-radius: .25rem; }
+    a { color: var(--focus); }
+    @media (max-width: 1099px) {
+      #toolbar .tool.drawerToggle { display: inline-flex; }
+      #toolbar .sep.drawerToggle { display: block; }
+      .panes { position: relative; }
+      .splitter { display: none !important; }
+      #treePane, #properties { position: absolute; top: 0; bottom: 0; z-index: 15; max-width: 85vw; box-shadow: 0 0 18px var(--shadow); }
+      #treePane { left: 0; border-right: 1px solid var(--border); }
+      #properties { right: 0; border-left: 1px solid var(--border); }
+      body:not([data-drawer="tree"]) #treePane, body:not([data-drawer="properties"]) #properties { display: none; }
+      #tutorial { width: min(var(--tutorial-w, 448px), 45vw); border-left: 1px solid var(--border); }
     }
-    button { font: inherit; padding: .5rem 1rem; border-radius: .4rem; border: 1px solid #5b6b99; background: #fff; cursor: pointer; }
+    button { font: inherit; padding: .5rem 1rem; border-radius: .4rem; border: 1px solid var(--border-strong); background: var(--input); color: var(--text); cursor: pointer; }
     button:disabled { opacity: .5; cursor: default; }
     .row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
-    #status[data-kind="error"] { color: #a40e26; font-weight: 600; }
-    #recover { background: #fff7d6; border: 1px solid #d9b93b; padding: .75rem 1rem; border-radius: .4rem; }
+    #status[data-kind="error"] { color: var(--error); font-weight: 600; }
+    #recover { background: var(--recover-bg); border: 1px solid var(--recover-border); padding: .75rem 1rem; border-radius: .4rem; }
     /* U3: the asset tree, as on the desktop. */
-    #assetFilter { width: 100%; box-sizing: border-box; font: inherit; font-size: .9rem; padding: .25rem .4rem; margin-bottom: .4rem; border: 1px solid #c3c9dd; border-radius: .3rem; }
+    #assetFilter { width: 100%; box-sizing: border-box; font: inherit; font-size: .9rem; padding: .25rem .4rem; margin-bottom: .4rem; border: 1px solid var(--border); border-radius: .3rem; background: var(--input); color: var(--text); }
     #assets { font-size: .92rem; }
     #assets section { margin: 0 0 .15rem; }
     #assets h2.cat { display: flex; align-items: center; gap: .3rem; font-size: .92rem; margin: 0; padding: .15rem .25rem; border-radius: .25rem; cursor: pointer; user-select: none; }
-    #assets .twisty { width: .9rem; color: #5a6275; }
-    #assets .count { color: #5a6275; font-weight: normal; }
-    #assets h2 button.add { margin-left: auto; width: 1.5rem; height: 1.5rem; padding: 0; line-height: 1; font-weight: 700; border-radius: .25rem; border: 1px solid #c3c9dd; background: #fff; }
+    #assets .twisty { width: .9rem; color: var(--muted); }
+    #assets .count { color: var(--muted); font-weight: normal; }
+    #assets h2 button.add { margin-left: auto; width: 1.5rem; height: 1.5rem; padding: 0; line-height: 1; font-weight: 700; border-radius: .25rem; border: 1px solid var(--border); background: var(--input); }
     #assets ul { list-style: none; margin: 0; padding: 0 0 .2rem 1.2rem; }
     #assets li { display: flex; gap: .4rem; align-items: center; padding: .1rem .3rem; border-radius: .25rem; cursor: pointer; }
     #assets li span.name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #assets [role=treeitem]:hover { background: #eef1f8; }
-    #assets li[aria-selected="true"], #assets li[aria-selected="true"]:hover { background: #308cc6; color: #fff; }
-    #assets [role=treeitem]:focus-visible { outline: 2px solid #308cc6; outline-offset: -2px; }
+    #assets [role=treeitem]:hover { background: var(--hover); }
+    #assets li[aria-selected="true"], #assets li[aria-selected="true"]:hover { background: var(--highlight); color: var(--highlight-text); }
+    #assets [role=treeitem]:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
     #assets .thumb { width: 16px; height: 16px; flex: none; object-fit: contain; image-rendering: pixelated; }
     #assets span.thumb { border-radius: 3px; background: #9aa6c4; }
     #assets span.kind-objects { background: #d9973b; } #assets span.kind-rooms { background: #4f9a5b; } #assets span.kind-sounds { background: #8a63c7; border-radius: 50%; }
     /* U4: the properties pane, as on the desktop (Asset Information / Properties / Preview). */
-    #properties fieldset { border: 1px solid #c3c9dd; border-radius: .3rem; margin: 0 0 .6rem; padding: .3rem .6rem .5rem; font-size: .9rem; }
+    #properties fieldset { border: 1px solid var(--border); border-radius: .3rem; margin: 0 0 .6rem; padding: .3rem .6rem .5rem; font-size: .9rem; }
     #properties legend { padding: 0 .3rem; font-weight: 600; }
     #properties dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .6rem; margin: .2rem 0; }
-    #properties dt { color: #5a6275; }
+    #properties dt { color: var(--muted); }
     #properties dd { margin: 0; overflow-wrap: anywhere; }
     #properties .row { margin: .4rem 0 0; gap: .4rem; }
     #properties [hidden] { display: none; }
@@ -85,29 +137,29 @@
     #paneEditorFields[hidden] { display: none; }
     #paneEditorFields label { display: contents; }
     #paneEditorFields input[type="number"] { width: 6rem; }
-    #panePreview { min-height: 4rem; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(#e4e7ef 0% 25%, #fff 0% 50%) 0 0 / 12px 12px; }
+    #panePreview { min-height: 4rem; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(var(--checker) 0% 25%, var(--surface) 0% 50%) 0 0 / 12px 12px; }
     #panePreview img { max-width: 100%; max-height: 12rem; image-rendering: pixelated; }
     /* U5: editor tabs with a Welcome tab first, as on the desktop. */
-    #tabs { display: flex; align-items: flex-end; gap: 2px; margin: -.75rem -1rem .75rem; padding: .35rem .5rem 0; border-bottom: 1px solid #c3c9dd; background: #e8ebf3; overflow-x: auto; position: sticky; top: -.75rem; z-index: 5; }
-    #tabs .docTab { display: flex; align-items: center; flex: none; border: 1px solid #c3c9dd; border-bottom: 0; border-radius: .3rem .3rem 0 0; background: #dfe3ee; }
-    #tabs .docTab[data-active="true"] { background: #f4f5f8; position: relative; top: 1px; }
+    #tabs { display: flex; align-items: flex-end; gap: 2px; margin: -.75rem -1rem .75rem; padding: .35rem .5rem 0; border-bottom: 1px solid var(--border); background: var(--bar); overflow-x: auto; position: sticky; top: -.75rem; z-index: 5; }
+    #tabs .docTab { display: flex; align-items: center; flex: none; border: 1px solid var(--border); border-bottom: 0; border-radius: .3rem .3rem 0 0; background: var(--tab); }
+    #tabs .docTab[data-active="true"] { background: var(--bg); position: relative; top: 1px; }
     #tabs [role=tab] { border: 0; background: none; padding: .3rem .7rem; font-size: .9rem; border-radius: .3rem .3rem 0 0; }
     #tabs [role=tab][aria-selected="true"] { font-weight: 600; }
-    #tabs .dot { color: #c8363f; margin-left: .3rem; }
-    #tabs .tabClose { border: 0; background: none; padding: 0 .45rem 0 .1rem; font-size: 1rem; line-height: 1; color: #5a6275; }
-    #tabs .tabClose:hover { color: #c8363f; }
+    #tabs .dot { color: var(--dirty); margin-left: .3rem; }
+    #tabs .tabClose { border: 0; background: none; padding: 0 .45rem 0 .1rem; font-size: 1rem; line-height: 1; color: var(--muted); }
+    #tabs .tabClose:hover { color: var(--dirty); }
     #home h2 { margin: .25rem 0 .5rem; }
     #editorArea .editorBar { margin-top: 0; }
     #editorArea .editorBar:not(:has(button:not([hidden]))) { display: none; }
-    #treeMenu { position: fixed; z-index: 30; display: flex; flex-direction: column; min-width: 9rem; padding: .25rem 0; background: #fff; border: 1px solid #c3c9dd; border-radius: .3rem; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+    #treeMenu { position: fixed; z-index: 30; display: flex; flex-direction: column; min-width: 9rem; padding: .25rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: .3rem; box-shadow: 0 4px 14px var(--shadow); }
     #treeMenu [role=menuitem] { border: 0; border-radius: 0; background: none; text-align: left; padding: .3rem .9rem; font-size: .92rem; }
-    #treeMenu [role=menuitem]:hover, #treeMenu [role=menuitem]:focus { background: #308cc6; color: #fff; outline: none; }
+    #treeMenu [role=menuitem]:hover, #treeMenu [role=menuitem]:focus { background: var(--highlight); color: var(--highlight-text); outline: none; }
     #console { list-style: none; margin: .5rem 0; padding: 0; font: .85rem/1.3 ui-monospace, monospace; max-height: 9rem; overflow: auto; }
-    #console li[data-level="error"] { color: #a40e26; }
-    #console li[data-level="warn"] { color: #8a5a00; }
-    button[aria-pressed="true"] { background: #dbe3ff; font-weight: 600; }
-    .listEditor section.event, .listEditor .action { border: 1px solid #c3c9dd; border-radius: .4rem; padding: .5rem .75rem; margin: .5rem 0; background: #fff; }
-    .listEditor .action { background: #f8f9fd; }
+    #console li[data-level="error"] { color: var(--error); }
+    #console li[data-level="warn"] { color: var(--warn); }
+    button[aria-pressed="true"] { background: var(--pressed); font-weight: 600; }
+    .listEditor section.event, .listEditor .action { border: 1px solid var(--border); border-radius: .4rem; padding: .5rem .75rem; margin: .5rem 0; background: var(--surface); }
+    .listEditor .action { background: var(--alt); }
     .listEditor h3 { margin: 0 0 .25rem; font-size: 1rem; }
     .listEditor .actionHead { display: flex; gap: .4rem; align-items: center; }
     .listEditor .actionHead strong { flex: 1; }
@@ -115,15 +167,15 @@
     .listEditor label { display: flex; gap: .5rem; align-items: center; margin: .25rem 0; }
     .listEditor label > span:first-child { min-width: 10rem; }
     .listEditor .grid3 { display: grid; grid-template-columns: repeat(3, 7rem); }
-    .listEditor .branch { margin-left: 1rem; border-left: 3px solid #c3c9dd; padding-left: .5rem; }
-    .roomScroll { max-height: 70vh; overflow: auto; border: 1px solid #5b6b99; border-radius: .4rem; background: #555; }
+    .listEditor .branch { margin-left: 1rem; border-left: 3px solid var(--border); padding-left: .5rem; }
+    .roomScroll { max-height: 70vh; overflow: auto; border: 1px solid var(--border-strong); border-radius: .4rem; background: #555; }
     .roomCanvas { display: block; touch-action: none; }
     .roomEditor .row { margin: .5rem 0; }
     .roomEditor input[type="number"] { width: 5rem; }
     .spriteScroll { max-height: 60vh; overflow: auto; }
     .spriteCanvas { display: block; touch-action: none; cursor: crosshair; background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 16px 16px; }
     .spriteEditor input[type="number"] { width: 5rem; }
-    .muted { color: #5a6275; font-size: .9rem; }
+    .muted { color: var(--muted); font-size: .9rem; }
   </style>
 </head>
 <body>
@@ -142,12 +194,16 @@
   <input id="importInput" type="file" multiple hidden>
   <span class="sep" aria-hidden="true"></span>
   <button id="lessons" class="tool" type="button" aria-pressed="false"></button>
+  <span class="sep drawerToggle" aria-hidden="true"></span>
+  <button id="treeToggle" class="tool drawerToggle" type="button" aria-expanded="false"></button>
+  <button id="propertiesToggle" class="tool drawerToggle" type="button" aria-expanded="false"></button>
   <input id="file" type="file" accept=".zip,application/zip" hidden>
   <span class="spacer"></span>
   <div class="menuWrap">
     <button id="menuButton" class="tool" type="button" aria-expanded="false" aria-controls="mainMenu"></button>
     <div id="mainMenu" hidden>
       <label><span id="languageLabel"></span><select id="language"></select></label>
+      <label><span id="themeLabel"></span><select id="theme"></select></label>
       <p id="autosave" class="muted"></p>
     </div>
   </div>

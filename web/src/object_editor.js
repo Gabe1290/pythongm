@@ -64,7 +64,7 @@ export async function openObjectEditor(project, assets, name, container, { actio
   if (!body) throw new Error(`no object called ${name}`);
   const frame = document.createElement('iframe');
   frame.title = t('blocksOf', { name });
-  frame.style.cssText = 'width:100%;height:36rem;border:1px solid #5b6b99;border-radius:.4rem;background:#fff';
+  frame.style.cssText = 'width:100%;height:36rem;border:1px solid var(--border-strong);border-radius:.4rem;background:var(--surface)';
   frame.src = new URL(`data/blockly/blockly_workspace.html?lang=${encodeURIComponent(language)}${junior ? '&junior=1' : ''}`, base).href;
   container.replaceChildren(frame);
   const win = frame.contentWindow && await waitFor(() => (frame.contentWindow.blocklyApi?.loadEvents ? frame.contentWindow : null));
