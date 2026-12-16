@@ -2920,3 +2920,22 @@ Pages workflow (`.github/workflows/web-pages.yml`), wiki `Web-Editor` (+ `_fr`).
 - **Found on the way:** the Breakout reference project used the alias `end_game`, which no block represents
   (fixed to `game_end`, the End Game block's action); the Breakout lesson names the wrong toolbox categories
   (`TODO.md` "Tutorials", not fixed). No native speaker has read any web catalogue but French.
+
+**2026-12-16 — Web editor laid out like the desktop (plan `docs/WEB_DESKTOP_LOOK_PLAN.md`, U0–U8 done), NOT
+published.** The live site (https://gabe1290.github.io/pythongm/) and wiki still show the old layout; re-running
+*Publish web editor* and `sync_wiki.sh push` need the owner's go-ahead. Toolbar of SVG icons with the desktop's
+names (*Test Game*, *Save Project*…, `web/src/icons.js`) and a ☰ menu (language, theme); asset tree
+(`asset_tree.js`: click opens, + per category, right-click / long-press menu); Properties pane (Rename / Delete,
+an open room's size and colour); editor tabs with a Welcome tab (one live editor); resizable panes (`panes.js`);
+Default / Light / Dark themes as CSS variables from `docs/web_look/colors.json` (`theme.js`, plus an inline head
+script — keep the two in step, a test pins it); under 1100 px the tree and Properties become drawers
+(`drawers.js`). Blockly stays dark in every theme, as on the desktop. Lessons 1–2 (EN + FR) were rewritten for
+the layout; `WEB_LESSONS_PLAN.md` resumes at **L3**.
+- **Browser tests need an English locale on a French box:** `LANG=en_US.UTF-8 LANGUAGE=en
+  PYTHONPATH=<scratch>/pw python3 -m pytest tests/test_web*.py -q` (Playwright installed with
+  `pip install --target <scratch>/pw playwright`). Otherwise ~24 tests that `goto(site)` without `?lang=en`
+  see French and fail. Node is not installed: 28 skips are expected.
+- **Landmines:** `.pane[hidden]` needs `display:none !important` (a pane's own `display:flex` beats `hidden`);
+  the tree's context menu is appended to `<body>`, so code that closes things on an outside click must treat
+  `#treeMenu` as inside; renaming a catalogue word breaks the lessons' `<span class="ui">` checks, the wiki page
+  test and several browser tests at once — grep `tests/` and `web/lessons/` for the old word first.

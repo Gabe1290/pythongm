@@ -18,7 +18,8 @@ PAGES = {"en": WIKI / "Web-Editor.md", "fr": WIKI / "Web-Editor_fr.md"}
 HOSTING = ROOT / "docs" / "WEB_HOSTING.md"
 # interface texts each page must quote exactly (catalogue keys)
 QUOTED = ["newProject", "open", "save", "importFiles", "edit", "tabBlocks", "tabList", "propVisible", "propSolid", "propPersistent",
-          "undo", "redo", "play", "exportGame", "lessons"]
+          "undo", "redo", "play", "exportGame", "lessons", "menu", "language", "theme", "theme_default", "theme_light",
+          "theme_dark", "paneTitle", "welcome", "rename", "delete"]
 
 
 def _catalogue(lang):

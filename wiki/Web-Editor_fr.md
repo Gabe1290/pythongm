@@ -17,6 +17,23 @@ sur le site de l’école ou sur une clé USB, trouveront les détails (en angla
 
 On ne peut pas ouvrir l’éditeur en double-cliquant sur son fichier `index.html` : il doit venir d’une adresse web.
 
+## La disposition
+
+L’éditeur est organisé comme le PyGameMaker de bureau :
+
+- **la barre d’outils** en haut : de petites images, dont le nom s’affiche quand on pose la souris dessus, et
+  un **Menu** ☰ tout à droite pour la langue et le thème ;
+- **la liste de votre projet** à gauche : Sprites, Sons, Arrière-plans, Objets et Salles, avec une case de
+  filtre, un **+** pour créer un objet ou une salle, et un menu au clic droit ou par un appui long ;
+- **les éditeurs** au milieu, un **onglet** par sprite, objet ou salle ouvert, après un onglet **Bienvenue** ;
+- **Propriétés** à droite : le nom, le type et l’aperçu de la ressource sélectionnée, *Renommer* et
+  *Supprimer* (et, quand une salle est ouverte, sa taille et sa couleur d’arrière-plan) ;
+- **Tutoriels** tout à droite quand ils sont ouverts, et une barre d’état en bas.
+
+On peut changer la largeur des volets en faisant glisser les traits qui les séparent. Sur un écran étroit
+(une tablette, moins d’environ 1100 pixels de large), la liste et le volet Propriétés sont repliés et
+s’ouvrent par-dessus l’éditeur avec deux boutons de plus dans la barre d’outils.
+
 ## Ce que vous pouvez faire
 
 | | |
@@ -24,13 +41,14 @@ On ne peut pas ouvrir l’éditeur en double-cliquant sur son fichier `index.htm
 | **Nouveau projet** | Commencer un projet vide (il contient déjà une salle). |
 | **Ouvrir un projet** | Ouvrir un projet enregistré en `.zip`, par l’éditeur web ou par le PyGameMaker de bureau. Vous pouvez aussi glisser le `.zip` sur la page. |
 | **Importer des images ou des sons** | Ajouter des images PNG, JPG, GIF, BMP ou WEBP et des sons WAV, OGG, MP3 ou M4A (ou les glisser sur la page). Une image devient un sprite ; un son devient un son. |
-| **Objets** | *Modifier* ouvre un objet avec deux onglets : **Blocs** (les mêmes blocs Blockly que sur le bureau) et **Liste** (les événements et les actions en liste, avec leurs réglages). Au-dessus, choisissez le sprite de l’objet et cochez *Visible*, *Solide* ou *Persistant*. |
-| **Salles** | *Modifier* ouvre la salle : choisissez un objet et cliquez pour le placer, faites-le glisser pour le déplacer, utilisez la *Gomme* ou le bouton droit de la souris pour l’enlever. La grille, l’aimantation, la taille et la couleur de fond sont au-dessus de la salle. *Annuler* et *Rétablir* fonctionnent ici. |
-| **Sprites** | *Modifier* règle le nombre d’images (côte à côte dans l’image), la vitesse de l’animation et l’origine. |
-| **▶ Tester le jeu** | Lance le jeu sous l’éditeur, avec vos dernières modifications, même non enregistrées. *Arrêter* le termine. |
+| **Objets** | Un clic sur son nom (ou *Modifier* dans son menu) ouvre un objet avec deux onglets : **Blocs** (les mêmes blocs Blockly que sur le bureau) et **Liste** (les événements et les actions en liste, avec leurs réglages). Au-dessus, choisissez le sprite de l’objet et cochez *Visible*, *Solide* ou *Persistant*. |
+| **Salles** | Un clic ouvre la salle : choisissez un objet et cliquez pour le placer, faites-le glisser pour le déplacer, utilisez la *Gomme* ou le bouton droit de la souris pour l’enlever. La grille et l’aimantation sont au-dessus de la salle ; la taille et la couleur de fond dans Propriétés. *Annuler* et *Rétablir* fonctionnent ici. |
+| **Sprites** | Un clic ouvre le sprite : le nombre d’images (côte à côte dans l’image), la vitesse de l’animation et l’origine. |
+| **▶ Tester le jeu** | Lance le jeu au milieu de la page, avec vos dernières modifications, même non enregistrées (F5 dans un éditeur fait de même). *Arrêter* le termine. |
 | **Exporter en HTML5…** | Télécharge le jeu en un seul fichier `.html` : n’importe qui peut l’ouvrir dans un navigateur pour jouer, sans PyGameMaker. C’est le même fichier que celui de l’export HTML5 du bureau. |
 | **Tutoriels** | Les quatre premiers tutoriels, à côté de l’éditeur, avec un bouton qui ajoute les images de chaque leçon à votre projet. |
-| **Langue** | Le menu en haut : English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
+| **Langue** | Dans le menu ☰ : English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
+| **Thème** | Dans le menu ☰ : *Par défaut*, *Clair* ou *Sombre*, les trois du bureau. Tant qu’aucun n’est choisi, l’éditeur suit le réglage clair ou sombre de l’ordinateur ; le choix est gardé dans ce navigateur. |
 
 ## Enregistrer votre travail
 

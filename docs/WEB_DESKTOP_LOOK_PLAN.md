@@ -156,9 +156,16 @@ Blockly in both.
   `Web-Editor` page and `docs/WEB_HOSTING.md` got the new button words only (their rewrite is U8). Guard:
   `test_lessons_follow_the_desktop_layout` in `tests/test_web_lessons.py` (no *Edit* / *New* row buttons,
   every toolbar word on the interface page); three mutations caught.
-- [ ] **U8 Wrap-up.** All ten interface catalogues complete (`tests/test_web_i18n.py`); wiki `Web-Editor`
+- [x] **U8 Wrap-up.** All ten interface catalogues complete (`tests/test_web_i18n.py`); wiki `Web-Editor`
   page (EN + FR) describes the new look; `PROJECT_STATUS.md`, CLAUDE.md. Publishing (Pages workflow,
   wiki push) only with the owner's go-ahead.
+  **Done 2026-12-16.** Catalogues: all ten have the same 184 keys; the words equal to English are real
+  cognates (*Sprite*, *Menu*, *Visible*…), checked one by one. Wiki `Web-Editor` (EN + FR): a new *The
+  layout* section (toolbar, list, tabs, Properties, Tutorials, status bar, resizing, small screens), the
+  table rewritten for clicks instead of *Edit* buttons, a *Theme* row; `tests/test_wiki_web_editor_page.py`
+  now also requires the menu, language, theme, Properties, Welcome, Rename and Delete words (a wrong theme
+  word caught). **Nothing published**: the site and the wiki keep the old layout until the owner approves.
+  No native speaker has read the eight non-French catalogues' new words.
 
 ## Checks
 
