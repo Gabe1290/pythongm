@@ -4,6 +4,9 @@
 // The page is built from the project in memory (bundle.js), so Play shows unsaved edits and never needs a download.
 // The iframe is sandboxed WITHOUT allow-same-origin: the game runs in an opaque origin and cannot reach the editor,
 // its storage or the drafts, even if a student's Python code tries (execute_code runs real Python in Pyodide).
+// allow-modals lets the game open its own dialogs (alert / confirm / prompt), as it does in an exported page: without
+// it the browser silently ignores them, so Show message, the high-score table and End Game's "Game over" never
+// appeared and the game just froze. A dialog cannot reach the editor either.
 
 import { buildBundle, buildPage } from './bundle.js';
 import { browserProbe } from './image_probe.js';
@@ -45,7 +48,7 @@ export async function play(project, container, { onConsole = () => {}, language 
   const html = await buildPage(bundle, runtime, { headExtra: REPORTER });
   container.replaceChildren();
   const frame = document.createElement('iframe');
-  frame.setAttribute('sandbox', 'allow-scripts');
+  frame.setAttribute('sandbox', 'allow-scripts allow-modals');
   frame.setAttribute('title', bundle.name);
   frame.style.cssText = `width:100%;max-width:${bundle.width + 40}px;height:${bundle.height + 170}px;border:1px solid #5b6b99;border-radius:.4rem;background:#111`;
   const listener = (ev) => {

@@ -185,9 +185,13 @@ def test_play_runs_the_game_sandboxed_and_reports_errors(site, tmp_path):
         page.wait_for_selector("#assets section[data-kind=objects]")
         page.click("#play")
         page.wait_for_selector("#game iframe")
-        assert page.get_attribute("#game iframe", "sandbox") == "allow-scripts"
+        assert page.get_attribute("#game iframe", "sandbox") == "allow-scripts allow-modals"
         frame = next(f for f in page.frames if f != page.main_frame)
         frame.wait_for_function("window.game && game.currentRoom", timeout=20000)
+        dialogs = []                                              # the game's own dialogs open (Show message, ...)
+        page.on("dialog", lambda d: (dialogs.append(d.message), d.accept()))
+        frame.evaluate("game.modalAlert('hello from the game')")
+        assert dialogs == ["hello from the game"]
 
         shot = frame.locator("#gameCanvas").screenshot()          # something was drawn: more than one colour
         from PIL import Image

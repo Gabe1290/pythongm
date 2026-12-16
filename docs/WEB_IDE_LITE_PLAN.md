@@ -158,7 +158,7 @@ Playwright). Results:
 **3. Embedding (a stand-in for Google Sites — *not* a real Site).** A page on one site was embedded
 in a cross-site iframe (`localhost` ⊃ `127.0.0.1`), plain and under three `sandbox` settings:
 
-| | plain iframe | sandbox with `allow-same-origin` + `allow-downloads` | same-origin, **no** `allow-downloads` | `allow-scripts` only (opaque origin) |
+| | plain iframe | sandbox with `allow-same-origin` + `allow-downloads` | same-origin, **no** `allow-downloads` | `allow-scripts` + `allow-modals` (opaque origin; modals since 2026-12-16 so the game's own dialogs show) |
 |---|---|---|---|---|
 | Open a `.zip` (file input) / build / play | works | works | works | **fetch fails** (needs CORS) |
 | localStorage, IndexedDB | works | works | works | **blocked** |
