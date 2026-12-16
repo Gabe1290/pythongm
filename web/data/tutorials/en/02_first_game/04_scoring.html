@@ -31,7 +31,7 @@
 
     <h2>Catch Stars on Collision</h2>
     <div class="step">
-        Click <span class="ui">Edit</span> on <code>obj_player</code> and add this new event block
+        Click <code>obj_player</code> in the list on the left and add this new event block
         (keep your movement blocks):
         <div class="blockly-group">
             <span class="block b-events" data-block="event_collision">When colliding with obj_star</span><br>
@@ -52,9 +52,9 @@
     <p>We need a game controller to show the score on screen.</p>
     <div class="step">
         <ol>
-            <li>Click <span class="ui">New</span> beside <strong>Objects</strong> and name it <code>obj_game_controller</code></li>
+            <li>Click the <strong>+</strong> beside <strong>Objects</strong> and name it <code>obj_game_controller</code></li>
             <li>No sprite needed</li>
-            <li>Click <span class="ui">Edit</span> on it and add these blocks:</li>
+            <li>Click it in the list on the left and add these blocks:</li>
         </ol>
         <div class="blockly-group">
             <span class="block b-events" data-block="event_create">When created</span><br>
@@ -69,7 +69,7 @@
 
     <h2>Clean Up Missed Stars</h2>
     <div class="step">
-        Click <span class="ui">Edit</span> on <code>obj_star</code> and add this event (keep the
+        Click <code>obj_star</code> in the list on the left and add this event (keep the
         <strong>When created</strong> event):
         <div class="blockly-group">
             <span class="block b-events" data-block="event_other">Other event: Outside Room</span><br>
@@ -85,13 +85,13 @@
 
     <h2>Place the Game Controller</h2>
     <div class="step">
-        Open <code>room_game</code> with <span class="ui">Edit</span> and place
+        Open <code>room_game</code> (click it in the list on the left) and place
         <code>obj_game_controller</code> anywhere in the room.
     </div>
 
     <h2>Test Your Game!</h2>
     <div class="success">
-        Click <span class="ui">▶ Play</span>!
+        Click ▶ <span class="ui">Test Game</span>!
         <ul>
             <li>Catch falling stars to earn points</li>
             <li>The score shows in the top-left corner</li>

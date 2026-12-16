@@ -14,56 +14,61 @@
 </head>
 <body>
     <h2>L’éditeur</h2>
-    <p>La page a trois parties : les boutons en haut, votre projet au milieu et ce panneau de
-      leçons à droite.</p>
+    <p>La page est organisée comme PyGameMaker sur ordinateur : une barre d’outils en haut, votre
+      projet à gauche, les éditeurs au milieu, les propriétés de ce que vous avez sélectionné à droite,
+      et ce panneau des tutoriels tout à droite. Une barre d’état, en bas, indique ce qui vient de se
+      passer.</p>
 
     <div class="panel">
-      <div class="panel-title">1. Les boutons du haut</div>
+      <div class="panel-title">1. La barre d’outils</div>
+      <p>Les boutons du haut sont de petites images. Posez la souris sur l’un d’eux pour voir son nom.</p>
       <ul>
-        <li><span class="ui">Nouveau projet</span> commence un projet vide.</li>
-        <li><span class="ui">Ouvrir un projet (.zip)</span> ouvre un projet enregistré auparavant.</li>
-        <li><span class="ui">Enregistrer en .zip</span> télécharge votre projet en un seul fichier.</li>
-        <li><span class="ui">▶ Jouer</span> lance votre jeu dans la page ;
-          <span class="ui">■ Arrêter</span> l’arrête.</li>
-        <li><span class="ui">Exporter le jeu (.html)</span> crée un fichier que tout le monde peut
+        <li><span class="ui">Nouveau projet</span> (une page blanche) commence un projet vide.</li>
+        <li><span class="ui">Ouvrir un projet</span> (un dossier) ouvre un projet <code>.zip</code> enregistré auparavant.</li>
+        <li><span class="ui">Enregistrer le projet</span> (une disquette) télécharge votre projet en un seul fichier <code>.zip</code>.</li>
+        <li>▶ <span class="ui">Tester le jeu</span> (le triangle vert) lance votre jeu dans la page ;
+          ■ <span class="ui">Arrêter</span> (le carré rouge) l’arrête.</li>
+        <li><span class="ui">Exporter en HTML5…</span> (la coche verte) crée un fichier que tout le monde peut
           ouvrir dans un navigateur pour jouer.</li>
         <li><span class="ui">Importer des images ou des sons</span> ajoute vos propres fichiers au projet.</li>
-        <li><span class="ui">Leçons</span> ouvre ce panneau.</li>
+        <li><span class="ui">Tutoriels</span> (le livre ouvert) ouvre ce panneau.</li>
       </ul>
+      <p>Le <span class="ui">Menu</span>, tout à droite (trois traits), permet de choisir la
+        <span class="ui">Langue</span> et le <span class="ui">Thème</span> (couleurs claires ou sombres).</p>
     </div>
 
     <div class="panel">
-      <div class="panel-title">2. Votre projet</div>
-      <p>Sous les boutons, votre projet est rangé par type :</p>
-      <ul>
-        <li><strong>Objets</strong> : les éléments du jeu, avec leurs comportements ;</li>
-        <li><strong>Sprites</strong> : les images que portent les objets ;</li>
-        <li><strong>Salles</strong> : les niveaux et les écrans ;</li>
-        <li><strong>Sons</strong> : bruitages et musiques (dès que vous en ajoutez).</li>
-      </ul>
-      <p><span class="ui">Nouveau</span>, à côté de <strong>Objets</strong> ou de
-        <strong>Salles</strong>, en crée un nouveau. Chaque ligne a les boutons
-        <span class="ui">Modifier</span>, <span class="ui">Renommer</span> et
-        <span class="ui">Supprimer</span>.</p>
+      <div class="panel-title">2. Votre projet, à gauche</div>
+      <p>La liste de gauche range votre projet par type : <strong>Sprites</strong> (les images),
+        <strong>Sons</strong>, <strong>Arrière-plans</strong>, <strong>Objets</strong> (les éléments de
+        votre jeu, avec leurs comportements) et <strong>Salles</strong> (les niveaux). Un petit
+        triangle replie ou déplie chaque type.</p>
+      <p>Le <strong>+</strong> à côté de <strong>Objets</strong> ou de <strong>Salles</strong> en crée
+        un nouveau. Cliquez sur un nom pour l’ouvrir.</p>
     </div>
 
     <div class="panel">
-      <div class="panel-title">3. Les éditeurs</div>
-      <p><span class="ui">Modifier</span> ouvre un éditeur au-dessus des listes :</p>
+      <div class="panel-title">3. Les éditeurs, au milieu</div>
+      <p>Chaque élément ouvert a son onglet, à côté de l’onglet <span class="ui">Bienvenue</span> :</p>
       <ul>
-        <li>un <strong>objet</strong> montre son sprite et ses réglages, puis ses blocs.
+        <li>Un <strong>objet</strong> montre son sprite et ses réglages, puis ses blocs.
           <span class="ui">Blocs</span> et <span class="ui">Liste</span> montrent les mêmes
-          comportements de deux façons ;</li>
-        <li>une <strong>salle</strong> montre le niveau : choisissez un objet et cliquez pour le
-          placer ;</li>
-        <li>un <strong>sprite</strong> montre son image et la position de son origine.</li>
+          comportements de deux façons.</li>
+        <li>Une <strong>salle</strong> montre le niveau : choisissez un objet et cliquez pour le placer.</li>
+        <li>Un <strong>sprite</strong> montre son image et l’endroit de son origine.</li>
       </ul>
-      <p><span class="ui">Fermer</span>, à côté du titre de l’éditeur, le ferme.</p>
+      <p>Cliquez sur un onglet pour y revenir ; le <strong>×</strong> d’un onglet le ferme.</p>
     </div>
 
-    <div class="highlight"> <strong>Votre travail est conservé :</strong> pendant que vous
-      travaillez, votre projet est gardé dans ce navigateur, même si vous fermez la page. Pour en
-      garder une copie ou le continuer sur un autre ordinateur, utilisez
-      <span class="ui">Enregistrer en .zip</span>. </div>
+    <div class="panel">
+      <div class="panel-title">4. Les propriétés, à droite</div>
+      <p>Le volet <strong>Propriétés</strong> montre ce que vous avez sélectionné dans la liste : son nom
+        et son type, un aperçu, et <span class="ui">Renommer</span> et <span class="ui">Supprimer</span>.
+        Quand une salle est ouverte, sa taille et sa couleur d’arrière-plan se règlent ici.</p>
+    </div>
+
+    <div class="highlight"> <strong>Votre travail est gardé :</strong> pendant que vous modifiez,
+      votre projet est gardé dans ce navigateur, même si vous fermez la page. Pour en garder une
+      copie ou le déplacer sur un autre ordinateur, utilisez <span class="ui">Enregistrer le projet</span>. </div>
 </body>
 </html>

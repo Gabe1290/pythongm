@@ -14,40 +14,40 @@
 </head>
 <body>
     <h2>The Editor</h2>
-    <p>The page has three parts: the buttons at the top, your project in the middle, and this
-      lessons panel on the right.</p>
+    <p>The page is laid out like the desktop PyGameMaker: a toolbar at the top, your project on the
+      left, the editors in the middle, the properties of what you selected on the right, and this
+      tutorials panel on the far right. A status bar at the bottom shows what just happened.</p>
 
     <div class="panel">
-      <div class="panel-title">1. The Buttons at the Top</div>
+      <div class="panel-title">1. The Toolbar</div>
+      <p>The buttons at the top are small pictures. Rest the mouse on one to see its name.</p>
       <ul>
-        <li><span class="ui">New project</span> starts an empty project.</li>
-        <li><span class="ui">Open a project (.zip)</span> opens a project you saved before.</li>
-        <li><span class="ui">Save as .zip</span> downloads your project as one file.</li>
-        <li><span class="ui">▶ Play</span> runs your game on the page;
-          <span class="ui">■ Stop</span> ends it.</li>
-        <li><span class="ui">Export game (.html)</span> makes a file anyone can play in a browser.</li>
+        <li><span class="ui">New Project</span> (a blank page) starts an empty project.</li>
+        <li><span class="ui">Open Project</span> (a folder) opens a project <code>.zip</code> you saved before.</li>
+        <li><span class="ui">Save Project</span> (a floppy disk) downloads your project as one <code>.zip</code> file.</li>
+        <li>▶ <span class="ui">Test Game</span> (the green triangle) runs your game on the page;
+          ■ <span class="ui">Stop</span> (the red square) ends it.</li>
+        <li><span class="ui">Export as HTML5…</span> (the green tick) makes a file anyone can play in a browser.</li>
         <li><span class="ui">Import pictures or sounds</span> adds your own files to the project.</li>
-        <li><span class="ui">Lessons</span> opens this panel.</li>
+        <li><span class="ui">Tutorials</span> (the open book) opens this panel.</li>
       </ul>
+      <p>The <span class="ui">Menu</span> at the far right (three lines) lets you choose the
+        <span class="ui">Language</span> and the <span class="ui">Theme</span> (light or dark colors).</p>
     </div>
 
     <div class="panel">
-      <div class="panel-title">2. Your Project</div>
-      <p>Below the buttons, your project is listed by type:</p>
-      <ul>
-        <li><strong>Objects</strong>: the things in your game, with their behaviors</li>
-        <li><strong>Sprites</strong>: the pictures objects wear</li>
-        <li><strong>Rooms</strong>: the levels and screens</li>
-        <li><strong>Sounds</strong>: sound effects and music (once you add some)</li>
-      </ul>
-      <p><span class="ui">New</span> beside <strong>Objects</strong> or <strong>Rooms</strong>
-        makes a new one. Each line has <span class="ui">Edit</span>,
-        <span class="ui">Rename</span> and <span class="ui">Delete</span>.</p>
+      <div class="panel-title">2. Your Project, on the Left</div>
+      <p>The list on the left shows your project by type: <strong>Sprites</strong> (pictures),
+        <strong>Sounds</strong>, <strong>Backgrounds</strong>, <strong>Objects</strong> (the things in
+        your game, with their behaviors) and <strong>Rooms</strong> (the levels). A small triangle folds
+        or opens each type.</p>
+      <p>The <strong>+</strong> beside <strong>Objects</strong> or <strong>Rooms</strong> makes a new
+        one. Click a name to open it.</p>
     </div>
 
     <div class="panel">
-      <div class="panel-title">3. The Editors</div>
-      <p><span class="ui">Edit</span> opens an editor above the lists:</p>
+      <div class="panel-title">3. The Editors, in the Middle</div>
+      <p>Each thing you open gets a tab, next to the <span class="ui">Welcome</span> tab:</p>
       <ul>
         <li>An <strong>object</strong> shows its sprite and settings, then its blocks.
           <span class="ui">Blocks</span> and <span class="ui">List</span> show the same
@@ -55,11 +55,18 @@
         <li>A <strong>room</strong> shows the level: pick an object and click to place it.</li>
         <li>A <strong>sprite</strong> shows its picture and where its origin is.</li>
       </ul>
-      <p><span class="ui">Close</span> beside the editor's title closes it.</p>
+      <p>Click a tab to go back to it; the <strong>×</strong> on a tab closes it.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">4. Properties, on the Right</div>
+      <p>The <strong>Properties</strong> pane shows what you selected in the list: its name and type,
+        a preview, and <span class="ui">Rename</span> and <span class="ui">Delete</span>. While a room
+        is open, its size and background color are set here.</p>
     </div>
 
     <div class="highlight"> <strong>Your work is kept:</strong> while you edit, your project is
       kept in this browser, even if you close the page. To keep a copy for yourself or move it to
-      another computer, use <span class="ui">Save as .zip</span>. </div>
+      another computer, use <span class="ui">Save Project</span>. </div>
 </body>
 </html>

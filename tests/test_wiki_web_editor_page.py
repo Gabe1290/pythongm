@@ -43,11 +43,11 @@ def test_the_page_quotes_the_interface(lang):
     cat, page = _catalogue(lang), _plain(_page(lang))
     missing = [f"{k}: {cat[k]!r}" for k in QUOTED if cat[k] not in page]
     assert not missing, missing
-    assert cat["open"] in page and cat["save"] in page          # "Open a project (.zip)", "Save as .zip"
+    assert cat["open"] in page and cat["save"] in page          # "Open Project", "Save Project"
 
 
 def test_the_catalogue_reader_reads_real_entries():
-    assert _catalogue("en")["exportGame"] == "Export game (.html)"
+    assert _catalogue("en")["exportGame"] == "Export as HTML5…"
     assert _catalogue("fr")["autosaveOn"] == "Enregistrement automatique : activé"
 
 
@@ -88,7 +88,7 @@ def test_home_links_to_the_page(lang, home, target):
 
 def test_french_keeps_its_accents_and_has_no_mojibake():
     fr = _page("fr")
-    for word in ["Éditeur", "été" if "été" in fr else "créez", "à", "Leçons", "Démarrage", "débutant", "modifié"]:
+    for word in ["Éditeur", "été" if "été" in fr else "créez", "à", "Tutoriels", "Démarrage", "débutant", "modifié"]:
         assert word in fr, word
     for bad in [r"\bediteur\b", r"\blecons?\b", r"\bdebutant", r"\benregistre\b", r"\bdeja\b", r"\bevenement"]:
         assert not re.search(bad, fr, re.I), bad

@@ -141,8 +141,21 @@ Blockly in both.
   62rem stacking rule is gone. Four new words (`theme`, `theme_default/light/dark`) in all ten languages (the
   desktop has only "Theme:" translated; its theme names are not). Guard: `tests/test_web_themes.py` (six
   mutations caught).
-- [ ] **U7 Lessons 1–2 again (EN + FR).** Rewrite for the new places; `tests/test_web_lesson_follow.py`
+- [x] **U7 Lessons 1–2 again (EN + FR).** Rewrite for the new places; `tests/test_web_lesson_follow.py`
   helpers moved to the new layout; then WEB_LESSONS_PLAN resumes at L3.
+  **Done.** The toolbar now carries the desktop's names (D1), taken from its `.ts` files: *New Project*,
+  *Open Project*, *Save Project*, *Test Game*, *Export as HTML5…* (the desktop Junior's one-click export,
+  which is what the web export makes) and *Tutorials* for the lesson panel; *Stop* lost its ■ (the icon
+  shows it) and *Import pictures or sounds* stays (the desktop has two separate imports). Ukrainian keeps the
+  web's *проєкт* spelling rather than the desktop's older *проект*. The browser note and the "written for the
+  desktop" note were rewritten to match (all ten languages). Lessons 1–2 (EN + FR): the + beside a category
+  makes an object, a click on a name in the list on the left opens it, *Rename* is in the Properties pane,
+  the × on a tab closes it, room size and background colour are in the Properties pane; page 2 of lesson 1
+  now walks through toolbar (icons and what each looks like), ☰ menu (language, theme), list, tabs and
+  Properties. Lesson-follow helpers rename through the Properties pane, as the lessons say. The wiki
+  `Web-Editor` page and `docs/WEB_HOSTING.md` got the new button words only (their rewrite is U8). Guard:
+  `test_lessons_follow_the_desktop_layout` in `tests/test_web_lessons.py` (no *Edit* / *New* row buttons,
+  every toolbar word on the interface page); three mutations caught.
 - [ ] **U8 Wrap-up.** All ten interface catalogues complete (`tests/test_web_i18n.py`); wiki `Web-Editor`
   page (EN + FR) describes the new look; `PROJECT_STATUS.md`, CLAUDE.md. Publishing (Pages workflow,
   wiki push) only with the owner's go-ahead.

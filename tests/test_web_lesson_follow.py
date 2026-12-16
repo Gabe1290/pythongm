@@ -1,7 +1,7 @@
 """The web lessons (web/lessons/, docs/WEB_LESSONS_PLAN.md) followed step by step in the web editor.
 
 Each test starts from an empty browser, does what the lesson's English pages say -- New project, the
-lesson's pictures, the origins, New / Edit / Rename, the Sprite and Solid settings, the room's size and
+lesson's pictures, the origins, + / opening / Rename, the Sprite and Solid settings, the room's size and
 colour, placing instances -- through the page's own buttons, and builds each object's blocks in the block
 editor. The saved project must then make the same game as the lesson's reference project
 (tools/tutorial_reference_projects.py): the same objects, sprites, settings and events, and the same
@@ -62,11 +62,9 @@ def act(type_, inputs=None, **fields):
 def _button(page, section, row, label):
     name = page.locator("span.name", has_text=re.compile(rf"^\s*{row}\s*$"))
     row = page.locator(f"#assets section[data-kind={section}] li").filter(has=name).first
-    if label == "Edit":                                          # a single click opens (U3)
-        row.click()
-    else:                                                        # the rest is in the tree's menu
-        row.click(button="right")
-        page.get_by_role("menuitem", name=label).click()
+    row.click()                                                  # the lessons: click it in the list on the left (opens it)
+    if label != "Edit":                                          # then Rename / Delete in the Properties pane (U4, U7)
+        page.locator("#properties").get_by_role("button", name=label).click()
 
 
 def _new(page, section, name):

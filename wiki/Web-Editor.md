@@ -21,15 +21,15 @@ The editor cannot be opened by double-clicking its `index.html` file; it has to 
 
 | | |
 |---|---|
-| **New project** | Start an empty project (it already contains one room). |
-| **Open a project (.zip)** | Open a project saved as a `.zip`, by the web editor or by the desktop PyGameMaker. You can also drag the `.zip` onto the page. |
+| **New Project** | Start an empty project (it already contains one room). |
+| **Open Project** | Open a project saved as a `.zip`, by the web editor or by the desktop PyGameMaker. You can also drag the `.zip` onto the page. |
 | **Import pictures or sounds** | Add PNG, JPG, GIF, BMP or WEBP pictures and WAV, OGG, MP3 or M4A sounds (or drag them onto the page). A picture becomes a sprite; a sound becomes a sound. |
 | **Objects** | *Edit* opens an object with two tabs: **Blocks** (the same Blockly blocks as the desktop) and **List** (events and actions as a list, with their settings). Above them, choose the object's sprite and tick *Visible*, *Solid* or *Persistent*. |
 | **Rooms** | *Edit* opens the room: pick an object and click to place it, drag to move, use the eraser or the right mouse button to remove. Grid, snap, size and background colour are above the room. *Undo* and *Redo* work here. |
 | **Sprites** | *Edit* sets the number of frames (side by side in the picture), the animation speed and the origin. |
-| **▶ Play** | Runs the game below the editor, with your latest changes, even unsaved ones. *Stop* ends it. |
-| **Export game (.html)** | Downloads the game as one `.html` file: anyone can open it in a browser to play, no PyGameMaker needed. It is the same file the desktop's HTML5 export makes. |
-| **Lessons** | The first four tutorials, beside the editor, with a button that adds each lesson's pictures to your project. |
+| **▶ Test Game** | Runs the game below the editor, with your latest changes, even unsaved ones. *Stop* ends it. |
+| **Export as HTML5…** | Downloads the game as one `.html` file: anyone can open it in a browser to play, no PyGameMaker needed. It is the same file the desktop's HTML5 export makes. |
+| **Tutorials** | The first four tutorials, beside the editor, with a button that adds each lesson's pictures to your project. |
 | **Language** | The menu at the top: English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
 
 ## Saving your work
@@ -37,7 +37,7 @@ The editor cannot be opened by double-clicking its `index.html` file; it has to 
 - **The editor keeps a draft in this browser** as you work (*Autosave: on*). If the page is closed by
   accident, it offers to **restore** the draft the next time.
 - **The draft stays in this browser on this computer, at this address.** To keep your work, take it home or
-  open it in the desktop PyGameMaker, use **Save as .zip** and keep the file.
+  open it in the desktop PyGameMaker, use **Save Project** and keep the file.
 - If the editor says *Autosave is not available here* (private browsing, some school settings), save a
   `.zip` often.
 - Opening another project while the open one has unsaved changes asks first.
@@ -49,7 +49,7 @@ a `.zip` opens in the web editor. The web editor refuses a project made by a new
 rather than risk damaging it.
 
 Some projects use things the web editor does not have yet. They still open, play and save back, but:
-- **fonts and scripts** are kept but cannot be edited (they are not listed), and **Play** skips the actions
+- **fonts and scripts** are kept but cannot be edited (they are not listed), and **Test Game** skips the actions
   that call a script: the *treasure* sample, for example, plays without them and the game's messages say
   *Unknown action: execute_script*;
 - **extensions** (3D view, micro:bit, Thymio, network games…) are not available;
@@ -65,7 +65,7 @@ Some projects use things the web editor does not have yet. They still open, play
 
 ## Good to know
 
-- **Play** in the web editor uses the same game engine as the HTML5 export, not the desktop one. A game can
+- **Test Game** in the web editor uses the same game engine as the HTML5 export, not the desktop one. A game can
   behave slightly differently from *Test Game* in the desktop PyGameMaker.
 - Games that run Python code (the *Execute Code* action, used by the match-3 samples) need internet access
   when they start.

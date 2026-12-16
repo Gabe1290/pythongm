@@ -102,8 +102,8 @@ def test_lesson_one_from_an_empty_project(site, tmp_path, browser_page):
     page.wait_for_function("window.pygmWeb.editor !== null")
     page.select_option("#objectProps select", "spr_player")
     page.once("dialog", lambda d: d.accept("room_game"))
-    page.locator("#assets section[data-kind=rooms] li").click(button="right")                # the tree's menu (U3)
-    page.get_by_role("menuitem", name="Rename").click()
+    page.locator("#assets section[data-kind=rooms] li").click()       # as the lesson says: select it in the list,
+    page.locator("#properties").get_by_role("button", name="Rename").click()   # then Rename in the Properties pane
     _room(page, "room_game")
     page.select_option(".palette", "obj_player")
     _drag(page, (100, 100))

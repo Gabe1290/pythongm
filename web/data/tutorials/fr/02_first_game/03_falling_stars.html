@@ -32,8 +32,8 @@
     <h2>Créer l’objet étoile</h2>
     <div class="step">
         <ol>
-            <li>Cliquez sur <span class="ui">Nouveau</span> à côté de <strong>Objets</strong> et nommez-le <code>obj_star</code></li>
-            <li>Cliquez sur <span class="ui">Modifier</span> sur sa ligne et choisissez <code>spr_star</code> dans la liste <strong>Sprite</strong></li>
+            <li>Cliquez sur le <strong>+</strong> à côté de <strong>Objets</strong> et nommez-le <code>obj_star</code></li>
+            <li>Cliquez sur son nom dans la liste de gauche et choisissez <code>spr_star</code> dans la liste <strong>Sprite</strong></li>
         </ol>
         (Vous avez déjà ajouté <code>spr_star</code> et réglé son origine à la phase 1.)
     </div>
@@ -54,14 +54,14 @@
     <p>Il nous faut un objet invisible qui crée des étoiles à des positions au hasard.</p>
     <div class="step">
         <ol>
-            <li>Cliquez sur <span class="ui">Nouveau</span> à côté de <strong>Objets</strong> et nommez-le <code>obj_spawner</code></li>
+            <li>Cliquez sur le <strong>+</strong> à côté de <strong>Objets</strong> et nommez-le <code>obj_spawner</code></li>
             <li>Pas besoin de sprite (il sera invisible)</li>
         </ol>
     </div>
 
     <h2>Programmer le générateur</h2>
     <div class="step">
-        Cliquez sur <span class="ui">Modifier</span> sur la ligne de <code>obj_spawner</code> et ajoutez ces blocs :
+        Cliquez sur <code>obj_spawner</code> dans la liste de gauche et ajoutez ces blocs :
         <div class="blockly-group">
             <span class="block b-events" data-block="event_create">Quand créé</span><br>
             <span class="block b-control indent" data-block="set_alarm">Définir alarme 0 à <span class="num">60</span> étapes</span>
@@ -89,7 +89,7 @@
     <h2>Placer le générateur dans la salle</h2>
     <div class="step">
         <ol>
-            <li>Cliquez sur <span class="ui">Modifier</span> sur la ligne de <code>room_game</code></li>
+            <li>Cliquez sur <code>room_game</code> dans la liste de gauche</li>
             <li>Choisissez <code>obj_spawner</code> dans la liste <strong>Objet</strong> et cliquez
                 n’importe où (il est invisible, sa position n’a pas d’importance)</li>
         </ol>
@@ -97,7 +97,7 @@
 
     <h2>Testez votre jeu !</h2>
     <div class="success">
-        Cliquez sur <span class="ui">▶ Jouer</span> !
+        Cliquez sur ▶ <span class="ui">Tester le jeu</span> !
         <ul>
             <li>Des étoiles doivent tomber depuis des positions au hasard, en haut</li>
             <li>Déplacez le joueur pour les éviter ou les atteindre</li>

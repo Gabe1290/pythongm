@@ -106,6 +106,29 @@ def test_every_interface_word_is_the_editors_own(lang):
             assert word in drawers, f"{lang}/{folder}/{page}: no toolbox drawer is called {word!r}"
 
 
+# docs/WEB_DESKTOP_LOOK_PLAN.md U7: the lessons describe the desktop-like layout. Assets are made with the + beside a
+# category and opened by clicking their name; Rename / Delete live in the Properties pane; there are no Edit / New
+# buttons on the rows any more (the tree's own menu still says Edit, but the lessons never send students there).
+GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau")}
+TOOLBAR = ("newProject", "open", "save", "play", "stop", "exportGame", "importFiles", "lessons", "menu", "theme")
+
+
+def _catalogue_entries(lang):
+    src = (WEB / "src" / "i18n" / f"{lang}.js").read_text(encoding="utf-8")
+    return {k: v.replace("\\'", "'") for k, v in re.findall(r"(\w+): '((?:[^'\\]|\\.)*)'", src)}
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_lessons_follow_the_desktop_layout(lang):
+    entries = _catalogue_entries(lang)
+    for folder, page, html in _pages(lang):
+        for word in _marked(html, "ui"):
+            assert word not in GONE[lang], f"{lang}/{folder}/{page}: the rows have no {word!r} button now"
+    interface = (LESSONS / lang / "01_getting_started" / "02_interface.html").read_text(encoding="utf-8")
+    shown = set(_marked(interface, "ui"))
+    assert {entries[k] for k in TOOLBAR} <= shown, {entries[k] for k in TOOLBAR} - shown
+    assert entries["paneTitle"] in interface and entries["rename"] in shown
+
 TOOLBOX = json.loads((LESSONS / "toolbox.json").read_text(encoding="utf-8"))
 DRAWER_CLASS = {"b-events": "Events", "b-motion": "Motion", "b-looks": "Looks", "b-sound": "Sound",
                 "b-control": "Control", "b-sensing": "Sensing", "b-operators": "Operators", "b-variables": "Variables"}
@@ -143,7 +166,7 @@ def test_the_toolbox_record_covers_both_languages():
 
 
 def test_the_word_checks_catch_a_wrong_word():
-    assert "Save as .zip" in _catalogue("en") and "Save as zip" not in _catalogue("en")
+    assert "Save Project" in _catalogue("en") and "Save as .zip" not in _catalogue("en")
     assert "Détection" in _drawers("fr") and "Instance" not in _drawers("fr")
     assert "Sensing" in _drawers("en") and "Score/Lives/Health" not in _drawers("en")
 

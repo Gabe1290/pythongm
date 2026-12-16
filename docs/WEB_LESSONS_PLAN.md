@@ -52,7 +52,7 @@ the differences are bigger than the note admits:
 
 ## Units (one commit each, pushed)
 
-**Paused after L2 (2026-12-15):** the web editor is getting a desktop-like layout first
+**Resumed 2026-12-16** (WEB_DESKTOP_LOOK_PLAN U7 rewrote lessons 1–2 for the new layout and gave the toolbar the desktop's names, *Test Game*, *Save Project*…; L3 onwards uses them). **Paused after L2 (2026-12-15):** the web editor is getting a desktop-like layout first
 (`docs/WEB_DESKTOP_LOOK_PLAN.md`), so that lessons 3-4 are written once, for the final look. That plan's
 U7 rewrites lessons 1-2 for the new layout; L3 resumes after it.
 

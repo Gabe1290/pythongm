@@ -151,8 +151,8 @@ def test_the_page_in_french(site, tmp_path, browser_page):
     page = browser_page
     _open_fr(page, site, tmp_path)
     assert page.evaluate("document.documentElement.lang") == "fr"
-    assert page.inner_text("#open") == "Ouvrir un projet (.zip)"
-    assert page.inner_text("#play") == "▶ Jouer"
+    assert page.inner_text("#open") == "Ouvrir un projet"
+    assert page.inner_text("#play") == "Tester le jeu"
     assert page.input_value("#language") == "fr"
     assert "3 objets" in page.inner_text("#summary") and "2 salles" in page.inner_text("#summary")
     assert page.inner_text("#assets section[data-kind=objects] h2 .catName") == "Objets"
@@ -207,7 +207,7 @@ def test_room_editor_in_french_and_switching_back_to_english_keeps_it_open(site,
     page.select_option("#language", "en")
     page.wait_for_function("document.documentElement.lang === 'en' && window.pygmWeb.editor && window.pygmWeb.editor.mode === 'room'")
     page.get_by_role("button", name="Undo").wait_for()
-    assert page.inner_text("#open") == "Open a project (.zip)"
+    assert page.get_attribute("#open", "title") == "Open Project"
     assert "3 objects" in page.inner_text("#summary")
     assert "lang=en" in page.url
     assert page.evaluate("localStorage.getItem('pygm-web-language')") == "en"

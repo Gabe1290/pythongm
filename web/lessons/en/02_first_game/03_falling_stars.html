@@ -32,8 +32,8 @@
     <h2>Create the Star Object</h2>
     <div class="step">
         <ol>
-            <li>Click <span class="ui">New</span> beside <strong>Objects</strong> and name it <code>obj_star</code></li>
-            <li>Click <span class="ui">Edit</span> on it and choose <code>spr_star</code> in the <strong>Sprite</strong> list</li>
+            <li>Click the <strong>+</strong> beside <strong>Objects</strong> and name it <code>obj_star</code></li>
+            <li>Click it in the list on the left and choose <code>spr_star</code> in the <strong>Sprite</strong> list</li>
         </ol>
         (You already added <code>spr_star</code> and set its origin in Phase 1.)
     </div>
@@ -54,14 +54,14 @@
     <p>We need an invisible object that creates stars at random positions.</p>
     <div class="step">
         <ol>
-            <li>Click <span class="ui">New</span> beside <strong>Objects</strong> and name it <code>obj_spawner</code></li>
+            <li>Click the <strong>+</strong> beside <strong>Objects</strong> and name it <code>obj_spawner</code></li>
             <li>No sprite needed (it will be invisible)</li>
         </ol>
     </div>
 
     <h2>Program the Spawner</h2>
     <div class="step">
-        Click <span class="ui">Edit</span> on <code>obj_spawner</code> and add these blocks:
+        Click <code>obj_spawner</code> in the list on the left and add these blocks:
         <div class="blockly-group">
             <span class="block b-events" data-block="event_create">When created</span><br>
             <span class="block b-control indent" data-block="set_alarm">Set alarm 0 to <span class="num">60</span> steps</span>
@@ -88,7 +88,7 @@
     <h2>Place the Spawner in the Room</h2>
     <div class="step">
         <ol>
-            <li>Click <span class="ui">Edit</span> on <code>room_game</code></li>
+            <li>Click <code>room_game</code> in the list on the left</li>
             <li>Choose <code>obj_spawner</code> in the <strong>Object</strong> list and click anywhere
                 (it's invisible, location doesn't matter)</li>
         </ol>
@@ -96,7 +96,7 @@
 
     <h2>Test Your Game!</h2>
     <div class="success">
-        Click <span class="ui">▶ Play</span>!
+        Click ▶ <span class="ui">Test Game</span>!
         <ul>
             <li>Stars should fall from random positions at the top</li>
             <li>Move the player to dodge or reach them</li>

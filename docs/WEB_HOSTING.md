@@ -10,7 +10,7 @@ The `web/` folder of this repository, about 5.5 MB of ordinary files: HTML, Java
 pictures and sounds. **There is no server program and no database.** Any web server that hands out files works.
 
 - **Nothing a student makes is sent anywhere.** Projects stay in the student's browser (an autosaved draft)
-  and in the `.zip` files they download with *Save as .zip*.
+  and in the `.zip` files they download with *Save Project*.
 - **Internet access is needed only for games that run Python code** (the *Execute Code* action, used by the
   match-3 samples). Those load Pyodide from `cdn.jsdelivr.net` when the game starts, as the desktop's own
   HTML5 export does. If a school filter blocks that site, only those games fail. The editor itself, Blockly and
@@ -28,7 +28,7 @@ Both can be combined: `index.html?lang=fr&edition=junior`.
 
 **Drafts belong to one address.** Browsers keep each site's storage apart, so an autosaved draft made at one
 address is not visible at another, including the same editor on another port or host. Students who change
-address (or computer, or browser) carry their work over as a `.zip`: *Save as .zip*, then *Open a project (.zip)* at the
+address (or computer, or browser) carry their work over as a `.zip`: *Save Project*, then *Open Project* at the
 new address. Saved `.zip` files also open in the desktop PyGameMaker.
 
 ## 1. GitHub Pages (the project's own copy)
@@ -95,7 +95,7 @@ Google Sites cannot host the editor itself; it can only link to it or embed it.
 - **A link or button that opens the editor in a new tab (recommended).** Everything works there: open, save,
   autosave, sound.
 - **Insert → Embed → By URL (an iframe in the page).** The spike (W0 in the plan) found what changes inside an
-  embedded frame. The browser's own file pickers are refused, so the editor's *Open a project (.zip)* / *Save as .zip*
+  embedded frame. The browser's own file pickers are refused, so the editor's *Open Project* / *Save Project*
   (a file upload and a download) are the only way in and out, which is how the editor already works. A
   download needs the frame to allow downloads, and storage may be partitioned or blocked, in which case the
   editor says autosave is off. **What a real Google Site grants has not been tested yet** (unit W0b of the plan,

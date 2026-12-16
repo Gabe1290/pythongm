@@ -72,9 +72,9 @@ def test_toolbar_buttons_menu_and_shortcuts(site, tmp_path):  # noqa: F811
             button = page.locator(f"#{tool}")
             assert button.locator("svg.icon").count() == 1, tool
             assert button.get_attribute("title"), tool
-        assert page.get_attribute("#save", "title") == "Save as .zip (Ctrl+S)"
-        assert page.get_attribute("#play", "title") == "▶ Play (F5)"
-        assert page.locator("#toolbar").get_by_role("button", name="Open a project (.zip)").count() == 1
+        assert page.get_attribute("#save", "title") == "Save Project (Ctrl+S)"
+        assert page.get_attribute("#play", "title") == "Test Game (F5)"
+        assert page.locator("#toolbar").get_by_role("button", name="Open Project").count() == 1
         assert page.locator("#toolbar").evaluate("e => e.offsetHeight") < 60
 
         assert not _key(page, "F5")                                # no project, nowhere in an editor

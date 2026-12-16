@@ -31,7 +31,7 @@
 
     <h2>Attraper les étoiles lors d’une collision</h2>
     <div class="step">
-        Cliquez sur <span class="ui">Modifier</span> sur la ligne de <code>obj_player</code> et
+        Cliquez sur <code>obj_player</code> dans la liste de gauche et
         ajoutez ce nouveau bloc d’événement (gardez vos blocs de déplacement) :
         <div class="blockly-group">
             <span class="block b-events" data-block="event_collision">Quand collision avec obj_star</span><br>
@@ -53,9 +53,9 @@
     <p>Il nous faut un contrôleur de jeu pour afficher le score à l’écran.</p>
     <div class="step">
         <ol>
-            <li>Cliquez sur <span class="ui">Nouveau</span> à côté de <strong>Objets</strong> et nommez-le <code>obj_game_controller</code></li>
+            <li>Cliquez sur le <strong>+</strong> à côté de <strong>Objets</strong> et nommez-le <code>obj_game_controller</code></li>
             <li>Pas besoin de sprite</li>
-            <li>Cliquez sur <span class="ui">Modifier</span> sur sa ligne et ajoutez ces blocs :</li>
+            <li>Cliquez sur son nom dans la liste de gauche et ajoutez ces blocs :</li>
         </ol>
         <div class="blockly-group">
             <span class="block b-events" data-block="event_create">Quand créé</span><br>
@@ -71,7 +71,7 @@
 
     <h2>Supprimer les étoiles manquées</h2>
     <div class="step">
-        Cliquez sur <span class="ui">Modifier</span> sur la ligne de <code>obj_star</code> et ajoutez
+        Cliquez sur <code>obj_star</code> dans la liste de gauche et ajoutez
         cet événement (gardez l’événement <strong>Quand créé</strong>) :
         <div class="blockly-group">
             <span class="block b-events" data-block="event_other">Autre événement : Hors de la salle</span><br>
@@ -87,13 +87,13 @@
 
     <h2>Placer le contrôleur de jeu</h2>
     <div class="step">
-        Ouvrez <code>room_game</code> avec <span class="ui">Modifier</span> et placez
+        Ouvrez <code>room_game</code> (cliquez sur son nom dans la liste de gauche) et placez
         <code>obj_game_controller</code> n’importe où dans la salle.
     </div>
 
     <h2>Testez votre jeu !</h2>
     <div class="success">
-        Cliquez sur <span class="ui">▶ Jouer</span> !
+        Cliquez sur ▶ <span class="ui">Tester le jeu</span> !
         <ul>
             <li>Attrapez les étoiles qui tombent pour gagner des points</li>
             <li>Le score s’affiche dans le coin en haut à gauche</li>
