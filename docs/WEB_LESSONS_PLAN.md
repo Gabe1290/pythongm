@@ -111,8 +111,7 @@ U7 rewrites lessons 1-2 for the new layout; L3 resumes after it.
   mentions the web lessons. Publishing (Pages workflow, wiki push) only with the owner's go-ahead.
   Done 2026-12-16. The wiki page (EN + FR) now says the lessons are written for the web editor in English and
   French (desktop text + note elsewhere) and names the *Parent* setting; its guard test quotes `propParent` and
-  `addPictures` from the catalogues. **Plan closed. Not published:** the live site still has lessons 1-2 only and
-  the Test Game dialog bug, until the owner runs *Publish web editor* and `scripts/sync_wiki.sh push`.
+  `addPictures` from the catalogues. **Plan closed. Published 2026-12-16** with the owner's go-ahead (Pages run 49920592155, live wiki `02bf32f`).
 
 ## Not in scope
 

@@ -2944,10 +2944,8 @@ the layout; `WEB_LESSONS_PLAN.md` resumes at **L3**.
   `#treeMenu` as inside; renaming a catalogue word breaks the lessons' `<span class="ui">` checks, the wiki page
   test and several browser tests at once — grep `tests/` and `web/lessons/` for the old word first.
 
-**2026-12-16 (later) — Web lessons L1–L6 done (plan `docs/WEB_LESSONS_PLAN.md` closed), NOT published.**
-Publishing (Pages workflow + `sync_wiki.sh push`) needs the owner's go-ahead. The live site
-still has lessons 1–2 only and still has the Test Game dialog bug below.
-- **Fixed on the way:** Test Game's iframe lacked `allow-modals`, so every game dialog (Show message, high-score
+**2026-12-16 (later) — Web lessons L1–L6 done (plan `docs/WEB_LESSONS_PLAN.md` closed), published the same day**
+(owner approved: Pages run 49920592155, live wiki `02bf32f`). Any re-publish still needs the owner's go-ahead. - **Fixed on the way:** Test Game's iframe lacked `allow-modals`, so every game dialog (Show message, high-score
   table, End Game's "Game Over") was silently dropped and an ended game froze (`6fd29ed4`); room-editor painting
   now fills every square along a quick stroke and skips squares an instance already covers, as the desktop does
   (so 32 x 16 bricks drag cleanly on a 16 px grid); a Parent drop-down (`web/src/object_parent.js`, no loops).
