@@ -23,7 +23,7 @@ import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } 
 import { blocklyActions, listActions, localEvents } from './localize.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
+const state = { tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
 const LANGUAGE_KEY = 'pygm-web-language';
 const CREATABLE = ['objects', 'rooms'];
 
@@ -49,12 +49,13 @@ function render() {
   $('exportGame').disabled = !p;
   $('import').disabled = !p;
   renderObjectProps();
-  if (!p) { $('summary').textContent = t('noProject'); $('dirty').textContent = ''; renderAssets(); renderProperties(); return; }
+  if (!p) { $('summary').textContent = t('noProject'); $('dirty').textContent = ''; renderAssets(); renderProperties(); renderTabs(); return; }
   const counts = Object.entries(p.assetCounts()).filter(([, n]) => n > 0).map(([k, n]) => countText(k, n)).join(', ');
   $('summary').textContent = t('summary', { name: p.name, counts: counts || t('noAssets') });
   $('dirty').textContent = p.dirty ? t('unsaved') : '';
   renderAssets();
   renderProperties();
+  renderTabs();
 }
 
 function assetsOf(p) { return p.assets({ actions: state.actions }); }
@@ -103,10 +104,12 @@ function renameAsset(kind, name) {
   assetAction(() => {
     const to = window.prompt(t('renameTo', { name }), name);
     if (to === null || to.trim() === name) return;
+    const wasActive = state.activeTab === `${kind}/${name}`;
     closeEditor();
     assets.rename(kind, name, to);
     const sel = state.tree.selected;
     if (sel?.kind === kind && sel.name === name) state.tree.selected = { kind, name: to.trim() };
+    renameTab(kind, name, to.trim(), wasActive);
   });
 }
 
@@ -117,8 +120,11 @@ function deleteAsset(kind, name) {
   assetAction(() => {
     const uses = assets.usages(kind, name);
     if (!window.confirm(uses.length ? t('deleteUsed', { name, n: uses.length }) : t('deleteAsk', { name }))) return;
+    const key = `${kind}/${name}`;
+    const wasActive = state.activeTab === key;
     closeEditor();
     assets.remove(kind, name);
+    dropTab(key, wasActive);
   });
 }
 
@@ -199,6 +205,114 @@ function button(text, onClick) {
   return b;
 }
 
+// ---- editor tabs (U5): one per opened asset, the Welcome tab first; only the active one has a live editor,
+// switching rebuilds it from the project, which the editors keep up to date as they change.
+
+const OPEN_TAB = { objects: (tab) => editObject(tab.name, tab.mode || 'blocks'), rooms: (tab) => editRoom(tab.name), sprites: (tab) => editSprite(tab.name) };
+
+function addTab(kind, name, mode) {
+  const key = `${kind}/${name}`;
+  let tab = state.tabs.find((x) => x.key === key);
+  if (!tab) { tab = { key, kind, name }; state.tabs.push(tab); }
+  if (mode) tab.mode = mode;
+  state.activeTab = key;
+  renderTabs();
+}
+
+function activateTab(key) {
+  if (key === null) { closeEditor(); state.activeTab = null; renderTabs(); return; }
+  const tab = state.tabs.find((x) => x.key === key);
+  if (tab && (state.activeTab !== key || !state.editor)) OPEN_TAB[tab.kind](tab);
+}
+
+function closeTab(key) {
+  const wasActive = state.activeTab === key;
+  if (wasActive) closeEditor();
+  dropTab(key, wasActive);
+}
+
+/** Removes a tab whose editor is already closed; if it was the active one, its neighbour (or Welcome) opens. */
+function dropTab(key, wasActive) {
+  const i = state.tabs.findIndex((x) => x.key === key);
+  if (i >= 0) state.tabs.splice(i, 1);
+  state.unsaved.delete(key);
+  if (!wasActive) { renderTabs(); return; }
+  const next = state.tabs[i] || state.tabs[i - 1];
+  if (next) OPEN_TAB[next.kind](next);
+  else { state.activeTab = null; renderTabs(); }
+}
+
+/** A renamed asset keeps its tab (and reopens under the new name if it was the open one). */
+function renameTab(kind, from, to, wasActive) {
+  const tab = state.tabs.find((x) => x.key === `${kind}/${from}`);
+  if (!tab) return;
+  state.unsaved.delete(tab.key);
+  Object.assign(tab, { name: to, key: `${kind}/${to}` });
+  state.unsaved.add(tab.key);                                   // a rename is a change too
+  if (wasActive) OPEN_TAB[kind](tab); else renderTabs();
+}
+
+/** An editor changed its asset: the tab shows a dot until the project is saved. */
+function changed(kind, name) {
+  state.unsaved.add(`${kind}/${name}`);
+  render();
+}
+
+function renderTabs() {
+  const strip = $('tabs');
+  const focusedKey = strip.contains(document.activeElement) ? document.activeElement.dataset.key : undefined;
+  const tabs = [{ key: null, name: t('welcome') }, ...state.tabs];
+  strip.replaceChildren(...tabs.map((tab) => {
+    const active = state.activeTab === tab.key;
+    const wrap = document.createElement('div');
+    wrap.className = 'docTab';
+    wrap.dataset.active = String(active);
+    wrap.setAttribute('role', 'presentation');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(active));
+    b.tabIndex = active ? 0 : -1;
+    b.dataset.key = tab.key ?? '';
+    if (tab.key === null) b.id = 'tabWelcome';
+    b.textContent = tab.name;                                   // names come from the file: never innerHTML
+    b.addEventListener('click', () => activateTab(tab.key));
+    wrap.append(b);
+    if (tab.key !== null) {
+      b.title = `${t('kind_' + tab.kind)}: ${tab.name}`;
+      if (state.unsaved.has(tab.key)) {
+        const dot = document.createElement('span');
+        dot.className = 'dot'; dot.textContent = '●'; dot.title = t('unsaved');
+        b.append(dot);
+      }
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'tabClose'; x.tabIndex = -1; x.textContent = '×';
+      x.setAttribute('aria-label', `${t('close')} ${tab.name}`); x.title = t('close');
+      if (active) x.id = 'closeEditor';                          // the active tab's × closes the open editor
+      x.addEventListener('click', (e) => { e.stopPropagation(); closeTab(tab.key); });
+      wrap.addEventListener('auxclick', (e) => { if (e.button === 1) { e.preventDefault(); closeTab(tab.key); } });
+      wrap.append(x);
+    }
+    return wrap;
+  }));
+  if (focusedKey !== undefined) strip.querySelector(`[role=tab][data-key="${CSS.escape(focusedKey)}"]`)?.focus();
+}
+
+/** Arrows move between tabs, Enter / Space open one (a button does that already), Delete closes it. */
+function onTabKey(e) {
+  const list = [...$('tabs').querySelectorAll('[role=tab]')];
+  const i = list.indexOf(document.activeElement);
+  if (i < 0) return;
+  const move = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: list.length - 1 }[e.key];
+  if (move !== undefined) {
+    const to = list[(move + list.length) % list.length];
+    for (const x of list) x.tabIndex = -1;
+    to.tabIndex = 0; to.focus();
+  } else if (e.key === 'Delete' && list[i].dataset.key) closeTab(list[i].dataset.key);
+  else return;
+  e.preventDefault();
+}
+
 /** Marks an asset as the tree's selection (opening an editor does this, as on the desktop). */
 function select(kind, name) {
   state.tree.selected = { kind, name };
@@ -223,7 +337,7 @@ function renderObjectProps() {
   if (!assets?.has('objects', name)) { box.replaceChildren(); return; }
   const focused = box.contains(document.activeElement) ? document.activeElement.dataset.prop : null;
   const body = assets.get('objects', name);
-  const set = (key, value) => { body[key] = value; assets.touch('objects', name); };
+  const set = (key, value) => { body[key] = value; state.unsaved.add(`objects/${name}`); assets.touch('objects', name); };
   const sprite = document.createElement('select');
   sprite.dataset.prop = 'sprite';
   const sprites = assets.names('sprites');
@@ -256,10 +370,11 @@ async function editSprite(name) {
   $('editorArea').hidden = false;
   $('editorTitle').textContent = t('editingSprite', { name });
   select('sprites', name);
+  addTab('sprites', name);
   $('tabBlocks').hidden = $('tabList').hidden = true;
   const ticket = ++state.editTicket;
   try {
-    const editor = await openSpriteEditor(p, assetsOf(p), name, $('blocks'), { onChange: render, thumbnail: browserThumbnail });
+    const editor = await openSpriteEditor(p, assetsOf(p), name, $('blocks'), { onChange: () => changed('sprites', name), thumbnail: browserThumbnail });
     if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }
     state.editor = Object.assign(editor, { mode: 'sprite' });
     say('');
@@ -296,10 +411,11 @@ async function editRoom(name) {
   $('editorArea').hidden = false;
   $('editorTitle').textContent = t('editingRoom', { name });
   select('rooms', name);
+  addTab('rooms', name);
   $('tabBlocks').hidden = $('tabList').hidden = true;
   const ticket = ++state.editTicket;
   try {
-    const editor = await openRoomEditor(p, assetsOf(p), name, $('blocks'), { onChange: render, fields: $('paneEditorFields') });
+    const editor = await openRoomEditor(p, assetsOf(p), name, $('blocks'), { onChange: () => changed('rooms', name), fields: $('paneEditorFields') });
     if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }
     state.editor = Object.assign(editor, { mode: 'room' });
     renderProperties();
@@ -316,6 +432,7 @@ async function editObject(name, mode = 'blocks') {
   $('editorArea').hidden = false;
   $('editorTitle').textContent = t('editing', { name });
   select('objects', name);
+  addTab('objects', name, mode);
   $('tabBlocks').hidden = $('tabList').hidden = false;
   for (const [id, m] of [['tabBlocks', 'blocks'], ['tabList', 'list']]) {
     $(id).setAttribute('aria-pressed', String(m === mode));
@@ -329,13 +446,13 @@ async function editObject(name, mode = 'blocks') {
     await state.languageReady;                       // the action names of the interface language
     if (ticket !== state.editTicket) return;
     const editor = mode === 'list'
-      ? openListEditor(p, assetsOf(p), name, $('blocks'), { actions: listActions(state.actions, state.overlay), catalog: localEvents(state.events, state.overlay), preset: state.events?.presets?.[preset], onChange: render })
+      ? openListEditor(p, assetsOf(p), name, $('blocks'), { actions: listActions(state.actions, state.overlay), catalog: localEvents(state.events, state.overlay), preset: state.events?.presets?.[preset], onChange: () => changed('objects', name) })
       : await openObjectEditor(p, assetsOf(p), name, $('blocks'), {
         actions: blocklyActions(state.actions, state.overlay),
         language: getLanguage(),
         preset: state.editions?.blockly_presets?.[preset],
         junior: Boolean(info?.simplify_blockly_chrome),
-        onChange: render,
+        onChange: () => changed('objects', name),
       });
     if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }    // closed or switched meanwhile
     state.editor = Object.assign(editor, { mode });
@@ -360,6 +477,7 @@ async function setProject(project) {
   closeEditor();
   await state.actionsReady;                          // the asset model reads the action list once
   state.project = project;
+  state.tabs = []; state.activeTab = null; state.unsaved.clear();
   project.onChange(() => { render(); state.autosaver?.notify(); });
   $('recover').hidden = true;
   render();
@@ -475,6 +593,7 @@ async function saveZip() {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
   p.markSaved();
+  state.unsaved.clear();
   render();
   say(t('saved', { file: p.zipFileName }));
 }
@@ -550,7 +669,9 @@ function applyTexts() {
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
   $('restore').textContent = t('recover'); $('discard').textContent = t('discard');
-  $('closeEditor').textContent = t('close');
+  $('welcomeTitle').textContent = t('welcome');
+  $('welcomeNew').textContent = t('newProject'); $('welcomeOpen').textContent = t('open');
+  $('welcomeLessons').textContent = t('lessons');
   $('tabBlocks').textContent = t('tabBlocks'); $('tabList').textContent = t('tabList');
   $('console').setAttribute('aria-label', t('gameMessages'));
   $('language').setAttribute('aria-label', t('language'));
@@ -632,7 +753,10 @@ async function init() {
   $('play').addEventListener('click', playGame);
   $('stop').addEventListener('click', stopGame);
   $('exportGame').addEventListener('click', exportGameFile);
-  $('closeEditor').addEventListener('click', closeEditor);
+  $('welcomeNew').addEventListener('click', createProject);
+  $('welcomeOpen').addEventListener('click', () => $('file').click());
+  $('welcomeLessons').addEventListener('click', toggleTutorial);
+  $('tabs').addEventListener('keydown', onTabKey);
   $('paneRename').addEventListener('click', () => { const s = state.tree.selected; if (s) renameAsset(s.kind, s.name); });
   $('paneDelete').addEventListener('click', () => { const s = state.tree.selected; if (s) deleteAsset(s.kind, s.name); });
   $('assetFilter').addEventListener('input', () => { state.tree.filter = $('assetFilter').value; renderAssets(); });

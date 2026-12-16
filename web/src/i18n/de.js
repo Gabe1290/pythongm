@@ -147,4 +147,5 @@ export default {
   paneYes: 'Ja',
   paneNo: 'Nein',
   paneNone: 'Keine',
+  welcome: 'Willkommen',
 };

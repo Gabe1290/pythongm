@@ -87,6 +87,18 @@
     #paneEditorFields input[type="number"] { width: 6rem; }
     #panePreview { min-height: 4rem; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(#e4e7ef 0% 25%, #fff 0% 50%) 0 0 / 12px 12px; }
     #panePreview img { max-width: 100%; max-height: 12rem; image-rendering: pixelated; }
+    /* U5: editor tabs with a Welcome tab first, as on the desktop. */
+    #tabs { display: flex; align-items: flex-end; gap: 2px; margin: -.75rem -1rem .75rem; padding: .35rem .5rem 0; border-bottom: 1px solid #c3c9dd; background: #e8ebf3; overflow-x: auto; position: sticky; top: -.75rem; z-index: 5; }
+    #tabs .docTab { display: flex; align-items: center; flex: none; border: 1px solid #c3c9dd; border-bottom: 0; border-radius: .3rem .3rem 0 0; background: #dfe3ee; }
+    #tabs .docTab[data-active="true"] { background: #f4f5f8; position: relative; top: 1px; }
+    #tabs [role=tab] { border: 0; background: none; padding: .3rem .7rem; font-size: .9rem; border-radius: .3rem .3rem 0 0; }
+    #tabs [role=tab][aria-selected="true"] { font-weight: 600; }
+    #tabs .dot { color: #c8363f; margin-left: .3rem; }
+    #tabs .tabClose { border: 0; background: none; padding: 0 .45rem 0 .1rem; font-size: 1rem; line-height: 1; color: #5a6275; }
+    #tabs .tabClose:hover { color: #c8363f; }
+    #home h2 { margin: .25rem 0 .5rem; }
+    #editorArea .editorBar { margin-top: 0; }
+    #editorArea .editorBar:not(:has(button:not([hidden]))) { display: none; }
     #treeMenu { position: fixed; z-index: 30; display: flex; flex-direction: column; min-width: 9rem; padding: .25rem 0; background: #fff; border: 1px solid #c3c9dd; border-radius: .3rem; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
     #treeMenu [role=menuitem] { border: 0; border-radius: 0; background: none; text-align: left; padding: .3rem .9rem; font-size: .92rem; }
     #treeMenu [role=menuitem]:hover, #treeMenu [role=menuitem]:focus { background: #308cc6; color: #fff; outline: none; }
@@ -144,6 +156,7 @@
   <nav id="treePane" class="pane"><input id="assetFilter" type="search" autocomplete="off" disabled><div id="assets"></div></nav>
   <div class="splitter" data-pane="tree"></div>
   <main id="centre">
+    <div id="tabs" role="tablist"></div>
     <div id="recover" hidden>
       <strong id="recoverTitle"></strong>
       <p id="recoverText"></p>
@@ -154,11 +167,17 @@
       <ul id="console"></ul>
     </section>
     <section id="editorArea" hidden>
-      <div class="row"><h2 id="editorTitle"></h2><button id="tabBlocks" type="button"></button><button id="tabList" type="button"></button><button id="closeEditor" type="button"></button></div>
+      <div class="row editorBar"><h2 id="editorTitle" class="label"></h2><button id="tabBlocks" type="button"></button><button id="tabList" type="button"></button></div>
       <div id="objectProps" class="row"></div>
       <div id="blocks"></div>
     </section>
-    <div id="home">
+    <div id="home" role="tabpanel" aria-labelledby="tabWelcome">
+      <h2 id="welcomeTitle"></h2>
+      <div class="row">
+        <button id="welcomeNew" type="button"></button>
+        <button id="welcomeOpen" type="button"></button>
+        <button id="welcomeLessons" type="button"></button>
+      </div>
       <p id="dropHint" class="muted"></p>
       <p id="note" class="muted"></p>
     </div>

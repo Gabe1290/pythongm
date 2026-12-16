@@ -111,8 +111,19 @@ Blockly in both.
   tab (U0), Grid / Snap with the room editor, frames / speed / origin in the sprite editor. Opening an editor
   selects its asset in the tree. 24 words (`pane…`), all from the desktop's `.ts` files. Fixed on the way:
   the general `.row` style overrode `hidden`. Guard: `tests/test_web_properties.py` (three mutations caught).
-- [ ] **U5 Tabs + Welcome.** Tab strip (D4), close buttons, unsaved dot, the Welcome tab; the lesson panel's
+- [x] **U5 Tabs + Welcome.** Tab strip (D4), close buttons, unsaved dot, the Welcome tab; the lesson panel's
   "open this" links still work.
+  *Done 2026-12-16:* `#tabs` (tablist) at the top of the centre: Welcome first (not closable), then one tab per
+  opened object / room / sprite. Only the active tab has a live editor; switching reopens it from the project
+  (an object remembers Blocks / List). A red dot marks a tab whose asset changed since the last save (cleared by
+  Save). The active tab's × carries the old `#closeEditor` id (D9); middle click and Delete close a tab; ←/→,
+  Home / End move between tabs, Enter opens. Closing the active tab opens its neighbour, the last one leaves
+  Welcome. Rename keeps the tab (the open one reopens under its new name); Delete removes it; another project
+  starts with Welcome only. The Welcome tab offers New project, Open, Lessons, the drop hint and the browser
+  note. **Not in it:** the samples — `data/samples.json` lists them but their zips are not shipped to the web
+  yet (a separate step, WEB_IDE_LITE). The lesson panel has no "open this" links, so nothing to keep there.
+  Object / room titles moved onto the tab (`#editorTitle` stays for screen readers). One new word, `welcome`
+  (the desktop's). Guard: `tests/test_web_tabs.py` (four mutations caught).
 - [ ] **U6 Themes + small screens.** D6 and D7; Blockly's own theme follows (it is dark today in every
   theme — match the desktop's choice per theme).
 - [ ] **U7 Lessons 1–2 again (EN + FR).** Rewrite for the new places; `tests/test_web_lesson_follow.py`

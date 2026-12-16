@@ -148,4 +148,5 @@ export default {
   paneYes: 'Tak',
   paneNo: 'Nie',
   paneNone: 'Brak',
+  welcome: 'Witamy',
 };

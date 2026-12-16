@@ -148,4 +148,5 @@ export default {
   paneYes: 'Да',
   paneNo: 'Нет',
   paneNone: 'Нет',
+  welcome: 'Добро пожаловать',
 };
