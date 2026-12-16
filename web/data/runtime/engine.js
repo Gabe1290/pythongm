@@ -895,6 +895,10 @@ function gmExpressionValue(expr, inst, game) {
         hspeed: inst.hspeed || 0, vspeed: inst.vspeed || 0,
         speed: inst.speed || 0, direction: inst.direction || 0,
         image_index: inst.image_index || 0, image_speed: inst.image_speed || 0,
+        // GameMaker's read-only frame count of the instance's sprite (0 with
+        // no sprite), as the desktop's GameInstance.image_number -- e.g.
+        // plateforme_3's bonus picks `random(image_number)`.
+        image_number: inst.sprite ? ((inst.spriteInfo && inst.spriteInfo.frames) || 1) : 0,
         score: game ? game.score : 0,
         lives: game ? game.lives : 0,
         health: game ? game.health : 0,
@@ -3392,6 +3396,22 @@ class GameObject {
                 // sprite "<self>" keeps the current sprite; subimage/speed
                 // of -1 leave animation state untouched (runtime semantics).
                 const spriteName = params.sprite || '<self>';
+                // subimage/speed may be expressions (`random(image_number)`):
+                // evaluated BEFORE the sprite changes, with the instance's
+                // current sprite, then truncated to a frame -- the desktop's
+                // execute_set_sprite_action (int(_parse_value(...))). Read
+                // with parseInt they were NaN, so every plateforme_3 bonus
+                // stayed on frame 0.
+                const numParam = (v) => {
+                    if (v === undefined || v === null || v === '') return NaN;
+                    if (typeof v === 'number') return v;
+                    const str = String(v).trim();
+                    if (/^[-+]?[0-9.]+$/.test(str)) return parseFloat(str);
+                    const r = gmExpressionValue(str, this, game);
+                    return typeof r === 'number' ? r : parseFloat(r);
+                };
+                const subimage = Math.trunc(numParam(params.subimage));
+                const animSpeed = numParam(params.speed);
                 if (spriteName && spriteName !== '<self>') {
                     const img = game.sprites ? game.sprites[spriteName] : null;
                     if (img) {
@@ -3401,11 +3421,7 @@ class GameObject {
                         console.warn(`set_sprite: sprite not found: ${spriteName}`);
                     }
                 }
-                const subimage = params.subimage !== undefined
-                    ? parseInt(params.subimage) : -1;
                 if (!isNaN(subimage) && subimage >= 0) this.image_index = subimage;
-                const animSpeed = params.speed !== undefined
-                    ? parseFloat(params.speed) : -1;
                 if (!isNaN(animSpeed) && animSpeed >= 0) this.image_speed = animSpeed;
                 break;
             }
@@ -4372,6 +4388,15 @@ class GameRoom {
         this.bgLayers = Array.isArray(data.backgrounds) ? data.backgrounds : [];
         this.bgLayerScroll = this.bgLayers.map(() => [0, 0]);
 
+        // The room's static tile layer (pieces of a background image placed
+        // in the room editor): the desktop runtime's GameRoom.tiles_data,
+        // drawn after the background and before the instances, deepest
+        // first. Absent from this engine until 2026-12-16, so every HTML5
+        // export of a tiled room (plateforme_2/3) showed no tiles at all.
+        this.tiles = Array.isArray(data.tiles)
+            ? data.tiles.slice().sort((a, b) => GameRoom._tileDepth(b) - GameRoom._tileDepth(a))
+            : [];
+
         // GameMaker-style 8-view camera system (mirrors the desktop runtime's
         // GameRoom in game_runner.py). When enabled, the room can be larger
         // than the window and the renderer scrolls/clips per view.
@@ -4708,6 +4733,9 @@ class GameRoom {
 
         if (!this.dynamicBgForeground) this._drawDynamicBackground(ctx);
 
+        // Tile layer, behind the instances (desktop: GameRoom.render_tiles).
+        this._drawTiles(ctx);
+
         // GAMEMAKER 7.0: Draw events (sort by depth first)
         // GameMaker depth: HIGHER depth is drawn FIRST (further back), so a
         // LOWER depth ends up in front. That means descending order — matching
@@ -4722,6 +4750,53 @@ class GameRoom {
         if (layersActive) this._drawBgLayers(ctx, true);
 
         if (this.dynamicBgForeground) this._drawDynamicBackground(ctx);
+    }
+
+    // The desktop runtime's GameRoom.render_tiles, step for step: each tile
+    // is a tile_x/tile_y/width/height piece of a background image drawn at
+    // x/y; a tile on a background layer that scrolls moves with that layer
+    // and wraps round the room. A piece that falls outside its image is
+    // skipped, as pygame's subsurface refuses it on the desktop.
+    static _tileDepth(tile) {
+        return (tile && tile.depth !== undefined && tile.depth !== null) ? tile.depth : 1000000;
+    }
+
+    _drawTiles(ctx) {
+        if (!this.tiles.length) return;
+        const sprites = this._gameRef ? this._gameRef.sprites : null;
+        if (!sprites) return;
+        const pyMod = (a, m) => ((a % m) + m) % m;
+        for (const tile of this.tiles) {
+            const img = tile.background_name ? sprites[tile.background_name] : null;
+            if (!img || !img.complete || !img.width) continue;
+            const tx0 = tile.tile_x, ty0 = tile.tile_y, tw = tile.width, th = tile.height;
+            if (tx0 < 0 || ty0 < 0 || tw < 0 || th < 0 ||
+                tx0 + tw > img.width || ty0 + th > img.height) continue;
+            const draw = (x, y) => ctx.drawImage(img, tx0, ty0, tw, th, x, y, tw, th);
+            const layerIndex = (tile.layer === undefined || tile.layer === null) ? -1 : tile.layer;
+            if (layerIndex < 0 || layerIndex >= this.bgLayers.length) {
+                draw(tile.x, tile.y);
+                continue;
+            }
+            const scroll = this.bgLayerScroll[layerIndex] || [0, 0];
+            const layer = this.bgLayers[layerIndex] || {};
+            const hspeed = layer.hspeed || 0;
+            const vspeed = layer.vspeed || 0;
+            let bx = tile.x + Math.trunc(scroll[0]);
+            let by = tile.y + Math.trunc(scroll[1]);
+            if (hspeed !== 0 && this.width > 0) {
+                bx = pyMod(bx, this.width);
+                if (bx > this.width - tw) draw(bx - this.width, by);
+            }
+            if (vspeed !== 0 && this.height > 0) {
+                by = pyMod(by, this.height);
+                if (by > this.height - th) draw(bx, by - this.height);
+                if (hspeed !== 0 && bx > this.width - tw && by > this.height - th) {
+                    draw(bx - this.width, by - this.height);
+                }
+            }
+            draw(bx, by);
+        }
     }
 
     // Any background layer visible? A GameMaker import carries all 8 slots,
