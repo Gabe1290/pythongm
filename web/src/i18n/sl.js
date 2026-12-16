@@ -63,6 +63,7 @@ export default {
   propVisible: 'Vidno',
   propSolid: 'Trdno',
   propPersistent: 'Obstojen',
+  propParent: 'Starš',
   newProject: 'Nov projekt',
   projectName: 'Ime novega projekta:',
   lessons: 'Vodniki',

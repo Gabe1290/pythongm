@@ -436,7 +436,7 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
   **Published 2026-12-15** at https://gabe1290.github.io/pythongm/ (wiki pushed too); next W0b
   (real Google Sites embed, a human step). Its "Where to pick up" lists the next candidates.
 - `WEB_LESSONS_PLAN.md` — lessons 1–4 rewritten for the web editor (EN + FR). L1–L2 done 2026-12-15
-  (rewritten for the new layout by WEB_DESKTOP_LOOK U7); L3 (Pong) done 2026-12-16; **next: L4** (Parent setting).
+  (rewritten for the new layout by WEB_DESKTOP_LOOK U7); L3 (Pong) and L4 (Parent setting) done 2026-12-16; **next: L5** (Breakout).
 - `WEB_DESKTOP_LOOK_PLAN.md` — the web editor laid out like the desktop IDE. **U0–U8 done 2026-12-16**
   (toolbar with the desktop's names, asset tree, Properties pane, tabs, Default/Light/Dark themes,
   small-screen drawers, lessons 1–2 and the wiki page updated). **Published 2026-12-16** (Pages run 49833961940,

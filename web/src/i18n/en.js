@@ -63,6 +63,7 @@ export default {
   propVisible: 'Visible',
   propSolid: 'Solid',
   propPersistent: 'Persistent',
+  propParent: 'Parent',
   newProject: 'New Project',
   projectName: 'Name of the new project:',
   lessons: 'Tutorials',

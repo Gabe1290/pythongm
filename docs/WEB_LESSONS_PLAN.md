@@ -87,8 +87,14 @@ U7 rewrites lessons 1-2 for the new layout; L3 resumes after it.
   sideways, and `test_lesson_3_pong` scrolls and drags each edge in two parts as a student would. The
   comparison now treats `"Player 1:"` and `Player 1:` as the same text, and ignores the arrow grid when an
   angle is typed (every engine lets the angle win).
-- [ ] **L4** Parent setting in the web object editor (drop-down beside Sprite; no cycles; desktop
+- [x] **L4** Parent setting in the web object editor (drop-down beside Sprite; no cycles; desktop
   loads it; parent collisions work in Play) + tests.
+  Done 2026-12-16. *Parent* drop-down after *Sprite* above the blocks (`propParent`, the desktop's word in all ten
+  languages; *(none)* removes the key). `web/src/object_parent.js` `parentChoices` offers every object except
+  itself and its descendants (a loop already in a file cannot hang it). The HTML5 engine already walked the
+  parent chain for collisions, so nothing changed there. Tests: `tests/test_web_object_parent.py` (choices,
+  Properties pane, saved file loaded by the desktop, a ball scoring on a child of the collision's object in
+  Play; two mutations caught) and `web/test/object_parent.test.js` (Node, publish workflow only).
 - [ ] **L5** Lesson 4 *Breakout* (EN + FR), followed through in Chromium (incl. the high-score
   table and End Game in Play).
 - [ ] **L6** Wrap-up: parent plan, `PROJECT_STATUS.md`, CLAUDE.md note, wiki `Web-Editor` page

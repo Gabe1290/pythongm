@@ -21,6 +21,7 @@ import { setupDrawers } from './drawers.js';
 import { ICONS } from './icons.js';
 import { renderTree, TREE_ORDER } from './asset_tree.js';
 import { validateNewAssetName } from './asset_name.js';
+import { parentChoices } from './object_parent.js';
 import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
 
@@ -354,7 +355,27 @@ function renderObjectProps() {
   sprite.addEventListener('change', () => set('sprite', sprite.value));
   const label = document.createElement('label');
   label.append(`${t('propSprite')} `, sprite);
-  box.replaceChildren(label);
+  // Parent (as on the desktop): an object takes its parent's events, and a collision with the parent counts
+  // for every child. Only objects that do not make a loop are offered.
+  const parent = document.createElement('select');
+  parent.dataset.prop = 'parent';
+  const parentOf = (n) => (assets.has('objects', n) && assets.get('objects', n).parent) || '';
+  const choices = parentChoices(name, assets.names('objects'), parentOf);
+  const currentParent = body.parent || '';
+  for (const value of ['', ...choices, ...(currentParent && !choices.includes(currentParent) ? [currentParent] : [])]) {
+    const o = document.createElement('option');
+    o.value = value; o.textContent = value || t('noSprite');
+    parent.append(o);
+  }
+  parent.value = currentParent;
+  parent.addEventListener('change', () => {
+    if (parent.value) set('parent', parent.value);
+    else { delete body.parent; state.unsaved.add(`objects/${name}`); assets.touch('objects', name); }
+    renderProperties();
+  });
+  const parentLabel = document.createElement('label');
+  parentLabel.append(`${t('propParent')} `, parent);
+  box.replaceChildren(label, parentLabel);
   for (const [key, text, fallback] of [['visible', 'propVisible', true], ['solid', 'propSolid', false], ['persistent', 'propPersistent', false]]) {
     const check = document.createElement('input');
     check.type = 'checkbox'; check.dataset.prop = key;
