@@ -49,11 +49,12 @@ function render() {
   $('exportGame').disabled = !p;
   $('import').disabled = !p;
   renderObjectProps();
-  if (!p) { $('summary').textContent = t('noProject'); $('dirty').textContent = ''; return; }
+  if (!p) { $('summary').textContent = t('noProject'); $('dirty').textContent = ''; renderAssets(); renderProperties(); return; }
   const counts = Object.entries(p.assetCounts()).filter(([, n]) => n > 0).map(([k, n]) => countText(k, n)).join(', ');
   $('summary').textContent = t('summary', { name: p.name, counts: counts || t('noAssets') });
   $('dirty').textContent = p.dirty ? t('unsaved') : '';
   renderAssets();
+  renderProperties();
 }
 
 function assetsOf(p) { return p.assets({ actions: state.actions }); }
@@ -88,18 +89,89 @@ function renderAssets() {
         if (name !== null) assets.create(kind, name);
       });
     },
-    onRename: (kind, name) => assetAction(() => {
-      const to = window.prompt(t('renameTo', { name }), name);
-      if (to !== null && to.trim() !== name) { closeEditor(); assets.rename(kind, name, to); }
-    }),
-    onDelete: (kind, name) => assetAction(() => {
-      const uses = assets.usages(kind, name);
-      if (!window.confirm(uses.length ? t('deleteUsed', { name, n: uses.length }) : t('deleteAsk', { name }))) return;
-      closeEditor();
-      assets.remove(kind, name);
-    }),
+    onRename: renameAsset,
+    onDelete: deleteAsset,
+    onSelect: renderProperties,
     words: { tree: t('assetTree'), add: t('new'), edit: t('edit'), rename: t('rename'), delete: t('delete') },
   });
+}
+
+function renameAsset(kind, name) {
+  const p = state.project;
+  if (!p) return;
+  const assets = assetsOf(p);
+  assetAction(() => {
+    const to = window.prompt(t('renameTo', { name }), name);
+    if (to === null || to.trim() === name) return;
+    closeEditor();
+    assets.rename(kind, name, to);
+    const sel = state.tree.selected;
+    if (sel?.kind === kind && sel.name === name) state.tree.selected = { kind, name: to.trim() };
+  });
+}
+
+function deleteAsset(kind, name) {
+  const p = state.project;
+  if (!p) return;
+  const assets = assetsOf(p);
+  assetAction(() => {
+    const uses = assets.usages(kind, name);
+    if (!window.confirm(uses.length ? t('deleteUsed', { name, n: uses.length }) : t('deleteAsk', { name }))) return;
+    closeEditor();
+    assets.remove(kind, name);
+  });
+}
+
+/** The right-hand pane: what the tree has selected, as the desktop's properties panel shows it. While a room is
+ *  open its own editor puts Width / Height / Background Color in #paneEditorFields, with undo. */
+function renderProperties() {
+  const p = state.project;
+  $('properties').hidden = !p;
+  if (!p) return;
+  const assets = assetsOf(p);
+  const sel = state.tree.selected;
+  const ok = Boolean(sel && assets.has(sel.kind, sel.name));
+  const body = ok ? assets.get(sel.kind, sel.name) : null;
+  const yesNo = (v) => t(v ? 'paneYes' : 'paneNo');
+  const list = (box, rows) => box.replaceChildren(...rows.flatMap(([label, value]) => {
+    const dt = document.createElement('dt'); dt.textContent = t(label);
+    const dd = document.createElement('dd'); dd.textContent = String(value);     // values come from the file
+    return [dt, dd];
+  }));
+  if (ok) list($('paneInfo'), [['paneName', sel.name], ['paneType', t('kind_' + sel.kind)]]);
+  else { const none = document.createElement('dd'); none.textContent = t('paneNothing'); $('paneInfo').replaceChildren(none); }
+  $('paneActions').hidden = !ok;
+
+  const editorOwns = ok && sel.kind === 'rooms' && state.editor?.mode === 'room' && state.editor.name === sel.name;
+  $('paneEditorFields').hidden = !editorOwns;
+  let rows = [];
+  if (ok && !editorOwns) {
+    if (sel.kind === 'rooms') {
+      rows = [['paneWidth', body.width ?? 1024], ['paneHeight', body.height ?? 768],
+        ['paneBackground', body.background_color || '#87CEEB'], ['paneInstances', (body.instances || []).length]];
+    } else if (sel.kind === 'sprites') {
+      rows = [['paneWidth', body.frame_width ?? body.width ?? 0], ['paneHeight', body.frame_height ?? body.height ?? 0],
+        ['paneFrames', body.frames ?? 1], ['paneOriginX', body.origin_x ?? 0], ['paneOriginY', body.origin_y ?? 0],
+        ['paneSpeed', `${body.speed ?? 10} FPS`], ['paneFile', body.file_path || '']];
+    } else if (sel.kind === 'backgrounds') {
+      rows = [['paneWidth', body.width ?? 0], ['paneHeight', body.height ?? 0], ['paneFile', body.file_path || '']];
+    } else if (sel.kind === 'objects') {
+      rows = [['paneSprite', body.sprite || t('paneNone')], ['paneVisible', yesNo(body.visible ?? true)],
+        ['paneSolid', yesNo(body.solid)], ['panePersistent', yesNo(body.persistent)]];
+      if (body.parent) rows.push(['paneParent', body.parent]);
+    } else if (sel.kind === 'sounds') {
+      rows = [['paneFile', body.file_path || '']];
+    }
+  }
+  list($('paneFields'), rows);
+  const url = ok ? pictureOf(p, assets, sel.kind, sel.name) : null;
+  const shown = $('panePreview').querySelector('img');
+  $('panePreviewBox').hidden = !url;
+  if (!url) $('panePreview').replaceChildren();
+  else if (shown?.getAttribute('src') !== url) {
+    const img = document.createElement('img'); img.alt = sel.name; img.src = url;
+    $('panePreview').replaceChildren(img);
+  }
 }
 
 /** The small picture of a sprite (its thumbnail, else its picture), background or object, as a cached object URL. */
@@ -127,12 +199,20 @@ function button(text, onClick) {
   return b;
 }
 
+/** Marks an asset as the tree's selection (opening an editor does this, as on the desktop). */
+function select(kind, name) {
+  state.tree.selected = { kind, name };
+  renderAssets();
+  renderProperties();
+}
+
 function closeEditor() {
   state.editTicket++;
   state.editor?.close();
   state.editor = null;
   $('editorArea').hidden = true;
   $('objectProps').replaceChildren();
+  renderProperties();
 }
 
 /** Sprite and flags of the object being edited (the blocks cover its events only). */
@@ -175,6 +255,7 @@ async function editSprite(name) {
   closeEditor();
   $('editorArea').hidden = false;
   $('editorTitle').textContent = t('editingSprite', { name });
+  select('sprites', name);
   $('tabBlocks').hidden = $('tabList').hidden = true;
   const ticket = ++state.editTicket;
   try {
@@ -214,12 +295,14 @@ async function editRoom(name) {
   closeEditor();
   $('editorArea').hidden = false;
   $('editorTitle').textContent = t('editingRoom', { name });
+  select('rooms', name);
   $('tabBlocks').hidden = $('tabList').hidden = true;
   const ticket = ++state.editTicket;
   try {
-    const editor = await openRoomEditor(p, assetsOf(p), name, $('blocks'), { onChange: render });
+    const editor = await openRoomEditor(p, assetsOf(p), name, $('blocks'), { onChange: render, fields: $('paneEditorFields') });
     if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }
     state.editor = Object.assign(editor, { mode: 'room' });
+    renderProperties();
     say('');
   } catch (e) {
     closeEditor();
@@ -232,6 +315,7 @@ async function editObject(name, mode = 'blocks') {
   closeEditor();
   $('editorArea').hidden = false;
   $('editorTitle').textContent = t('editing', { name });
+  select('objects', name);
   $('tabBlocks').hidden = $('tabList').hidden = false;
   for (const [id, m] of [['tabBlocks', 'blocks'], ['tabList', 'list']]) {
     $(id).setAttribute('aria-pressed', String(m === mode));
@@ -459,6 +543,9 @@ function applyTexts() {
   tool('menuButton', t('menu'));
   $('languageLabel').textContent = t('language');
   $('assetFilter').placeholder = t('filterAssets');
+  $('paneInfoTitle').textContent = t('paneInfo'); $('paneFieldsTitle').textContent = t('paneTitle');
+  $('panePreviewTitle').textContent = t('panePreview');
+  $('paneRename').textContent = t('rename'); $('paneDelete').textContent = t('delete');
   $('assetFilter').setAttribute('aria-label', t('filterAssets'));
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
@@ -546,6 +633,8 @@ async function init() {
   $('stop').addEventListener('click', stopGame);
   $('exportGame').addEventListener('click', exportGameFile);
   $('closeEditor').addEventListener('click', closeEditor);
+  $('paneRename').addEventListener('click', () => { const s = state.tree.selected; if (s) renameAsset(s.kind, s.name); });
+  $('paneDelete').addEventListener('click', () => { const s = state.tree.selected; if (s) deleteAsset(s.kind, s.name); });
   $('assetFilter').addEventListener('input', () => { state.tree.filter = $('assetFilter').value; renderAssets(); });
   $('menuButton').addEventListener('click', () => setMenu($('mainMenu').hidden));
   document.addEventListener('click', (e) => { if (!e.target.closest?.('.menuWrap')) setMenu(false); });

@@ -97,9 +97,20 @@ Blockly in both.
   `tools/dump_web_toolbox.py` too). New words `filterAssets`, `assetTree` (taken from the desktop's `.ts`).
   Guard: `tests/test_web_asset_tree.py` (four mutations each caught). Lessons 1–2 still say "Edit" next to a
   row: U7.
-- [ ] **U4 Properties pane.** The selected asset's settings: object (Sprite, Visible, Solid, Persistent; the
+- [x] **U4 Properties pane.** The selected asset's settings: object (Sprite, Visible, Solid, Persistent; the
   Parent of WEB_LESSONS_PLAN L4 lands here), room (Width, Height, Grid, Snap, Background), sprite (frames,
   speed, origin). *Rename* / *Delete* at its top. Removed from above the blocks / the room.
+  *Done 2026-12-16, following the desktop more closely than the line above:* the pane has the desktop's three
+  groups — Asset Information (Name, Type, then Rename / Delete), Properties, Preview (hidden when there is no
+  picture). For a selected asset the Properties are **read-only**, as on the desktop (`EnhancedPropertiesPanel.
+  show_asset_properties`): room Width / Height / Background / Instances; sprite Width / Height / Frames /
+  Origin X / Y / Speed / File; background Width / Height / File; object Sprite / Visible / Solid / Persistent
+  (/ Parent); sound File. **Editable** only while a room is open: the room editor puts its Width / Height /
+  Background Color into the pane (option `fields` of `openRoomEditor`), still through its undo history.
+  Kept where the desktop keeps them: the object's Sprite / Visible / Solid / Persistent at the top of its
+  tab (U0), Grid / Snap with the room editor, frames / speed / origin in the sprite editor. Opening an editor
+  selects its asset in the tree. 24 words (`pane…`), all from the desktop's `.ts` files. Fixed on the way:
+  the general `.row` style overrode `hidden`. Guard: `tests/test_web_properties.py` (three mutations caught).
 - [ ] **U5 Tabs + Welcome.** Tab strip (D4), close buttons, unsaved dot, the Welcome tab; the lesson panel's
   "open this" links still work.
 - [ ] **U6 Themes + small screens.** D6 and D7; Blockly's own theme follows (it is dark today in every

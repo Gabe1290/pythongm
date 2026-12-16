@@ -22,8 +22,10 @@ export async function loadImage(project, path) {
   } catch { return null; }
 }
 
-/** Returns { name, refreshAssets(), close() }. onChange() runs after every change to the room. */
-export async function openRoomEditor(project, assets, name, container, { onChange = () => {} } = {}) {
+/** Returns { name, refreshAssets(), close() }. onChange() runs after every change to the room.
+ *  fields: where Width / Height / Background Color go (the properties pane, as on the desktop); without it they
+ *  stay in the editor's own row. Grid and Snap stay with the editor either way, as on the desktop's room toolbar. */
+export async function openRoomEditor(project, assets, name, container, { onChange = () => {}, fields = null } = {}) {
   const room = assets.get('rooms', name);
   if (!room) throw new Error(`no room called ${name}`);
   const history = new History(room);
@@ -51,7 +53,8 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   const labelled = (text, input) => el('label', {}, `${text} `, input);
   const root = el('div', { className: 'roomEditor' },
     el('div', { className: 'row' }, labelled(t('roomObject'), palette), erase, undo, redo, del, front, back),
-    el('div', { className: 'row' }, labelled(t('roomGrid'), grid), labelled(t('roomSnap'), snapBox), labelled(t('roomWidth'), width), labelled(t('roomHeight'), height), labelled(t('roomBackground'), color)),
+    el('div', { className: 'row' }, labelled(t('roomGrid'), grid), labelled(t('roomSnap'), snapBox),
+      ...(fields ? [] : [labelled(t('roomWidth'), width), labelled(t('roomHeight'), height), labelled(t('roomBackground'), color)])),
     el('div', { className: 'roomScroll' }, canvas), info);
 
   const infoOf = (object) => looks.get(object) || plain;
@@ -260,10 +263,11 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   await loadLooks();
   fillPalette();
   container.replaceChildren(root);
+  if (fields) fields.replaceChildren(labelled(t('paneWidth'), width), labelled(t('paneHeight'), height), labelled(t('paneBackgroundColor'), color));
   draw();
   return {
     name,
     async refreshAssets() { await loadLooks(); fillPalette(); draw(); },
-    close() { root.remove(); },
+    close() { root.remove(); if (fields?.contains(width)) fields.replaceChildren(); },
   };
 }
