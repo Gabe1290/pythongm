@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,70 +10,81 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
-
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-score { background-color: #5CA65C; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
     <h1>Phase 3: Score Display</h1>
 
-    <p>Let's add a game controller to initialize and display the scores on screen.</p>
+    <p>Let's add a game controller that starts the scores at zero and shows them on screen.</p>
 
-    <!-- ============= SCORE CONTROLLER ============= -->
     <h2>Create the Score Controller</h2>
     <div class="step">
         <ol>
-            <li>Create a new object named <code>obj_score</code></li>
-            <li><strong>No sprite needed</strong></li>
+            <li>Click the <strong>+</strong> beside <strong>Objects</strong> and name it <code>obj_score</code></li>
+            <li><strong>No sprite needed</strong>: it only draws text</li>
         </ol>
     </div>
 
-    <h2>Initialize Scores</h2>
+    <h2>Start the Scores at Zero</h2>
     <div class="step">
-        <p>Double-click <code>obj_score</code> &rarr; <strong>Blockly</strong> tab.</p>
+        Click <code>obj_score</code> in the list on the left and add:
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set Variable Variable: p1score Value: <span class="block-num">0</span> Scope: global Relative: off</span><br>
-            <span class="block block-score block-indent">Set Variable Variable: p2score Value: <span class="block-num">0</span> Scope: global Relative: off</span>
+            <span class="block b-events" data-block="event_create">When created</span><br>
+            <span class="block b-control indent" data-block="custom_set_variable">Set Variable Variable: p1score Value: <span class="num">0</span> Scope: global Relative: off</span><br>
+            <span class="block b-control indent" data-block="custom_set_variable">Set Variable Variable: p2score Value: <span class="num">0</span> Scope: global Relative: off</span>
         </div>
+        This time leave <strong>Relative</strong> unticked: the score is <em>set</em> to 0.
     </div>
 
-    <h2>Draw Scores on Screen</h2>
+    <h2>Draw the Scores on Screen</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Set Draw Color Color: <span class="block-text">#ffffff</span></span><br>
-            <span class="block block-score block-indent">Draw text "Player 1:" at x: <span class="block-num">10</span> y: <span class="block-num">40</span></span><br>
-            <span class="block block-score block-indent">Draw Variable X: <span class="block-num">100</span> Y: <span class="block-num">40</span> Variable: global.p1score</span><br>
-            <span class="block block-score block-indent">Draw text "Player 2:" at x: <span class="block-num">10</span> y: <span class="block-num">60</span></span><br>
-            <span class="block block-score block-indent">Draw Variable X: <span class="block-num">100</span> Y: <span class="block-num">60</span> Variable: global.p2score</span>
+            <span class="block b-events" data-block="event_draw">When drawing</span><br>
+            <span class="block b-looks indent" data-block="custom_set_draw_color">Set Draw Color Color: #ffffff</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Draw text Player 1: at x: <span class="num">10</span> y: <span class="num">40</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Draw Variable X: <span class="num">100</span> Y: <span class="num">40</span> Variable: global.p1score</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Draw text Player 2: at x: <span class="num">10</span> y: <span class="num">60</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Draw Variable X: <span class="num">100</span> Y: <span class="num">60</span> Variable: global.p2score</span>
         </div>
+        <ul>
+            <li><strong>When drawing</strong> is in <span class="cat">Events</span></li>
+            <li><strong>Set Draw Color</strong>, <strong>Draw text</strong> and <strong>Draw Variable</strong>
+                are in <span class="cat">Looks</span></li>
+            <li>Type <code>#ffffff</code> (white) for the colour: black text would not show on the black room</li>
+            <li>In <strong>Draw Variable</strong>, type the whole name, <code>global.p1score</code></li>
+        </ul>
     </div>
 
-    <!-- ============= PLACE IN ROOM ============= -->
-    <h2>Place in the Room</h2>
+    <h2>Place it in the Room</h2>
     <div class="step">
-        <p>Open <code>room_pong</code> and place <code>obj_score</code> anywhere
-        (it has no sprite, just draws text).</p>
+        Click <code>room_pong</code>, choose <code>obj_score</code> in the <strong>Object</strong> list and
+        click anywhere (it has no sprite, it only draws text).
     </div>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Congratulations! Test Your Final Game!</h1>
+    <h2>Congratulations! Test Your Final Game!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        Click ▶ <span class="ui">Test Game</span>!
         <ul>
             <li><strong>Player 1:</strong> W (up) and S (down)</li>
             <li><strong>Player 2:</strong> Up Arrow and Down Arrow</li>
-            <li>Scores are displayed in the top-left corner</li>
-            <li>First to miss the ball gives the other player a point!</li>
+            <li>The scores are shown in the top-left corner</li>
+            <li>Miss the ball and the other player gets a point!</li>
         </ul>
+        Keep your game: click <span class="ui">Save Project</span>.
     </div>
 
     <div class="challenge">
@@ -81,8 +92,8 @@
         <ul>
             <li>Make the ball speed up after each rally</li>
             <li>End the game when a player reaches 10 points</li>
-            <li>Add a center line for visual flair</li>
-            <li>Make the ball angle change based on where it hits the paddle</li>
+            <li>Add a center line</li>
+            <li>Make the ball's angle depend on where it hits the paddle</li>
         </ul>
     </div>
 </body>

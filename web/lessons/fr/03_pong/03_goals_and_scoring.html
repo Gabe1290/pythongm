@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2 : les buts et le score</h1>
+
+    <p>La balle sort par les côtés, mais personne ne marque ! Ajoutons des buts invisibles
+    derrière chaque raquette.</p>
+
+    <h2>Créer les objets but</h2>
+    <div class="step">
+        <code>spr_goal</code> est déjà dans votre projet : vous l’avez ajouté à la phase 1.
+        <ol>
+            <li>Cliquez sur le <strong>+</strong> à côté de <strong>Objets</strong> et nommez-le
+                <code>obj_goal_left</code>. Cliquez dessus dans la liste de gauche : Sprite
+                <code>spr_goal</code>, décochez <span class="ui">Visible</span>, cochez
+                <span class="ui">Solide</span></li>
+            <li>Créez <code>obj_goal_right</code> de la même façon</li>
+        </ol>
+    </div>
+
+    <h2>Ajouter le score à la balle</h2>
+    <div class="step">
+        Cliquez sur <code>obj_ball</code> et ajoutez deux nouveaux événements de collision :
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quand collision avec obj_goal_left</span><br>
+            <span class="block b-control indent" data-block="custom_set_variable">Définir une variable Variable: p2score Valeur: <span class="num">1</span> Portée: global Relatif: coché</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Sauter à la position de départ</span>
+        </div>
+        Quand la balle atteint le but de gauche, le joueur 2 marque et la balle revient à son point de départ.
+
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quand collision avec obj_goal_right</span><br>
+            <span class="block b-control indent" data-block="custom_set_variable">Définir une variable Variable: p1score Valeur: <span class="num">1</span> Portée: global Relatif: coché</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Sauter à la position de départ</span>
+        </div>
+        Quand la balle atteint le but de droite, le joueur 1 marque.
+        <ul>
+            <li><strong>Définir une variable</strong> est dans <span class="cat">Contrôle</span> : tapez le
+                nom de la variable, la valeur <code>1</code>, choisissez <strong>global</strong> pour la
+                portée et cochez <strong>Relatif</strong> (ainsi, 1 est <em>ajouté</em> au score)</li>
+            <li><strong>Sauter à la position de départ</strong> est dans <span class="cat">Mouvement</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Qu’est-ce qu’une variable globale ?</strong> Elle est partagée par tous les objets.
+        N’importe quel objet peut lire ou modifier <code>global.p1score</code> ; le contrôleur du score
+        l’affichera à la phase 3.
+    </div>
+
+    <h2>Placer les buts dans la salle</h2>
+    <div class="step">
+        <ol>
+            <li>Cliquez sur <code>room_pong</code> dans la liste de gauche</li>
+            <li>Choisissez <code>obj_goal_left</code> dans la liste <strong>Objet</strong> et glissez le long
+                du <strong>bord gauche</strong>, entre le mur du haut et celui du bas (derrière la
+                raquette gauche)</li>
+            <li>Choisissez <code>obj_goal_right</code> et glissez le long du <strong>bord droit</strong> de
+                la même façon (faites défiler la salle sur le côté si vous ne le voyez pas)</li>
+        </ol>
+        Les buts sont invisibles : on ne les voit pas pendant la partie.
+    </div>
+
+    <h2>Testez votre jeu !</h2>
+    <div class="success">
+        Cliquez sur ▶ <span class="ui">Tester le jeu</span> !
+        <ul>
+            <li>Quand la balle passe derrière une raquette, elle revient au centre</li>
+            <li>Le score est compté mais pas encore affiché &mdash; ce sera la prochaine étape !</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Cliquez sur <span class="ui">Suivant</span> pour afficher les scores à l’écran.
+    </div>
+</body>
+</html>

@@ -75,7 +75,18 @@ U7 rewrites lessons 1-2 for the new layout; L3 resumes after it.
   compares the saved project with `build_t02` (same objects, settings, events, actions, values; the
   blocks' nested alarm and `value` parameter name are treated as the engines treat them), then plays it.
   **It found a real bug, fixed in `3e4b9684`:** block-built alarms never fired in HTML5 / Kivy.
-- [ ] **L3** Lesson 3 *Pong* (EN + FR), followed through in Chromium.
+- [x] **L3** Lesson 3 *Pong* (EN + FR), followed through in Chromium.
+  Done 2026-12-16. Same steps as the reference (`build_t03`): all four pictures (incl. `spr_goal`) come in
+  Phase 1 and get a *Top left* origin; `room0` is renamed `room_pong` and set to 640 x 480; walls and goals are
+  *dragged* along the edges. The ball's *Move* block: untick the ticked right arrow, type 45 in *or angle*.
+  French score labels are « Joueur 1 : » as in the desktop lesson and the handout (the follow test is English).
+  **Found on the way:** (1) a quick drag in the room editor skipped grid squares between two pointer events,
+  leaving holes in a row of walls -- `room_editor.js` now paints every square along the stroke
+  (`test_a_quick_stroke_leaves_no_holes`); (2) with the lesson panel open on a 1500 px screen only ~450 px of
+  a 640 px room is visible (the rest is under the Properties pane), so the lesson says to scroll the room
+  sideways, and `test_lesson_3_pong` scrolls and drags each edge in two parts as a student would. The
+  comparison now treats `"Player 1:"` and `Player 1:` as the same text, and ignores the arrow grid when an
+  angle is typed (every engine lets the angle win).
 - [ ] **L4** Parent setting in the web object editor (drop-down beside Sprite; no cycles; desktop
   loads it; parent collisions work in Play) + tests.
 - [ ] **L5** Lesson 4 *Breakout* (EN + FR), followed through in Chromium (incl. the high-score

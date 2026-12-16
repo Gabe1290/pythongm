@@ -22,6 +22,17 @@
                 "04_scoring.html",
                 "05_finishing.html"
             ]
+        },
+        {
+            "title": "Pong Classique : Jeu à Deux Joueurs",
+            "folder": "03_pong",
+            "description": "Créez le jeu d'arcade Pong classique à deux joueurs",
+            "pages": [
+                "01_introduction.html",
+                "02_paddles_and_ball.html",
+                "03_goals_and_scoring.html",
+                "04_score_display.html"
+            ]
         }
     ]
 }

@@ -48,6 +48,27 @@ def test_opening_sample_rooms_changes_nothing(site, tmp_path, browser_page):
         assert _saved(page, tmp_path) == {f.relative_to(src).as_posix(): f.read_bytes() for f in src.rglob("*") if f.is_file()}
 
 
+def test_a_quick_stroke_leaves_no_holes(site, tmp_path, browser_page):
+    """A fast hand jumps several squares between two pointer events; every square on the way is painted
+    (lesson 3 has the student drag a whole row of walls)."""
+    page = browser_page
+    page.set_viewport_size({"width": 1200, "height": 1000})
+    good = tmp_path / "maze_1.zip"
+    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    _open(page, site, good)
+    page.once("dialog", lambda d: d.accept("room_new"))
+    page.click("#assets section[data-kind=rooms] h2 button")
+    _room(page, "room_new")
+    page.select_option(".palette", "obj_wall")
+    canvas = page.locator(".roomCanvas")
+    box = canvas.bounding_box()
+    page.mouse.move(box["x"] + 5, box["y"] + 5)
+    page.mouse.down()
+    page.mouse.move(box["x"] + 300, box["y"] + 5, steps=2)          # ~150 px per pointer event
+    page.mouse.up()
+    assert [x for _, x, _ in _instances(page)] == list(range(0, 320, 32))
+
+
 def test_paint_move_erase_undo_resize_and_save(site, tmp_path, browser_page):
     page = browser_page
     page.set_viewport_size({"width": 1200, "height": 1000})

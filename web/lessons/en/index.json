@@ -22,6 +22,17 @@
                 "04_scoring.html",
                 "05_finishing.html"
             ]
+        },
+        {
+            "title": "Classic Pong: Two-Player Game",
+            "folder": "03_pong",
+            "description": "Create the classic two-player Pong arcade game",
+            "pages": [
+                "01_introduction.html",
+                "02_paddles_and_ball.html",
+                "03_goals_and_scoring.html",
+                "04_score_display.html"
+            ]
         }
     ]
 }

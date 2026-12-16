@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1: Paddles and Bouncing Ball</h1>
+
+    <p>Let's make everything we need for a playable Pong game!</p>
+
+    <h2>Create a New Project</h2>
+    <div class="step">
+        Click <span class="ui">New Project</span> and name it <code>Pong</code>.
+    </div>
+
+    <h2>Add the Pictures</h2>
+    <div class="step">
+        <ol>
+            <li>Click <span class="ui">Add this lesson's pictures</span> at the top of this panel:
+                <code>spr_ball</code>, <code>spr_paddle</code>, <code>spr_wall</code> and
+                <code>spr_goal</code> appear under <strong>Sprites</strong> (you will use
+                <code>spr_goal</code> in Phase 2).</li>
+            <li>Click <code>spr_ball</code> in the list on the left, then click
+                <span class="ui">Top left</span> to put its origin in the top-left corner.
+                Close its tab with the <strong>×</strong>.</li>
+            <li>Do the same for <code>spr_paddle</code>, <code>spr_wall</code> and <code>spr_goal</code>.</li>
+        </ol>
+    </div>
+
+    <h2>Create the Objects</h2>
+    <div class="step">
+        Click the <strong>+</strong> beside <strong>Objects</strong> four times to make these objects.
+        Then click each one in the list on the left and set it up above its blocks:
+        <ol>
+            <li><code>obj_wall</code> &mdash; Sprite <code>spr_wall</code>, tick <span class="ui">Solid</span></li>
+            <li><code>obj_paddle_left</code> &mdash; Sprite <code>spr_paddle</code>, tick <span class="ui">Solid</span></li>
+            <li><code>obj_paddle_right</code> &mdash; Sprite <code>spr_paddle</code>, tick <span class="ui">Solid</span></li>
+            <li><code>obj_ball</code> &mdash; Sprite <code>spr_ball</code>, leave <span class="ui">Solid</span> <strong>unticked</strong></li>
+        </ol>
+    </div>
+
+    <h2>Program the Left Paddle (Player 1: W/S)</h2>
+    <div class="step">
+        Click <code>obj_paddle_left</code> in the list on the left and add these blocks:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Keyboard: W (held)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Set vertical speed to <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Keyboard: S (held)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Set vertical speed to <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Keyboard: No key</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Stop movement</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Stop movement</span>
+        </div>
+        <ul>
+            <li><strong>Keyboard (held)</strong>, <strong>Keyboard: No key</strong> and
+                <strong>When colliding with</strong> are in <span class="cat">Events</span>; choose the
+                key or the object in the block</li>
+            <li><strong>Set vertical speed</strong> and <strong>Stop movement</strong> are in
+                <span class="cat">Motion</span> (negative = up)</li>
+        </ul>
+    </div>
+
+    <h2>Program the Right Paddle (Player 2: Arrows)</h2>
+    <div class="step">
+        Click <code>obj_paddle_right</code> and add the same blocks, with other keys:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Keyboard: Up Arrow (held)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Set vertical speed to <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Keyboard: Down Arrow (held)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Set vertical speed to <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Keyboard: No key</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Stop movement</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Stop movement</span>
+        </div>
+    </div>
+
+    <h2>Program the Ball</h2>
+    <div class="step">
+        Click <code>obj_ball</code> and add these blocks:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">When created</span><br>
+            <span class="block b-motion indent" data-block="move_direction">Move or angle <span class="num">45</span> at speed <span class="num">6</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_wall</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Bounce</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_paddle_left</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Bounce</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_paddle_right</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Bounce</span>
+        </div>
+        <ul>
+            <li><strong>Move</strong> and <strong>Bounce</strong> are in <span class="cat">Motion</span></li>
+            <li>The <strong>Move</strong> block has a grid of arrows with the right arrow ticked:
+                <strong>untick it</strong>, type <code>45</code> in the <strong>or angle</strong> box and
+                <code>6</code> for the speed. 45 is up and to the right.</li>
+        </ul>
+    </div>
+
+    <h2>Prepare the Room</h2>
+    <div class="step">
+        <ol>
+            <li>Click <code>room0</code> in the list on the left, then <span class="ui">Rename</span> in the <strong>Properties</strong> pane on the right, and call it <code>room_pong</code></li>
+            <li>Click <code>room_pong</code> in the list on the left</li>
+            <li>In the <strong>Properties</strong> pane on the right, set <strong>Width</strong> to <code>640</code> and <strong>Height</strong> to <code>480</code></li>
+            <li>Choose <code>obj_wall</code> in the <strong>Object</strong> list. Hold the mouse button down and
+                drag along the <strong>top edge</strong>, then along the <strong>bottom edge</strong>:
+                one wall goes in each square of the grid. If the whole room does not fit, scroll it sideways
+                and drag along the rest of the edge</li>
+            <li>Choose <code>obj_paddle_left</code> and click near the left edge, halfway down</li>
+            <li>Choose <code>obj_paddle_right</code> and click near the right edge, halfway down</li>
+            <li>Choose <code>obj_ball</code> and click in the middle of the room</li>
+        </ol>
+        If a wall lands in the wrong place, click <span class="ui">Erase</span> and click it, or click it with the right button.
+    </div>
+
+    <pre>
++--[WALL WALL WALL WALL WALL WALL]--+
+|                                     |
+|  [P1]                        [P2]  |
+|  [  ]         (o)            [  ]  |
+|  [  ]                        [  ]  |
+|                                     |
++--[WALL WALL WALL WALL WALL WALL]--+</pre>
+
+    <h2>Test Your Game!</h2>
+    <div class="success">
+        Click ▶ <span class="ui">Test Game</span>!
+        <ul>
+            <li><strong>Player 1:</strong> W (up) and S (down)</li>
+            <li><strong>Player 2:</strong> Up Arrow and Down Arrow
+                (if nothing happens, click once inside the game)</li>
+            <li>The ball bounces off the walls and the paddles</li>
+            <li>The ball flies off the sides &mdash; we'll add goals next!</li>
+            <li>Click ■ <span class="ui">Stop</span> when you are done</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Click <span class="ui">Next</span> to add goals and scoring.
+    </div>
+</body>
+</html>

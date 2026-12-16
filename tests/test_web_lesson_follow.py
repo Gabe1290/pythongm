@@ -136,6 +136,8 @@ _RANGE = re.compile(r"^irandom\(\((-?\d+)\) - \((-?\d+)\)\) \+ \((-?\d+)\)$")
 def _value(v):
     """A parameter's value as the game reads it: numbers by value, random(a..b) as irandom(b - a) + a."""
     s = str(v).strip()
+    if len(s) >= 2 and s[0] == s[-1] == '"':                    # "Player 1:" and Player 1: draw the same text
+        s = s[1:-1]
     m = _RANGE.match(s)
     if m and m.group(2) == m.group(3) == "0":
         return f"irandom({m.group(1)})"
@@ -161,6 +163,8 @@ def _same_actions(got, want, where):
     assert [a["action"] for a in got] == [a["action"] for a in want], where
     for g, w in zip(got, want):
         for key, value in w.get("parameters", {}).items():
+            if key == "directions" and w["parameters"].get("direction_expr"):
+                continue                                         # the angle wins over the arrows in every engine
             if isinstance(value, list):
                 _same_actions(g["parameters"].get(key, []), value, f"{where}/{w['action']}.{key}")
             else:
@@ -288,3 +292,101 @@ def test_lesson_2_catch_the_star(site, tmp_path, browser_page):
     from tools.tutorial_reference_projects import build_t02
     saved = _unzip(_saved(page, tmp_path), tmp_path / "saved")
     _same_game(saved, Path(build_t02(tmp_path / "reference")).parent)
+
+
+# ------------------------------------------------------------------ lesson 3: Pong
+
+def _paddle(up, down):
+    return [ev("event_keyboard_held", act("move_set_vspeed", {"SPEED": -8}), KEY=up),
+            ev("event_keyboard_held", act("move_set_vspeed", {"SPEED": 8}), KEY=down),
+            ev("event_keyboard_nokey", act("move_stop")),
+            ev("event_collision", act("move_stop"), OBJECT="obj_wall")]
+
+
+def _score_to(variable):
+    return [act("custom_set_variable", VARIABLE=variable, VALUE=1, SCOPE="global", RELATIVE="TRUE"),
+            act("custom_jump_to_start")]
+
+
+def _room_drag(page, start, end=None):
+    """A click or a drag at room coordinates, however large the canvas is drawn. The drag moves in a few long
+    jumps, as a quick hand does, so the squares between two pointer events must still be painted."""
+    canvas = page.locator(".roomCanvas")
+    canvas.scroll_into_view_if_needed()
+    xs = [start[0]] + ([end[0]] if end else [])
+    # With the lesson panel open the room is wider than its space: scroll it sideways, as a student does
+    view = canvas.evaluate("""(c, x) => { const box = c.parentElement; box.scrollLeft = Math.max(0, x - 20);
+                                           const r = box.getBoundingClientRect(); return [r.left, r.right]; }""",
+                           min(xs))
+    box = canvas.bounding_box()
+    scale = box["width"] / page.evaluate("document.querySelector('.roomCanvas').width")
+    at = lambda p: (box["x"] + p[0] * scale, box["y"] + p[1] * scale)
+    assert view[0] <= at((min(xs), 0))[0] and at((max(xs), 0))[0] <= view[1], "the drag would leave the room's space"
+    page.mouse.move(*at(start))
+    page.mouse.down()
+    if end:
+        page.mouse.move(*at(end), steps=6)
+    page.mouse.up()
+
+
+def test_lesson_3_pong(site, tmp_path, browser_page):
+    page = browser_page
+    _start(page, site, "Pong", 2)
+    # Phase 1: paddles and ball
+    for sprite in ("spr_ball", "spr_paddle", "spr_wall", "spr_goal"):
+        _origin_top_left(page, sprite)
+    for name in ("obj_wall", "obj_paddle_left", "obj_paddle_right", "obj_ball"):
+        _new(page, "objects", name)
+    _object(page, "obj_wall", sprite="spr_wall", solid=True)
+    _object(page, "obj_paddle_left", sprite="spr_paddle", solid=True, events=_paddle("w", "s"))
+    _object(page, "obj_paddle_right", sprite="spr_paddle", solid=True, events=_paddle("up", "down"))
+    # Phase 2: goals (their collisions with the ball are added with the ball's blocks below)
+    _new(page, "objects", "obj_goal_left")
+    _new(page, "objects", "obj_goal_right")
+    _object(page, "obj_goal_left", sprite="spr_goal", solid=True, visible=False)
+    _object(page, "obj_goal_right", sprite="spr_goal", solid=True, visible=False)
+    bounce = [ev("event_collision", act("custom_bounce"), OBJECT=o)
+              for o in ("obj_wall", "obj_paddle_left", "obj_paddle_right")]
+    _object(page, "obj_ball", sprite="spr_ball", events=[
+        ev("event_create", act("move_direction", {"SPEED": 6}, DIR_R="FALSE", DIRECTION_EXPR="45")),
+        *bounce,
+        ev("event_collision", *_score_to("p2score"), OBJECT="obj_goal_left"),
+        ev("event_collision", *_score_to("p1score"), OBJECT="obj_goal_right"),
+    ])
+    # Phase 3: the score controller
+    _new(page, "objects", "obj_score")
+    zero = [act("custom_set_variable", VARIABLE=v, VALUE=0, SCOPE="global", RELATIVE="FALSE")
+            for v in ("p1score", "p2score")]
+    draw = [act("custom_set_draw_color", COLOR="#ffffff")]
+    for n, y in ((1, 40), (2, 60)):
+        draw += [act("draw_text", {"TEXT": {"type": "text", "fields": {"TEXT": f"Player {n}:"}}, "X": 10, "Y": y}),
+                 act("custom_draw_variable", {"X": 100, "Y": y}, VARIABLE=f"global.p{n}score")]
+    _object(page, "obj_score", events=[ev("event_create", *zero), ev("event_draw", *draw)])
+    # The room: walls dragged along the top and bottom edges, goals down the sides
+    _room_setup(page, "room0", "room_pong", 640, 480)
+    _place(page, "obj_wall")
+    for y in (16, 464):                                          # top and bottom: each edge in two drags
+        _room_drag(page, (16, y), (304, y))
+        _room_drag(page, (336, y), (624, y))
+    _place(page, "obj_goal_left")
+    _room_drag(page, (16, 48), (16, 432))
+    _place(page, "obj_goal_right")
+    _room_drag(page, (624, 48), (624, 432))
+    _place(page, "obj_paddle_left")
+    _room_drag(page, (56, 240))
+    _place(page, "obj_paddle_right")
+    _room_drag(page, (584, 240))
+    _place(page, "obj_ball")
+    _room_drag(page, (320, 240))
+    _place(page, "obj_score")
+    _room_drag(page, (300, 100))
+    counts = page.evaluate("window.pygmWeb.project.assets().get('rooms', 'room_pong').instances"
+                           ".reduce((c, i) => (c[i.object_name] = (c[i.object_name] || 0) + 1, c), {})")
+    assert counts == {"obj_wall": 40, "obj_goal_left": 13, "obj_goal_right": 13, "obj_paddle_left": 1,
+                      "obj_paddle_right": 1, "obj_ball": 1, "obj_score": 1}, counts
+    page.click("#closeEditor")
+    _play_cleanly(page)
+
+    from tools.tutorial_reference_projects import build_t03
+    saved = _unzip(_saved(page, tmp_path), tmp_path / "saved")
+    _same_game(saved, Path(build_t03(tmp_path / "reference")).parent)

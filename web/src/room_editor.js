@@ -166,6 +166,16 @@ export async function openRoomEditor(project, assets, name, container, { onChang
     (room.instances ||= []).push(inst);
   }
 
+  /** Paint every grid square between the last pointer position and this one: a quick drag skips squares
+   *  between two pointer events, and a wall dragged along an edge must not have holes. */
+  function paintAlong(px, py) {
+    const [x0, y0] = gesture.last;
+    const step = Math.max(1, (snapBox.checked ? gridSize() : 32) / 4);
+    const n = Math.ceil(Math.hypot(px - x0, py - y0) / step);
+    for (let k = 1; k <= n; k++) paintAt(x0 + (px - x0) * k / n, y0 + (py - y0) * k / n);
+    gesture.last = [px, py];
+  }
+
   function eraseAt(px, py) {
     const [hit] = instancesAt(room, px, py, infoOf);
     if (!hit) return;
@@ -193,7 +203,7 @@ export async function openRoomEditor(project, assets, name, container, { onChang
         selected = keep;
       } else {
         selected = null;
-        gesture = { kind: 'paint', added: [], cells: new Set() };
+        gesture = { kind: 'paint', added: [], cells: new Set(), last: [px, py] };
         paintAt(px, py);
       }
     }
@@ -203,7 +213,7 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   canvas.addEventListener('pointermove', (ev) => {
     if (!gesture) return;
     const [px, py] = point(ev);
-    if (gesture.kind === 'paint') paintAt(px, py);
+    if (gesture.kind === 'paint') paintAlong(px, py);
     else if (gesture.kind === 'erase') eraseAt(px, py);
     else {
       const dx = px - gesture.start[0]; const dy = py - gesture.start[1];

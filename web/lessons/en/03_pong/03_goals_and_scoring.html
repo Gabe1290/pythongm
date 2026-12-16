@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2: Goals and Scoring</h1>
+
+    <p>The ball flies off the sides, but nobody scores! Let's add invisible goals
+    behind each paddle.</p>
+
+    <h2>Create the Goal Objects</h2>
+    <div class="step">
+        <code>spr_goal</code> is already in your project: you added it in Phase 1.
+        <ol>
+            <li>Click the <strong>+</strong> beside <strong>Objects</strong> and name it <code>obj_goal_left</code>.
+                Click it in the list on the left: Sprite <code>spr_goal</code>, untick
+                <span class="ui">Visible</span>, tick <span class="ui">Solid</span></li>
+            <li>Make <code>obj_goal_right</code> the same way</li>
+        </ol>
+    </div>
+
+    <h2>Add Scoring to the Ball</h2>
+    <div class="step">
+        Click <code>obj_ball</code> and add two new collision events:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_goal_left</span><br>
+            <span class="block b-control indent" data-block="custom_set_variable">Set Variable Variable: p2score Value: <span class="num">1</span> Scope: global Relative: on</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Jump to Start Position</span>
+        </div>
+        When the ball reaches the left goal, Player 2 scores and the ball goes back to where it started.
+
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_goal_right</span><br>
+            <span class="block b-control indent" data-block="custom_set_variable">Set Variable Variable: p1score Value: <span class="num">1</span> Scope: global Relative: on</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Jump to Start Position</span>
+        </div>
+        When the ball reaches the right goal, Player 1 scores.
+        <ul>
+            <li><strong>Set Variable</strong> is in <span class="cat">Control</span>: type the variable's
+                name, the value <code>1</code>, choose <strong>global</strong> for the scope and tick
+                <strong>Relative</strong> (so 1 is <em>added</em> to the score)</li>
+            <li><strong>Jump to Start Position</strong> is in <span class="cat">Motion</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>What is a global variable?</strong> It is shared by every object. Any object can read or
+        change <code>global.p1score</code>; the score controller will show it in Phase 3.
+    </div>
+
+    <h2>Place the Goals in the Room</h2>
+    <div class="step">
+        <ol>
+            <li>Click <code>room_pong</code> in the list on the left</li>
+            <li>Choose <code>obj_goal_left</code> in the <strong>Object</strong> list and drag down the
+                <strong>left edge</strong>, between the top and bottom walls (behind the left paddle)</li>
+            <li>Choose <code>obj_goal_right</code> and drag down the <strong>right edge</strong> the same way
+                (scroll the room sideways if you cannot see it)</li>
+        </ol>
+        The goals are invisible, so they won't show while you play.
+    </div>
+
+    <h2>Test Your Game!</h2>
+    <div class="success">
+        Click ▶ <span class="ui">Test Game</span>!
+        <ul>
+            <li>When the ball passes a paddle, it goes back to the center</li>
+            <li>The score is kept but not shown yet &mdash; we'll show it next!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Click <span class="ui">Next</span> to show the scores on screen.
+    </div>
+</body>
+</html>
