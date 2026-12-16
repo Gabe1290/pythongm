@@ -107,8 +107,12 @@ U7 rewrites lessons 1-2 for the new layout; L3 resumes after it.
   froze (fixed in its own commit; this was live on the site); (2) the web room editor painted a 32 px brick in
   every 16 px square of a stroke, so a row overlapped itself; it now skips a square whose corner an instance
   already covers, as the desktop does (`test_a_finer_grid_paints_no_overlapping_instances`).
-- [ ] **L6** Wrap-up: parent plan, `PROJECT_STATUS.md`, CLAUDE.md note, wiki `Web-Editor` page
+- [x] **L6** Wrap-up: parent plan, `PROJECT_STATUS.md`, CLAUDE.md note, wiki `Web-Editor` page
   mentions the web lessons. Publishing (Pages workflow, wiki push) only with the owner's go-ahead.
+  Done 2026-12-16. The wiki page (EN + FR) now says the lessons are written for the web editor in English and
+  French (desktop text + note elsewhere) and names the *Parent* setting; its guard test quotes `propParent` and
+  `addPictures` from the catalogues. **Plan closed. Not published:** the live site still has lessons 1-2 only and
+  the Test Game dialog bug, until the owner runs *Publish web editor* and `scripts/sync_wiki.sh push`.
 
 ## Not in scope
 

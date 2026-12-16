@@ -16,7 +16,8 @@ W10 put the interface in ten languages (en, fr, de, es, it, pl, pt, ru, sl, uk);
 non-French catalogues has had a native speaker's read.
 Open candidates for the next unit (none decided; ask the owner):
 - W0b (the owner embeds the published editor in a Google Site).
-- Web versions of lessons 1-4 (FR + EN): the lesson texts describe the desktop app (menus, F5, the Sprite Editor).
+- ~~Web versions of lessons 1-4 (FR + EN)~~ done 2026-12-16 (`docs/WEB_LESSONS_PLAN.md`, closed; not yet published).
+  Web lessons in the other eight languages are a possible follow-up (they show the desktop text + a note).
 - Wiki `Web-Editor` page in the other seven languages (de, es, it, pt, ru, sl, uk).
 - The Breakout lesson's wrong toolbox categories (`TODO.md` "Tutorials", found in W12).
 - Fonts/scripts in the web editor (maze_2 is a junior sample; today fonts are kept but not editable).

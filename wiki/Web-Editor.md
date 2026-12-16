@@ -41,12 +41,12 @@ buttons in the toolbar.
 | **New Project** | Start an empty project (it already contains one room). |
 | **Open Project** | Open a project saved as a `.zip`, by the web editor or by the desktop PyGameMaker. You can also drag the `.zip` onto the page. |
 | **Import pictures or sounds** | Add PNG, JPG, GIF, BMP or WEBP pictures and WAV, OGG, MP3 or M4A sounds (or drag them onto the page). A picture becomes a sprite; a sound becomes a sound. |
-| **Objects** | A click on its name (or *Edit* in its menu) opens an object with two tabs: **Blocks** (the same Blockly blocks as the desktop) and **List** (events and actions as a list, with their settings). Above them, choose the object's sprite and tick *Visible*, *Solid* or *Persistent*. |
+| **Objects** | A click on its name (or *Edit* in its menu) opens an object with two tabs: **Blocks** (the same Blockly blocks as the desktop) and **List** (events and actions as a list, with their settings). Above them, choose the object's sprite and its *Parent* (an object it inherits events and collisions from), and tick *Visible*, *Solid* or *Persistent*. |
 | **Rooms** | A click opens the room: pick an object and click to place it, drag to move, use the eraser or the right mouse button to remove. Grid and snap are above the room; size and background colour in Properties. *Undo* and *Redo* work here. |
 | **Sprites** | A click opens the sprite: the number of frames (side by side in the picture), the animation speed and the origin. |
 | **▶ Test Game** | Runs the game in the middle of the page, with your latest changes, even unsaved ones (F5 inside an editor does the same). *Stop* ends it. |
 | **Export as HTML5…** | Downloads the game as one `.html` file: anyone can open it in a browser to play, no PyGameMaker needed. It is the same file the desktop's HTML5 export makes. |
-| **Tutorials** | The first four tutorials, beside the editor, with a button that adds each lesson's pictures to your project. |
+| **Tutorials** | The first four tutorials, beside the editor, with an *Add this lesson's pictures* button. In English and French they are written for the web editor itself: every step names its buttons and block drawers. In the other languages the lessons are the desktop ones, with a note saying how their steps are done here. |
 | **Language** | In the ☰ menu: English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
 | **Theme** | In the ☰ menu: *Default*, *Light* or *Dark*, the desktop's three. Until one is chosen the editor follows the computer's light or dark setting; the choice is kept in this browser. |
 
