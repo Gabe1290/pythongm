@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1 : les images</h1>
+
+    <p>Commençons un nouveau projet et ajoutons les images de la leçon.</p>
+
+    <h2>Créer un nouveau projet</h2>
+    <div class="step">
+        Cliquez sur <span class="ui">Nouveau projet</span> et nommez-le <code>Breakout</code>.
+    </div>
+
+    <h2>Ajouter les images</h2>
+    <div class="step">
+        Cliquez sur <span class="ui">Ajouter les images de cette leçon</span>, en haut de ce panneau. Huit
+        sprites apparaissent sous <strong>Sprites</strong> :
+        <table>
+            <tr><th>Sprite</th><th>Taille</th><th>Sert à</th></tr>
+            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>La balle</td></tr>
+            <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>La raquette</td></tr>
+            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Les murs</td></tr>
+            <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>La zone sous la raquette (invisible pendant la partie)</td></tr>
+            <tr><td><code>spr_brick_red</code>, <code>spr_brick_orange</code>,
+                <code>spr_brick_yellow</code>, <code>spr_brick_green</code></td><td>32&times;16</td><td>Les briques (phases 2 et 3)</td></tr>
+        </table>
+    </div>
+
+    <div class="info">
+        <strong>Vos propres images :</strong> <span class="ui">Importer des images ou des sons</span>
+        ajoute n’importe quel fichier PNG, GIF ou BMP comme sprite, par exemple un dessin fait dans un
+        logiciel de dessin.
+    </div>
+
+    <div class="info">
+        Cliquez sur <span class="ui">Suivant</span> pour créer les objets et programmer la raquette et la balle.
+    </div>
+</body>
+</html>

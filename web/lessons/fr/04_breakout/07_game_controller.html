@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 4 : le contrôleur de jeu</h1>
+
+    <p>Dernière étape ! Nous ajoutons un contrôleur de jeu invisible qui gère les vies, affiche le score
+    et termine la partie.</p>
+
+    <h2>Créer l’objet contrôleur de jeu</h2>
+    <div class="step">
+        <ol>
+            <li>Cliquez sur le <strong>+</strong> à côté de <strong>Objets</strong> et nommez-le <code>obj_game_controller</code></li>
+            <li><strong>Pas besoin de sprite</strong>, et laissez <span class="ui">Solide</span> décoché</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Qu’est-ce qu’un contrôleur de jeu ?</strong> Un objet invisible qui s’occupe par exemple
+        du score et des vies. Sans sprite, il n’apparaît pas dans le jeu &mdash; il travaille en coulisses.
+    </div>
+
+    <h2>Les vies et le score au départ</h2>
+    <div class="step">
+        Cliquez sur <code>obj_game_controller</code> dans la liste de gauche et ajoutez :
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Quand créé</span><br>
+            <span class="block b-variables indent" data-block="lives_set">Définir vies à <span class="num">3</span></span><br>
+            <span class="block b-variables indent" data-block="score_set">Définir score à <span class="num">0</span></span>
+        </div>
+        Le joueur commence avec 3 vies et un score de zéro. <strong>Définir vies</strong> et
+        <strong>Définir score</strong> sont dans <span class="cat">Variables</span>.
+    </div>
+
+    <h2>Afficher le score et les vies</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Quand dessiner</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Afficher score à x: <span class="num">10</span> y: <span class="num">10</span></span><br>
+            <span class="block b-variables indent" data-block="draw_lives">Afficher vies à x: <span class="num">200</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Quand dessiner</strong> s’exécute à chaque image et dessine le score et les vies à l’écran.
+    </div>
+
+    <h2>La balle fait perdre une vie</h2>
+    <div class="step">
+        Cliquez sur <code>obj_ball</code>, trouvez le bloc <strong>Quand collision avec
+        obj_death_zone</strong> et placez un nouveau bloc <strong>au-dessus</strong> du bloc
+        <strong>Sauter à</strong> :
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quand collision avec obj_death_zone</span><br>
+            <span class="block b-variables indent" data-block="lives_add">Ajouter aux vies <span class="num">-1</span></span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Sauter à x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <strong>Ajouter aux vies</strong> (dans <span class="cat">Variables</span>) avec <code>-1</code>
+        enlève une vie chaque fois que la balle passe sous la raquette.
+    </div>
+
+    <h2>Placer le contrôleur dans la salle</h2>
+    <div class="step">
+        Cliquez sur <code>room_breakout</code>, choisissez <code>obj_game_controller</code> dans la liste
+        <strong>Objet</strong> et cliquez n’importe où (il n’a pas de sprite, l’endroit n’a pas d’importance).
+    </div>
+
+    <div class="highlight">
+        <strong>N’oubliez pas !</strong> Le contrôleur doit être dans la salle pour que les vies et le
+        score fonctionnent.
+    </div>
+
+    <h2>Fin de partie et meilleur score</h2>
+    <p>Pour l’instant, quand le joueur n’a plus de vies, la balle revient sans fin. Affichons un message
+    <strong>Game Over</strong> et le meilleur score, puis terminons la partie.</p>
+    <div class="info">
+        <strong>L’événement Plus de vies</strong> s’exécute tout seul dès que les vies arrivent à zéro.
+        Inutile de le vérifier vous-même &mdash; ajoutez simplement l’événement.
+    </div>
+    <div class="step">
+        Cliquez de nouveau sur <code>obj_game_controller</code>. Prenez le bloc <strong>Autre
+        événement</strong> dans <span class="cat">Événements</span>, choisissez-y <strong>Plus de
+        vies</strong>, et emboîtez dedans ces trois blocs, dans cet ordre :
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Autre événement : Plus de vies</span><br>
+            <span class="block b-looks indent" data-block="output_message">Afficher message Game Over !</span><br>
+            <span class="block b-variables indent" data-block="custom_show_highscore">Afficher le tableau des scores</span><br>
+            <span class="block b-control indent" data-block="custom_game_end">Terminer le jeu</span>
+        </div>
+        <ul>
+            <li><strong>Afficher message</strong> (dans <span class="cat">Apparence</span>) &mdash; tapez <code>Game Over !</code></li>
+            <li><strong>Afficher le tableau des scores</strong> (dans <span class="cat">Variables</span>)
+                &mdash; montre le meilleur score</li>
+            <li><strong>Terminer le jeu</strong> (dans <span class="cat">Contrôle</span>) &mdash; arrête la partie</li>
+        </ul>
+        <div class="highlight">Vous devez maintenant avoir <strong>3 blocs d’événement</strong> dans le
+            contrôleur (Quand créé, Quand dessiner, Plus de vies).</div>
+    </div>
+
+    <div class="highlight">
+        <strong>L’ordre compte !</strong> Placez <em>Afficher le tableau des scores</em>
+        <strong>avant</strong> <em>Terminer le jeu</em> : une fois la partie terminée, plus rien ne
+        s’exécute.
+    </div>
+
+    <h2>Bravo ! Testez votre jeu terminé !</h2>
+    <div class="success">
+        Cliquez sur ▶ <span class="ui">Tester le jeu</span> !
+        <ul>
+            <li>Utilisez les flèches <strong>gauche</strong> et <strong>droite</strong> pour déplacer la raquette</li>
+            <li>Cassez toutes les briques !</li>
+            <li>Ne laissez pas la balle passer sous la raquette &mdash; vous n’avez que 3 vies !</li>
+            <li>Le score et les vies sont en haut à gauche</li>
+            <li>Après la dernière vie, trois fenêtres s’ouvrent l’une après l’autre : votre message, le
+                meilleur score et « Fin de partie ». Cliquez sur <strong>OK</strong> dans chacune</li>
+        </ul>
+        Gardez votre jeu : cliquez sur <span class="ui">Enregistrer le projet</span>.
+    </div>
+
+    <div class="challenge">
+        <strong>Idées de défis :</strong>
+        <ul>
+            <li>Donnez à chaque couleur ses propres points (rouge = 40, orange = 30, jaune = 20, vert = 10)</li>
+            <li>Faites accélérer la balle à mesure que les briques disparaissent</li>
+            <li>Ajoutez un deuxième niveau avec une autre disposition des briques</li>
+            <li>Jouez un son à la fin de la partie (ajoutez-le à l’événement <em>Plus de vies</em>)</li>
+        </ul>
+    </div>
+</body>
+</html>

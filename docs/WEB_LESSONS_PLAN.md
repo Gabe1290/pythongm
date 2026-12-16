@@ -95,8 +95,18 @@ U7 rewrites lessons 1-2 for the new layout; L3 resumes after it.
   parent chain for collisions, so nothing changed there. Tests: `tests/test_web_object_parent.py` (choices,
   Properties pane, saved file loaded by the desktop, a ball scoring on a child of the collision's object in
   Play; two mutations caught) and `web/test/object_parent.test.js` (Node, publish workflow only).
-- [ ] **L5** Lesson 4 *Breakout* (EN + FR), followed through in Chromium (incl. the high-score
+- [x] **L5** Lesson 4 *Breakout* (EN + FR), followed through in Chromium (incl. the high-score
   table and End Game in Play).
+  Done 2026-12-16. Same seven pages and steps as the desktop lesson and `build_t04`; the eight pictures come in
+  Phase 1 (page 2 now just lists them) and keep their centred origin, as on the desktop (nothing in Breakout
+  depends on it; `_same_game(..., origins=False)`). Bricks: Grid 16, then a dragged row. Parents through L4's
+  drop-down. `test_lesson_4_breakout` follows it, plays to the last life and checks the three dialogs
+  ("Game Over!", "High Score: 40", "Game Over") and that the game stops.
+  **Found on the way:** (1) Test Game's iframe had no `allow-modals`, so the browser silently dropped every
+  game dialog -- Show message, the high-score table and End Game's message never appeared and the game just
+  froze (fixed in its own commit; this was live on the site); (2) the web room editor painted a 32 px brick in
+  every 16 px square of a stroke, so a row overlapped itself; it now skips a square whose corner an instance
+  already covers, as the desktop does (`test_a_finer_grid_paints_no_overlapping_instances`).
 - [ ] **L6** Wrap-up: parent plan, `PROJECT_STATUS.md`, CLAUDE.md note, wiki `Web-Editor` page
   mentions the web lessons. Publishing (Pages workflow, wiki push) only with the owner's go-ahead.
 

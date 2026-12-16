@@ -1,110 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <style>
         body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
         h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
         h2 { color: #34495e; font-size: 14px; }
-        h3 { color: #7f8c8d; font-size: 13px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
-        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
         ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Phase 1 : Créer la salle &mdash; Jouons !</h1>
+    <h1>Phase 1 : la salle &mdash; on joue !</h1>
 
-    <p>Il est temps de construire la salle et de tester votre jeu ! Nous allons placer des murs sur les bords,
-    une zone de mort en bas, une raquette et la balle.</p>
+    <p>Construisons la salle et testons le jeu ! Nous mettrons des murs sur les bords, une zone
+    invisible en bas, une raquette et la balle.</p>
 
-    <h2>Créer la salle</h2>
+    <h2>Préparer la salle</h2>
     <div class="step">
         <ol>
-            <li>Faites un clic droit sur <strong>Rooms</strong> et sélectionnez <strong>Créer une nouvelle salle</strong></li>
-            <li>Nommez-la <code>room_breakout</code></li>
-            <li>Définissez la taille à <strong>640&times;480</strong> pixels</li>
+            <li>Cliquez sur <code>room0</code> dans la liste de gauche, puis sur <span class="ui">Renommer</span> dans le volet <strong>Propriétés</strong> à droite, et appelez-la <code>room_breakout</code></li>
+            <li>Cliquez sur <code>room_breakout</code> dans la liste de gauche</li>
+            <li>Dans le volet <strong>Propriétés</strong> à droite, mettez <strong>Largeur</strong> à <code>640</code> et <strong>Hauteur</strong> à <code>480</code></li>
         </ol>
     </div>
 
-    <h2>Disposition de la salle</h2>
+    <h2>Plan de la salle</h2>
     <pre>
-S T T T T T T T T T T T T T T T T T T S
-S                                     S
-S                                     S
-S                                     S
-S                                     S
-S                                     S
-S                                     S
-S                (o)                  S
-S                                     S
-S            [==RAQUETTE==]           S
-D D D D D D D D D D D D D D D D D D D D
+C H H H H H H H H H H H H H H H H H H C
+C                                     C
+C                                     C
+C                                     C
+C                (o)                  C
+C                                     C
+C            [==RAQUETTE==]           C
+Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z
 
-S = Mur latéral (obj_wall_side)
-T = Mur du haut (obj_wall_top)
-D = Zone de mort (obj_death_zone, invisible)
-(o) = Balle</pre>
+C = mur de côté (obj_wall_side)
+H = mur du haut (obj_wall_top)
+Z = zone du bas (obj_death_zone, invisible)
+(o) = balle</pre>
 
     <h2>Placer les objets</h2>
-
-    <h3>1. Murs latéraux</h3>
     <div class="step">
-        <p>Placez <code>obj_wall_side</code> le long des bords <strong>gauche et droit</strong>,
-        de haut en bas. Empilez-les verticalement pour former des colonnes solides.</p>
-    </div>
-
-    <h3>2. Mur du haut</h3>
-    <div class="step">
-        <p>Placez <code>obj_wall_top</code> le long du bord <strong>supérieur</strong>,
-        entre les murs latéraux.</p>
-    </div>
-
-    <h3>3. Zone de mort</h3>
-    <div class="step">
-        <p>Placez <code>obj_death_zone</code> le long du bord <strong>inférieur</strong>.
-        Elle sera invisible pendant le jeu &mdash; elle attrape la balle quand elle tombe.</p>
+        Choisissez un objet dans la liste <strong>Objet</strong>, puis maintenez le bouton de la souris
+        enfoncé et glissez : une instance se place dans chaque case de la grille. Si la salle n’est pas
+        visible en entier, faites-la défiler sur le côté et glissez le long du reste.
+        <ol>
+            <li><code>obj_wall_side</code> : le long des bords <strong>gauche</strong> et
+                <strong>droit</strong>, du haut jusqu’au-dessus de la rangée du bas</li>
+            <li><code>obj_wall_top</code> : le long du bord du <strong>haut</strong>, entre les murs de côté</li>
+            <li><code>obj_death_zone</code> : le long du bord du <strong>bas</strong></li>
+            <li><code>obj_paddle</code> : cliquez près du bas, au milieu</li>
+            <li><code>obj_ball</code> : cliquez un peu au-dessus de la raquette, vers le milieu de la salle</li>
+        </ol>
+        Si quelque chose tombe au mauvais endroit, cliquez sur <span class="ui">Gomme</span> puis dessus, ou cliquez dessus avec le bouton droit.
     </div>
 
     <div class="highlight">
-        <strong>Important :</strong> Il n'y a PAS de mur en bas ! Le bas ouvert est l'endroit où
-        la balle peut s'échapper. La zone de mort invisible détecte quand cela se produit.
+        <strong>Important :</strong> il n’y a PAS de mur en bas ! C’est par là que la balle peut
+        s’échapper, et la zone invisible le remarque.
     </div>
 
-    <h3>4. Raquette</h3>
-    <div class="step">
-        <p>Placez <code>obj_paddle</code> près du bas de la salle, centré horizontalement.</p>
-    </div>
-
-    <h3>5. Balle</h3>
-    <div class="step">
-        <p>Placez <code>obj_ball</code> juste au-dessus de la raquette, près du centre de la salle.</p>
-    </div>
-
-    <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testez votre jeu !</h1>
+    <h2>Testez votre jeu !</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Appuyez sur F5 pour jouer !</strong></p>
+        Cliquez sur ▶ <span class="ui">Tester le jeu</span> !
         <ul>
-            <li>Utilisez les touches fléchées <strong>Gauche</strong> et <strong>Droite</strong> pour déplacer la raquette</li>
-            <li>La balle devrait rebondir sur les murs et la raquette</li>
-            <li>Quand la balle tombe sous la raquette, elle réapparaît au centre</li>
+            <li>Utilisez les flèches <strong>gauche</strong> et <strong>droite</strong> pour déplacer la
+                raquette (s’il ne se passe rien, cliquez une fois dans le jeu)</li>
+            <li>La balle doit rebondir sur les murs et sur la raquette</li>
+            <li>Quand la balle passe sous la raquette, elle revient près du haut</li>
+            <li>Cliquez sur ■ <span class="ui">Arrêter</span> quand vous avez fini</li>
         </ul>
-        <p>Si quelque chose ne fonctionne pas, retournez vérifier vos blocs Blockly.
-        Vos modifications sont enregistrées automatiquement, les blocs de la raquette et de la balle sont déjà actifs.</p>
+        Si quelque chose ne marche pas, revenez vérifier vos blocs.
     </div>
 
     <div class="highlight">
-        <strong>Bien joué !</strong> Vous avez déjà un jeu jouable avec une balle rebondissante.
-        Maintenant, rendons-le plus intéressant en ajoutant des briques à casser !
+        <strong>Bravo !</strong> Vous avez déjà un jeu jouable avec une balle qui rebondit.
+        Ajoutons maintenant des briques à casser !
     </div>
 
     <div class="info">
-        Cliquez sur « Suivant » pour ajouter votre première rangée de briques.
+        Cliquez sur <span class="ui">Suivant</span> pour ajouter une première rangée de briques.
     </div>
 </body>
 </html>

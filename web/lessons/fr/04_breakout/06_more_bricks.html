@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3 : d’autres rangées de briques</h1>
+
+    <p>Ajoutons trois rangées de briques colorées ! Grâce à l’objet parent, nous n’avons rien à changer
+    dans les blocs de la balle.</p>
+
+    <h2>Créer les nouveaux objets brique</h2>
+    <div class="step">
+        Les trois sprites sont déjà dans votre projet. Pour chaque nouvelle couleur :
+        <ol>
+            <li>Cliquez sur le <strong>+</strong> à côté de <strong>Objets</strong> et tapez le nom ci-dessous</li>
+            <li>Cliquez dessus dans la liste de gauche et choisissez son sprite dans la liste <strong>Sprite</strong></li>
+            <li>Choisissez <code>obj_brick_parent</code> dans la liste <span class="ui">Parent</span></li>
+            <li>Cochez <span class="ui">Solide</span></li>
+        </ol>
+        <table>
+            <tr><th>Objet</th><th>Sprite</th><th>Parent</th></tr>
+            <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        <strong>Aucun bloc à ajouter !</strong> Comme toutes les briques ont le même parent
+        (<code>obj_brick_parent</code>), la balle sait déjà rebondir dessus et les détruire. C’est toute
+        la force des objets parents !
+    </div>
+
+    <h2>Ajouter les rangées dans la salle</h2>
+    <div class="step">
+        Cliquez sur <code>room_breakout</code>, laissez <span class="ui">Grille</span> à <code>16</code> et
+        glissez une rangée de chaque couleur juste sous la précédente :
+    </div>
+    <pre>
+C H H H H H H H H H H H H H H H H H H C
+C                                     C
+C   [R][R][R][R][R][R][R][R][R][R]    C
+C   [O][O][O][O][O][O][O][O][O][O]    C
+C   [J][J][J][J][J][J][J][J][J][J]    C
+C   [V][V][V][V][V][V][V][V][V][V]    C
+C                                     C
+C                (o)                  C
+C            [==RAQUETTE==]           C
+Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z
+
+R = rouge   O = orange   J = jaune   V = vert</pre>
+    <div class="step">
+        <ul>
+            <li><strong>Première rangée :</strong> briques rouges (<code>obj_brick_red</code>, déjà en place)</li>
+            <li><strong>Deuxième rangée :</strong> briques orange (<code>obj_brick_orange</code>)</li>
+            <li><strong>Troisième rangée :</strong> briques jaunes (<code>obj_brick_yellow</code>)</li>
+            <li><strong>Quatrième rangée :</strong> briques vertes (<code>obj_brick_green</code>)</li>
+        </ul>
+    </div>
+
+    <h2>Testez votre jeu !</h2>
+    <div class="success">
+        Cliquez sur ▶ <span class="ui">Tester le jeu</span> !
+        <ul>
+            <li>Les briques des quatre couleurs doivent se casser quand la balle les touche</li>
+            <li>Chaque brique rapporte 10 points</li>
+            <li>Essayez de vider toutes les rangées !</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Défi :</strong> pour l’instant, toutes les briques valent 10 points. Dans un vrai
+        casse-briques, les rangées du haut valent plus parce qu’elles sont plus difficiles à atteindre.
+        Mais d’abord, ajoutons un contrôleur de jeu pour gérer les vies et afficher le score !
+    </div>
+
+    <div class="info">
+        Cliquez sur <span class="ui">Suivant</span> pour ajouter le contrôleur de jeu.
+    </div>
+</body>
+</html>

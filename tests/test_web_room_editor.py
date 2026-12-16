@@ -69,6 +69,26 @@ def test_a_quick_stroke_leaves_no_holes(site, tmp_path, browser_page):
     assert [x for _, x, _ in _instances(page)] == list(range(0, 320, 32))
 
 
+def test_a_finer_grid_paints_no_overlapping_instances(site, tmp_path, browser_page):
+    """As on the desktop, a square whose corner is already covered is skipped: 32 px walls dragged on a 16 px
+    grid land every 32 px (lesson 4 drags rows of 32 x 16 bricks on a 16 px grid)."""
+    page = browser_page
+    page.set_viewport_size({"width": 1200, "height": 1000})
+    good = tmp_path / "maze_1.zip"
+    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    _open(page, site, good)
+    page.once("dialog", lambda d: d.accept("room_new"))
+    page.click("#assets section[data-kind=rooms] h2 button")
+    _room(page, "room_new")
+    page.fill(".gridSize", "16")
+    page.press(".gridSize", "Tab")
+    page.select_option(".palette", "obj_wall")
+    _drag(page, (5, 5), (300, 5))
+    assert [x for _, x, _ in _instances(page)] == list(range(0, 300, 32))
+    _drag(page, (5, 40), (5, 100))                                  # down a column: every 32 px too
+    assert sorted({y for _, _, y in _instances(page)}) == [0, 32, 64, 96]
+
+
 def test_paint_move_erase_undo_resize_and_save(site, tmp_path, browser_page):
     page = browser_page
     page.set_viewport_size({"width": 1200, "height": 1000})

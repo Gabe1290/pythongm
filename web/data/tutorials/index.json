@@ -51,7 +51,8 @@
      "05_first_bricks.html",
      "06_more_bricks.html",
      "07_game_controller.html"
-    ]
+    ],
+    "web": true
    }
   ],
   "de": [
@@ -204,7 +205,8 @@
      "05_first_bricks.html",
      "06_more_bricks.html",
      "07_game_controller.html"
-    ]
+    ],
+    "web": true
    }
   ],
   "it": [

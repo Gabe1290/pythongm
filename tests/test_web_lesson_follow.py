@@ -73,15 +73,17 @@ def _new(page, section, name):
     page.wait_for_function(f"window.pygmWeb.project.assets().has('{section}', '{name}')")
 
 
-def _object(page, name, sprite="", solid=False, visible=True, events=()):
-    """Edit the object: its Sprite / Visible / Solid settings, then its blocks."""
+def _object(page, name, sprite="", solid=False, visible=True, events=(), parent=""):
+    """Edit the object: its Sprite / Parent / Visible / Solid settings, then its blocks."""
     _button(page, "objects", name, "Edit")
     page.wait_for_selector("#blocks iframe")
     frame = next(f for f in page.frames if "blockly_workspace" in f.url)
     frame.wait_for_function("window.pyBridge && document.querySelector('.blocklySvg')", timeout=20000)
     page.wait_for_function(f"window.pygmWeb.editor && window.pygmWeb.editor.name === '{name}'")
     if sprite:
-        page.select_option("#objectProps select", sprite)
+        page.select_option("#objectProps select[data-prop=sprite]", sprite)
+    if parent:
+        page.select_option("#objectProps select[data-prop=parent]", parent)
     boxes = page.locator("#objectProps input[type=checkbox]")
     for i, want in ((0, visible), (1, solid)):
         if boxes.nth(i).is_checked() != want:
@@ -179,8 +181,9 @@ def _flat_alarms(events):
     return {**events, **(nested or {})}
 
 
-def _same_game(saved, reference):
-    """The saved web project and the reference project make the same game."""
+def _same_game(saved, reference, origins=True):
+    """The saved web project and the reference project make the same game. origins=False for a lesson that,
+    like its desktop page, keeps the imported pictures' centred origin (nothing in that game depends on it)."""
     from core.project_manager import ProjectManager
     loaded = []
     for source in (saved, reference):
@@ -189,7 +192,7 @@ def _same_game(saved, reference):
         loaded.append(manager.current_project_data["assets"])
     got, want = loaded
     assert sorted(got["sprites"]) == sorted(want["sprites"])
-    for name, sprite in want["sprites"].items():
+    for name, sprite in want["sprites"].items() if origins else ():
         assert (got["sprites"][name]["origin_x"], got["sprites"][name]["origin_y"]) == \
             (sprite["origin_x"], sprite["origin_y"]), name
     assert sorted(got["objects"]) == sorted(want["objects"])
@@ -390,3 +393,101 @@ def test_lesson_3_pong(site, tmp_path, browser_page):
     from tools.tutorial_reference_projects import build_t03
     saved = _unzip(_saved(page, tmp_path), tmp_path / "saved")
     _same_game(saved, Path(build_t03(tmp_path / "reference")).parent)
+
+
+# ------------------------------------------------------------------ lesson 4: Breakout
+
+def test_lesson_4_breakout(site, tmp_path, browser_page):
+    page = browser_page
+    _start(page, site, "Breakout", 3)
+    # Phase 1: objects, paddle and ball (the pictures keep their centred origin, as on the desktop)
+    for name in ("obj_wall_side", "obj_wall_top", "obj_paddle", "obj_ball", "obj_death_zone"):
+        _new(page, "objects", name)
+    _object(page, "obj_wall_side", sprite="spr_wall", solid=True)
+    _object(page, "obj_wall_top", sprite="spr_wall", solid=True)
+    _object(page, "obj_death_zone", sprite="spr_death_zone", visible=False)
+    _object(page, "obj_paddle", sprite="spr_paddle", solid=True, events=[
+        ev("event_keyboard_held", act("move_set_hspeed", {"SPEED": -8}), KEY="left"),
+        ev("event_keyboard_held", act("move_set_hspeed", {"SPEED": 8}), KEY="right"),
+        ev("event_keyboard_nokey", act("move_stop")),
+        ev("event_collision", act("move_stop"), OBJECT="obj_wall_side"),
+    ])
+    _room_setup(page, "room0", "room_breakout", 640, 480)
+    _place(page, "obj_wall_side")
+    _room_drag(page, (16, 16), (16, 432))
+    _room_drag(page, (624, 16), (624, 432))
+    _place(page, "obj_wall_top")
+    _room_drag(page, (48, 16), (304, 16))
+    _room_drag(page, (336, 16), (592, 16))
+    _place(page, "obj_death_zone")
+    _room_drag(page, (16, 464), (304, 464))
+    _room_drag(page, (336, 464), (624, 464))
+    _place(page, "obj_paddle")
+    _room_drag(page, (320, 424))
+    _place(page, "obj_ball")
+    _room_drag(page, (320, 308))
+    page.click("#closeEditor")
+    # Phase 2: the parent and the red brick
+    _new(page, "objects", "obj_brick_parent")
+    _object(page, "obj_brick_parent", solid=True)
+    colours = ("red", "orange", "yellow", "green")
+    for colour in colours:                                       # phase 3 adds the other three the same way
+        _new(page, "objects", f"obj_brick_{colour}")
+        _object(page, f"obj_brick_{colour}", sprite=f"spr_brick_{colour}", solid=True, parent="obj_brick_parent")
+    # obj_ball's blocks, all phases (phase 4: Add to lives -1 above Jump to)
+    _object(page, "obj_ball", sprite="spr_ball", events=[
+        ev("event_create", act("move_set_hspeed", {"SPEED": 3}), act("move_set_vspeed", {"SPEED": -3})),
+        ev("event_collision", act("reverse_horizontal"), OBJECT="obj_wall_side"),
+        ev("event_collision", act("reverse_vertical"), OBJECT="obj_wall_top"),
+        ev("event_collision", act("reverse_vertical"), OBJECT="obj_paddle"),
+        ev("event_collision", act("lives_add", {"VALUE": -1}), act("move_jump_to", {"X": 320, "Y": 100}),
+           OBJECT="obj_death_zone"),
+        ev("event_collision", act("reverse_vertical"), act("instance_destroy_other"), act("score_add", {"VALUE": 10}),
+           OBJECT="obj_brick_parent"),
+    ])
+    _room(page, "room_breakout")
+    page.fill(".gridSize", "16")                                 # bricks are 16 px high
+    page.press(".gridSize", "Tab")
+    for row, colour in enumerate(colours):
+        y = 72 + 16 * row
+        _place(page, f"obj_brick_{colour}")
+        _room_drag(page, (72, y), (296, y))
+        _room_drag(page, (328, y), (552, y))
+    page.click("#closeEditor")
+    # Phase 4: the game controller
+    _new(page, "objects", "obj_game_controller")
+    _object(page, "obj_game_controller", events=[
+        ev("event_create", act("lives_set", {"VALUE": 3}), act("score_set", {"VALUE": 0})),
+        ev("event_draw", act("draw_score", {"X": 10, "Y": 10}), act("draw_lives", {"X": 200, "Y": 10})),
+        ev("event_other",
+           act("output_message", {"MESSAGE": {"type": "text", "fields": {"TEXT": "Game Over!"}}}),
+           act("custom_show_highscore"), act("custom_game_end"), EVENT_NAME="no_more_lives"),
+    ])
+    _room(page, "room_breakout")
+    _place(page, "obj_game_controller")
+    _room_drag(page, (600, 240))
+    counts = page.evaluate("window.pygmWeb.project.assets().get('rooms', 'room_breakout').instances"
+                           ".reduce((c, i) => (c[i.object_name] = (c[i.object_name] || 0) + 1, c), {})")
+    assert counts == {"obj_wall_side": 28, "obj_wall_top": 18, "obj_death_zone": 20, "obj_paddle": 1, "obj_ball": 1,
+                      "obj_brick_red": 16, "obj_brick_orange": 16, "obj_brick_yellow": 16, "obj_brick_green": 16,
+                      "obj_game_controller": 1}, counts
+    page.click("#closeEditor")
+
+    # Play: score and lives, then the last life: the message, the high score and Game Over, and the game stops
+    dialogs = []
+    page.on("dialog", lambda d: (dialogs.append(d.message), d.accept()))
+    page.click("#play")
+    page.wait_for_selector("#game iframe")
+    game = page.locator("#game iframe").element_handle().content_frame()
+    game.wait_for_function("window.game && game.currentRoom && game.lives === 3", timeout=20000)
+    game.evaluate("""() => { game.lives = 1; game.score = 40;
+        const ball = game.currentRoom.instances.find((i) => i.objectName === 'obj_ball' || i.name === 'obj_ball');
+        ball.x = 100; ball.y = 452; }""")
+    game.wait_for_function("game.running === false", timeout=10000)
+    assert dialogs == ["Game Over!", "High Score: 40", "Game Over"], dialogs
+    assert page.locator("#console li[data-level=error]").all_inner_texts() == []
+    page.click("#stop")
+
+    from tools.tutorial_reference_projects import build_t04
+    saved = _unzip(_saved(page, tmp_path), tmp_path / "saved")
+    _same_game(saved, Path(build_t04(tmp_path / "reference")).parent, origins=False)

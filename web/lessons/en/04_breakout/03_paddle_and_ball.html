@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1: Objects, Paddle and Ball</h1>
+
+    <p>Let's create the game objects and program them so we can test the game quickly!</p>
+
+    <h2>Create the Objects</h2>
+    <p>We need two different wall types so the ball knows which way to bounce.</p>
+    <div class="step">
+        Click the <strong>+</strong> beside <strong>Objects</strong> five times to make these objects.
+        Then click each one in the list on the left and set it up above its blocks:
+        <ol>
+            <li><code>obj_wall_side</code> &mdash; Sprite <code>spr_wall</code>, tick <span class="ui">Solid</span></li>
+            <li><code>obj_wall_top</code> &mdash; Sprite <code>spr_wall</code>, tick <span class="ui">Solid</span></li>
+            <li><code>obj_paddle</code> &mdash; Sprite <code>spr_paddle</code>, tick <span class="ui">Solid</span></li>
+            <li><code>obj_ball</code> &mdash; Sprite <code>spr_ball</code>, leave <span class="ui">Solid</span> <strong>unticked</strong></li>
+            <li><code>obj_death_zone</code> &mdash; Sprite <code>spr_death_zone</code>, untick <span class="ui">Visible</span></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Why two wall types?</strong> When the ball hits a side wall, it reverses its
+        horizontal direction. When it hits the top wall, it reverses its vertical direction.
+        Two objects let us program the two bounces differently!
+    </div>
+
+    <h2>Program the Paddle</h2>
+    <div class="step">
+        Click <code>obj_paddle</code> in the list on the left and add these blocks:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Keyboard: Left Arrow (held)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Set horizontal speed to <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Keyboard: Right Arrow (held)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Set horizontal speed to <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Keyboard: No key</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Stop movement</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Stop movement</span>
+        </div>
+        <ul>
+            <li>The event blocks are in <span class="cat">Events</span>; choose the key or the object in the block</li>
+            <li><strong>Set horizontal speed</strong> and <strong>Stop movement</strong> are in
+                <span class="cat">Motion</span> (negative = left)</li>
+        </ul>
+        <div class="highlight">You should have <strong>4 event blocks</strong>.</div>
+    </div>
+
+    <h2>Program the Ball</h2>
+    <div class="step">
+        Click <code>obj_ball</code> and add these blocks:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">When created</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Set horizontal speed to <span class="num">3</span></span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Set vertical speed to <span class="num">-3</span></span>
+        </div>
+        Setting both speeds makes the ball move diagonally upward (negative vertical speed = up).
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="reverse_horizontal">Reverse horizontal movement</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_wall_top</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Reverse vertical movement</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_paddle</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Reverse vertical movement</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_death_zone</span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Jump to x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <ul>
+            <li><strong>Reverse horizontal movement</strong>, <strong>Reverse vertical movement</strong> and
+                <strong>Jump to</strong> are in <span class="cat">Motion</span></li>
+            <li>When the ball falls into the death zone, it comes back above the paddle. We'll add lives later!</li>
+        </ul>
+        <div class="highlight">You should have <strong>5 event blocks</strong>.</div>
+    </div>
+
+    <div class="info">
+        Click <span class="ui">Next</span> to make the room and play your game!
+    </div>
+</body>
+</html>

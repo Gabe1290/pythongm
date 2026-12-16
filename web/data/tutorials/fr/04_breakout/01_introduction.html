@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -9,13 +9,13 @@
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
-        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
         .phase strong { color: #2e7d32; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
     </style>
 </head>
 <body>
-    <h1>Breakout : Jeu de casse-briques</h1>
+    <h1>Breakout : jeu de casse-briques</h1>
 
     <div class="game-preview">
         <img src="thumbnails/04_breakout.png" width="280" height="210" style="border-radius: 5px;">
@@ -25,48 +25,46 @@
     </div>
 
     <h2>Ce que nous allons créer</h2>
-    <p>Dans ce tutoriel, vous allez construire un jeu de Breakout classique étape par étape en utilisant
-    les <strong>blocs visuels Blockly</strong>. Au lieu de tout construire avant de tester,
-    nous adopterons une approche progressive &mdash; vous aurez un jeu jouable à chaque phase !</p>
+    <p>Dans cette leçon, vous allez construire un casse-briques classique étape par étape, avec des
+    blocs. Vous aurez quelque chose de jouable à chaque phase !</p>
 
-    <h2>Comment fonctionne ce tutoriel</h2>
+    <h2>Comment fonctionne cette leçon</h2>
 
     <div class="phase">
-        <strong>Phase 1 &mdash; Une balle rebondissante</strong><br>
+        <strong>Phase 1 &mdash; Une balle qui rebondit</strong><br>
         Créez une raquette, une balle et des murs. La balle rebondit partout et vous pouvez jouer tout de suite !
     </div>
 
     <div class="phase">
-        <strong>Phase 2 &mdash; Première rangée de briques</strong><br>
+        <strong>Phase 2 &mdash; Une première rangée de briques</strong><br>
         Ajoutez une rangée de briques à casser. Découvrez les objets parents et le score.
     </div>
 
     <div class="phase">
-        <strong>Phase 3 &mdash; Plus de rangées de briques</strong><br>
-        Ajoutez des rangées colorées de briques, chacune valant un nombre de points différent.
+        <strong>Phase 3 &mdash; D’autres rangées de briques</strong><br>
+        Ajoutez des rangées de briques colorées sans écrire de nouveaux blocs.
     </div>
 
     <div class="phase">
-        <strong>Phase 4 &mdash; Contrôleur de jeu</strong><br>
-        Ajoutez un système de vies et affichez le score à l'écran.
+        <strong>Phase 4 &mdash; Le contrôleur de jeu</strong><br>
+        Ajoutez des vies, affichez le score à l’écran et terminez la partie avec le meilleur score.
     </div>
 
     <h2>Ce que vous apprendrez</h2>
     <ul>
-        <li>Utiliser les <strong>blocs visuels Blockly</strong> pour programmer le comportement du jeu</li>
-        <li>Les contrôles clavier pour le déplacement de la raquette</li>
-        <li>Le rebond de la balle avec les blocs d'inversion de mouvement</li>
-        <li>La destruction d'objets lors d'une collision</li>
-        <li>L'utilisation des <strong>objets parents</strong> pour des briques similaires</li>
-        <li>Le suivi du score et des vies</li>
+        <li>Les commandes clavier d’une raquette</li>
+        <li>Les rebonds en inversant le mouvement de la balle</li>
+        <li>Détruire des objets lors d’une collision</li>
+        <li>Utiliser un <strong>objet parent</strong> pour des briques semblables</li>
+        <li>Le score, les vies et la fin de la partie</li>
     </ul>
 
     <div class="highlight">
-        <strong>Temps nécessaire :</strong> Environ 25&ndash;30 minutes
+        <strong>Temps nécessaire :</strong> environ 25&ndash;30 minutes
     </div>
 
     <div class="info">
-        <strong>Prêt ?</strong> Cliquez sur « Suivant » pour commencer à créer vos premiers sprites !
+        <strong>Prêt ?</strong> Cliquez sur <span class="ui">Suivant</span> pour commencer !
     </div>
 </body>
 </html>

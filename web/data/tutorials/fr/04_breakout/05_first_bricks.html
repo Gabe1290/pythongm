@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,142 +10,105 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
-
-        /* Blockly block styles */
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-move { background-color: #5C81A6; }
-        .block-score { background-color: #5CA65C; }
-        .block-instance { background-color: #A65C81; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Phase 2 : Première rangée de briques</h1>
+    <h1>Phase 2 : une première rangée de briques</h1>
 
-    <p>Maintenant, ajoutons des briques que la balle pourra casser ! Nous allons utiliser une astuce appelée
-    <strong>objet parent</strong> pour que plus tard, quand nous ajouterons d'autres couleurs de briques,
-    nous n'ayons pas à réécrire le code de collision.</p>
+    <p>Ajoutons des briques à casser ! Nous allons utiliser une astuce appelée <strong>objet
+    parent</strong> : plus tard, quand nous ajouterons d’autres couleurs de briques, nous n’aurons pas
+    à changer les blocs de la balle.</p>
 
-    <!-- ============= SPRITE ============= -->
-    <h2>Créer le sprite de brique</h2>
+    <h2>Créer l’objet brique parent</h2>
+    <p>Un objet parent est un modèle. Tout objet qui l’a pour parent compte comme lui dans une
+    collision. Ainsi, nous n’écrivons les blocs « la balle touche une brique » qu’<strong>une seule
+    fois</strong>.</p>
     <div class="step">
         <ol>
-            <li>Créez un nouveau sprite nommé <code>spr_brick_red</code></li>
-        </ol>
-
-        <h3>Option A &mdash; Dessinez-le vous-même</h3>
-        <div class="option-box">
-            <ol>
-                <li>Ouvrez l'éditeur de sprites et dessinez un rectangle plein <strong>rouge</strong></li>
-                <li>Taille : <strong>32&times;16 pixels</strong></li>
-            </ol>
-        </div>
-
-        <h3>Option B &mdash; Charger le sprite d'exemple</h3>
-        <div class="option-box">
-            <ol>
-                <li>Clic droit sur <code>spr_brick_red</code> &rarr; <strong>Importer une image...</strong></li>
-                <li>Sélectionnez <code>Tutorials/04_breakout/assets/spr_brick_red.png</code></li>
-            </ol>
-        </div>
-    </div>
-
-    <!-- ============= PARENT OBJECT ============= -->
-    <h2>Créer l'objet parent de brique</h2>
-    <p>Un objet parent est un modèle. Tout objet qui l'utilise comme parent héritera automatiquement
-    de son comportement de collision. Ainsi, nous n'écrivons le code « la balle touche une brique » qu'<strong>une seule fois</strong>.</p>
-
-    <div class="step">
-        <ol>
-            <li>Créez un nouvel objet nommé <code>obj_brick_parent</code></li>
-            <li><strong>Pas de sprite nécessaire</strong> &mdash; c'est juste un modèle, il n'apparaîtra pas dans le jeu</li>
-            <li>Cochez <strong>Solide</strong></li>
+            <li>Cliquez sur le <strong>+</strong> à côté de <strong>Objets</strong> et nommez-le <code>obj_brick_parent</code></li>
+            <li><strong>Pas besoin de sprite</strong> &mdash; ce n’est qu’un modèle, il n’apparaît pas dans le jeu</li>
+            <li>Cliquez dessus dans la liste de gauche et cochez <span class="ui">Solide</span></li>
         </ol>
     </div>
 
-    <!-- ============= RED BRICK ============= -->
-    <h2>Créer l'objet brique rouge</h2>
+    <h2>Créer l’objet brique rouge</h2>
     <div class="step">
         <ol>
-            <li>Créez un nouvel objet nommé <code>obj_brick_red</code></li>
-            <li>Définissez le sprite à <code>spr_brick_red</code></li>
-            <li>Définissez le <strong>Parent</strong> à <code>obj_brick_parent</code></li>
-            <li>Cochez <strong>Solide</strong></li>
+            <li>Cliquez sur le <strong>+</strong> à côté de <strong>Objets</strong> et nommez-le <code>obj_brick_red</code></li>
+            <li>Cliquez dessus dans la liste de gauche et choisissez <code>spr_brick_red</code> dans la liste <strong>Sprite</strong></li>
+            <li>Choisissez <code>obj_brick_parent</code> dans la liste <span class="ui">Parent</span></li>
+            <li>Cochez <span class="ui">Solide</span></li>
         </ol>
+        (<code>spr_brick_red</code> est déjà dans votre projet : vous l’avez ajouté à la phase 1.)
     </div>
 
     <div class="info">
-        <strong>Que fait le choix d'un parent ?</strong> Quand la balle vérifie une collision avec
-        <code>obj_brick_parent</code>, elle détectera aussi les collisions avec <code>obj_brick_red</code>
-        et tout autre enfant que nous ajouterons plus tard. Un seul événement de collision couvre toutes les couleurs de briques !
+        <strong>À quoi sert un parent ?</strong> Quand la balle cherche une collision avec
+        <code>obj_brick_parent</code>, elle trouve aussi <code>obj_brick_red</code>, et toutes les autres
+        briques auxquelles nous donnerons le même parent. Un seul événement de collision pour toutes les
+        couleurs !
     </div>
 
-    <!-- ============= BALL COLLISION ============= -->
     <h2>Ajouter la collision avec les briques à la balle</h2>
-    <p>Nous devons indiquer à la balle ce qu'elle doit faire quand elle touche une brique.</p>
-
     <div class="step">
-        <ol>
-            <li>Double-cliquez sur <code>obj_ball</code> pour ouvrir l'éditeur d'objets</li>
-            <li>Cliquez sur l'onglet <strong>Blockly</strong> &mdash; vous devriez voir vos 5 blocs existants</li>
-            <li>Ajoutez ce nouveau bloc d'événement :</li>
-        </ol>
-
+        Cliquez sur <code>obj_ball</code> &mdash; vous devez voir vos 5 blocs d’événement &mdash; et ajoutez celui-ci :
         <div class="blockly-group">
-            <span class="block block-event">Quand collision avec obj_brick_parent</span><br>
-            <span class="block block-move block-indent">Inverser mouvement vertical</span><br>
-            <span class="block block-instance block-indent">Détruire autre instance</span><br>
-            <span class="block block-score block-indent">Ajouter au score <span class="block-num">10</span></span>
+            <span class="block b-events" data-block="event_collision">Quand collision avec obj_brick_parent</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Inverser mouvement vertical</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Détruire autre instance</span><br>
+            <span class="block b-variables indent" data-block="score_add">Ajouter au score <span class="num">10</span></span>
         </div>
-
-        <p>Emboîtez trois blocs à l'intérieur :</p>
         <ul>
-            <li><strong>Inverser mouvement vertical</strong> (depuis <em>Mouvement</em>) &mdash; la balle rebondit</li>
-            <li><strong>Détruire autre instance</strong> (depuis <em>Instance</em>) &mdash; détruit la brique, pas la balle !</li>
-            <li><strong>Ajouter au score 10</strong> (depuis <em>Score/Vies/Santé</em>) &mdash; gagnez des points</li>
+            <li><strong>Inverser mouvement vertical</strong> (dans <span class="cat">Mouvement</span>) &mdash; la balle rebondit</li>
+            <li><strong>Détruire autre instance</strong> (dans <span class="cat">Détection</span>) &mdash;
+                détruit la brique, pas la balle !</li>
+            <li><strong>Ajouter au score</strong> (dans <span class="cat">Variables</span>) &mdash; gagne 10 points</li>
         </ul>
-    </div>
-
-    <div class="step">
-        <p>Vous devriez maintenant avoir <strong>6 blocs d'événements</strong> pour la balle.</p>
+        <div class="highlight">Vous devez maintenant avoir <strong>6 blocs d’événement</strong> pour la balle.</div>
     </div>
 
     <div class="highlight">
-        <strong>Point clé :</strong> La collision est avec <code>obj_brick_parent</code>, et non
-        <code>obj_brick_red</code>. Cela signifie qu'elle fonctionnera automatiquement avec chaque couleur de brique
-        que nous ajouterons plus tard !
+        <strong>Point clé :</strong> la collision est avec <code>obj_brick_parent</code>, pas avec
+        <code>obj_brick_red</code>. Elle marchera donc avec toutes les couleurs ajoutées plus tard !
     </div>
 
-    <!-- ============= UPDATE ROOM ============= -->
-    <h2>Ajouter des briques à la salle</h2>
+    <h2>Ajouter des briques dans la salle</h2>
     <div class="step">
         <ol>
-            <li>Ouvrez <code>room_breakout</code></li>
-            <li>Placez une rangée de <code>obj_brick_red</code> près du haut, entre les murs latéraux</li>
-            <li>Activez <strong>Aligner sur la grille</strong> (32&times;16) pour un alignement facile</li>
-            <li>Remplissez une rangée complète de briques rouges</li>
+            <li>Cliquez sur <code>room_breakout</code> dans la liste de gauche</li>
+            <li>Les briques font 16 pixels de haut : mettez <span class="ui">Grille</span>, au-dessus de la salle, à <code>16</code></li>
+            <li>Choisissez <code>obj_brick_red</code> dans la liste <strong>Objet</strong> et glissez une
+                rangée deux cases sous le mur du haut, en laissant à chaque bout un espace de la largeur d’un
+                mur. Une brique se place tous les 32 pixels : là où il y a déjà une brique, rien n’est ajouté</li>
         </ol>
     </div>
 
-    <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testez votre jeu !</h1>
+    <h2>Testez votre jeu !</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Appuyez sur F5 pour jouer !</strong></p>
+        Cliquez sur ▶ <span class="ui">Tester le jeu</span> !
         <ul>
-            <li>La balle devrait rebondir sur les briques et les détruire</li>
-            <li>Chaque brique ajoute 10 points au score</li>
+            <li>La balle doit rebondir sur les briques et les détruire</li>
+            <li>Chaque brique ajoute 10 points au score (vous le verrez à la phase 4)</li>
             <li>Essayez de casser toutes les briques !</li>
         </ul>
     </div>
 
     <div class="info">
-        Cliquez sur « Suivant » pour ajouter davantage de rangées de briques colorées.
+        Cliquez sur <span class="ui">Suivant</span> pour ajouter d’autres rangées de briques colorées.
     </div>
 </body>
 </html>

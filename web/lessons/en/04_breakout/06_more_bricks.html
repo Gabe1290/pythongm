@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3: More Brick Rows</h1>
+
+    <p>Let's add three more rows of colourful bricks! Thanks to the parent object,
+    we don't need to change the ball's blocks at all.</p>
+
+    <h2>Create the New Brick Objects</h2>
+    <div class="step">
+        The three sprites are already in your project. For each new brick colour:
+        <ol>
+            <li>Click the <strong>+</strong> beside <strong>Objects</strong> and type the name below</li>
+            <li>Click it in the list on the left and choose its sprite in the <strong>Sprite</strong> list</li>
+            <li>Choose <code>obj_brick_parent</code> in the <span class="ui">Parent</span> list</li>
+            <li>Tick <span class="ui">Solid</span></li>
+        </ol>
+        <table>
+            <tr><th>Object</th><th>Sprite</th><th>Parent</th></tr>
+            <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        <strong>No programming needed!</strong> Because all the bricks share the same parent
+        (<code>obj_brick_parent</code>), the ball already knows how to bounce off them
+        and destroy them. That's the power of parent objects!
+    </div>
+
+    <h2>Add Brick Rows to the Room</h2>
+    <div class="step">
+        Click <code>room_breakout</code>, keep <span class="ui">Grid</span> at <code>16</code>, and drag one row
+        of each colour just below the one before:
+    </div>
+    <pre>
+S T T T T T T T T T T T T T T T T T T S
+S                                     S
+S   [R][R][R][R][R][R][R][R][R][R]    S
+S   [O][O][O][O][O][O][O][O][O][O]    S
+S   [Y][Y][Y][Y][Y][Y][Y][Y][Y][Y]    S
+S   [G][G][G][G][G][G][G][G][G][G]    S
+S                                     S
+S                (o)                  S
+S            [==PADDLE==]             S
+D D D D D D D D D D D D D D D D D D D D
+
+R = Red   O = Orange   Y = Yellow   G = Green</pre>
+    <div class="step">
+        <ul>
+            <li><strong>First row:</strong> red bricks (<code>obj_brick_red</code>, already there)</li>
+            <li><strong>Second row:</strong> orange bricks (<code>obj_brick_orange</code>)</li>
+            <li><strong>Third row:</strong> yellow bricks (<code>obj_brick_yellow</code>)</li>
+            <li><strong>Fourth row:</strong> green bricks (<code>obj_brick_green</code>)</li>
+        </ul>
+    </div>
+
+    <h2>Test Your Game!</h2>
+    <div class="success">
+        Click ▶ <span class="ui">Test Game</span>!
+        <ul>
+            <li>All four colours of bricks should break when the ball hits them</li>
+            <li>Each brick gives 10 points</li>
+            <li>Try to clear all the rows!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Challenge:</strong> right now all the bricks give 10 points. In a classic Breakout game,
+        the top rows are worth more because they're harder to reach. But first, let's add a game
+        controller to manage lives and show the score!
+    </div>
+
+    <div class="info">
+        Click <span class="ui">Next</span> to add the game controller.
+    </div>
+</body>
+</html>

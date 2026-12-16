@@ -33,6 +33,20 @@
                 "03_goals_and_scoring.html",
                 "04_score_display.html"
             ]
+        },
+        {
+            "title": "Breakout : Casse-Briques",
+            "folder": "04_breakout",
+            "description": "Construisez un jeu d'arcade classique de casse-briques",
+            "pages": [
+                "01_introduction.html",
+                "02_sprites_basic.html",
+                "03_paddle_and_ball.html",
+                "04_first_room.html",
+                "05_first_bricks.html",
+                "06_more_bricks.html",
+                "07_game_controller.html"
+            ]
         }
     ]
 }

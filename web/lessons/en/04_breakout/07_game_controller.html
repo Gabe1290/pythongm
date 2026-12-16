@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 4: Game Controller</h1>
+
+    <p>The final step! We'll add an invisible game controller that manages lives, shows the score on
+    screen, and ends the game.</p>
+
+    <h2>Create the Game Controller Object</h2>
+    <div class="step">
+        <ol>
+            <li>Click the <strong>+</strong> beside <strong>Objects</strong> and name it <code>obj_game_controller</code></li>
+            <li><strong>No sprite needed</strong>, and leave <span class="ui">Solid</span> unticked</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>What is a game controller?</strong> An invisible object that looks after things like the
+        score and the lives. With no sprite, it doesn't appear in the game &mdash; it just works in the
+        background.
+    </div>
+
+    <h2>Start Lives and Score</h2>
+    <div class="step">
+        Click <code>obj_game_controller</code> in the list on the left and add:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">When created</span><br>
+            <span class="block b-variables indent" data-block="lives_set">Set lives to <span class="num">3</span></span><br>
+            <span class="block b-variables indent" data-block="score_set">Set score to <span class="num">0</span></span>
+        </div>
+        The player starts with 3 lives and a score of zero. <strong>Set lives</strong> and
+        <strong>Set score</strong> are in <span class="cat">Variables</span>.
+    </div>
+
+    <h2>Show Score and Lives</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">When drawing</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Draw score at x: <span class="num">10</span> y: <span class="num">10</span></span><br>
+            <span class="block b-variables indent" data-block="draw_lives">Draw lives at x: <span class="num">200</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>When drawing</strong> runs every frame and paints the score and the lives on screen.
+    </div>
+
+    <h2>The Ball Loses a Life</h2>
+    <div class="step">
+        Click <code>obj_ball</code>, find the <strong>When colliding with obj_death_zone</strong> block and
+        put a new block <strong>above</strong> the <strong>Jump to</strong> block:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">When colliding with obj_death_zone</span><br>
+            <span class="block b-variables indent" data-block="lives_add">Add to lives <span class="num">-1</span></span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Jump to x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <strong>Add to lives</strong> (in <span class="cat">Variables</span>) with <code>-1</code> takes one
+        life away each time the ball falls past the paddle.
+    </div>
+
+    <h2>Place the Game Controller in the Room</h2>
+    <div class="step">
+        Click <code>room_breakout</code>, choose <code>obj_game_controller</code> in the
+        <strong>Object</strong> list and click anywhere (it has no sprite, so where doesn't matter).
+    </div>
+
+    <div class="highlight">
+        <strong>Don't forget!</strong> The game controller must be in the room for the lives and the score
+        to work.
+    </div>
+
+    <h2>Game Over and High Score</h2>
+    <p>Right now, when the player runs out of lives the ball just keeps coming back. Let's show a
+    <strong>Game Over</strong> message and the high score, then end the game.</p>
+    <div class="info">
+        <strong>The No More Lives event</strong> runs by itself the moment the lives reach zero. You don't
+        have to check for it &mdash; just add the event.
+    </div>
+    <div class="step">
+        Click <code>obj_game_controller</code> again. Take the <strong>Other event</strong> block from
+        <span class="cat">Events</span>, choose <strong>No More Lives</strong> in it, and snap these three
+        blocks inside, in this order:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Other event: No More Lives</span><br>
+            <span class="block b-looks indent" data-block="output_message">Show message Game Over!</span><br>
+            <span class="block b-variables indent" data-block="custom_show_highscore">Show High-Score Table</span><br>
+            <span class="block b-control indent" data-block="custom_game_end">End Game</span>
+        </div>
+        <ul>
+            <li><strong>Show message</strong> (in <span class="cat">Looks</span>) &mdash; type <code>Game Over!</code></li>
+            <li><strong>Show High-Score Table</strong> (in <span class="cat">Variables</span>) &mdash; shows the
+                high score</li>
+            <li><strong>End Game</strong> (in <span class="cat">Control</span>) &mdash; stops the game</li>
+        </ul>
+        <div class="highlight">You should now have <strong>3 event blocks</strong> on the game controller
+            (When created, When drawing, No More Lives).</div>
+    </div>
+
+    <div class="highlight">
+        <strong>Order matters!</strong> Put <em>Show High-Score Table</em> <strong>before</strong>
+        <em>End Game</em>: once the game has ended, nothing else runs.
+    </div>
+
+    <h2>Congratulations! Test Your Final Game!</h2>
+    <div class="success">
+        Click ▶ <span class="ui">Test Game</span>!
+        <ul>
+            <li>Use the <strong>Left</strong> and <strong>Right</strong> arrow keys to move the paddle</li>
+            <li>Break all the bricks!</li>
+            <li>Don't let the ball fall past the paddle &mdash; you only have 3 lives!</li>
+            <li>Your score and lives are in the top-left corner</li>
+            <li>After the last life, three boxes appear one after the other: your message, the high score and
+                "Game Over". Click <strong>OK</strong> in each</li>
+        </ul>
+        Keep your game: click <span class="ui">Save Project</span>.
+    </div>
+
+    <div class="challenge">
+        <strong>Challenge Ideas:</strong>
+        <ul>
+            <li>Give each colour its own points (red = 40, orange = 30, yellow = 20, green = 10)</li>
+            <li>Make the ball speed up as bricks are destroyed</li>
+            <li>Add a second level with a different brick layout</li>
+            <li>Play a sound when the game ends (add it to the <em>No More Lives</em> event)</li>
+        </ul>
+    </div>
+</body>
+</html>

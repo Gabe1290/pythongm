@@ -159,6 +159,9 @@ export async function openRoomEditor(project, assets, name, container, { onChang
     const cell = g ? `${snap(px, g)},${snap(py, g)}` : 'free';
     if (gesture.cells.has(cell) || (!g && gesture.cells.size)) return;
     gesture.cells.add(cell);
+    // As on the desktop: a square whose corner an instance already covers stays as it is, so a row of 32 px
+    // bricks dragged on a 16 px grid gets one brick every 32 px, not overlapping ones.
+    if (g && instancesAt(room, snap(px, g), snap(py, g), infoOf).length) return;
     const look = infoOf(object);
     const inst = newInstance(object, snap(px, g) + look.ox, snap(py, g) + look.oy);
     if (room.instances?.some((i) => objectOf(i) === object && i.x === inst.x && i.y === inst.y)) return;   // no invisible duplicates
