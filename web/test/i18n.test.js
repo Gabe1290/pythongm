@@ -12,15 +12,16 @@ const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1])
 
 // The same word in English and in the language (a proper name, a loanword, a code).
 const SAME = {
-  all: new Set(['title', 'roomInfo', 'summary', 'editingSprite', 'propSprite']),
+  all: new Set(['title', 'roomInfo', 'summary', 'editingSprite', 'propSprite', 'paneSprite']),
   fr: new Set(['kind_sprites', 'count_sprites', 'count_scripts', 'editingSprite', 'propSprite', 'propVisible', 'pageOf',
-    'branch_actions', 'target_object', 'roomObject', 'collisionWith']),
+    'branch_actions', 'target_object', 'roomObject', 'collisionWith', 'menu']),
   // the desktop's own German words
-  de: new Set(['kind_sprites', 'kind_sounds', 'propPersistent', 'group_alarm', 'alarmN']),
-  es: new Set(['kind_sprites', 'count_sprites', 'propVisible']),
-  it: new Set(['group_mouse']),
-  pt: new Set(['kind_sprites', 'count_sprites', 'group_mouse']),
-  pl: new Set(['stop', 'group_alarm', 'alarmN']),
+  de: new Set(['kind_sprites', 'kind_sounds', 'propPersistent', 'group_alarm', 'alarmN', 'lessons', 'assetTree', 'paneName',
+    'paneFrames', 'panePersistent']),
+  es: new Set(['kind_sprites', 'count_sprites', 'propVisible', 'paneVisible', 'paneNo']),
+  it: new Set(['group_mouse', 'menu', 'paneFile', 'paneNo']),
+  pt: new Set(['kind_sprites', 'count_sprites', 'group_mouse', 'menu']),
+  pl: new Set(['stop', 'group_alarm', 'alarmN', 'menu']),
   sl: new Set(['group_alarm', 'alarmN']),
 };
 
