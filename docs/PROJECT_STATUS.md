@@ -439,8 +439,8 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
   (rewritten for the new layout by WEB_DESKTOP_LOOK U7); **next: L3** (Pong).
 - `WEB_DESKTOP_LOOK_PLAN.md` — the web editor laid out like the desktop IDE. **U0–U8 done 2026-12-16**
   (toolbar with the desktop's names, asset tree, Properties pane, tabs, Default/Light/Dark themes,
-  small-screen drawers, lessons 1–2 and the wiki page updated). **Not published yet**: the live site and
-  wiki still show the old layout until the owner approves a re-run of *Publish web editor* and a wiki push.
+  small-screen drawers, lessons 1–2 and the wiki page updated). **Published 2026-12-16** (Pages run 49833961940,
+  live wiki `1c4dbba`).
 
 ## What was deleted, and why it's safe
 

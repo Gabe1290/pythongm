@@ -2921,9 +2921,9 @@ Pages workflow (`.github/workflows/web-pages.yml`), wiki `Web-Editor` (+ `_fr`).
   (fixed to `game_end`, the End Game block's action); the Breakout lesson names the wrong toolbox categories
   (`TODO.md` "Tutorials", not fixed). No native speaker has read any web catalogue but French.
 
-**2026-12-16 — Web editor laid out like the desktop (plan `docs/WEB_DESKTOP_LOOK_PLAN.md`, U0–U8 done), NOT
-published.** The live site (https://gabe1290.github.io/pythongm/) and wiki still show the old layout; re-running
-*Publish web editor* and `sync_wiki.sh push` need the owner's go-ahead. Toolbar of SVG icons with the desktop's
+**2026-12-16 — Web editor laid out like the desktop (plan `docs/WEB_DESKTOP_LOOK_PLAN.md`, U0–U8 done),
+published the same day** (Pages run 49833961940, live wiki `1c4dbba`); any re-run of *Publish web editor* or
+`sync_wiki.sh push` still needs the owner's go-ahead. Toolbar of SVG icons with the desktop's
 names (*Test Game*, *Save Project*…, `web/src/icons.js`) and a ☰ menu (language, theme); asset tree
 (`asset_tree.js`: click opens, + per category, right-click / long-press menu); Properties pane (Rename / Delete,
 an open room's size and colour); editor tabs with a Welcome tab (one live editor); resizable panes (`panes.js`);
@@ -2935,6 +2935,10 @@ the layout; `WEB_LESSONS_PLAN.md` resumes at **L3**.
   PYTHONPATH=<scratch>/pw python3 -m pytest tests/test_web*.py -q` (Playwright installed with
   `pip install --target <scratch>/pw playwright`). Otherwise ~24 tests that `goto(site)` without `?lang=en`
   see French and fail. Node is not installed: 28 skips are expected.
+- **The Node tests in `web/test/*.test.js` run ONLY in the publish workflow** (`web-pages.yml` runs `node --test`
+  before deploying), never on this box -- the first 2026-12-16 publish failed there because a word that is the
+  same in English and French (`menu`) was not in `i18n.test.js`'s SAME list. After adding or renaming catalogue
+  words, check that list by hand (or install Node) before asking to publish.
 - **Landmines:** `.pane[hidden]` needs `display:none !important` (a pane's own `display:flex` beats `hidden`);
   the tree's context menu is appended to `<body>`, so code that closes things on an outside click must treat
   `#treeMenu` as inside; renaming a catalogue word breaks the lessons' `<span class="ui">` checks, the wiki page
