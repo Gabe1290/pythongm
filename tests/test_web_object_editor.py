@@ -20,7 +20,7 @@ def _open(page, site, zip_path):
 
 
 def _edit(page, name):
-    page.locator("#assets section[data-kind=objects] li", has_text=name).get_by_role("button", name="Edit").first.click()
+    page.locator("#assets section[data-kind=objects] li", has_text=name).first.click()
     page.wait_for_selector("#blocks iframe")
     frame = next(f for f in page.frames if "blockly_workspace" in f.url)
     frame.wait_for_function("window.pyBridge && typeof window.pyBridge.onBlocksChanged === 'function' && document.querySelector('.blocklySvg')", timeout=20000)

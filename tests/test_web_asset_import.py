@@ -53,7 +53,7 @@ def test_import_sprite_settings_new_object_and_play(site, tmp_path, browser_page
     status = page.inner_text("#status")
     assert "Walker" in status and "boing" in status and "junk.png" in status
 
-    page.locator("#assets section[data-kind=sprites] li", has_text="Walker").get_by_role("button", name="Edit").click()
+    page.locator("#assets section[data-kind=sprites] li", has_text="Walker").click()
     page.wait_for_selector(".spriteCanvas")
     frames = page.get_by_label("Frames (side by side)")
     frames.fill("3")
@@ -68,7 +68,7 @@ def test_import_sprite_settings_new_object_and_play(site, tmp_path, browser_page
 
     page.once("dialog", lambda d: d.accept("obj_walker"))
     page.click("#assets section[data-kind=objects] h2 button")
-    page.locator("#assets section[data-kind=objects] li", has_text="obj_walker").get_by_role("button", name="Edit").click()
+    page.locator("#assets section[data-kind=objects] li", has_text="obj_walker").click()
     page.wait_for_function("window.pygmWeb.editor !== null")
     page.select_option("#objectProps select", "Walker")
     page.check("#objectProps [data-prop=solid]")
@@ -130,7 +130,7 @@ def test_dropped_picture_is_shown_in_the_running_game(site, tmp_path, browser_pa
     page.wait_for_function("window.pygmWeb.project.assets().has('sprites', 'Walker')")
     assert "maze_1" in page.inner_text("#summary")                     # the drop did not replace the project
 
-    page.locator("#assets section[data-kind=objects] li", has_text="obj_wall").get_by_role("button", name="Edit").click()
+    page.locator("#assets section[data-kind=objects] li", has_text="obj_wall").click()
     page.wait_for_function("window.pygmWeb.editor !== null")
     page.select_option("#objectProps select", "Walker")
     page.click("#play")

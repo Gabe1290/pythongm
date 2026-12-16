@@ -14,7 +14,7 @@ pytestmark = pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Ch
 
 
 def _room(page, name):
-    page.locator("#assets section[data-kind=rooms] li", has_text=name).get_by_role("button", name="Edit").click()
+    page.locator("#assets section[data-kind=rooms] li", has_text=name).click()
     page.wait_for_function("window.pygmWeb.editor && window.pygmWeb.editor.mode === 'room'")
 
 

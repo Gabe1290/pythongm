@@ -82,9 +82,21 @@ Blockly in both.
   ■ shows. Ctrl+S saves the zip from anywhere (also inside the blocks frame); F5 tests the game only from
   inside an editor. Ctrl+N / Ctrl+O are not offered (browsers keep them). One new word, `menu`, in ten
   languages. Guard: `tests/test_web_toolbar.py` (three mutations of the shortcuts each caught).
-- [ ] **U3 Asset tree.** Collapsible categories with counts, sprite thumbnails, the filter box, **+** per
+- [x] **U3 Asset tree.** Collapsible categories with counts, sprite thumbnails, the filter box, **+** per
   category, selection, single-click open, right-click / long-press menu (D2), arrow-key navigation,
   `role="tree"` for screen readers. Drop-a-file onto the page still works.
+  *Done 2026-12-16:* `web/src/asset_tree.js`. The desktop's order (Sprites, Sounds, Backgrounds, Objects,
+  Rooms; empty ones shown too), counts, folding (kept while the tree redraws), the filter box
+  (`#assetFilter`), 16 px pictures (a sprite's thumbnail or picture; an object shows its sprite's). **+** on
+  Objects / Rooms asks for a name; on Sprites / Sounds it opens the import file picker (Backgrounds has none:
+  an imported picture becomes a sprite). A single click selects and opens; the selected row is highlighted.
+  Right-click, a long press, Shift+F10 or the menu key open Edit / Rename / Delete; keys: ↑ ↓ Home End,
+  ← → fold / unfold / go to the category, Enter, F2 rename, Delete, + on a category. Tree roles and one tab
+  stop. Rename / Delete are only in that menu until U4 adds them to the properties pane. Tests and tools that
+  clicked a row's Edit / Rename / Delete buttons now click the row or use the menu (`tools/capture_web_look.py`,
+  `tools/dump_web_toolbox.py` too). New words `filterAssets`, `assetTree` (taken from the desktop's `.ts`).
+  Guard: `tests/test_web_asset_tree.py` (four mutations each caught). Lessons 1–2 still say "Edit" next to a
+  row: U7.
 - [ ] **U4 Properties pane.** The selected asset's settings: object (Sprite, Visible, Solid, Persistent; the
   Parent of WEB_LESSONS_PLAN L4 lands here), room (Width, Height, Grid, Snap, Background), sprite (frames,
   speed, origin). *Rename* / *Delete* at its top. Removed from above the blocks / the room.

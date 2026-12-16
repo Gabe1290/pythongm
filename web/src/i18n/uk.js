@@ -122,4 +122,6 @@ export default {
   roomInfoSelected: 'екземпляри: {n} · {object} у {x}, {y}',
   resizePane: 'Потягніть, щоб змінити розмір',
   menu: 'Меню',
+  filterAssets: 'Фільтр ресурсів…',
+  assetTree: 'Ресурси',
 };

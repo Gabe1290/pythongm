@@ -155,10 +155,12 @@ def test_the_page_in_french(site, tmp_path, browser_page):
     assert page.inner_text("#play") == "▶ Jouer"
     assert page.input_value("#language") == "fr"
     assert "3 objets" in page.inner_text("#summary") and "2 salles" in page.inner_text("#summary")
-    assert page.locator("#assets section[data-kind=objects] h2").inner_text().startswith("Objets")
+    assert page.inner_text("#assets section[data-kind=objects] h2 .catName") == "Objets"
+    assert page.get_attribute("#assets", "aria-label") == "Ressources"
+    assert page.get_attribute("#assetFilter", "placeholder") == "Filtrer les ressources…"
 
     # event list: interface words and the desktop's French action / event names
-    page.locator("#assets section[data-kind=objects] li", has_text="obj_person").get_by_role("button", name="Modifier").click()
+    page.locator("#assets section[data-kind=objects] li", has_text="obj_person").click()
     page.wait_for_function("window.pygmWeb.editor !== null")
     page.click("#tabList")
     page.wait_for_function("window.pygmWeb.editor && window.pygmWeb.editor.mode === 'list'")
@@ -174,7 +176,7 @@ def test_the_page_in_french(site, tmp_path, browser_page):
 def test_blockly_in_french(site, tmp_path, browser_page):
     page = browser_page
     _open_fr(page, site, tmp_path)
-    page.locator("#assets section[data-kind=objects] li").first.get_by_role("button", name="Modifier").click()
+    page.locator("#assets section[data-kind=objects] li").first.click()
     page.wait_for_selector("#blocks iframe")
     frame = next(f for f in page.frames if "blockly_workspace" in f.url)
     frame.wait_for_function("window.pyBridge && document.querySelector('.blocklySvg')", timeout=20000)
@@ -197,7 +199,7 @@ def test_blockly_in_french(site, tmp_path, browser_page):
 def test_room_editor_in_french_and_switching_back_to_english_keeps_it_open(site, tmp_path, browser_page):
     page = browser_page
     _open_fr(page, site, tmp_path)
-    page.locator("#assets section[data-kind=rooms] li").first.get_by_role("button", name="Modifier").click()
+    page.locator("#assets section[data-kind=rooms] li").first.click()
     page.wait_for_function("window.pygmWeb.editor && window.pygmWeb.editor.mode === 'room'")
     assert page.get_by_role("button", name="Annuler").count() == 1
     assert "instance(s)" in page.inner_text(".roomInfo")

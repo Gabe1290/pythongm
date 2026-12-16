@@ -154,11 +154,14 @@ def test_asset_list_new_rename_delete(site, tmp_path):
         assert "bad/name" not in page.inner_text("#assets")
 
         answers.append("renamed_room")                                # rename the new room
-        page.locator("#assets section[data-kind=rooms] li").last.get_by_role("button", name="Rename").click()
+        page.locator("#assets section[data-kind=rooms] li").last.click(button="right")                # the tree's menu (U3)
+        page.get_by_role("menuitem", name="Rename").click()
         page.wait_for_function("document.querySelector('#assets section[data-kind=rooms]').textContent.includes('renamed_room')")
         assert "brand_new" not in page.inner_text("#assets")
 
-        page.locator("#assets section[data-kind=rooms] li").last.get_by_role("button", name="Delete").click()
+        page.locator("#assets section[data-kind=rooms] li").last.click(button="right")                # the tree's menu (U3)
+
+        page.get_by_role("menuitem", name="Delete").click()
         page.wait_for_function("!document.querySelector('#assets section[data-kind=rooms]').textContent.includes('renamed_room')")
         after = page.eval_on_selector_all("#assets section[data-kind=rooms] .name", "els => els.map(e => e.textContent)")
         assert after == before

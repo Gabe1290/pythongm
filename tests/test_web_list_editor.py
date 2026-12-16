@@ -13,7 +13,7 @@ pytestmark = pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Ch
 
 
 def _list(page, name):
-    page.locator("#assets section[data-kind=objects] li", has_text=name).get_by_role("button", name="Edit").first.click()
+    page.locator("#assets section[data-kind=objects] li", has_text=name).first.click()
     page.wait_for_function("window.pygmWeb.editor !== null")
     page.click("#tabList")
     page.wait_for_function("window.pygmWeb.editor && window.pygmWeb.editor.mode === 'list'")

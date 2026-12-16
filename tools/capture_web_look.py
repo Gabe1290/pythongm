@@ -156,7 +156,7 @@ def web(out: Path):
                 for kind, name, ready in (("objects", OBJECT, "#blocks iframe"), ("rooms", ROOM, None)):
                     row = page.locator(f"#assets section[data-kind={kind}] li").filter(
                         has=page.locator("span.name", has_text=name))
-                    row.get_by_role("button", name="Edit").first.click()
+                    row.first.click()                      # a single click opens (U3)
                     if ready:
                         page.wait_for_selector(ready)
                         frame = next(f for f in page.frames if "blockly_workspace" in f.url)

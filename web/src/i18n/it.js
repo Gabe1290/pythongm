@@ -121,4 +121,6 @@ export default {
   roomInfoSelected: '{n} istanza/e · {object} in {x}, {y}',
   resizePane: 'Trascina per ridimensionare',
   menu: 'Menu',
+  filterAssets: 'Filtra risorse…',
+  assetTree: 'Risorse',
 };

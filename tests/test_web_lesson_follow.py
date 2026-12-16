@@ -61,8 +61,12 @@ def act(type_, inputs=None, **fields):
 
 def _button(page, section, row, label):
     name = page.locator("span.name", has_text=re.compile(rf"^\s*{row}\s*$"))
-    page.locator(f"#assets section[data-kind={section}] li").filter(has=name) \
-        .get_by_role("button", name=label).first.click()
+    row = page.locator(f"#assets section[data-kind={section}] li").filter(has=name).first
+    if label == "Edit":                                          # a single click opens (U3)
+        row.click()
+    else:                                                        # the rest is in the tree's menu
+        row.click(button="right")
+        page.get_by_role("menuitem", name=label).click()
 
 
 def _new(page, section, name):

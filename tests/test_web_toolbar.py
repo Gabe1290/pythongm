@@ -111,7 +111,7 @@ def test_toolbar_buttons_menu_and_shortcuts(site, tmp_path):  # noqa: F811
         page.click("#stop")
         assert page.is_visible("#play") and page.is_hidden("#stop")
 
-        page.locator("#assets section[data-kind=rooms] li").first.get_by_role("button", name="Edit").click()
+        page.locator("#assets section[data-kind=rooms] li").first.click()
         page.wait_for_function("window.pygmWeb.editor && window.pygmWeb.editor.mode === 'room'")
         page.focus("#closeEditor")
         page.keyboard.press("F5")                                  # F5 in an editor tests the game...
@@ -119,7 +119,7 @@ def test_toolbar_buttons_menu_and_shortcuts(site, tmp_path):  # noqa: F811
         assert page.evaluate("window.__stillHere") is True         # ...and the page did not reload
         page.click("#stop")
 
-        page.locator("#assets section[data-kind=objects] li").first.get_by_role("button", name="Edit").click()
+        page.locator("#assets section[data-kind=objects] li").first.click()
         page.wait_for_selector("#blocks iframe")
         frame = next(f for f in page.frames if "blockly_workspace" in f.url)
         frame.wait_for_function("document.querySelector('.blocklySvg')", timeout=20000)

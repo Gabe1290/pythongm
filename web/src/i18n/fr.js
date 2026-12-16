@@ -121,4 +121,6 @@ export default {
   roomInfoSelected: '{n} instance(s) · {object} en {x}, {y}',
   resizePane: 'Glisser pour redimensionner',
   menu: 'Menu',
+  filterAssets: 'Filtrer les ressources…',
+  assetTree: 'Ressources',
 };

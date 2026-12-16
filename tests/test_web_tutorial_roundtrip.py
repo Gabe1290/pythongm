@@ -56,7 +56,7 @@ def names(page, kind):
 
 
 def edit(page, kind, name):
-    page.locator(f"#assets section[data-kind={kind}] li", has_text=name).get_by_role("button", name="Edit").first.click()
+    page.locator(f"#assets section[data-kind={kind}] li", has_text=name).first.click()
 
 
 def play_without_errors(page):

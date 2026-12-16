@@ -65,7 +65,7 @@ def read_toolbox():
                 page.wait_for_function("window.pygmWeb.project !== null")
                 page.once("dialog", lambda d: d.accept("obj_a"))
                 page.click("#assets section[data-kind=objects] h2 button")
-                page.locator("#assets section[data-kind=objects] li").first.get_by_role("button").first.click()
+                page.locator("#assets section[data-kind=objects] li").first.click()        # a single click opens
                 page.wait_for_selector("#blocks iframe")
                 frame = next(f for f in page.frames if "blockly_workspace" in f.url)
                 frame.wait_for_function("window.pyBridge && document.querySelector('.blocklySvg')", timeout=20000)

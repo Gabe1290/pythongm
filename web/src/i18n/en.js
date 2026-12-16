@@ -122,4 +122,6 @@ export default {
   roomInfoSelected: '{n} instance(s) · {object} at {x}, {y}',
   resizePane: 'Drag to resize',
   menu: 'Menu',
+  filterAssets: 'Filter assets…',
+  assetTree: 'Assets',
 };

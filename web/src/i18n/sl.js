@@ -122,4 +122,6 @@ export default {
   roomInfoSelected: 'primerki: {n} · {object} na {x}, {y}',
   resizePane: 'Povlecite za spremembo velikosti',
   menu: 'Meni',
+  filterAssets: 'Filtriraj vire…',
+  assetTree: 'Viri',
 };

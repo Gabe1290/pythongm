@@ -17,12 +17,13 @@ import { newProject } from './new_project.js';
 import { openTutorialPanel } from './tutorial_panel.js';
 import { setupPanes } from './panes.js';
 import { ICONS } from './icons.js';
+import { renderTree, TREE_ORDER } from './asset_tree.js';
 import { validateNewAssetName } from './asset_name.js';
 import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
+const state = { tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
 const LANGUAGE_KEY = 'pygm-web-language';
 const CREATABLE = ['objects', 'rooms'];
 
@@ -66,47 +67,58 @@ function countText(kind, n) {
 
 function renderAssets() {
   const box = $('assets');
-  box.replaceChildren();
   const p = state.project;
-  if (!p) return;
+  $('assetFilter').disabled = !p;
+  if (!p) { box.replaceChildren(); return; }
   const assets = assetsOf(p);
-  for (const kind of KINDS) {
-    const names = assets.names(kind);
-    if (!names.length && !CREATABLE.includes(kind)) continue;
-    const sec = document.createElement('section');
-    sec.dataset.kind = kind;
-    const h = document.createElement('h2');
-    h.append(`${t('kind_' + kind)} (${names.length}) `);
-    if (CREATABLE.includes(kind)) h.append(button(t('new'), () => assetAction(() => {
-      const name = window.prompt(t(`newName_${kind}`), assets.uniqueName(kind, kind === 'rooms' ? 'room' : 'obj_'));
-      if (name !== null) assets.create(kind, name);
-    })));
-    sec.append(h);
-    const ul = document.createElement('ul');
-    for (const name of names) {
-      const li = document.createElement('li');
-      const label = document.createElement('span');
-      label.className = 'name'; label.textContent = name;           // never innerHTML: names come from the file
-      li.append(label);
-      if (kind === 'objects') li.append(button(t('edit'), () => editObject(name)));
-      if (kind === 'rooms') li.append(button(t('edit'), () => editRoom(name)));
-      if (kind === 'sprites') li.append(button(t('edit'), () => editSprite(name)));
-      li.append(
-        button(t('rename'), () => assetAction(() => {
-          const to = window.prompt(t('renameTo', { name }), name);
-          if (to !== null && to.trim() !== name) { closeEditor(); assets.rename(kind, name, to); }
-        })),
-        button(t('delete'), () => assetAction(() => {
-          const uses = assets.usages(kind, name);
-          if (!window.confirm(uses.length ? t('deleteUsed', { name, n: uses.length }) : t('deleteAsk', { name }))) return;
-          closeEditor();
-          assets.remove(kind, name);
-        })));
-      ul.append(li);
-    }
-    sec.append(ul);
-    box.append(sec);
+  const OPENERS = { objects: editObject, rooms: editRoom, sprites: editSprite };
+  renderTree(box, {
+    kinds: TREE_ORDER,
+    names: (kind) => assets.names(kind),
+    title: (kind) => t('kind_' + kind),
+    picture: (kind, name) => pictureOf(p, assets, kind, name),
+    canOpen: (kind) => Boolean(OPENERS[kind]),
+    canAdd: (kind) => CREATABLE.includes(kind) || kind === 'sprites' || kind === 'sounds',
+    state: state.tree,
+    onOpen: (kind, name) => OPENERS[kind](name),
+    onAdd: (kind) => {
+      if (!CREATABLE.includes(kind)) { $('importInput').click(); return; }        // pictures and sounds come from files
+      assetAction(() => {
+        const name = window.prompt(t(`newName_${kind}`), assets.uniqueName(kind, kind === 'rooms' ? 'room' : 'obj_'));
+        if (name !== null) assets.create(kind, name);
+      });
+    },
+    onRename: (kind, name) => assetAction(() => {
+      const to = window.prompt(t('renameTo', { name }), name);
+      if (to !== null && to.trim() !== name) { closeEditor(); assets.rename(kind, name, to); }
+    }),
+    onDelete: (kind, name) => assetAction(() => {
+      const uses = assets.usages(kind, name);
+      if (!window.confirm(uses.length ? t('deleteUsed', { name, n: uses.length }) : t('deleteAsk', { name }))) return;
+      closeEditor();
+      assets.remove(kind, name);
+    }),
+    words: { tree: t('assetTree'), add: t('new'), edit: t('edit'), rename: t('rename'), delete: t('delete') },
+  });
+}
+
+/** The small picture of a sprite (its thumbnail, else its picture), background or object, as a cached object URL. */
+function pictureOf(p, assets, kind, name) {
+  if (kind === 'objects') {                                // an object shows its sprite, as on the desktop
+    const sprite = assets.get('objects', name)?.sprite;
+    return sprite && assets.has('sprites', sprite) ? pictureOf(p, assets, 'sprites', sprite) : null;
   }
+  if (kind !== 'sprites' && kind !== 'backgrounds') return null;
+  const body = assets.get(kind, name);
+  const path = [body?.thumbnail, body?.file_path].find((f) => f && p.files.get(f));
+  if (!path) return null;
+  const bytes = p.files.get(path);
+  const cached = state.pictures.get(path);
+  if (cached?.bytes === bytes) return cached.url;
+  if (cached) URL.revokeObjectURL(cached.url);
+  const url = URL.createObjectURL(new Blob([bytes]));
+  state.pictures.set(path, { bytes, url });
+  return url;
 }
 
 function button(text, onClick) {
@@ -446,6 +458,8 @@ function applyTexts() {
   tool('lessons', t('lessons'));
   tool('menuButton', t('menu'));
   $('languageLabel').textContent = t('language');
+  $('assetFilter').placeholder = t('filterAssets');
+  $('assetFilter').setAttribute('aria-label', t('filterAssets'));
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
   $('restore').textContent = t('recover'); $('discard').textContent = t('discard');
@@ -532,6 +546,7 @@ async function init() {
   $('stop').addEventListener('click', stopGame);
   $('exportGame').addEventListener('click', exportGameFile);
   $('closeEditor').addEventListener('click', closeEditor);
+  $('assetFilter').addEventListener('input', () => { state.tree.filter = $('assetFilter').value; renderAssets(); });
   $('menuButton').addEventListener('click', () => setMenu($('mainMenu').hidden));
   document.addEventListener('click', (e) => { if (!e.target.closest?.('.menuWrap')) setMenu(false); });
   document.addEventListener('keydown', (e) => {

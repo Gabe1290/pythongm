@@ -122,4 +122,6 @@ export default {
   roomInfoSelected: 'instancje: {n} · {object} w {x}, {y}',
   resizePane: 'Przeciągnij, aby zmienić rozmiar',
   menu: 'Menu',
+  filterAssets: 'Filtruj zasoby…',
+  assetTree: 'Zasoby',
 };
