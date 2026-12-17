@@ -3737,6 +3737,17 @@
                 var color = TOOLBOX_GROUP_COLORS[groupName] ||
                     (window.EXTENSION_CATEGORY_COLORS || {})[groupName] || '#888888';
                 xml += '<category name="' + displayName + '" colour="' + color + '">';
+                // Students lose the Number block when they delete the one in a
+                // socket, and Operators is far from the action blocks, so Control
+                // (where If/Set variable sit) offers one at the top too -- but only
+                // when the Operators drawer, where it normally lives, is shown.
+                if (groupName === 'Control') {
+                    var opBlocks = groupBuckets['Operators'] || [];
+                    var hasNumber = opBlocks.some(function(b) { return extractBlockType(b) === 'math_number'; });
+                    if (hasNumber) {
+                        blocks = ['<block type="math_number"><field name="NUM">0</field></block>'].concat(blocks);
+                    }
+                }
                 xml += blocks.join('');
                 xml += '</category>';
             }
