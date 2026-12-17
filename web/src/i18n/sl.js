@@ -74,6 +74,8 @@ export default {
   pageOf: 'Stran {n} od {total}',
   tutorialNote: 'Te lekcije so napisane za aplikacijo na računalniku. Tukaj: »Nov projekt« ustvari projekt; risati ni mogoče, zato uporabite »Dodaj slike te lekcije« ali uvozite svoje; + poleg Objekti ali Sobe ustvari novega, klik na ime pa ga odpre; »Testiraj igro« preizkusi igro.',
   addPictures: 'Dodaj slike te lekcije',
+  textSmaller: 'Manjše besedilo',
+  textLarger: 'Večje besedilo',
   picturesPresent: 'Slike te lekcije so že v projektu.',
   lessonMissing: 'Te strani ni bilo mogoče naložiti.',
   name_empty: 'Ime ne sme biti prazno.',

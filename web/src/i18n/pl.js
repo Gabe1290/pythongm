@@ -74,6 +74,8 @@ export default {
   pageOf: 'Strona {n} z {total}',
   tutorialNote: 'Te lekcje napisano dla aplikacji na komputer. Tutaj: „Nowy projekt” tworzy projekt; nie można rysować, więc użyj „Dodaj obrazy tej lekcji” albo zaimportuj własne; + obok Obiekty lub Sale tworzy nowy element, a kliknięcie nazwy go otwiera; „Testuj grę” testuje grę.',
   addPictures: 'Dodaj obrazy tej lekcji',
+  textSmaller: 'Mniejszy tekst',
+  textLarger: 'Większy tekst',
   picturesPresent: 'Obrazy tej lekcji są już w projekcie.',
   lessonMissing: 'Nie udało się wczytać tej strony.',
   name_empty: 'Nazwa nie może być pusta.',

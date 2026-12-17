@@ -73,6 +73,8 @@ export default {
   pageOf: 'Seite {n} von {total}',
   tutorialNote: 'Diese Lektionen wurden für die Computer-App geschrieben. Hier: „Neues Projekt“ legt ein Projekt an; zeichnen kann man nicht, nimm also „Bilder dieser Lektion hinzufügen“ oder importiere eigene; das + neben Objekte oder Räume legt eines an, ein Klick auf einen Namen öffnet es; „Spiel testen“ testet das Spiel.',
   addPictures: 'Bilder dieser Lektion hinzufügen',
+  textSmaller: 'Kleinerer Text',
+  textLarger: 'Größerer Text',
   picturesPresent: 'Die Bilder dieser Lektion sind schon im Projekt.',
   lessonMissing: 'Diese Seite konnte nicht geladen werden.',
   name_empty: 'Der Name darf nicht leer sein.',

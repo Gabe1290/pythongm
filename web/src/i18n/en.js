@@ -74,6 +74,8 @@ export default {
   pageOf: 'Page {n} of {total}',
   tutorialNote: 'These lessons were written for the desktop app. Here: "New Project" makes a project; you cannot draw, so use "Add this lesson\'s pictures" or import your own; the + beside Objects or Rooms makes one, and a click on a name opens it; "Test Game" tests the game.',
   addPictures: 'Add this lesson\'s pictures',
+  textSmaller: 'Smaller text',
+  textLarger: 'Larger text',
   picturesPresent: 'This lesson\'s pictures are already in the project.',
   lessonMissing: 'This page could not be loaded.',
   name_empty: 'Asset name cannot be empty.',

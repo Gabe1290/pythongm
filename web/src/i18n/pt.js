@@ -73,6 +73,8 @@ export default {
   pageOf: 'Página {n} de {total}',
   tutorialNote: 'Estas lições foram escritas para o aplicativo de computador. Aqui: “Novo Projeto” cria um projeto; não dá para desenhar, então use “Adicionar as imagens desta lição” ou importe as suas; o + ao lado de Objetos ou Salas cria um, e um clique num nome o abre; “Testar Jogo” testa o jogo.',
   addPictures: 'Adicionar as imagens desta lição',
+  textSmaller: 'Texto menor',
+  textLarger: 'Texto maior',
   picturesPresent: 'As imagens desta lição já estão no projeto.',
   lessonMissing: 'Não foi possível carregar esta página.',
   name_empty: 'O nome não pode ficar vazio.',

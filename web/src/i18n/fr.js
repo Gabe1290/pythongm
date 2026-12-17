@@ -73,6 +73,8 @@ export default {
   pageOf: 'Page {n} sur {total}',
   tutorialNote: 'Ces leçons ont été écrites pour l’application sur ordinateur. Ici : « Nouveau projet » crée un projet ; on ne peut pas dessiner, utilisez donc « Ajouter les images de cette leçon » ou importez les vôtres ; le + à côté de Objets ou Salles en crée un, et un clic sur un nom l’ouvre ; « Tester le jeu » teste le jeu.',
   addPictures: 'Ajouter les images de cette leçon',
+  textSmaller: 'Texte plus petit',
+  textLarger: 'Texte plus grand',
   picturesPresent: 'Les images de cette leçon sont déjà dans le projet.',
   lessonMissing: 'Cette page n’a pas pu être chargée.',
   name_empty: 'Le nom ne peut pas être vide.',
