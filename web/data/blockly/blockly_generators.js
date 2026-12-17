@@ -1451,6 +1451,10 @@ function evaluateValueBlock(input, defaultValue) {
             // to defaultValue when the field genuinely isn't a number.
             var num = parseFloat(input.getFieldValue('NUM'));
             return isNaN(num) ? defaultValue : num;
+        } else if (input.type === 'pygm_color') {
+            // The colour picker plugged into a text socket (Draw Rectangle / Draw Circle).
+            var picked = input.getFieldValue('COLOR');
+            return (picked === null || picked === undefined || picked === '') ? defaultValue : picked;
         } else if (input.type === 'text') {
             // Same pattern as above, applied to the empty string -- no
             // currently-registered caller passes a non-'' default for a

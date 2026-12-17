@@ -100,3 +100,24 @@ def test_loading_a_colour_block_before_it_is_rendered_does_not_break(page):
         blocklyApi.loadEvents({draw: {actions: [{action: 'set_draw_color', parameters: {color: '#ffffff'}}]}});
         return JSON.parse(blocklyApi.getCode()); }""")
     assert got["draw"]["actions"][0] == {"action": "set_draw_color", "parameters": {"color": "#ffffff"}}
+
+
+@pytest.mark.parametrize("action,params", [
+    ("draw_rectangle", {"x1": 10, "y1": 20, "x2": 60, "y2": 90, "color": "#00ff80"}),
+    ("draw_circle", {"x": 5, "y": 6, "radius": 7, "color": "#123456"}),
+])
+def test_draw_rectangle_and_circle_use_the_colour_picker_and_save_the_same_text(page, action, params):
+    got = page.evaluate("""([action, params]) => { workspace.clear();
+        blocklyApi.loadEvents({draw: {actions: [{action, parameters: params}]}});
+        const b = workspace.getAllBlocks(false).find(x => x.type === action);
+        const kid = b.getInputTargetBlock('COLOR');
+        return [kid.type, JSON.parse(blocklyApi.getCode()).draw.actions[0].parameters.color]; }""", [action, params])
+    assert got == ["pygm_color", params["color"]]
+
+
+def test_a_colour_name_or_expression_still_loads_as_text_and_is_saved_unchanged(page):
+    got = page.evaluate("""() => { workspace.clear();
+        blocklyApi.loadEvents({draw: {actions: [{action: 'draw_circle', parameters: {x: 1, y: 2, radius: 3, color: 'white'}}]}});
+        const b = workspace.getAllBlocks(false).find(x => x.type === 'draw_circle');
+        return [b.getInputTargetBlock('COLOR').type, JSON.parse(blocklyApi.getCode()).draw.actions[0].parameters.color]; }""")
+    assert got == ["text", "white"]

@@ -762,6 +762,33 @@
         }
         window.createColorField = createColorField;
 
+        // A colour you pick (swatch + dialog) that plugs into a text socket, e.g. the colour
+        // of Draw Rectangle / Draw Circle. Its value is the "#RRGGBB" text, exactly what a
+        // text block there held, so the saved action is the same.
+        Blockly.Blocks['pygm_color'] = {
+            init: function() {
+                this.appendDummyInput().appendField(createColorField('#FF0000'), 'COLOR');
+                this.setOutput(true, 'String');
+                this.setColour('#5C68A6');
+                this.setTooltip('Click to choose a colour');
+            }
+        };
+
+        // Load a colour parameter into a text socket: a "#RRGGBB" value becomes a colour
+        // picker block; anything else (a colour name, an expression) stays a text block,
+        // so it is saved back exactly as it was.
+        function loadColorInput(block, inputName, value) {
+            var text = String(value);
+            if (!/^#[0-9a-fA-F]{6}$/.test(text)) { loadTextInput(block, inputName, value); return; }
+            var input = block.getInput(inputName);
+            if (!input || !input.connection) return;
+            var colorBlock = workspace.newBlock('pygm_color');
+            colorBlock.setFieldValue(text, 'COLOR');
+            colorBlock.initSvg();
+            colorBlock.render();
+            input.connection.connect(colorBlock.outputConnection);
+        }
+
         function createAssetField(assetKey, defaultValue, extraOptions) {
             // Blockly calls optionsFn with `this` bound to the FieldDropdown,
             // so we can read the field's current value to preserve "stale"
@@ -3077,14 +3104,14 @@
                     connectNumberBlock('Y', params.y1 || 0);
                     connectNumberBlock('WIDTH', (params.x2 - params.x1) || 100);
                     connectNumberBlock('HEIGHT', (params.y2 - params.y1) || 100);
-                    connectTextBlock('COLOR', paramOr(params.color, 'white'));
+                    loadColorInput(block, 'COLOR', paramOr(params.color, 'white'));
                     break;
 
                 case 'draw_circle':
                     connectNumberBlock('X', paramOr(params.x, 0));
                     connectNumberBlock('Y', paramOr(params.y, 0));
                     connectNumberBlock('RADIUS', paramOr(params.radius, 50));
-                    connectTextBlock('COLOR', paramOr(params.color, 'white'));
+                    loadColorInput(block, 'COLOR', paramOr(params.color, 'white'));
                     break;
 
                 case 'set_sprite':
@@ -3474,8 +3501,8 @@
                     color: '#9B59B6',
                     blocks: [
                         '<block type="draw_text"><value name="TEXT"><shadow type="text"><field name="TEXT">Hello!</field></shadow></value><value name="X"><shadow type="math_number"><field name="NUM">100</field></shadow></value><value name="Y"><shadow type="math_number"><field name="NUM">100</field></shadow></value></block>',
-                        '<block type="draw_rectangle"><value name="X"><shadow type="math_number"><field name="NUM">100</field></shadow></value><value name="Y"><shadow type="math_number"><field name="NUM">100</field></shadow></value><value name="WIDTH"><shadow type="math_number"><field name="NUM">50</field></shadow></value><value name="HEIGHT"><shadow type="math_number"><field name="NUM">50</field></shadow></value><value name="COLOR"><shadow type="text"><field name="TEXT">#FF0000</field></shadow></value></block>',
-                        '<block type="draw_circle"><value name="X"><shadow type="math_number"><field name="NUM">100</field></shadow></value><value name="Y"><shadow type="math_number"><field name="NUM">100</field></shadow></value><value name="RADIUS"><shadow type="math_number"><field name="NUM">25</field></shadow></value><value name="COLOR"><shadow type="text"><field name="TEXT">#00FF00</field></shadow></value></block>',
+                        '<block type="draw_rectangle"><value name="X"><shadow type="math_number"><field name="NUM">100</field></shadow></value><value name="Y"><shadow type="math_number"><field name="NUM">100</field></shadow></value><value name="WIDTH"><shadow type="math_number"><field name="NUM">50</field></shadow></value><value name="HEIGHT"><shadow type="math_number"><field name="NUM">50</field></shadow></value><value name="COLOR"><shadow type="pygm_color"><field name="COLOR">#FF0000</field></shadow></value></block>',
+                        '<block type="draw_circle"><value name="X"><shadow type="math_number"><field name="NUM">100</field></shadow></value><value name="Y"><shadow type="math_number"><field name="NUM">100</field></shadow></value><value name="RADIUS"><shadow type="math_number"><field name="NUM">25</field></shadow></value><value name="COLOR"><shadow type="pygm_color"><field name="COLOR">#00FF00</field></shadow></value></block>',
                         '<block type="set_sprite"><value name="SUBIMAGE"><shadow type="math_number"><field name="NUM">-1</field></shadow></value><value name="SPEED"><shadow type="math_number"><field name="NUM">-1</field></shadow></value></block>',
                         '<block type="set_alpha"><value name="ALPHA"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value></block>',
                         // Merged in from the old standalone "Output" category
