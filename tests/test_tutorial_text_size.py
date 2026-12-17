@@ -32,3 +32,11 @@ def test_buttons_step_and_remember_the_scale(tmp_path, monkeypatch):
         panel.smaller_btn.click()
     assert store["tutorial_text_scale"] == 1.0
     panel.deleteLater()
+
+
+def test_buttons_are_narrow_and_have_no_tooltip_like_the_others():
+    app = QApplication.instance() or QApplication([])
+    panel = TutorialPanel()
+    for b in (panel.smaller_btn, panel.larger_btn):
+        assert b.maximumWidth() <= 32 and b.toolTip() == ""
+    panel.deleteLater()

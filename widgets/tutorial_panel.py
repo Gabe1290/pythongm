@@ -129,11 +129,11 @@ class TutorialPanel(QWidget):
         # Text size: the lesson pages fix their font sizes in pixels, so the
         # panel scales those (remembered between sessions).
         self.smaller_btn = QPushButton("A\u2212")
-        self.smaller_btn.setToolTip(self.tr("Smaller text"))
+        self.smaller_btn.setFixedWidth(30)
         self.smaller_btn.clicked.connect(lambda: self.change_text_scale(-1))
         nav_layout.addWidget(self.smaller_btn)
         self.larger_btn = QPushButton("A+")
-        self.larger_btn.setToolTip(self.tr("Larger text"))
+        self.larger_btn.setFixedWidth(30)
         self.larger_btn.clicked.connect(lambda: self.change_text_scale(+1))
         nav_layout.addWidget(self.larger_btn)
 
