@@ -9977,6 +9977,16 @@ Do you want to save anyway?</source>
         <source>Page {0} of {1}</source>
         <translation>Página {0} de {1}</translation>
     </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Smaller text</source>
+        <translation>Texto más pequeño</translation>
+    </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Larger text</source>
+        <translation>Texto más grande</translation>
+    </message>
 </context>
 <context>
     <name>ViewConfigDialog</name>

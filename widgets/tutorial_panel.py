@@ -126,6 +126,17 @@ class TutorialPanel(QWidget):
         self.back_to_list_btn.clicked.connect(self.show_tutorial_list)
         nav_layout.addWidget(self.back_to_list_btn)
 
+        # Text size: the lesson pages fix their font sizes in pixels, so the
+        # panel scales those (remembered between sessions).
+        self.smaller_btn = QPushButton("A\u2212")
+        self.smaller_btn.setToolTip(self.tr("Smaller text"))
+        self.smaller_btn.clicked.connect(lambda: self.change_text_scale(-1))
+        nav_layout.addWidget(self.smaller_btn)
+        self.larger_btn = QPushButton("A+")
+        self.larger_btn.setToolTip(self.tr("Larger text"))
+        self.larger_btn.clicked.connect(lambda: self.change_text_scale(+1))
+        nav_layout.addWidget(self.larger_btn)
+
         nav_layout.addStretch()
 
         self.prev_btn = QPushButton(self.tr("< Previous"))
@@ -302,7 +313,7 @@ class TutorialPanel(QWidget):
                 "font-family: monospace",
                 "font-family: 'Courier New', Courier, monospace"
             )
-            self.content_browser.setHtml(html_content)
+            self.content_browser.setHtml(self.scale_font_sizes(html_content, self.text_scale()))
 
         except Exception as e:
             self.content_browser.setHtml(
@@ -311,6 +322,33 @@ class TutorialPanel(QWidget):
             )
 
         self.update_page_indicator()
+
+    TEXT_SCALES = (1.0, 1.25, 1.5, 1.75, 2.0)
+
+    @classmethod
+    def scale_font_sizes(cls, html, factor):
+        """Multiply every ``font-size: Npx`` in the page by ``factor``."""
+        import re
+        if factor == 1.0:
+            return html
+        return re.sub(r"font-size:\s*(\d+(?:\.\d+)?)px",
+                      lambda m: f"font-size: {round(float(m.group(1)) * factor, 1)}px", html)
+
+    def text_scale(self):
+        from utils.config import Config
+        try:
+            value = float(Config.get("tutorial_text_scale", 1.0))
+        except (TypeError, ValueError):
+            value = 1.0
+        return value if value in self.TEXT_SCALES else 1.0
+
+    def change_text_scale(self, step):
+        from utils.config import Config
+        scales = self.TEXT_SCALES
+        i = max(0, min(len(scales) - 1, scales.index(self.text_scale()) + step))
+        Config.set("tutorial_text_scale", scales[i])
+        if self.tutorial_pages:
+            self.load_current_page()
 
     def update_page_indicator(self):
         """Update the page number indicator"""

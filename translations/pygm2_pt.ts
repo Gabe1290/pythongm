@@ -350,6 +350,16 @@ Deseja salvar mesmo assim?</translation>
         <source>Page {0} of {1}</source>
         <translation>Página {0} de {1}</translation>
     </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Smaller text</source>
+        <translation>Texto menor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Larger text</source>
+        <translation>Texto maior</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

@@ -2496,6 +2496,16 @@ Czy mimo to zapisać?</translation>
         <source>Page {0} of {1}</source>
         <translation>Strona {0} z {1}</translation>
     </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Smaller text</source>
+        <translation>Mniejszy tekst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Larger text</source>
+        <translation>Większy tekst</translation>
+    </message>
 </context>
 <context>
     <name>BackgroundLayersDialog</name>

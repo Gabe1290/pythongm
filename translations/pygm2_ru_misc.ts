@@ -562,6 +562,16 @@
         <source>Page {0} of {1}</source>
         <translation>Страница {0} из {1}</translation>
     </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Smaller text</source>
+        <translation>Уменьшить текст</translation>
+    </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Larger text</source>
+        <translation>Увеличить текст</translation>
+    </message>
 </context>
 <context>
     <name>PlaygroundEditor</name>

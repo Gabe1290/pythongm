@@ -10498,6 +10498,16 @@ Voulez-vous quand même enregistrer ?</translation>
         <source>Page {0} of {1}</source>
         <translation>Page {0} sur {1}</translation>
     </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Smaller text</source>
+        <translation>Texte plus petit</translation>
+    </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Larger text</source>
+        <translation>Texte plus grand</translation>
+    </message>
 </context>
 <context>
     <name>ViewConfigDialog</name>

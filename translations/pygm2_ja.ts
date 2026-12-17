@@ -1443,6 +1443,16 @@ Do you want to save anyway?</source>
         <source>Page {0} of {1}</source>
         <translation>ページ {0} / {1}</translation>
     </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Smaller text</source>
+        <translation>文字を小さく</translation>
+    </message>
+    <message>
+        <location filename="../widgets/tutorial_panel.py" line="127"/>
+        <source>Larger text</source>
+        <translation>文字を大きく</translation>
+    </message>
 </context>
 <context>
     <name>AutoSaveSettingsDialog</name>
