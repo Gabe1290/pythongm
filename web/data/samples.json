@@ -221,6 +221,28 @@
    "zip": "samples/views_2.zip"
   },
   {
+   "id": "fichier_1",
+   "title": "File Exchange — Tic-Tac-Toe",
+   "editions": [
+    "beginner"
+   ],
+   "supported": false,
+   "unsupported_reasons": [
+    "needs the multiplayer_files extension (action end_turn)",
+    "needs the multiplayer_files extension (action host_game_files)",
+    "needs the multiplayer_files extension (action join_game_files)",
+    "needs the multiplayer_files extension (action set_shared_var_files)",
+    "needs the multiplayer_files extension (event file_session_lost)",
+    "needs the multiplayer_files extension (event file_session_started)"
+   ],
+   "needs_python": false,
+   "assets": {
+    "objects": 1,
+    "rooms": 1
+   },
+   "zip": "samples/fichier_1.zip"
+  },
+  {
    "id": "microbit_1",
    "title": "micro:bit — Dice and Moods",
    "editions": [

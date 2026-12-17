@@ -125,6 +125,7 @@ EDITIONS = {
             "treasure",
             "sky_strike_1",
             "microbit_1",
+            "fichier_1",  # the finished Tic-Tac-Toe of Tutorial 10 (needs the File Exchange extension)
         ],
     },
     "advanced": {

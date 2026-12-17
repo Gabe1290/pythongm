@@ -61,7 +61,8 @@
     "views_2",
     "treasure",
     "sky_strike_1",
-    "microbit_1"
+    "microbit_1",
+    "fichier_1"
    ],
    "hide_advanced_object_editor_tabs": false,
    "simplify_blockly_chrome": false,

@@ -73,7 +73,7 @@ def test_unknown_edition_key_shows_all(monkeypatch):
 
 def test_beginner_whitelist_matches_the_shipped_non_raycast_samples():
     """The beginner list should be exactly the real sample folders minus
-    raycast_*, block_world_*, multiplayer_lan_*, reseau_*, fichier_*, thymio_* and
+    raycast_*, block_world_*, multiplayer_lan_*, reseau_*, thymio_* and
     mon_bloc_1 (the first two change the view shape and are the most
     advanced; the multiplayer samples -- both socket-based and
     file-exchange -- need two separate processes/machines to
@@ -84,7 +84,7 @@ def test_beginner_whitelist_matches_the_shipped_non_raycast_samples():
     lingers."""
     shipped = sorted(p.name for p in (REPO_ROOT / "samples").iterdir()
                      if (p / "project.json").exists())
-    _advanced_prefixes = ("raycast", "block_world", "multiplayer_lan", "reseau", "fichier", "thymio")
+    _advanced_prefixes = ("raycast", "block_world", "multiplayer_lan", "reseau", "thymio")
     _advanced_exact = {"mon_bloc_1"}
     expected = [s for s in shipped
                 if not s.startswith(_advanced_prefixes) and s not in _advanced_exact]
@@ -98,3 +98,12 @@ def test_welcome_tab_uses_the_filter(monkeypatch):
     # Both the sample grid and the guide chooser route SAMPLE_PROJECTS through
     # the filter, so they stay in step when the edition changes.
     assert src.count("filter_samples_for_edition(SAMPLE_PROJECTS)") == 2
+
+
+def test_beginner_shows_the_sample_tutorial_10_points_to():
+    """Tutorial 10 tells students to compare with the bundled fichier_1 sample."""
+    assert "fichier_1" in EDITIONS["beginner"]["sample_folders"]
+    assert (REPO_ROOT / "samples" / "fichier_1" / "project.json").exists()
+    for lang in ("", "fr/", "pl/"):
+        page = (REPO_ROOT / "Tutorials" / f"{lang}10_file_exchange_multiplayer" / "01_introduction.html").read_text(encoding="utf-8")
+        assert "File Exchange Multiplayer" in " ".join(page.split()) and "fichier_1" in page
