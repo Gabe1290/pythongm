@@ -594,7 +594,7 @@ async function playGame() {
   $('playArea').hidden = false; $('stop').hidden = false; $('play').hidden = true;
   const log = $('console');
   try {
-    state.game = await play(p, $('game'), { language: getLanguage(), onConsole: ({ level, text }) => {
+    state.game = await play(p, $('game'), { language: getLanguage(), onStop: stopGame, onConsole: ({ level, text }) => {
       if (log.children.length >= 200) log.firstChild.remove();
       const li = document.createElement('li');
       li.dataset.level = level; li.textContent = text;        // text from the game: never innerHTML
@@ -679,7 +679,7 @@ function applyTexts() {
   document.documentElement.lang = getLanguage();
   $('title').textContent = t('title');
   tool('newProject', t('newProject')); tool('open', t('open')); tool('save', t('save'), 'Ctrl+S');
-  tool('play', t('play'), 'F5'); tool('stop', t('stop'));
+  tool('play', t('play'), 'F5'); tool('stop', t('stop'), 'Esc');
   tool('exportGame', t('exportGame'));
   tool('import', t('importFiles'));
   tool('lessons', t('lessons'));
@@ -801,6 +801,7 @@ async function init() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('mainMenu').hidden) { setMenu(false); $('menuButton').focus(); return; }
     if (e.key === 'Escape' && !$('treeMenu') && state.drawers.onEscape()) return;
+    if (e.key === 'Escape' && state.game) { e.preventDefault(); stopGame(); return; }     // Esc stops the game being tested
     onShortcut(e);
   });
   document.addEventListener('dragover', (ev) => ev.preventDefault());

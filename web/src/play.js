@@ -15,6 +15,8 @@ import { browserProbe } from './image_probe.js';
 const REPORTER = `<script>
 (function () {
   function send(level, text) { try { parent.postMessage({ pygmConsole: true, level: level, text: String(text) }, '*'); } catch (e) {} }
+  // Esc stops the game (the editor listens for this): the key goes to the game's frame, not to the editor.
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape') { try { parent.postMessage({ pygmStop: true }, '*'); } catch (err) {} } });
   window.addEventListener('error', function (e) { send('error', e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')); });
   window.addEventListener('unhandledrejection', function (e) { send('error', 'Unhandled: ' + (e.reason && e.reason.message || e.reason)); });
   ['error', 'warn'].forEach(function (level) {
@@ -40,9 +42,10 @@ async function loadRuntime(base) {
 
 /**
  * Starts the project in `container` (replacing any game already there).
- * Returns { frame, bundle, stop }. onConsole({level, text}) receives errors and warnings from the game.
+ * Returns { frame, bundle, stop }. onConsole({level, text}) receives errors and warnings from the game;
+ * onStop() is called when the player presses Esc in the game.
  */
-export async function play(project, container, { onConsole = () => {}, language = 'en', base = document.baseURI } = {}) {
+export async function play(project, container, { onConsole = () => {}, onStop = () => {}, language = 'en', base = document.baseURI } = {}) {
   const runtime = await loadRuntime(base);
   const bundle = await buildBundle(project.toFiles(), { language, notices: runtime.notices, probe: browserProbe });
   const html = await buildPage(bundle, runtime, { headExtra: REPORTER });
@@ -52,7 +55,9 @@ export async function play(project, container, { onConsole = () => {}, language 
   frame.setAttribute('title', bundle.name);
   frame.style.cssText = `width:100%;max-width:${bundle.width + 40}px;height:${bundle.height + 170}px;border:1px solid #5b6b99;border-radius:.4rem;background:#111`;
   const listener = (ev) => {
-    if (ev.source !== frame.contentWindow || !ev.data || ev.data.pygmConsole !== true) return;
+    if (ev.source !== frame.contentWindow || !ev.data) return;
+    if (ev.data.pygmStop === true) { onStop(); return; }
+    if (ev.data.pygmConsole !== true) return;
     onConsole({ level: ev.data.level === 'warn' ? 'warn' : 'error', text: String(ev.data.text).slice(0, 2000) });
   };
   window.addEventListener('message', listener);
