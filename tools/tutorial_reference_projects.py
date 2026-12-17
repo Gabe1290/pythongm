@@ -648,7 +648,7 @@ def _cond(expression, then_actions, else_actions=None):
 def build_t10(root, phase=4, folder="tictactoe_files", draw_colour=True):
     p = Project(root, "TicTacToeFiles", 1024, 768)
     name = lambda c, r: f"cell_{c}_{r}"
-    box = lambda c, r: f"mouse_x >= {170 + 100 * c} and mouse_x < {270 + 100 * c} and mouse_y >= {90 + 100 * r} and mouse_y < {190 + 100 * r}"
+    box = lambda c, r: f"mouse_x >= {90 + 100 * c} and mouse_x < {190 + 100 * c} and mouse_y >= {90 + 100 * r} and mouse_y < {190 + 100 * r}"
     create = [act("set_variable", variable=name(c, r), value='""') for c, r in T10_CELLS]
     draw = []
     if draw_colour:
@@ -663,12 +663,12 @@ def build_t10(root, phase=4, folder="tictactoe_files", draw_colour=True):
             "j": {"actions": [act("join_game_files", folder=folder, player_name="Player 2"),
                               act("set_variable", variable="my_mark", value='"O"')]}}
         draw.append(_cond("global.waiting_for_players == 1", [
-            act("draw_text", text='"Waiting for opponent..."', x=170, y=40), act("exit_event")],
-            [act("draw_text", text='"You are " + my_mark', x=170, y=40)]))
-    draw += [act("draw_line", x1=270, y1=90, x2=270, y2=390), act("draw_line", x1=370, y1=90, x2=370, y2=390),
-             act("draw_line", x1=170, y1=190, x2=470, y2=190), act("draw_line", x1=170, y1=290, x2=470, y2=290)]
+            act("draw_text", text='"Waiting for opponent..."', x=90, y=40), act("exit_event")],
+            [act("draw_text", text='"You are " + my_mark', x=90, y=40)]))
+    draw += [act("draw_line", x1=190, y1=90, x2=190, y2=390), act("draw_line", x1=290, y1=90, x2=290, y2=390),
+             act("draw_line", x1=90, y1=190, x2=390, y2=190), act("draw_line", x1=90, y1=290, x2=390, y2=290)]
     if phase < 3:
-        draw += [_cond(f'{name(c, r)} != ""', [act("draw_text", text=name(c, r), x=205 + 100 * c, y=115 + 100 * r)])
+        draw += [_cond(f'{name(c, r)} != ""', [act("draw_text", text=name(c, r), x=125 + 100 * c, y=115 + 100 * r)])
                  for c, r in T10_CELLS]
         ev["mouse_left_press"] = {"actions": [
             _cond(f'{name(c, r)} == "" and {box(c, r)}', [act("set_variable", variable=name(c, r), value='"X"')])
@@ -686,7 +686,7 @@ def build_t10(root, phase=4, folder="tictactoe_files", draw_colour=True):
             _cond(f'{name(c, r)} == "" and my_turn == 1 and {box(c, r)}', [
                 act("set_shared_var_files", name=name(c, r), value="my_mark"), act("end_turn")])
             for c, r in T10_CELLS]}
-        draw += [_cond(f"global.{name(c, r)} != 0", [act("draw_text", text=f"global.{name(c, r)}", x=205 + 100 * c, y=115 + 100 * r)])
+        draw += [_cond(f"global.{name(c, r)} != 0", [act("draw_text", text=f"global.{name(c, r)}", x=125 + 100 * c, y=115 + 100 * r)])
                  for c, r in T10_CELLS]
     if phase >= 4:
         create.append(act("set_variable", variable="winner", value='""'))
@@ -694,12 +694,12 @@ def build_t10(root, phase=4, folder="tictactoe_files", draw_colour=True):
             _cond(f"global.{name(*a)} == global.{name(*b)} and global.{name(*b)} == global.{name(*c)} and global.{name(*a)} != 0",
                   [act("set_variable", variable="winner", value=f"global.{name(*a)}")])
             for a, b, c in T10_LINES]}
-        draw.append(_cond('winner != ""', [act("draw_text", text='winner + " wins! Press SPACE to play again."', x=80, y=650)]))
+        draw.append(_cond('winner != ""', [act("draw_text", text='winner + " wins! Press SPACE to play again."', x=20, y=430)]))
         ev.setdefault("keyboard_press", {})["space"] = {"actions": [_cond('winner != ""', [act("leave_game_files")])]}
     ev["create"] = {"actions": create}
     ev["draw"] = {"actions": draw}
     p.obj("obj_game", "", ev)
-    p.room("room_board", 1024, 768, [("obj_game", 10, 10)])
+    p.room("room_board", 480, 480, [("obj_game", 10, 10)])
     return p.save()
 
 

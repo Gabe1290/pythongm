@@ -9,6 +9,7 @@ import os
 import sys
 import zipfile
 from pathlib import Path
+import json
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
@@ -1119,7 +1120,7 @@ def test_t09_with_no_coins_placed_the_win_room_appears_at_once(tmp_path):
 import copy as _copy
 import time as _time
 
-GRID_X0, GRID_Y0, CELL = 170, 90, 100
+GRID_X0, GRID_Y0, CELL = 90, 90, 100
 
 
 def _t10_project(tmp_path, phase=4, **kw):
@@ -1228,7 +1229,7 @@ def test_t10_phase1_board_is_invisible_without_a_draw_colour_and_visible_with_on
         def script(f, post, r, seen):
             if f == 3:
                 inst = insts(r, "obj_game")[0]
-                inst.mouse_x, inst.mouse_y = 220, 140
+                inst.mouse_x, inst.mouse_y = 140, 140
                 inst.action_executor.execute_event(inst, "mouse_left_press", inst._cached_object_data["events"])
             if f == 6:
                 got["img"] = Image.frombytes("RGB", r.screen.get_size(), pygame.image.tostring(r.screen, "RGB"))
@@ -1245,7 +1246,7 @@ def test_t10_phase1_click_marks_an_empty_cell_once(tmp_path):
     def script(f, post, r, seen):
         inst = insts(r, "obj_game")[0]
         if f in (3, 4):
-            inst.mouse_x, inst.mouse_y = 220, 140
+            inst.mouse_x, inst.mouse_y = 140, 140
             inst.action_executor.execute_event(inst, "mouse_left_press", inst._cached_object_data["events"])
             inst.cell_0_0_first = getattr(inst, "cell_0_0", None)
         if f == 3:
@@ -1606,3 +1607,12 @@ def test_raycast_checkpoint_projects_load_and_render(tmp_path, folder):
 def test_every_tutorial_with_a_builder_ships_a_checkpoint_zip(tmp_path):
     zips = {p.name for p in trp.build_checkpoint_zips(tmp_path)}
     assert {f"{f}_checkpoints.zip" for f in trp.BUILDERS} == zips
+
+
+def test_t10_room_is_480_square_and_the_board_fits_in_it(tmp_path):
+    """The Tic-Tac-Toe lesson renames the project's existing room and sets it to 480x480."""
+    path = trp.build_t10(tmp_path, 1)
+    room = json.loads(Path(path).read_text(encoding="utf-8"))["assets"]["rooms"]["room_board"]
+    assert (room["width"], room["height"]) == (480, 480)
+    assert GRID_X0 >= 0 and GRID_Y0 >= 0
+    assert GRID_X0 + 3 * CELL <= 480 and GRID_Y0 + 3 * CELL <= 480

@@ -49,8 +49,10 @@
         <ol>
             <li>Kliknij prawym przyciskiem na <strong>Obiekty</strong> &rarr; <strong>Utwórz nowy obiekt</strong></li>
             <li>Nazwij go <code>obj_game</code>, sprite nie jest potrzebny (zostaw niewidzialny)</li>
-            <li>Kliknij prawym przyciskiem na <strong>Sale</strong> &rarr; <strong>Utwórz nową salę</strong>,
-            nazwij ją <code>room_board</code></li>
+            <li>Każdy nowy projekt zawiera już salę o nazwie <code>room0</code>. Kliknij ją prawym przyciskiem pod
+            <strong>Sale</strong>, wybierz <strong>Zmień nazwę</strong> i nazwij ją <code>room_board</code></li>
+            <li>Zaznacz <code>room_board</code> i w panelu <strong>Właściwości</strong> ustaw jej
+            <strong>Szerokość</strong> i <strong>Wysokość</strong> na <code>480</code> (sala 480&times;480)</li>
             <li>Umieść <strong>jedną instancję</strong> <code>obj_game</code>
             w dowolnym miejscu w <code>room_board</code></li>
         </ol>
@@ -88,15 +90,15 @@
 
     <h2>Narysuj siatkę</h2>
     <div class="step">
-        <p>Plansza 300&times;300 zaczynająca się w (170, 90) &mdash; trzy
+        <p>Plansza 300&times;300 zaczynająca się w (90, 90) &mdash; trzy
         kolumny po 100 pikseli, trzy wiersze po 100 pikseli:</p>
         <div class="blockly-group">
             <span class="block block-event">Gdy rysowanie</span><br>
             <span class="block block-draw block-indent">Ustaw kolor rysowania <span class="block-text">#ffffff</span></span><br>
-            <span class="block block-draw block-indent">Rysuj linię od x:<span class="block-num">270</span> y:<span class="block-num">90</span> do x:<span class="block-num">270</span> y:<span class="block-num">390</span></span><br>
-            <span class="block block-draw block-indent">Rysuj linię od x:<span class="block-num">370</span> y:<span class="block-num">90</span> do x:<span class="block-num">370</span> y:<span class="block-num">390</span></span><br>
-            <span class="block block-draw block-indent">Rysuj linię od x:<span class="block-num">170</span> y:<span class="block-num">190</span> do x:<span class="block-num">470</span> y:<span class="block-num">190</span></span><br>
-            <span class="block block-draw block-indent">Rysuj linię od x:<span class="block-num">170</span> y:<span class="block-num">290</span> do x:<span class="block-num">470</span> y:<span class="block-num">290</span></span>
+            <span class="block block-draw block-indent">Rysuj linię od x:<span class="block-num">190</span> y:<span class="block-num">90</span> do x:<span class="block-num">190</span> y:<span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Rysuj linię od x:<span class="block-num">290</span> y:<span class="block-num">90</span> do x:<span class="block-num">290</span> y:<span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Rysuj linię od x:<span class="block-num">90</span> y:<span class="block-num">190</span> do x:<span class="block-num">390</span> y:<span class="block-num">190</span></span><br>
+            <span class="block block-draw block-indent">Rysuj linię od x:<span class="block-num">90</span> y:<span class="block-num">290</span> do x:<span class="block-num">390</span> y:<span class="block-num">290</span></span>
         </div>
         <p><strong>Najpierw ustaw kolor rysowania!</strong> Linie i tekst są domyślnie rysowane na czarno, a nowa sala też jest czarna &mdash;
         bez białego bloku <strong>Ustaw kolor rysowania</strong> na początku zdarzenia Gdy rysowanie zobaczyłbyś pusty ekran.
@@ -109,7 +111,7 @@
         myszy względem prostokąta tego pola. Pole (0,0), w pełni rozpisane:</p>
         <div class="blockly-group">
             <span class="block block-event">Mysz: Lewy przycisk wciśnięty</span><br>
-            <span class="block block-control block-indent">Jeśli <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 170 and mouse_x &lt; 270 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> wtedy</span><br>
+            <span class="block block-control block-indent">Jeśli <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> wtedy</span><br>
             <span class="block block-control block-indent2">Ustaw zmienną <span class="block-text">cell_0_0</span> na <span class="block-text">X</span></span>
         </div>
         <p style="margin-top: 8px; font-style: italic;">Powtórz dokładnie ten
@@ -117,14 +119,14 @@
         własny prostokąt:</p>
         <table class="cells">
             <tr><th>Pole</th><th>zakres x</th><th>zakres y</th></tr>
-            <tr><td>cell_1_0</td><td>270&ndash;370</td><td>90&ndash;190</td></tr>
-            <tr><td>cell_2_0</td><td>370&ndash;470</td><td>90&ndash;190</td></tr>
-            <tr><td>cell_0_1</td><td>170&ndash;270</td><td>190&ndash;290</td></tr>
-            <tr><td>cell_1_1</td><td>270&ndash;370</td><td>190&ndash;290</td></tr>
-            <tr><td>cell_2_1</td><td>370&ndash;470</td><td>190&ndash;290</td></tr>
-            <tr><td>cell_0_2</td><td>170&ndash;270</td><td>290&ndash;390</td></tr>
-            <tr><td>cell_1_2</td><td>270&ndash;370</td><td>290&ndash;390</td></tr>
-            <tr><td>cell_2_2</td><td>370&ndash;470</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_0</td><td>190&ndash;290</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_2_0</td><td>290&ndash;390</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_0_1</td><td>90&ndash;190</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_1_1</td><td>190&ndash;290</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_2_1</td><td>290&ndash;390</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_0_2</td><td>90&ndash;190</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_2</td><td>190&ndash;290</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_2_2</td><td>290&ndash;390</td><td>290&ndash;390</td></tr>
         </table>
         <p style="font-style: italic;">Na razie tylko X &mdash; naprzemienne
         X i O dla dwóch prawdziwych graczy dodaje Etap 3.</p>
@@ -137,7 +139,7 @@
         <div class="blockly-group">
             <span class="block block-event">Gdy rysowanie</span><br>
             <span class="block block-control block-indent">Jeśli <span class="block-text">cell_0_0 != ""</span> wtedy</span><br>
-            <span class="block block-draw block-indent2">Rysuj tekst <span class="block-text">cell_0_0</span> na x:<span class="block-num">205</span> y:<span class="block-num">115</span></span>
+            <span class="block block-draw block-indent2">Rysuj tekst <span class="block-text">cell_0_0</span> na x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
         </div>
         <p style="font-style: italic;">Ten sam kształt dla pozostałych ośmiu
         (dodaj 100 do x na kolumnę, 100 do y na wiersz, zgodnie z powyższą tabelą).</p>

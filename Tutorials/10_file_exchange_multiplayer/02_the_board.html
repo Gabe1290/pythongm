@@ -44,13 +44,15 @@
         </ol>
     </div>
 
-    <h2>Create the Game Object and Room</h2>
+    <h2>Create the Game Object and Set Up the Room</h2>
     <div class="step">
         <ol>
             <li>Right-click <strong>Objects</strong> &rarr; <strong>Create New Object</strong></li>
             <li>Name it <code>obj_game</code>, no sprite needed (leave it invisible)</li>
-            <li>Right-click <strong>Rooms</strong> &rarr; <strong>Create New Room</strong>,
-            name it <code>room_board</code></li>
+            <li>Every new project already contains a room called <code>room0</code>. Right-click it under
+            <strong>Rooms</strong>, select <strong>Rename</strong> and name it <code>room_board</code></li>
+            <li>Select <code>room_board</code> and, in the <strong>Properties</strong> panel, set its
+            <strong>Width</strong> and <strong>Height</strong> to <code>480</code> (a 480&times;480 room)</li>
             <li>Place <strong>one instance</strong> of <code>obj_game</code>
             anywhere in <code>room_board</code></li>
         </ol>
@@ -88,15 +90,15 @@
 
     <h2>Draw the Grid</h2>
     <div class="step">
-        <p>A 300&times;300 board starting at (170, 90) &mdash; three
+        <p>A 300&times;300 board starting at (90, 90) &mdash; three
         100-pixel columns, three 100-pixel rows:</p>
         <div class="blockly-group">
             <span class="block block-event">When drawing</span><br>
             <span class="block block-draw block-indent">Set Draw Color Color: <span class="block-text">#ffffff</span></span><br>
-            <span class="block block-draw block-indent">Draw Line X1: <span class="block-num">270</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">270</span> Y2: <span class="block-num">390</span></span><br>
-            <span class="block block-draw block-indent">Draw Line X1: <span class="block-num">370</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">370</span> Y2: <span class="block-num">390</span></span><br>
-            <span class="block block-draw block-indent">Draw Line X1: <span class="block-num">170</span> Y1: <span class="block-num">190</span> X2: <span class="block-num">470</span> Y2: <span class="block-num">190</span></span><br>
-            <span class="block block-draw block-indent">Draw Line X1: <span class="block-num">170</span> Y1: <span class="block-num">290</span> X2: <span class="block-num">470</span> Y2: <span class="block-num">290</span></span>
+            <span class="block block-draw block-indent">Draw Line X1: <span class="block-num">190</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">190</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Draw Line X1: <span class="block-num">290</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">290</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Draw Line X1: <span class="block-num">90</span> Y1: <span class="block-num">190</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">190</span></span><br>
+            <span class="block block-draw block-indent">Draw Line X1: <span class="block-num">90</span> Y1: <span class="block-num">290</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">290</span></span>
         </div>
         <p><strong>Set Draw Color first!</strong> Lines and text are drawn in black unless you say otherwise, and a new room is black too &mdash;
         without the white <strong>Set Draw Color</strong> block at the top of the When drawing event you would see an empty screen.
@@ -110,7 +112,7 @@
         out:</p>
         <div class="blockly-group">
             <span class="block block-event">When mouse Left Button Pressed</span><br>
-            <span class="block block-control block-indent">If <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 170 and mouse_x &lt; 270 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> then</span><br>
+            <span class="block block-control block-indent">If <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> then</span><br>
             <span class="block block-control block-indent2">Set Variable Variable: cell_0_0 Value: <span class="block-text">"X"</span> Scope: self Relative: off</span>
         </div>
         <p style="margin-top: 8px; font-style: italic;">Repeat the exact
@@ -118,14 +120,14 @@
         its own rectangle:</p>
         <table class="cells">
             <tr><th>Cell</th><th>x range</th><th>y range</th></tr>
-            <tr><td>cell_1_0</td><td>270&ndash;370</td><td>90&ndash;190</td></tr>
-            <tr><td>cell_2_0</td><td>370&ndash;470</td><td>90&ndash;190</td></tr>
-            <tr><td>cell_0_1</td><td>170&ndash;270</td><td>190&ndash;290</td></tr>
-            <tr><td>cell_1_1</td><td>270&ndash;370</td><td>190&ndash;290</td></tr>
-            <tr><td>cell_2_1</td><td>370&ndash;470</td><td>190&ndash;290</td></tr>
-            <tr><td>cell_0_2</td><td>170&ndash;270</td><td>290&ndash;390</td></tr>
-            <tr><td>cell_1_2</td><td>270&ndash;370</td><td>290&ndash;390</td></tr>
-            <tr><td>cell_2_2</td><td>370&ndash;470</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_0</td><td>190&ndash;290</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_2_0</td><td>290&ndash;390</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_0_1</td><td>90&ndash;190</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_1_1</td><td>190&ndash;290</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_2_1</td><td>290&ndash;390</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_0_2</td><td>90&ndash;190</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_2</td><td>190&ndash;290</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_2_2</td><td>290&ndash;390</td><td>290&ndash;390</td></tr>
         </table>
         <p style="font-style: italic;">Only X for now &mdash; alternating
         between X and O for two real players is what Phase 3 adds.</p>
@@ -138,7 +140,7 @@
         <div class="blockly-group">
             <span class="block block-event">When drawing</span><br>
             <span class="block block-control block-indent">If <span class="block-text">cell_0_0 != ""</span> then</span><br>
-            <span class="block block-draw block-indent2">Draw text <span class="block-text">cell_0_0</span> at x:<span class="block-num">205</span> y:<span class="block-num">115</span></span>
+            <span class="block block-draw block-indent2">Draw text <span class="block-text">cell_0_0</span> at x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
         </div>
         <p style="font-style: italic;">Same shape for the other eight (add
         100 to x per column, 100 to y per row, matching the table above).</p>

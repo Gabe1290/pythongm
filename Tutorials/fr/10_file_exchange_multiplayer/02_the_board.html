@@ -51,8 +51,10 @@
             <li>Clic droit sur <strong>Objets</strong> &rarr; <strong>Créer un nouvel objet</strong></li>
             <li>Nommez-le <code>obj_game</code>, aucun sprite nécessaire
             (laissez-le invisible)</li>
-            <li>Clic droit sur <strong>Rooms</strong> &rarr; <strong>Créer une nouvelle salle</strong>,
-            nommez-la <code>room_board</code></li>
+            <li>Chaque nouveau projet contient déjà une salle nommée <code>room0</code>. Faites un clic droit
+            dessus sous <strong>Salles</strong>, sélectionnez <strong>Renommer</strong> et nommez-la <code>room_board</code></li>
+            <li>Sélectionnez <code>room_board</code> et, dans le panneau <strong>Propriétés</strong>, réglez sa
+            <strong>Largeur</strong> et sa <strong>Hauteur</strong> à <code>480</code> (une salle de 480&times;480)</li>
             <li>Placez <strong>une instance</strong> de <code>obj_game</code>
             n'importe où dans <code>room_board</code></li>
         </ol>
@@ -91,15 +93,15 @@
 
     <h2>Dessiner la grille</h2>
     <div class="step">
-        <p>Une grille de 300&times;300 commençant à (170, 90) &mdash; trois
+        <p>Une grille de 300&times;300 commençant à (90, 90) &mdash; trois
         colonnes de 100 pixels, trois rangées de 100 pixels :</p>
         <div class="blockly-group">
             <span class="block block-event">Quand dessiner</span><br>
             <span class="block block-draw block-indent">Définir la couleur de dessin Couleur : <span class="block-text">#ffffff</span></span><br>
-            <span class="block block-draw block-indent">Dessiner une ligne X1: <span class="block-num">270</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">270</span> Y2: <span class="block-num">390</span></span><br>
-            <span class="block block-draw block-indent">Dessiner une ligne X1: <span class="block-num">370</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">370</span> Y2: <span class="block-num">390</span></span><br>
-            <span class="block block-draw block-indent">Dessiner une ligne X1: <span class="block-num">170</span> Y1: <span class="block-num">190</span> X2: <span class="block-num">470</span> Y2: <span class="block-num">190</span></span><br>
-            <span class="block block-draw block-indent">Dessiner une ligne X1: <span class="block-num">170</span> Y1: <span class="block-num">290</span> X2: <span class="block-num">470</span> Y2: <span class="block-num">290</span></span>
+            <span class="block block-draw block-indent">Dessiner une ligne X1: <span class="block-num">190</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">190</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Dessiner une ligne X1: <span class="block-num">290</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">290</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Dessiner une ligne X1: <span class="block-num">90</span> Y1: <span class="block-num">190</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">190</span></span><br>
+            <span class="block block-draw block-indent">Dessiner une ligne X1: <span class="block-num">90</span> Y1: <span class="block-num">290</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">290</span></span>
         </div>
         <p><strong>Réglez d'abord la couleur de dessin !</strong> Les lignes et le texte sont dessinés en noir sauf indication contraire, et une nouvelle salle est noire aussi &mdash;
         sans le bloc <strong>Définir la couleur de dessin</strong> blanc en haut de l'événement Quand dessiner, vous verriez un écran vide.
@@ -113,7 +115,7 @@
         détaillée :</p>
         <div class="blockly-group">
             <span class="block block-event">Quand souris Left Button Pressed</span><br>
-            <span class="block block-control block-indent">Si <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 170 and mouse_x &lt; 270 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> alors</span><br>
+            <span class="block block-control block-indent">Si <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> alors</span><br>
             <span class="block block-control block-indent2">Définir une variable Variable : cell_0_0 Valeur : <span class="block-text">"X"</span> Portée : self Relatif : non</span>
         </div>
         <p style="margin-top: 8px; font-style: italic;">Répétez exactement
@@ -121,14 +123,14 @@
         variable et son propre rectangle :</p>
         <table class="cells">
             <tr><th>Case</th><th>plage x</th><th>plage y</th></tr>
-            <tr><td>cell_1_0</td><td>270&ndash;370</td><td>90&ndash;190</td></tr>
-            <tr><td>cell_2_0</td><td>370&ndash;470</td><td>90&ndash;190</td></tr>
-            <tr><td>cell_0_1</td><td>170&ndash;270</td><td>190&ndash;290</td></tr>
-            <tr><td>cell_1_1</td><td>270&ndash;370</td><td>190&ndash;290</td></tr>
-            <tr><td>cell_2_1</td><td>370&ndash;470</td><td>190&ndash;290</td></tr>
-            <tr><td>cell_0_2</td><td>170&ndash;270</td><td>290&ndash;390</td></tr>
-            <tr><td>cell_1_2</td><td>270&ndash;370</td><td>290&ndash;390</td></tr>
-            <tr><td>cell_2_2</td><td>370&ndash;470</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_0</td><td>190&ndash;290</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_2_0</td><td>290&ndash;390</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_0_1</td><td>90&ndash;190</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_1_1</td><td>190&ndash;290</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_2_1</td><td>290&ndash;390</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_0_2</td><td>90&ndash;190</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_2</td><td>190&ndash;290</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_2_2</td><td>290&ndash;390</td><td>290&ndash;390</td></tr>
         </table>
         <p style="font-style: italic;">Seulement X pour l'instant &mdash;
         alterner entre X et O pour deux vrais joueurs, c'est ce que la
@@ -142,7 +144,7 @@
         <div class="blockly-group">
             <span class="block block-event">Quand dessiner</span><br>
             <span class="block block-control block-indent">Si <span class="block-text">cell_0_0 != ""</span> alors</span><br>
-            <span class="block block-draw block-indent2">Dessiner texte <span class="block-text">cell_0_0</span> à x:<span class="block-num">205</span> y:<span class="block-num">115</span></span>
+            <span class="block block-draw block-indent2">Dessiner texte <span class="block-text">cell_0_0</span> à x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
         </div>
         <p style="font-style: italic;">Même forme pour les huit autres
         (ajoutez 100 à x par colonne, 100 à y par rangée, selon le tableau

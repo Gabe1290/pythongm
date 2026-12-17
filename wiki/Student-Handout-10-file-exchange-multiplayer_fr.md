@@ -16,10 +16,10 @@ Un morpion pour deux joueurs sur deux ordinateurs, sans connexion en direct : ch
 
 ## Phase 1 : Le plateau
 
-- [ ] **1.** Crée un projet `TicTacToeFiles` avec le modèle **Projet vide**. Crée `obj_game` (sans sprite) et une salle `room_board`, et place un `obj_game` dedans.
+- [ ] **1.** Crée un projet `TicTacToeFiles` avec le modèle **Projet vide**. Crée `obj_game` (sans sprite). Renomme la salle existante `room0` en `room_board`, règle sa taille à 480×480, et place un `obj_game` dedans.
 - [ ] **2.** Dans `obj_game`, événement **Quand créé** : mets neuf variables à un texte vide : `cell_0_0`, `cell_1_0`, `cell_2_0`, `cell_0_1`, `cell_1_1`, `cell_2_1`, `cell_0_2`, `cell_1_2`, `cell_2_2` (colonne d'abord, puis rangée).
-- [ ] **3.** Événement **Quand dessiner** : d'abord *Définir la couleur de dessin* en blanc. Puis quatre actions *Dessiner une ligne* pour la grille : x 270 et 370 de y 90 à 390, et y 190 et 290 de x 170 à 470.
-- [ ] **4.** **Souris : Bouton gauche pressé** : neuf **Si**, un par case, comme `cell_0_0 == "" and mouse_x >= 170 and mouse_x < 270 and mouse_y >= 90 and mouse_y < 190` alors *Définir une variable* `cell_0_0` à X.
+- [ ] **3.** Événement **Quand dessiner** : d'abord *Définir la couleur de dessin* en blanc. Puis quatre actions *Dessiner une ligne* pour la grille : x 190 et 290 de y 90 à 390, et y 190 et 290 de x 90 à 390.
+- [ ] **4.** **Souris : Bouton gauche pressé** : neuf **Si**, un par case, comme `cell_0_0 == "" and mouse_x >= 90 and mouse_x < 190 and mouse_y >= 90 and mouse_y < 190` alors *Définir une variable* `cell_0_0` à X.
 - [ ] **5.** Dans l'événement **Quand dessiner** : pour chaque case, *Si* la variable n'est pas vide, *Dessiner texte* dans la case (ajoute 100 à x par colonne et à y par rangée).
 
 > **Réussi:** **Tu dois voir :** appuie sur **F5**. Une grille blanche apparaît. Cliquer sur une case y met un X ; cliquer de nouveau ne fait rien.
