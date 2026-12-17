@@ -26,7 +26,7 @@ from config.blockly_config import PRESETS, BlocklyConfig
 from config.editions import EDITIONS
 
 # Runtime action names the builders use that differ from the block name.
-ACTION_ALIASES = {"end_game": "game_end"}
+ACTION_ALIASES = {"end_game": "game_end", "move_grid": "grid_move"}  # action name -> block
 
 # Tutorial folder -> reference-project builder. 01 builds nothing; 17
 # (micro:bit) is extension-only.
@@ -112,9 +112,10 @@ def test_edition_offers_every_block_its_tutorials_use(edition_key):
 
 
 def test_beginner_offers_everything_junior_does():
-    """Beginner and Junior show the same tutorials; Junior's set also covers
-    blocks the lesson pages name that the builders express another way."""
-    assert EDITIONS["beginner"]["tutorial_folders"] == EDITIONS["junior"]["tutorial_folders"]
+    """Beginner shows every tutorial Junior does (plus Sokoban and Tic-Tac-Toe);
+    Junior's set also covers blocks the lesson pages name that the builders
+    express another way."""
+    assert set(EDITIONS["junior"]["tutorial_folders"]) <= set(EDITIONS["beginner"]["tutorial_folders"])
     missing = set(BlocklyConfig.JUNIOR_BLOCKS) - PRESETS["beginner"].enabled_blocks
     assert not missing, f"beginner lacks junior blocks: {sorted(missing)}"
 
@@ -256,6 +257,11 @@ def test_sokoban_and_tictactoe_are_buildable_in_every_preset_above_junior(folder
     """Students building these two tutorials found Move Grid, If Can Push,
     Draw Line and the mouse event missing (2026-12-17)."""
     enabled = PRESETS[preset].enabled_blocks
-    enabled = enabled | {"move_grid"} if "grid_move" in enabled else enabled
     gap = (_core_blocks_used(folder) | _event_blocks_used(folder)) - enabled
     assert not gap, f"{preset} lacks {sorted(gap)} for {folder}"
+
+
+def test_beginner_lists_the_sokoban_and_tictactoe_tutorials():
+    folders = EDITIONS["beginner"]["tutorial_folders"]
+    assert "05_sokoban" in folders and "10_file_exchange_multiplayer" in folders
+    assert "05_sokoban" not in EDITIONS["junior"]["tutorial_folders"]

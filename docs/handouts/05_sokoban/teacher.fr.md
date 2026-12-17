@@ -4,7 +4,7 @@ Document d'accompagnement du tutoriel intégré (**Aide > Tutoriels > Sokoban : 
 
 ## Vue d'ensemble
 
-Les élèves construisent un puzzle de Sokoban en trois phases : un joueur qui se déplace sur une grille, des caisses qu'on peut pousser, et des cibles avec un retour visuel. Notions nouvelles : le **déplacement sur grille** (pas fixes de 32 pixels), l'événement **Touche pressée**, **Si peut pousser**, le **changement de sprite** avec un événement Pas, et la **conception de niveau**.
+Les élèves construisent un puzzle de Sokoban en trois phases : un joueur qui se déplace sur une grille, des caisses qu'on peut pousser, et des cibles avec un retour visuel. Notions nouvelles : le **déplacement sur grille** (pas fixes de 32 pixels), l'événement **Touche pressée**, **Si peut pousser**, le **changement de sprite** avec un événement À chaque étape, et la **conception de niveau**.
 
 > INFO: La vraie leçon, c'est la conception de puzzles. Demandez aux élèves de résoudre les niveaux des autres : un niveau avec moins de cibles que de caisses, ou avec une caisse dans un coin, ne peut pas être résolu.
 
@@ -28,18 +28,18 @@ Pour une séance de 45 minutes, arrêtez-vous après la phase 2 et terminez la p
 
 - Utilisez des événements **Touche pressée** (une fois par appui), pas *Clavier* (maintenue). Avec des touches maintenues, le joueur courrait.
 - *Déplacer grille* de taille **32** correspond à la grille de la salle, qui est de 32. La salle fait 320×320, et l'accrochage à la grille 32×32 dans l'éditeur de salle garde les objets alignés ; des objets non alignés donnent un mouvement bizarre.
-- Le joueur a besoin de **En collision avec obj_wall** avec *Arrêter le mouvement*, et `obj_wall` doit être Solide.
+- Le joueur a besoin de **Quand collision avec obj_wall** avec *Arrêter le mouvement*, et `obj_wall` doit être Solide.
 
 **Phase 2 : pousser des caisses**
 
 - La poussée se fait dans l'événement de collision **du joueur** : *Si peut pousser (facing)* puis *Pousser l'autre instance 32*. Si la poussée est bloquée (mur ou autre caisse derrière), le joueur s'arrête.
-- La caisse doit être Solide et a aussi besoin de son propre événement **En collision avec obj_wall** avec *Arrêter le mouvement*.
+- La caisse doit être Solide et a aussi besoin de son propre événement **Quand collision avec obj_wall** avec *Arrêter le mouvement*.
 - Une caisse contre un mur (ou dans un coin) au départ est coincée ; dites aux élèves de ne pas placer de caisses dans les coins.
 
 **Phase 3 : cibles et contrôleur**
 
 - `obj_target` ne doit **pas** être Solide, sinon les caisses et le joueur ne pourraient jamais s'y tenir.
-- L'événement Pas de la caisse vérifie *Si en collision avec obj_target* et alterne entre `spr_crate_ok` et `spr_crate`.
+- L'événement À chaque étape de la caisse vérifie *Si en collision avec obj_target* et alterne entre `spr_crate_ok` et `spr_crate`.
 - **L'ordre de dessin est l'ordre de placement.** La salle dessine les instances dans l'ordre où elles ont été placées, et l'éditeur de salle n'a ni réglage de profondeur ni « amener au premier plan ». Une cible placée après le joueur et les caisses est dessinée par-dessus : la caisse devient bien verte, mais elle est cachée sous la marque rouge, et le joueur semble disparaître sur une cible. Le tutoriel demande maintenant de placer les cibles d'abord, puis de supprimer et replacer le joueur et les caisses. Surveillez ce point : cela ressemble à « le retour visuel vert ne marche pas ».
 - Le texte de consigne utilise la couleur de dessin par défaut, qui est noire ; il se trouve sur la rangée de murs du haut de la salle, donc il reste lisible. Utilisez *Définir la couleur de dessin* si vous le déplacez sur une zone noire.
 - Le tutoriel n'a pas de message de victoire ; les élèves voient qu'ils ont réussi quand toutes les caisses sont vertes. Une vérification de victoire (« toutes les caisses sont sur des cibles ») est un bon défi.
@@ -71,7 +71,7 @@ Pour une séance de 45 minutes, arrêtez-vous après la phase 2 et terminez la p
 
 **Partie A :** 1-C, 2-A, 3-D, 4-B.
 
-**Partie B :** 1. `obj_player`. 2. `obj_crate`. 3. `obj_crate` (son événement Pas). 4. `obj_controller`. 5. `obj_wall` (et les caisses Solides bloquent le joueur).
+**Partie B :** 1. `obj_player`. 2. `obj_crate`. 3. `obj_crate` (son événement À chaque étape). 4. `obj_controller`. 5. `obj_wall` (et les caisses Solides bloquent le joueur).
 
 **Partie C :**
 

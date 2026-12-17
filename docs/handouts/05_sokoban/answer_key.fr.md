@@ -8,7 +8,7 @@
 
 **Partie A :** 1-C, 2-A, 3-D, 4-B.
 
-**Partie B :** 1. `obj_player`. 2. `obj_crate`. 3. `obj_crate` (son événement Pas). 4. `obj_controller`. 5. `obj_wall` (et les caisses Solides bloquent le joueur).
+**Partie B :** 1. `obj_player`. 2. `obj_crate`. 3. `obj_crate` (son événement À chaque étape). 4. `obj_controller`. 5. `obj_wall` (et les caisses Solides bloquent le joueur).
 
 **Partie C :**
 

@@ -46,7 +46,7 @@ La phase 1 n'a pas besoin d'un second ordinateur. Bon découpage : séance 1 = p
 
 **Phase 3 : de vrais tours de jeu**
 
-- La manche 1 est celle de X ; les manches impaires sont à X, les paires à O. Le joueur qui n'a *pas* la main doit quand même soumettre quelque chose, pour que le jeu n'attende pas la limite : l'événement Pas envoie un **Terminer le tour** vide une fois par manche (la variable `last_round_acted` l'empêche de se déclencher à chaque image).
+- La manche 1 est celle de X ; les manches impaires sont à X, les paires à O. Le joueur qui n'a *pas* la main doit quand même soumettre quelque chose, pour que le jeu n'attende pas la limite : l'événement À chaque étape envoie un **Terminer le tour** vide une fois par manche (la variable `last_round_acted` l'empêche de se déclencher à chaque image).
 - Le gestionnaire de clic écrit la marque avec **Définir une variable partagée** en utilisant le *nom littéral* de la case, puis **Terminer le tour**. La marque n'apparaît sur les deux écrans qu'à la résolution de la manche, environ une seconde plus tard ; les élèves pensent que « ça n'a pas marché » et cliquent de nouveau.
 - Les marques sont dessinées à partir de `global.cell_*`. Une variable partagée que personne n'a définie vaut le nombre **0**, pas un texte vide ; les tests de dessin comparent donc avec 0.
 - Dans le projet de référence, un clic fait hors tour est ignoré, et les deux ordinateurs affichent toujours le même plateau.

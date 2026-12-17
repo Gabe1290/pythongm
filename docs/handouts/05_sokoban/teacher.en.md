@@ -28,12 +28,12 @@ For a 45-minute slot, stop after Phase 2 and finish Phase 3 next time.
 
 - Use **Key press** events (fire once per press), not *Keyboard (held)*. With held keys the player would run.
 - *Move grid* size **32** matches the room grid of 32. The room is 320×320, and grid snap 32×32 in the room editor keeps objects aligned; unaligned objects make the movement look wrong.
-- The player needs **Collision with obj_wall** with *Stop movement*, and `obj_wall` must be Solid.
+- The player needs **When colliding with obj_wall** with *Stop movement*, and `obj_wall` must be Solid.
 
 **Phase 2: pushing crates**
 
 - The push happens in the **player's** collision event: *If can push (facing)* then *Push other instance 32*. If the push is blocked (wall or another crate behind), the player stops.
-- The crate must be Solid and also needs its own **Collision with obj_wall** event with *Stop movement*.
+- The crate must be Solid and also needs its own **When colliding with obj_wall** event with *Stop movement*.
 - A crate against a wall (or in a corner) at the start is stuck; tell students not to place crates in corners.
 
 **Phase 3: targets and controller**

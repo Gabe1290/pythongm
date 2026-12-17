@@ -105,6 +105,8 @@ EDITIONS = {
             "02_first_game",
             "03_pong",
             "04_breakout",
+            "05_sokoban",
+            "10_file_exchange_multiplayer",
             "15_fruit_fusion",
             "16_fruit_basket",
         ],
