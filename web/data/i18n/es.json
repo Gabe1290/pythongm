@@ -1868,13 +1868,13 @@
   "categories": {
    "Movement": "Movimiento",
    "Grid": "Cuadrícula",
+   "Score/Lives/Health": "Puntuación/Vidas/Salud",
    "Game": "Juego",
    "Room": "Sala",
    "Views": "Vistas",
    "Timing": "Tiempo",
    "Score": "Puntuación",
    "Instance": "Instancia",
-   "Score/Lives/Health": "Puntuación/Vidas/Salud",
    "Drawing": "Dibujo",
    "Particles": "Partículas"
   },

@@ -3222,11 +3222,11 @@
    "Movement": "Mouvement",
    "Grid": "Grille",
    "Control": "Contrôle",
+   "Score/Lives/Health": "Score/Vies/Santé",
    "Game": "Jeu",
    "Room": "Salle",
    "Views": "Vues",
    "Timing": "Minuterie",
-   "Score/Lives/Health": "Score/Vies/Santé",
    "Drawing": "Dessin",
    "Particles": "Particules"
   },

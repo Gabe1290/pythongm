@@ -979,7 +979,7 @@ Blockly.Blocks['set_variable'] = {
         this.setInputsInline(true);
         this.setPreviousStatement(true, null);
         this.setNextStatement(true, null);
-        this.setColour("#FFAB19");
+        this.setColour("#FF8C1A");
         this.setTooltip(blockText("Set a custom variable. Use 'self.name' for instance-level, 'global.name' for game-wide."));
     }
 };

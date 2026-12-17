@@ -12,7 +12,6 @@
    "custom_if_object_exists": "❓ If Object Exists Object: (none) Negate: false",
    "custom_restart_game": "🔁🎮 Restart Game",
    "custom_set_background": "🖼️ Set Background Background: Visible: true Foreground: false Tile Horizontally: false Tile Vertically: false Horizontal Scroll Speed: ? Vertical Scroll Speed: ?",
-   "custom_set_variable": "📝 Set Variable Variable: Value: 0 Scope: self Relative: false",
    "custom_set_window_caption": "🪟 Set Window Caption Show Score: true Show Lives: true Show Health: false Caption Prefix:",
    "custom_sleep": "💤 Sleep Milliseconds: ?",
    "custom_start_block": "📂 Start Block",
@@ -35,10 +34,12 @@
    "event_keyboard_held": "Keyboard: Right Arrow (held) ?",
    "event_keyboard_nokey": "Keyboard: No key ?",
    "event_keyboard_press": "Key press: Right Arrow ?",
+   "event_mouse": "When mouse Left Button Pressed ?",
    "event_other": "Other event: Game Start ?",
    "event_step": "Every step ?"
   },
   "Looks": {
+   "custom_draw_line": "📏 Draw Line X1: ? Y1: ? X2: ? Y2: ?",
    "custom_draw_sprite": "🖼️ Draw Sprite Sprite: (none) X: ? Y: ? Frame: ?",
    "custom_draw_variable": "🔢 Draw Variable X: ? Y: ? Variable:",
    "custom_set_draw_color": "🎨 Set Draw Color Color: #000000",
@@ -57,6 +58,7 @@
    "custom_set_speed": "⚡ Set Speed Speed: ?",
    "custom_set_view": "🎥 Set View View (0-7): 0 Visible: true View X (room): ? View Y (room): ? View Width: ? View Height: ? Port X (screen): ? Port Y (screen): ? Port Width: ? Port Height: ? Follow Object: (none) H Border: ? V Border: ? Max H Scroll: ? Max V Scroll: ?",
    "custom_test_alignment": "❓▦ Test Grid Alignment Horizontal Snap: ? Vertical Snap: ?",
+   "grid_move": "Move grid right size ?",
    "move_direction": "Move false false false false false true false false false or angle at speed ?",
    "move_jump_to": "Jump to x: ? y: ? false relative",
    "move_set_hspeed": "Set horizontal speed to ?",
@@ -84,6 +86,7 @@
    "custom_change_instance": "🔄 Change Instance Change Into: (none) Perform Events: true",
    "custom_destroy_at_position": "💣 Destroy at Position Object: all X: self.x Y: self.y Relative: false Radius: ?",
    "custom_test_instance_count": "❓🔢 Test Instance Count Object: (none) Number: ? Comparison: equal",
+   "if_can_push": "If can push (none) in direction facing then push and move else stop movement",
    "instance_create": "Create obj_a at x: ? y: ?",
    "instance_destroy": "Destroy this instance",
    "instance_destroy_object": "Destroy all instances of obj_a",
@@ -98,6 +101,7 @@
    "custom_stop_sound": "🔇 Stop Sound Sound: (none)"
   },
   "Variables": {
+   "custom_set_variable": "📝 Set Variable Variable: Value: 0 Scope: self Relative: false",
    "custom_show_highscore": "🏆 Show High-Score Table Background Color: #FFFFDD New Entry Color: #FF0000 Other Entries Color: #000000 Allow New Entry: true",
    "draw_lives": "Draw lives at x: ? y: ?",
    "draw_score": "Draw score at x: ? y: ?",
@@ -110,6 +114,7 @@
  },
  "fr": {
   "Apparence": {
+   "custom_draw_line": "📏 Dessiner une ligne X1: ? Y1: ? X2: ? Y2: ?",
    "custom_draw_sprite": "🖼️ Dessiner un sprite Sprite: (aucun) X: ? Y: ? Image: ?",
    "custom_draw_variable": "🔢 Afficher variable X: ? Y: ? Variable:",
    "custom_set_draw_color": "🎨 Définir la couleur de dessin Couleur: #000000",
@@ -131,7 +136,6 @@
    "custom_if_object_exists": "❓ Si l'objet existe Objet: (aucun) Négation: false",
    "custom_restart_game": "🔁🎮 Redémarrer le Jeu",
    "custom_set_background": "🖼️ Définir l'arrière-plan Arrière-plan: Visible: true Premier plan: false Répéter horizontalement: false Répéter verticalement: false Vitesse de défilement horizontal: ? Vitesse de défilement vertical: ?",
-   "custom_set_variable": "📝 Définir une variable Variable: Valeur: 0 Portée: soi-même Relatif: false",
    "custom_set_window_caption": "🪟 Définir le Titre de Fenêtre Afficher le score: true Afficher les vies: true Afficher la santé: false Préfixe de légende:",
    "custom_sleep": "💤 Attendre Millisecondes: ?",
    "custom_start_block": "📂 Début de Bloc",
@@ -150,6 +154,7 @@
    "custom_change_instance": "🔄 Changer d'instance Changer en: (aucun) Exécuter les événements: true",
    "custom_destroy_at_position": "💣 Détruire à une position Objet: tous X: self.x Y: self.y Relatif: false Rayon: ?",
    "custom_test_instance_count": "❓🔢 Tester le nombre d'instances Objet: (aucun) Nombre: ? Comparaison: égal",
+   "if_can_push": "Si peut pousser (aucun) en direction devant soi alors pousser et avancer sinon arrêter le mouvement",
    "instance_create": "Créer obj_a à x: ? y: ?",
    "instance_destroy": "Détruire cette instance",
    "instance_destroy_object": "Détruire toutes les instances de obj_a",
@@ -164,6 +169,7 @@
    "custom_set_speed": "⚡ Définir la vitesse Vitesse: ?",
    "custom_set_view": "🎥 Définir une Vue Vue (0-7): 0 Visible: true Vue X (salle): ? Vue Y (salle): ? Largeur de la vue: ? Hauteur de la vue: ? Port X (écran): ? Port Y (écran): ? Largeur du port: ? Hauteur du port: ? Objet à suivre: (aucun) Bordure H: ? Bordure V: ? Défilement H max: ? Défilement V max: ?",
    "custom_test_alignment": "❓▦ Tester l'alignement sur la grille Accrochage horizontal: ? Accrochage vertical: ?",
+   "grid_move": "Déplacer grille droite taille ?",
    "move_direction": "Déplacer false false false false false true false false false ou angle à vitesse ?",
    "move_jump_to": "Sauter à x: ? y: ? false relatif",
    "move_set_hspeed": "définir vitesse horizontale à ?",
@@ -196,6 +202,7 @@
    "custom_stop_sound": "🔇 Arrêter un son Son: (aucun)"
   },
   "Variables": {
+   "custom_set_variable": "📝 Définir une variable Variable: Valeur: 0 Portée: soi-même Relatif: false",
    "custom_show_highscore": "🏆 Afficher le tableau des scores Couleur d'arrière-plan: #FFFFDD Couleur nouvelle entrée: #FF0000 Couleur des autres entrées: #000000 Autoriser une nouvelle entrée: true",
    "draw_lives": "Afficher vies à x: ? y: ?",
    "draw_score": "Afficher score à x: ? y: ?",
@@ -213,6 +220,7 @@
    "event_keyboard_held": "Clavier: Flèche droite (maintenue) ?",
    "event_keyboard_nokey": "Clavier: Aucune touche ?",
    "event_keyboard_press": "Touche pressée: Flèche droite ?",
+   "event_mouse": "Quand souris Bouton gauche appuyé ?",
    "event_other": "Autre événement : Début du jeu ?",
    "event_step": "À chaque étape ?"
   }

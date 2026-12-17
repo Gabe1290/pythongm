@@ -35,7 +35,6 @@ BLOCK_REGISTRY: Dict[str, List[Dict]] = {
     ],
     "Control": [
         {"type": "if_condition", "name": "If Condition", "description": "Run actions only when a condition holds (e.g. instance_count == 0)", "implemented": True},
-        {"type": "set_variable", "name": "Set Variable", "description": "Assign a value to a custom variable on the instance or globally", "implemented": True},
         {"type": "test_variable", "name": "Test Variable", "description": "Compare a variable against a value and run nested actions when true", "implemented": True},
         {"type": "test_expression", "name": "If Condition (Logic)", "description": "Run nested actions when a condition built from Logic blocks (compare, and/or, not) is true", "implemented": True},
         {"type": "check_empty", "name": "Check Empty", "description": "True when (x, y) has no collision — gate following action(s) on grid movement", "implemented": True},
@@ -104,6 +103,7 @@ BLOCK_REGISTRY: Dict[str, List[Dict]] = {
         {"type": "set_draw_font", "name": "Set Draw Font", "description": "Set the font and alignment for subsequent text drawing", "implemented": True},
     ],
     "Score/Lives/Health": [
+        {"type": "set_variable", "name": "Set Variable", "description": "Assign a value to a custom variable on the instance or globally", "implemented": True},
         {"type": "score_set", "name": "Set Score", "description": "Set score value", "implemented": True},
         {"type": "score_add", "name": "Add to Score", "description": "Change score", "implemented": True},
         {"type": "lives_set", "name": "Set Lives", "description": "Set lives value", "implemented": True},

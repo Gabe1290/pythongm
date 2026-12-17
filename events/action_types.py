@@ -293,7 +293,7 @@ ACTION_TYPES = {
         name="set_variable",
         display_name="Set Variable",
         description="Set an instance or global variable",
-        category="Control",
+        category="Score/Lives/Health",
         icon="📝",
         parameters=[
             ActionParameter(

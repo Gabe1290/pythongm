@@ -369,7 +369,7 @@
    "name": "set_variable",
    "display_name": "Set Variable",
    "description": "Set an instance or global variable",
-   "category": "Control",
+   "category": "Score/Lives/Health",
    "icon": "📝",
    "parameters": [
     {
@@ -4871,13 +4871,13 @@
   "Movement",
   "Grid",
   "Control",
+  "Score/Lives/Health",
   "Game",
   "Room",
   "Views",
   "Timing",
   "Score",
   "Instance",
-  "Score/Lives/Health",
   "Drawing",
   "Audio",
   "Particles"

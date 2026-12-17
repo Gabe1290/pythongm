@@ -32,7 +32,7 @@ from config.blockly_translations import (
 LANGS = ["de", "es", "fr", "it", "ru", "sl", "uk"]
 NEW_CATEGORIES = ["Control", "Game", "Views"]
 NEW_BLOCKS = {
-    "Control": ["if_condition", "set_variable", "test_variable", "test_expression",
+    "Control": ["if_condition", "test_variable", "test_expression",
                 "check_empty", "exit_event", "else_action", "start_block", "end_block"],
     "Game": ["restart_game", "load_game", "save_game", "open_webpage",
              "set_window_caption", "show_info", "show_video",
@@ -125,8 +125,8 @@ def test_configure_action_blocks_dialog_shows_translated_labels_in_french(qapp_f
                 raise AssertionError(f"{category_label} not found in tree")
 
             control_children = _child_texts("Contrôle")
-            assert "Définir Variable" in control_children
-            assert "Set Variable" not in control_children
+            assert "Condition Si" in control_children
+            assert "Définir Variable" not in control_children  # moved to the Variables group
 
             game_children = _child_texts("Jeu")
             assert "Redémarrer le Jeu" in game_children

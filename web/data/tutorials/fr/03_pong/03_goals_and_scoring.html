@@ -49,19 +49,19 @@
         Cliquez sur <code>obj_ball</code> et ajoutez deux nouveaux événements de collision :
         <div class="blockly-group">
             <span class="block b-events" data-block="event_collision">Quand collision avec obj_goal_left</span><br>
-            <span class="block b-control indent" data-block="custom_set_variable">Définir une variable Variable: p2score Valeur: <span class="num">1</span> Portée: global Relatif: coché</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Définir une variable Variable: p2score Valeur: <span class="num">1</span> Portée: global Relatif: coché</span><br>
             <span class="block b-motion indent" data-block="custom_jump_to_start">Sauter à la position de départ</span>
         </div>
         Quand la balle atteint le but de gauche, le joueur 2 marque et la balle revient à son point de départ.
 
         <div class="blockly-group">
             <span class="block b-events" data-block="event_collision">Quand collision avec obj_goal_right</span><br>
-            <span class="block b-control indent" data-block="custom_set_variable">Définir une variable Variable: p1score Valeur: <span class="num">1</span> Portée: global Relatif: coché</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Définir une variable Variable: p1score Valeur: <span class="num">1</span> Portée: global Relatif: coché</span><br>
             <span class="block b-motion indent" data-block="custom_jump_to_start">Sauter à la position de départ</span>
         </div>
         Quand la balle atteint le but de droite, le joueur 1 marque.
         <ul>
-            <li><strong>Définir une variable</strong> est dans <span class="cat">Contrôle</span> : tapez le
+            <li><strong>Définir une variable</strong> est dans <span class="cat">Variables</span> : tapez le
                 nom de la variable, la valeur <code>1</code>, choisissez <strong>global</strong> pour la
                 portée et cochez <strong>Relatif</strong> (ainsi, 1 est <em>ajouté</em> au score)</li>
             <li><strong>Sauter à la position de départ</strong> est dans <span class="cat">Mouvement</span></li>
