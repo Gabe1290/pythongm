@@ -64,12 +64,12 @@
             <span class="block block-event">When colliding with obj_crate</span><br>
             <span class="block block-control block-indent">If Can Push <span class="block-val">box</span> in direction <span class="block-val">facing</span> then <span class="block-val">push and move</span> else <span class="block-val">stop movement</span></span>
         </div>
-        <p>Find <strong>Collision</strong> in <em>Events</em> and type <code>obj_crate</code>.
-        Then find <strong>If Can Push</strong> in <em>Control</em> &mdash; it's a single block that checks
+        <p>Find <strong>When colliding with</strong> in <em>Events</em> and choose <code>obj_crate</code> in its drop-down.
+        Then find <strong>If Can Push</strong> in <em>Sensing</em> &mdash; it's a single block that checks
         whether the crate can be pushed in the direction the player is moving, and does the push itself:
-        <strong>Object Type</strong> <code>box</code>, <strong>Direction</strong> <code>facing</code>,
-        <strong>Then Action</strong> <code>push and move</code>, <strong>Else Action</strong>
-        <code>stop movement</code>.</p>
+        choose <code>obj_crate</code> in its object drop-down and leave the direction on <code>facing</code>.
+        The block already says what happens: <em>then push and move, else stop movement</em> &mdash;
+        there is nothing else to fill in.</p>
     </div>
 
     <div class="highlight">

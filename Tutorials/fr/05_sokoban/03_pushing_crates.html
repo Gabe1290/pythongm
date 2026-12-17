@@ -64,12 +64,12 @@
             <span class="block block-event">Quand collision avec obj_crate</span><br>
             <span class="block block-control block-indent">Si peut pousser <span class="block-val">box</span> en direction <span class="block-val">facing</span> alors <span class="block-val">push and move</span> sinon <span class="block-val">stop movement</span></span>
         </div>
-        <p>Trouvez <strong>Collision</strong> dans <em>Événements</em> et tapez <code>obj_crate</code>.
-        Puis trouvez <strong>Si peut pousser</strong> dans <em>Contrôle</em> &mdash; c'est un seul bloc qui vérifie si la
+        <p>Trouvez <strong>Quand collision avec</strong> dans <em>Événements</em> et choisissez <code>obj_crate</code> dans son menu déroulant.
+        Puis trouvez <strong>Si peut pousser</strong> dans <em>Détection</em> &mdash; c'est un seul bloc qui vérifie si la
         caisse peut être poussée dans la direction où le joueur se déplace, et effectue lui-même le
-        déplacement : <strong>Type d'objet</strong> <code>box</code>, <strong>Direction</strong>
-        <code>facing</code>, <strong>Then Action</strong> <code>push and move</code>,
-        <strong>Sinon Action</strong> <code>stop movement</code>.</p>
+        déplacement : choisissez <code>obj_crate</code> dans son menu d'objet et laissez la direction sur
+        <code>devant soi</code>. Le bloc dit déjà ce qui se passe : <em>alors pousse et déplace, sinon arrête le
+        mouvement</em> &mdash; il n'y a rien d'autre à remplir.</p>
     </div>
 
     <div class="highlight">

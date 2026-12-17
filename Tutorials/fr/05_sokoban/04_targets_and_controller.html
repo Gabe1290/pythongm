@@ -81,9 +81,9 @@
             <span class="block block-instance block-indent2">Définir sprite à <span class="block-val">spr_crate</span></span>
         </div>
         <p>Trouvez <strong>À chaque étape</strong> dans la catégorie <em>Événements</em>.
-        Puis trouvez <strong>Vérifier collision</strong> dans la catégorie <em>Contrôle</em> et tapez <code>obj_target</code>.
-        Insérez un bloc <strong>Définir le sprite</strong> (depuis <em>Instance</em>) pour le cas « alors » avec <code>spr_crate_ok</code>.
-        Ajoutez une section <strong>Sinon</strong> avec un autre bloc <strong>Définir le sprite</strong> pour <code>spr_crate</code>.</p>
+        Puis trouvez <strong>If Collision</strong> dans la catégorie <em>Contrôle</em> (son nom reste en anglais), laissez les décalages X/Y à <code>0</code> et réglez <strong>Against</strong> sur <code>obj_target</code>.
+        Insérez un bloc <strong>Définir le sprite</strong> (depuis <em>Apparence</em>) pour le cas « alors » avec <code>spr_crate_ok</code>.
+        Ajoutez un bloc <strong>Else</strong> (depuis <em>Contrôle</em>) avec un autre bloc <strong>Définir le sprite</strong> pour <code>spr_crate</code>.</p>
     </div>
 
     <div class="step">
@@ -115,7 +115,7 @@
             <span class="block block-draw block-indent">Dessiner texte <span class="block-val">"Poussez les caisses sur les cibles !"</span> à x: <span class="block-val">10</span> y: <span class="block-val">10</span></span>
         </div>
         <p>Trouvez <strong>Quand dessiner</strong> dans la catégorie <em>Événements</em>.
-        Puis trouvez <strong>Dessiner texte</strong> dans la catégorie <em>Dessin</em>.
+        Puis trouvez <strong>Dessiner texte</strong> dans la catégorie <em>Apparence</em>.
         Tapez <code>Poussez les caisses sur les cibles !</code> comme texte, et réglez X à <strong>10</strong>, Y à <strong>10</strong>.</p>
     </div>
 
@@ -126,7 +126,7 @@
             <span class="block block-game block-indent">Redémarrer le niveau</span>
         </div>
         <p>Trouvez <strong>Touche pressée</strong> dans <em>Événements</em> et sélectionnez <strong>R</strong>.
-        Puis trouvez <strong>Redémarrer le niveau</strong> dans la catégorie <em>Niveau</em>.
+        Puis trouvez <strong>Redémarrer le niveau</strong> dans la catégorie <em>Contrôle</em>.
         Cela permet au joueur de réinitialiser le puzzle s'il est bloqué !</p>
     </div>
 

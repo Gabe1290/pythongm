@@ -83,8 +83,8 @@
         <p>Find <strong>Every step</strong> in the <em>Events</em> category.
         Then find <strong>If Collision</strong> in the <em>Control</em> category, leave the X/Y offsets at <code>0</code>,
         set <strong>Against</strong> to <code>obj_target</code>, and leave <strong>Negate</strong> unchecked.
-        Snap a <strong>Set Sprite</strong> block (from <em>Instance</em>) inside for the "then" case with <code>spr_crate_ok</code>.
-        Add an <strong>Else</strong> section with another <strong>Set Sprite</strong> block for <code>spr_crate</code>.</p>
+        Snap a <strong>Set Sprite</strong> block (from <em>Looks</em>) inside for the "then" case with <code>spr_crate_ok</code>.
+        Add an <strong>Else</strong> block (from <em>Control</em>) with another <strong>Set Sprite</strong> block for <code>spr_crate</code>.</p>
     </div>
 
     <div class="info">
@@ -113,7 +113,7 @@
             <span class="block block-draw block-indent">Draw Text <span class="block-val">"Push crates onto targets!"</span> at <span class="block-val">10</span>, <span class="block-val">10</span></span>
         </div>
         <p>Find <strong>When drawing</strong> in the <em>Events</em> category.
-        Then find <strong>Draw Text</strong> in the <em>Drawing</em> category.
+        Then find <strong>Draw Text</strong> in the <em>Looks</em> category.
         Type <code>Push crates onto targets!</code> as the text, and set X to <strong>10</strong>, Y to <strong>10</strong>.</p>
     </div>
 
@@ -124,7 +124,7 @@
             <span class="block block-game block-indent">Restart Room</span>
         </div>
         <p>Find <strong>Key press</strong> in <em>Events</em> and select <strong>R</strong>.
-        Then find <strong>Restart Room</strong> in the <em>Room</em> category.
+        Then find <strong>Restart Room</strong> in the <em>Control</em> category.
         This lets the player reset the puzzle if they get stuck!</p>
     </div>
 
