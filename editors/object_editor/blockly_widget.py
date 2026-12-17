@@ -52,6 +52,22 @@ class BlocklyBridge(QObject):
         """Called from JavaScript when blocks change"""
         self.blocks_changed.emit(code_json)
 
+    @Slot(str, result=str)
+    def pickColor(self, current_hex: str) -> str:
+        """Open the same colour dialog the sprite editor uses for a colour block.
+
+        Returns the chosen colour as "#RRGGBB", or "" when the dialog is cancelled.
+        """
+        from PySide6.QtCore import QCoreApplication
+        from PySide6.QtGui import QColor
+        from PySide6.QtWidgets import QColorDialog
+        parent = self.parent()
+        color = QColorDialog.getColor(
+            QColor(current_hex) if QColor.isValidColorName(current_hex) else QColor("#000000"),
+            parent if isinstance(parent, QWidget) else None,
+            QCoreApplication.translate("ColorPalette", "Choose Color"))
+        return color.name().upper() if color.isValid() else ""
+
 
 class DetachedBlocklyWindow(QMainWindow):
     """Detached window for Blockly visual programming editor"""

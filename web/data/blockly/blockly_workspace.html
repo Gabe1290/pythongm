@@ -714,6 +714,54 @@
             input.connection.connect(textBlock.outputConnection);
         }
 
+        // A colour parameter shows its colour as a swatch with the hex text and, on
+        // click, opens the colour dialog the sprite editor uses (a Qt QColorDialog,
+        // reached through pyBridge.pickColor). Without that bridge -- the web editor,
+        // or a plain browser -- the browser's own colour picker is used instead.
+        // The stored value is still the plain "#RRGGBB" text, so saved blocks,
+        // loading and code generation are unchanged.
+        function createColorField(defaultValue) {
+            var initial = /^#[0-9a-fA-F]{6}$/.test(defaultValue || '') ? defaultValue : (defaultValue || '');
+            var field = new Blockly.FieldTextInput(String(initial));
+            function paint() {
+                var v = String(field.getValue() || '');
+                var rect = field.borderRect_, text = field.textElement_ || null;   // both are null until the block is rendered
+                if (!rect || !/^#[0-9a-fA-F]{6}$/.test(v)) return;
+                var lum = (parseInt(v.substr(1, 2), 16) * 299 + parseInt(v.substr(3, 2), 16) * 587
+                           + parseInt(v.substr(5, 2), 16) * 114) / 1000;
+                rect.style.fill = v;
+                if (text) text.style.fill = lum > 140 ? '#000000' : '#ffffff';
+            }
+            var origUpdate = field.doValueUpdate_;
+            field.doValueUpdate_ = function(newValue) {
+                origUpdate.call(field, newValue);
+                paint();
+            };
+            var origRender = field.render_;
+            field.render_ = function() { origRender.call(field); paint(); };
+            field.showEditor_ = function() {
+                var current = String(field.getValue() || '#000000');
+                if (!/^#[0-9a-fA-F]{6}$/.test(current)) current = '#000000';
+                var apply = function(hex) {
+                    if (hex && /^#[0-9a-fA-F]{6}$/.test(hex)) field.setValue(hex.toUpperCase());
+                };
+                if (window.pyBridge && typeof window.pyBridge.pickColor === 'function') {
+                    window.pyBridge.pickColor(current, apply);
+                    return;
+                }
+                var input = document.createElement('input');
+                input.type = 'color';
+                input.value = current.toLowerCase();
+                input.style.cssText = 'position:fixed;left:-100px;top:0;opacity:0';
+                document.body.appendChild(input);
+                input.addEventListener('change', function() { apply(input.value); });
+                input.addEventListener('blur', function() { setTimeout(function() { input.remove(); }, 200); });
+                input.click();
+            };
+            return field;
+        }
+        window.createColorField = createColorField;
+
         function createAssetField(assetKey, defaultValue, extraOptions) {
             // Blockly calls optionsFn with `this` bound to the FieldDropdown,
             // so we can read the field's current value to preserve "stale"
@@ -3815,6 +3863,14 @@
                                         }
                                         input.appendField(param.display_name + ':')
                                              .appendField(new Blockly.FieldCheckbox(param.default_value ? 'TRUE' : 'FALSE'), fieldName);
+                                    } else if (param.param_type === 'color') {
+                                        var input = this.appendDummyInput();
+                                        if (!firstDone) {
+                                            input.appendField(label);
+                                            firstDone = true;
+                                        }
+                                        input.appendField(param.display_name + ':')
+                                             .appendField(createColorField(String(param.default_value || '')), fieldName);
                                     } else if (GENERATED_ASSET_PARAM_LISTS[param.param_type]) {
                                         // object / sprite / sound / room → the same
                                         // project-asset drop-down the hand-written
