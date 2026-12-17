@@ -20,7 +20,7 @@ A classic puzzle: you walk on a grid, one square at a time, and push crates onto
 - [ ] **2.** Create `obj_wall` (sprite `spr_wall`, **Solid**) and `obj_player` (sprite `spr_player`).
 - [ ] **3.** In `obj_player` add four **Key press** events (Right, Left, Up, Down arrows). Each does *Move grid* in its direction with size **32**.
 - [ ] **4.** Add **When colliding with obj_wall** with *Stop movement*.
-- [ ] **5.** Create `room_sokoban` (320×320, a 10×10 grid), turn on grid snap 32×32, put walls around the edge and a few inside, and place the player.
+- [ ] **5.** Rename the existing room `room0` to `room_sokoban`, set its size to 320×320 (a 10×10 grid) and its background color to a light color, turn on grid snap 32×32, put walls around the edge and a few inside, and place the player.
 
 > **Done:** **You should see:** press **F5**. Each key press moves you exactly one square. Walls stop you.
 
@@ -56,7 +56,7 @@ A classic puzzle: you walk on a grid, one square at a time, and push crates onto
 | The crate never turns green | The Step event is missing, or the target is drawn over the crate | Add the Step event; place the targets first, then place the crates again |
 | I cannot push a crate onto a target | `obj_target` is Solid | Untick **Solid** on `obj_target` |
 | The crate is stuck in a corner at the start | It was placed in a corner | Place crates with room to move |
-| The text is hard to read | It is black text over the dark room | Look at the top row, or ask your teacher about *Set draw color* |
+| The text is hard to read | The room background is dark, so the black text disappears | Give the room a light background color |
 
 
 ## Challenges

@@ -347,7 +347,7 @@ def build_t05(root, phase=3, level=None):
         placements.append(("obj_controller", 100, 100))
     # Things are drawn in placement order: targets go first so crates/player draw on top of them
     placements.sort(key=lambda t: t[0] != "obj_target")
-    p.room("room_sokoban", 320, 320, placements)
+    p.room("room_sokoban", 320, 320, placements, "#E8E8E8")  # light, as the lesson says
     return p.save()
 
 

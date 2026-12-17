@@ -49,7 +49,7 @@ For a 45-minute slot, stop after Phase 2 and finish Phase 3 next time.
 - `obj_target` must **not** be Solid, or crates and player could never stand on it.
 - The crate's Step event checks *If colliding with obj_target* and switches between `spr_crate_ok` and `spr_crate`.
 - **Draw order is placement order.** The room draws instances in the order they were placed, and there is no Depth setting or "bring to front" in the room editor. A target placed after the player and crates is drawn on top of them: the crate does turn green, but it is hidden under the red marker, and the player seems to vanish on a target. The tutorial now tells students to place targets first, then delete and re-place the player and crates. Watch for this: it looks like "the green crate feedback does not work".
-- The instruction text uses the default draw colour, which is black; it sits over the top wall row of the room, so it is readable. Use *Set draw color* if you move it over a black area.
+- The instruction text uses the default draw colour, which is black; the room's background is set to a light color in the first step, so it is readable anywhere. If a student keeps a dark background, they need *Set draw color* (white).
 - The tutorial has no win message; students see success when every crate is green. A win check ("all crates on targets") is a good challenge.
 
 > **Tip:** **Reference projects.** Download the checkpoint projects from the wiki (`05_sokoban_checkpoints.zip`): one project for the end of each phase, with the tutorial's example level. Give a stuck student the previous phase.
