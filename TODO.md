@@ -930,6 +930,16 @@ Other:
 then every translated copy (and the generated web lesson data: `python tools/gen_web_data.py`). Other lessons
 were not checked for the same drift.
 
+## Beginner toolbox: no Previous Room block (found 2026-12-17)
+
+`maze_1`–`maze_4` use `previous_room` in a key event, but the Beginner preset does not enable the Previous
+Room block (`room_goto_previous`; the Advanced preset does, `config/blockly_config.py`). It went unseen
+because `events.plugin_loader.collect_project_action_names` used to read only an event's top-level actions;
+it now also reads keyboard / mouse sub-events, and
+`test_beginner_edition_samples_are_fully_buildable_from_the_picker` lists it in `KNOWN_PICKER_GAPS`.
+Fix: enable `room_goto_previous` in the Beginner preset (add it to `HAND_WRITTEN_GAPS_CLOSED`), then empty
+`KNOWN_PICKER_GAPS`. A toolbox decision for the owner, so not done with the export-warning change.
+
 ## Translations / i18n
 
 ### Thymio events panel / action list, and core action & event names, mostly untranslated (found 2026-11-22)

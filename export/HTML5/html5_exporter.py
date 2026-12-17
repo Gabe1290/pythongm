@@ -243,6 +243,7 @@ class HTML5Exporter:
         # "internet access... uncheck it to..." text) for the caller to
         # surface in the UI instead of it being lost to the console log.
         self.last_error_message = None
+        self.disabled_extensions_used = []   # see export()
 
         # Load templates from files
         template_dir = Path(__file__).parent / "templates"
@@ -261,6 +262,24 @@ class HTML5Exporter:
         # and its actions ship from extensions/raycast_2_5d/export_html5.js).
         self.engine_code = engine_code.replace(
             self.EXTENSION_JS_MARKER, self._collect_extension_js())
+
+    @staticmethod
+    def _disabled_extensions_used(project_data) -> list:
+        """[{folder, name, actions}] for each switched-off extension whose actions the
+        project uses. Their engine JS is not in the page, so those actions fall through to
+        "Unknown action" in the browser: e.g. a first-person game without the raycast
+        extension cannot turn (set_facing_angle) while forward still works. Never raises."""
+        try:
+            from events.plugin_loader import missing_extensions_for_project
+            missing = missing_extensions_for_project(project_data)
+        except Exception as exc:  # advisory only: never break an export
+            logger.warning(f"Could not check the project's extensions: {exc}")
+            return []
+        for m in missing:
+            logger.warning(
+                f"Extension '{m['folder']}' is switched off, so its actions are missing "
+                f"from the HTML5 export and will do nothing: {', '.join(m['actions'])}")
+        return missing
 
     def _collect_extension_js(self) -> str:
         """The engine JS contributed by every ENABLED extension (Stage C).
@@ -332,6 +351,11 @@ class HTML5Exporter:
             """Export project to HTML5"""
             export_settings = export_settings or {}
             self.last_error_message = None
+            # Extensions the project uses that are switched OFF, so their
+            # code is left out of the page (see _collect_extension_js) and
+            # their actions do nothing in the browser. Filled in below once
+            # the project is loaded; the IDE shows it after the export.
+            self.disabled_extensions_used = []
             try:
                 logger.info(f"Exporting {project_path.name} to HTML5...")
 
@@ -356,6 +380,7 @@ class HTML5Exporter:
                 self._load_object_files(project_path, project_data)
                 self._load_sprite_files(project_path, project_data)
                 self._collect_extension_data(project_path, project_data)
+                self.disabled_extensions_used = self._disabled_extensions_used(project_data)
 
                 # Bake authored translations into the plain parameters, AFTER
                 # the side-file merges above. engine.js has no notion of

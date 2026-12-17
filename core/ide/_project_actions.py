@@ -208,6 +208,23 @@ class ProjectActionsMixin:
             "skipped — the exported game will not perform them:\n{actions}"
         ).format(n=len(skipped), actions=", ".join(skipped))
 
+    def _show_disabled_extensions_warning(self, missing):
+        """The "Disabled extensions" box for ``missing`` ([{name, actions}], as
+        missing_extensions_for_project returns it). Shown when a project is opened
+        and again after an HTML5 export, where the same actions are left out of the
+        page and silently do nothing."""
+        lines = "\n".join(
+            self.tr("• {name} — needed for: {actions}").format(
+                name=m["name"], actions=", ".join(m["actions"]))
+            for m in missing)
+        QMessageBox.warning(
+            self, self.tr("Disabled extensions"),
+            self.tr(
+                "This project uses features from extensions that are turned "
+                "off:\n\n{list}\n\nThose actions won't run and the project may "
+                "look or behave wrong. You can enable an extension via "
+                "Preferences → Extensions.").format(list=lines))
+
     def _warn_missing_extensions(self):
         """Warn if the just-loaded project uses actions from an extension that is
         turned off, so its raycast/3D-View (or any other extension) features
@@ -231,17 +248,7 @@ class ProjectActionsMixin:
             logger.debug(f"extension dependency check failed: {e}")
             return
         if missing:
-            lines = "\n".join(
-                self.tr("• {name} — needed for: {actions}").format(
-                    name=m["name"], actions=", ".join(m["actions"]))
-                for m in missing)
-            QMessageBox.warning(
-                self, self.tr("Disabled extensions"),
-                self.tr(
-                    "This project uses features from extensions that are turned "
-                    "off:\n\n{list}\n\nThose actions won't run and the project may "
-                    "look or behave wrong. You can enable an extension via "
-                    "Preferences → Extensions.").format(list=lines))
+            self._show_disabled_extensions_warning(missing)
         if not_installed:
             lines = "\n".join(f"• {folder}" for folder in not_installed)
             QMessageBox.warning(

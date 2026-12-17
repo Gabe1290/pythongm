@@ -688,6 +688,19 @@ def collect_project_action_names(project_data) -> set:
                 if key in a:
                     walk(a[key])
 
+    def walk_event(ev):
+        # A plain event holds {"actions": [...]}; a keyboard / mouse event holds one such
+        # dict per key or button ({"left": {"actions": [...]}, ...}), so look one level
+        # down too -- otherwise an action used only in a key event (the Left/Right keys
+        # of a first-person game) is invisible to every caller.
+        if isinstance(ev, list):
+            walk(ev)
+        elif isinstance(ev, dict):
+            walk(ev.get("actions"))
+            for sub in ev.values():
+                if isinstance(sub, dict):
+                    walk_event(sub)
+
     objects = ((project_data or {}).get("assets") or {}).get("objects") or {}
     if not isinstance(objects, dict):
         return names
@@ -697,10 +710,7 @@ def collect_project_action_names(project_data) -> set:
         events = obj.get("events") or {}
         if isinstance(events, dict):
             for ev in events.values():
-                if isinstance(ev, dict):
-                    walk(ev.get("actions"))
-                elif isinstance(ev, list):
-                    walk(ev)
+                walk_event(ev)
         elif isinstance(events, list):
             for ev in events:
                 if isinstance(ev, dict):

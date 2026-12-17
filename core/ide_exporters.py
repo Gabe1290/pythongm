@@ -135,6 +135,12 @@ class IDEExporters:
                 return
 
             if export_ok:
+                # An extension that is switched off leaves its actions out of the
+                # page, so e.g. a first-person game cannot turn: say so now, not
+                # after students have been puzzled by the exported game.
+                if getattr(exporter, 'disabled_extensions_used', None):
+                    self.ide._show_disabled_extensions_warning(exporter.disabled_extensions_used)
+
                 # Reuse the exporter's own filename sanitization so the
                 # success message + "Open in browser" point at the file that
                 # was actually written — a name with ':' / '<>' is sanitized
