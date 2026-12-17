@@ -4102,6 +4102,7 @@ class GameObject {
     // partner (check_empty semantics — the runtime excludes it); pass false
     // to check every instance (if_collision semantics).
     placeMeetsCollision(atX, atY, filter, game, excludePartner = true) {
+        const PLACE_EPS = 1e-6;
         const originX = this.spriteInfo ? this.spriteInfo.origin_x : 0;
         const originY = this.spriteInfo ? this.spriteInfo.origin_y : 0;
         const left = atX - originX + this.bboxLeft(), top = atY - originY + this.bboxTop();
@@ -4111,8 +4112,10 @@ class GameObject {
         for (const inst of insts) {
             if (inst === this || inst === exclude || inst.toDestroy) continue;
             const b = inst.getBoundingBox();
-            if (left < b.x + b.width && left + w > b.x &&
-                top < b.y + b.height && top + h > b.y) {
+            // Same 1e-6 tolerance as rectsCollide(): positions pick up float noise (416 - 72 * 5.3333 is not exactly 32), and
+            // a probe that counts a 1e-12 overlap with the wall it is touching made monster_all reverse instead of turn.
+            if (left < b.x + b.width - PLACE_EPS && left + w > b.x + PLACE_EPS &&
+                top < b.y + b.height - PLACE_EPS && top + h > b.y + PLACE_EPS) {
                 if (filter === 'all' || filter === 'any') return true;
                 if (filter === 'solid') { if (inst.solid) return true; }
                 else if (inst.name === filter || inst.objectName === filter) return true;
