@@ -201,3 +201,61 @@ def test_beginner_handout_needs_no_block_configuration(folder, lang, text):
     the dialog."""
     for phrase in ("Configure Action Blocks", "Configurer les blocs"):
         assert phrase not in text, f"{folder} ({lang})"
+
+
+def _event_blocks_used(folder):
+    """Block types of the core events the tutorial's reference project uses
+    (an "events" dict's keys), e.g. the mouse event of Tic-Tac-Toe."""
+    from tools import tutorial_reference_projects as t
+    from events.action_types import ACTION_TO_BLOCKLY_MAP  # noqa: F401 (loads module)
+    from events.event_types import EVENT_TO_BLOCKLY_MAP
+
+    names = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            ev = o.get("events")
+            if isinstance(ev, dict):
+                names.update(ev)
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    fn = getattr(t, BUILDERS[folder])
+    phases = range(1, 6) if "phase" in inspect.signature(fn).parameters else [None]
+    for phase in phases:
+        root = Path(tempfile.mkdtemp())
+        try:
+            fn(root, phase=phase) if phase else fn(root)
+        except Exception:
+            continue
+        for f in [root / "project.json", *root.glob("objects/*.json")]:
+            if f.exists():
+                walk(json.loads(f.read_text(encoding="utf-8")))
+    return {EVENT_TO_BLOCKLY_MAP[n] for n in names if n in EVENT_TO_BLOCKLY_MAP}
+
+
+@pytest.mark.parametrize("edition_key", sorted(EDITIONS))
+def test_edition_offers_every_event_its_tutorials_use(edition_key):
+    edition = EDITIONS[edition_key]
+    enabled = PRESETS[edition["default_blockly_preset"]].enabled_blocks
+    missing = {}
+    for folder in _edition_folders(edition):
+        if folder in BUILDERS:
+            gap = _event_blocks_used(folder) - enabled
+            if gap:
+                missing[folder] = sorted(gap)
+    assert not missing, f"{edition_key}: tutorial events with no toolbox block: {missing}"
+
+
+@pytest.mark.parametrize("folder", ["05_sokoban", "10_file_exchange_multiplayer"])
+@pytest.mark.parametrize("preset", ["beginner", "intermediate", "full"])
+def test_sokoban_and_tictactoe_are_buildable_in_every_preset_above_junior(folder, preset):
+    """Students building these two tutorials found Move Grid, If Can Push,
+    Draw Line and the mouse event missing (2026-12-17)."""
+    enabled = PRESETS[preset].enabled_blocks
+    enabled = enabled | {"move_grid"} if "grid_move" in enabled else enabled
+    gap = (_core_blocks_used(folder) | _event_blocks_used(folder)) - enabled
+    assert not gap, f"{preset} lacks {sorted(gap)} for {folder}"

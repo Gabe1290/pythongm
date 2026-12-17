@@ -613,6 +613,16 @@ class BlocklyConfig:
         config.enable_block("event_keyboard_press")  # Fruit Fusion / Fruit Basket lessons
         config.enable_block("set_speed")             # Getting Started "next steps" page
 
+        # Sokoban (05) and Tic-Tac-Toe by file exchange (10) are beginner
+        # tutorials too (2026-12-17: students building them in Beginner mode
+        # could not find Move Grid, If Can Push, Draw Line or the mouse
+        # events, and the same blocks were missing again in a project whose
+        # preset had been saved as beginner while the IDE was in Development).
+        config.enable_block("grid_move")             # Sokoban (one grid step per key)
+        config.enable_block("if_can_push")           # Sokoban (push a crate)
+        config.enable_block("event_mouse")           # Tic-Tac-Toe (click a square)
+        config.enable_block("draw_line")             # Tic-Tac-Toe (the grid lines)
+
         # Enable categories that have blocks
         config.enabled_categories = {
             "Events", "Movement", "Timing", "Drawing",
@@ -681,6 +691,7 @@ class BlocklyConfig:
         # Additional events
         config.enable_block("event_keyboard_press")  # Sokoban (one move per press)
         config.enable_block("event_destroy")         # General cleanup
+        config.enable_block("event_mouse")           # Tic-Tac-Toe (file exchange)
 
         # Grid movement for Sokoban and Maze
         config.enable_block("move_snap_to_grid")
