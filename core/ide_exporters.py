@@ -213,6 +213,9 @@ class IDEExporters:
         from export.Kivy.project_adapter import export_with_adapter
         self.ide.update_status(self.ide.tr("Exporting Kivy project..."))
         if export_with_adapter(self.ide.project_manager, output_dir):
+            from export.Kivy import project_adapter
+            if project_adapter.last_disabled_extensions_used:
+                self.ide._show_disabled_extensions_warning(list(project_adapter.last_disabled_extensions_used))
             note = self.ide._unsupported_actions_note()
             reply = QMessageBox.question(
                 self.ide,

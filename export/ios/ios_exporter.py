@@ -60,6 +60,7 @@ class iOSExporter(QObject):
         self.output_path = None
         self.export_settings = {}
         self.project_data = None
+        self.disabled_extensions_used = []   # set by the Kivy export; the IDE warns about them
         self.cancel_requested = False
 
     # ------------------------------------------------------------------
@@ -400,7 +401,9 @@ class iOSExporter(QObject):
 
             exporter = KivyExporter(self.project_data, project_dir, build_dir,
                                     language=(self.export_settings or {}).get('language', 'en'))
-            if not exporter.export():
+            exported = exporter.export()
+            self.disabled_extensions_used = list(getattr(exporter, 'disabled_extensions_used', []) or [])
+            if not exported:
                 logger.error("KivyExporter.export() returned False")
                 return False
 

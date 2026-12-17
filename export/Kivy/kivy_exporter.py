@@ -91,6 +91,9 @@ class KivyExporter:
     def __init__(self, project_data: Dict[str, Any], project_path: Path, output_path: Path,
                  language: str = 'en'):
         self.project_data = project_data
+        # Switched-off extensions the project uses (their codegen is left out, so their actions
+        # are skipped); filled by export(), shown by the IDE afterwards.
+        self.disabled_extensions_used = []
         # The export language. The callers already bake authored translations
         # into project_data; this is for text the engine itself shows (the
         # Next/Previous Room notice).
@@ -156,6 +159,13 @@ class KivyExporter:
             # caller can surface anything the codegen had to drop (Stage F1a).
             from export.Kivy.code_generator import reset_unsupported_actions
             reset_unsupported_actions()
+
+            try:
+                from events.plugin_loader import disabled_extensions_used_by
+                self.disabled_extensions_used = disabled_extensions_used_by(self.project_data, "Kivy")
+            except Exception as exc:  # advisory only: never break an export
+                logger.warning(f"Could not check the project's extensions: {exc}")
+                self.disabled_extensions_used = []
 
             # Stage-C-style generic data hook (mirrors the JS/Kivy code-
             # injection hooks): an extension needing project-relative files

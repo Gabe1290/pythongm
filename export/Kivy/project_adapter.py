@@ -231,6 +231,11 @@ def adapt_project_for_kivy_export(project_manager):
     return adapted_data
 
 
+# The switched-off extensions the project uses, from the last export_with_adapter() call
+# ([{folder, name, actions}]); the IDE reads it to warn after the export.
+last_disabled_extensions_used = []
+
+
 def export_with_adapter(project_manager, output_path):
     """
     Complete export function with project adaptation
@@ -245,6 +250,7 @@ def export_with_adapter(project_manager, output_path):
     from export.Kivy.kivy_exporter import KivyExporter
     import inspect
 
+    last_disabled_extensions_used.clear()
     try:
         # Adapt project data
         logger.info("Adapting project data for Kivy export...")
@@ -280,6 +286,7 @@ def export_with_adapter(project_manager, output_path):
             raise ValueError(f"Unexpected KivyExporter signature with {param_count} parameters")
 
         success = exporter.export()
+        last_disabled_extensions_used[:] = getattr(exporter, 'disabled_extensions_used', []) or []
 
         if success:
             logger.info("Export successful!")

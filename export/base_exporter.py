@@ -84,6 +84,7 @@ class BaseKivyExporter(QObject):
         self.output_path = None
         self.export_settings = {}
         self.project_data = None
+        self.disabled_extensions_used = []   # set by the Kivy export; the IDE warns about them
 
     def _load_project(self, project_path: str, output_path: str, settings: dict) -> Path:
         """Set up exporter state and load project + split asset files.
@@ -329,6 +330,7 @@ class BaseKivyExporter(QObject):
             exporter = KivyExporter(self.project_data, project_dir, kivy_output,
                                     language=(self.export_settings or {}).get('language', 'en'))
             success = exporter.export()
+            self.disabled_extensions_used = list(getattr(exporter, 'disabled_extensions_used', []) or [])
 
             if not success:
                 logger.error("KivyExporter.export() returned False")

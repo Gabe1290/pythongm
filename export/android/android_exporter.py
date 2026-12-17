@@ -413,6 +413,7 @@ class AndroidExporter(BaseKivyExporter):
             exporter = KivyExporter(self.project_data, project_dir, build_dir,
                                     language=(self.export_settings or {}).get('language', 'en'))
             success = exporter.export()
+            self.disabled_extensions_used = list(getattr(exporter, 'disabled_extensions_used', []) or [])
 
             if not success:
                 logger.error("KivyExporter.export() returned False")

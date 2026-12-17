@@ -775,6 +775,23 @@ def missing_extensions_for_project(project_data) -> List[dict]:
     return out
 
 
+def disabled_extensions_used_by(project_data, target: str) -> List[dict]:
+    """``missing_extensions_for_project`` for an EXPORT: the switched-off extensions whose actions the
+    project uses, logged as a warning naming ``target`` (a label such as "HTML5"). An export built
+    while an extension is off leaves that extension's engine code out, so its actions silently do
+    nothing in the exported game. Advisory: never raises, ``[]`` on any problem."""
+    try:
+        missing = missing_extensions_for_project(project_data)
+    except Exception as exc:
+        logger.warning(f"Could not check the project's extensions for the {target} export: {exc}")
+        return []
+    for m in missing:
+        logger.warning(
+            f"Extension '{m['folder']}' is switched off, so its actions are missing from the "
+            f"{target} export and will do nothing: {', '.join(m['actions'])}")
+    return missing
+
+
 def required_extensions_for_project(project_data) -> List[str]:
     """Folder names of every extension whose ``provides_actions`` the project
     uses — enabled or not. This is the project's extension *dependency*, for

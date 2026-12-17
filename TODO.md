@@ -930,15 +930,13 @@ Other:
 then every translated copy (and the generated web lesson data: `python tools/gen_web_data.py`). Other lessons
 were not checked for the same drift.
 
-## Beginner toolbox: no Previous Room block (found 2026-12-17)
+## ~~Beginner toolbox: no Previous Room block~~ (DONE 2026-12-17)
 
-`maze_1`–`maze_4` use `previous_room` in a key event, but the Beginner preset does not enable the Previous
-Room block (`room_goto_previous`; the Advanced preset does, `config/blockly_config.py`). It went unseen
-because `events.plugin_loader.collect_project_action_names` used to read only an event's top-level actions;
-it now also reads keyboard / mouse sub-events, and
-`test_beginner_edition_samples_are_fully_buildable_from_the_picker` lists it in `KNOWN_PICKER_GAPS`.
-Fix: enable `room_goto_previous` in the Beginner preset (add it to `HAND_WRITTEN_GAPS_CLOSED`), then empty
-`KNOWN_PICKER_GAPS`. A toolbox decision for the owner, so not done with the export-warning change.
+`maze_1`–`maze_4` use `previous_room` in a key event. `collect_project_action_names` used to read only an
+event's top-level actions, so the Beginner preset's missing Previous Room block went unseen; it now reads
+keyboard / mouse sub-events too, which exposed it. The Beginner preset now enables `room_goto_previous`
+(`config/blockly_config.py`, listed in `HAND_WRITTEN_GAPS_CLOSED` in
+`tests/test_blockly_preset_generated_actions.py`).
 
 ## Translations / i18n
 

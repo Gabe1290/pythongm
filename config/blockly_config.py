@@ -593,6 +593,7 @@ class BlocklyConfig:
         # samples from the edition) keeps the full 14-sample list fully
         # buildable from the picker.
         config.enable_block("room_goto_next")   # maze_1 ("next_room")/maze_2 ("room_goto_next") -- go to next room
+        config.enable_block("room_goto_previous")  # maze_1-4 (previous_room, in a key event) -- go to previous room
         config.enable_block("health_set")       # maze_1 (set_health)
         config.enable_block("move_snap_to_grid")  # maze_1/2/3/4, views_1/2 -- grid-aligned movement
         config.enable_block("set_sprite")       # maze_4, plateforme_2/3, treasure

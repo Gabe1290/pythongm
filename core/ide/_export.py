@@ -521,6 +521,11 @@ class ExportMixin:
                 self.update_status(cancel_status_message)
                 return
             if success:
+                # Android / iOS builds use the Kivy generator: an extension that is switched off
+                # leaves its actions out of the game, so say so before the success box.
+                disabled = getattr(exporter, 'disabled_extensions_used', None)
+                if disabled:
+                    self._show_disabled_extensions_warning(disabled)
                 result = QMessageBox.information(
                     self,
                     success_title,

@@ -270,16 +270,11 @@ class HTML5Exporter:
         "Unknown action" in the browser: e.g. a first-person game without the raycast
         extension cannot turn (set_facing_angle) while forward still works. Never raises."""
         try:
-            from events.plugin_loader import missing_extensions_for_project
-            missing = missing_extensions_for_project(project_data)
+            from events.plugin_loader import disabled_extensions_used_by
+            return disabled_extensions_used_by(project_data, "HTML5")
         except Exception as exc:  # advisory only: never break an export
             logger.warning(f"Could not check the project's extensions: {exc}")
             return []
-        for m in missing:
-            logger.warning(
-                f"Extension '{m['folder']}' is switched off, so its actions are missing "
-                f"from the HTML5 export and will do nothing: {', '.join(m['actions'])}")
-        return missing
 
     def _collect_extension_js(self) -> str:
         """The engine JS contributed by every ENABLED extension (Stage C).
