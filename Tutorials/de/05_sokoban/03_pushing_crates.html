@@ -64,12 +64,12 @@
             <span class="block block-event">Wenn Kollision mit obj_crate</span><br>
             <span class="block block-control block-indent">Wenn schiebbar <span class="block-val">box</span> in Richtung <span class="block-val">facing</span> dann <span class="block-val">push and move</span> sonst <span class="block-val">stop movement</span></span>
         </div>
-        <p>Suche <strong>Kollision</strong> in <em>Ereignisse</em> und gib <code>obj_crate</code> ein.
-        Suche dann <strong>Wenn schiebbar</strong> in <em>Steuerung</em> &mdash; ein einzelner Block, der prüft,
+        <p>Suche <strong>Wenn Kollision mit</strong> in <em>Ereignisse</em> und wähle <code>obj_crate</code> im Aufklappmenü.
+        Suche dann <strong>Wenn schiebbar</strong> in <em>Fühlen</em> &mdash; ein einzelner Block, der prüft,
         ob die Kiste in die Laufrichtung des Spielers geschoben werden kann, und das Schieben selbst erledigt:
-        <strong>Objekttyp</strong> <code>box</code>, <strong>Richtung</strong> <code>facing</code>,
-        <strong>Dann-Aktion</strong> <code>push and move</code>, <strong>Sonst-Aktion</strong>
-        <code>stop movement</code>.</p>
+        wähle <code>obj_crate</code> im Objekt-Aufklappmenü und lass die Richtung auf <code>Blickrichtung</code>.
+        Der Block sagt schon, was passiert: <em>dann schieben und bewegen, sonst Bewegung stoppen</em> &mdash;
+        du musst nichts weiter ausfüllen.</p>
     </div>
 
     <div class="highlight">

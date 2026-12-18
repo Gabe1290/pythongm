@@ -80,10 +80,10 @@
             <span class="block block-instance block-indent2">Setze Sprite auf <span class="block-val">spr_crate</span></span>
         </div>
         <p>Suche <strong>Jeden Schritt</strong> in der Kategorie <em>Ereignisse</em>.
-        Suche dann <strong>Wenn Kollision</strong> in der Kategorie <em>Steuerung</em>, lass den X- und Y-Versatz auf <code>0</code>,
+        Suche dann <strong>If Collision</strong> in der Kategorie <em>Steuerung</em> (der Name bleibt Englisch), lass den X- und Y-Versatz auf <code>0</code>,
         setze <strong>Gegen</strong> auf <code>obj_target</code> und lass <strong>Umkehren</strong> ohne Häkchen.
-        Stecke für den Fall „dann“ einen Block <strong>Setze Sprite auf</strong> (aus <em>Instanz</em>) mit <code>spr_crate_ok</code> hinein.
-        Füge einen Abschnitt <strong>Sonst</strong> mit einem weiteren Block <strong>Setze Sprite auf</strong> für <code>spr_crate</code> hinzu.</p>
+        Stecke für den Fall „dann“ einen Block <strong>Setze Sprite auf</strong> (aus <em>Aussehen</em>) mit <code>spr_crate_ok</code> hinein.
+        Füge einen Block <strong>Else</strong> (aus <em>Steuerung</em>) mit einem weiteren Block <strong>Setze Sprite auf</strong> für <code>spr_crate</code> hinzu.</p>
     </div>
 
     <div class="info">
@@ -112,7 +112,7 @@
             <span class="block block-draw block-indent">Text zeichnen <span class="block-val">"Push crates onto targets!"</span> bei <span class="block-val">10</span>, <span class="block-val">10</span></span>
         </div>
         <p>Suche <strong>Beim Zeichnen</strong> in der Kategorie <em>Ereignisse</em>.
-        Suche dann <strong>Text zeichnen</strong> in der Kategorie <em>Zeichnen</em>.
+        Suche dann <strong>Text zeichnen</strong> in der Kategorie <em>Aussehen</em>.
         Gib als Text <code>Push crates onto targets!</code> ein und setze X auf <strong>10</strong>, Y auf <strong>10</strong>.</p>
     </div>
 
@@ -123,7 +123,7 @@
             <span class="block block-game block-indent">Raum neu starten</span>
         </div>
         <p>Suche <strong>Taste gedrückt</strong> in <em>Ereignisse</em> und wähle <strong>R</strong>.
-        Suche dann <strong>Raum neu starten</strong> in der Kategorie <em>Raum</em>.
+        Suche dann <strong>Raum neu starten</strong> in der Kategorie <em>Steuerung</em>.
         So kann der Spieler das Rätsel zurücksetzen, wenn er feststeckt!</p>
     </div>
 

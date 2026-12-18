@@ -80,9 +80,9 @@
             <span class="block block-instance block-indent2">Set sprite to <span class="block-val">spr_crate</span></span>
         </div>
         <p>Encontre <strong>Step</strong> na categoria <em>Events</em>.
-        Depois encontre <strong>Check Collision</strong> na categoria <em>Control</em> e digite <code>obj_target</code>.
-        Encaixe um bloco <strong>Set Sprite</strong> (de <em>Instance</em>) dentro para o caso "then" com <code>spr_crate_ok</code>.
-        Adicione uma seção <strong>Else</strong> com outro bloco <strong>Set Sprite</strong> para <code>spr_crate</code>.</p>
+        Depois encontre <strong>If Collision</strong> na categoria <em>Control</em>, deixe os deslocamentos X/Y em <code>0</code> e defina <strong>Against</strong> como <code>obj_target</code>.
+        Encaixe um bloco <strong>Set Sprite</strong> (de <em>Looks</em>) dentro para o caso "then" com <code>spr_crate_ok</code>.
+        Adicione um bloco <strong>Else</strong> (de <em>Control</em>) com outro bloco <strong>Set Sprite</strong> para <code>spr_crate</code>.</p>
     </div>
 
     <div class="info">
@@ -111,7 +111,7 @@
             <span class="block block-draw block-indent">Draw Text <span class="block-val">"Empurre as caixas para os alvos!"</span> at <span class="block-val">10</span>, <span class="block-val">10</span></span>
         </div>
         <p>Encontre <strong>Draw</strong> na categoria <em>Events</em>.
-        Depois encontre <strong>Draw Text</strong> na categoria <em>Drawing</em>.
+        Depois encontre <strong>Draw Text</strong> na categoria <em>Looks</em>.
         Digite <code>Empurre as caixas para os alvos!</code> como o texto, e defina X como <strong>10</strong>, Y como <strong>10</strong>.</p>
     </div>
 
@@ -122,7 +122,7 @@
             <span class="block block-game block-indent">Restart Room</span>
         </div>
         <p>Encontre <strong>Key press</strong> em <em>Events</em> e selecione <strong>R</strong>.
-        Depois encontre <strong>Restart Room</strong> na categoria <em>Room</em>.
+        Depois encontre <strong>Restart Room</strong> na categoria <em>Control</em>.
         Isso permite ao jogador reiniciar o quebra-cabeça se ficar preso!</p>
     </div>
 

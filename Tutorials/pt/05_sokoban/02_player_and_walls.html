@@ -34,6 +34,18 @@
 
     <p>Vamos criar um jogador que caminha em uma grade dentro de uma sala com paredes!</p>
 
+    <h2>Prepare a sala primeiro</h2>
+    <div class="step">
+        <ol>
+            <li>Todo projeto novo já contém uma sala chamada <code>room0</code>. Clique com o botão direito nela em
+            <strong>Salas</strong>, escolha <strong>Renomear</strong> e chame-a de <code>room_sokoban</code></li>
+            <li>Selecione <code>room_sokoban</code> e, no painel <strong>Propriedades</strong>, defina <strong>Largura</strong> e
+            <strong>Altura</strong> como <code>320</code> (uma grade de 10&times;10 células de 32 pixels)</li>
+            <li>Clique em <strong>Cor de fundo</strong> e escolha uma <strong>cor clara</strong> (por exemplo cinza claro ou amarelo
+            pálido), para que as paredes escuras e o texto preto se destaquem</li>
+        </ol>
+    </div>
+
     <h2>Crie os sprites</h2>
     <div class="step">
         <ol>
@@ -83,7 +95,7 @@
             <span class="block block-move block-indent">Move grid right size <span class="block-val">32</span></span>
         </div>
         <p>Encontre <strong>Key press</strong> na categoria <em>Events</em> e selecione <strong>Right Arrow</strong>.
-        Depois encontre <strong>Move grid</strong> na categoria <em>Movement</em>, defina a direção como <strong>right</strong>
+        Depois encontre <strong>Move grid</strong> na categoria <em>Motion</em>, defina a direção como <strong>right</strong>
         e o tamanho como <strong>32</strong>.</p>
     </div>
 
@@ -111,7 +123,7 @@
             <span class="block block-event">When colliding with obj_wall</span><br>
             <span class="block block-move block-indent">Stop movement</span>
         </div>
-        <p>Encontre <strong>Collision</strong> em <em>Events</em> e digite <code>obj_wall</code>.
+        <p>Encontre <strong>When colliding with</strong> em <em>Events</em> e escolha <code>obj_wall</code> no menu suspenso.
         Encaixe um bloco <strong>Stop Movement</strong> dentro. Isso impede que o jogador atravesse as paredes.</p>
     </div>
 
@@ -119,12 +131,10 @@
         <p>Você deve ter <strong>5 blocos de evento</strong> (4 de teclado + 1 de colisão).</p>
     </div>
 
-    <h2>Crie a sala</h2>
+    <h2>Construa a sala</h2>
     <div class="step">
         <ol>
-            <li>Clique com o botão direito em <strong>Salas</strong> &rarr; <strong>Criar Nova Sala</strong></li>
-            <li>Nomeie-a <code>room_sokoban</code></li>
-            <li>Defina o tamanho como <strong>320&times;320</strong> pixels (uma grade de 10&times;10)</li>
+            <li>Abra <code>room_sokoban</code> (clique duas vezes nela em <strong>Salas</strong>)</li>
             <li>Ative o ajuste à grade: <strong>32&times;32</strong></li>
         </ol>
     </div>

@@ -80,9 +80,9 @@
             <span class="block block-instance block-indent2">Ustaw sprite na <span class="block-val">spr_crate</span></span>
         </div>
         <p>Znajdź <strong>Przy każdym kroku</strong> w kategorii <em>Zdarzenia</em>.
-        Następnie znajdź <strong>Sprawdź kolizję</strong> w kategorii <em>Sterowanie</em> i wpisz <code>obj_target</code>.
-        Wsuń blok <strong>Ustaw sprite</strong> (z kategorii <em>Instancja</em>) wewnątrz dla przypadku „wtedy” z <code>spr_crate_ok</code>.
-        Dodaj sekcję <strong>Inaczej</strong> z kolejnym blokiem <strong>Ustaw sprite</strong> dla <code>spr_crate</code>.</p>
+        Następnie znajdź <strong>If Collision</strong> w kategorii <em>Sterowanie</em> (nazwa zostaje po angielsku), zostaw przesunięcia X/Y na <code>0</code> i ustaw <strong>Against</strong> na <code>obj_target</code>.
+        Wsuń blok <strong>Ustaw sprite</strong> (z kategorii <em>Wygląd</em>) wewnątrz dla przypadku „wtedy” z <code>spr_crate_ok</code>.
+        Dodaj blok <strong>Else</strong> (z kategorii <em>Sterowanie</em>) z kolejnym blokiem <strong>Ustaw sprite</strong> dla <code>spr_crate</code>.</p>
     </div>
 
     <div class="info">
@@ -111,7 +111,7 @@
             <span class="block block-draw block-indent">Rysuj tekst <span class="block-val">„Pchaj skrzynie na cele!”</span> na <span class="block-val">10</span>, <span class="block-val">10</span></span>
         </div>
         <p>Znajdź <strong>Gdy rysowanie</strong> w kategorii <em>Zdarzenia</em>.
-        Następnie znajdź <strong>Rysuj tekst</strong> w kategorii <em>Rysowanie</em>.
+        Następnie znajdź <strong>Rysuj tekst</strong> w kategorii <em>Wygląd</em>.
         Wpisz <code>Pchaj skrzynie na cele!</code> jako tekst i ustaw X na <strong>10</strong>, Y na <strong>10</strong>.</p>
     </div>
 
@@ -122,7 +122,7 @@
             <span class="block block-game block-indent">Uruchom poziom ponownie</span>
         </div>
         <p>Znajdź <strong>Klawisz wciśnięty</strong> w <em>Zdarzeniach</em> i wybierz <strong>R</strong>.
-        Następnie znajdź <strong>Uruchom poziom ponownie</strong> w kategorii <em>Poziom</em>.
+        Następnie znajdź <strong>Uruchom poziom ponownie</strong> w kategorii <em>Sterowanie</em>.
         Pozwala to graczowi zresetować łamigłówkę, gdy utknie!</p>
     </div>
 

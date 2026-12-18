@@ -64,12 +64,12 @@
             <span class="block block-event">When colliding with obj_crate</span><br>
             <span class="block block-control block-indent">If Can Push <span class="block-val">box</span> in direction <span class="block-val">facing</span> then <span class="block-val">push and move</span> else <span class="block-val">stop movement</span></span>
         </div>
-        <p>Busca <strong>Collision</strong> en <em>Events</em> y escribe <code>obj_crate</code>.
-        Luego busca <strong>If Can Push</strong> en <em>Control</em> &mdash; es un solo bloque que comprueba
+        <p>Busca <strong>When colliding with</strong> en <em>Events</em> y elige <code>obj_crate</code> en su menú desplegable.
+        Luego busca <strong>If Can Push</strong> en <em>Sensing</em> &mdash; es un solo bloque que comprueba
         si la caja se puede empujar en la dirección en que se mueve el jugador, y hace el empujón él mismo:
-        <strong>Object Type</strong> <code>box</code>, <strong>Direction</strong> <code>facing</code>,
-        <strong>Then Action</strong> <code>push and move</code>, <strong>Else Action</strong>
-        <code>stop movement</code>.</p>
+        elige <code>obj_crate</code> en su menú de objeto y deja la dirección en <code>facing</code>.
+        El bloque ya dice lo que ocurre: <em>then push and move, else stop movement</em> &mdash;
+        no hay nada más que rellenar.</p>
     </div>
 
     <div class="highlight">

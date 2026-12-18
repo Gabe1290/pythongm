@@ -62,13 +62,13 @@
         </ol>
         <div class="blockly-group">
             <span class="block block-event">When colliding with obj_crate</span><br>
-            <span class="block block-control block-indent">If Can Push <span class="block-val">facing</span></span><br>
-            <span class="block block-move block-indent2">Push Other Instance <span class="block-val">32</span></span>
+            <span class="block block-control block-indent">If Can Push <span class="block-val">box</span> in direction <span class="block-val">facing</span> then <span class="block-val">push and move</span> else <span class="block-val">stop movement</span></span>
         </div>
-        <p>Encontre <strong>Collision</strong> em <em>Events</em> e digite <code>obj_crate</code>.
-        Depois encontre <strong>If Can Push</strong> em <em>Control</em> &mdash; ele verifica se a caixa pode ser
-        empurrada na direção em que o jogador está se movendo. Dentro da seção "then", encaixe um bloco
-        <strong>Push Other Instance</strong> com distância <strong>32</strong>.</p>
+        <p>Encontre <strong>When colliding with</strong> em <em>Events</em> e escolha <code>obj_crate</code> no menu suspenso.
+        Depois encontre <strong>If Can Push</strong> em <em>Sensing</em> &mdash; ele verifica se a caixa pode ser
+        empurrada na direção em que o jogador está se movendo e faz o empurrão ele mesmo: escolha
+        <code>obj_crate</code> no menu de objeto e deixe a direção em <code>facing</code>. O bloco já diz o que acontece:
+        <em>then push and move, else stop movement</em> &mdash; não há mais nada a preencher.</p>
     </div>
 
     <div class="highlight">

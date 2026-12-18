@@ -62,13 +62,13 @@
         </ol>
         <div class="blockly-group">
             <span class="block block-event">Gdy kolizja z obj_crate</span><br>
-            <span class="block block-control block-indent">Jeśli można przesunąć <span class="block-val">facing</span></span><br>
-            <span class="block block-move block-indent2">Przesuń inną instancję <span class="block-val">32</span></span>
+            <span class="block block-control block-indent">Jeśli można przesunąć <span class="block-val">box</span> w kierunku <span class="block-val">facing</span> wtedy <span class="block-val">pchnij i przesuń</span> inaczej <span class="block-val">zatrzymaj ruch</span></span>
         </div>
-        <p>Znajdź <strong>Kolizja</strong> w <em>Zdarzeniach</em> i wpisz <code>obj_crate</code>.
-        Następnie znajdź <strong>Jeśli można przesunąć</strong> w <em>Sterowaniu</em> &mdash; sprawdza, czy skrzynię można
-        przesunąć w kierunku, w którym porusza się gracz. Wewnątrz sekcji „wtedy” wsuń blok
-        <strong>Przesuń inną instancję</strong> z odległością <strong>32</strong>.</p>
+        <p>Znajdź <strong>Gdy kolizja z</strong> w <em>Zdarzeniach</em> i wybierz <code>obj_crate</code> z listy rozwijanej.
+        Następnie znajdź <strong>Jeśli można przesunąć</strong> w <em>Czujnikach</em> &mdash; sprawdza, czy skrzynię można
+        przesunąć w kierunku, w którym porusza się gracz, i sam wykonuje pchnięcie: wybierz <code>obj_crate</code>
+        z listy obiektów i zostaw kierunek na <code>przed sobą</code>. Blok już mówi, co się stanie:
+        <em>wtedy pchnij i przesuń, inaczej zatrzymaj ruch</em> &mdash; nie ma nic więcej do wypełnienia.</p>
     </div>
 
     <div class="highlight">

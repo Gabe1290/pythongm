@@ -34,6 +34,18 @@
 
     <p>Wir erstellen einen Spieler, der in einem ummauerten Raum auf einem Raster läuft!</p>
 
+    <h2>Zuerst den Raum einrichten</h2>
+    <div class="step">
+        <ol>
+            <li>Jedes neue Projekt enthält bereits einen Raum namens <code>room0</code>. Rechtsklicke ihn unter
+            <strong>Räume</strong>, wähle <strong>Umbenennen</strong> und nenne ihn <code>room_sokoban</code></li>
+            <li>Wähle <code>room_sokoban</code> aus und setze im Bereich <strong>Eigenschaften</strong> <strong>Breite</strong> und
+            <strong>Höhe</strong> auf <code>320</code> (ein Raster von 10&times;10 Zellen mit je 32 Pixeln)</li>
+            <li>Klicke auf <strong>Hintergrundfarbe</strong> und wähle eine <strong>helle Farbe</strong> (zum Beispiel Hellgrau oder
+            Hellgelb), damit sich die dunklen Wände und der schwarze Text gut abheben</li>
+        </ol>
+    </div>
+
     <h2>Die Sprites erstellen</h2>
     <div class="step">
         <ol>
@@ -111,7 +123,7 @@
             <span class="block block-event">Wenn Kollision mit obj_wall</span><br>
             <span class="block block-move block-indent">Bewegung stoppen</span>
         </div>
-        <p>Suche <strong>Kollision</strong> in <em>Ereignisse</em> und gib <code>obj_wall</code> ein.
+        <p>Suche <strong>Wenn Kollision mit</strong> in <em>Ereignisse</em> und wähle <code>obj_wall</code> im Aufklappmenü.
         Stecke einen Block <strong>Bewegung stoppen</strong> hinein. So läuft der Spieler nicht durch Wände.</p>
     </div>
 
@@ -119,12 +131,10 @@
         <p>Du solltest jetzt <strong>5 Ereignisblöcke</strong> haben (4 Tastatur + 1 Kollision).</p>
     </div>
 
-    <h2>Den Raum erstellen</h2>
+    <h2>Den Raum bauen</h2>
     <div class="step">
         <ol>
-            <li>Rechtsklicke auf <strong>Räume</strong> &rarr; <strong>Raum erstellen</strong></li>
-            <li>Nenne ihn <code>room_sokoban</code></li>
-            <li>Setze die Größe auf <strong>320&times;320</strong> Pixel (ein Raster von 10&times;10)</li>
+            <li>Öffne <code>room_sokoban</code> (Doppelklick unter <strong>Räume</strong>)</li>
             <li>Schalte das Einrasten am Raster ein: <strong>32&times;32</strong></li>
         </ol>
     </div>

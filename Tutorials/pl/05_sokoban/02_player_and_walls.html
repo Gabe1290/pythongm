@@ -34,6 +34,18 @@
 
     <p>Utwórzmy gracza, który chodzi po siatce wewnątrz sali otoczonej ścianami!</p>
 
+    <h2>Najpierw przygotuj salę</h2>
+    <div class="step">
+        <ol>
+            <li>Każdy nowy projekt zawiera już salę o nazwie <code>room0</code>. Kliknij ją prawym przyciskiem pod
+            <strong>Sale</strong>, wybierz <strong>Zmień nazwę</strong> i nazwij ją <code>room_sokoban</code></li>
+            <li>Zaznacz <code>room_sokoban</code> i w panelu <strong>Właściwości</strong> ustaw <strong>Szerokość</strong> i
+            <strong>Wysokość</strong> na <code>320</code> (siatka 10&times;10 pól po 32 piksele)</li>
+            <li>Kliknij <strong>Kolor tła</strong> i wybierz <strong>jasny kolor</strong> (na przykład jasnoszary lub bladożółty),
+            żeby ciemne ściany i czarny tekst dobrze się odcinały</li>
+        </ol>
+    </div>
+
     <h2>Utwórz sprite'y</h2>
     <div class="step">
         <ol>
@@ -111,7 +123,7 @@
             <span class="block block-event">Gdy kolizja z obj_wall</span><br>
             <span class="block block-move block-indent">Zatrzymaj ruch</span>
         </div>
-        <p>Znajdź <strong>Kolizja</strong> w <em>Zdarzeniach</em> i wpisz <code>obj_wall</code>.
+        <p>Znajdź <strong>Gdy kolizja z</strong> w <em>Zdarzeniach</em> i wybierz <code>obj_wall</code> z listy rozwijanej.
         Wsuń blok <strong>Zatrzymaj ruch</strong> do środka. To zapobiega przechodzeniu gracza przez ściany.</p>
     </div>
 
@@ -119,12 +131,10 @@
         <p>Powinieneś mieć <strong>5 bloków zdarzeń</strong> (4 klawiatura + 1 kolizja).</p>
     </div>
 
-    <h2>Utwórz salę</h2>
+    <h2>Zbuduj salę</h2>
     <div class="step">
         <ol>
-            <li>Kliknij prawym przyciskiem na <strong>Sale</strong> &rarr; <strong>Utwórz nową salę</strong></li>
-            <li>Nazwij ją <code>room_sokoban</code></li>
-            <li>Ustaw rozmiar na <strong>320&times;320</strong> pikseli (siatka 10&times;10)</li>
+            <li>Otwórz <code>room_sokoban</code> (dwukrotne kliknięcie pod <strong>Sale</strong>)</li>
             <li>Włącz przyciąganie do siatki: <strong>32&times;32</strong></li>
         </ol>
     </div>

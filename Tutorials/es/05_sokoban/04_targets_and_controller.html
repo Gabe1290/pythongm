@@ -82,8 +82,8 @@
         <p>Busca <strong>Every step</strong> en la categoría <em>Events</em>.
         Luego busca <strong>If Collision</strong> en la categoría <em>Control</em>, deja los desplazamientos X/Y en <code>0</code>,
         pon <strong>Against</strong> en <code>obj_target</code> y deja <strong>Negate</strong> sin marcar.
-        Encaja dentro un bloque <strong>Set Sprite</strong> (de <em>Instance</em>) para el caso «then» con <code>spr_crate_ok</code>.
-        Añade una sección <strong>Else</strong> con otro bloque <strong>Set Sprite</strong> para <code>spr_crate</code>.</p>
+        Encaja dentro un bloque <strong>Set Sprite</strong> (de <em>Looks</em>) para el caso «then» con <code>spr_crate_ok</code>.
+        Añade un bloque <strong>Else</strong> (de <em>Control</em>) con otro bloque <strong>Set Sprite</strong> para <code>spr_crate</code>.</p>
     </div>
 
     <div class="info">
@@ -112,7 +112,7 @@
             <span class="block block-draw block-indent">Draw Text <span class="block-val">"Push crates onto targets!"</span> at <span class="block-val">10</span>, <span class="block-val">10</span></span>
         </div>
         <p>Busca <strong>When drawing</strong> en la categoría <em>Events</em>.
-        Luego busca <strong>Draw Text</strong> en la categoría <em>Drawing</em>.
+        Luego busca <strong>Draw Text</strong> en la categoría <em>Looks</em>.
         Escribe <code>Push crates onto targets!</code> como texto y pon X en <strong>10</strong> e Y en <strong>10</strong>.</p>
     </div>
 
@@ -123,7 +123,7 @@
             <span class="block block-game block-indent">Restart Room</span>
         </div>
         <p>Busca <strong>Key press</strong> en <em>Events</em> y elige <strong>R</strong>.
-        Luego busca <strong>Restart Room</strong> en la categoría <em>Room</em>.
+        Luego busca <strong>Restart Room</strong> en la categoría <em>Control</em>.
         ¡Así el jugador puede reiniciar el rompecabezas si se queda atascado!</p>
     </div>
 
