@@ -1,7 +1,10 @@
 # Classroom-friendly examples, tutorials and recent projects
 
-Status: PLAN, written 2026-12-18. Nothing implemented yet. Resume state = the checkboxes in
-"Units" below.
+Status: PLAN, written 2026-12-18, decisions taken 2026-12-18 (section 6). Nothing implemented yet.
+Resume state = the checkboxes in "Units" below.
+
+Two parts: **A** keeps examples and tutorials out of the student's own work; **B** changes what a
+fresh project contains (no room, 640 x 480 rooms) and rewrites the tutorials that depend on it.
 
 ## 1. The problem, in the teacher's words
 
@@ -83,17 +86,21 @@ Three levels, set by the teacher once and stored where a student cannot undo it 
 
 ### 3.5 Bundle layout ("stored explicitly in separate folders")
 
-Recommendation: **keep the two top-level folders** `Tutorials/` and `samples/` (renaming would touch
-the spec, ~100 tests, tools, 9 wiki languages, every README), and make the separation *explicit* instead:
+Decided: `samples/` becomes **`examples/`**, next to `Tutorials/`. Two top-level folders, one meaning each.
 
-- `samples/index.json`: one manifest, replacing the `SAMPLE_PROJECTS` list in `welcome_tab.py`:
+- The rename is the FIRST unit (U1), mechanical and alone in its commit, so that everything after
+  it uses one name: `PyGameMaker.spec` (line 231), `core/ide/_samples.py`, `widgets/welcome_tab.py`
+  (`SAMPLE_PROJECTS` paths), `config/editions.py`, `tools/` (generators, smoke runner,
+  `verify_desktop_export.py`), ~100 tests, `scripts/`, docs, READMEs, wiki links, `web/` data
+  generation. Method: `git mv`, then a word-boundary sweep for `samples/` and `"samples"`, then the whole suite.
+  Python identifiers (`_samples_dir`, `SamplesMixin`) are renamed in a second, separate commit.
+- Old paths that users may have stored (a Recent entry or a config value containing `.../samples/...`)
+  are already handled by `_strip_samples_from_recent_projects`; it learns the new name too.
+- `examples/index.json`: one manifest replacing the `SAMPLE_PROJECTS` list:
   `{folder, title, theme, edition_min, needs_extension}`. Single source for the Welcome dialog, the
-  edition filter, the guides dialog and tests.
-- Every example is a plain folder with `project.json`; tutorial assets that a lesson needs live under
-  `Tutorials/<lesson>/assets/` only (a test already checks this exists).
-- A guard test: nothing in `Tutorials/` is a project, nothing in `samples/` is a lesson page.
-
-If you really want a rename (for instance `samples/` to `examples/`) it is a separate mechanical unit, U9 below.
+  edition filter, the guides dialog and the tests.
+- Tutorial assets a lesson needs live under `Tutorials/<lesson>/assets/` only. Guard test: nothing in
+  `Tutorials/` is a project; nothing in `examples/` is a lesson page.
 
 ### 3.6 Migration of what students already have
 
@@ -105,31 +112,86 @@ If you really want a rename (for instance `samples/` to `examples/`) it is a sep
   Move, never delete (the existing asset-Trash design principle). "No, thanks" is remembered.
 - A copy with any difference is treated as the student's own work and left alone.
 
-## 4. Units (one commit each, full relevant tests, then push to `main`)
+## 4. Units (one commit each, relevant tests, then push to `main`)
 
-- [ ] **U0** Write `tools/classroom_projects_audit.py`: counts untouched example copies and recent
-      entries in a given Documents folder + config. Used by the migration and the QA checklist. Test with a tmp tree.
-- [ ] **U1** `samples/index.json` manifest + loader (`utils/examples.py`); `welcome_tab`,
-      `SampleDocsDialog`, `filter_samples_for_edition` read it. Behaviour-identical (proof: old list == new list for all three editions). Guard test for 3.5.
-- [ ] **U2** Scratch folder: `open_example()` replaces `_promote_samples_to_working_copy` on the
-      load path; `.pygm_example` marker; scratch wiped at start. Keep the old function until U3 lands.
-- [ ] **U3** Save-as flow for examples (title bar text, Save intercept, closing prompt, marker
-      removal, Recent entry on success). Tests: save does not touch scratch; second click gives a fresh copy; the bundle stays byte-identical.
-- [ ] **U4** Recent rules (3.3): stop recording examples/scratch; drop missing folders; last-saved
-      time in the Welcome rows; File menu and Welcome share one reader. Test every entry path (New, Open, Recent, zip, drag).
-- [ ] **U5** Examples dialog (search, theme groups, README, "Show all") + the three levels and
-      `build_profile.json` keys; `File > Open Example...`. Translations for the new strings in all 10 languages (`scripts/i18n_catchup.py`).
-- [ ] **U6** Beginner curated list (needs your choice, Q2) and "Try a sample game" becomes "Examples".
-- [ ] **U7** Migration (3.6) with the confirm dialog; idempotent; tests against a fabricated Documents tree.
-- [ ] **U8** Docs: teacher guide section "Setting up a classroom machine" (build_profile keys, how to
-      lock), wiki page EN + FR, `docs/RELEASE_QA_CHECKLIST.md` entries, CHANGELOG, CLAUDE.md note.
-- [ ] **U9** (only if you want the rename, Q1) `samples/` to `examples/` mechanical move.
-- [ ] **U10** (optional, Q5) machine-wide classroom file (`/etc/pygamemaker/classroom.json`,
-      `%ProgramData%\PyGameMaker\classroom.json`) read before the per-user config, so one teacher edit
-      covers every student login without re-downloading a build.
+### Part A: examples, Recent, classroom mode
 
-U1 to U4 is the core: after it, examples no longer pollute Recent or Documents. U5/U6 reduce the
-distraction. U7 cleans what is already there.
+- [ ] **A0** `tools/classroom_projects_audit.py`: counts untouched example copies and recent entries
+      in a given Documents folder + config (used by the migration and the QA checklist).
+- [ ] **A1** Rename `samples/` to `examples/` (mechanical, whole suite green). A1b: rename the Python
+      identifiers.
+- [ ] **A2** `examples/index.json` manifest + loader (`utils/examples.py`); Welcome tab, guides
+      dialog and `filter_samples_for_edition` read it. Proof: old list == new list for all editions.
+- [ ] **A3** Scratch folder: `open_example()` replaces `_promote_samples_to_working_copy` on the load
+      path; `.pygm_example` marker; scratch wiped at start.
+- [ ] **A4** Save-as flow for examples (title bar text, Save intercept, close prompt, marker removal,
+      Recent entry on success). Tests: Save never writes scratch; a second click gives a fresh copy;
+      the bundle stays byte-identical.
+- [ ] **A5** Recent rules (3.3): no examples, drop missing folders, last-saved time, one shared
+      reader; an empty never-edited new project leaves Recent at the next start (Q2). Test every
+      entry path (New, Open, Recent, zip, drag).
+- [ ] **A6** Examples dialog (search, themes, README, "Show all") + the three levels and the
+      `build_profile.json` keys (`examples`, `examples_locked`); `File > Open Example...`; translations
+      in all 10 languages.
+- [ ] **A7** Beginner top level = maze_1, plateforme_1, match3_1, views_1, treasure, sky_strike_1,
+      microbit_1, fichier_1; "Try a sample game" becomes "Examples"; default level `collapsed` in
+      the compiled Beginner build.
+- [ ] **A8** Migration (3.6) with the confirm dialog; idempotent; tests on a fabricated Documents tree.
+
+### Part B: a fresh project has no room, rooms are 640 x 480
+
+- [ ] **B0** Inventory (no code): every place that creates a room or assumes one exists
+      (see section 7), written into this file.
+- [ ] **B1** `create_default_project` stops creating `room0`: `rooms: {}`, `room_order: []`, no
+      `starting_room`. Project window size 640 x 480 (was 1024 x 768, `core/project_manager.py:1767`).
+      Existing projects are NOT touched. Templates (`resources/templates/`) that ship a room keep it.
+- [ ] **B2** Default size of every NEW room = 640 x 480: `core/asset_manager.py:344`, `core/ide/_assets.py:516`,
+      `editors/room_editor/__init__.py:42,281`, `editors/room_editor/room_canvas.py:41`, the
+      project-manager fallback at `:1561`; the background-import fallback at `asset_manager.py:1104`
+      (those say 1024x768 too). Loading an existing room with no width still falls back to what it had
+      before, so old projects look the same.
+- [ ] **B3** A project with no room must not crash or silently do nothing: Test Game / Export / Play show
+      "Create a room first (right-click Rooms, then New)", the Rooms folder in the tree shows a hint
+      row, and the runner, HTML5 and Kivy exports refuse an empty project with the same message
+      (`GameRunner.find_starting_room` returns None today and logs only). Translations in 10 languages.
+- [ ] **B4** The first room created in an empty project becomes the start room (`room_order[0]`);
+      deleting the last room returns to the empty state cleanly (test for `_rooms_loaded_this_session`
+      resurrection, see the 2026-06-12 audit note on emptied rooms).
+- [ ] **B5** Tests: update the ~78 test files that mention `room0` (most build their own project, only
+      those calling `create_default_project` / relying on `room0` existing change; do NOT delete assertions).
+- [ ] **B6** `tools/tutorial_reference_projects.py` already builds 640 x 480 rooms; add a check that each
+      reference room matches what the rewritten lesson tells the student to set.
+
+### Part C: tutorials and handouts rewritten for Part B
+
+The lessons today say "a room already exists, rename `room0`, set its size" (27 HTML pages in 10
+languages mention `room0`; 12 handout sources and 22 wiki pages too; several lessons also set
+non-default sizes: Tic-Tac-Toe 480 x 480, Sokoban 320 x 320, Lunar Lander and others). New rule for
+every lesson: **"Create the room" is an explicit first step** (name it, accept 640 x 480 unless the
+game needs another size, and say why), and any later room-size step says "change the size to ...".
+
+- [ ] **C0** House rule (one paragraph, in `docs/TUTORIAL_HANDOUT_WORKFLOW.md`): the standard sentence
+      for creating the first room, its translation in each language, the room-name convention
+      (`room_<game>`), and which lessons override the size.
+- [ ] **C1** Tutorial 1 (Getting started), EN + FR first: pages 03 and neighbours, the student
+      handout (**hand-exported ODT/PDF, fenced: a human re-exports it**, see 2026-09-25 note), worksheet, teacher guide, screenshots that
+      show an existing `room0` (list them in B0).
+- [ ] **C2** Lessons 02 to 10 and 15, 16 (EN + FR): the `room0` pages, then the same pages in
+      de, es, it, pl, pt, ru, sl, uk using the generator technique used for Sokoban/Breakout.
+- [ ] **C3** Raycast and micro:bit lessons (11 to 14, 17): same check; only edit pages that rely on an existing room.
+- [ ] **C4** Web editor (`web/`): does its New project create a room? Align it (plan W-lessons L1 to L6
+      text and `web/src` project creation), and regenerate `tools/gen_web_data.py`.
+- [ ] **C5** Wiki pages (22 mention `room0`) and generated handouts via `scripts/build_teacher_wiki.py`;
+      never hand-edit generated files. Publishing the wiki still needs your explicit go-ahead.
+- [ ] **C6** Guard tests: no lesson page says "rename `room0`"; every lesson that uses a project tells
+      the student to create a room before using one; every lesson's stated room size equals its reference project's.
+- [ ] **C7** Docs: CHANGELOG, `docs/RELEASE_QA_CHECKLIST.md` (create a new project and confirm the
+      empty-room message), teacher guide "Setting up a classroom machine", CLAUDE.md note.
+
+Order: **A1, A2, then B (B0 to B5) and A3 to A5 in parallel-by-turn, then A6 to A8, then C.** B must land
+before any lesson text changes, because the lessons describe the new behaviour. Build number / release:
+A and B together make a release (the 1.7.0 candidate); C ships in the same one or the lessons will
+contradict the IDE.
 
 ## 5. Risks and landmines
 
@@ -146,11 +208,39 @@ distraction. U7 cleans what is already there.
 - **Nothing replaces human eyes**: the Welcome tab and the Save-as dialog need a real look in
   German/French/Polish (long labels) before release.
 
-## 6. Open questions (recommended default in bold)
+## 5b. Extra risks from Part B
 
-- **Q1** Rename `samples/` to `examples/`? **No**, keep the folder, say "Examples" in the UI (U9 stays unscheduled).
-- **Q2** Which ~8 examples does Beginner list at the top level? **Proposal: maze_1, plateforme_1, match3_1, views_1, treasure, sky_strike_1, microbit_1, fichier_1**, the rest under "Show all". Tell me if you prefer others.
-- **Q3** Does a brand-new project that was never saved or edited belong in Recent? **Yes** (it is the student's), but drop it from Recent at the next start if it still has no objects, rooms or sprites.
-- **Q4** Default level for the compiled Beginner build: **`collapsed`**.
-- **Q5** Do you want the machine-wide classroom file (U10), or is baking `build_profile.json` into the download you hand out enough? **Start without it.**
-- **Q6** Should a student be able to open an example's *project* at all (as opposed to just playing it)? **Yes, as in 3.2**, because reading finished block programs is how they learn.
+- Tests and tools that call `create_default_project` and then reference `rooms['room0']` break at once (B5).
+- A lesson step that says "open the room" now fails on a project with no room: C2 must reread every lesson for that, not just `grep room0`.
+- Templates, the Welcome "New project" dialog and the web editor each have their own creation path (B0 lists them); a miss shows as an inconsistent first minute for the student.
+- Hand-exported Tutorial 1 handouts cannot be regenerated by script (C1).
+- 640 x 480 is smaller than the old 1024 x 768: the Test Game window and the room editor's default zoom are re-checked by eye.
+
+## 6. Decisions (2026-12-18) and remaining questions
+
+Decided by the owner:
+
+1. Beginner top-level examples = maze_1, plateforme_1, match3_1, views_1, treasure, sky_strike_1, microbit_1, fichier_1; the rest under "Show all".
+2. A new project the student never touched stays in Recent, and leaves it at the next start while still empty.
+3. The teacher's settings come only from the downloaded build (`build_profile.json`); no machine-wide file.
+4. `samples/` is renamed `examples/`.
+5. The compiled Beginner build defaults to `collapsed`.
+6. A new project contains NO room; the default size of a new room is 640 x 480; the tutorials are rewritten to match.
+
+Still open (small, default proposed):
+
+- **Q7** "Never touched" for an empty project (decision 2): **no objects, no rooms, no sprites, no sounds**.
+  With decision 6 a new project is empty by construction, so it leaves Recent until the student adds something.
+- **Q8** Should the New Room dialog offer common sizes (640 x 480, 800 x 600, 320 x 320, custom)? **Yes, a short drop-down, default 640 x 480.**
+- **Q9** Does the project window size (`window_width/height`) follow the first room? **It already does (a room shows at its own size, only a views room is clamped), so default it to 640 x 480 and leave it.**
+- **Q10** Release number for A + B + C together? **Next minor (1.7.0).**
+
+## 7. B0 inventory seeds (to be completed in B0)
+
+Places that create or default a room: `core/project_manager.py:1781` (room0), `:1561` fallback,
+`:1767` window size; `core/asset_manager.py:344,1104-1115`; `core/ide/_assets.py:516`;
+`editors/room_editor/__init__.py:42,281`; `editors/room_editor/room_canvas.py:41`;
+`resources/templates/*`; `web/src` project creation; `tools/` generators (they build their own
+projects, unaffected). Places that assume a room exists: `runtime/game_runner.py:606`
+`find_starting_room`, exporters' start-room lookup, `core/asset_manager.py:566` (rename of the start
+room), the Welcome-tab "New project" flow.
