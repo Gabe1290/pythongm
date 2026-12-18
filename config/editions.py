@@ -127,6 +127,12 @@ EDITIONS = {
             "microbit_1",
             "fichier_1",  # the finished Tic-Tac-Toe of Tutorial 10 (needs the File Exchange extension)
         ],
+        # The few examples the Examples dialog shows first in a classroom (the rest sit behind
+        # "Show all examples"). docs/CLASSROOM_PROJECTS_PLAN.md, decision 1.
+        "featured_examples": [
+            "maze_1", "plateforme_1", "match3_1", "views_1",
+            "treasure", "sky_strike_1", "microbit_1", "fichier_1",
+        ],
     },
     "advanced": {
         "name": "Advanced",
@@ -265,6 +271,17 @@ def filter_samples_for_edition(sample_projects):
     shown = [(path, label) for (path, label) in shown
              if sample_works_with_enabled_extensions(root / path)]
     return shown
+
+
+def featured_example_folders():
+    """Folder names the Examples dialog lists before "Show all examples", or None (= every
+    example the edition shows is "featured")."""
+    from utils import build_profile
+    from utils.config import Config
+    edition_key = Config.get("edition", None) or build_profile.edition()
+    edition = EDITIONS.get(edition_key) if edition_key else None
+    featured = edition.get("featured_examples") if edition else None
+    return list(featured) if featured else None
 
 
 def _load_base_index_tutorials(base_tutorials_path):

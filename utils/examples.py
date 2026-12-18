@@ -61,6 +61,23 @@ def themes(root: Optional[Path] = None) -> Dict[str, List[dict]]:
     return grouped
 
 
+def level(user_choice: Optional[str] = None) -> str:
+    """How much of the example list the Welcome tab shows: ``all``, ``collapsed`` or ``hidden``.
+
+    The teacher sets it for the whole install in ``build_config/build_profile.json``
+    (``"examples"``; no entry means ``all``, as when running from source). A student's own
+    ``user_choice`` (the ``examples_level`` config key) may only LOWER it, and is ignored when the
+    profile says ``"examples_locked": true``.
+    """
+    from utils import build_profile
+    profile = build_profile.load_profile()
+    base = profile.get("examples")
+    base = base if base in LEVELS else "all"
+    if profile.get("examples_locked") is True or user_choice not in LEVELS:
+        return base
+    return user_choice if LEVELS.index(user_choice) < LEVELS.index(base) else base
+
+
 # ---------------------------------------------------------------------------
 # Scratch copies
 # ---------------------------------------------------------------------------

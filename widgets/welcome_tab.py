@@ -147,8 +147,15 @@ class WelcomeTab(QWidget):
             ],
         ))
 
+        # Examples level (classroom plan A6): "hidden" shows nothing here (File > Open Example...
+        # remains), "collapsed" one quiet button, "all" the full dropdown as before.
+        level = _examples.level(Config.get("examples_level", None))
+        if level == "hidden":
+            lay.addStretch(1)
+            return frame
+
         lay.addSpacing(12)
-        lay.addWidget(self._section_heading(self.tr("Try a sample game")))
+        lay.addWidget(self._section_heading(self.tr("Examples")))
 
         # Sample games are also a dropdown — five vertical buttons made the
         # Welcome tab feel overstuffed (user feedback after first revision).
@@ -179,8 +186,15 @@ class WelcomeTab(QWidget):
             ))
 
         if sample_items:
-            lay.addWidget(self._dropdown_button(
-                self.tr("Choose a sample"), sample_items))
+            if level == "collapsed":
+                choose = QPushButton(self.tr("Examples..."))
+                choose.setCursor(Qt.PointingHandCursor)
+                choose.setStyleSheet("QPushButton { text-align: left; padding: 8px 12px; }")
+                choose.clicked.connect(self._on_choose_example)
+                lay.addWidget(choose)
+            else:
+                lay.addWidget(self._dropdown_button(
+                    self.tr("Choose a sample"), sample_items))
             # Samples live in one dropdown (no per-card surface), so per-sample
             # documentation gets its own entry point: a viewer listing every
             # bundled sample's README guide.
@@ -518,6 +532,12 @@ class WelcomeTab(QWidget):
     def _on_show_about(self):
         if self.main_window and hasattr(self.main_window, 'about'):
             self.main_window.about()
+
+    def _on_choose_example(self):
+        """Open the Examples dialog and load the chosen example."""
+        if self.main_window is None or not hasattr(self.main_window, 'open_example_dialog'):
+            return
+        self.main_window.open_example_dialog()
 
     def _on_open_sample(self, sample_path: Path):
         """Open a bundled sample by delegating to ``IDE.load_project``.

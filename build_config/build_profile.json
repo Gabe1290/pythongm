@@ -1,4 +1,5 @@
 {
   "edition": "beginner",
-  "extensions_enabled_by_default": false
+  "extensions_enabled_by_default": false,
+  "examples": "collapsed"
 }

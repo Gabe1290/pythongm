@@ -499,6 +499,16 @@ Deseja salvar mesmo assim?</translation>
         <source>Thymio — Hardware test</source>
         <translation>Thymio — Teste com o robô</translation>
     </message>
+    <message>
+        <location filename="../widgets/welcome_tab.py" line="0"/>
+        <source>Examples</source>
+        <translation>Exemplos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/welcome_tab.py" line="0"/>
+        <source>Examples...</source>
+        <translation>Exemplos...</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>
@@ -9255,6 +9265,11 @@ Save your own copy to keep your changes.</source>
 
 Guarde a sua própria cópia para manter as alterações.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Open E&amp;xample...</source>
+        <translation>Abrir e&amp;xemplo...</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10572,6 +10587,77 @@ Save your own copy to keep your changes.</source>
         <translation>Isto é um exemplo, por isso não pode ser guardado tal como está.
 
 Guarde a sua própria cópia para manter as alterações.</translation>
+    </message>
+</context>
+<context>
+    <name>ExamplesDialog</name>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Examples</source>
+        <translation>Exemplos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Open an example to play it or to look at how it is made. Use Save As to keep your own copy.</source>
+        <translation>Abra um exemplo para o jogar ou para ver como é feito. Use Guardar como para manter a sua própria cópia.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Search examples...</source>
+        <translation>Procurar exemplos...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Show all examples</source>
+        <translation>Mostrar todos os exemplos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze</source>
+        <translation>Labirinto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform</source>
+        <translation>Plataformas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views</source>
+        <translation>Vistas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network</source>
+        <translation>Rede</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Blocks</source>
+        <translation>Blocos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Shooter</source>
+        <translation>Tiros</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Adventure</source>
+        <translation>Aventura</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Other</source>
+        <translation>Outros</translation>
+    </message>
+</context>
+<context>
+    <name>MenuBuilderMixin</name>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Open E&amp;xample...</source>
+        <translation>Abrir e&amp;xemplo...</translation>
     </message>
 </context>
 </TS>

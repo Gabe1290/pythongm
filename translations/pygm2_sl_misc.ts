@@ -1024,4 +1024,67 @@
         <translation>TLA</translation>
     </message>
 </context>
+<context>
+    <name>ExamplesDialog</name>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Examples</source>
+        <translation>Primeri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Open an example to play it or to look at how it is made. Use Save As to keep your own copy.</source>
+        <translation>Odprite primer, da ga igrate ali vidite, kako je narejen. Z možnostjo Shrani kot obdržite svojo kopijo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Search examples...</source>
+        <translation>Iskanje primerov...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Show all examples</source>
+        <translation>Pokaži vse primere</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze</source>
+        <translation>Labirint</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform</source>
+        <translation>Ploščadna igra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views</source>
+        <translation>Pogledi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network</source>
+        <translation>Omrežje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Blocks</source>
+        <translation>Bloki</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Shooter</source>
+        <translation>Strelska igra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Adventure</source>
+        <translation>Pustolovščina</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Other</source>
+        <translation>Drugo</translation>
+    </message>
+</context>
 </TS>

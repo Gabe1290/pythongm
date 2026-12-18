@@ -1024,4 +1024,67 @@
         <translation>ПІДЛОГА</translation>
     </message>
 </context>
+<context>
+    <name>ExamplesDialog</name>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Examples</source>
+        <translation>Приклади</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Open an example to play it or to look at how it is made. Use Save As to keep your own copy.</source>
+        <translation>Відкрийте приклад, щоб пограти в нього або подивитися, як він зроблений. Використайте «Зберегти як», щоб залишити власну копію.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Search examples...</source>
+        <translation>Пошук прикладів...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Show all examples</source>
+        <translation>Показати всі приклади</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze</source>
+        <translation>Лабіринт</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform</source>
+        <translation>Платформер</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views</source>
+        <translation>Вигляди</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network</source>
+        <translation>Мережа</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Blocks</source>
+        <translation>Блоки</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Shooter</source>
+        <translation>Шутер</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Adventure</source>
+        <translation>Пригоди</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Other</source>
+        <translation>Інше</translation>
+    </message>
+</context>
 </TS>

@@ -3450,6 +3450,11 @@ Save your own copy to keep your changes.</source>
 
 Shranite svojo kopijo, da obdržite spremembe.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Open E&amp;xample...</source>
+        <translation>Odpri &amp;primer...</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3742,6 +3747,16 @@ Shranite svojo kopijo, da obdržite spremembe.</translation>
         <source>Thymio — Hardware test</source>
         <translation>Thymio — Preizkus z robotom</translation>
     </message>
+    <message>
+        <location filename="../widgets/welcome_tab.py" line="0"/>
+        <source>Examples</source>
+        <translation>Primeri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/welcome_tab.py" line="0"/>
+        <source>Examples...</source>
+        <translation>Primeri...</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>
@@ -3831,6 +3846,14 @@ Save your own copy to keep your changes.</source>
         <translation>To je primer, zato ga ni mogoče shraniti na mestu.
 
 Shranite svojo kopijo, da obdržite spremembe.</translation>
+    </message>
+</context>
+<context>
+    <name>MenuBuilderMixin</name>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Open E&amp;xample...</source>
+        <translation>Odpri &amp;primer...</translation>
     </message>
 </context>
 </TS>

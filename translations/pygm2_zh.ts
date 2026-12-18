@@ -2703,6 +2703,16 @@ Please use the Python operators instead (and / or / not), e.g. "vspeed &gt; 0 an
         <source>Thymio — Hardware test</source>
         <translation>Thymio — 实机测试</translation>
     </message>
+    <message>
+        <location filename="../widgets/welcome_tab.py" line="0"/>
+        <source>Examples</source>
+        <translation>示例</translation>
+    </message>
+    <message>
+        <location filename="../widgets/welcome_tab.py" line="0"/>
+        <source>Examples...</source>
+        <translation>示例...</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>
@@ -9255,6 +9265,11 @@ Save your own copy to keep your changes.</source>
 
 请保存您自己的副本以保留更改。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Open E&amp;xample...</source>
+        <translation>打开示例(&amp;X)...</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10572,6 +10587,77 @@ Save your own copy to keep your changes.</source>
         <translation>这是一个示例，因此无法直接保存。
 
 请保存您自己的副本以保留更改。</translation>
+    </message>
+</context>
+<context>
+    <name>ExamplesDialog</name>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Examples</source>
+        <translation>示例</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Open an example to play it or to look at how it is made. Use Save As to keep your own copy.</source>
+        <translation>打开一个示例来玩，或查看它是如何制作的。使用“另存为”保留您自己的副本。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Search examples...</source>
+        <translation>搜索示例...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Show all examples</source>
+        <translation>显示所有示例</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze</source>
+        <translation>迷宫</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform</source>
+        <translation>平台游戏</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views</source>
+        <translation>视图</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network</source>
+        <translation>网络</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Blocks</source>
+        <translation>积木</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Shooter</source>
+        <translation>射击游戏</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Adventure</source>
+        <translation>冒险</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+</context>
+<context>
+    <name>MenuBuilderMixin</name>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Open E&amp;xample...</source>
+        <translation>打开示例(&amp;X)...</translation>
     </message>
 </context>
 </TS>

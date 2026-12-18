@@ -3450,6 +3450,11 @@ Save your own copy to keep your changes.</source>
 
 Сохраните собственную копию, чтобы сохранить изменения.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Open E&amp;xample...</source>
+        <translation>Открыть &amp;пример...</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3742,6 +3747,16 @@ Save your own copy to keep your changes.</source>
         <source>Thymio — Hardware test</source>
         <translation>Thymio — Проверка на роботе</translation>
     </message>
+    <message>
+        <location filename="../widgets/welcome_tab.py" line="0"/>
+        <source>Examples</source>
+        <translation>Примеры</translation>
+    </message>
+    <message>
+        <location filename="../widgets/welcome_tab.py" line="0"/>
+        <source>Examples...</source>
+        <translation>Примеры...</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>
@@ -3831,6 +3846,14 @@ Save your own copy to keep your changes.</source>
         <translation>Это пример, поэтому его нельзя сохранить на месте.
 
 Сохраните собственную копию, чтобы сохранить изменения.</translation>
+    </message>
+</context>
+<context>
+    <name>MenuBuilderMixin</name>
+    <message>
+        <location filename="../core/ide/_menu_builder.py" line="0"/>
+        <source>Open E&amp;xample...</source>
+        <translation>Открыть &amp;пример...</translation>
     </message>
 </context>
 </TS>

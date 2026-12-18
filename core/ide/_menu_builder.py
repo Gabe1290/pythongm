@@ -143,6 +143,8 @@ class MenuBuilderMixin:
         self.save_project_as_action = self.create_action(self.tr("Save Project &As..."), "Ctrl+Shift+S", self.save_project_as)
         file_menu.addAction(self.new_project_action)
         file_menu.addAction(self.open_project_action)
+        self.open_example_action = self.create_action(self.tr("Open E&xample..."), None, self.open_example_dialog)
+        file_menu.addAction(self.open_example_action)
         file_menu.addSeparator()
         file_menu.addAction(self.save_project_action)
         file_menu.addAction(self.save_project_as_action)

@@ -56,6 +56,17 @@ class SamplesMixin:
         logger.info(f"Opened example {example_path} as scratch copy {dest}")
         return dest
 
+    def open_example_dialog(self):
+        """File > Open Example...: pick a bundled example and open it (as a scratch copy)."""
+        from config.editions import featured_example_folders, filter_samples_for_edition
+        from utils import examples
+        from widgets.examples_dialog import ExamplesDialog
+
+        samples = filter_samples_for_edition(examples.sample_projects())
+        dialog = ExamplesDialog(samples, examples.app_root(), featured_example_folders(), self)
+        if dialog.exec() and dialog.chosen_path:
+            self.load_project(dialog.chosen_path)
+
     def _example_name(self):
         """The example's name while an unsaved example is open, else None."""
         from utils import examples
