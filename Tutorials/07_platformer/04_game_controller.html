@@ -65,7 +65,7 @@
             <span class="block block-score block-indent">Set lives to <span class="block-val">3</span></span>
         </div>
         <p>Find <strong>Other Events</strong> in <em>Events</em> and choose <strong>Game Start</strong>.
-        From <em>Score/Lives/Health</em>, snap <strong>Set Score to</strong> with value <strong>0</strong>
+        From <em>Variables</em>, snap <strong>Set Score to</strong> with value <strong>0</strong>
         and <strong>Set Lives</strong> with value <strong>3</strong>.</p>
         <div class="highlight"><strong>Why Game Start and not When created?</strong> A When created event runs again every time the room
         restarts &mdash; and a spike restarts the room. If lives were set to 3 in When created, every spike would give
@@ -80,7 +80,7 @@
             <span class="block block-draw block-indent">Draw lives at x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
         </div>
         <p>Find <strong>When drawing</strong> in <em>Events</em>.
-        From <em>Score/Lives/Health</em>, snap <strong>Draw Score</strong> at position (10, 10)
+        From <em>Variables</em>, snap <strong>Draw Score</strong> at position (10, 10)
         and <strong>Draw Lives</strong> at position (200, 10).
         The score and lives will appear in the top-left area of the screen.</p>
     </div>
@@ -101,7 +101,7 @@
             <span class="block block-score block-indent">Add to lives <span class="block-val">-1</span></span><br>
             <span class="block block-room block-indent">Restart room</span>
         </div>
-        <p>Add <strong>Add to Lives</strong> (from <em>Score/Lives/Health</em>) with value <strong>-1</strong>
+        <p>Add <strong>Add to Lives</strong> (from <em>Variables</em>) with value <strong>-1</strong>
         before the Restart Room block. Now each spike hit costs one life!</p>
         <ol>
         </ol>

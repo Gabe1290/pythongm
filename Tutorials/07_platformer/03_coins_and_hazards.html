@@ -73,8 +73,8 @@
             <span class="block block-instance block-indent">Destroy other instance</span>
         </div>
         <p>Find <strong>Collision</strong> in <em>Events</em>, type <code>obj_coin</code>.
-        Snap <strong>Add to Score</strong> (from <em>Score/Lives/Health</em>) with value <strong>10</strong>.
-        Then snap <strong>Destroy Instance</strong> (from <em>Instance</em>) set to <strong>Other</strong>,
+        Snap <strong>Add to Score</strong> (from <em>Variables</em>) with value <strong>10</strong>.
+        Then snap <strong>Destroy Instance</strong> (from <em>Sensing</em>) set to <strong>Other</strong>,
         so the coin disappears when collected.</p>
     </div>
 
@@ -85,7 +85,7 @@
             <span class="block block-room block-indent">Restart room</span>
         </div>
         <p>Find <strong>Collision</strong> in <em>Events</em>, type <code>obj_spike</code>.
-        Snap <strong>Restart Room</strong> (from <em>Room</em>) inside.
+        Snap <strong>Restart Room</strong> (from <em>Control</em>) inside.
         When the player touches a spike, the level resets!</p>
     </div>
 
@@ -96,7 +96,7 @@
             <span class="block block-output block-indent">Show message <span class="block-val">"You Win!"</span></span>
         </div>
         <p>Find <strong>Collision</strong> in <em>Events</em>, type <code>obj_flag</code>.
-        Snap <strong>Show Message</strong> (from <em>Output</em>) and type <strong>You Win!</strong>.
+        Snap <strong>Show Message</strong> (from <em>Looks</em>) and type <strong>You Win!</strong>.
         A popup appears when the player reaches the flag!</p>
     </div>
 

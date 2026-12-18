@@ -65,9 +65,9 @@
             <span class="block block-game block-indent">Show Message <span class="block-val">"Landing successful!"</span></span>
         </div>
         <p>Find <strong>Collision</strong> in <em>Events</em>, type <code>obj_pad</code>.
-        Add <strong>Stop Movement</strong> (from <em>Movement</em>) to halt the lander.
-        Add <strong>Set Gravity</strong> (from <em>Movement</em>) with direction <strong>270</strong> and strength <strong>0</strong>,
-        then add <strong>Show Message</strong> (from <em>Game</em>) with your victory text.</p>
+        Add <strong>Stop Movement</strong> (from <em>Motion</em>) to halt the lander.
+        Add <strong>Set Gravity</strong> (from <em>Motion</em>) with direction <strong>270</strong> and strength <strong>0</strong>,
+        then add <strong>Show Message</strong> (from <em>Looks</em>) with your victory text.</p>
         <div class="highlight"><strong>Why turn gravity off?</strong> Gravity keeps pushing the resting lander into the pad on every frame,
         and each push triggers the collision again &mdash; so the message would pop up over and over. Switching gravity off after landing
         makes it appear just once.</div>
@@ -81,8 +81,8 @@
             <span class="block block-game block-indent">Restart Room</span>
         </div>
         <p>Find <strong>Collision</strong> in <em>Events</em>, type <code>obj_ground</code>.
-        Add <strong>Show Message</strong> (from <em>Game</em>) with crash text,
-        then <strong>Restart Room</strong> (from <em>Room</em>).
+        Add <strong>Show Message</strong> (from <em>Looks</em>) with crash text,
+        then <strong>Restart Room</strong> (from <em>Control</em>).
         Hitting the rocky ground resets the level!</p>
     </div>
 
