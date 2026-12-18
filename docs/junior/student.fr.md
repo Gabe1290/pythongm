@@ -60,7 +60,7 @@ Regarde en haut de la fenêtre :
 
 ## Partie 5 : construire une salle et jouer
 
-- [ ] Clique **Ressources > Créer une salle...**, nomme-le **room0**.
+- [ ] Clique **Ressources > Créer une salle...**, nomme-la **room0**.
 - [ ] Double-clique sur **room0** dans la liste **Rooms**, à gauche.
 - [ ] Clique sur ton objet dans la liste, puis clique dans la salle pour le
       placer.

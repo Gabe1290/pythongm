@@ -66,17 +66,15 @@ On the left you have your **resources**: sprites, objects and rooms.
 
 ## Part 5: Build a Room and Play
 
-A room is the screen where your game happens. A new project has no room yet, so create one!
-
-- [ ] Right-click **Rooms** in the list on the left and choose **Create New Room**. Name it `room_main`.
-- [ ] Double-click **room_main** in the **Rooms** list.
+- [ ] Click **Assets > Create Room...**, name it **room0**.
+- [ ] Double-click **room0** in the **Rooms** list on the left.
 - [ ] Click your object in the list, then click in the room to place it.
 
 ![The room with the hero placed in it](images/junior/en/salle_editeur.png)
 
 - [ ] Press the **green triangle** (or **F5**) to play.
 
-> TIP: A new room is 640 by 480 pixels: the size of your game window.
+> TIP: You can rename **room0** if you want (right-click > Rename).
 
 > DONE: You see your sprite in the game and you can make it move.
 
@@ -101,7 +99,7 @@ Your game already works. If you still have time, add points!
 
 ![The bonus blocks: collision with the fruit (score and destroy), and draw the score](images/junior/en/objet_blockly_bonus.png)
 
-- [ ] Go back to **room_main** and place 2 or 3 `obj_fruit` in the room.
+- [ ] Go back to **room0** and place 2 or 3 `obj_fruit` in the room.
 
 ![The room with the hero and three fruits placed in it](images/junior/en/salle_fruits.png)
 
