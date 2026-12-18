@@ -96,6 +96,38 @@ class SamplesMixin:
         if not recent:
             return
         cleaned = recent_projects.prune(recent)
+        # Copies of examples an older IDE made and the student never changed are not "theirs".
+        cleaned = [p for p in cleaned if examples.untouched_example_of(Path(p)) is None]
         if cleaned != list(recent):
             logger.info(f"Recent projects: removed {[p for p in recent if p not in cleaned]}")
             Config.set("recent_projects", cleaned)
+
+    def _offer_old_example_cleanup(self):
+        """Once: offer to tidy the untouched example copies older versions left in the student's
+        projects folder (classroom plan A8). They are moved to "Old examples", never deleted."""
+        from utils import documents_dir, examples
+
+        if Config.get("old_examples_cleanup", None) in ("done", "declined"):
+            return
+        projects = documents_dir() / "PyGameMaker Projects"
+        try:
+            copies = [p for p, _ in examples.untouched_example_copies(projects)
+                      if p != getattr(self, 'current_project_path', None)]
+        except Exception as exc:
+            logger.debug(f"Old example scan failed: {exc}")
+            return
+        if not copies:
+            Config.set("old_examples_cleanup", "done")
+            return
+        reply = QMessageBox.question(
+            self, self.tr("Tidy your projects"),
+            self.tr("{0} folders in your projects folder are copies of bundled examples that you "
+                    "never changed.\n\nMove them to a folder called \"Old examples\" to keep "
+                    "your project list tidy? Nothing is deleted.").format(len(copies)),
+            QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes)
+        if reply != QMessageBox.Yes:
+            Config.set("old_examples_cleanup", "declined")
+            return
+        moved = examples.move_to_old_examples(copies, projects)
+        Config.set("old_examples_cleanup", "done")
+        self.update_status(self.tr("Moved {0} example copies to \"Old examples\"").format(len(moved)))

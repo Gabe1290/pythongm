@@ -9270,6 +9270,25 @@ Save your own copy to keep your changes.</source>
         <source>Open E&amp;xample...</source>
         <translation>例を開く(&amp;X)...</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>{0}個の例のコピーを「Old examples」に移動しました</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>プロジェクトを整理</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>プロジェクトフォルダ内の{0}個のフォルダは、一度も変更していない付属の例のコピーです。
+
+プロジェクト一覧をすっきりさせるため、「Old examples」フォルダに移動しますか？何も削除されません。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10658,6 +10677,28 @@ Save your own copy to keep your changes.</source>
         <location filename="../core/ide/_menu_builder.py" line="0"/>
         <source>Open E&amp;xample...</source>
         <translation>例を開く(&amp;X)...</translation>
+    </message>
+</context>
+<context>
+    <name>SamplesMixin</name>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>プロジェクトを整理</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>プロジェクトフォルダ内の{0}個のフォルダは、一度も変更していない付属の例のコピーです。
+
+プロジェクト一覧をすっきりさせるため、「Old examples」フォルダに移動しますか？何も削除されません。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>{0}個の例のコピーを「Old examples」に移動しました</translation>
     </message>
 </context>
 </TS>

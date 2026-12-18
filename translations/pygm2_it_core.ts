@@ -3455,6 +3455,25 @@ Salva la tua copia per conservare le modifiche.</translation>
         <source>Open E&amp;xample...</source>
         <translation>Apri e&amp;sempio...</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>{0} copie di esempi spostate in «Old examples»</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>Riordina i tuoi progetti</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>{0} cartelle nella tua cartella dei progetti sono copie di esempi inclusi che non hai mai modificato.
+
+Vuoi spostarle in una cartella chiamata «Old examples» per tenere in ordine l'elenco dei progetti? Non viene eliminato nulla.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3854,6 +3873,28 @@ Salva la tua copia per conservare le modifiche.</translation>
         <location filename="../core/ide/_menu_builder.py" line="0"/>
         <source>Open E&amp;xample...</source>
         <translation>Apri e&amp;sempio...</translation>
+    </message>
+</context>
+<context>
+    <name>SamplesMixin</name>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>Riordina i tuoi progetti</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>{0} cartelle nella tua cartella dei progetti sono copie di esempi inclusi che non hai mai modificato.
+
+Vuoi spostarle in una cartella chiamata «Old examples» per tenere in ordine l'elenco dei progetti? Non viene eliminato nulla.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>{0} copie di esempi spostate in «Old examples»</translation>
     </message>
 </context>
 </TS>

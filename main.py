@@ -621,6 +621,11 @@ def main():
             guard.raise_requested.connect(ide.bring_to_front)
         ide.show()
 
+        # One-time offer to tidy old, unchanged example copies (classroom plan A8). Scheduled
+        # here, not in the window's constructor, so tests and the self-test never ask.
+        from PySide6.QtCore import QTimer as _QTimer
+        _QTimer.singleShot(2500, ide, ide._offer_old_example_cleanup)
+
         # If translator was installed, trigger retranslation of all widgets
         language_config = Config.get('language', 'en')
         if language_config and language_config != 'en':

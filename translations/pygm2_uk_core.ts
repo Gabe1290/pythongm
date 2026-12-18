@@ -3319,6 +3319,25 @@ Save your own copy to keep your changes.</source>
         <source>Open E&amp;xample...</source>
         <translation>Відкрити &amp;приклад...</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>{0} копій прикладів перенесено до «Old examples»</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>Наведіть лад у проєктах</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>{0} тек у вашій теці проєктів — це копії вбудованих прикладів, які ви ніколи не змінювали.
+
+Перенести їх до теки «Old examples», щоб список проєктів був охайним? Нічого не видаляється.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3718,6 +3737,28 @@ Save your own copy to keep your changes.</source>
         <location filename="../core/ide/_menu_builder.py" line="0"/>
         <source>Open E&amp;xample...</source>
         <translation>Відкрити &amp;приклад...</translation>
+    </message>
+</context>
+<context>
+    <name>SamplesMixin</name>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>Наведіть лад у проєктах</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>{0} тек у вашій теці проєктів — це копії вбудованих прикладів, які ви ніколи не змінювали.
+
+Перенести їх до теки «Old examples», щоб список проєктів був охайним? Нічого не видаляється.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>{0} копій прикладів перенесено до «Old examples»</translation>
     </message>
 </context>
 </TS>

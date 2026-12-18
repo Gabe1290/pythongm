@@ -214,3 +214,43 @@ def untouched_example_copies(projects_dir: Path, root: Optional[Path] = None) ->
                 found.append((folder, candidate))
                 break
     return found
+
+
+def untouched_example_of(folder: Path, root: Optional[Path] = None) -> Optional[str]:
+    """The example ``folder`` is an untouched copy of, or None (one folder, cheap to call)."""
+    root = Path(root) if root else examples_dir()
+    folder = Path(folder)
+    if not (folder / "project.json").exists():
+        return None
+    for candidate in dict.fromkeys((folder.name, strip_copy_suffix(folder.name))):
+        ex = root / candidate
+        if (ex / "project.json").exists():
+            want = tree_digest(ex)
+            if want and tree_digest(folder) == want:
+                return candidate
+    return None
+
+
+OLD_EXAMPLES_FOLDER = "Old examples"
+
+
+def move_to_old_examples(copies: List[Path], projects_dir: Path) -> List[Path]:
+    """Move untouched example copies into ``<projects_dir>/Old examples`` (never delete them).
+
+    Returns the new locations. A name already taken there gets a ``_2``, ``_3`` suffix.
+    """
+    dest_root = Path(projects_dir) / OLD_EXAMPLES_FOLDER
+    moved = []
+    for folder in copies:
+        folder = Path(folder)
+        if not folder.is_dir():
+            continue
+        dest_root.mkdir(parents=True, exist_ok=True)
+        dest = dest_root / folder.name
+        n = 2
+        while dest.exists():
+            dest = dest_root / f"{folder.name}_{n}"
+            n += 1
+        shutil.move(str(folder), str(dest))
+        moved.append(dest)
+    return moved

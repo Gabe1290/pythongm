@@ -3455,6 +3455,25 @@ Shranite svojo kopijo, da obdržite spremembe.</translation>
         <source>Open E&amp;xample...</source>
         <translation>Odpri &amp;primer...</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>{0} kopij primerov premaknjenih v »Old examples«</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>Uredite svoje projekte</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>{0} map v vaši mapi projektov je kopij vgrajenih primerov, ki jih nikoli niste spremenili.
+
+Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden? Nič se ne izbriše.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3854,6 +3873,28 @@ Shranite svojo kopijo, da obdržite spremembe.</translation>
         <location filename="../core/ide/_menu_builder.py" line="0"/>
         <source>Open E&amp;xample...</source>
         <translation>Odpri &amp;primer...</translation>
+    </message>
+</context>
+<context>
+    <name>SamplesMixin</name>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>Uredite svoje projekte</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>{0} map v vaši mapi projektov je kopij vgrajenih primerov, ki jih nikoli niste spremenili.
+
+Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden? Nič se ne izbriše.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>{0} kopij primerov premaknjenih v »Old examples«</translation>
     </message>
 </context>
 </TS>

@@ -9270,6 +9270,25 @@ Save your own copy to keep your changes.</source>
         <source>Open E&amp;xample...</source>
         <translation>打开示例(&amp;X)...</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>已将 {0} 个示例副本移到“Old examples”</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>整理您的项目</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>您的项目文件夹中有 {0} 个文件夹是从未修改过的内置示例副本。
+
+要将它们移到名为“Old examples”的文件夹中以保持项目列表整洁吗？不会删除任何内容。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10658,6 +10677,28 @@ Save your own copy to keep your changes.</source>
         <location filename="../core/ide/_menu_builder.py" line="0"/>
         <source>Open E&amp;xample...</source>
         <translation>打开示例(&amp;X)...</translation>
+    </message>
+</context>
+<context>
+    <name>SamplesMixin</name>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Tidy your projects</source>
+        <translation>整理您的项目</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>{0} folders in your projects folder are copies of bundled examples that you never changed.
+
+Move them to a folder called &quot;Old examples&quot; to keep your project list tidy? Nothing is deleted.</source>
+        <translation>您的项目文件夹中有 {0} 个文件夹是从未修改过的内置示例副本。
+
+要将它们移到名为“Old examples”的文件夹中以保持项目列表整洁吗？不会删除任何内容。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_samples.py" line="0"/>
+        <source>Moved {0} example copies to &quot;Old examples&quot;</source>
+        <translation>已将 {0} 个示例副本移到“Old examples”</translation>
     </message>
 </context>
 </TS>

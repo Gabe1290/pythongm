@@ -28,6 +28,7 @@ def ide(tmp_path, monkeypatch):
     monkeypatch.setattr(Path, "home", staticmethod(lambda: tmp_path / "home"))
     docs = tmp_path / "Documents"
     monkeypatch.setattr("core.ide._project_actions.documents_dir", lambda: docs)
+    monkeypatch.setattr("utils.documents_dir", lambda: docs)       # never touch the real Documents
     with patch.object(Config, "save", return_value=True):
         Config.set("recent_projects", [])
         from core.ide_window import PyGameMakerIDE
@@ -99,3 +100,29 @@ def test_startup_cleanup_drops_dead_and_scratch_entries(ide, tmp_path):
     ide._strip_samples_from_recent_projects()
     assert _recent() == [str(mine)]
     assert not examples.scratch_root().exists()               # scratch wiped at start
+
+
+def test_old_unchanged_example_copies_are_offered_a_tidy_move(ide, tmp_path):
+    """A8: unchanged copies leave Recent at once; one question, then they are MOVED (never deleted)."""
+    import shutil
+    from utils.config import Config
+    projects = ide._test_docs / "PyGameMaker Projects"
+    projects.mkdir(parents=True)
+    shutil.copytree(REPO / "examples" / "maze_1", projects / "maze_1_2")
+    shutil.copytree(REPO / "examples" / "maze_1", projects / "my_edited")
+    (projects / "my_edited" / "notes.txt").write_text("mine", encoding="utf-8")
+    Config.set("recent_projects", [str(projects / "maze_1_2"), str(projects / "my_edited")])
+    Config.set("old_examples_cleanup", None)
+    ide._strip_samples_from_recent_projects()
+    assert _recent() == [str(projects / "my_edited")]
+    with patch("core.ide._samples.QMessageBox") as box:
+        box.Yes, box.No = 1, 2
+        box.question.return_value = 1
+        ide._offer_old_example_cleanup()
+    assert (projects / "Old examples" / "maze_1_2" / "project.json").exists()
+    assert not (projects / "maze_1_2").exists()
+    assert (projects / "my_edited" / "notes.txt").exists()      # a changed copy is never touched
+    assert Config.get("old_examples_cleanup") == "done"
+    with patch("core.ide._samples.QMessageBox") as box:
+        ide._offer_old_example_cleanup()
+    box.question.assert_not_called()                             # asked once
