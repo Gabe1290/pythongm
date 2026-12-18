@@ -96,7 +96,7 @@
             <span class="block block-score block-indent">Add to lives <span class="block-num">-1</span></span><br>
             <span class="block block-move block-indent">Jump to x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
         </div>
-        <p><strong>Add to lives -1</strong> (from <em>Score/Lives/Health</em>) subtracts one life
+        <p><strong>Add to lives -1</strong> (from <em>Variables</em>) subtracts one life
         each time the ball falls past the paddle.</p>
     </div>
 
@@ -134,7 +134,7 @@
         <ol>
             <li>Open <code>obj_game_controller</code> in the Object Editor</li>
             <li>Click the <strong>Blockly</strong> tab</li>
-            <li>Add a third event block. From <em>Events</em>, pick <strong>Other Events</strong>
+            <li>Add a third event block. From <em>Events</em>, pick <strong>Other event</strong>
                 and choose <strong>No More Lives</strong></li>
             <li>Snap these three blocks inside it, in order:</li>
         </ol>
@@ -145,10 +145,10 @@
             <span class="block block-game block-indent">End Game</span>
         </div>
         <ul>
-            <li><strong>Show message</strong> (from <em>Output</em>) &mdash; pops a "Game Over!" dialog</li>
-            <li><strong>Show High-Score Table</strong> (from <em>Game</em>) &mdash; displays the highscore table
+            <li><strong>Show message</strong> (from <em>Looks</em>) &mdash; pops a "Game Over!" dialog</li>
+            <li><strong>Show High-Score Table</strong> (from <em>Variables</em>) &mdash; displays the highscore table
                 and, if the player made the top list, asks for their name</li>
-            <li><strong>End Game</strong> (from <em>Game</em>) &mdash; closes the game window</li>
+            <li><strong>End Game</strong> (from <em>Control</em>) &mdash; closes the game window</li>
         </ul>
     </div>
 

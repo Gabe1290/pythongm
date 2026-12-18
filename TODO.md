@@ -921,7 +921,9 @@ Other:
 
 ## Tutorials
 
-### Breakout lesson names the wrong toolbox categories (found 2026-12-14, W12 of WEB_IDE_LITE_PLAN)
+### ~~Breakout lesson names the wrong toolbox categories~~ (DONE 2026-12-18 for en, fr, de, es, pl, pt; found 2026-12-14, W12 of WEB_IDE_LITE_PLAN)
+
+Fixed in `Tutorials/<lang>/04_breakout/` pages 03, 05 and 07 (guard: `tests/test_breakout_lesson_categories.py`). The Italian, Russian, Slovenian and Ukrainian Breakout lessons are still the older 8-page version built on Execute Code and were not touched. Original note:
 
 `Tutorials/04_breakout/07_game_controller.html` (and its translations, at least `es/` and `pt/`) says
 *Show High-Score Table* and *End Game* are "from *Game*". The toolbox has them under *Score/Lives/Health*

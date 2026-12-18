@@ -96,7 +96,7 @@
             <span class="block block-score block-indent">Ajouter aux vies <span class="block-num">-1</span></span><br>
             <span class="block block-move block-indent">Sauter à x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
         </div>
-        <p><strong>Ajouter aux vies -1</strong> (depuis <em>Score/Vies/Santé</em>) soustrait une vie
+        <p><strong>Ajouter aux vies -1</strong> (depuis <em>Variables</em>) soustrait une vie
         chaque fois que la balle tombe sous la raquette.</p>
     </div>
 
@@ -135,7 +135,7 @@
             <li>Ouvrez <code>obj_game_controller</code> dans l'éditeur d'objets</li>
             <li>Cliquez sur l'onglet <strong>Blockly</strong></li>
             <li>Ajoutez un troisième bloc d'événement. Dans <em>Événements</em>, choisissez
-                <strong>Autres événements</strong> puis <strong>Plus de vies</strong></li>
+                <strong>Autre événement</strong> puis <strong>Plus de vies</strong></li>
             <li>Emboîtez ces trois blocs à l'intérieur, dans cet ordre :</li>
         </ol>
         <div class="blockly-group">
@@ -145,10 +145,10 @@
             <span class="block block-game block-indent">Terminer le jeu</span>
         </div>
         <ul>
-            <li><strong>Afficher message</strong> (depuis <em>Sortie</em>) &mdash; fait apparaître une fenêtre "Game Over !"</li>
-            <li><strong>Afficher le tableau des scores</strong> (depuis <em>Jeu</em>) &mdash; affiche le tableau
+            <li><strong>Afficher message</strong> (depuis <em>Apparence</em>) &mdash; fait apparaître une fenêtre "Game Over !"</li>
+            <li><strong>Afficher le tableau des scores</strong> (depuis <em>Variables</em>) &mdash; affiche le tableau
                 des meilleurs scores et, si le joueur figure dans le classement, demande son nom</li>
-            <li><strong>Terminer le jeu</strong> (depuis <em>Jeu</em>) &mdash; ferme la fenêtre du jeu</li>
+            <li><strong>Terminer le jeu</strong> (depuis <em>Contrôle</em>) &mdash; ferme la fenêtre du jeu</li>
         </ul>
     </div>
 
