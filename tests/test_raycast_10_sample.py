@@ -163,8 +163,8 @@ def test_walking_straight_ahead_goes_up_the_mesa_and_back_down_to_the_goal():
 
 
 def test_registered_in_the_welcome_tab_the_smoke_run_and_french():
-    welcome = (ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8")
-    assert '("examples/raycast_10", "2.5 D — Level 10")' in welcome
+    from utils import examples
+    assert ("examples/raycast_10", "2.5 D — Level 10") in examples.sample_projects()
     smoke = (ROOT / "tools" / "smoke_run_samples.py").read_text(encoding="utf-8")
     assert '"raycast_10"' in smoke
     fr = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")

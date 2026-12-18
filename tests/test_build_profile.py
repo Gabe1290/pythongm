@@ -63,6 +63,7 @@ def test_the_shipped_profile_says_what_was_asked():
     assert json.loads(SHIPPED.read_text(encoding="utf-8")) == {
         "edition": "beginner",
         "extensions_enabled_by_default": False,
+        "examples": "collapsed",
     }
 
 

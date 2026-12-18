@@ -134,8 +134,8 @@ def test_the_authored_route_climbs_lane_a_crosses_and_climbs_lane_b():
 
 
 def test_registered_in_the_welcome_tab_the_smoke_run_and_french():
-    welcome = (ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8")
-    assert '("examples/raycast_11", "2.5 D — Level 11")' in welcome
+    from utils import examples
+    assert ("examples/raycast_11", "2.5 D — Level 11") in examples.sample_projects()
     smoke = (ROOT / "tools" / "smoke_run_samples.py").read_text(encoding="utf-8")
     assert '"raycast_11"' in smoke
     fr = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")

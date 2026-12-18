@@ -161,8 +161,8 @@ def test_climbing_the_east_face_works_just_as_well():
 
 
 def test_registered_in_the_welcome_tab_the_smoke_run_and_french():
-    welcome = (ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8")
-    assert '("examples/raycast_9", "2.5 D — Level 9")' in welcome
+    from utils import examples
+    assert ("examples/raycast_9", "2.5 D — Level 9") in examples.sample_projects()
     smoke = (ROOT / "tools" / "smoke_run_samples.py").read_text(encoding="utf-8")
     assert '"raycast_9"' in smoke
     fr = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")

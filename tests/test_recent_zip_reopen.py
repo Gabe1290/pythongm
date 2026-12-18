@@ -29,6 +29,7 @@ def _stub():
     recents = []
     return SimpleNamespace(
         _is_samples_path=lambda p: False,
+        _is_example_project=lambda: False,
         project_manager=MagicMock(),
         asset_tree=SimpleNamespace(project_manager=None),
         add_to_recent_projects=lambda p: recents.append(p),

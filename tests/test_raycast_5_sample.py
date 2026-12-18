@@ -120,8 +120,8 @@ def test_the_monster_turns_back_at_the_pillar():
 
 
 def test_registered_in_the_welcome_tab_the_smoke_run_and_french():
-    welcome = (ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8")
-    assert '("examples/raycast_5", "2.5 D — Level 5")' in welcome
+    from utils import examples
+    assert ("examples/raycast_5", "2.5 D — Level 5") in examples.sample_projects()
     smoke = (ROOT / "tools" / "smoke_run_samples.py").read_text(encoding="utf-8")
     assert '"raycast_5"' in smoke
     fr = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")

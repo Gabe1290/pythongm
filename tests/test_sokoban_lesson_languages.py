@@ -1,5 +1,5 @@
 """The Sokoban lesson must match the real editor in de/es/pl/pt (same four-page
-structure as EN/FR): the room is set up first (the existing room0 is renamed),
+structure as EN/FR): the room is set up first (a new project has none, so it is created),
 collisions use the "When colliding with" block's drop-down, If Can Push lives in
 Sensing and has nothing to fill in, and the drawers are the real ones."""
 from pathlib import Path
@@ -35,10 +35,10 @@ def page(lang, name):
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_room_is_set_up_first_from_room0(lang):
+def test_room_is_created_first(lang):
     s = page(lang, "02_player_and_walls.html")
-    assert "room0" in s and "room_sokoban" in s
-    assert s.index("room0") < s.index("Blockly")
+    assert "room0" not in s
+    assert s.index("room_sokoban") < s.index("Blockly")
     assert "<code>320</code>" in s
 
 

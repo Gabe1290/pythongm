@@ -2955,3 +2955,11 @@ the layout; `WEB_LESSONS_PLAN.md` resumes at **L3**.
   `web/lessons/<lang>/` directly and run `tools/gen_web_data.py`.
 - The scratchpad Playwright install does not survive; reinstall with `pip install --target <scratch>/pw
   playwright` + `PYTHONPATH=<scratch>/pw python3 -m playwright install chromium` before the browser tests.
+
+**2026-12-18 — Classroom cleanup (`docs/CLASSROOM_PROJECTS_PLAN.md`, all units ticked).** `samples/` is now
+`examples/` (list: `examples/index.json`; rules: `utils/examples.py`, `utils/recent_projects.py`). An example opens
+as a scratch copy that never enters Recent; Save makes it a project. A new project has **no room** (new rooms are
+640 x 480); template rooms flagged `end_room` never start the game. The web editor deliberately keeps a starter
+`room0`, and so do its lessons. The Tutorial 1 student handout ODT/PDF is hand-exported: a human must update it
+for "create a room". Nothing published (wiki, Pages). IDE tests that open examples must patch `documents_dir` in
+both `utils` and `core.ide._project_actions`, or they touch the real Documents folder.
