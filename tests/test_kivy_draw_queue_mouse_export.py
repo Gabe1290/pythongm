@@ -2,7 +2,7 @@
 
 The exported Kivy runtime historically never invoked draw events, never
 provided self._draw_queue / self.mouse_x / self.mouse_y, and silently
-dropped mouse_* events — so a draw-queue + mouse game (samples/match3_1)
+dropped mouse_* events — so a draw-queue + mouse game (examples/match3_1)
 exported to a blank, unresponsive app. These tests pin the support added
 for it:
 
@@ -34,7 +34,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from export.Kivy.kivy_exporter import KivyExporter  # noqa: E402
 from utils.project_file_merge import merge_object_file  # noqa: E402
 
-SAMPLE = REPO_ROOT / "samples" / "match3_1"
+SAMPLE = REPO_ROOT / "examples" / "match3_1"
 
 
 def _match3_project_data():

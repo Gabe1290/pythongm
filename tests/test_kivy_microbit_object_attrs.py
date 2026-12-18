@@ -94,7 +94,7 @@ def test_every_property_the_desktop_reads_is_declared():
 def test_the_bundled_sample_keyboard_property_reaches_the_exported_object():
     from core.project_manager import merge_object_file
     from export.Kivy.kivy_exporter import KivyExporter
-    sample = ROOT / "samples" / "microbit_1"
+    sample = ROOT / "examples" / "microbit_1"
     data = json.loads((sample / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         merge_object_file(obj, json.loads((sample / "objects" / f"{name}.json").read_text(encoding="utf-8")))

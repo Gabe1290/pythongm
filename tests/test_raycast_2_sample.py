@@ -26,7 +26,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 import pygame  # noqa: E402
 
-PROJECT = str(REPO_ROOT / "samples" / "raycast_2" / "project.json")
+PROJECT = str(REPO_ROOT / "examples" / "raycast_2" / "project.json")
 
 
 def _runner():
@@ -106,7 +106,7 @@ def test_raycast_2_player_is_blocked_by_walls():
 def test_gems_placed_and_registered():
     """Unit 2: obj_gem billboards are scattered and wired to score + destroy."""
     import json
-    root = REPO_ROOT / "samples" / "raycast_2"
+    root = REPO_ROOT / "examples" / "raycast_2"
     room = json.loads((root / "rooms" / "room0.json").read_text(encoding="utf-8"))
     gems = [i for i in room["instances"] if i.get("object_name") == "obj_gem"]
     assert len(gems) >= 4, "expected several collectible gems"
@@ -175,7 +175,7 @@ def test_score_and_lives_init_in_game_start():
     re-runs on restart_room, which would reset the score to 0 and lives to 3 on
     every death. game_start survives a room restart; only restart_game resets."""
     import json
-    ev = json.loads((REPO_ROOT / "samples" / "raycast_2" / "objects"
+    ev = json.loads((REPO_ROOT / "examples" / "raycast_2" / "objects"
                      / "obj_person.json").read_text(encoding="utf-8"))["events"]
     gs = [a["action"] for a in ev["game_start"]["actions"]]
     assert "set_score" in gs and "set_lives" in gs
@@ -195,7 +195,7 @@ def test_billboard_sprites_use_top_left_origin():
     monsters were sliced in half by the wall occlusion. Top-left origin also
     keeps all three export targets in agreement (Kivy has no origin concept)."""
     import json
-    root = REPO_ROOT / "samples" / "raycast_2" / "sprites"
+    root = REPO_ROOT / "examples" / "raycast_2" / "sprites"
     for name in ("spr_gem", "spr_monster"):
         s = json.loads((root / f"{name}.json").read_text(encoding="utf-8"))
         assert s["width"] == 32 and s["height"] == 32, name
@@ -205,7 +205,7 @@ def test_billboard_sprites_use_top_left_origin():
 def test_billboards_are_not_centred_on_wall_lines():
     """Every gem/monster must sit inside a cell, not on a 32px grid line."""
     import json
-    room = json.loads((REPO_ROOT / "samples" / "raycast_2" / "rooms"
+    room = json.loads((REPO_ROOT / "examples" / "raycast_2" / "rooms"
                        / "room0.json").read_text(encoding="utf-8"))
     for i in room["instances"]:
         if i.get("object_name") in ("obj_gem", "obj_monster"):
@@ -216,7 +216,7 @@ def test_billboards_are_not_centred_on_wall_lines():
 def test_monster_wired_and_placed():
     """Unit 3: obj_monster is a moving, wall-bouncing billboard enemy."""
     import json
-    root = REPO_ROOT / "samples" / "raycast_2"
+    root = REPO_ROOT / "examples" / "raycast_2"
     room = json.loads((root / "rooms" / "room0.json").read_text(encoding="utf-8"))
     mons = [i for i in room["instances"] if i.get("object_name") == "obj_monster"]
     assert len(mons) >= 1
@@ -346,7 +346,7 @@ def test_goal_messages_are_english_with_a_french_translation():
     The reversal was requested after a French pupil met raycast_4 in English.
     """
     import json
-    root = REPO_ROOT / "samples" / "raycast_2" / "objects"
+    root = REPO_ROOT / "examples" / "raycast_2" / "objects"
     seen_win = False
     for name in ("obj_goal", "obj_goal_final"):
         acts = json.loads((root / f"{name}.json").read_text(encoding="utf-8")
@@ -372,7 +372,7 @@ def test_two_rooms_with_per_room_camera_themes():
     """Unit 5: two rooms, each with its own camera controller enabling the
     raycast view (naming obj_person as the camera) with a distinct texture set."""
     import json
-    root = REPO_ROOT / "samples" / "raycast_2"
+    root = REPO_ROOT / "examples" / "raycast_2"
     proj = json.loads((root / "project.json").read_text(encoding="utf-8"))
     assert proj["room_order"] == ["room0", "room1"]
 
@@ -427,7 +427,7 @@ def test_raycast_2_room0_is_a_thin_wall_maze():
     """The generated room uses raycast_1's thin edge-wall objects, not
     full-cell blocks — a sanity check on the geometry conversion."""
     import json
-    room = json.loads((REPO_ROOT / "samples" / "raycast_2" / "rooms"
+    room = json.loads((REPO_ROOT / "examples" / "raycast_2" / "rooms"
                        / "room0.json").read_text(encoding="utf-8"))
     names = [i.get("object_name") for i in room["instances"]]
     assert names.count("obj_wall_h") > 40

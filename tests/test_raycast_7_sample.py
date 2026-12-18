@@ -1,4 +1,4 @@
-"""samples/raycast_7 ("The Building" / « L'immeuble »): three storeys joined by stairs.
+"""examples/raycast_7 ("The Building" / « L'immeuble »): three storeys joined by stairs.
 
 The committed files must match tools/gen_raycast_7_building.py; the stairwells must be identical in
 the two rooms each one joins (the point of the sample); no walkable cell may sit more than a step
@@ -28,7 +28,7 @@ import pygame  # noqa: E402
 
 import gen_raycast_7_building as gen  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "raycast_7"
+SAMPLE = ROOT / "examples" / "raycast_7"
 
 
 def test_the_committed_files_match_the_generator():

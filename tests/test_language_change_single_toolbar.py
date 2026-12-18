@@ -33,7 +33,7 @@ def test_repeated_language_changes_leave_one_live_toolbar():
         for _ in range(3):                       # no event loop in between, as at startup
             app.sendEvent(ide, QEvent(QEvent.Type.LanguageChange))
         app.processEvents()
-        ide.load_project(str(ROOT / "samples" / "maze_1"))
+        ide.load_project(str(ROOT / "examples" / "maze_1"))
         app.processEvents()
 
         toolbars = [t for t in ide.findChildren(QToolBar)

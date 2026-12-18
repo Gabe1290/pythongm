@@ -18,7 +18,7 @@ def test_export_creates_missing_nested_output_dir(tmp_path):
     assert not out.exists()
 
     exporter = HTML5Exporter()
-    assert exporter.export(REPO / "samples" / "maze_1", out) is True, \
+    assert exporter.export(REPO / "examples" / "maze_1", out) is True, \
         exporter.last_error_message
     assert list(out.glob("*.html")), "no .html file written"
 
@@ -27,6 +27,6 @@ def test_export_into_existing_dir_still_works(tmp_path):
     from export.HTML5.html5_exporter import HTML5Exporter
 
     exporter = HTML5Exporter()
-    assert exporter.export(REPO / "samples" / "maze_1", tmp_path) is True, \
+    assert exporter.export(REPO / "examples" / "maze_1", tmp_path) is True, \
         exporter.last_error_message
     assert list(tmp_path.glob("*.html"))

@@ -1,7 +1,7 @@
 """match3_3's special-tile / move-limit / level-progression logic, run
 through the real ActionExecutor against the sample's actual event code
 (not a re-implemented copy) — mirrors test_match3_2_swap_animation.py's
-approach. Pins the mechanics described in samples/match3_3/README.md:
+approach. Pins the mechanics described in examples/match3_3/README.md:
 4-run -> row/col special, 5+-run -> color-bomb special, single-pass
 (non-recursive) activation, move-limit loss + retry, and level-advance
 room switching via self.goto_room_target.
@@ -18,7 +18,7 @@ from conftest import import_module_directly
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-SAMPLE = REPO_ROOT / "samples" / "match3_3"
+SAMPLE = REPO_ROOT / "examples" / "match3_3"
 
 _action_executor_module = import_module_directly("runtime/action_executor.py")
 ActionExecutor = _action_executor_module.ActionExecutor

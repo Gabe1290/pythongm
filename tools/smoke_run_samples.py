@@ -25,7 +25,7 @@ import logging
 import sys
 from pathlib import Path
 
-# Make the repo root importable and locate samples/ regardless of CWD.
+# Make the repo root importable and locate examples/ regardless of CWD.
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
@@ -76,7 +76,7 @@ class _Collector(logging.Handler):
 
 
 def run_sample(name, max_frames):
-    project_json = str(ROOT / "samples" / name / "project.json")
+    project_json = str(ROOT / "examples" / name / "project.json")
     runner = GameRunner(project_json)
     runner.language = "en"
 

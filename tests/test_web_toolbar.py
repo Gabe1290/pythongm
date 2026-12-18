@@ -42,7 +42,7 @@ def test_the_menu_word_is_translated_everywhere():
 
 def _open(page, site, tmp_path):  # noqa: F811
     z = tmp_path / "maze_1.zip"
-    z.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    z.write_bytes(_zip_of(ROOT / "examples" / "maze_1"))
     page.goto(site + "?lang=en")
     page.wait_for_function("window.pygmWeb")
     page.set_input_files("#file", str(z))

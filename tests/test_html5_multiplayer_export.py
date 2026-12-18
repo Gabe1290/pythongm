@@ -290,7 +290,7 @@ def test_wire_message_type_strings_match_state_py():
 
 def test_reseau_3_export_embeds_the_multiplayer_client():
     from export.HTML5.html5_exporter import HTML5Exporter
-    src = REPO_ROOT / "samples" / "reseau_3"
+    src = REPO_ROOT / "examples" / "reseau_3"
     out = Path(tempfile.mkdtemp(prefix="reseau3_html5_")) / "out"
     out.mkdir(parents=True)
     assert HTML5Exporter().export(src, out)

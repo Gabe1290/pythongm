@@ -47,7 +47,7 @@ export/                  pygm2 → other targets
   HTML5/                   Browser export (Pygbag-backed)
   Kivy/                    Kivy/Android export
 plugins/                 Optional extra event/action handlers
-samples/                 Bundled sample games (read-only, copy-on-open)
+examples/                 Bundled sample games (read-only, copy-on-open)
 tests/                   pytest suite (target: 539 passing, 0 failing)
 ```
 
@@ -83,10 +83,10 @@ All four paths route through `PyGameMakerIDE.load_project(path)`
 
 ### Sample auto-promotion
 
-If `load_project` receives a path under `samples/`, it auto-promotes the
+If `load_project` receives a path under `examples/`, it auto-promotes the
 project to a working copy under `<Documents>/PyGameMaker Projects/<name>/`
 before loading (`_promote_samples_to_working_copy`, line 1306). The
-bundled `samples/` folder is **structurally read-only** — a defensive
+bundled `examples/` folder is **structurally read-only** — a defensive
 guard in `core/project_manager.py:_save_to_folder` refuses to write
 inside it. This is the rc.11 "samples ship as native folders" change
 (commit `f8a0eb7`).

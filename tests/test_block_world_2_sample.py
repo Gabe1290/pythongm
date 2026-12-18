@@ -29,7 +29,7 @@ pygame.init()
 
 from extensions.block_world.state import block_world_state  # noqa: E402
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "block_world_2" / "project.json")
+PROJECT_JSON = str(REPO_ROOT / "examples" / "block_world_2" / "project.json")
 
 
 def _run_with_keys(held_key, frames, extra_post=None):

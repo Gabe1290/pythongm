@@ -228,7 +228,7 @@ for _dir, _prefix in [
     ('editors/object_editor/blockly', 'editors/object_editor/blockly'),
     # Bundled sample projects (read-only at runtime — users must Save As
     # to a writable location before editing).
-    ('samples', 'samples'),
+    ('examples', 'examples'),
     # Folder extensions (raycast 2.5D, block world, LAN multiplayer) and
     # single-file plugins (audio actions) are discovered and loaded OFF
     # DISK at runtime by events/plugin_loader.get_app_root() — which points

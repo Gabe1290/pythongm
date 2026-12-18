@@ -16,7 +16,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-SAMPLE = REPO_ROOT / "samples" / "raycast_4"
+SAMPLE = REPO_ROOT / "examples" / "raycast_4"
 
 
 def _project():

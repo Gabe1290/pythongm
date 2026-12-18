@@ -43,7 +43,7 @@ def _loaded_handlers():
             return sys.modules[func.__module__]
     return mp_handlers
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "multiplayer_lan_1" / "project.json")
+PROJECT_JSON = str(REPO_ROOT / "examples" / "multiplayer_lan_1" / "project.json")
 
 
 def _init(runner):

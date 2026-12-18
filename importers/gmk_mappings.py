@@ -299,7 +299,7 @@ GM_ACTION_MAP = {
     (1, 203): "create_random_instance",
     # action_kill_position: destroys ALL instances at (x, y) — no object filter.
     # Same runtime as destroy_at_position; the missing object param means "all".
-    # Seen in samples/maze_3.gmk obj_explosion.create (bomb area damage).
+    # Seen in examples/maze_3.gmk obj_explosion.create (bomb area damage).
     (1, 204): "destroy_at_position",
     (1, 206): "change_instance",
     (1, 207): "destroy_instance",

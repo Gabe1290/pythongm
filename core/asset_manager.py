@@ -618,7 +618,7 @@ class AssetManager(QObject):
                 # 'object_name' in every file the room editor itself saves
                 # (editors/room_editor/object_instance.py's to_dict), but it
                 # READS the legacy 'object' key too (its from_dict) for
-                # rooms it never re-saved -- samples/plateforme_1's
+                # rooms it never re-saved -- examples/plateforme_1's
                 # niveau_01.json is a real, currently-shipped example, still
                 # using 'object' throughout. Renaming an object in such a
                 # project used to update nothing, so every placed instance

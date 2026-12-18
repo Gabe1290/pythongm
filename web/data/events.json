@@ -944,6 +944,7 @@
     "next_room",
     "play_music",
     "play_sound",
+    "previous_room",
     "restart_game",
     "restart_room",
     "reverse_horizontal",

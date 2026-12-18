@@ -13,7 +13,7 @@ GameMaker builtin: quoted text and plain numbers/identifiers are already
 valid Python/MicroPython syntax (a variable name becomes a top-level
 global -- see the plan's "Variable semantics"). ``irandom``/``random``/
 ``choose`` (the ones ``runtime/action_executor.py``'s ``_parse_value``
-calls out as intentionally supported, and the ones ``samples/microbit_1``
+calls out as intentionally supported, and the ones ``examples/microbit_1``
 actually uses) ARE rewritten onto Python's ``random`` module (X4, where
 ``set_variable``'s value expressions first need it) -- anything else
 (``GM_MATH_FUNCTIONS`` and friends) still passes through unchanged, a
@@ -129,7 +129,7 @@ def _rewrite_gm_builtins(text: str) -> str:
     """Rewrite GameMaker's ``irandom()``/``random()``/``choose()`` onto
     Python's ``random`` module -- the three builtins
     ``runtime/action_executor.py``'s ``_parse_value`` calls out as
-    intentionally supported, and the ones ``samples/microbit_1`` actually
+    intentionally supported, and the ones ``examples/microbit_1`` actually
     uses (``irandom(5) + 1`` for a dice roll). Anything else passes
     through unchanged (the module docstring's documented MVP limit)."""
     text = _rewrite_choose(text)

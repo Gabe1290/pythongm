@@ -6,7 +6,7 @@ OFF DISK at runtime by events/plugin_loader.get_app_root() (which points
 at sys._MEIPASS when frozen). If the spec's Tree list stops bundling
 them, the packaged app silently loads zero plugins/extensions -- every
 Network / audio / 2.5D-renderer action just does nothing, with no error.
-`samples/` had the same omission once (commit d0de97ab).
+`examples/` had the same omission once (commit d0de97ab).
 """
 import ast
 from pathlib import Path
@@ -41,7 +41,7 @@ def test_spec_is_valid_python():
 
 def test_bundles_the_runtime_loaded_dirs():
     dirs = _bundled_dirs()
-    for required in ("extensions", "plugins", "samples", "Tutorials", "templates"):
+    for required in ("extensions", "plugins", "examples", "Tutorials", "templates"):
         assert required in dirs, (
             f"PyGameMaker.spec no longer bundles {required!r} -- the frozen "
             f"build will be missing it (loaded: {dirs})")

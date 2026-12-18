@@ -1,5 +1,5 @@
 """Kivy export: the cross-platform sound-queue primitive + by-name sprite
-resolution, as exercised by samples/match3_2.
+resolution, as exercised by examples/match3_2.
 
 match3_1's execute_code architecture had no live `game` object on the Kivy
 runtime, so execute_code couldn't trigger sound at all, and a hand-authored
@@ -30,7 +30,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from export.Kivy.kivy_exporter import KivyExporter  # noqa: E402
 from utils.project_file_merge import merge_object_file  # noqa: E402
 
-SAMPLE = REPO_ROOT / "samples" / "match3_2"
+SAMPLE = REPO_ROOT / "examples" / "match3_2"
 
 
 def _match3_2_project_data():

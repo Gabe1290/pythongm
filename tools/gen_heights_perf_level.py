@@ -18,7 +18,7 @@ Yellow readout (top left): average WORK time per frame over the last 30 frames
 (Clock.get_rawtime: update + draw, without the 60 fps wait), frames per second, and the
 floor height under the camera. A small map sits at the top right.
 
-Art comes from samples/raycast_5 plus one generated texture (spr_nukage). Re-run after
+Art comes from examples/raycast_5 plus one generated texture (spr_nukage). Re-run after
 changing that sample:  python3 tools/gen_heights_perf_level.py
 """
 
@@ -27,7 +27,7 @@ import shutil
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SRC = REPO / "samples" / "raycast_5"
+SRC = REPO / "examples" / "raycast_5"
 OUT = REPO / "tools" / "perf_levels" / "base_heights"
 
 CELL = 32

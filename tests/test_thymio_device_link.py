@@ -14,7 +14,7 @@ from unittest.mock import MagicMock
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-SAMPLE = REPO_ROOT / "samples" / "thymio_hw_test" / "project.json"
+SAMPLE = REPO_ROOT / "examples" / "thymio_hw_test" / "project.json"
 
 import pytest
 

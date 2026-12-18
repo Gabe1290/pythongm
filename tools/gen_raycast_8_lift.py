@@ -7,7 +7,7 @@ students already know: Set Floor Height and Set Ceiling Height in a Step event (
 global variables (where the cabin is, where it is going), Go to Room Seamlessly (the ride) and
 Destroy Instance (the doors).
 
-    python tools/gen_raycast_8_lift.py            # (re)write samples/raycast_8
+    python tools/gen_raycast_8_lift.py            # (re)write examples/raycast_8
     python tools/gen_raycast_8_lift.py --check    # exit 1 if the files differ
 
 How the lift works:
@@ -40,7 +40,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "samples" / "raycast_8"
+OUT = ROOT / "examples" / "raycast_8"
 _spec = importlib.util.spec_from_file_location("gen_raycast_7_building",
                                                ROOT / "tools" / "gen_raycast_7_building.py")
 b7 = importlib.util.module_from_spec(_spec)
@@ -333,7 +333,7 @@ def write(out=OUT):
     for name, src in b7.COPIED_SPRITES.items():
         if name in UNUSED:
             continue
-        shutil.copyfile(ROOT / "samples" / src / "sprites" / f"{name}.png",
+        shutil.copyfile(ROOT / "examples" / src / "sprites" / f"{name}.png",
                         out / "sprites" / f"{name}.png")
     for name, data in images().items():
         (out / "sprites" / f"{name}.png").write_bytes(data)

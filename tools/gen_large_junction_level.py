@@ -26,7 +26,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "tools" / "perf_levels" / "large_junction"
-SRC = REPO / "samples" / "raycast_6"
+SRC = REPO / "examples" / "raycast_6"
 CELL = 32
 SIZE = 48
 STAMP = "2026-11-24T00:00:00.000000"

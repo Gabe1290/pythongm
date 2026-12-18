@@ -95,7 +95,7 @@ class TestTheSamplesAreUnaffectedExceptViews:
 
     @staticmethod
     def _sizes(sample):
-        path = REPO_ROOT / "samples" / sample
+        path = REPO_ROOT / "examples" / sample
         settings = json.loads(
             (path / "project.json").read_text(encoding="utf-8")).get("settings", {})
         r = _runner(settings)
@@ -109,7 +109,7 @@ class TestTheSamplesAreUnaffectedExceptViews:
         return out
 
     @pytest.mark.parametrize("sample", sorted(
-        p.parent.name for p in (REPO_ROOT / "samples").glob("*/project.json")
+        p.parent.name for p in (REPO_ROOT / "examples").glob("*/project.json")
         if not p.parent.name.startswith("views_")))
     def test_every_other_sample_still_uses_its_room_size(self, sample):
         for name, room, window in self._sizes(sample):

@@ -5,7 +5,7 @@ the matrix:
 - an ORPHANED else_action (GMK mis-imports drop the question action; see
   TODO.md maze_3 findings) generated a bare `else:` SyntaxError, so the
   plateforme_4/5 Kivy exports never compiled (those two samples were later
-  removed from the bundled set pending import cleanup — see samples/README.md
+  removed from the bundled set pending import cleanup — see examples/README.md
   — so the create_moving_instance/jump_to_random/test_score-unknown-operation
   assertions below are now pinned directly against ActionCodeGenerator
   rather than through a sample export);
@@ -38,7 +38,7 @@ SAMPLES = ["maze_1", "maze_2", "maze_3",
 
 
 def _load_project(sample):
-    root = REPO_ROOT / "samples" / sample
+    root = REPO_ROOT / "examples" / sample
     data = json.loads((root / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         f = root / "objects" / f"{name}.json"
@@ -58,7 +58,7 @@ def exports(tmp_path_factory):
     for sample in SAMPLES:
         out = tmp_path_factory.mktemp(f"kivy_{sample}") / "export"
         assert KivyExporter(_load_project(sample),
-                            REPO_ROOT / "samples" / sample, out).export(), sample
+                            REPO_ROOT / "examples" / sample, out).export(), sample
         result[sample] = out / "game"
     return result
 
@@ -105,7 +105,7 @@ def test_create_moving_instance_and_jump_to_random_codegen():
     data (obj_personnage's create_moving_instance('obj_monstre_volant_mort',
     ...) on collision, obj_monstre's jump_to_random on a wall bump) before
     those two samples were removed from the bundled set pending import
-    cleanup (see samples/README.md)."""
+    cleanup (see examples/README.md)."""
     gen = ActionCodeGenerator(base_indent=2)
     gen.process_action(
         {"action": "create_moving_instance",
@@ -124,7 +124,7 @@ def test_create_moving_instance_and_jump_to_random_codegen():
 
 def test_test_score_numeric_operation_code_mirrors_runtime():
     """GMK numeric operation codes (a raw, un-translated GML operation
-    index left over from an import — e.g. samples/plateforme_4's
+    index left over from an import — e.g. examples/plateforme_4's
     obj_personnage had a keyboard.up test_score action with
     operation='1' instead of a named comparison). Until Blockly audit B18
     every engine treated them as unknown (always False); now every engine
@@ -229,7 +229,7 @@ def test_hostile_project_name_and_zero_dim_room_still_compile():
     import shutil
     import tempfile
 
-    src = REPO_ROOT / "samples" / "maze_1"
+    src = REPO_ROOT / "examples" / "maze_1"
     tmp = Path(tempfile.mkdtemp(prefix="ka_qw_test_"))
     proj = tmp / "proj"
     shutil.copytree(src, proj)

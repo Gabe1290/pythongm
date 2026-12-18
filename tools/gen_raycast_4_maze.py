@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_raycast_3_maze as g3           # reuse carve/open_cells/check_start/inst
 
 CELL, GRID = g3.CELL, g3.GRID
-SAMPLE = Path(__file__).resolve().parent.parent / "samples" / "raycast_4"
+SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "raycast_4"
 
 # Seed chosen (via gen_raycast_3's check_start rules): start cell opens east
 # and every cell is reachable -- AND the exit cell is a dead end (check_exit_

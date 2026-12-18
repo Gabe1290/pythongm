@@ -231,7 +231,7 @@ class TestAssetRenameWorkflow:
         path always writes 'object_name' (editors/room_editor/
         object_instance.py's to_dict), but its LOAD path (from_dict) also
         accepts the legacy 'object' key -- and so does the runtime
-        (runtime/room.py). samples/plateforme_1's niveau_01.json is a real,
+        (runtime/room.py). examples/plateforme_1's niveau_01.json is a real,
         currently-shipped room still using 'object' throughout (never
         re-saved since it was authored). Renaming an object in such a
         project used to update nothing, silently orphaning every placed

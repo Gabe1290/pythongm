@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = REPO_ROOT / "samples" / "match3_1"
+SAMPLE = REPO_ROOT / "examples" / "match3_1"
 
 REQUIRED_EVENTS = ("create", "mouse_left_press", "step", "draw")
 
@@ -24,12 +24,12 @@ def _object_data():
 def test_sample_ships_complete():
     for rel in ("project.json", "objects/obj_GridManager.json",
                 "rooms/rm_match3.json", "README.md", "CREDITS.txt"):
-        assert (SAMPLE / rel).exists(), f"samples/match3_1/{rel} is missing"
+        assert (SAMPLE / rel).exists(), f"examples/match3_1/{rel} is missing"
 
 
 def test_registered_in_welcome_tab():
     from widgets.welcome_tab import SAMPLE_PROJECTS
-    assert ("samples/match3_1", "Match-3 — Level 1") in SAMPLE_PROJECTS
+    assert ("examples/match3_1", "Match-3 — Level 1") in SAMPLE_PROJECTS
 
 
 def test_all_events_present_and_code_compiles():

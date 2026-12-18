@@ -6,7 +6,7 @@ stairs in the 2.5D view. Committed (like gen_raycast_3_maze.py) so the room
 can be regenerated, and tests/test_raycast_5_sample.py pins the committed
 files against it.
 
-    python tools/gen_raycast_5_stairs.py            # (re)write samples/raycast_5
+    python tools/gen_raycast_5_stairs.py            # (re)write examples/raycast_5
     python tools/gen_raycast_5_stairs.py --check    # exit 1 if the files differ
 
 The level (cells, x right, y down; 15 x 15 cells of 32 px):
@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "samples" / "raycast_5"
+OUT = ROOT / "examples" / "raycast_5"
 CELL = 32
 SIZE = 15
 STAMP = "2026-11-20T00:00:00.000000"     # fixed, so regenerating changes nothing
@@ -187,7 +187,7 @@ def room():
 def sprites():
     meta = {}
     for name, src in COPIED_SPRITES.items():
-        m = json.loads((ROOT / "samples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
+        m = json.loads((ROOT / "examples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
         m.update(created=STAMP, modified=STAMP)
         meta[name] = m
     meta["spr_wall"] = _sprite_meta("spr_wall")
@@ -232,7 +232,7 @@ def write(out=OUT):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     for name, src in COPIED_SPRITES.items():
-        shutil.copyfile(ROOT / "samples" / src / "sprites" / f"{name}.png",
+        shutil.copyfile(ROOT / "examples" / src / "sprites" / f"{name}.png",
                         out / "sprites" / f"{name}.png")
     _write_png(out / "sprites" / "spr_wall.png", (60, 60, 60))
     for i, h in enumerate(STEP_HEIGHTS):

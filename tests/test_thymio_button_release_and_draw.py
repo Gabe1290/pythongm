@@ -1,4 +1,4 @@
-"""Two simulator-vs-robot differences found while building samples/thymio_hw_test, now fixed.
+"""Two simulator-vs-robot differences found while building examples/thymio_hw_test, now fixed.
 
 1. **Button release.** The real Thymio runs a button's ``onevent button.*`` handler on every change of
    state, press AND release; the simulator fired it only on press, so a "released" handler (and the
@@ -21,7 +21,7 @@ os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-SAMPLE = REPO_ROOT / "samples" / "thymio_hw_test"
+SAMPLE = REPO_ROOT / "examples" / "thymio_hw_test"
 
 import pytest
 

@@ -53,7 +53,7 @@ produced what exists on `main` today:
     address, port).
 - `runtime/run_game.py` — `--net-host` / `--net-client HOST` /
   `--net-port PORT` flags → `PYGM_NET_*` env vars.
-- `samples/multiplayer_lan_1/` — one arrow-key square, no multiplayer
+- `examples/multiplayer_lan_1/` — one arrow-key square, no multiplayer
   authoring at all (pure CLI/env-var launch), registered in
   `widgets/welcome_tab.py` and `tools/smoke_run_samples.py`.
 - `tests/test_multiplayer_lan.py`, `tests/test_multiplayer_lan_1_sample.py`,

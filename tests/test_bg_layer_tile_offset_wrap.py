@@ -27,7 +27,7 @@ same bug: it never pre-rolled backward at all (always starting exactly at
 (x, y) and only stepping forward), so it showed a permanent gap for *any*
 nonzero offset on a tiled layer -- which is what made the editor preview
 and the actual running game visibly disagree (reported by a real user
-following samples/maze_3's course lesson on background layers).
+following examples/maze_3's course lesson on background layers).
 """
 
 import os

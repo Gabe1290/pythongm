@@ -22,7 +22,7 @@ MIN_TRAVEL = 16          # pixels, along the whole run
 
 @pytest.mark.parametrize("sample", SAMPLES)
 def test_monster_sprite_has_a_corridor_sized_collision_box(sample):
-    for rel in (f"samples/{sample}/sprites/spr_monster.json", f"samples/{sample}/project.json"):
+    for rel in (f"examples/{sample}/sprites/spr_monster.json", f"examples/{sample}/project.json"):
         data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
         spr = data if "bbox_left" in data or "name" in data and rel.endswith("spr_monster.json") \
             else data["assets"]["sprites"]["spr_monster"]
@@ -34,7 +34,7 @@ def test_monster_sprite_has_a_corridor_sized_collision_box(sample):
 def test_every_monster_travels(sample):
     from runtime.game_runner import GameRunner
 
-    runner = GameRunner(str(ROOT / "samples" / sample / "project.json"))
+    runner = GameRunner(str(ROOT / "examples" / sample / "project.json"))
     runner.language = "en"
     runner.show_message_dialog = lambda *a, **k: None
     runner.process_pending_messages = lambda *a, **k: None

@@ -33,7 +33,7 @@ def _inputs(tmp_path):
 
 def _project(page, site, tmp_path):
     good = tmp_path / "maze_1.zip"
-    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    good.write_bytes(_zip_of(ROOT / "examples" / "maze_1"))
     _open(page, site, good)
 
 

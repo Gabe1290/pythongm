@@ -143,7 +143,7 @@ works but prints a traceback from the library's thread.
 
 ## Trying it on a real robot
 
-`samples/thymio_hw_test` ("Thymio — Hardware test") is six small programs, one robot each, written for the
+`examples/thymio_hw_test` ("Thymio — Hardware test") is six small programs, one robot each, written for the
 first run of the Aseba export on a physical Thymio II: its guide (English and French) says how to export, load
 them in Aseba Studio (or send them with File → Send to Thymio robot…) and what each should do, and ends with a results table. `tests/test_thymio_hw_test_sample.py`
 checks the exported Aseba short of the robot itself; `docs/RELEASE_QA_CHECKLIST.md` §11b is the sign-off.

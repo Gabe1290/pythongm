@@ -12,7 +12,7 @@ rethink" note in the plan doc), the DDA raycast core against
 deterministic geometry with closed-form expected distances (not just
 "doesn't crash" -- this is exactly the kind of assertion that caught the
 inverted fade-alpha bug earlier this session), a real-Surface pixel-sample
-render test, and an end-to-end smoke run of the actual samples/raycast_1
+render test, and an end-to-end smoke run of the actual examples/raycast_1
 sample through the real GameRunner loop, mirroring
 tools/smoke_run_samples.py's headless-injected-input pattern.
 """
@@ -522,7 +522,7 @@ class TestRenderRaycastView:
         pass for the wrong reason)."""
         from runtime.game_runner import GameRunner
 
-        project_json = str(REPO_ROOT / "samples" / "raycast_1" / "project.json")
+        project_json = str(REPO_ROOT / "examples" / "raycast_1" / "project.json")
         runner = GameRunner(project_json)
         runner.language = "en"
         runner.show_message_dialog = lambda *a, **k: None
@@ -1104,7 +1104,7 @@ class TestRaycast1SampleSmoke:
     def test_runs_without_crashing_and_facing_angle_responds_to_input(self):
         from runtime.game_runner import GameRunner
 
-        project_json = str(REPO_ROOT / "samples" / "raycast_1" / "project.json")
+        project_json = str(REPO_ROOT / "examples" / "raycast_1" / "project.json")
         runner = GameRunner(project_json)
         runner.language = "en"
         runner.show_message_dialog = lambda *a, **k: None
@@ -1160,7 +1160,7 @@ class TestRaycast1SampleSmoke:
         never leaves room bounds."""
         from runtime.game_runner import GameRunner
 
-        project_json = str(REPO_ROOT / "samples" / "raycast_1" / "project.json")
+        project_json = str(REPO_ROOT / "examples" / "raycast_1" / "project.json")
         runner = GameRunner(project_json)
         runner.language = "en"
         runner.show_message_dialog = lambda *a, **k: None
@@ -1217,7 +1217,7 @@ class TestRaycast1SampleSmoke:
         crossing the threshold."""
         from runtime.game_runner import GameRunner
 
-        project_json = str(REPO_ROOT / "samples" / "raycast_1" / "project.json")
+        project_json = str(REPO_ROOT / "examples" / "raycast_1" / "project.json")
         runner = GameRunner(project_json)
         runner.language = "en"
         runner.show_message_dialog = lambda *a, **k: None

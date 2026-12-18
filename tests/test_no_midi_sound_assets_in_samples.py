@@ -21,7 +21,7 @@ GMK import or hand-added sample reintroducing a raw .mid sound.
 import json
 from pathlib import Path
 
-SAMPLES_DIR = Path(__file__).resolve().parent.parent / "samples"
+SAMPLES_DIR = Path(__file__).resolve().parent.parent / "examples"
 
 
 def _iter_sample_project_jsons():

@@ -111,7 +111,7 @@ EDITIONS = {
             "16_fruit_basket",
         ],
         # Welcome-tab sample games shown in this edition, by folder name under
-        # samples/ (None = show all). Beginner hides the raycast_*,
+        # examples/ (None = show all). Beginner hides the raycast_*,
         # block_world_*, and multiplayer_lan_* samples -- the first two
         # change the view shape and are the most advanced; multiplayer_lan_1
         # needs running two separate processes/terminals to see its point,
@@ -225,7 +225,7 @@ def filter_samples_for_edition(sample_projects):
 
     ``sample_projects`` is the list of (relative_path, label) tuples from
     widgets/welcome_tab.py's SAMPLE_PROJECTS; the folder name is the basename
-    of relative_path (e.g. "samples/maze_1" -> "maze_1").
+    of relative_path (e.g. "examples/maze_1" -> "maze_1").
 
     In the COMPILED IDE (utils/build_profile.py) an unset edition counts as the profile's
     (Beginner).

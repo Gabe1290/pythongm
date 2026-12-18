@@ -750,7 +750,7 @@ class GameRoom:
         path over the legacy single-background one (set_background's own
         scroll/tiling) whenever this is true, and a non-empty-but-all-
         disabled list would silently swallow set_background's rendering
-        entirely -- exactly what happened to samples/sky_strike_1's
+        entirely -- exactly what happened to examples/sky_strike_1's
         scrolling ground before this fix (its room0.json copied the 8-slot
         shape from an unrelated sample; set_background's vspeed was set and
         ticking every frame, but nothing ever reached the code that

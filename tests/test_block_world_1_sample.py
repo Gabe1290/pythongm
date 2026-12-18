@@ -24,7 +24,7 @@ pygame.init()
 
 from extensions.block_world.state import block_world_state  # noqa: E402
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "block_world_1" / "project.json")
+PROJECT_JSON = str(REPO_ROOT / "examples" / "block_world_1" / "project.json")
 
 
 def _run_with_keys(held_key, frames, extra_post=None):
@@ -142,7 +142,7 @@ class TestBlockWorld1Smoke:
 
 # Welcome-tab-registration + guide-listing coverage for this sample was
 # removed 2026-08-21: block_world_1 was de-showcased from the Welcome tab
-# (still ships under samples/ and every gameplay test above still runs
+# (still ships under examples/ and every gameplay test above still runs
 # against it) when the user set the block_world extension's further work
-# aside in favor of samples/sky_strike_1 -- see TODO.md's "Block World
+# aside in favor of examples/sky_strike_1 -- see TODO.md's "Block World
 # renderer" entry and tests/test_sky_strike_1_sample.py.

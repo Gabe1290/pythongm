@@ -71,7 +71,7 @@ def _layered_copy(tmp, hspeed=0.0, title_in_front=True):
     FOREGROUND layer and a bomb under the title -- so offset, foreground order
     and tiling all show in one frame."""
     dest = tmp / "maze_3"
-    shutil.copytree(ROOT / "samples" / "maze_3", dest)
+    shutil.copytree(ROOT / "examples" / "maze_3", dest)
     layers = [
         {"background_image": "background_tiles", "visible": True, "foreground": False, "tile_h": True,
          "tile_v": True, "stretch": False, "hspeed": hspeed, "vspeed": 0.0, "x": 0, "y": 0},
@@ -188,14 +188,14 @@ def _kivy_frame(project_dir, frames=3):
 
 @pytest.mark.parametrize("sample", ["maze_2", "maze_3", "maze_4"])
 def test_html5_start_screens_match_the_desktop(sample):
-    frame = _html5_frame(ROOT / "samples" / sample)
-    assert _differing_percent(_desktop_frame(ROOT / "samples" / sample), frame) < 0.5
+    frame = _html5_frame(ROOT / "examples" / sample)
+    assert _differing_percent(_desktop_frame(ROOT / "examples" / sample), frame) < 0.5
 
 
 @pytest.mark.parametrize("sample", ["maze_2", "maze_3", "maze_4"])
 def test_kivy_start_screens_match_the_desktop(sample):
-    frame = _kivy_frame(ROOT / "samples" / sample)
-    assert _differing_percent(_desktop_frame(ROOT / "samples" / sample), frame) < 0.5
+    frame = _kivy_frame(ROOT / "examples" / sample)
+    assert _differing_percent(_desktop_frame(ROOT / "examples" / sample), frame) < 0.5
 
 
 def test_offset_foreground_layers_match_the_desktop_on_both_exports(tmp_path):

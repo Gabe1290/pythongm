@@ -220,7 +220,7 @@ def test_main_py_dispatches_pygm_run_game_before_any_qt_import():
     must reach runtime.run_game and never touch Qt (no
     'QtWebEngine paths configured' / 'Qt patch loaded' banner lines main.py
     only prints on the normal IDE-launch path)."""
-    project = REPO_ROOT / "samples" / "views_1" / "project.json"
+    project = REPO_ROOT / "examples" / "views_1" / "project.json"
     assert project.exists()
 
     env = dict(os.environ)

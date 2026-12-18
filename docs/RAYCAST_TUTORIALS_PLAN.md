@@ -78,7 +78,7 @@ the thumbnail from the real result.
       gem-gated exit); truth-tested.
 - [x] **Unit 4 — Lesson 14 (DONE 2026-09-19)** (HUD text, minimap, DOOM bar); truth-tested by pixel position.
 - [x] **Unit 5 — wrap-up (DONE 2026-09-19):** cross-links from `wiki/3D-View.md` (EN+FR),
-      `samples/raycast_1-4` READMEs (EN+FR), PROJECT_STATUS note.
+      `examples/raycast_1-4` READMEs (EN+FR), PROJECT_STATUS note.
 
 ## Out of scope
 

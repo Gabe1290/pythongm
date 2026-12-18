@@ -496,18 +496,18 @@ def test_raycast_2_ships_a_hud_controller():
     semantics, enforced on all three targets since 380abd2) — which is exactly
     why the HUD can't live on obj_cam0/obj_cam1."""
     import json
-    hud = json.loads((REPO_ROOT / "samples" / "raycast_2" / "objects" /
+    hud = json.loads((REPO_ROOT / "examples" / "raycast_2" / "objects" /
                       "obj_hud.json").read_text(encoding="utf-8"))
     assert hud["visible"] is True, \
         "an invisible controller would silently draw nothing"
     actions = [a["action"] for a in hud["events"]["draw"]["actions"]]
     assert "draw_score" in actions and "draw_lives" in actions
     # Registered in the manifest and placed in both rooms.
-    proj = json.loads((REPO_ROOT / "samples" / "raycast_2" /
+    proj = json.loads((REPO_ROOT / "examples" / "raycast_2" /
                        "project.json").read_text(encoding="utf-8"))
     assert "obj_hud" in proj["assets"]["objects"]
     for room_name in ("room0", "room1"):
-        room = json.loads((REPO_ROOT / "samples" / "raycast_2" / "rooms" /
+        room = json.loads((REPO_ROOT / "examples" / "raycast_2" / "rooms" /
                            f"{room_name}.json").read_text(encoding="utf-8"))
         assert any(i.get("object_name") == "obj_hud" for i in room["instances"]), \
             f"{room_name} has no HUD instance"
@@ -530,7 +530,7 @@ def test_raycast_2_hud_actually_renders_through_the_real_game_loop():
             seen.append((self.object_name, cmd.get("type")))
         self._draw_queue = []          # record without rasterising
 
-    runner = GameRunner(str(REPO_ROOT / "samples" / "raycast_2" / "project.json"))
+    runner = GameRunner(str(REPO_ROOT / "examples" / "raycast_2" / "project.json"))
     runner.language = "en"
     runner.show_message_dialog = lambda *a, **k: None
     runner.show_highscore_dialog = lambda *a, **k: None

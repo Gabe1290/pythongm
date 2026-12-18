@@ -242,7 +242,7 @@ dict); this just gives that metadata a second, more discoverable entry point.
 1. Automated: the test commands in U3, full suite green, 0 failures.
 2. Manual/offscreen smoke (matching this repo's established technique):
    drive a real offscreen `QApplication`, open a sample project with an
-   existing background (e.g. `samples/maze_3`'s `background_tiles`), open it
+   existing background (e.g. `examples/maze_3`'s `background_tiles`), open it
    in the new editor, draw a stroke with the Pencil tool, toggle
    `use_as_tileset` and confirm the overlay grid draws, `save()`, and
    confirm `backgrounds/background_tiles.png` on disk changed and

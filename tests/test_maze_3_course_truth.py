@@ -1,5 +1,5 @@
 """Behaviour tests for the maze_3 course (docs/MAZE_3_COURSE_PLAN.md): every
-fact a lesson states about samples/maze_3 is checked here against the sample's
+fact a lesson states about examples/maze_3 is checked here against the sample's
 files or the running game (tests/_maze3.py). A lesson that says something the
 game does not do fails here, not in a classroom.
 

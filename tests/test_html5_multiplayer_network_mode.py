@@ -36,7 +36,7 @@ def exported():
     try:
         out = Path(tempfile.mkdtemp(prefix="html5_netmode_")) / "out"
         out.mkdir(parents=True)
-        assert HTML5Exporter().export(ROOT / "samples" / "reseau_1", out)
+        assert HTML5Exporter().export(ROOT / "examples" / "reseau_1", out)
     finally:
         loader.list_available_extensions = original
     return next(out.glob("*.html"))

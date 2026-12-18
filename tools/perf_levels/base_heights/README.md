@@ -67,7 +67,7 @@ North is up.
 ################################
 ```
 
-The level is generated from `samples/raycast_5` by `tools/gen_heights_perf_level.py`;
+The level is generated from `examples/raycast_5` by `tools/gen_heights_perf_level.py`;
 re-run that script after changing the sample rather than editing these files by hand.
 Opening the level in the IDE and saving it changes these files: put them back with
 `git checkout -- tools/perf_levels/`.

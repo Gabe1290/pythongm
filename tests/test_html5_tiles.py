@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 ENGINE = (ROOT / "export" / "HTML5" / "templates" / "engine.js").read_text(encoding="utf-8").replace("\r\n", "\n")
-SAMPLE = ROOT / "samples" / "plateforme_3"
+SAMPLE = ROOT / "examples" / "plateforme_3"
 TILESET = "tuiles_neige"
 
 

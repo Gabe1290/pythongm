@@ -53,7 +53,7 @@ def site():
 
 def test_open_autosave_restore_save_and_refuse(site, tmp_path):
     from playwright.sync_api import sync_playwright
-    src = ROOT / "samples" / "maze_1"
+    src = ROOT / "examples" / "maze_1"
     good = tmp_path / "maze_1.zip"
     good.write_bytes(_zip_of(src, prefix="maze_1/"))              # inside a top-level folder, like a hand-made zip
     newer = tmp_path / "newer.zip"
@@ -120,7 +120,7 @@ def test_open_autosave_restore_save_and_refuse(site, tmp_path):
 
 def test_asset_list_new_rename_delete(site, tmp_path):
     from playwright.sync_api import sync_playwright
-    src = ROOT / "samples" / "maze_1"
+    src = ROOT / "examples" / "maze_1"
     good = tmp_path / "maze_1.zip"
     good.write_bytes(_zip_of(src))
     answers = []
@@ -172,7 +172,7 @@ def test_asset_list_new_rename_delete(site, tmp_path):
 def test_play_runs_the_game_sandboxed_and_reports_errors(site, tmp_path):
     from playwright.sync_api import sync_playwright
     good = tmp_path / "maze_1.zip"
-    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    good.write_bytes(_zip_of(ROOT / "examples" / "maze_1"))
 
     with sync_playwright() as p:
         browser = p.chromium.launch()

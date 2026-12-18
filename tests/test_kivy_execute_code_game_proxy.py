@@ -98,7 +98,7 @@ def test_empty_execute_code_still_valid_and_no_game_binding_needed():
 # .format()-template edit in this file without a full Kivy install).
 # ---------------------------------------------------------------------------
 
-SAMPLE = REPO_ROOT / "samples" / "match3_1"
+SAMPLE = REPO_ROOT / "examples" / "match3_1"
 
 
 def _sample_project_data():

@@ -5,7 +5,7 @@ audio.py's, and the sound hooks are wired to the speaker). Where Playwright +
 Chromium are installed (the dev box) the speaker is driven with a fake
 AudioContext that records every call, so what is asserted is the sound that
 would be made -- type, pitch, gain, length, replacement, cut-off -- and a real
-export of ``samples/microbit_1`` is checked to reach it from an authored
+export of ``examples/microbit_1`` is checked to reach it from an authored
 action.
 """
 import functools
@@ -162,7 +162,7 @@ def game_page(tmp_path_factory):
 
     work = tmp_path_factory.mktemp("mb_h5")
     proj = work / "proj"
-    shutil.copytree(ROOT / "samples" / "microbit_1", proj)
+    shutil.copytree(ROOT / "examples" / "microbit_1", proj)
     out = work / "out"
     out.mkdir()
     assert HTML5Exporter().export(proj, out, {})

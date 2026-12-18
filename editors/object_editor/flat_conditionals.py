@@ -13,7 +13,7 @@ Else action guards the unit after that::
 Blockly only reads the NESTED form, where the question carries its branches in
 ``then_actions`` / ``else_actions``. Given a flat list, it drew an empty
 "if ... then / else" block and stacked the guarded actions after it, so the
-blocks said something the game does not do (samples/maze_1's goal).
+blocks said something the game does not do (examples/maze_1's goal).
 
 ``fold_events`` rewrites a copy of an object's events into the nested form
 before Blockly draws it. It only folds the questions whose blocks have

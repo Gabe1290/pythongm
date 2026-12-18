@@ -75,7 +75,7 @@ TARGET_FPS = 30
 
 def run_once(sample, frames, walking):
     """One timed run. Returns None if the loop died before producing frames."""
-    runner = GameRunner(str(ROOT / "samples" / sample / "project.json"))
+    runner = GameRunner(str(ROOT / "examples" / sample / "project.json"))
     runner.language = "en"
     # Modal dialogs run their own blocking event loop -- no-op them headlessly,
     # exactly as smoke_run_samples.py does.
@@ -121,7 +121,7 @@ def run_once(sample, frames, walking):
 
 def profile_once(sample, walking, frames, top=15):
     """cProfile one run and print the tottime leaders."""
-    runner = GameRunner(str(ROOT / "samples" / sample / "project.json"))
+    runner = GameRunner(str(ROOT / "examples" / sample / "project.json"))
     runner.language = "en"
     runner.show_message_dialog = lambda *a, **k: None
     runner.show_highscore_dialog = lambda *a, **k: None

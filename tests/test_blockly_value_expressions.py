@@ -214,7 +214,7 @@ def test_kivy_export_with_every_new_spelling_compiles(tmp_path):
     from utils.project_file_merge import merge_object_file  # same merge the IDE uses
 
     sample = tmp_path / "maze_1"
-    shutil.copytree(REPO / "samples" / "maze_1", sample)
+    shutil.copytree(REPO / "examples" / "maze_1", sample)
     data = json.loads((sample / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         side = sample / "objects" / f"{name}.json"

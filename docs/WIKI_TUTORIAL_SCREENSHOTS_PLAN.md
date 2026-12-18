@@ -39,14 +39,14 @@ suffixes) — 54 pages total that would receive screenshots.
 from an existing bundled sample, even where a same-genre sample exists.
 `Tutorial-Maze.md` teaches `obj_player`/`obj_coin`/`obj_key`/`obj_enemy`/
 `obj_locked_door`/`obj_exit` with sprites `spr_player`/`spr_coin`/etc. —
-completely different names from the bundled `samples/maze_1`
+completely different names from the bundled `examples/maze_1`
 (`obj_person`/`obj_goal`/`obj_wall`). Pong/Breakout/Sokoban/Platformer/
-LunarLander have **no bundled sample at all** in `samples/` to check
+LunarLander have **no bundled sample at all** in `examples/` to check
 against. Every one of the six needs a **from-scratch scratch project**,
 built by literally following that tutorial's own text step by step, before
 any screenshot can be taken — this was already established for Platformer
 specifically in the 2026-08-11 investigation (confirmed there against
-`samples/plateforme_3`'s mismatched French names); this plan confirms the
+`examples/plateforme_3`'s mismatched French names); this plan confirms the
 same is true for the other five, not just assumed by extension.
 
 ## Reusable infrastructure from Phase 1 (don't rebuild this)
@@ -63,7 +63,7 @@ general problems:
   history on first render. Phase 1's fix — blank `Config`'s recent-projects
   list and no-op `add_recent_project` before constructing the window — must
   be reapplied here; don't rediscover this the hard way a second time.
-- **Never load the bundled `samples/` path directly** for a capture — it
+- **Never load the bundled `examples/` path directly** for a capture — it
   triggers the real promotion-copy-into-Documents flow. Always operate on
   an explicit scratch copy.
 
@@ -114,13 +114,13 @@ Read all six tutorials' line counts before picking one, per this plan's
 own instruction rather than guessing: Breakout (225 lines) was clearly
 shortest — Pong 362, Sokoban 368, Maze 380, Platformer 428,
 LunarLander 438. Also re-checked (not just trusted from 2026-08-15) that
-no bundled `samples/` folder matches any of the six by name — still
+no bundled `examples/` folder matches any of the six by name — still
 true.
 
 **The capture mechanism, end to end, in one committed script**
 (`tools/capture_tutorial_screenshots.py`): construct a real
 `PyGameMakerIDE` offscreen, create a scratch project via
-`ProjectManager.create_project` (never the bundled `samples/` path
+`ProjectManager.create_project` (never the bundled `examples/` path
 directly), then for each of the tutorial's own "## Step N" headings,
 mutate the project directly through the same `AssetManager` calls the
 real UI menu actions use (`import_asset` for sprites — origin already
@@ -215,7 +215,7 @@ Breakout shots were regenerated to match:**
      (`tutorial-maze-02-sprites` … `-07-controller-object`, `-08-room`),
      embedded in `wiki/Tutorial-Maze.md` at Steps 2–8. Confirmed again
      that the tutorial's `obj_player`/`obj_coin`/`obj_exit` names don't
-     match `samples/maze_1` (`obj_person`/`obj_goal`/`obj_wall`), so this
+     match `examples/maze_1` (`obj_person`/`obj_goal`/`obj_wall`), so this
      is its own scratch project. Room is the tutorial's own "Example Maze
      Layout" ASCII transcribed verbatim (`.split()` per row). Uses the
      `keyboard_no_key` event for the stop-on-release behaviour.

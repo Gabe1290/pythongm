@@ -42,7 +42,7 @@ pygame.init()
 from runtime import extension_hooks  # noqa: E402
 from extensions.multiplayer_files.state import peek_multiplayer_files  # noqa: E402
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "fichier_1" / "project.json")
+PROJECT_JSON = str(REPO_ROOT / "examples" / "fichier_1" / "project.json")
 GRID_X0, GRID_Y0, CELL = 170, 90, 100
 
 
@@ -85,23 +85,24 @@ class TestSinglePlayer:
     def test_registered_in_welcome_tab_and_smoke(self):
         from widgets.welcome_tab import SAMPLE_PROJECTS
         from tools.smoke_run_samples import SAMPLES
-        assert ("samples/fichier_1", "File Exchange — Tic-Tac-Toe") in SAMPLE_PROJECTS
+        assert ("examples/fichier_1", "File Exchange — Tic-Tac-Toe") in SAMPLE_PROJECTS
         assert "fichier_1" in SAMPLES
 
     def test_guides_exist(self):
-        base = REPO_ROOT / "samples" / "fichier_1"
+        base = REPO_ROOT / "examples" / "fichier_1"
         assert (base / "README.md").exists()
         assert (base / "README.fr.md").exists()
 
-    def test_excluded_from_the_beginner_edition(self):
+    def test_listed_in_the_beginner_edition(self):
+        # Tutorial 10 sends students to this finished game (decided 2026-12-18).
         from config.editions import EDITIONS
-        assert "fichier_1" not in EDITIONS["beginner"]["sample_folders"]
+        assert "fichier_1" in EDITIONS["beginner"]["sample_folders"]
 
 
 class TestWiring:
     def _events(self):
         import json
-        d = json.loads((REPO_ROOT / "samples" / "fichier_1" / "project.json").read_text())
+        d = json.loads((REPO_ROOT / "examples" / "fichier_1" / "project.json").read_text())
         return d["assets"]["objects"]["obj_game"]["events"]
 
     def test_h_hosts_and_becomes_x(self):

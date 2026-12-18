@@ -19,7 +19,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-SAMPLE = ROOT / "samples" / "raycast_8"
+SAMPLE = ROOT / "examples" / "raycast_8"
 WORKER = ROOT / "tests" / "_real_kivy_lift.py"
 
 

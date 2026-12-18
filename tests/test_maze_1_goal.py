@@ -1,4 +1,4 @@
-"""samples/maze_1's goal says what it does: "if a next room exists, go to it;
+"""examples/maze_1's goal says what it does: "if a next room exists, go to it;
 else restart the game" -- written with an explicit Else, so the action list
 and the Blockly blocks read the way the game plays.
 
@@ -33,8 +33,8 @@ def test_p_in_the_first_room_restarts():
 
 
 def test_goal_lists_use_an_explicit_else_and_no_health():
-    for path, get in (("samples/maze_1/objects/obj_goal.json", lambda d: d["events"]),
-                      ("samples/maze_1/project.json",
+    for path, get in (("examples/maze_1/objects/obj_goal.json", lambda d: d["events"]),
+                      ("examples/maze_1/project.json",
                        lambda d: d["assets"]["objects"]["obj_goal"]["events"])):
         events = get(json.loads((ROOT / path).read_text(encoding="utf-8")))
         for actions, question, move in (

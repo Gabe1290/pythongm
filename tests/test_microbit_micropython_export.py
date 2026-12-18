@@ -25,7 +25,7 @@ import pytest
 from extensions.microbit.export.micropython_exporter import MicropythonExporter, export
 
 # Absolute: CI runs pytest from tests/, not the repo root.
-_SAMPLE = Path(__file__).resolve().parent.parent / "samples" / "microbit_1" / "project.json"
+_SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "microbit_1" / "project.json"
 
 
 def _project_with_microbit(extra_object=None):
@@ -617,7 +617,7 @@ class TestX4GmBuiltinRewriting:
 
 
 class TestX4RealDiceRollChain:
-    """samples/microbit_1's actual gesture_shake event: a chain of
+    """examples/microbit_1's actual gesture_shake event: a chain of
     test_variable guards each followed by exactly one microbit_show_image,
     ending with an unconditional relative set_variable -- the real-world
     shape this exporter has to get right, not just a synthetic case."""
@@ -966,7 +966,7 @@ class TestX5UnsupportedDoneEvents:
 
 
 class TestX5RealSampleEndToEnd:
-    """samples/microbit_1 end to end: Create + button_a/b + gesture_shake
+    """examples/microbit_1 end to end: Create + button_a/b + gesture_shake
     (the dice chain) + logo_touched (scroll + show_number) all together,
     through the real sample file -- not a synthetic fixture."""
 

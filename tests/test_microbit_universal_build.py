@@ -93,7 +93,7 @@ def test_the_file_helper_writes_the_same_text(tmp_path, universal):
 
 def test_the_real_microbit_1_program_fits_a_universal_hex(tmp_path):
     from extensions.microbit.export.micropython_exporter import MicropythonExporter
-    project = REPO_ROOT / "samples" / "microbit_1" / "project.json"
+    project = REPO_ROOT / "examples" / "microbit_1" / "project.json"
     exporter = MicropythonExporter()
     assert exporter.export(str(project), str(tmp_path), "v1")      # "both" exports as V1
     script = Path(next(iter(exporter.exported_files.values()))).read_bytes()

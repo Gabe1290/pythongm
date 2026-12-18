@@ -101,7 +101,7 @@ def exported_html(tmp_path_factory):
     which is exactly how the black-window bug reached every sample."""
     from export.HTML5.html5_exporter import HTML5Exporter
     out = tmp_path_factory.mktemp("html5")
-    assert HTML5Exporter().export(REPO_ROOT / "samples/maze_1", out, {}), \
+    assert HTML5Exporter().export(REPO_ROOT / "examples/maze_1", out, {}), \
         "maze_1 failed to export"
     html = list(out.glob("*.html"))
     assert len(html) == 1, "expected one .html, got %s" % html

@@ -42,7 +42,7 @@ Standard events panel, French translates **49 of 186** action names and **7 of 7
   If any choice's text IS the value, the combo box must show the translation and keep the value as
   item data, or old projects would no longer match.
 - **The Aseba export, simulator and Send to Thymio** use keys and values only: unaffected, to verify.
-- `samples/thymio_hw_test/README.md` / `.fr.md`: contain no action names (checked).
+- `examples/thymio_hw_test/README.md` / `.fr.md`: contain no action names (checked).
 
 ## Decisions for the owner
 

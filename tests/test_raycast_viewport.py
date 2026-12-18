@@ -19,7 +19,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 import pygame  # noqa: E402
 
-PROJECT = str(REPO_ROOT / "samples" / "raycast_3" / "project.json")
+PROJECT = str(REPO_ROOT / "examples" / "raycast_3" / "project.json")
 WIN_W, WIN_H = 640, 480
 
 

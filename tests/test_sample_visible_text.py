@@ -41,7 +41,7 @@ EVALUATED_PARAMS = ("text",)
 NOT_DISPLAYED = {"comment"}
 
 SAMPLES = sorted(p.parent.name
-                 for p in (REPO_ROOT / "samples").glob("*/project.json"))
+                 for p in (REPO_ROOT / "examples").glob("*/project.json"))
 
 
 def _displayed_strings(node, out):
@@ -89,7 +89,7 @@ def test_there_are_samples_to_check():
 @pytest.mark.parametrize("sample", SAMPLES)
 def test_displayed_text_is_not_eaten_by_the_expression_evaluator(sample):
     project = json.loads(
-        (REPO_ROOT / "samples" / sample / "project.json").read_text(
+        (REPO_ROOT / "examples" / sample / "project.json").read_text(
             encoding="utf-8"))
     offenders = [
         "%s.%s = %r" % (action, key, value)
@@ -107,7 +107,7 @@ def test_displayed_text_is_not_eaten_by_the_expression_evaluator(sample):
 def test_the_side_files_agree_too(sample):
     """Samples store object definitions twice. The embedded copy is what the
     test above reads, so check the side files carry the same fix."""
-    objects_dir = REPO_ROOT / "samples" / sample / "objects"
+    objects_dir = REPO_ROOT / "examples" / sample / "objects"
     if not objects_dir.is_dir():
         pytest.skip("no object side files")
     offenders = []
@@ -149,9 +149,9 @@ def test_verbatim_text_is_not_defensively_quoted(sample):
     does not protect anything -- it draws the quote characters on screen.
     views_1's opening message shipped like that for exactly one commit."""
     offenders = []
-    for path in [REPO_ROOT / "samples" / sample / "project.json"] + sorted(
-            (REPO_ROOT / "samples" / sample / "objects").glob("*.json")
-            if (REPO_ROOT / "samples" / sample / "objects").is_dir() else []):
+    for path in [REPO_ROOT / "examples" / sample / "project.json"] + sorted(
+            (REPO_ROOT / "examples" / sample / "objects").glob("*.json")
+            if (REPO_ROOT / "examples" / sample / "objects").is_dir() else []):
         data = json.loads(path.read_text(encoding="utf-8"))
         for action, key, value in _verbatim_strings(data, []):
             v = value.strip()

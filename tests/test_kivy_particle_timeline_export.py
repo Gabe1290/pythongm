@@ -213,7 +213,7 @@ class _Scene:
 
 
 def _load_project(sample):
-    root = REPO_ROOT / "samples" / sample
+    root = REPO_ROOT / "examples" / sample
     data = json.loads((root / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         f = root / "objects" / f"{name}.json"
@@ -229,7 +229,7 @@ def _load_project(sample):
 @pytest.fixture(scope="module")
 def exported():
     out = Path(tempfile.mkdtemp(prefix="kivy_particle_")) / "export"
-    assert KivyExporter(_load_project("maze_1"), REPO_ROOT / "samples" / "maze_1", out).export()
+    assert KivyExporter(_load_project("maze_1"), REPO_ROOT / "examples" / "maze_1", out).export()
     return out / "game"
 
 

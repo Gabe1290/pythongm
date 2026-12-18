@@ -1,4 +1,4 @@
-"""samples/raycast_11 ("The Switchback" / « L'escalier à retour »).
+"""examples/raycast_11 ("The Switchback" / « L'escalier à retour »).
 
 The committed files must match tools/gen_raycast_11_switchback.py, nothing
 flanks either flight or the landing, and the level must play through the
@@ -28,7 +28,7 @@ import pygame  # noqa: E402
 
 import gen_raycast_11_switchback as gen  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "raycast_11"
+SAMPLE = ROOT / "examples" / "raycast_11"
 
 
 def test_the_committed_files_match_the_generator():
@@ -135,7 +135,7 @@ def test_the_authored_route_climbs_lane_a_crosses_and_climbs_lane_b():
 
 def test_registered_in_the_welcome_tab_the_smoke_run_and_french():
     welcome = (ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8")
-    assert '("samples/raycast_11", "2.5 D — Level 11")' in welcome
+    assert '("examples/raycast_11", "2.5 D — Level 11")' in welcome
     smoke = (ROOT / "tools" / "smoke_run_samples.py").read_text(encoding="utf-8")
     assert '"raycast_11"' in smoke
     fr = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")

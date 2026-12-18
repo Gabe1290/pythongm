@@ -1,4 +1,4 @@
-"""Play samples/maze_3 in the real engine, for the maze_3 course's behaviour
+"""Play examples/maze_3 in the real engine, for the maze_3 course's behaviour
 tests (docs/MAZE_3_COURSE_PLAN.md: every behaviour a handout states is checked
 against the running game). Not a test module itself.
 
@@ -20,7 +20,7 @@ from pathlib import Path
 import pygame
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = ROOT / "samples" / "maze_3"
+SAMPLE = ROOT / "examples" / "maze_3"
 
 
 def play(room=None, frames=30, keys=None, at=None, watch=None, hold=3, project=None):

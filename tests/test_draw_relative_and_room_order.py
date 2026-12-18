@@ -105,7 +105,7 @@ def test_draw_lives_sprite_param_still_works():
 def _import(gmk_name):
     from importers.gmk_importer import import_gmk_detailed
     out = Path(tempfile.mkdtemp(prefix="room_order_")) / "import"
-    import_gmk_detailed(str(REPO_ROOT / "samples" / gmk_name), str(out))
+    import_gmk_detailed(str(REPO_ROOT / "examples" / gmk_name), str(out))
     return json.loads((out / "project.json").read_text(encoding="utf-8"))
 
 

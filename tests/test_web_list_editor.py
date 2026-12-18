@@ -34,7 +34,7 @@ def browser_page():
 
 def test_listing_sample_objects_changes_nothing(site, tmp_path, browser_page):
     page = browser_page
-    src = ROOT / "samples" / "plateforme_3"
+    src = ROOT / "examples" / "plateforme_3"
     good = tmp_path / "p.zip"
     good.write_bytes(_zip_of(src))
     _open(page, site, good)
@@ -47,7 +47,7 @@ def test_listing_sample_objects_changes_nothing(site, tmp_path, browser_page):
 def test_build_events_and_actions_then_see_them_in_blocks_and_in_play(site, tmp_path, browser_page):
     page = browser_page
     good = tmp_path / "maze_1.zip"
-    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    good.write_bytes(_zip_of(ROOT / "examples" / "maze_1"))
     _open(page, site, good)
     page.once("dialog", lambda d: d.accept("obj_new"))
     page.click("#assets section[data-kind=objects] h2 button")
@@ -81,7 +81,7 @@ def test_build_events_and_actions_then_see_them_in_blocks_and_in_play(site, tmp_
 def test_an_event_removed_in_the_list_does_not_come_back_from_the_saved_blocks(site, tmp_path, browser_page):
     page = browser_page
     good = tmp_path / "maze_1.zip"
-    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    good.write_bytes(_zip_of(ROOT / "examples" / "maze_1"))
     _open(page, site, good)
     page.once("dialog", lambda d: d.accept("obj_new"))
     page.click("#assets section[data-kind=objects] h2 button")

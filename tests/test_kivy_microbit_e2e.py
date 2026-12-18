@@ -25,7 +25,7 @@ from test_kivy_microbit_actions import _stub_kivy  # noqa: E402
 from extensions.microbit.layout import strip_layout  # noqa: E402
 from extensions.microbit.simulator import MicrobitSimulator  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "microbit_1"
+SAMPLE = ROOT / "examples" / "microbit_1"
 DT = 1.0 / 60.0
 
 

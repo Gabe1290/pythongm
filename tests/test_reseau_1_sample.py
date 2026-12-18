@@ -32,7 +32,7 @@ from runtime.action_executor import ActionExecutor  # noqa: E402
 from runtime import extension_hooks  # noqa: E402
 from extensions.multiplayer_lan.state import peek_multiplayer  # noqa: E402
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "reseau_1" / "project.json")
+PROJECT_JSON = str(REPO_ROOT / "examples" / "reseau_1" / "project.json")
 
 
 def _run(frames):
@@ -75,11 +75,11 @@ class TestSinglePlayer:
     def test_registered_in_welcome_tab_and_smoke(self):
         from widgets.welcome_tab import SAMPLE_PROJECTS
         from tools.smoke_run_samples import SAMPLES
-        assert ("samples/reseau_1", "Réseau — Salle partagée") in SAMPLE_PROJECTS
+        assert ("examples/reseau_1", "Réseau — Salle partagée") in SAMPLE_PROJECTS
         assert "reseau_1" in SAMPLES
 
     def test_guides_exist(self):
-        base = REPO_ROOT / "samples" / "reseau_1"
+        base = REPO_ROOT / "examples" / "reseau_1"
         assert (base / "README.md").exists()
         assert (base / "README.fr.md").exists()
 

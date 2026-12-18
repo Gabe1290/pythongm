@@ -18,7 +18,7 @@ from export.HTML5.html5_exporter import HTML5Exporter  # noqa: E402
 
 def _export_with_name(hostile_name: str) -> str:
     """Copy maze_1 to a temp dir, rename it, export, return the HTML text."""
-    src = REPO_ROOT / "samples" / "maze_1"
+    src = REPO_ROOT / "examples" / "maze_1"
     tmp = Path(tempfile.mkdtemp(prefix="l1_proj_"))
     proj = tmp / "proj"
     shutil.copytree(src, proj)
@@ -73,7 +73,7 @@ def test_filename_illegal_chars_do_not_crash_export():
 def _export_mutated(mutate):
     """Copy maze_1, mutate its project dict, export; return (ok, out_dir)."""
     import shutil
-    src = REPO_ROOT / "samples" / "maze_1"
+    src = REPO_ROOT / "examples" / "maze_1"
     tmp = Path(tempfile.mkdtemp(prefix="io_test_"))
     proj = tmp / "proj"
     shutil.copytree(src, proj)

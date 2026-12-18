@@ -38,7 +38,7 @@ def _instances(page):
 def test_opening_sample_rooms_changes_nothing(site, tmp_path, browser_page):
     page = browser_page
     for sample in ("maze_1", "plateforme_3", "views_1"):
-        src = ROOT / "samples" / sample
+        src = ROOT / "examples" / sample
         good = tmp_path / f"{sample}.zip"
         good.write_bytes(_zip_of(src))
         _open(page, site, good)
@@ -54,7 +54,7 @@ def test_a_quick_stroke_leaves_no_holes(site, tmp_path, browser_page):
     page = browser_page
     page.set_viewport_size({"width": 1200, "height": 1000})
     good = tmp_path / "maze_1.zip"
-    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    good.write_bytes(_zip_of(ROOT / "examples" / "maze_1"))
     _open(page, site, good)
     page.once("dialog", lambda d: d.accept("room_new"))
     page.click("#assets section[data-kind=rooms] h2 button")
@@ -75,7 +75,7 @@ def test_a_finer_grid_paints_no_overlapping_instances(site, tmp_path, browser_pa
     page = browser_page
     page.set_viewport_size({"width": 1200, "height": 1000})
     good = tmp_path / "maze_1.zip"
-    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    good.write_bytes(_zip_of(ROOT / "examples" / "maze_1"))
     _open(page, site, good)
     page.once("dialog", lambda d: d.accept("room_new"))
     page.click("#assets section[data-kind=rooms] h2 button")
@@ -93,7 +93,7 @@ def test_paint_move_erase_undo_resize_and_save(site, tmp_path, browser_page):
     page = browser_page
     page.set_viewport_size({"width": 1200, "height": 1000})
     good = tmp_path / "maze_1.zip"
-    good.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    good.write_bytes(_zip_of(ROOT / "examples" / "maze_1"))
     _open(page, site, good)
     page.once("dialog", lambda d: d.accept("room_new"))
     page.click("#assets section[data-kind=rooms] h2 button")

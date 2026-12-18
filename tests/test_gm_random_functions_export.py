@@ -194,7 +194,7 @@ def game_object():
     base_object.py -- proves random/irandom/choose exist, are correctly
     indented inside the whole generated template, and behave correctly,
     not just that the source text looks right."""
-    sample = REPO_ROOT / "samples" / "plateforme_2"
+    sample = REPO_ROOT / "examples" / "plateforme_2"
     out = Path(tempfile.mkdtemp(prefix="kivy_gmrand_"))
     assert KivyExporter(_merged(sample), sample, out).export()
 

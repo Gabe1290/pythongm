@@ -134,7 +134,7 @@ def _kivy_export_and_compile(sample_name):
     from core.project_manager import merge_object_file
     import py_compile
 
-    sample = REPO_ROOT / "samples" / sample_name
+    sample = REPO_ROOT / "examples" / sample_name
     data = json.loads((sample / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         side = sample / "objects" / f"{name}.json"

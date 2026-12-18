@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = ROOT / "samples" / "maze_3"
+SAMPLE = ROOT / "examples" / "maze_3"
 
 _spec = importlib.util.spec_from_file_location("maze_3_blockly_assets", ROOT / "tools" / "maze_3_blockly_assets.py")
 assets = importlib.util.module_from_spec(_spec)

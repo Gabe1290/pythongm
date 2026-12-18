@@ -68,7 +68,7 @@ Le nord est en haut.
 ################################
 ```
 
-Le niveau est généré à partir de `samples/raycast_5` par `tools/gen_heights_perf_level.py` ;
+Le niveau est généré à partir de `examples/raycast_5` par `tools/gen_heights_perf_level.py` ;
 relancez ce script après une modification de l'exemple plutôt que de modifier ces
 fichiers à la main. Ouvrir le niveau dans l'EDI puis l'enregistrer modifie ces fichiers :
 rétablissez-les avec `git checkout -- tools/perf_levels/`.

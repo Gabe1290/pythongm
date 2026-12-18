@@ -61,7 +61,7 @@ def page_and_host():
     original = loader.list_available_extensions
     loader.list_available_extensions = lambda *a, **k: [dict(i, enabled=True) for i in original(*a, **k)]
     try:
-        src = ROOT / "samples" / "reseau_1"
+        src = ROOT / "examples" / "reseau_1"
         out = Path(tempfile.mkdtemp(prefix="html5_mp_")) / "out"
         out.mkdir(parents=True)
         assert HTML5Exporter().export(src, out)

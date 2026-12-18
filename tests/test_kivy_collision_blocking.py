@@ -54,7 +54,7 @@ def _merged(sample: Path) -> dict:
 @pytest.fixture(scope="module")
 def base_object_class():
     """The real generated GameObject, exec'd with kivy stubbed out."""
-    sample = REPO_ROOT / "samples" / "maze_1"
+    sample = REPO_ROOT / "examples" / "maze_1"
     out = Path(tempfile.mkdtemp(prefix="kivy_collide_"))
     assert KivyExporter(_merged(sample), sample, out).export()
 
@@ -435,7 +435,7 @@ def test_every_sample_still_generates_a_compiling_base_object():
     """The base object is a .format() template, so a stray brace in the added
     code breaks every export at once."""
     for name in ("maze_1", "plateforme_2", "raycast_4"):
-        sample = REPO_ROOT / "samples" / name
+        sample = REPO_ROOT / "examples" / name
         out = Path(tempfile.mkdtemp(prefix="kivy_collide_%s_" % name))
         assert KivyExporter(_merged(sample), sample, out).export()
         path = out / "game" / "objects" / "base_object.py"

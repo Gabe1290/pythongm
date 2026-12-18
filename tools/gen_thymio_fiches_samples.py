@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parent.parent / "samples"
+ROOT = Path(__file__).resolve().parent.parent / "examples"
 STAMP = "2026-11-03T00:00:00.000000"
 W, H = 900, 560
 

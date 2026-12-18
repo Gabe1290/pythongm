@@ -82,7 +82,7 @@ class _Widget:
 
 @pytest.fixture(scope="module")
 def game_object():
-    sample = REPO_ROOT / "samples" / "plateforme_2"
+    sample = REPO_ROOT / "examples" / "plateforme_2"
     out = Path(tempfile.mkdtemp(prefix="kivy_vert_"))
     assert KivyExporter(_merged(sample), sample, out).export()
 
@@ -166,7 +166,7 @@ def test_instances_are_placed_in_kivy_coordinates():
     """Where the convention comes from. plateforme_2 authors its player near
     the BOTTOM of the room (GM y=576 of 640); the generated scene must place it
     at a small y, because Kivy measures up from the bottom."""
-    sample = REPO_ROOT / "samples" / "plateforme_2"
+    sample = REPO_ROOT / "examples" / "plateforme_2"
     data = _merged(sample)
     room = next(iter(data["assets"]["rooms"].values()))
     authored = next(i for i in room["instances"]
@@ -305,7 +305,7 @@ def test_relative_check_empty_flips_too():
 
 def test_the_platformers_own_ground_probe_is_generated_correctly():
     """Against the real sample rather than a hand-built action."""
-    sample = REPO_ROOT / "samples" / "plateforme_2"
+    sample = REPO_ROOT / "examples" / "plateforme_2"
     out = Path(tempfile.mkdtemp(prefix="kivy_vert_probe_"))
     assert KivyExporter(_merged(sample), sample, out).export()
 
@@ -321,7 +321,7 @@ def test_the_platformers_own_ground_probe_is_generated_correctly():
 
 def test_every_platformer_still_generates_compiling_code():
     for name in ("plateforme_1", "plateforme_2", "plateforme_3"):
-        sample = REPO_ROOT / "samples" / name
+        sample = REPO_ROOT / "examples" / name
         out = Path(tempfile.mkdtemp(prefix="kivy_vert_%s_" % name))
         assert KivyExporter(_merged(sample), sample, out).export()
         for path in (out / "game").rglob("*.py"):

@@ -96,7 +96,7 @@
             <span class="block block-score block-indent">Add to lives <span class="block-num">-1</span></span><br>
             <span class="block block-move block-indent">Jump to x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
         </div>
-        <p><strong>Add to lives -1</strong> (de <em>Score/Lives/Health</em>) subtrai uma vida
+        <p><strong>Add to lives -1</strong> (de <em>Variables</em>) subtrai uma vida
         toda vez que a bola cai além da raquete.</p>
     </div>
 
@@ -134,7 +134,7 @@
         <ol>
             <li>Abra <code>obj_game_controller</code> no Editor de Objetos</li>
             <li>Clique na aba <strong>Blockly</strong></li>
-            <li>Adicione um terceiro bloco de evento. Em <em>Events</em>, escolha <strong>Other Events</strong>
+            <li>Adicione um terceiro bloco de evento. Em <em>Events</em>, escolha <strong>Other event</strong>
                 e selecione <strong>No More Lives</strong></li>
             <li>Encaixe estes três blocos dentro, em ordem:</li>
         </ol>
@@ -145,15 +145,15 @@
             <span class="block block-game block-indent">End Game</span>
         </div>
         <ul>
-            <li><strong>Show message</strong> (de <em>Output</em>) &mdash; exibe um diálogo "Fim de Jogo!"</li>
-            <li><strong>Show Highscore</strong> (de <em>Game</em>) &mdash; exibe a tabela de recordes
+            <li><strong>Show message</strong> (de <em>Looks</em>) &mdash; exibe um diálogo "Fim de Jogo!"</li>
+            <li><strong>Show High-Score Table</strong> (de <em>Variables</em>) &mdash; exibe a tabela de recordes
                 e, se o jogador entrou na lista dos melhores, pede o nome dele</li>
-            <li><strong>End Game</strong> (de <em>Game</em>) &mdash; fecha a janela do jogo</li>
+            <li><strong>End Game</strong> (de <em>Control</em>) &mdash; fecha a janela do jogo</li>
         </ul>
     </div>
 
     <div class="highlight">
-        <strong>A ordem importa!</strong> Coloque <em>Show Highscore</em> <strong>antes</strong> de
+        <strong>A ordem importa!</strong> Coloque <em>Show High-Score Table</em> <strong>antes</strong> de
         <em>End Game</em>. Se você encerrar o jogo primeiro, o diálogo de recorde nunca tem
         chance de aparecer.
     </div>

@@ -60,7 +60,7 @@ def test_html5_health_bar_case_present():
 
 def _minimal_project(tmp_path):
     """A synthetic 1-object, 1-background, 1-room project — not a bundled
-    sample, so this test doesn't depend on samples/ staying a particular
+    sample, so this test doesn't depend on examples/ staying a particular
     shape (same reasoning as test_kivy_parity_batch's synthetic codegen
     tests for create_moving_instance/jump_to_random)."""
     (tmp_path / "backgrounds").mkdir()

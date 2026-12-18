@@ -79,7 +79,7 @@ VEIN_Z = 2
 BEACON_X, BEACON_Y = 9, 6
 BEACON_Z = 1
 
-SAMPLE = Path(__file__).resolve().parent.parent / "samples" / "block_world_3"
+SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "block_world_3"
 OUT = SAMPLE / "blocks" / "room0.json"
 
 

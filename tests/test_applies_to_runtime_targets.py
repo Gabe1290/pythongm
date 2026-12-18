@@ -300,7 +300,7 @@ def test_plateforme_3_dead_monster_stops_moving():
     stop_movement action does that -- pinned against the real sample file
     so this can't silently regress if the action list is edited later."""
     obj_monstre_mort = json.loads(
-        (REPO_ROOT / "samples" / "plateforme_3" / "objects"
+        (REPO_ROOT / "examples" / "plateforme_3" / "objects"
          / "obj_monstre_mort.json").read_text(encoding="utf-8"))
 
     monster = _instance("obj_monstre", 100, 100)

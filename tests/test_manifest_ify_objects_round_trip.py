@@ -200,8 +200,8 @@ class TestRealSampleRoundTrip:
         import shutil
 
         repo_root = Path(__file__).resolve().parent.parent
-        src = repo_root / "samples" / "maze_1"
-        # _save_to_folder refuses to write into samples/ directly (a
+        src = repo_root / "examples" / "maze_1"
+        # _save_to_folder refuses to write into examples/ directly (a
         # deliberate guard) -- copy to a working location first, matching
         # how the real IDE promotes a bundled sample before editing it.
         proj_dir = tmp_path / "maze_1_copy"

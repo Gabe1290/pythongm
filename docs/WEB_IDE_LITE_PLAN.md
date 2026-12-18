@@ -188,7 +188,7 @@ play, sound). Until then the table above is a stand-in, not a verdict.
 ## Units
 
 **Stage W-A — spike (decide go/no-go before anything else)**
-- [x] **W0** (done 2026-12-14, findings below) Throwaway spike (not committed, notes in this doc): load `samples/maze_1` zip in a
+- [x] **W0** (done 2026-12-14, findings below) Throwaway spike (not committed, notes in this doc): load `examples/maze_1` zip in a
   static page, play it through `engine.js` in an iframe, host Blockly (vendored) with the
   QWebChannel bridge replaced by a plain JS object. Measure: does tutorial-1's game play and does a
   Blockly edit reach the project JSON? Record load time on a low-end Chromebook-class machine.

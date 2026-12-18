@@ -28,7 +28,7 @@ ROOM = CELL * GRID
 EXTRA_OPENINGS = 12            # knocked-through walls, for loops rather than a
                                # pure tree (a perfect maze is tedious in FPS)
 
-SAMPLE = Path(__file__).resolve().parent.parent / "samples" / "raycast_3"
+SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "raycast_3"
 
 
 def carve(seed):

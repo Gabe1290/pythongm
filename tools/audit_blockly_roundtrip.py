@@ -4,7 +4,7 @@
 Loads editors/object_editor/blockly/blockly_workspace.html in a headless
 QWebEngineView, registers the auto-generated custom_* blocks and pushes each
 sample's asset lists exactly as BlocklyWidget does, then for every
-samples/*/objects/*.json: loadEventsData(events) -> generatePythonCode() and
+examples/*/objects/*.json: loadEventsData(events) -> generatePythonCode() and
 diffs the result against the original. A difference is what a student loses
 the first time they edit that object in the Blockly tab (the object editor
 replaces the object's events with Blockly's output).
@@ -86,11 +86,11 @@ def run_page(objs, assets):
 
 def main():
     objs, assets = {}, {}
-    for pj in sorted(glob.glob(str(REPO / 'samples/*/project.json'))):
+    for pj in sorted(glob.glob(str(REPO / 'examples/*/project.json'))):
         a = json.load(open(pj, encoding='utf-8')).get('assets', {})
         assets[Path(pj).parent.name] = {k: sorted((a.get(k) or {}).keys())
                                        for k in ('objects', 'sprites', 'sounds', 'rooms')}
-    for f in sorted(glob.glob(str(REPO / 'samples/*/objects/*.json'))):
+    for f in sorted(glob.glob(str(REPO / 'examples/*/objects/*.json'))):
         ev = json.load(open(f, encoding='utf-8')).get('events') or {}
         if ev:
             objs[f"{Path(f).parent.parent.name}/{Path(f).name}"] = ev

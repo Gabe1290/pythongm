@@ -9,7 +9,7 @@ function of room position, so "the same stairwell footprint at a higher
 floor" literally can't exist in a single room; every flight needs its own
 patch of floor, offset further east and higher up than the last).
 
-    python tools/gen_raycast_12_tower.py            # (re)write samples/raycast_12
+    python tools/gen_raycast_12_tower.py            # (re)write examples/raycast_12
     python tools/gen_raycast_12_tower.py --check    # exit 1 if the files differ
 
 The level (cells, x right, y down; 28 x 16 cells of 32 px):
@@ -40,7 +40,7 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "samples" / "raycast_12"
+OUT = ROOT / "examples" / "raycast_12"
 CELL = 32
 SIZE_X = 28
 SIZE_Y = 16
@@ -213,7 +213,7 @@ def room():
 def sprites():
     meta = {}
     for name, src in COPIED_SPRITES.items():
-        m = json.loads((ROOT / "samples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
+        m = json.loads((ROOT / "examples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
         m.update(created=STAMP, modified=STAMP)
         meta[name] = m
     for h in ALL_STEP_HEIGHTS:
@@ -257,10 +257,10 @@ def write(out=OUT):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     for name, src in COPIED_SPRITES.items():
-        shutil.copyfile(ROOT / "samples" / src / "sprites" / f"{name}.png",
+        shutil.copyfile(ROOT / "examples" / src / "sprites" / f"{name}.png",
                         out / "sprites" / f"{name}.png")
     for h, src in COPIED_STEP_SPRITES.items():
-        shutil.copyfile(ROOT / "samples" / src / "sprites" / f"spr_step_{h}.png",
+        shutil.copyfile(ROOT / "examples" / src / "sprites" / f"spr_step_{h}.png",
                         out / "sprites" / f"spr_step_{h}.png")
     for i, h in enumerate(NEW_STEP_HEIGHTS):
         shade = min(255, 90 + (len(EXISTING_STEP_HEIGHTS) + i) * 30)

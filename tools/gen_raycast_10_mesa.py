@@ -11,7 +11,7 @@ reads the sketch as "up, then down, both measured from the SAME floor" --
 a free-standing elevated platform (the mesa) with a staircase at each of its
 two short ends, open floor all round it on the other two sides.
 
-    python tools/gen_raycast_10_mesa.py            # (re)write samples/raycast_10
+    python tools/gen_raycast_10_mesa.py            # (re)write examples/raycast_10
     python tools/gen_raycast_10_mesa.py --check    # exit 1 if the files differ
 
 The level (cells, x right, y down; 21 x 13 cells of 32 px):
@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "samples" / "raycast_10"
+OUT = ROOT / "examples" / "raycast_10"
 CELL = 32
 SIZE_X = 21
 SIZE_Y = 13
@@ -157,7 +157,7 @@ def room():
 def sprites():
     meta = {}
     for name, src in COPIED_SPRITES.items():
-        m = json.loads((ROOT / "samples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
+        m = json.loads((ROOT / "examples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
         m.update(created=STAMP, modified=STAMP)
         meta[name] = m
     return meta
@@ -199,7 +199,7 @@ def write(out=OUT):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     for name, src in COPIED_SPRITES.items():
-        shutil.copyfile(ROOT / "samples" / src / "sprites" / f"{name}.png",
+        shutil.copyfile(ROOT / "examples" / src / "sprites" / f"{name}.png",
                         out / "sprites" / f"{name}.png")
 
 

@@ -8,7 +8,7 @@ raycast_6, the storeys are at their REAL heights: the whole first floor is a rai
 climb those 64 px in 8 steps of 8 px. Because the view height is carried across the jump, the
 player walks up the stairs and arrives on the next storey without the view moving at all.
 
-    python tools/gen_raycast_7_building.py            # (re)write samples/raycast_7
+    python tools/gen_raycast_7_building.py            # (re)write examples/raycast_7
     python tools/gen_raycast_7_building.py --check    # exit 1 if the files differ
 
 tests/test_raycast_7_sample.py pins the committed files against this generator and plays the
@@ -49,7 +49,7 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "samples" / "raycast_7"
+OUT = ROOT / "examples" / "raycast_7"
 CELL = 32
 SIZE = 17
 STAMP = "2026-11-30T00:00:00.000000"     # fixed, so regenerating changes nothing
@@ -416,7 +416,7 @@ def room(room_index):
 def sprites():
     meta = {}
     for name, src in COPIED_SPRITES.items():
-        m = json.loads((ROOT / "samples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
+        m = json.loads((ROOT / "examples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
         m.update(created=STAMP, modified=STAMP)
         meta[name] = m
     for name in tuple(PLACEHOLDERS) + TEXTURES:
@@ -476,7 +476,7 @@ def write(out=OUT):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     for name, src in COPIED_SPRITES.items():
-        shutil.copyfile(ROOT / "samples" / src / "sprites" / f"{name}.png",
+        shutil.copyfile(ROOT / "examples" / src / "sprites" / f"{name}.png",
                         out / "sprites" / f"{name}.png")
     for name, data in images().items():
         (out / "sprites" / f"{name}.png").write_bytes(data)

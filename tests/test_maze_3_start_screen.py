@@ -1,4 +1,4 @@
-"""samples/maze_3 opens on the same start screen as samples/maze_2 (2026-12-05):
+"""examples/maze_3 opens on the same start screen as examples/maze_2 (2026-12-05):
 the "Maze Game / PyGameMaker / Press < Space > to start" title over a tiled
 brick background. Same pictures, same two background layers in room_start,
 and the desktop engine draws the two start frames pixel for pixel alike.
@@ -13,7 +13,7 @@ import pygame
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-SAMPLES = ROOT / "samples"
+SAMPLES = ROOT / "examples"
 
 
 def test_the_pictures_are_maze_2s():

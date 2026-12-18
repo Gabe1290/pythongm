@@ -231,7 +231,7 @@ different kind of question:
 |---|---|
 | Learn a concept or feature in depth (editors, events, actions, exporting) | **This wiki** |
 | Follow a guided, click-by-click lesson inside the app | The **Tutorials** panel in the IDE (`Help > Tutorials`) — a 9-lesson curriculum from first project to a complete win/lose game |
-| Understand a specific sample project (`samples/`) that ships with PyGameMaker | That sample's own **guide** — click **📖 Sample guides** on the Welcome tab; each sample ships a `README.md` (translated per-language) written specifically for it |
+| Understand a specific sample project (`examples/`) that ships with PyGameMaker | That sample's own **guide** — click **📖 Sample guides** on the Welcome tab; each sample ships a `README.md` (translated per-language) written specifically for it |
 
 ---
 

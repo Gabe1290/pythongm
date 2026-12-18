@@ -132,7 +132,7 @@ def test_auto_y_aligns_to_the_window_bottom():
     """y < 0 places the bar flush against the bottom of the window."""
     from runtime.game_runner import GameRunner, GameInstance
 
-    project = str(REPO_ROOT / "samples" / "raycast_3" / "project.json")
+    project = str(REPO_ROOT / "examples" / "raycast_3" / "project.json")
     runner = GameRunner(project)
     runner.language = "en"
     for attr in ("show_message_dialog", "show_highscore_dialog",

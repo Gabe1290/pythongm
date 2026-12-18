@@ -11,7 +11,7 @@ climbing.py compares the floor height of the cell a mover is leaving to the
 one it is entering); this sample is the first to actually rely on that being
 true from every direction at once.
 
-    python tools/gen_raycast_9_pyramid.py            # (re)write samples/raycast_9
+    python tools/gen_raycast_9_pyramid.py            # (re)write examples/raycast_9
     python tools/gen_raycast_9_pyramid.py --check    # exit 1 if the files differ
 
 The level (cells, x right, y down; 17 x 17 cells of 32 px):
@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "samples" / "raycast_9"
+OUT = ROOT / "examples" / "raycast_9"
 CELL = 32
 SIZE = 17
 STAMP = "2026-11-30T00:00:00.000000"     # fixed, so regenerating changes nothing
@@ -153,7 +153,7 @@ def room():
 def sprites():
     meta = {}
     for name, src in COPIED_SPRITES.items():
-        m = json.loads((ROOT / "samples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
+        m = json.loads((ROOT / "examples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
         m.update(created=STAMP, modified=STAMP)
         meta[name] = m
     return meta
@@ -196,7 +196,7 @@ def write(out=OUT):
         path.write_text(text, encoding="utf-8")
     import shutil
     for name, src in COPIED_SPRITES.items():
-        shutil.copyfile(ROOT / "samples" / src / "sprites" / f"{name}.png",
+        shutil.copyfile(ROOT / "examples" / src / "sprites" / f"{name}.png",
                         out / "sprites" / f"{name}.png")
 
 

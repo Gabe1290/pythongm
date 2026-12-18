@@ -131,7 +131,7 @@ class TestLoaderWiring:
 # ---------------------------------------------------------------------------
 
 class TestRealGameRunnerIntegration:
-    PROJECT_JSON = str(REPO_ROOT / "samples" / "maze_1" / "project.json")
+    PROJECT_JSON = str(REPO_ROOT / "examples" / "maze_1" / "project.json")
 
     @classmethod
     def _runner_with_current_room(cls):

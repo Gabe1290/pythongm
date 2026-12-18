@@ -49,7 +49,7 @@ def _merged(sample: Path) -> dict:
 
 
 def _export(sample_name: str) -> Path:
-    sample = REPO_ROOT / "samples" / sample_name
+    sample = REPO_ROOT / "examples" / sample_name
     out = Path(tempfile.mkdtemp(prefix="kivy_kb_%s_" % sample_name))
     assert KivyExporter(_merged(sample), sample, out).export()
     return out / "game"

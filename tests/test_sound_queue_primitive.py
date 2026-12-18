@@ -3,7 +3,7 @@
 execute_code has a live `game` object only on the desktop pygame runtime, so
 `game.sounds[...].play()` (the obvious thing to reach for) only works there —
 both the Kivy export and the Web/Pyodide export bind `game = None` in that
-exec scope. samples/match3_2 needed sound from execute_code on all three
+exec scope. examples/match3_2 needed sound from execute_code on all three
 targets, which is what motivated `self._sound_queue.append('snd_x')` as a
 primitive every runtime drains and plays the same way.
 

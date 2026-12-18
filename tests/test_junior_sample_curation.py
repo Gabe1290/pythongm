@@ -35,4 +35,4 @@ def test_junior_sample_list_is_exactly_the_fully_editable_set():
 
 def test_every_junior_sample_folder_actually_exists():
     for folder in EDITIONS["junior"]["sample_folders"]:
-        assert (REPO_ROOT / "samples" / folder / "project.json").exists(), folder
+        assert (REPO_ROOT / "examples" / folder / "project.json").exists(), folder

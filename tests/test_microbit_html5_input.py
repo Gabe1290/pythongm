@@ -5,7 +5,7 @@ touch and keyboard paths; the extension has no duplicate top-level function
 names (a later one silently replaces an earlier -- this happened once, caught
 by the H3 pixel test). On the dev box (Playwright + Chromium) the hit tests,
 tilt and slider maths are fuzz-compared with the Python ones, and a real
-export of ``samples/microbit_1`` is driven with real mouse, touch and key
+export of ``examples/microbit_1`` is driven with real mouse, touch and key
 events.
 """
 import functools
@@ -90,7 +90,7 @@ def page(tmp_path_factory):
 
     work = tmp_path_factory.mktemp("mb_h4")
     proj = work / "proj"
-    shutil.copytree(ROOT / "samples" / "microbit_1", proj)
+    shutil.copytree(ROOT / "examples" / "microbit_1", proj)
     helper = proj / "objects" / "obj_help.json"
     data = json.loads(helper.read_text(encoding="utf-8"))
     # An authored click handler elsewhere in the room: it must see clicks that

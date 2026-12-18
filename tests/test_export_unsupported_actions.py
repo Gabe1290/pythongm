@@ -37,7 +37,7 @@ def test_supported_action_is_not_recorded():
 
 def _merged(sample_name):
     from utils.project_file_merge import merge_object_file
-    sample = REPO_ROOT / "samples" / sample_name
+    sample = REPO_ROOT / "examples" / sample_name
     data = json.loads((sample / "project.json").read_text(encoding="utf-8"))
     for name, obj in data.get("assets", {}).get("objects", {}).items():
         sp = sample / "objects" / f"{name}.json"

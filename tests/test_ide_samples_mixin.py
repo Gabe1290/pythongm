@@ -1,5 +1,5 @@
 """Regression: SamplesMixin._samples_dir must resolve to the repo-root
-samples/ folder, not core/samples.
+examples/ folder, not core/samples.
 
 When the method moved from core/ide_window.py (1 dir deep) to
 core/ide/_samples.py (2 dirs deep) in the File-2 refactor, its
@@ -23,7 +23,7 @@ class _Host(SamplesMixin):
 def test_samples_dir_points_at_repo_root_samples():
     d = _Host()._samples_dir()
     repo_root = Path(__file__).resolve().parent.parent
-    assert d == (repo_root / "samples").resolve()
+    assert d == (repo_root / "examples").resolve()
     assert d.is_dir()
     # a bundled sample every checkout has
     assert (d / "maze_1").is_dir()

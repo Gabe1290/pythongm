@@ -17,12 +17,12 @@ from utils.config import Config  # noqa: E402
 
 
 SAMPLES = [
-    ("samples/maze_1", "Maze — Level 1"),
-    ("samples/plateforme_1", "Platform — Level 1"),
-    ("samples/match3_1", "Match-3 — Level 1"),
-    ("samples/treasure", "Treasure"),
-    ("samples/raycast_1", "Raycast — Level 1"),
-    ("samples/raycast_4", "Raycast — Level 4"),
+    ("examples/maze_1", "Maze — Level 1"),
+    ("examples/plateforme_1", "Platform — Level 1"),
+    ("examples/match3_1", "Match-3 — Level 1"),
+    ("examples/treasure", "Treasure"),
+    ("examples/raycast_1", "Raycast — Level 1"),
+    ("examples/raycast_4", "Raycast — Level 4"),
 ]
 
 
@@ -48,7 +48,7 @@ def test_explicit_beginner_hides_the_raycast_samples(monkeypatch):
     _pin_edition(monkeypatch, "beginner")
     out = filter_samples_for_edition(SAMPLES)
     paths = [p for p, _ in out]
-    assert "samples/maze_1" in paths and "samples/treasure" in paths
+    assert "examples/maze_1" in paths and "examples/treasure" in paths
     assert not any("raycast" in p for p in paths), "beginner must hide raycast_*"
 
 
@@ -82,7 +82,7 @@ def test_beginner_whitelist_matches_the_shipped_non_raycast_samples():
     beginner student couldn't follow its lesson at all), so no shipped
     beginner sample is accidentally omitted and no stale folder
     lingers."""
-    shipped = sorted(p.name for p in (REPO_ROOT / "samples").iterdir()
+    shipped = sorted(p.name for p in (REPO_ROOT / "examples").iterdir()
                      if (p / "project.json").exists())
     _advanced_prefixes = ("raycast", "block_world", "multiplayer_lan", "reseau", "thymio")
     _advanced_exact = {"mon_bloc_1"}
@@ -103,7 +103,7 @@ def test_welcome_tab_uses_the_filter(monkeypatch):
 def test_beginner_shows_the_sample_tutorial_10_points_to():
     """Tutorial 10 tells students to compare with the bundled fichier_1 sample."""
     assert "fichier_1" in EDITIONS["beginner"]["sample_folders"]
-    assert (REPO_ROOT / "samples" / "fichier_1" / "project.json").exists()
+    assert (REPO_ROOT / "examples" / "fichier_1" / "project.json").exists()
     for lang in ("", "fr/", "pl/"):
         page = (REPO_ROOT / "Tutorials" / f"{lang}10_file_exchange_multiplayer" / "01_introduction.html").read_text(encoding="utf-8")
         assert "File Exchange Multiplayer" in " ".join(page.split()) and "fichier_1" in page

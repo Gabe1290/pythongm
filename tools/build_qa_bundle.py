@@ -32,7 +32,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-SAMPLES_DIR = REPO_ROOT / "samples"
+SAMPLES_DIR = REPO_ROOT / "examples"
 
 # A `.exe` takes minutes each, so the default is two: one that is simply
 # playable, and one whose feel is the point (a platformer is where a sticky

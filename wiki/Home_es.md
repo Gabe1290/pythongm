@@ -222,7 +222,7 @@ La documentación de PyGameMaker está repartida en tres lugares, cada uno adecu
 |---|---|
 | Profundizar en un concepto o función (editores, eventos, acciones, exportación) | **Este wiki** |
 | Seguir una lección guiada, clic a clic, dentro de la aplicación | El panel **Tutoriales** del IDE (`Ayuda > Tutoriales`) — un plan de 9 lecciones desde el primer proyecto hasta un juego completo con victoria/derrota |
-| Entender un proyecto de ejemplo concreto (`samples/`) incluido con PyGameMaker | La **guía** propia de ese ejemplo — haz clic en **📖 Guías de ejemplos** en la pestaña de Bienvenida; cada ejemplo incluye un `README.md` (traducido por idioma) escrito específicamente para él |
+| Entender un proyecto de ejemplo concreto (`examples/`) incluido con PyGameMaker | La **guía** propia de ese ejemplo — haz clic en **📖 Guías de ejemplos** en la pestaña de Bienvenida; cada ejemplo incluye un `README.md` (traducido por idioma) escrito específicamente para él |
 
 ---
 

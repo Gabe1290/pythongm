@@ -36,7 +36,7 @@ def kivy_particle_class(tmp_path_factory):
     from export.Kivy.kivy_exporter import KivyExporter
     from test_kivy_parity_batch import _load_project
     out = tmp_path_factory.mktemp("particles") / "export"
-    assert KivyExporter(_load_project("maze_1"), ROOT / "samples" / "maze_1", out).export()
+    assert KivyExporter(_load_project("maze_1"), ROOT / "examples" / "maze_1", out).export()
     src = (out / "game" / "objects" / "base_object.py").read_text(encoding="utf-8")
     cls = next(n for n in ast.parse(src).body if isinstance(n, ast.ClassDef) and n.name == "GameObject")
     lines = ["class _C:"]

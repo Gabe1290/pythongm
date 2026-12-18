@@ -222,7 +222,7 @@ Dokumentacija PyGameMaker je razdeljena na tri mesta, vsako primerno za drugačn
 |---|---|
 | Poglobljeno spoznati koncept ali funkcijo (urejevalniki, dogodki, akcije, izvoz) | **Ta wiki** |
 | Slediti vodeni lekciji, klik za klikom, znotraj aplikacije | Panel **Vodniki** v IDE (`Pomoč > Vodniki`) — 9-lekcijski učni načrt od prvega projekta do popolne igre z zmago/porazom |
-| Razumeti določen primer projekta (`samples/`), ki je priložen PyGameMaker | Lasten **vodnik** tega primera — kliknite **📖 Vodniki po vzorcih** v zavihku Dobrodošli; vsak primer vsebuje `README.md` (preveden po jezikih), napisan posebej zanj |
+| Razumeti določen primer projekta (`examples/`), ki je priložen PyGameMaker | Lasten **vodnik** tega primera — kliknite **📖 Vodniki po vzorcih** v zavihku Dobrodošli; vsak primer vsebuje `README.md` (preveden po jezikih), napisan posebej zanj |
 
 ---
 

@@ -215,7 +215,7 @@ def test_beginner_edition_samples_only_use_visible_or_explicitly_excluded_genera
 
     unaccounted = {}
     for sample in BEGINNER_EDITION_SAMPLES:
-        project_file = REPO_ROOT / "samples" / sample / "project.json"
+        project_file = REPO_ROOT / "examples" / sample / "project.json"
         assert project_file.exists(), f"missing sample: {sample}"
         project_data = json.loads(project_file.read_text(encoding="utf-8"))
         used = collect_project_action_names(project_data)
@@ -254,7 +254,7 @@ def test_beginner_edition_samples_are_fully_buildable_from_the_picker():
 
     unaccounted = {}
     for sample in BEGINNER_EDITION_SAMPLES:
-        project_file = REPO_ROOT / "samples" / sample / "project.json"
+        project_file = REPO_ROOT / "examples" / sample / "project.json"
         assert project_file.exists(), f"missing sample: {sample}"
         project_data = json.loads(project_file.read_text(encoding="utf-8"))
         used = collect_project_action_names(project_data)

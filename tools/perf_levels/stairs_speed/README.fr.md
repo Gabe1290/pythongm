@@ -24,6 +24,6 @@ La ligne jaune en haut à gauche indique :
 Mesuré sur la machine de développement (Linux, sans écran) : environ 17 ms avec l'escalier,
 environ 11 ms sans, soit ≈ 1,6 ×. Sur les machines de la CI GitHub, le test mesure environ 2 ×.
 
-Le niveau est généré à partir de `samples/raycast_5` par `tools/gen_stairs_perf_level.py` ;
+Le niveau est généré à partir de `examples/raycast_5` par `tools/gen_stairs_perf_level.py` ;
 relancez ce script après une modification de l'exemple plutôt que de modifier ces fichiers
 à la main.

@@ -153,7 +153,7 @@ In a room-controller object:
   variables (remembering the `!= 0` empty check above), and check for a
   win.
 
-See the bundled sample **`samples/fichier_1`** ("File Exchange —
+See the bundled sample **`examples/fichier_1`** ("File Exchange —
 Tic-Tac-Toe") for this worked out in full, including the win check.
 
 ---

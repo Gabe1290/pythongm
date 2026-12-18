@@ -46,7 +46,7 @@ MULTI_DEPTH_SAMPLES = {
 
 def _object_depths(sample):
     out = {}
-    for path in sorted((REPO_ROOT / "samples" / sample / "objects").glob("*.json")):
+    for path in sorted((REPO_ROOT / "examples" / sample / "objects").glob("*.json")):
         out[path.stem] = json.loads(path.read_text(encoding="utf-8")).get("depth", 0)
     return out
 
@@ -109,7 +109,7 @@ def exported_plateforme_3():
     from export.Kivy.kivy_exporter import KivyExporter
     from utils.project_file_merge import merge_object_file
 
-    sample = REPO_ROOT / "samples" / "plateforme_3"
+    sample = REPO_ROOT / "examples" / "plateforme_3"
     data = json.loads((sample / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         side = sample / "objects" / f"{name}.json"

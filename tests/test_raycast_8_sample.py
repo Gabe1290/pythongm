@@ -1,4 +1,4 @@
-"""samples/raycast_8 ("The Lift" / « L'ascenseur »), docs/RAYCAST_ELEVATORS_PLAN.md E4-E6.
+"""examples/raycast_8 ("The Lift" / « L'ascenseur »), docs/RAYCAST_ELEVATORS_PLAN.md E4-E6.
 
 The committed files must match tools/gen_raycast_8_lift.py; the shaft and its cabin must be identical
 in every storey's room (what makes the ride invisible); with the doors open there is no ledge or pit;
@@ -27,7 +27,7 @@ import pygame  # noqa: E402
 
 import gen_raycast_8_lift as gen  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "raycast_8"
+SAMPLE = ROOT / "examples" / "raycast_8"
 CELL = gen.CELL
 
 

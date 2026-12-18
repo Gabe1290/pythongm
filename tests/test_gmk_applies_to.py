@@ -43,7 +43,7 @@ pytestmark = skip_without_pygame
 from importers.gmk_parser import GmkParser  # noqa: E402
 from importers.gmk_importer import import_gmk_detailed  # noqa: E402
 
-TREASURE = REPO_ROOT / "samples" / "treasure.gmk"
+TREASURE = REPO_ROOT / "examples" / "treasure.gmk"
 
 
 def _explorer_pil_actions_raw():
@@ -154,7 +154,7 @@ def test_maze4_imports_with_no_applies_to_warnings(caplog):
     'Applies to' site in BOTH recovered samples is supported end-to-end."""
     with caplog.at_level(logging.WARNING, logger="importers.gmk_converter"):
         out = Path(tempfile.mkdtemp(prefix="gmk_applies_m4_")) / "import"
-        import_gmk_detailed(str(REPO_ROOT / "samples" / "maze_4.gmk"), str(out))
+        import_gmk_detailed(str(REPO_ROOT / "examples" / "maze_4.gmk"), str(out))
     assert not [r.getMessage() for r in caplog.records
                 if "Applies to" in r.getMessage()]
 
@@ -165,7 +165,7 @@ def test_unsupported_targets_warn_not_silent(caplog):
     warning instead of a silent behavior change."""
     from importers.gmk_parser import GmkParser, GmkAction
     from importers.gmk_converter import GmkConverter
-    parsed = GmkParser().parse(str(REPO_ROOT / "samples" / "maze_1.gmk"))
+    parsed = GmkParser().parse(str(REPO_ROOT / "examples" / "maze_1.gmk"))
     conv = GmkConverter(parsed, Path(tempfile.mkdtemp(prefix="gmk_warn_conv_")))
     act = GmkAction()
     act.library_id, act.action_id = 1, 211

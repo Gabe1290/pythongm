@@ -111,7 +111,7 @@ def translated_project(tmp_path):
     """A minimal but real project directory with one translated message."""
     import shutil
     dest = tmp_path / "maze_1"
-    shutil.copytree(REPO_ROOT / "samples" / "maze_1", dest)
+    shutil.copytree(REPO_ROOT / "examples" / "maze_1", dest)
 
     action = {"action": "show_message",
               "parameters": {"message": "ENGLISH_SENTINEL",

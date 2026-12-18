@@ -23,5 +23,5 @@ The yellow line at the top left shows:
 Measured on the dev box (Linux, headless): about 17 ms with the staircase, about 11 ms
 without, so ≈ 1.6 ×. On GitHub's CI machines the test measures about 2 ×.
 
-The level is generated from `samples/raycast_5` by `tools/gen_stairs_perf_level.py`; re-run
+The level is generated from `examples/raycast_5` by `tools/gen_stairs_perf_level.py`; re-run
 that script after changing the sample, rather than editing these files by hand.

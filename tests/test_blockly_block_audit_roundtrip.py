@@ -548,7 +548,7 @@ CASES = {
         {"action": "start_moving_direction", "parameters": {"directions": "['left', 'right']", "speed": "2"}}]}},
     "patrol_diagonal_angle": {"create": {"actions": [
         {"action": "start_moving_direction", "parameters": {"directions": 315, "speed": "3"}}]}},
-    # direction_expr: a free-expression angle (e.g. samples/the Pong ball's
+    # direction_expr: a free-expression angle (e.g. examples/the Pong ball's
     # 45) that the checkbox grid alone cannot represent -- previously had no
     # field at all and silently vanished from the visible block.
     "patrol_direction_expr": {"create": {"actions": [
@@ -643,21 +643,21 @@ DYNAMIC_BLOCK_DEFS = [
          {"name": "max_distance", "display_name": "Max Distance", "param_type": "number", "default_value": 1000},
          {"name": "object", "display_name": "Object", "param_type": "object", "default_value": "all"},
      ]},
-    # samples/maze_1's goal (the folded-goal case): a generated block in the IDE.
+    # examples/maze_1's goal (the folded-goal case): a generated block in the IDE.
     {"name": "restart_game", "display_name": "Restart Game",
      "description": "", "category": "Game", "icon": "", "parameters": []},
 ]
 
 
 def _maze_1_goal_keys_folded():
-    """samples/maze_1's goal N/P keys, folded the way BlocklyWidget folds
+    """examples/maze_1's goal N/P keys, folded the way BlocklyWidget folds
     flat GameMaker lists before loading them (flat_conditionals.py). The
     collision event runs the same list; it is left out because this fixture's
     object dropdown is empty."""
     import json
     from editors.object_editor.flat_conditionals import fold_events
     from pathlib import Path
-    goal = json.loads((Path(__file__).resolve().parent.parent / "samples" / "maze_1"
+    goal = json.loads((Path(__file__).resolve().parent.parent / "examples" / "maze_1"
                        / "objects" / "obj_goal.json").read_text(encoding="utf-8"))
     return fold_events({"keyboard_press": goal["events"]["keyboard_press"]})
 

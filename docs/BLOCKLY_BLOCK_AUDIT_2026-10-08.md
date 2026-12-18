@@ -24,13 +24,13 @@ and the project asset lists pushed exactly as `BlocklyWidget` does.
 2. **Every saved action name** checked against the runtime's `action_handlers`
    (after `load_all_plugins`, through `LEGACY_RELATIVE_ADD` / `ACTION_ALIASES`),
    and every handler body scanned for stubs.
-3. **Every sample object (98 in `samples/*/objects/`)**: real events loaded into
+3. **Every sample object (98 in `examples/*/objects/`)**: real events loaded into
    Blockly and saved straight back, diffed. Re-run with
    `QT_QPA_PLATFORM=offscreen python3 tools/audit_blockly_roundtrip.py`
    (2026-10-08 baseline: **644 differences**; target 0). *The "644 → 633 → 615"
    chain recorded in U0/B1/B2's own notes below went stale sometime after B2 —
    re-measured directly against pre-refactor HEAD before starting B3 and the
-   real number by then was **598**, not 615 (more samples/objects had landed
+   real number by then was **598**, not 615 (more examples/objects had landed
    in between on another machine; this doc's own baseline wasn't re-verified
    each time). Post-B3: **596** (see B3's own notes for why the headline count
    barely moved despite fixing 37 event-drops — it's not a regression).

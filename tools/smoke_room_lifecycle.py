@@ -35,7 +35,7 @@ SAMPLES = ["maze_1", "maze_3", "plateforme_2", "plateforme_3"]
 def _prep(name):
     pygame.init()
     pygame.display.set_mode((64, 64))
-    runner = GameRunner(str(ROOT / "samples" / name / "project.json"))
+    runner = GameRunner(str(ROOT / "examples" / name / "project.json"))
     runner.language = "en"
     runner.show_message_dialog = lambda *a, **k: None
     runner.process_pending_messages = lambda *a, **k: None

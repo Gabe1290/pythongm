@@ -102,7 +102,7 @@ two design-session artifacts, `compat_demo.py` (a loader prototype) and
 `project_2_0.json` (a real `plateforme_3` project upgraded to 2.0 format).
 **Re-verified in-repo, not just trusted:** re-ran the prototype's three
 compatibility properties against the actual bundled
-`samples/plateforme_3/project.json` (not the phone session's own copy) and
+`examples/plateforme_3/project.json` (not the phone session's own copy) and
 all three held — a 2.0-aware loader reads the 1.0 file cleanly, a 1.0-era
 loader refuses a 2.0 file without crashing or saving over it, and a
 2.0-aware loader with no extensions installed round-trips a 2.0 file
@@ -324,7 +324,7 @@ Scope & implications:
 - Once the Pingus art is gone, the **GPLv3+ copyleft concern** for exported
   platform games disappears.
 - `docs/ASSET_LICENSES.md` will need a **rewrite** once new art lands; its current
-  Pingus entry + `samples/plateforme_*/CREDITS.txt` + `licenses/GPL-3.0.txt` stay
+  Pingus entry + `examples/plateforme_*/CREDITS.txt` + `licenses/GPL-3.0.txt` stay
   accurate only until the swap, then come out.
 - **Not a candidate:** the gmshaders.com yellow teddy bear (© Xor, no license
   stated → all-rights-reserved; also not currently in the repo).
@@ -333,12 +333,12 @@ Scope & implications:
 
 Documented the copyright status of bundled image assets (commit `b4c188b`):
 
-- **Platform samples** (`samples/plateforme_1..5/`, 76 PNGs) — the art comes
+- **Platform samples** (`examples/plateforme_1..5/`, 76 PNGs) — the art comes
   from **Pingus** (https://pingus.seul.org/, https://github.com/Pingus/), which
   licenses code *and* artwork under **GPL-3.0-or-later** (verified against
   upstream `LICENSE.txt`/`AUTHORS`). These files are **GPLv3+, not MIT.** Added
   `docs/ASSET_LICENSES.md` (registry), a `CREDITS.txt` in each plateforme folder,
-  `licenses/GPL-3.0.txt`, and fixed `samples/README.md`.
+  `licenses/GPL-3.0.txt`, and fixed `examples/README.md`.
 - **Copyleft caveat noted in the doc:** a game *exported* from a platform sample
   contains GPL art and inherits GPL obligations. If that's unwanted for
   classroom redistribution, the fix is swapping in permissive/original art — an
@@ -346,7 +346,7 @@ Documented the copyright status of bundled image assets (commit `b4c188b`):
 
 **Open follow-ups (pick up from `docs/ASSET_LICENSES.md`):**
 
-- **Maze samples** (`samples/maze_1..3/`) — art provenance still undocumented.
+- **Maze samples** (`examples/maze_1..3/`) — art provenance still undocumented.
   These were also `.gmk` imports; origin/license TBD. ← do this next.
 - `resources/flags/*.png` (8) and `Tutorials/**/*.png` — provenance unrecorded
   (stubbed in the registry).
@@ -373,7 +373,7 @@ only in this machine's local agent memory — recording it here so it survives.
   removed once every machine is migrated and any unique work is captured.
 - **Working game projects:** `~/Dropbox/PyGameMaker Projects/` (e.g.
   `plateforme_3`) stay in Dropbox; only the *repo* moved. Distinct from the
-  in-repo `samples/` copies.
+  in-repo `examples/` copies.
 - **Work that may live ONLY on one machine (not pushed):** a
   `WIP: multiplayer over network` stash and a `tutorial-dock-and-test-pdfs`
   branch (`93ca148`) were noted as local-only on the primary machine. Other

@@ -21,11 +21,11 @@ logger = get_logger(__name__)
 class SamplesMixin:
 
     def _samples_dir(self) -> Path:
-        """Return the repo-bundled samples/ directory (resolved)."""
-        return (Path(__file__).resolve().parents[2] / 'samples').resolve()
+        """Return the repo-bundled examples/ directory (resolved)."""
+        return (Path(__file__).resolve().parents[2] / 'examples').resolve()
 
     def _is_samples_path(self, path: Path) -> bool:
-        """True if ``path`` is the bundled samples/ folder or a child of it."""
+        """True if ``path`` is the bundled examples/ folder or a child of it."""
         try:
             return path.resolve().is_relative_to(self._samples_dir())
         except (ValueError, OSError):
@@ -80,7 +80,7 @@ class SamplesMixin:
         """One-time cleanup of pre-rc.12 in-place sample opens.
 
         Before commit f8a0eb7, clicking a sample ran the GMK importer in
-        place under samples/, so the path got persisted into the user's
+        place under examples/, so the path got persisted into the user's
         recent_projects list. Those entries are dead: clicking them now
         promotes to a working copy (via load_project), so the original
         Recent Projects row would silently point to a different folder
@@ -93,7 +93,7 @@ class SamplesMixin:
         if len(cleaned) != len(recent):
             removed = [p for p in recent if p not in cleaned]
             logger.info(
-                f"Removed {len(removed)} stale samples/ path(s) from "
+                f"Removed {len(removed)} stale examples/ path(s) from "
                 f"recent_projects: {removed}"
             )
             Config.set("recent_projects", cleaned)

@@ -17,7 +17,7 @@ import pygame
 
 from runtime.game_runner import GameRunner
 
-SAMPLES = Path(__file__).resolve().parent.parent / "samples"
+SAMPLES = Path(__file__).resolve().parent.parent / "examples"
 
 
 def _rooms_after_keys(sample, script, frames):

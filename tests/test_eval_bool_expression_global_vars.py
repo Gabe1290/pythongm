@@ -6,7 +6,7 @@ namespace contains. The exception was caught, logged, and the condition
 just returned False -- no crash, no visible error, the author's branch
 simply never took.
 
-Found while authoring samples/reseau_2 (LAN multiplayer v2, Phase 8.2):
+Found while authoring examples/reseau_2 (LAN multiplayer v2, Phase 8.2):
 docs/MULTIPLAYER_LAN_V2_PLAN.md's own "Core changes" section explicitly
 claims "a condition global.player_id == 1 just works" with zero core
 change -- true for _parse_value/_evaluate_expression (action PARAMETER

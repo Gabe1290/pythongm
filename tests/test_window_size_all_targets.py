@@ -62,7 +62,7 @@ class TestRule:
 def _maze_with_large_first_room(tmp_path):
     """maze_1 with a 1024x768 room placed FIRST, so it is the start room."""
     proj = tmp_path / "maze_big"
-    shutil.copytree(REPO_ROOT / "samples" / "maze_1", proj)
+    shutil.copytree(REPO_ROOT / "examples" / "maze_1", proj)
     data = json.loads((proj / "project.json").read_text(encoding="utf-8"))
     big = {"name": "room_big", "width": 1024, "height": 768,
            "background_color": "#000000", "instances": []}
@@ -102,7 +102,7 @@ class TestHTML5:
 
     def test_a_views_room_page_uses_the_declared_window(self, tmp_path):
         from export.HTML5.html5_exporter import HTML5Exporter
-        data = json.loads((REPO_ROOT / "samples" / "views_1" / "project.json")
+        data = json.loads((REPO_ROOT / "examples" / "views_1" / "project.json")
                           .read_text(encoding="utf-8"))
         assert HTML5Exporter._first_room_window_size(data) == (800, 600)
 

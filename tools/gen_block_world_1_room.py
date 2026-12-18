@@ -42,7 +42,7 @@ TERRACE_CX, TERRACE_CY = STAIR_X0 + STEP_COUNT, STAIR_Y
 START_X, START_Y = 2, 2
 START_FACING = 0.0   # GM convention: 0 = +x (east), toward the stairs
 
-SAMPLE = Path(__file__).resolve().parent.parent / "samples" / "block_world_1"
+SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "block_world_1"
 OUT = SAMPLE / "blocks" / "room0.json"
 
 

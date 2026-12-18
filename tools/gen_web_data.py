@@ -317,9 +317,9 @@ def build_samples(web_actions):
             wanted.setdefault(folder, []).append(key)
     samples = []
     for folder, label in _sample_labels():
-        if folder not in wanted or not (ROOT / "samples" / folder / "project.json").exists():
+        if folder not in wanted or not (ROOT / "examples" / folder / "project.json").exists():
             continue
-        reasons, needs_python, counts = analyse_sample(ROOT / "samples" / folder, web_actions)
+        reasons, needs_python, counts = analyse_sample(ROOT / "examples" / folder, web_actions)
         samples.append({
             "id": folder,
             "title": label,
@@ -505,7 +505,7 @@ def render(data):
 
 def build_sample_zip(sample_id, dest):
     """A deterministic zip of one sample (fixed timestamps, sorted names)."""
-    src = ROOT / "samples" / sample_id
+    src = ROOT / "examples" / sample_id
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for f in sorted(p for p in src.rglob("*") if p.is_file()):
             rel = f.relative_to(src).as_posix()

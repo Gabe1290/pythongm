@@ -1,7 +1,7 @@
 # maze_3 course — plan
 
 Written 2026-12-05 from the owner's draft notes ("Maze 3 – level by level"):
-a complete course built on `samples/maze_3`, one lesson per level, each
+a complete course built on `examples/maze_3`, one lesson per level, each
 lesson explaining in detail the programming behind every feature that level
 introduces. This file is the plan **and the resume state**: work the units
 at the bottom in order, one commit + push per unit, and tick the box with
@@ -17,7 +17,7 @@ the commit hash.
 
 ## What maze_3 contains, level by level (verified against the project)
 
-Read from `samples/maze_3/objects/*.json` and `rooms/*.json` on 2026-12-05
+Read from `examples/maze_3/objects/*.json` and `rooms/*.json` on 2026-12-05
 (not from memory). Room speed 30 everywhere; levels are 480×512 (480×480
 maze + a 32-px status strip); the start room is 480×480.
 

@@ -76,7 +76,7 @@ class _Snd:
 def helpers(tmp_path):
     pytest.importorskip("PySide6")
     from export.Kivy.kivy_exporter import KivyExporter
-    sample = ROOT / "samples" / "plateforme_1"
+    sample = ROOT / "examples" / "plateforme_1"
     data = json.loads((sample / "project.json").read_text(encoding="utf-8"))
     out = tmp_path / "export"
     assert KivyExporter(data, sample, out).export()

@@ -640,7 +640,7 @@ class MovementMixin:
         # its repr() rather than as an actual list — without this
         # fallback parsing, monster_ud's `directions: "['down', 'up']"`
         # fell through to direction_map.get("[...]") -> 0 and the
-        # monster sat motionless. See samples/maze_3/objects/monster_ud.
+        # monster sat motionless. See examples/maze_3/objects/monster_ud.
         if isinstance(directions, str):
             stripped = directions.strip()
             if stripped.startswith('[') and stripped.endswith(']'):

@@ -53,7 +53,7 @@ def _html5_page(language):
     from export.HTML5.html5_exporter import HTML5Exporter
     out = Path(tempfile.mkdtemp(prefix="html5_notice_")) / "o"
     out.mkdir(parents=True)
-    assert HTML5Exporter().export(ROOT / "samples" / "maze_3", out, {"language": language})
+    assert HTML5Exporter().export(ROOT / "examples" / "maze_3", out, {"language": language})
     return sync_api, next(out.glob("*.html"))
 
 
@@ -99,7 +99,7 @@ def kivy_game():
     from export.Kivy.kivy_exporter import KivyExporter
     from test_kivy_parity_batch import _load_project
     out = Path(tempfile.mkdtemp(prefix="kivy_notice_")) / "export"
-    assert KivyExporter(_load_project("maze_3"), ROOT / "samples" / "maze_3", out, language="fr").export()
+    assert KivyExporter(_load_project("maze_3"), ROOT / "examples" / "maze_3", out, language="fr").export()
     return out / "game"
 
 

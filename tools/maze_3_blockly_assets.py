@@ -35,7 +35,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = ROOT / "samples" / "maze_3"
+SAMPLE = ROOT / "examples" / "maze_3"
 COURSE = ROOT / "docs" / "handouts" / "courses" / "maze_3_blockly"
 FIRST_COURSE = ROOT / "docs" / "handouts" / "courses" / "maze_3"
 LABELS = COURSE / "block_labels.json"

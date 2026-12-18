@@ -56,7 +56,7 @@ def test_w_really_walks_and_up_really_does_not():
     and tells the next reader to revisit the harness instead of silently
     measuring the wrong thing."""
     for sample in SAMPLES:
-        path = REPO_ROOT / "samples" / sample / "objects" / "obj_person.json"
+        path = REPO_ROOT / "examples" / sample / "objects" / "obj_person.json"
         held = json.loads(path.read_text(encoding="utf-8"))["events"]["keyboard"]
 
         w_actions = [a["action"] for a in held["w"]["actions"]]
@@ -86,7 +86,7 @@ def test_it_discards_warmup_frames_and_measures_against_the_room_speed():
     assert consts.get("TARGET_FPS") == 30
     for sample in SAMPLES:
         settings = json.loads(
-            (REPO_ROOT / "samples" / sample / "project.json")
+            (REPO_ROOT / "examples" / sample / "project.json")
             .read_text(encoding="utf-8"))["settings"]
         assert settings["room_speed"] == 30, (
             "%s runs at %s, so 30 is the wrong target"

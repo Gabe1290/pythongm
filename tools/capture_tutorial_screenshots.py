@@ -74,7 +74,7 @@ def _make_ide(app):
 
 def _new_scratch_project(ide, name):
     """A brand-new project in a throwaway temp directory -- never the
-    bundled samples/ path directly (it triggers the real
+    bundled examples/ path directly (it triggers the real
     promotion-copy-into-Documents flow, the plan doc's other Phase-1
     landmine)."""
     scratch = Path(tempfile.mkdtemp(prefix="pygm_wiki_shots_"))
@@ -726,7 +726,7 @@ def capture_sokoban():
 # ---------------------------------------------------------------------------
 # Maze (wiki/Tutorial-Maze.md) -- Phase 2, tutorial 3 of the remaining five.
 # NOTE: its object/sprite names (obj_player/obj_coin/obj_exit ...) do NOT
-# match the bundled samples/maze_1 (obj_person/obj_goal/obj_wall), so this
+# match the bundled examples/maze_1 (obj_person/obj_goal/obj_wall), so this
 # needs its own scratch project like every other one.
 # ---------------------------------------------------------------------------
 

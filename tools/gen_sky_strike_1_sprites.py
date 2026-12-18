@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw samples/sky_strike_1's sprites and scrolling ground texture.
+"""Draw examples/sky_strike_1's sprites and scrolling ground texture.
 
 Committed rather than hand-drawn so the art is reviewable as intent and can
 be regenerated, matching tools/gen_raycast_4_gate.py's precedent: flat
@@ -16,7 +16,7 @@ try:
 except ImportError:
     sys.exit("Pillow is required: pip install --user pillow")
 
-ROOT = Path(__file__).resolve().parent.parent / "samples" / "sky_strike_1"
+ROOT = Path(__file__).resolve().parent.parent / "examples" / "sky_strike_1"
 SPRITES = ROOT / "sprites"
 BACKGROUNDS = ROOT / "backgrounds"
 

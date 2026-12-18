@@ -14,7 +14,7 @@ last 30 frames (pygame Clock.get_rawtime: update + render, without the wait that
 caps the game at 60 fps) and the frame rate. The work time is what the test
 compares; it stays meaningful while the frame rate is pinned at 60.
 
-Art and objects are copied from samples/raycast_5, so re-run this after changing
+Art and objects are copied from examples/raycast_5, so re-run this after changing
 that sample:  python3 tools/gen_stairs_perf_level.py
 """
 
@@ -23,7 +23,7 @@ import shutil
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SRC = REPO / "samples" / "raycast_5"
+SRC = REPO / "examples" / "raycast_5"
 OUT = REPO / "tools" / "perf_levels" / "stairs_speed"
 
 CELL = 32

@@ -75,7 +75,7 @@ def _net_status(stdout):
 
 
 def run_pair(name, max_frames=MAX_FRAMES, port=TEST_PORT):
-    project_json = str(ROOT / "samples" / name / "project.json")
+    project_json = str(ROOT / "examples" / name / "project.json")
     run_game = str(ROOT / "runtime" / "run_game.py")
 
     # The host gets a bigger budget than the client (and starts first, see

@@ -542,16 +542,16 @@ class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin
     # Bundled-samples protection helpers
     # ------------------------------------------------------------------
     #
-    # The Welcome tab ships a samples/ folder of native pygm2 projects
+    # The Welcome tab ships a examples/ folder of native pygm2 projects
     # (maze_1..4, treasure). Those folders are tracked in git and must
     # NEVER be modified by the IDE — otherwise editing inside a sample
     # leaks back into the repo, and Dropbox / file-system permissions
     # produce confusing PermissionError noise when the IDE tries to
     # auto-save.
     #
-    # We enforce "samples/ is read-only" structurally rather than via a
+    # We enforce "examples/ is read-only" structurally rather than via a
     # filesystem chmod (which Dropbox + Windows happily ignore): any
-    # path under samples/ that reaches load_project gets transparently
+    # path under examples/ that reaches load_project gets transparently
     # copied to the user's working area first, and the copy is what the
     # IDE opens.
     # ------------------------------------------------------------------

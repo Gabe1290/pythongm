@@ -424,7 +424,7 @@ class TestAllDisabledBgLayersDoNotShadowSetBackground:
     whenever `bg_layers` is non-empty -- so a room carrying the disabled
     8-slot shape silently swallowed set_background's rendering entirely,
     even with a real background_surface and a nonzero vspeed ticking every
-    frame. Found via samples/sky_strike_1's scrolling ground never actually
+    frame. Found via examples/sky_strike_1's scrolling ground never actually
     scrolling despite bg_scroll_y being correctly wired everywhere else.
     Every prior test in this file that exercises _render_legacy_background
     happened to construct its GameRoom without a 'backgrounds' key at all,
@@ -503,7 +503,7 @@ class TestMaze3PersistenceRegression:
     def test_collected_diamond_stays_gone_after_backtrack(self):
         from runtime.game_runner import GameRunner
 
-        project_json = str(REPO_ROOT / "samples" / "maze_3" / "project.json")
+        project_json = str(REPO_ROOT / "examples" / "maze_3" / "project.json")
         runner = GameRunner(project_json)
         runner.language = "en"
         runner.show_message_dialog = lambda *a, **k: None
@@ -523,7 +523,7 @@ class TestMaze3PersistenceRegression:
                     player = next(i for i in runner.current_room.instances
                                   if i.object_name == "obj_person")
                     # Teleport exactly onto a real authored diamond position
-                    # (samples/maze_3/rooms/room1.json) so the real collision
+                    # (examples/maze_3/rooms/room1.json) so the real collision
                     # pipeline destroys it deterministically, without needing
                     # to simulate multi-frame maze navigation.
                     player.x, player.y = 160.0, 96.0

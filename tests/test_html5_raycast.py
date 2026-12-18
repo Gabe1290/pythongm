@@ -217,7 +217,7 @@ def test_texture_data_helper_caches_and_guards_taint():
 def test_raycast_1_export_includes_floor_texture():
     """The floor sprite referenced by enable_raycast_view ships in the export."""
     from export.HTML5.html5_exporter import HTML5Exporter
-    src = REPO_ROOT / "samples" / "raycast_1"
+    src = REPO_ROOT / "examples" / "raycast_1"
     out = Path(tempfile.mkdtemp(prefix="raycast_html5_floor_")) / "out"
     out.mkdir(parents=True)
     assert HTML5Exporter().export(src, out)
@@ -233,7 +233,7 @@ def test_raycast_1_exports_with_camera_and_textures():
     """The real sample exports to a valid HTML whose embedded data carries the
     enable_raycast_view action and its texture sprites."""
     from export.HTML5.html5_exporter import HTML5Exporter
-    src = REPO_ROOT / "samples" / "raycast_1"
+    src = REPO_ROOT / "examples" / "raycast_1"
     out = Path(tempfile.mkdtemp(prefix="raycast_html5_")) / "out"
     out.mkdir(parents=True)
     assert HTML5Exporter().export(src, out)

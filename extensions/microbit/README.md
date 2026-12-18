@@ -10,7 +10,7 @@ state, draws itself, takes input and fires its own events.
 
 The plan it was built from, unit by unit, is `docs/MICROBIT_EXTENSION_PLAN.md`.
 The user-facing page is `wiki/Microbit.md` (and `Microbit_<lang>.md` in the eight other
-languages); the sample is `samples/microbit_1/`.
+languages); the sample is `examples/microbit_1/`.
 
 ## The files
 
@@ -116,7 +116,7 @@ over USB) can drive the same simulator.
   order; a plain override of a shared name made the last-injected extension win (raycast silently shadowed
   Block World's renderer). `tests/test_kivy_extension_hook_coexistence.py` exports with every extension
   enabled and pins one definition per hook.
-- **A test must not use a repo-relative path**: CI runs pytest from `tests/`, so `samples/...` only exists
+- **A test must not use a repo-relative path**: CI runs pytest from `tests/`, so `examples/...` only exists
   from the repo root (six of the MicroPython export tests failed in CI for exactly that).
 - **Frozen desktop builds find the extension under `sys._MEIPASS`**; a missing one
   fails *silently* (no board drawn). `tools/verify_desktop_export.py --compare

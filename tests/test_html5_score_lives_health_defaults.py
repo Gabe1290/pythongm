@@ -1,7 +1,7 @@
 """HTML5 export: Set Lives / Set Health with no value use the action's own
 default (3 lives, 100 health), as the desktop runtime and the Kivy export do
 (events/action_types.py). The engine used to read a missing value as 0, so a
-GameMaker-imported "Set Health" (stored without a value, like samples/maze_1's
+GameMaker-imported "Set Health" (stored without a value, like examples/maze_1's
 goal had) emptied the health bar -- and fired No More Health -- in a browser
 only.
 
@@ -83,7 +83,7 @@ def page():
     from export.HTML5.html5_exporter import HTML5Exporter
     out = Path(tempfile.mkdtemp(prefix="html5_slh_")) / "o"
     out.mkdir(parents=True)
-    assert HTML5Exporter().export(ROOT / "samples" / "maze_1", out)
+    assert HTML5Exporter().export(ROOT / "examples" / "maze_1", out)
     with sync_api.sync_playwright() as pw:
         try:
             browser = pw.chromium.launch()

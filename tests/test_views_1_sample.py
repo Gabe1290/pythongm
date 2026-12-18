@@ -30,7 +30,7 @@ from utils.project_file_merge import merge_object_file
 pytestmark = skip_without_pygame
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = REPO_ROOT / "samples" / "views_1"
+SAMPLE = REPO_ROOT / "examples" / "views_1"
 
 
 def _load_views1():

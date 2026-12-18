@@ -256,13 +256,12 @@
     "description": "Costruisci un classico gioco arcade di distruzione mattoni",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_paddle_movement.html",
-     "05_ball_movement.html",
-     "06_lives_system.html",
-     "07_score_display.html",
-     "08_room_setup.html"
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
     ]
    }
   ],
@@ -413,13 +412,12 @@
     "description": "Создайте классическую аркадную игру по разбиванию кирпичей",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_paddle_movement.html",
-     "05_ball_movement.html",
-     "06_lives_system.html",
-     "07_score_display.html",
-     "08_room_setup.html"
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
     ]
    }
   ],
@@ -470,13 +468,12 @@
     "description": "Zgradi klasično arkadno igro razbijanja opek",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_paddle_movement.html",
-     "05_ball_movement.html",
-     "06_lives_system.html",
-     "07_score_display.html",
-     "08_room_setup.html"
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
     ]
    }
   ],
@@ -527,13 +524,12 @@
     "description": "Створіть класичну аркадну гру з розбиванням цегли",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_paddle_movement.html",
-     "05_ball_movement.html",
-     "06_lives_system.html",
-     "07_score_display.html",
-     "08_room_setup.html"
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
     ]
    }
   ]

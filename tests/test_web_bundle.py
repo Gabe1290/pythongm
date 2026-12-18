@@ -139,7 +139,7 @@ def supported_samples():
 
 @pytest.mark.parametrize("sample", supported_samples())
 def test_bundle_equals_the_desktop_export(page, sample, tmp_path, monkeypatch):
-    compare(page, ROOT / "samples" / sample, tmp_path, monkeypatch)
+    compare(page, ROOT / "examples" / sample, tmp_path, monkeypatch)
     assert compare.last_warnings == []
 
 
@@ -147,7 +147,7 @@ def test_translations_and_odd_entries(page, tmp_path, monkeypatch):
     """Translation dicts, bare-string asset entries, a views room, an explicit collision box, a missing file."""
     import shutil
     folder = tmp_path / "proj"
-    shutil.copytree(ROOT / "samples" / "maze_1", folder)
+    shutil.copytree(ROOT / "examples" / "maze_1", folder)
     pj = json.loads((folder / "project.json").read_text(encoding="utf-8"))
     pj["name"] = "Tom & <Jerry> \"quoted\" it's"
     pj["settings"] = {"window_width": 300, "window_height": 200}

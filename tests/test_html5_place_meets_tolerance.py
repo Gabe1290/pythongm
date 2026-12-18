@@ -40,7 +40,7 @@ def test_touching_a_wall_by_float_noise_is_not_a_hit(tmp_path):
     from export.HTML5.html5_exporter import HTML5Exporter
 
     out = tmp_path / "maze_3"
-    assert HTML5Exporter().export(ROOT / "samples" / "maze_3", out, {"language": "en"})
+    assert HTML5Exporter().export(ROOT / "examples" / "maze_3", out, {"language": "en"})
     page_file = next(out.glob("*.html"))
     with sync_playwright() as p:
         browser = p.chromium.launch()

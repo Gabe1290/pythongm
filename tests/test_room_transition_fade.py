@@ -40,7 +40,7 @@ class _InstantClock:
 
 @pytest.fixture
 def runner():
-    r = GameRunner(str(REPO_ROOT / "samples" / "maze_1" / "project.json"))
+    r = GameRunner(str(REPO_ROOT / "examples" / "maze_1" / "project.json"))
     r.language = "en"
     starting = r.find_starting_room()
     r.current_room = r.rooms[starting]

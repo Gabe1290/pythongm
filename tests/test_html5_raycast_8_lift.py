@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from test_html5_raycast_stairs import needs_browser, _page  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "raycast_8"
+SAMPLE = ROOT / "examples" / "raycast_8"
 
 RECORD = """() => {
     window.__ride = [];

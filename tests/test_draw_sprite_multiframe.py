@@ -71,7 +71,7 @@ def test_kivy_sprite_case_crops_via_get_region():
 def _export(sample):
     from export.Kivy.kivy_exporter import KivyExporter
     from utils.project_file_merge import merge_object_file
-    S = REPO_ROOT / "samples" / sample
+    S = REPO_ROOT / "examples" / sample
     data = json.loads((S / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         side = S / "objects" / f"{name}.json"

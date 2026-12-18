@@ -59,7 +59,7 @@ def page():
     from export.HTML5.html5_exporter import HTML5Exporter
     out = Path(tempfile.mkdtemp(prefix="html5_scope_")) / "o"
     out.mkdir(parents=True)
-    assert HTML5Exporter().export(ROOT / "samples" / "maze_1", out)
+    assert HTML5Exporter().export(ROOT / "examples" / "maze_1", out)
     with sync_api.sync_playwright() as pw:
         try:
             browser = pw.chromium.launch()

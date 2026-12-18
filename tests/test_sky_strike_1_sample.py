@@ -24,7 +24,7 @@ pytestmark = skip_without_pygame
 import pygame
 pygame.init()
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "sky_strike_1" / "project.json")
+PROJECT_JSON = str(REPO_ROOT / "examples" / "sky_strike_1" / "project.json")
 
 
 def _run(frames, on_tick=None):
@@ -207,7 +207,7 @@ class TestSkyStrike1WelcomeTabAndGuide:
 
     def test_registered_in_the_welcome_tab(self):
         from widgets.welcome_tab import SAMPLE_PROJECTS
-        assert ("samples/sky_strike_1", "Sky Strike — Level 1") in SAMPLE_PROJECTS
+        assert ("examples/sky_strike_1", "Sky Strike — Level 1") in SAMPLE_PROJECTS
 
     def test_guide_is_listed_and_renders(self, monkeypatch):
         from PySide6.QtWidgets import QApplication

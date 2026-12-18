@@ -1,7 +1,7 @@
 """match3_2's swap-slide-animation state machine, run through the real
 ActionExecutor against the sample's actual event code (not a re-implemented
 copy) — pins the forward-slide / flash-and-cascade / revert-slide behavior
-described in samples/match3_2/README.md.
+described in examples/match3_2/README.md.
 
 Qt-free, pygame-free (uses conftest's import_module_directly to load
 action_executor.py without pulling in runtime/game_runner.py's pygame
@@ -16,7 +16,7 @@ from conftest import import_module_directly
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-SAMPLE = REPO_ROOT / "samples" / "match3_2"
+SAMPLE = REPO_ROOT / "examples" / "match3_2"
 
 _action_executor_module = import_module_directly("runtime/action_executor.py")
 ActionExecutor = _action_executor_module.ActionExecutor

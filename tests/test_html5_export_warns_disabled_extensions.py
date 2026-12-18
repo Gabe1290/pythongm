@@ -23,7 +23,7 @@ def _disable(monkeypatch, *folders):
 def _export(sample, out):
     from export.HTML5.html5_exporter import HTML5Exporter
     exporter = HTML5Exporter()
-    assert exporter.export(ROOT / "samples" / sample, out, {"language": "en"}), exporter.last_error_message
+    assert exporter.export(ROOT / "examples" / sample, out, {"language": "en"}), exporter.last_error_message
     return exporter
 
 
@@ -120,7 +120,7 @@ def test_actions_used_only_in_key_events_are_found():
 def _merged(sample):
     import json
     from utils.project_file_merge import merge_object_file
-    project_dir = ROOT / "samples" / sample
+    project_dir = ROOT / "examples" / sample
     data = json.loads((project_dir / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         f = project_dir / "objects" / f"{name}.json"

@@ -42,7 +42,7 @@ def test_under_real_kivy_the_waiting_room_lists_players_starts_and_cancels(tmp_p
     loader.list_available_extensions = lambda *a, **k: [dict(i, enabled=True) for i in original(*a, **k)]
     code_generator._EXTENSION_CODEGEN = None
     try:
-        src = ROOT / "samples" / "reseau_1"
+        src = ROOT / "examples" / "reseau_1"
         out = tmp_path / "export"
         assert KivyExporter(json.loads((src / "project.json").read_text(encoding="utf-8")), src, out).export()
     finally:

@@ -17,7 +17,7 @@ from export.HTML5.html5_exporter import HTML5Exporter  # noqa: E402
 
 
 def _copy_sample(name="maze_1"):
-    src = REPO_ROOT / "samples" / name
+    src = REPO_ROOT / "examples" / name
     tmp = Path(tempfile.mkdtemp(prefix="pwa_export_"))
     proj = tmp / "proj"
     shutil.copytree(src, proj)

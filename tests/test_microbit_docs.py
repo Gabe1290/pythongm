@@ -142,7 +142,7 @@ _STRIPPED = ["Melodie", "melodie", "evenement", "Evenement", "Regler", "Arreter"
 
 def test_french_wiki_text_carries_its_accents():
     text = _read(WIKI / "Microbit_fr.md") + _read(EXT / "translations.py")
-    text += _read(REPO_ROOT / "samples" / "microbit_1" / "README.fr.md")
+    text += _read(REPO_ROOT / "examples" / "microbit_1" / "README.fr.md")
     for bad in _STRIPPED:
         assert bad not in text, bad
     page = _read(WIKI / "Microbit_fr.md")

@@ -100,7 +100,7 @@ def test_block_world_1_exports_and_embeds_world_data():
     load_block_world relies on at runtime in a browser."""
     from export.HTML5.html5_exporter import HTML5Exporter
 
-    src = REPO_ROOT / "samples" / "block_world_1"
+    src = REPO_ROOT / "examples" / "block_world_1"
     out = Path(tempfile.mkdtemp(prefix="block_world_html5_")) / "out"
     out.mkdir(parents=True)
     assert HTML5Exporter().export(src, out)

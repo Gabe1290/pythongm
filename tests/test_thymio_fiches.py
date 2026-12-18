@@ -1,7 +1,7 @@
 """The Thymio activity sheets (docs/thymio_fiches/) only promise what the simulator really does.
 
 Every reference solution in tools/thymio_fiches_solutions.py is copied onto its starter project
-(samples/thymio_fiches_1..3) and run in the real GameRunner loop with scripted key presses (the arrow keys and the
+(examples/thymio_fiches_1..3) and run in the real GameRunner loop with scripted key presses (the arrow keys and the
 space bar press the robot's buttons). The numbers asserted here are the ones quoted in the sheets.
 """
 import json
@@ -42,7 +42,7 @@ def run_program(name, frames, keys=None):
     from extensions.thymio.state import simulator_of
     prog = PROGRAMS[name]
     root = Path(tempfile.mkdtemp(prefix="fiche_")) / prog["sample"]
-    shutil.copytree(REPO_ROOT / "samples" / prog["sample"], root)
+    shutil.copytree(REPO_ROOT / "examples" / prog["sample"], root)
     path = root / "objects" / "thymio_1.json"
     obj = json.loads(path.read_text(encoding="utf-8"))
     obj["events"] = {k: {"actions": v} for k, v in prog["events"].items()}
@@ -106,7 +106,7 @@ def test_every_solution_names_a_real_sample_and_real_events():
     from extensions.thymio.events import THYMIO_EVENT_TYPES
     from extensions.thymio.actions import THYMIO_ACTIONS
     for name, prog in PROGRAMS.items():
-        assert prog["sample"] in SAMPLES and (REPO_ROOT / "samples" / prog["sample"] / "project.json").exists(), name
+        assert prog["sample"] in SAMPLES and (REPO_ROOT / "examples" / prog["sample"] / "project.json").exists(), name
         for event, actions in prog["events"].items():
             assert event in THYMIO_EVENT_TYPES, (name, event)      # every event is in the Thymio tab
             for a in actions:
@@ -115,17 +115,17 @@ def test_every_solution_names_a_real_sample_and_real_events():
 
 def test_starter_projects_each_hold_one_robot_with_no_program():
     for sample in SAMPLES:
-        project = json.loads((REPO_ROOT / "samples" / sample / "project.json").read_text(encoding="utf-8"))
+        project = json.loads((REPO_ROOT / "examples" / sample / "project.json").read_text(encoding="utf-8"))
         assert project["settings"]["active_extensions"] == ["thymio"]
-        robot = json.loads((REPO_ROOT / "samples" / sample / "objects" / "thymio_1.json").read_text(encoding="utf-8"))
+        robot = json.loads((REPO_ROOT / "examples" / sample / "objects" / "thymio_1.json").read_text(encoding="utf-8"))
         assert robot["is_thymio"] is True and robot["events"] == {}
-        room = json.loads((REPO_ROOT / "samples" / sample / "rooms" / "room0.json").read_text(encoding="utf-8"))
+        room = json.loads((REPO_ROOT / "examples" / sample / "rooms" / "room0.json").read_text(encoding="utf-8"))
         assert [i["object_name"] for i in room["instances"]].count("thymio_1") == 1
 
 
 def test_sprites_are_centred_so_the_drawn_wall_is_the_wall_the_sensors_feel():
     for sample in SAMPLES:
-        project = json.loads((REPO_ROOT / "samples" / sample / "project.json").read_text(encoding="utf-8"))
+        project = json.loads((REPO_ROOT / "examples" / sample / "project.json").read_text(encoding="utf-8"))
         for s in project["assets"]["sprites"].values():
             assert (s["origin_x"], s["origin_y"]) == (s["width"] // 2, s["height"] // 2), (sample, s["name"])
 

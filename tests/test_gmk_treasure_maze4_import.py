@@ -3,8 +3,8 @@ treasure/maze_4 (docs/GMK_IMPORTER_HARDENING_PLAN.md, Tier 3 item 8).
 
 Both samples were dropped from the bundled set in rc.12 after user
 testing surfaced action-parameter/mapping bugs; their .gmk sources were
-recovered from git history 2026-07-16 (samples/treasure.gmk,
-samples/maze_4.gmk -- see that commit) specifically to re-run the
+recovered from git history 2026-07-16 (examples/treasure.gmk,
+examples/maze_4.gmk -- see that commit) specifically to re-run the
 importer against them. A fresh import of both now produces zero
 "Unmapped GM action" placeholder comments and the expected asset counts
 -- this test pins that state so a future importer regression (e.g. a
@@ -51,7 +51,7 @@ def _all_action_dicts(events: dict):
 
 
 def _import(gmk_name, tmp_path):
-    gmk_path = REPO_ROOT / "samples" / gmk_name
+    gmk_path = REPO_ROOT / "examples" / gmk_name
     assert gmk_path.exists(), f"{gmk_path} missing (recovered from git history in c6682d9)"
     out_dir = tmp_path / "reimport"
     import_gmk_detailed(str(gmk_path), str(out_dir))
@@ -189,7 +189,7 @@ def test_room_content_fidelity_vs_raw_parse(gmk_name, tmp_path):
     from importers.gmk_parser import GmkParser
     out = _import(gmk_name, tmp_path)
     project = json.loads((out / "project.json").read_text(encoding="utf-8"))
-    parsed = GmkParser().parse(str(REPO_ROOT / "samples" / gmk_name))
+    parsed = GmkParser().parse(str(REPO_ROOT / "examples" / gmk_name))
     # GM files keep placeholder slots for deleted resources -> None entries
     src_rooms = {r.name: r for r in parsed.rooms if r is not None}
     assert src_rooms, "raw parse produced no rooms"

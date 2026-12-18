@@ -1,6 +1,6 @@
 """Every bundled sample must actually load through the IDE's real loader.
 
-Found the gap this closes the hard way: samples/sky_strike_1's project.json
+Found the gap this closes the hard way: examples/sky_strike_1's project.json
 was missing the top-level "name"/"version" keys ProjectManager._validate_
 project_data requires, so opening it from the Welcome tab failed with
 "Failed to load project" -- while every existing test for that sample went
@@ -26,7 +26,7 @@ from conftest import skip_without_pyside6
 pytestmark = skip_without_pyside6
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SAMPLES_DIR = REPO_ROOT / "samples"
+SAMPLES_DIR = REPO_ROOT / "examples"
 
 SAMPLE_DIRS = sorted(
     p for p in SAMPLES_DIR.iterdir()

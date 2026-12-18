@@ -1,7 +1,7 @@
 """Shared-folder (file exchange) multiplayer on the Kivy (Android/iOS) export.
 
 Unlike the LAN extension (a phone is a client only) the file session is plain file I/O, so a
-phone can HOST and JOIN. A real Kivy export of ``samples/fichier_1`` is made, its ``mp_files``
+phone can HOST and JOIN. A real Kivy export of ``examples/fichier_1`` is made, its ``mp_files``
 package put on ``sys.path`` as the game would see it, and ``mp_files.glue`` is driven against a
 real desktop ``FileSession`` on a real temp folder, both ways round, with a stand-in scene and a
 stand-in ``main`` (the global store). The ``core.logger`` stand-in is checked in a clean
@@ -34,7 +34,7 @@ def export_dir():
     loader.list_available_extensions = lambda *a, **k: [dict(i, enabled=True) for i in original(*a, **k)]
     code_generator._EXTENSION_CODEGEN = None
     try:
-        src = ROOT / "samples" / "fichier_1"
+        src = ROOT / "examples" / "fichier_1"
         data = json.loads((src / "project.json").read_text(encoding="utf-8"))
         out = Path(tempfile.mkdtemp(prefix="kivy_mpf_")) / "export"
         assert KivyExporter(data, src, out).export()

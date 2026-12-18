@@ -39,7 +39,7 @@ from runtime import extension_hooks  # noqa: E402
 from extensions.multiplayer_lan.state import peek_multiplayer  # noqa: E402
 import extensions.multiplayer_lan.handlers as mp_handlers  # noqa: E402
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "reseau_2" / "project.json")
+PROJECT_JSON = str(REPO_ROOT / "examples" / "reseau_2" / "project.json")
 
 
 def _loaded_handlers():
@@ -91,11 +91,11 @@ class TestSinglePlayer:
     def test_registered_in_welcome_tab_and_smoke(self):
         from widgets.welcome_tab import SAMPLE_PROJECTS
         from tools.smoke_run_samples import SAMPLES
-        assert ("samples/reseau_2", "Réseau — Quiz de classe") in SAMPLE_PROJECTS
+        assert ("examples/reseau_2", "Réseau — Quiz de classe") in SAMPLE_PROJECTS
         assert "reseau_2" in SAMPLES
 
     def test_guides_exist(self):
-        base = REPO_ROOT / "samples" / "reseau_2"
+        base = REPO_ROOT / "examples" / "reseau_2"
         assert (base / "README.md").exists()
         assert (base / "README.fr.md").exists()
 
@@ -194,7 +194,7 @@ class TestNetworked:
     def test_correct_answer_awards_a_point_and_mirrors_to_client(self, monkeypatch):
         host, client = _connect_pair(monkeypatch)
         try:
-            # Round 1's correct answer is "B" (see samples/reseau_2's
+            # Round 1's correct answer is "B" (see examples/reseau_2's
             # round-setup actions / README).
             _do(client, "send_network_message", {
                 "event": "reponse", "data": "B", "target": "host"})

@@ -1,4 +1,4 @@
-"""samples/raycast_12 ("Five Flights" / « Cinq volées »).
+"""examples/raycast_12 ("Five Flights" / « Cinq volées »).
 
 The committed files must match tools/gen_raycast_12_tower.py, every flight
 and landing must connect without a gap, and the level must play through the
@@ -28,7 +28,7 @@ import pygame  # noqa: E402
 
 import gen_raycast_12_tower as gen  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "raycast_12"
+SAMPLE = ROOT / "examples" / "raycast_12"
 
 
 def test_the_committed_files_match_the_generator():
@@ -144,7 +144,7 @@ def test_the_authored_route_climbs_all_five_flights_to_the_top():
 
 def test_registered_in_the_welcome_tab_the_smoke_run_and_french():
     welcome = (ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8")
-    assert '("samples/raycast_12", "2.5 D — Level 12")' in welcome
+    assert '("examples/raycast_12", "2.5 D — Level 12")' in welcome
     smoke = (ROOT / "tools" / "smoke_run_samples.py").read_text(encoding="utf-8")
     assert '"raycast_12"' in smoke
     fr = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")

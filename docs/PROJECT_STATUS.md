@@ -51,7 +51,7 @@ This is the complete list. Everything else that used to be tracked in
    single-player. Of the other two, **6.3 (runner caption) is a stale box** —
    verified wired in `extensions/multiplayer_lan/handlers.py` — and **8.4 is a
    name collision**: it wants a *draw-together* `reseau_4`, while the
-   `samples/reseau_4` that exists is "Salle partagée (Test Game)", a
+   `examples/reseau_4` that exists is "Salle partagée (Test Game)", a
    Test-Game-launchable rebuild of `reseau_1`. It is marked optional.
    **Nothing here is code work anyone can do without two machines.**
 
@@ -165,7 +165,7 @@ This is the complete list. Everything else that used to be tracked in
    `join_game_files(folder="auto")` a typed/validated shared-folder path
    instead of hand-editing the action) — all shipped with real translated
    action names in all 10 languages (`tests/test_extension_action_i18n.py`);
-   `samples/fichier_1` ("File Exchange — Tic-Tac-Toe") is the finished
+   `examples/fichier_1` ("File Exchange — Tic-Tac-Toe") is the finished
    bundled sample, `h`/`j` hosts/joins straight from Test Game, `j` now
    using the connect screen. Split across two independent tracks for
    parallel work on two machines (see the plan doc's own "Splitting the

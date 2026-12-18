@@ -10,7 +10,7 @@ sample builds the exact same two-flights-plus-landing shape FREE-STANDING,
 in the open middle of a single room: no walls anywhere near either flight,
 a gap of open floor between the two lanes, and a connecting landing on top.
 
-    python tools/gen_raycast_11_switchback.py            # (re)write samples/raycast_11
+    python tools/gen_raycast_11_switchback.py            # (re)write examples/raycast_11
     python tools/gen_raycast_11_switchback.py --check    # exit 1 if the files differ
 
 The level (cells, x right, y down; 15 x 15 cells of 32 px):
@@ -39,7 +39,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "samples" / "raycast_11"
+OUT = ROOT / "examples" / "raycast_11"
 CELL = 32
 SIZE = 15
 STAMP = "2026-11-30T00:00:00.000000"     # fixed, so regenerating changes nothing
@@ -164,7 +164,7 @@ def room():
 def sprites():
     meta = {}
     for name, src in COPIED_SPRITES.items():
-        m = json.loads((ROOT / "samples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
+        m = json.loads((ROOT / "examples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
         m.update(created=STAMP, modified=STAMP)
         meta[name] = m
     return meta
@@ -206,7 +206,7 @@ def write(out=OUT):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     for name, src in COPIED_SPRITES.items():
-        shutil.copyfile(ROOT / "samples" / src / "sprites" / f"{name}.png",
+        shutil.copyfile(ROOT / "examples" / src / "sprites" / f"{name}.png",
                         out / "sprites" / f"{name}.png")
 
 

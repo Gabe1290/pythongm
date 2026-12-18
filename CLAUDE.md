@@ -302,8 +302,8 @@ noted above (`obj_pingus`'s `collision_with_obj_monstre`/`_volant` fragile
 stomp test) is applied: `vspeed > 0 and y < other.y+8` →
 `vspeed > 0 and y - vspeed < other.y+8` (checks the pre-move position, so a
 fast fall no longer overshoots the 8px window and costs an unearned life) in
-both `samples/plateforme_3/objects/obj_pingus.json` and the embedded copy in
-`samples/plateforme_3/project.json`. The sample's own README documented this
+both `examples/plateforme_3/objects/obj_pingus.json` and the embedded copy in
+`examples/plateforme_3/project.json`. The sample's own README documented this
 as a "Things to tweak" teaching point; it's been reworded to describe the fix
 rather than pose it as an open exercise.
 
@@ -366,7 +366,7 @@ analog fixed.** An audit flagged `load_project` as MEDIUM path traversal and
 proposed whitelisting project roots (`VALID_PROJECT_ROOTS = [~/PyGameMaker
 Projects, cwd]`). **Rejected as a false positive** — every path reaching
 `load_project` is user-chosen (`QFileDialog` defaulting to `~`), from the
-user's own recent list, or app-generated (samples/exports); there's no
+user's own recent list, or app-generated (examples/exports); there's no
 untrusted channel and the process runs as the user, so there's no sandbox to
 escape. The whitelist would break the intended "open a project from anywhere"
 feature for zero security gain. (The audit also mis-cited `utils/__init__.py`'s
@@ -663,7 +663,7 @@ collision.
   the corrected distances the wall pass already computes that frame —
   not a single approximating ray) and farthest-first painter's-algorithm
   sorting for overlaps. `docs/RAYCAST_2_5D_PLAN.md`'s Phase 6 section and
-  `samples/raycast_1/README.md` both updated; not done (deliberately):
+  `examples/raycast_1/README.md` both updated; not done (deliberately):
   sprite rotation/facing, alpha blending.
 - Suite 1858 → 1859 → 1864 passed, 0 failed across the three commits.
   Full root-cause detail and the exact reproduction numbers are in
@@ -1426,7 +1426,7 @@ phases:
    mojibake throughout (including French comment text that hit the
    exact double-encoding bug this doc's own "accents matter" rule
    warns about) and re-verifying its prototype's three claimed
-   properties against the real bundled `samples/plateforme_3/
+   properties against the real bundled `examples/plateforme_3/
    project.json` rather than just trusting the phone session's own
    copy. Logged as a dated `docs/SESSION_NOTES.md` entry. Also cleaned
    a stale `TODO.md` entry ("migrate ja/pt/zh off the legacy
@@ -1513,7 +1513,7 @@ phases:
      showed up as "unused." Fixed by calling `load_all_plugins()`
      inside the module rather than pushing that requirement onto every
      caller; verified against real sample data
-     (`samples/plateforme_3`), not just a hand-built test case.
+     (`examples/plateforme_3`), not just a hand-built test case.
    - **Item 11 (Clean Project) — scoped, not implemented.**
      `docs/CLEAN_PROJECT_PLAN.md`. Investigation shrank the real scope:
      rollback-snapshot cleanup already happens automatically
@@ -2009,7 +2009,7 @@ safety-regex for `shared("literal")` wasn't worth it).
   authoring (for "Test Game (2 players)" and quick two-process iteration
   — the **IDE button itself is deferred**, not worth disturbing
   `ide_window.py`'s single-process Test-Game supervision).
-- **`reseau_1`** (`samples/reseau_1/`, "Salle partagée") — Tier B shared
+- **`reseau_1`** (`examples/reseau_1/`, "Salle partagée") — Tier B shared
   room, arrow-key avatars, `README.md` + `README.fr.md`, in
   `welcome_tab` + smoke; `test_edition_sample_filter` prefix list gained
   `"reseau"` (beginner edition hides two-machine samples).
@@ -2224,7 +2224,7 @@ nothing is stashed or uncommitted. Picking this up on another machine:
   Running-tests section this is machine-specific, not a project rule —
   rely on GitHub CI (`tests.yml`) as the full-suite gate here and keep
   local runs to the files a change actually touches.
-- **`samples/reseau_4` — "Salle partagée LAN" — built because
+- **`examples/reseau_4` — "Salle partagée LAN" — built because
   `multiplayer_lan_1` (v1, CLI-only via `PYGM_NET_AUTOHOST`/`AUTOJOIN`
   env vars) isn't launchable two-machine from Test Game.** `obj_ctrl`'s
   `h`/`j` keyboard sub-events call `host_game(show_lobby=true)` /
@@ -2266,7 +2266,7 @@ nothing is stashed or uncommitted. Picking this up on another machine:
   `tests/test_draw_text_color_param.py`).
 - **OPEN, unresolved: a "grey blank window" the user hit launching
   `reseau_4` through the IDE's Test Game / Welcome tab specifically**
-  (`python runtime/run_game.py samples/reseau_4/project.json` directly
+  (`python runtime/run_game.py examples/reseau_4/project.json` directly
   renders fine; going through the IDE — even after deleting stale
   promoted copies — showed a grey blank window instead of the menu).
   Investigated extensively this session, on this exact machine
@@ -2278,7 +2278,7 @@ nothing is stashed or uncommitted. Picking this up on another machine:
     preserved all project data correctly and rendered fine afterward.
   - **The strongest test**: drove a real, non-offscreen `PyGameMakerIDE`
     on this machine's actual X11 display (`DISPLAY=:1`, confirmed
-    reachable, real GLX direct rendering) — `ide.load_project(samples/
+    reachable, real GLX direct rendering) — `ide.load_project(examples/
     reseau_4)` (exercising the real promotion-to-`~/Documents/
     PyGameMaker Projects/` copy) then the real `ide.test_game()` — and
     screenshotted the resulting game window with ImageMagick's `import`.
@@ -2461,7 +2461,7 @@ suite:
   alternative) into real nested Python `if`/`else` once, rather than
   reimplementing a skip_next interpreter in generated code. `irandom`/
   `random`/`choose` (the three GameMaker builtins `_parse_value` itself
-  calls "intentionally supported", and the ones `samples/microbit_1`'s
+  calls "intentionally supported", and the ones `examples/microbit_1`'s
   dice-roll chain actually uses) rewrite onto Python's `random` module;
   anything else passes through unchanged, a documented, narrower-than-core
   limit. Event polling joins the loop body for every event type: buttons/
@@ -2481,7 +2481,7 @@ suite:
   same Kivy-warning precedent the parent plan names. `export_warnings`/
   `exported_files` surface the same per-object detail a caller would
   otherwise have to re-read out of each generated file. Verified end to
-  end against the real `samples/microbit_1` project, not just synthetic
+  end against the real `examples/microbit_1` project, not just synthetic
   fixtures — the exporter now produces a complete, compiling, behaviourally
   faithful program covering every one of that sample's authored events.
 - **`extensions/microbit/export/device.py` + the File-menu wiring (X7)**:
@@ -2702,7 +2702,7 @@ write a dump, then `tools/analyze_crash_dump.py`.
 Plan-less session, one commit per unit, full suite after each (8,141 → 8,245 passed, 0 failed).
 - **Preferences → Extensions can switch an extension's UI on** (manifest `ui_toggle: {config_key, default}`; Thymio declares
   `show_thymio_tab`). It used to live only in a menu that is not built until it is already on.
-- **`samples/thymio_hw_test`**: six small programs (LEDs, motors held-to-drive, counter, proximity, ground, timer+tone), one
+- **`examples/thymio_hw_test`**: six small programs (LEDs, motors held-to-drive, counter, proximity, ground, timer+tone), one
   robot each, EN + FR guides. **Two simulator-vs-robot bugs fixed**: the sim fired a button's event only on PRESS (the robot
   runs it on press AND release; shared `fire_button_events` now, both input paths), and a `draw` event on a `custom_rendered`
   instance (a Thymio robot) was skipped by the room render loop (now runs).
@@ -2726,7 +2726,7 @@ Plan-less session, one commit per unit, full suite after each (8,141 → 8,245 p
 **2026-11-03 — Thymio simulator activity sheets (French), plus a ground-sensor fix.**
 `docs/thymio_fiches/` — README + 8 progressive fiches (`fiche_N.fr.md`: buttons/LED, colours, motors,
 proximity, ground, variables, timer, challenges) + `corrige.fr.md`. Only what the simulator really does
-(no sound, mic, accelerometer, preprogrammed modes). Starter projects `samples/thymio_fiches_1..3`
+(no sound, mic, accelerometer, preprogrammed modes). Starter projects `examples/thymio_fiches_1..3`
 (generated by `tools/gen_thymio_fiches_samples.py`; wall/tape sprites have a CENTRED origin because the
 sim treats a solid instance as a rectangle centred on x,y). Every reference program lives in
 `tools/thymio_fiches_solutions.py` and is run in the real GameRunner by `tests/test_thymio_fiches.py`;

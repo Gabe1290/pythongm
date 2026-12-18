@@ -770,7 +770,6 @@
                 this.appendDummyInput().appendField(createColorField('#FF0000'), 'COLOR');
                 this.setOutput(true, 'String');
                 this.setColour('#5C68A6');
-                this.setTooltip('Click to choose a colour');
             }
         };
 
@@ -2962,7 +2961,7 @@
                     // 3 lives, 100 health. Loading it as 0 wrote a real 0
                     // into the project the next time Blockly saved, so a
                     // GameMaker-imported Set Health started killing the
-                    // player (samples/maze_1).
+                    // player (examples/maze_1).
                     connectNumberBlock('VALUE', paramOr(params.value,
                         {lives_set: 3, lives_add: 3, health_set: 100, health_add: 100}[blockType] || 0));
                     break;

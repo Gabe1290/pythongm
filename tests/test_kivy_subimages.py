@@ -38,7 +38,7 @@ from test_kivy_vertical_convention import (  # noqa: E402
 
 @pytest.fixture(scope="module")
 def game_object():
-    sample = REPO_ROOT / "samples" / "plateforme_3"
+    sample = REPO_ROOT / "examples" / "plateforme_3"
     out = Path(tempfile.mkdtemp(prefix="kivy_subimg_"))
     assert KivyExporter(_merged(sample), sample, out).export()
 
@@ -187,7 +187,7 @@ def test_the_bonuses_actually_get_different_frames(game_object):
 
 def test_the_samples_create_event_generates_the_frame_pick():
     """Against the real project rather than a hand-built action."""
-    sample = REPO_ROOT / "samples" / "plateforme_3"
+    sample = REPO_ROOT / "examples" / "plateforme_3"
     out = Path(tempfile.mkdtemp(prefix="kivy_subimg_sample_"))
     assert KivyExporter(_merged(sample), sample, out).export()
 

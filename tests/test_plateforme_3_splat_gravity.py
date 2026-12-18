@@ -16,7 +16,7 @@ collision event between the two object types, which obj_splat/obj_brique
 don't have). Result: the "corpse" silently fell through the ground forever
 while playing its death animation.
 
-Fix: samples/plateforme_3/objects/obj_splat.json's create event now also
+Fix: examples/plateforme_3/objects/obj_splat.json's create event now also
 zeroes gravity, in both the standalone file and project.json's embedded
 copy (this repo's dual-storage convention -- GameRunner's loader prefers
 the standalone file via merge_object_file, but both must stay in lockstep
@@ -43,7 +43,7 @@ def _run_and_capture(max_frames=60, injected_vspeed=20.0):
     import pygame
     from runtime.game_runner import GameRunner
 
-    project_json = str(REPO_ROOT / "samples" / "plateforme_3" / "project.json")
+    project_json = str(REPO_ROOT / "examples" / "plateforme_3" / "project.json")
     runner = GameRunner(project_json)
     runner.language = "en"
     runner.show_message_dialog = lambda *a, **k: None
@@ -100,7 +100,7 @@ def test_obj_splat_json_zeroes_gravity_on_create():
     """Cheap, simulation-independent pin on the actual fix."""
     import json
     for path in [
-        REPO_ROOT / "samples" / "plateforme_3" / "objects" / "obj_splat.json",
+        REPO_ROOT / "examples" / "plateforme_3" / "objects" / "obj_splat.json",
     ]:
         data = json.loads(path.read_text(encoding="utf-8"))
         actions = data["events"]["create"]["actions"]
@@ -114,7 +114,7 @@ def test_obj_splat_json_zeroes_gravity_on_create():
     # here is exactly the class of bug docs/CODE_AUDIT.md's manifest-ify
     # TODO warns about).
     project = json.loads(
-        (REPO_ROOT / "samples" / "plateforme_3" / "project.json").read_text(encoding="utf-8")
+        (REPO_ROOT / "examples" / "plateforme_3" / "project.json").read_text(encoding="utf-8")
     )
     embedded = project["assets"]["objects"]["obj_splat"]
     embedded_actions = embedded["events"]["create"]["actions"]
@@ -145,7 +145,7 @@ def test_splat_would_have_fallen_without_the_fix():
     """Negative control: prove the harness actually exercises the bug by
     reverting the fix in memory (not on disk) and confirming the old,
     broken behavior reproduces exactly as reported."""
-    project_json = str(REPO_ROOT / "samples" / "plateforme_3" / "project.json")
+    project_json = str(REPO_ROOT / "examples" / "plateforme_3" / "project.json")
 
     # Patch the loaded project data post-hoc: strip set_gravity back out
     # of obj_splat's create actions, mirroring the pre-fix file.

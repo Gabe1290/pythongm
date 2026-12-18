@@ -170,7 +170,7 @@ def test_real_raycast_sample_needs_the_extension_when_disabled(monkeypatch):
     """End-to-end against a real sample: raycast_1 uses enable_raycast_view, so
     it flags the raycast extension when that extension is turned off."""
     from utils.project_file_merge import merge_object_file
-    sample = REPO_ROOT / "samples" / "raycast_1"
+    sample = REPO_ROOT / "examples" / "raycast_1"
     data = json.loads((sample / "project.json").read_text(encoding="utf-8"))
     for name, obj in data.get("assets", {}).get("objects", {}).items():
         side = sample / "objects" / f"{name}.json"

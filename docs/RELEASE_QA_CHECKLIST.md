@@ -469,7 +469,7 @@ game genre, each adding the events/actions the previous didn't need:
   (no destination prompt, no GMK wait); the title bar shows the sample
   name; the working copy lands under `<Documents>/PyGameMaker Projects/`;
   clicking the same sample twice opens a fresh `<name>_2/`; after an edit
-  + Ctrl+S the bundled `samples/<name>/` on disk is **untouched**.
+  + Ctrl+S the bundled `examples/<name>/` on disk is **untouched**.
 - L [ ] M [ ] W [ ] **maze_1** — arrows move; walls block; **every** arrow
   key still works after touching a wall.
 - L [ ] M [ ] W [ ] **maze_2 / maze_3** — play through.
@@ -721,7 +721,7 @@ tests can pin is pinned; this is the part only eyes and ears can check.
 
 ## 11b. Thymio on a REAL robot (`thymio_hw_test`) — needs a Thymio II
 
-→ the sample's own guide (`samples/thymio_hw_test/README.md`) is the procedure; this is the sign-off.
+→ the sample's own guide (`examples/thymio_hw_test/README.md`) is the procedure; this is the sign-off.
 Nobody had loaded PyGameMaker's Aseba export onto a physical Thymio when this was written, so the
 first pass is expected to turn something up: record what differs.
 
@@ -1088,7 +1088,7 @@ removed, see docs/BUILDING.md).
   **work in the packaged app**, not just from source (this regressed in
   1.3.0, was fixed in 1.3.1, and is regression-guarded by
   `tests/test_ide_bundle_spec.py`).
-- L [ ] M [ ] W [ ] `samples/`, `Tutorials/` and Blockly assets present.
+- L [ ] M [ ] W [ ] `examples/`, `Tutorials/` and Blockly assets present.
 - L [ ] M [ ] W [ ] No Python-related errors in the console; all UI
   elements render.
 

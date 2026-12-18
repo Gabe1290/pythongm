@@ -28,7 +28,7 @@ from conftest import skip_without_pyside6
 pytestmark = skip_without_pyside6
 
 REPO_ROOT = Path(__file__).parent.parent
-SAMPLE = REPO_ROOT / "samples" / "plateforme_3"
+SAMPLE = REPO_ROOT / "examples" / "plateforme_3"
 
 
 def _exporter(project_data, tmp_path):

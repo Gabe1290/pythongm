@@ -1,4 +1,4 @@
-"""samples/raycast_10 ("The Mesa" / « Le plateau »).
+"""examples/raycast_10 ("The Mesa" / « Le plateau »).
 
 The committed files must match tools/gen_raycast_10_mesa.py, the west and
 east staircases must be true mirrors of each other, and the level must play
@@ -28,7 +28,7 @@ import pygame  # noqa: E402
 
 import gen_raycast_10_mesa as gen  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "raycast_10"
+SAMPLE = ROOT / "examples" / "raycast_10"
 
 
 def test_the_committed_files_match_the_generator():
@@ -164,7 +164,7 @@ def test_walking_straight_ahead_goes_up_the_mesa_and_back_down_to_the_goal():
 
 def test_registered_in_the_welcome_tab_the_smoke_run_and_french():
     welcome = (ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8")
-    assert '("samples/raycast_10", "2.5 D — Level 10")' in welcome
+    assert '("examples/raycast_10", "2.5 D — Level 10")' in welcome
     smoke = (ROOT / "tools" / "smoke_run_samples.py").read_text(encoding="utf-8")
     assert '"raycast_10"' in smoke
     fr = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")

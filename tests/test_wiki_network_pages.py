@@ -124,7 +124,7 @@ def test_the_english_page_still_says_what_the_translations_say():
     text = _page(None)
     for sample in ("reseau_1", "reseau_3"):
         assert sample in text
-        assert (WIKI.parent / "samples" / sample / "project.json").exists()
+        assert (WIKI.parent / "examples" / sample / "project.json").exists()
     assert "single-player" in text
 
 

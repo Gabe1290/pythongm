@@ -139,7 +139,7 @@ def test_kivy_export_ships_the_simulator_and_calls_it(caplog):
 def test_kivy_export_of_the_real_sample_succeeds(caplog):
     from core.project_manager import merge_object_file
     from export.Kivy.kivy_exporter import KivyExporter
-    sample = REPO_ROOT / "samples" / "microbit_1"
+    sample = REPO_ROOT / "examples" / "microbit_1"
     data = json.loads((sample / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         merge_object_file(obj, json.loads(
@@ -198,5 +198,5 @@ def test_html5_export_of_the_real_sample_succeeds(sample):
     from export.HTML5.html5_exporter import HTML5Exporter
     out = Path(tempfile.mkdtemp(prefix="mb1_html5_")) / "out"
     out.mkdir(parents=True)
-    assert HTML5Exporter().export(REPO_ROOT / "samples" / sample, out)
+    assert HTML5Exporter().export(REPO_ROOT / "examples" / sample, out)
     assert next(out.glob("*.html")).stat().st_size > 10_000

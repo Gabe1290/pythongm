@@ -685,8 +685,8 @@ to both the generated `categories` dict and the static pre-load toolbox.
   parameter parsing across a wider feature set than the smaller
   maze_1..3 samples happen to exercise.
 - TODO once we have time for it:
-  - Regenerate `samples/treasure/` and `samples/maze_4/` from the
-    `.gmk` originals (regen path documented in `samples/README.md`).
+  - Regenerate `examples/treasure/` and `examples/maze_4/` from the
+    `.gmk` originals (regen path documented in `examples/README.md`).
   - For each, compare against the in-game behaviour of the original
     `.gmk` — e.g. via GameMaker 8.x if available, or by inspecting
     the `.gmk` binary structure with `importers/gmk_parser.py`.
@@ -726,7 +726,7 @@ to both the generated `categories` dict and the static pre-load toolbox.
     entries are correct and the converter faithfully reproduces what's
     actually in the source file. Reads as a copy-paste bug in the
     *original GameMaker 8 game* (collision event's action block reused
-    verbatim in both keypress events). The shipped `samples/maze_1/`
+    verbatim in both keypress events). The shipped `examples/maze_1/`
     hand patch (`if_previous_room_exists` for the `p` key) is a
     deliberate gameplay fix layered on top of a faithful import, not a
     fidelity restoration — if `maze_1` is ever re-imported from scratch,
@@ -741,13 +741,13 @@ to both the generated `categories` dict and the static pre-load toolbox.
     bug, faithfully imported; the shipped sample's `visible: true` is a
     deliberate fix layered on top, not fidelity restoration.
   - Bundled maze_1 was patched manually in the IDE after these
-    findings; the corrected `samples/maze_1/` is back in git.
+    findings; the corrected `examples/maze_1/` is back in git.
 - **Concrete findings from rc.12 maze_3 testing pass — RE-VERIFIED
   2026-07-16, all already fixed (fresh `maze_3.gmk` re-import produces
   zero unmapped-action stubs and matches the shipped sample
   byte-for-byte on every action checked; see
   its now-removed plan doc):**
-  - `samples/maze_3/objects/monster_all.json` originally contained
+  - `examples/maze_3/objects/monster_all.json` originally contained
     pairs of `(set_score value=hspeed relative=true)` +
     `(comment "Unmapped GM action: lib=1, id=425, kind=4")` between
     each `set_direction_speed`. The kind=4 comment was the GameMaker
@@ -760,7 +760,7 @@ to both the generated `categories` dict and the static pre-load toolbox.
     **Also fixed** — a fresh re-import now correctly produces
     `check_empty(x=hspeed, y=vspeed, objects=solid, relative=true)`
     where the old mis-import produced `set_score`, and the shipped
-    `samples/maze_3/objects/monster_all.json` already matches that fresh
+    `examples/maze_3/objects/monster_all.json` already matches that fresh
     import byte-for-byte (the "hand-stripped, deterministic +90° turn"
     workaround described below is stale — the sample was already
     regenerated with the real test-each-candidate-direction logic at
@@ -1280,7 +1280,7 @@ with dialogs stubbed, and the device layer against the robot); not tried: the wi
 Linux / macOS, and loading an exported `.aesl` in Aseba Studio by hand.
 
 ### Thymio — first run on a real robot (2026-11-02)
-`samples/thymio_hw_test` exists to find out what the Aseba export does on a **real Thymio II**. **Done 2026-11-02 for one
+`examples/thymio_hw_test` exists to find out what the Aseba export does on a **real Thymio II**. **Done 2026-11-02 for one
 robot**: all six programs behaved as expected, and the three guesses (`call sound.freq(0, -1)` stops sound, `count++`,
 button events on press AND release) and the thresholds (2000 / 300) and speeds (200 / 80) were right; the guide and
 `docs/RELEASE_QA_CHECKLIST.md` §11b record it. Program 4 was improved on the robot (drives on by itself once the obstacle is
@@ -1456,7 +1456,7 @@ without changing the picture would need a renderer rewrite. The notes below are 
   `GameRunner.run()`, headless, no-sleep clock, warmup discarded, conditions
   interleaved, `PYGM_ROOT` to point it at a worktree).
   1. **The renderer has NOT changed since August.** `git diff 25983640 HEAD --
-     extensions/block_world samples/block_world_1 samples/block_world_2` is
+     extensions/block_world examples/block_world_1 examples/block_world_2` is
      empty. The "~9.6 / ~3.85 fps" figures above are not stale code, they are
      a **different, slower machine** — measured on the Windows box at that
      exact commit via a worktree, the same samples give ~19.1 / ~8.1 fps.
@@ -1604,7 +1604,7 @@ without changing the picture would need a renderer rewrite. The notes below are 
 - **Follow-up decision, same day: the block_world extension's further work
   is set aside** (not deleted — `extensions/block_world/`, both samples,
   and all their tests remain and stay green) in favor of a cheaper vertical
-  shooter, `samples/sky_strike_1` (see its own README for the design and a
+  shooter, `examples/sky_strike_1` (see its own README for the design and a
   real spawn-off-screen `outside_room` bug this session's authoring hit).
   `block_world_1`/`block_world_2` were removed from the Welcome tab's
   `SAMPLE_PROJECTS` list (`widgets/welcome_tab.py`); the beginner edition's
@@ -1716,7 +1716,7 @@ lines rather than matching their text.
   being absorbed silently):**
   - **Sprites carry no real "heavy" payload worth stripping.** Sprite pixel
     data lives in a sibling `.png`, never in the JSON; `sprites/<name>.json`
-    is already small (~350-450 bytes in `samples/maze_1`, all scalar
+    is already small (~350-450 bytes in `examples/maze_1`, all scalar
     metadata — width/height/origin/frame count/animation params). Manifest-
     ifying sprites would require adding sprite-file loading (currently
     **absent entirely**) to `export/base_exporter.py` (exe/macos/linux),
@@ -1725,7 +1725,7 @@ lines rather than matching their text.
     benefit. **Scope narrowed: sprites are staying dual-stored.** The
     actual size/diff/conflict pain the top of this entry describes is
     entirely an **objects** problem (event/action trees, not sprite
-    metadata) — `obj_person` in `samples/maze_1` is 1474 bytes serialized
+    metadata) — `obj_person` in `examples/maze_1` is 1474 bytes serialized
     (2 events) vs. its sprite's 404.
     **Reopened 2026-08-14 (explicit ask):** scheduled as
     a now-removed plan doc's Tier 6, following the objects
@@ -1822,8 +1822,8 @@ lines rather than matching their text.
     embedded-only project (no `objects/` dir — save leaves `events` fully
     embedded, byte-for-byte unchanged from before this feature existed),
     a `.zip` export/import round-trip, and a real bundled sample
-    (`samples/maze_1`, copied to a temp dir first — `_save_to_folder`
-    itself refuses to write into `samples/`) proving every real object's
+    (`examples/maze_1`, copied to a temp dir first — `_save_to_folder`
+    itself refuses to write into `examples/`) proving every real object's
     actual events survive a save→reload cycle, not just a synthetic
     fixture's. Full suite 2903 → 2913 passed, 0 failed across this
     session's commits.
@@ -2572,7 +2572,7 @@ behaviour/value ranges (the baseline both targets match), Kivy's existing
 bare-name resolution onto `self.random`/`.irandom`/`.choose`, Kivy codegen
 + compile checks, a REAL execution proof against the actual exported
 `base_object.py`'s `GameObject` class (not just source text — built via a
-real `KivyExporter` export of `samples/plateforme_2`, matching
+real `KivyExporter` export of `examples/plateforme_2`, matching
 `test_kivy_vertical_convention.py`'s own established harness) locking in
 the pre-existing methods' value ranges (nothing exercised those at
 runtime before), an end-to-end `direction_expr="choose(...)"` run against

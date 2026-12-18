@@ -6,7 +6,7 @@ docs/RAYCAST_CEILINGS_TELEPORT_PLAN.md, D5: a small two-room game built to show 
 Height) and a SEAMLESS TELEPORT (Go to Room Seamlessly). Committed (like gen_raycast_5_stairs.py) so
 the rooms can be regenerated; tests/test_raycast_6_sample.py pins the committed files against it.
 
-    python tools/gen_raycast_6_junction.py            # (re)write samples/raycast_6
+    python tools/gen_raycast_6_junction.py            # (re)write examples/raycast_6
     python tools/gen_raycast_6_junction.py --check    # exit 1 if the files differ
 
 Both rooms are 15 x 15 cells of 32 px (x right, y down). They share one geometry -- a low CORRIDOR
@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "samples" / "raycast_6"
+OUT = ROOT / "examples" / "raycast_6"
 CELL = 32
 SIZE = 15
 STAMP = "2026-11-23T00:00:00.000000"     # fixed, so regenerating changes nothing
@@ -216,7 +216,7 @@ def room(room_index):
 def sprites():
     meta = {}
     for name, src in COPIED_SPRITES.items():
-        m = json.loads((ROOT / "samples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
+        m = json.loads((ROOT / "examples" / src / "sprites" / f"{name}.json").read_text(encoding="utf-8"))
         m.update(created=STAMP, modified=STAMP)
         meta[name] = m
     for name in PLACEHOLDERS:
@@ -264,7 +264,7 @@ def write(out=OUT):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     for name, src in COPIED_SPRITES.items():
-        shutil.copyfile(ROOT / "samples" / src / "sprites" / f"{name}.png",
+        shutil.copyfile(ROOT / "examples" / src / "sprites" / f"{name}.png",
                         out / "sprites" / f"{name}.png")
     for name, rgb in PLACEHOLDERS.items():
         _write_png(out / "sprites" / f"{name}.png", rgb)

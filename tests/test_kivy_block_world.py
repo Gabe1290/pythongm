@@ -24,7 +24,7 @@ from export.Kivy.code_generator import ActionCodeGenerator  # noqa: E402
 from export.Kivy.kivy_exporter import KivyExporter  # noqa: E402
 from utils.project_file_merge import merge_object_file  # noqa: E402
 
-SAMPLE = REPO_ROOT / "samples" / "block_world_1"
+SAMPLE = REPO_ROOT / "examples" / "block_world_1"
 
 
 # ---------------------------------------------------------------------------

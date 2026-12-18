@@ -35,7 +35,7 @@ def test_handle_keyboard_event_checks_anykey_before_the_specific_key_logic():
 
 def test_two_bundled_samples_author_anykey_and_would_be_stuck_without_this():
     for name in ("maze_4", "plateforme_3"):
-        proj = ROOT / "samples" / name
+        proj = ROOT / "examples" / name
         found = any('"anykey"' in f.read_text(encoding="utf-8")
                     for f in (proj / "objects").glob("*.json"))
         assert found, name
@@ -57,7 +57,7 @@ def browser():
 
 def test_pressing_any_key_advances_past_maze_4s_start_screen(browser):
     from export.HTML5.html5_exporter import HTML5Exporter
-    src = ROOT / "samples" / "maze_4"
+    src = ROOT / "examples" / "maze_4"
     out = Path(tempfile.mkdtemp(prefix="html5_anykey_")) / "out"
     out.mkdir(parents=True)
     assert HTML5Exporter().export(src, out)

@@ -84,14 +84,14 @@ def test_every_named_sample_exists():
                    "reseau_1", "reseau_2", "reseau_3", "reseau_4",
                    "fichier_1", "microbit_1"):
         assert sample in text, "%s is not covered by the checklist" % sample
-        assert (REPO_ROOT / "samples" / sample / "project.json").exists()
+        assert (REPO_ROOT / "examples" / sample / "project.json").exists()
 
 
 def test_views_1_window_and_room_sizes_are_as_stated():
     """The checklist says an 800x600 window over a 2400x800 room, and tells the
     reader that seeing the whole room means a regression. Those numbers have to
     be right or the instruction is misleading."""
-    data = json.loads((REPO_ROOT / "samples" / "views_1" /
+    data = json.loads((REPO_ROOT / "examples" / "views_1" /
                        "project.json").read_text(encoding="utf-8"))
     settings = data.get("settings", {})
     assert settings.get("window_width") == 800
@@ -107,7 +107,7 @@ def test_views_1_window_and_room_sizes_are_as_stated():
 def test_block_world_help_overlay_line_count_is_as_stated():
     """The checklist says H shows a 7-line overlay. If a line is added or
     removed the reader would count wrong and report a phantom bug."""
-    events = json.loads((REPO_ROOT / "samples" / "block_world_1" / "objects" /
+    events = json.loads((REPO_ROOT / "examples" / "block_world_1" / "objects" /
                          "obj_person.json").read_text(encoding="utf-8"))
     lines = json.dumps(events).count('"draw_text"')
     assert lines == 7, "the overlay now has %d lines, not 7" % lines
@@ -230,7 +230,7 @@ def test_the_block_world_view_settings_are_as_stated():
             elif isinstance(node, list):
                 for v in node:
                     walk(v)
-        walk(json.loads((REPO_ROOT / "samples" / sample / "project.json").read_text(encoding="utf-8")))
+        walk(json.loads((REPO_ROOT / "examples" / sample / "project.json").read_text(encoding="utf-8")))
         assert found, sample
         for params in found:
             assert params.get("render_distance") == "8" and params.get("columns") == "128", (sample, params)

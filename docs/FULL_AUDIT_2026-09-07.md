@@ -182,7 +182,7 @@ exists, so the English fallback is correct).
 - [x] **M3 — Object rename ignores room instances keyed `"object"` (the legacy key still shipped in samples).**
   `core/asset_manager.py:620` only rewrites `instance["object_name"]`.
   The runtime (`runtime/room.py:213`) and room editor accept
-  `instance["object"]` as well, and `samples/plateforme_1/rooms/niveau_01.json`
+  `instance["object"]` as well, and `examples/plateforme_1/rooms/niveau_01.json`
   uses it for all 120 instances. Renaming an object in such a project
   leaves every placed instance pointing at the old name → they vanish at
   runtime. *Fix:* check both keys (and normalise to `object_name` on the

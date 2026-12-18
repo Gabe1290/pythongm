@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw raycast_4's locked-gate sprite (samples/raycast_4/sprites/spr_gate.png).
+"""Draw raycast_4's locked-gate sprite (examples/raycast_4/sprites/spr_gate.png).
 
 Why this exists: obj_goal and obj_key both pointed at `spr_key`, so the exit
 you are looking for was drawn as another gold key -- in a level whose entire
@@ -27,7 +27,7 @@ except ImportError:
 
 SIZE = 32
 OUT = (Path(__file__).resolve().parent.parent
-       / "samples" / "raycast_4" / "sprites" / "spr_gate.png")
+       / "examples" / "raycast_4" / "sprites" / "spr_gate.png")
 
 VOID = (26, 24, 32, 255)        # the dark beyond the bars
 BAR = (86, 90, 102, 255)        # cold steel, no warmth that could read as gold

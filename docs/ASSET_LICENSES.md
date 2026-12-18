@@ -23,19 +23,19 @@ MIT license.
 
 **Scope:** all image files under
 
-- `samples/plateforme_1/`
-- `samples/plateforme_2/`
-- `samples/plateforme_3/`
+- `examples/plateforme_1/`
+- `examples/plateforme_2/`
+- `examples/plateforme_3/`
 
 (39 PNGs total — penguin/walker sprites such as `spr_pingus_*`, monsters,
 flyers, ladders, blocks, bonuses, markers, and the snow/sky backgrounds.
 `plateforme_4/` and `plateforme_5/` used the same art but were removed
-from the bundled set pending import cleanup — see `samples/README.md`;
+from the bundled set pending import cleanup — see `examples/README.md`;
 their original `.gmk` sources are still tracked for a future re-import.)
 
 **Origin:** these graphics are taken from **Pingus**, the free/libre
 Lemmings-style game by Ingo Ruhnke and contributors. They were brought into
-these samples via the GameMaker `.gmk` teaching projects (`samples/plateforme_*.gmk`)
+these samples via the GameMaker `.gmk` teaching projects (`examples/plateforme_*.gmk`)
 and then converted to native pygm2 projects by `importers/gmk_importer.py`.
 Some sprites were resized, recoloured, or re-exported in that process, so the
 bundled PNGs are **derivative works** of the original Pingus art.
@@ -73,7 +73,7 @@ MIT-licensed IDE code does not:
    from one of them) distributes GPL art and must therefore: keep these
    attribution/notice files, include the GPL license text, and make the art's
    source / preferred-editable form available on request, per the GPL.
-4. Each `samples/plateforme_*/` folder carries a `CREDITS.txt` so this notice
+4. Each `examples/plateforme_*/` folder carries a `CREDITS.txt` so this notice
    travels with the assets when the IDE copies a sample into a user's projects
    folder.
 
@@ -93,20 +93,20 @@ MIT-licensed IDE code does not:
 **Scope:** these specific files were created by the pygm2 author
 (Gabriel Thullen), not imported:
 
-- `samples/maze_1/sprites/spr_person.png`
-- `samples/maze_1/sprites/spr_wall.png`
+- `examples/maze_1/sprites/spr_person.png`
+- `examples/maze_1/sprites/spr_wall.png`
 
 **License:** **CC0 1.0 Universal** (Public Domain Dedication), SPDX `CC0-1.0`.
 To the extent possible under law the author has waived all copyright and
 related rights; these files may be reused for any purpose, including
 commercial, without attribution. Full text: [`licenses/CC0-1.0.txt`](../licenses/CC0-1.0.txt).
-`samples/maze_1/CREDITS.txt` carries this notice so it travels with the assets
+`examples/maze_1/CREDITS.txt` carries this notice so it travels with the assets
 when the IDE copies the sample into a user's projects folder.
 
 ### Remaining maze assets
 
-**Status: TODO.** Origin of the *other* image files under `samples/maze_1/`
-(e.g. `spr_goal.png`, backgrounds), `samples/maze_2/`, and `samples/maze_3/` is
+**Status: TODO.** Origin of the *other* image files under `examples/maze_1/`
+(e.g. `spr_goal.png`, backgrounds), `examples/maze_2/`, and `examples/maze_3/` is
 not yet documented. To be completed in a follow-up (these were imported from
 GameMaker 8.x `.gmk` projects).
 

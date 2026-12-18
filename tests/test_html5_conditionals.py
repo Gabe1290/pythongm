@@ -88,5 +88,5 @@ def test_samples_that_use_these_still_export():
     out = Path(tempfile.mkdtemp(prefix="h1_export_"))
     ex = HTML5Exporter()
     for sample in ("plateforme_3", "maze_3"):
-        assert ex.export(REPO_ROOT / "samples" / sample, out), sample
+        assert ex.export(REPO_ROOT / "examples" / sample, out), sample
     assert (out / "Plateforme_3.html").exists() or list(out.glob("*.html"))

@@ -33,8 +33,8 @@ pytestmark = skip_without_pygame
 
 import pygame  # noqa: E402
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "mon_bloc_1" / "project.json")
-SAMPLE_DIR = REPO_ROOT / "samples" / "mon_bloc_1"
+PROJECT_JSON = str(REPO_ROOT / "examples" / "mon_bloc_1" / "project.json")
+SAMPLE_DIR = REPO_ROOT / "examples" / "mon_bloc_1"
 
 
 def _run(frames, on_frame=None):
@@ -178,7 +178,7 @@ class TestSampleRegistration:
     def test_registered_in_welcome_tab_and_smoke(self):
         from widgets.welcome_tab import SAMPLE_PROJECTS
         from tools.smoke_run_samples import SAMPLES
-        assert ("samples/mon_bloc_1", "My Blocks — Lesson 1") in SAMPLE_PROJECTS
+        assert ("examples/mon_bloc_1", "My Blocks — Lesson 1") in SAMPLE_PROJECTS
         assert "mon_bloc_1" in SAMPLES
 
     def test_guides_exist(self):

@@ -36,7 +36,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from export.Kivy.kivy_exporter import KivyExporter  # noqa: E402
 
-SAMPLE = REPO_ROOT / "samples" / "plateforme_2"
+SAMPLE = REPO_ROOT / "examples" / "plateforme_2"
 TEX_W, TEX_H = 132, 132   # the fake tile sheet's size; crop flips against it
 
 
@@ -366,7 +366,7 @@ def test_a_sample_with_no_tiles_still_exports_a_valid_scene():
     """Most rooms have no tile layer at all, so the empty case is the common
     one -- it must still declare ROOM_TILES and compile."""
     out = Path(tempfile.mkdtemp(prefix="kivy_notiles_"))
-    sample = REPO_ROOT / "samples" / "maze_1"
+    sample = REPO_ROOT / "examples" / "maze_1"
     assert KivyExporter(_merged_project(sample), sample, out).export()
 
     scenes = [f for f in (out / "game" / "scenes").glob("*.py")

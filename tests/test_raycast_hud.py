@@ -23,7 +23,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 import pygame  # noqa: E402
 
-PROJECT = str(REPO_ROOT / "samples" / "raycast_2" / "project.json")
+PROJECT = str(REPO_ROOT / "examples" / "raycast_2" / "project.json")
 
 # Somewhere the first-person view never paints: raycast_2's sky is drawn over
 # the top half and the floor over the bottom, but both stop short of the far

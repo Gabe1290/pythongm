@@ -3,7 +3,7 @@
 Blockly shows GameMaker-style flat questions folded into nested if/else
 (flat_conditionals.fold_events). Blockly delivers the load's own change events
 a tick after the load returns, after the "loading" flag had cleared, so the
-folded form came straight back as an "edit": samples/maze_1's obj_goal went
+folded form came straight back as an "edit": examples/maze_1's obj_goal went
 from four actions (If next room exists / Next room / Else / Restart game) to
 one nested action in the Events list just by looking at the blocks.
 
@@ -24,7 +24,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-GOAL = json.loads((ROOT / "samples" / "maze_1" / "objects" / "obj_goal.json")
+GOAL = json.loads((ROOT / "examples" / "maze_1" / "objects" / "obj_goal.json")
                   .read_text(encoding="utf-8"))["events"]
 
 

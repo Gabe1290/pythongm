@@ -4,7 +4,7 @@ User-reported after the first ~10% of the manual test pass. All five live
 in the IDE shell — none touch the runtime, save format, or event loop:
 
 1. Bundled platformer samples displayed as "plateforme_N_refresh2" (the
-   leftover working name was baked into samples/plateforme_N/project.json).
+   leftover working name was baked into examples/plateforme_N/project.json).
 2. A "Close Project" File-menu action (return to the Welcome tab without
    quitting the IDE) was missing.
 3. The toolbar "Test Game" icon should read as a green Run triangle, not
@@ -52,7 +52,7 @@ REPO_ROOT = Path(__file__).parent.parent
                                     "plateforme_1", "plateforme_2",
                                     "plateforme_3"])
 def test_sample_name_has_no_working_suffix(sample):
-    data = json.loads((REPO_ROOT / "samples" / sample / "project.json").read_text(encoding="utf-8"))
+    data = json.loads((REPO_ROOT / "examples" / sample / "project.json").read_text(encoding="utf-8"))
     assert data["name"] == sample, (
         f"{sample}/project.json name should be the clean '{sample}', not a "
         f"leftover working name; got {data['name']!r}"

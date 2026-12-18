@@ -1,4 +1,4 @@
-"""samples/raycast_9 ("Open Stairs" / « L'escalier ouvert »).
+"""examples/raycast_9 ("Open Stairs" / « L'escalier ouvert »).
 
 The committed files must match tools/gen_raycast_9_pyramid.py, the pyramid's
 four rings must really be symmetric (not just visually similar), and the
@@ -27,7 +27,7 @@ import pygame  # noqa: E402
 
 import gen_raycast_9_pyramid as gen  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "raycast_9"
+SAMPLE = ROOT / "examples" / "raycast_9"
 
 
 def test_the_committed_files_match_the_generator():
@@ -162,7 +162,7 @@ def test_climbing_the_east_face_works_just_as_well():
 
 def test_registered_in_the_welcome_tab_the_smoke_run_and_french():
     welcome = (ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8")
-    assert '("samples/raycast_9", "2.5 D — Level 9")' in welcome
+    assert '("examples/raycast_9", "2.5 D — Level 9")' in welcome
     smoke = (ROOT / "tools" / "smoke_run_samples.py").read_text(encoding="utf-8")
     assert '"raycast_9"' in smoke
     fr = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")

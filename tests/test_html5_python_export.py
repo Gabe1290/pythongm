@@ -1,7 +1,7 @@
 """HTML5 export: Python (execute_code) bridge, mouse dispatch, object-file merge.
 
 The HTML5 engine historically had no mouse events and no execute_code
-support (a draw-queue + mouse game like samples/match3_1 exported to a
+support (a draw-queue + mouse game like examples/match3_1 exported to a
 dead page), and the exporter read object events only from project.json's
 embedded copies, which go stale (objects/<name>.json is the source of
 truth the project loader prefers). These tests pin:
@@ -34,7 +34,7 @@ from export.HTML5.html5_exporter import HTML5Exporter  # noqa: E402
 def match3_html(tmp_path_factory):
     out = tmp_path_factory.mktemp("html5_export")
     exporter = HTML5Exporter()
-    assert exporter.export(REPO_ROOT / "samples" / "match3_1", out)
+    assert exporter.export(REPO_ROOT / "examples" / "match3_1", out)
     return (out / "Match3Game.html").read_text(encoding="utf-8")
 
 

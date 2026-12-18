@@ -5,7 +5,7 @@ and is called from every render path, and every layout constant and colour in
 export_html5.js equals the Python one. Where Playwright + Chromium are
 installed (the dev box) the layout is fuzz-compared against layout.py, the
 canvas output is compared pixel-for-pixel at every control against pygame's,
-and a real export of ``samples/microbit_1`` is checked to paint the board
+and a real export of ``examples/microbit_1`` is checked to paint the board
 where the layout says it is.
 """
 import functools
@@ -113,7 +113,7 @@ def game_page(tmp_path_factory):
 
     work = tmp_path_factory.mktemp("mb_h3")
     proj = work / "proj"
-    shutil.copytree(ROOT / "samples" / "microbit_1", proj)
+    shutil.copytree(ROOT / "examples" / "microbit_1", proj)
     out = work / "out"
     out.mkdir()
     assert HTML5Exporter().export(proj, out, {})

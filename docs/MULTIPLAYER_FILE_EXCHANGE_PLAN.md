@@ -13,7 +13,7 @@ globals, all six lifecycle events (`file_session_started`,
 screen (`host_game_files(show_lobby=true)` / `join_game_files(folder=
 "auto")`) so a player can type a real shared-folder path instead of
 hand-editing the action — with real translated action names in all 10
-shipped languages — plus `samples/fichier_1`, the finished bundled
+shipped languages — plus `examples/fichier_1`, the finished bundled
 Tic-Tac-Toe sample exercising the whole loop end to end, including the
 new connect-screen join flow (74 dedicated tests across
 `test_multiplayer_files_{session,tier_a,connect_screen}.py` +
@@ -34,7 +34,7 @@ action surface" below), added the two payload globals, and landed
 `send_network_message_files`/`network_message_files` with the same
 `..._files` naming. Diffed `wiki/FileExchange.md`/`_fr.md` and Tutorial 10
 against the real `extensions/multiplayer_files/` source and
-`samples/fichier_1` and fixed every drift — action/event names, the
+`examples/fichier_1` and fixed every drift — action/event names, the
 `global.round_number` starting at **1** not 0, an unset shared variable
 reading as **`0`**, and the "non-active player must also call End Turn
 (File Exchange) every round" requirement (missed originally, confirmed
@@ -225,14 +225,14 @@ than genre appeal:
   nothing here competes for the student's attention with the networking
   concepts being taught.
 
-The bundled **sample** (`samples/`, name and edition-filter prefix TBD at
+The bundled **sample** (`examples/`, name and edition-filter prefix TBD at
 Phase 2, see "Proposed phases") is the finished, polished version — open
 it and play. The **Tutorial** builds an equivalent project from scratch,
 incrementally, independent of the sample the way every other Tutorial is
 independent of any bundled sample with a similar theme (no bundled sample
 matches any of Tutorials 01–09's own build targets either — Pong, Breakout,
 Sokoban etc. exist only as what a student builds by following along, never
-as a pre-shipped `samples/` entry — confirmed by checking, not assumed).
+as a pre-shipped `examples/` entry — confirmed by checking, not assumed).
 Building the *same* game twice, independently, means the tutorial can stay
 purely pedagogical (small steps, testable after each) without being
 constrained to match the sample's exact code shape.
@@ -503,7 +503,7 @@ review/commit boundary, full suite green after each, matching this repo's
    `network_message_files`, not `network_message`, for the identical
    plugin_loader collision reason the two `..._files` actions were
    renamed in Phase 1 (see "Proposed action surface" above).
-   `samples/fichier_1` ("File Exchange — Tic-Tac-Toe"): the finished,
+   `examples/fichier_1` ("File Exchange — Tic-Tac-Toe"): the finished,
    polished Tic-Tac-Toe sample, host is X, joiner is O, `h`/`j`
    keyboard-press hosts/joins straight from Test Game (the reseau_4
    pattern), turn order from `global.round_number`'s parity, the
@@ -569,7 +569,7 @@ review/commit boundary, full suite green after each, matching this repo's
    (mirroring `join_game`'s `host="auto"`) to open the screen and type
    the path in, instead of hand-editing the action's parameter.
    **One real correctness bug found while wiring this into
-   `samples/fichier_1`, not anticipated when this phase was scoped**:
+   `examples/fichier_1`, not anticipated when this phase was scoped**:
    `join_game_files(folder="auto")` can be cancelled at the connect
    screen, but the sample's own `h`/`j` handlers set `my_mark`/`connected`
    *synchronously* right after the join/host call, GameMaker-action-list
@@ -607,7 +607,7 @@ review/commit boundary, full suite green after each, matching this repo's
    headlessly, `folder="auto"` with no screen cancels cleanly, and --
    driven through a REAL pygame modal with a pre-posted QUIT event, not
    just asserting the wiring compiles -- cancelling the lobby actually
-   tears hosting down). `samples/fichier_1` and both READMEs
+   tears hosting down). `examples/fichier_1` and both READMEs
    updated to the new join flow.
 5. **Manual QA on real hardware**: two machines against a real school (or
    at least a real Windows-share-mounted) drive, not just a local temp
@@ -685,7 +685,7 @@ over the same file:**
 | Track E owns | Track T owns |
 |---|---|
 | `extensions/multiplayer_files/**` | `wiki/FileExchange.md` + `_fr.md` (+ cross-links in other wiki pages) |
-| `samples/<name>/**` + its generator script | `Tutorials/10_file_exchange_multiplayer/**` + `Tutorials/fr/10_file_exchange_multiplayer/**` |
+| `examples/<name>/**` + its generator script | `Tutorials/10_file_exchange_multiplayer/**` + `Tutorials/fr/10_file_exchange_multiplayer/**` |
 | the sample's `README.md`/`README.fr.md` | `Tutorials/thumbnails/10_file_exchange_multiplayer.png` |
 | its own addition to `tools/smoke_run_samples.py` | its own addition to `Tutorials/index.json` |
 | its own addition to `tests/test_edition_sample_filter.py`'s advanced-prefix tuple | its own exclusion added to `config/editions.py`'s `tutorial_folders` whitelist |

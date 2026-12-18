@@ -50,7 +50,7 @@ def rand_events(rng):
 
 def sample_events():
     out = []
-    for f in sorted((ROOT / "samples").glob("*/objects/*.json")):
+    for f in sorted((ROOT / "examples").glob("*/objects/*.json")):
         events = json.loads(f.read_text(encoding="utf-8")).get("events")
         if events:
             out.append(events)

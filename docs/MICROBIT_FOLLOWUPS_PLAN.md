@@ -186,7 +186,7 @@ catch a wrong Kivy API call. One A9 bug class (the unconditional `Triangle` impo
 only this way.
 
 **Scope it hard** or it never ends: add a *second* worker scenario per area, each in its own
-commit, in this order of likely yield — (1) a generated `main.py` for `samples/plateforme_3`
+commit, in this order of likely yield — (1) a generated `main.py` for `examples/plateforme_3`
 imports and builds its first scene; (2) the raycast scene overlay renders a frame with a non-black
 pixel; (3) the draw queue's `sprite` command with `subimage` crops. Stop after the three; each
 either passes (record it) or exposes a real bug (fix it in that commit).
@@ -207,7 +207,7 @@ subprocess worker; the worker must exit on its own with a hard timeout so it can
 
 Dropped in S10 because templates are core (`resources/templates/<id>` plus a fixed combo in the
 New Project dialog; see `docs/MICROBIT_EXTENSION_PLAN.md` "Decided in S10"). Revisit only on
-request. If done: the smallest change is a template that copies `samples/microbit_1`'s
+request. If done: the smallest change is a template that copies `examples/microbit_1`'s
 structure with the extension pre-activated, via an extension-contributed template hook rather
 than editing the combo by hand — which is itself a new core seam, so confirm demand first.
 

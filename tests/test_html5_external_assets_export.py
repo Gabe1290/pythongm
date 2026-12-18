@@ -20,7 +20,7 @@ from export.HTML5.html5_exporter import HTML5Exporter, _copy_asset_file  # noqa:
 
 
 def _copy_sample(name="maze_1"):
-    src = REPO_ROOT / "samples" / name
+    src = REPO_ROOT / "examples" / name
     tmp = Path(tempfile.mkdtemp(prefix="ext_assets_"))
     proj = tmp / "proj"
     shutil.copytree(src, proj)

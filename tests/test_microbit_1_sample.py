@@ -19,7 +19,7 @@ os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-SAMPLE = REPO_ROOT / "samples" / "microbit_1"
+SAMPLE = REPO_ROOT / "examples" / "microbit_1"
 PROJECT_JSON = str(SAMPLE / "project.json")
 LABEL = "micro:bit — Dice and Moods"
 
@@ -95,7 +95,7 @@ def test_help_text_is_quoted_so_it_is_not_evaluated():
 
 def test_welcome_tab_lists_the_sample():
     from widgets.welcome_tab import SAMPLE_PROJECTS
-    assert ("samples/microbit_1", LABEL) in SAMPLE_PROJECTS
+    assert ("examples/microbit_1", LABEL) in SAMPLE_PROJECTS
 
 
 def test_beginner_edition_offers_it_but_not_junior():

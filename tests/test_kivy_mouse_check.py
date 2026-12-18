@@ -47,7 +47,7 @@ def game_dir():
     from export.Kivy.kivy_exporter import KivyExporter
     from test_kivy_parity_batch import _load_project
     out = Path(tempfile.mkdtemp(prefix="kivy_mouse_")) / "export"
-    assert KivyExporter(_load_project("maze_1"), ROOT / "samples" / "maze_1", out).export()
+    assert KivyExporter(_load_project("maze_1"), ROOT / "examples" / "maze_1", out).export()
     return out / "game"
 
 
@@ -144,7 +144,7 @@ def test_over_object_is_false_for_a_spriteless_instance_and_in_region_is_never_t
 
 def test_a_real_scene_tracks_real_touch_calls(game_dir):
     pytest.importorskip("kivy")
-    project = json.loads((ROOT / "samples" / "maze_1" / "project.json").read_text(encoding="utf-8"))
+    project = json.loads((ROOT / "examples" / "maze_1" / "project.json").read_text(encoding="utf-8"))
     room = next(iter(project["assets"]["rooms"]))
     text = (game_dir / "scenes" / f"{room}.py").read_text(encoding="utf-8")
     cls = next(line.split("class ")[1].split("(")[0] for line in text.splitlines()

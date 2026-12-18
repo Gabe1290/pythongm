@@ -79,8 +79,8 @@ def test_runtime_canonical_halign_still_works():
 # --- sample data hygiene --------------------------------------------------
 
 def test_maze_4_sample_uses_canonical_halign():
-    for path in ("samples/maze_4/objects/controller_main.json",
-                 "samples/maze_4/project.json"):
+    for path in ("examples/maze_4/objects/controller_main.json",
+                 "examples/maze_4/project.json"):
         blob = (REPO_ROOT / path).read_text(encoding="utf-8")
         data = json.loads(blob)
         assert '"align"' not in blob, f"{path} still carries legacy GM align key"

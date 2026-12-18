@@ -3,7 +3,7 @@
 Bundled samples collapse into one "Choose a sample" dropdown, so there's no
 per-card surface for a docs button; SampleDocsDialog is the per-sample docs
 entry point instead (sample list + rendered README). The README files ship
-inside the frozen build (PyGameMaker.spec bundles the samples/ tree) and resolve
+inside the frozen build (PyGameMaker.spec bundles the examples/ tree) and resolve
 via the same repo_root the dropdown uses, so the viewer works from source and
 from a compiled executable alike.
 
@@ -52,7 +52,7 @@ def test_lists_only_existing_samples(_qapp):
     assert "2.5 D — Level 1" in labels
     assert "2.5 D — Level 2" in labels
     # A bogus entry that does not exist on disk is filtered out.
-    dlg2 = _dialog(_qapp, samples=[("samples/does_not_exist", "Ghost")])
+    dlg2 = _dialog(_qapp, samples=[("examples/does_not_exist", "Ghost")])
     assert dlg2.sample_labels() == []
 
 
@@ -62,23 +62,23 @@ def test_guide_follows_the_ide_language_with_english_fallback(_qapp, tmp_path, m
     exists and fall back to English when it doesn't, so a partial rollout of
     translations is safe."""
     from widgets.welcome_tab import SampleDocsDialog
-    sample = tmp_path / "samples" / "demo"
+    sample = tmp_path / "examples" / "demo"
     sample.mkdir(parents=True)
     (sample / "README.md").write_text("# English guide", encoding="utf-8")
     (sample / "README.fr.md").write_text("# Guide en français", encoding="utf-8")
 
-    dlg = SampleDocsDialog([("samples/demo", "Demo")], tmp_path)
+    dlg = SampleDocsDialog([("examples/demo", "Demo")], tmp_path)
 
     monkeypatch.setattr(SampleDocsDialog, "_guide_language", staticmethod(lambda: "fr"))
-    assert dlg.guide_path("samples/demo").name == "README.fr.md"
+    assert dlg.guide_path("examples/demo").name == "README.fr.md"
 
     # a language with no translation yet -> English
     monkeypatch.setattr(SampleDocsDialog, "_guide_language", staticmethod(lambda: "de"))
-    assert dlg.guide_path("samples/demo").name == "README.md"
+    assert dlg.guide_path("examples/demo").name == "README.md"
 
     # English itself -> the base file
     monkeypatch.setattr(SampleDocsDialog, "_guide_language", staticmethod(lambda: "en"))
-    assert dlg.guide_path("samples/demo").name == "README.md"
+    assert dlg.guide_path("examples/demo").name == "README.md"
 
 
 def test_guide_language_reads_the_language_manager_singleton(_qapp):
@@ -97,7 +97,7 @@ def test_renders_selected_readme(_qapp, monkeypatch):
     # and the English assertions below would fail for the wrong reason.
     monkeypatch.setattr(SampleDocsDialog, "_guide_language", staticmethod(lambda: "en"))
     dlg = _dialog(_qapp)
-    assert dlg.select_sample("samples/views_1")
+    assert dlg.select_sample("examples/views_1")
     text = dlg.rendered_text()
     # The README's H1 and a distinctive phrase survive markdown rendering.
     assert "Views — Level 1" in text
@@ -116,11 +116,11 @@ def test_every_sample_ships_a_french_guide(_qapp, monkeypatch):
     from widgets.welcome_tab import SampleDocsDialog
     monkeypatch.setattr(SampleDocsDialog, "_guide_language", staticmethod(lambda: "fr"))
     dlg = _dialog(_qapp)
-    roots = sorted(p for p in (dlg._repo_root / "samples").iterdir()
+    roots = sorted(p for p in (dlg._repo_root / "examples").iterdir()
                    if (p / "README.md").is_file())
     assert len(roots) >= 15
     missing = [r.name for r in roots
-               if dlg.guide_path(f"samples/{r.name}").name != "README.fr.md"]
+               if dlg.guide_path(f"examples/{r.name}").name != "README.fr.md"]
     assert not missing, f"samples without a French guide: {missing}"
 
 
@@ -132,12 +132,12 @@ def test_first_sample_selected_by_default(_qapp):
 
 def test_missing_readme_shows_placeholder(_qapp, tmp_path):
     # A sample folder with a project.json but no README.md.
-    sample = tmp_path / "samples" / "no_docs"
+    sample = tmp_path / "examples" / "no_docs"
     sample.mkdir(parents=True)
     (sample / "project.json").write_text("{}", encoding="utf-8")
     from widgets.welcome_tab import SampleDocsDialog
-    dlg = SampleDocsDialog([("samples/no_docs", "No Docs")], tmp_path)
-    assert dlg.select_sample("samples/no_docs")
+    dlg = SampleDocsDialog([("examples/no_docs", "No Docs")], tmp_path)
+    assert dlg.select_sample("examples/no_docs")
     assert "No documentation" in dlg.rendered_text()
 
 

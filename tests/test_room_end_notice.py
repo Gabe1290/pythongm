@@ -3,7 +3,7 @@ nothing, but no longer silently: the game window shows a notice for a few
 seconds naming the room, the object that asked and the test that avoids it
 ("If Next Room Exists"), in the game's language. GameMaker stops with an
 error here; the engine used to write only a debug log no student sees
-(reported on samples/maze_3, 2026-12-05).
+(reported on examples/maze_3, 2026-12-05).
 """
 import json
 import shutil
@@ -23,7 +23,7 @@ def _project(tmp_path, n_key_actions):
     """maze_3 with the N key doing a bare Next Room (as it did before the
     sample was fixed), so the engine's own behaviour is what is tested."""
     dest = tmp_path / "maze_3"
-    shutil.copytree(ROOT / "samples" / "maze_3", dest)
+    shutil.copytree(ROOT / "examples" / "maze_3", dest)
     for path, get in ((dest / "objects" / "controller_main.json", lambda d: d["events"]),
                       (dest / "project.json",
                        lambda d: d["assets"]["objects"]["controller_main"]["events"])):
@@ -102,7 +102,7 @@ def test_the_notice_is_in_the_games_language_and_is_drawn(tmp_path):
 
 
 def test_the_notice_goes_away_and_repeats_do_not_stack(tmp_path):
-    runner = GameRunner(str(ROOT / "samples" / "maze_3" / "project.json"))
+    runner = GameRunner(str(ROOT / "examples" / "maze_3" / "project.json"))
     runner.show_runtime_notice(["one"])
     runner.show_runtime_notice(["one"])                # asked again: same notice
     assert runner._runtime_notice == ["one"]
@@ -116,7 +116,7 @@ def test_the_notice_goes_away_and_repeats_do_not_stack(tmp_path):
 
 
 def test_previous_room_in_the_first_room_says_so():
-    runner = GameRunner(str(ROOT / "samples" / "maze_3" / "project.json"))
+    runner = GameRunner(str(ROOT / "examples" / "maze_3" / "project.json"))
     runner.language = "en"
     runner.current_room = type("R", (), {"name": "room_start"})()
     runner.goto_previous_room("controller_main")
@@ -135,18 +135,18 @@ def test_long_lines_wrap_to_the_window():
 
 
 def test_maze_3s_keys_check_first_so_the_sample_never_triggers_the_notice():
-    """samples/maze_3's N / P debug keys use If Next / Previous Room Exists,
+    """examples/maze_3's N / P debug keys use If Next / Previous Room Exists,
     like its goal does, so pressing N in the last level does nothing quietly
     -- by the author's own test, not by the engine hiding a mistake."""
-    for path, get in (("samples/maze_3/objects/controller_main.json", lambda d: d["events"]),
-                      ("samples/maze_3/project.json",
+    for path, get in (("examples/maze_3/objects/controller_main.json", lambda d: d["events"]),
+                      ("examples/maze_3/project.json",
                        lambda d: d["assets"]["objects"]["controller_main"]["events"])):
         press = get(json.loads((ROOT / path).read_text(encoding="utf-8")))["keyboard_press"]
         assert press["N"]["actions"] == [{"action": "if_next_room_exists", "parameters": {
             "then_actions": [{"action": "next_room", "parameters": {}}]}}], path
         assert press["P"]["actions"] == [{"action": "if_previous_room_exists", "parameters": {
             "then_actions": [{"action": "previous_room", "parameters": {}}]}}], path
-    runner, seen = _play(ROOT / "samples" / "maze_3", {**SCRIPT, 100: pygame.K_p}, 120,
+    runner, seen = _play(ROOT / "examples" / "maze_3", {**SCRIPT, 100: pygame.K_p}, 120,
                          watch=lambda r: (r.current_room.name, getattr(r, "_runtime_notice", None)))
     assert seen[95] == ("room5", None)        # the fifth N: still room5, no notice
     assert seen[-1] == ("room4", None)        # P still goes back

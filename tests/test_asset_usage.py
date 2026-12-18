@@ -2,7 +2,7 @@
 Tier 1. See docs/ASSET_MANAGER_PLAN.md.
 
 Hand-built project dicts for each reference kind the module claims to
-find, plus a real-sample smoke test (samples/plateforme_3) as a sanity
+find, plus a real-sample smoke test (examples/plateforme_3) as a sanity
 check against realistic data — including the play_sound landmine (a
 plugin action, invisible until load_all_plugins() runs; the module must
 handle this internally, not push it onto every caller).
@@ -179,7 +179,7 @@ def test_find_unused_assets_basic():
 # Real-sample smoke test
 # ---------------------------------------------------------------------------
 
-SAMPLE = REPO_ROOT / "samples" / "plateforme_3"
+SAMPLE = REPO_ROOT / "examples" / "plateforme_3"
 
 
 @pytest.fixture(scope="module")

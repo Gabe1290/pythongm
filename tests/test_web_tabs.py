@@ -34,7 +34,7 @@ def _open(page, kind, name):
 def test_tabs(site, tmp_path):  # noqa: F811
     from playwright.sync_api import sync_playwright
     z = tmp_path / "maze_1.zip"
-    z.write_bytes(_zip_of(ROOT / "samples" / "maze_1"))
+    z.write_bytes(_zip_of(ROOT / "examples" / "maze_1"))
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_context(accept_downloads=True, viewport={"width": 1500, "height": 900}).new_page()

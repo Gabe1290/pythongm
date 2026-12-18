@@ -4,7 +4,7 @@
 Generated, never hand-taken, so they can be remade whenever the sample or the
 IDE changes:
 
-* game frames: samples/maze_3 played by the real engine (GameRunner), in a
+* game frames: examples/maze_3 played by the real engine (GameRunner), in a
   given room after a given number of frames, optionally after a setup step
   (e.g. move the cat onto a trigger) -> ``<name>.png``;
 * event lists: an object's events and actions as the object editor's Events
@@ -27,7 +27,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = ROOT / "samples" / "maze_3"
+SAMPLE = ROOT / "examples" / "maze_3"
 COURSE = ROOT / "docs" / "handouts" / "courses" / "maze_3"
 
 # lesson folder -> {"frames": [(file, room, frames, setup)], "events": [object, ...]}

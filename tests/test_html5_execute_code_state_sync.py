@@ -175,7 +175,7 @@ def page():
     sync_api = pytest.importorskip("playwright.sync_api")
     from export.HTML5.html5_exporter import HTML5Exporter
     src = Path(tempfile.mkdtemp(prefix="pysync_proj_")) / "maze_1"
-    shutil.copytree(ROOT / "samples" / "maze_1", src)
+    shutil.copytree(ROOT / "examples" / "maze_1", src)
     # one inert execute_code so the project NEEDS Python (the engine only loads Pyodide when it does)
     side = src / "objects" / "obj_wall.json"
     data = json.loads(side.read_text(encoding="utf-8"))

@@ -18,7 +18,7 @@ REPO = Path(__file__).resolve().parent.parent
 # Not frozen into the IDE executable (tests, dev tools, data-loaded extensions,
 # virtualenvs and build output).
 EXCLUDED_TOP = {"tests", "tools", "scripts", "venv", ".venv", "build", "dist",
-                "extensions", "plugins", "samples", "Tutorials", "wiki", "docs",
+                "extensions", "plugins", "examples", "Tutorials", "wiki", "docs",
                 ".git", "node_modules"}
 
 

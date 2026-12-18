@@ -38,7 +38,7 @@ def test_file_name_rule_is_the_desktop_one(browser, site):
 
 def _renamed_copy(sample, name, tmp_path):
     folder = tmp_path / "project"
-    shutil.copytree(ROOT / "samples" / sample, folder)
+    shutil.copytree(ROOT / "examples" / sample, folder)
     pj = folder / "project.json"
     data = json.loads(pj.read_text(encoding="utf-8"))
     data["name"] = name
@@ -66,7 +66,7 @@ def _export_in_page(browser, site, folder, tmp_path, language="en"):
 
 @pytest.mark.parametrize("sample,name", [("maze_1", None), ("plateforme_1", " Tom & <Jerry>: niveau 2. ")])
 def test_export_equals_the_desktop_export(browser, site, sample, name, tmp_path, monkeypatch):
-    folder = _renamed_copy(sample, name, tmp_path) if name else ROOT / "samples" / sample
+    folder = _renamed_copy(sample, name, tmp_path) if name else ROOT / "examples" / sample
     py_out = tmp_path / "py"
     py_html = python_export(folder, py_out, monkeypatch)
     py_file = next(py_out.glob("*.html")).name
@@ -82,7 +82,7 @@ def test_export_equals_the_desktop_export(browser, site, sample, name, tmp_path,
 
 
 def test_the_exported_file_plays_on_its_own(browser, site, tmp_path):
-    file_name, html, status = _export_in_page(browser, site, ROOT / "samples" / "maze_1", tmp_path, language="fr")
+    file_name, html, status = _export_in_page(browser, site, ROOT / "examples" / "maze_1", tmp_path, language="fr")
     assert file_name == "maze_1.html"
     assert "maze_1.html" in status and "navigateur" in status       # the message is in the interface language
     game = tmp_path / file_name

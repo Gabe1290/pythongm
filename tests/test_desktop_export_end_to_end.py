@@ -76,7 +76,7 @@ def _run_sample(sample, frames, screenshot=None, language="en", timeout=180):
         extra["PYGM_SCREENSHOT"] = screenshot
     result = subprocess.run(
         [sys.executable, str(RUN_GAME),
-         str(REPO_ROOT / "samples" / sample / "project.json"), language],
+         str(REPO_ROOT / "examples" / sample / "project.json"), language],
         capture_output=True, text=True, timeout=timeout, env=_engine_env(**extra))
     return result, (result.stdout or "") + (result.stderr or "")
 
@@ -299,7 +299,7 @@ def test_a_seeded_sample_renders_identically_twice(tmp_path):
     for shot in (first, second):
         result = subprocess.run(
             [sys.executable, str(RUN_GAME),
-             str(REPO_ROOT / "samples" / "match3_1" / "project.json"), "en"],
+             str(REPO_ROOT / "examples" / "match3_1" / "project.json"), "en"],
             capture_output=True, text=True, timeout=180,
             env=_engine_env(PYGM_MAX_FRAMES=60, PYGM_SCREENSHOT=shot,
                             PYGM_SEED=99))
@@ -322,7 +322,7 @@ def test_an_unseeded_random_sample_differs_from_itself(tmp_path):
         shot = tmp_path / name
         subprocess.run(
             [sys.executable, str(RUN_GAME),
-             str(REPO_ROOT / "samples" / "match3_1" / "project.json"), "en"],
+             str(REPO_ROOT / "examples" / "match3_1" / "project.json"), "en"],
             capture_output=True, text=True, timeout=180,
             env=_engine_env(PYGM_MAX_FRAMES=60, PYGM_SCREENSHOT=shot))
         assert shot.exists()

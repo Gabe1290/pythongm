@@ -40,7 +40,7 @@ def _saved(page, tmp_path, name="out.zip"):
 def test_every_sample_object_opens_without_changing_anything(site, tmp_path):
     from playwright.sync_api import sync_playwright
     for sample in ("maze_1", "plateforme_3"):
-        src = ROOT / "samples" / sample
+        src = ROOT / "examples" / sample
         good = tmp_path / f"{sample}.zip"
         good.write_bytes(_zip_of(src))
         with sync_playwright() as p:
@@ -62,7 +62,7 @@ def test_every_sample_object_opens_without_changing_anything(site, tmp_path):
 
 def test_editing_a_block_changes_the_object_and_only_it(site, tmp_path):
     from playwright.sync_api import sync_playwright
-    src = ROOT / "samples" / "maze_1"
+    src = ROOT / "examples" / "maze_1"
     good = tmp_path / "maze_1.zip"
     good.write_bytes(_zip_of(src))
     with sync_playwright() as p:
@@ -102,7 +102,7 @@ def test_editing_a_block_changes_the_object_and_only_it(site, tmp_path):
 
 def test_an_object_the_blocks_cannot_show_is_locked(site, tmp_path):
     from playwright.sync_api import sync_playwright
-    src = ROOT / "samples" / "maze_1"
+    src = ROOT / "examples" / "maze_1"
     obj = next((src / "objects").glob("*.json"))
     body = json.loads(obj.read_text(encoding="utf-8"))
     body["events"] = {"create": {"actions": [{"action": "not_a_real_action", "parameters": {"x": 1}}]}}

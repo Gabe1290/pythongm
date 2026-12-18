@@ -1,4 +1,4 @@
-"""samples/maze_3 and samples/maze_4 look like maze_2 (2026-12-05): maze_2's
+"""examples/maze_3 and examples/maze_4 look like maze_2 (2026-12-05): maze_2's
 start screen (the title over tiled bricks; centred in maze_4's larger rooms)
 and its brick tile under every level. background_main is gone from both:
 no asset, no file, no reference.
@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-SAMPLES = ROOT / "samples"
+SAMPLES = ROOT / "examples"
 M2_START = json.loads((SAMPLES / "maze_2" / "rooms" / "room_start.json").read_text(encoding="utf-8"))["backgrounds"]
 
 

@@ -86,7 +86,7 @@ def test_samples_list_what_the_web_can_open_and_why_not_the_rest():
     assert {"maze_1", "plateforme_1", "views_1", "sky_strike_1"} <= {s["id"] for s in supported}
     assert any("junior" in s["editions"] for s in supported)
     for s in data:
-        assert (ROOT / "samples" / s["id"] / "project.json").exists()
+        assert (ROOT / "examples" / s["id"] / "project.json").exists()
         assert s["supported"] == (not s["unsupported_reasons"])
     # extension and scripts/fonts samples are refused with a reason, never silently dropped
     assert any("microbit" in r for r in by_id["microbit_1"]["unsupported_reasons"])
@@ -151,7 +151,7 @@ def test_actions_json_makes_every_supported_sample_object_round_trip_in_blockly(
             for s in load("samples.json")["samples"]:
                 if not s["supported"]:
                     continue
-                objects = sorted((ROOT / "samples" / s["id"] / "objects").glob("*.json"))
+                objects = sorted((ROOT / "examples" / s["id"] / "objects").glob("*.json"))
                 page.evaluate("(o) => blocklyApi.setAssetLists({objects: o, sprites: [], sounds: [], rooms: []})",
                               [f.stem for f in objects])
                 for f in objects:

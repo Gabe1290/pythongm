@@ -595,7 +595,7 @@ project's own established convention (every other new teaching feature
 pairs with one).
 
 - **Design: an authoring EXERCISE, not a pre-built custom block.**
-  `samples/mon_bloc_1` ("My Blocks — Lesson 1") is deliberately plain
+  `examples/mon_bloc_1` ("My Blocks — Lesson 1") is deliberately plain
   actions only, no `blockly_workspace` XML — `obj_joueur` has three
   collision events (one per coin colour) that share the exact same
   2-action shape (destroy the coin, add its points), with only the

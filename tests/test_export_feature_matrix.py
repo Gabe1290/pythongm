@@ -46,7 +46,7 @@ STRUCTURAL_ACTIONS = {"else_block", "else_action", "start_block", "end_block", "
 # ---------------------------------------------------------------------------
 
 def _load_project(sample: str) -> dict:
-    root = REPO_ROOT / "samples" / sample
+    root = REPO_ROOT / "examples" / sample
     data = json.loads((root / "project.json").read_text(encoding="utf-8"))
     for name, obj in data["assets"]["objects"].items():
         side = root / "objects" / f"{name}.json"

@@ -148,7 +148,7 @@ def test_matches_desktop_game_sprite_computation_on_a_real_bundled_sample():
     import os
     os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
     import glob
-    candidates = glob.glob(str(REPO_ROOT / "samples" / "*" / "sprites" / "*.png"))
+    candidates = glob.glob(str(REPO_ROOT / "examples" / "*" / "sprites" / "*.png"))
     if not candidates:
         import pytest
         pytest.skip("no sample sprite PNGs available")

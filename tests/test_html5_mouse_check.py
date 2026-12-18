@@ -53,7 +53,7 @@ def browser():
 @pytest.fixture(scope="module")
 def page(browser):
     from export.HTML5.html5_exporter import HTML5Exporter
-    src = ROOT / "samples" / "maze_1"
+    src = ROOT / "examples" / "maze_1"
     out = Path(tempfile.mkdtemp(prefix="html5_mouse_")) / "out"
     out.mkdir(parents=True)
     assert HTML5Exporter().export(src, out)
@@ -166,7 +166,7 @@ def test_mouse_events_carry_room_coordinates_not_canvas_pixels(browser):
     from export.HTML5.html5_exporter import HTML5Exporter
     out = Path(tempfile.mkdtemp(prefix="html5_views_mouse_")) / "out"
     out.mkdir(parents=True)
-    assert HTML5Exporter().export(ROOT / "samples" / "views_1", out)
+    assert HTML5Exporter().export(ROOT / "examples" / "views_1", out)
     pg = browser.new_page(viewport={"width": 1000, "height": 800})
     pg.goto(next(out.glob("*.html")).as_uri())
     pg.wait_for_function("window.game && window.game.currentRoom && window.game.currentRoom.viewsEnabled "

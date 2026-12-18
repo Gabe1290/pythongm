@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = REPO_ROOT / "samples" / "match3_3"
+SAMPLE = REPO_ROOT / "examples" / "match3_3"
 
 REQUIRED_EVENTS = ("create", "mouse_left_press", "step", "draw")
 GEM_COLORS = ("red", "blue", "green", "yellow")
@@ -30,7 +30,7 @@ def _event_code(name):
 
 def test_sample_ships_complete():
     for rel in ("project.json", "objects/obj_GridManager.json", "README.md", "CREDITS.txt"):
-        assert (SAMPLE / rel).exists(), f"samples/match3_3/{rel} is missing"
+        assert (SAMPLE / rel).exists(), f"examples/match3_3/{rel} is missing"
     for room in ROOM_NAMES:
         assert (SAMPLE / "rooms" / f"{room}.json").exists()
     for color in GEM_COLORS:
@@ -41,7 +41,7 @@ def test_sample_ships_complete():
 
 def test_registered_in_welcome_tab():
     from widgets.welcome_tab import SAMPLE_PROJECTS
-    assert ("samples/match3_3", "Match-3 — Level 3") in SAMPLE_PROJECTS
+    assert ("examples/match3_3", "Match-3 — Level 3") in SAMPLE_PROJECTS
 
 
 def test_all_events_present_and_code_compiles():

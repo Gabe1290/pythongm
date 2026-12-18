@@ -1,4 +1,4 @@
-"""Stage P / H6: a real playtest of ``samples/microbit_1`` in headless Chromium.
+"""Stage P / H6: a real playtest of ``examples/microbit_1`` in headless Chromium.
 
 Runs only where Playwright + Chromium are installed (the dev box). The export's
 canvas is compared with the frame the pygame engine renders for the same
@@ -49,7 +49,7 @@ def _desktop_frame(tmp_path, frames=40):
     env = dict(os.environ, PYGM_MAX_FRAMES=str(frames), PYGM_SCREENSHOT=str(shot),
                SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
     subprocess.run([sys.executable, str(ROOT / "runtime" / "run_game.py"),
-                    str(ROOT / "samples" / "microbit_1" / "project.json")],
+                    str(ROOT / "examples" / "microbit_1" / "project.json")],
                    env=env, check=True, capture_output=True, timeout=120)
     from PIL import Image
     return Image.open(shot).convert("RGB")
@@ -61,7 +61,7 @@ def _browser_frame(tmp_path):
     from PIL import Image
 
     proj = tmp_path / "proj"
-    shutil.copytree(ROOT / "samples" / "microbit_1", proj)
+    shutil.copytree(ROOT / "examples" / "microbit_1", proj)
     out = tmp_path / "out"
     out.mkdir()
     assert HTML5Exporter().export(proj, out, {})

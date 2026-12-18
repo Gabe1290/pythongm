@@ -68,7 +68,7 @@ def test_format_guard_agrees_with_the_desktop_on_every_value(tmp_path):
 @needs_node
 @pytest.mark.parametrize("sample", ["maze_1", "plateforme_3", "microbit_1"])
 def test_web_reads_the_desktop_zip_and_saves_it_back_unchanged(tmp_path, sample):
-    src = ROOT / "samples" / sample
+    src = ROOT / "examples" / sample
     zip_in = tmp_path / "in.zip"
     with zipfile.ZipFile(zip_in, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(src.rglob("*")):
@@ -92,7 +92,7 @@ def test_web_reads_the_desktop_zip_and_saves_it_back_unchanged(tmp_path, sample)
 @needs_node
 def test_a_zip_written_by_the_web_opens_with_the_desktop_code(tmp_path):
     from utils.project_compression import ProjectCompressor
-    src = ROOT / "samples" / "maze_1"
+    src = ROOT / "examples" / "maze_1"
     zip_in = tmp_path / "in.zip"
     with zipfile.ZipFile(zip_in, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(src.rglob("*")):

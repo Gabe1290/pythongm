@@ -1,4 +1,4 @@
-"""samples/raycast_5 ("Stairs" / « Les escaliers »), docs/RAYCAST_STAIRS_PLAN.md S12.
+"""examples/raycast_5 ("Stairs" / « Les escaliers »), docs/RAYCAST_STAIRS_PLAN.md S12.
 
 The committed files must match tools/gen_raycast_5_stairs.py, and the level
 must really play through the real GameRunner: walking straight ahead climbs
@@ -26,7 +26,7 @@ import pygame  # noqa: E402
 
 import gen_raycast_5_stairs as gen  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "raycast_5"
+SAMPLE = ROOT / "examples" / "raycast_5"
 
 
 def test_the_committed_files_match_the_generator():
@@ -121,7 +121,7 @@ def test_the_monster_turns_back_at_the_pillar():
 
 def test_registered_in_the_welcome_tab_the_smoke_run_and_french():
     welcome = (ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8")
-    assert '("samples/raycast_5", "2.5 D — Level 5")' in welcome
+    assert '("examples/raycast_5", "2.5 D — Level 5")' in welcome
     smoke = (ROOT / "tools" / "smoke_run_samples.py").read_text(encoding="utf-8")
     assert '"raycast_5"' in smoke
     fr = (ROOT / "translations" / "pygm2_fr.ts").read_text(encoding="utf-8")

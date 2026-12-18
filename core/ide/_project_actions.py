@@ -132,12 +132,12 @@ class ProjectActionsMixin:
             except Exception as e:
                 logger.debug(f"Pre-switch editor flush failed: {e}")
 
-        # If the requested project is under the bundled samples/ folder
+        # If the requested project is under the bundled examples/ folder
         # (clicked from the Welcome dropdown, picked from Recent Projects
         # that retained a pre-rc.12 in-place sample path, or opened by
-        # File → Open Project pointed at samples/), transparently promote
+        # File → Open Project pointed at examples/), transparently promote
         # it to a working copy under <Documents>/PyGameMaker Projects/
-        # before loading. The original samples/ folder stays untouched.
+        # before loading. The original examples/ folder stays untouched.
         if self._is_samples_path(project_path):
             promoted = self._promote_samples_to_working_copy(project_path)
             if promoted is None:
@@ -486,7 +486,7 @@ class ProjectActionsMixin:
         # always under the user's working area.
         try:
             if self._is_samples_path(Path(project_path)):
-                logger.debug(f"Skipping samples/ path in recent projects: {project_path}")
+                logger.debug(f"Skipping examples/ path in recent projects: {project_path}")
                 return
         except Exception:
             pass

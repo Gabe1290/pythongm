@@ -69,7 +69,7 @@ def _bundled_files():
 
 
 def test_every_file_the_export_reads_is_bundled(tmp_path):
-    project = REPO / "samples" / "maze_1"
+    project = REPO / "examples" / "maze_1"
     opened = set()
     real_open = builtins.open
 

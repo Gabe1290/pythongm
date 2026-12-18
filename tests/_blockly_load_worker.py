@@ -1,4 +1,4 @@
-"""Worker for test_blockly_load_does_not_rewrite_events.py: load samples/
+"""Worker for test_blockly_load_does_not_rewrite_events.py: load examples/
 maze_1's obj_goal into the REAL Blockly page (QtWebEngine), make one edit,
 undo it, and print what happened as one JSON line.
 
@@ -37,7 +37,7 @@ def main():
     out = {"page": True}
     pushed = []
     w.events_generated.connect(lambda e: pushed.append(e))
-    goal = json.loads((ROOT / "samples" / "maze_1" / "objects" / "obj_goal.json")
+    goal = json.loads((ROOT / "examples" / "maze_1" / "objects" / "obj_goal.json")
                       .read_text(encoding="utf-8"))["events"]
     events = json.loads(json.dumps(goal))
     w.load_events_data(events)

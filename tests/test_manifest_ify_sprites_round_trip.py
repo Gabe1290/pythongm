@@ -204,7 +204,7 @@ class TestRealSampleRoundTrip:
         import shutil
 
         repo_root = Path(__file__).resolve().parent.parent
-        src = repo_root / "samples" / "maze_1"
+        src = repo_root / "examples" / "maze_1"
         proj_dir = tmp_path / "maze_1_copy"
         shutil.copytree(src, proj_dir)
 

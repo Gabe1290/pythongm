@@ -31,7 +31,7 @@ def _export(sample):
     from export.Kivy.kivy_exporter import KivyExporter
     out = Path(tempfile.mkdtemp(prefix=f"realgame_{sample}_")) / "export"
     project = _load_project(sample)
-    assert KivyExporter(project, ROOT / "samples" / sample, out).export()
+    assert KivyExporter(project, ROOT / "examples" / sample, out).export()
     return out / "game", project
 
 

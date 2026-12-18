@@ -146,7 +146,7 @@ def test_the_maze_3_course_exists():
 @pytest.mark.parametrize("name, path", COURSES, ids=[n for n, _ in COURSES])
 def test_course_metadata_names_a_real_sample(name, path):
     meta = json.loads(_read(path / "course.json"))
-    assert (REPO / "samples" / meta["sample"] / "project.json").is_file()
+    assert (REPO / "examples" / meta["sample"] / "project.json").is_file()
     assert meta["title"]["en"] and meta["title"]["fr"]
 
 

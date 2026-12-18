@@ -15,7 +15,7 @@ and the next begins.
 
 | Fact | Where |
 |---|---|
-| A storey is its own room; the stairs between storeys are identical in both rooms, and **Go to Room Seamlessly** jumps between them with the position, facing, speed, held keys and **view height** carried. | `samples/raycast_7`, `extensions/raycast_2_5d/teleport.py` |
+| A storey is its own room; the stairs between storeys are identical in both rooms, and **Go to Room Seamlessly** jumps between them with the position, facing, speed, held keys and **view height** carried. | `examples/raycast_7`, `extensions/raycast_2_5d/teleport.py` |
 | **Set Floor Height** / **Set Ceiling Height** take an *expression* and only record the value on the instance. Run from a **Step** event, they can change a floor every frame. | `handlers.py` `execute_set_floor_height_action` / `_ceiling_` |
 | The desktop height maps are rebuilt whenever any step's height changes (the cache key includes it). HTML5 (`buildFloorHeights`) and Kivy (`_raycast_build_floor_heights`) rebuild them every frame. **A moving floor is drawn on all three targets.** | `heights.py`, `export_html5.js`, `export_kivy.py` |
 | `global.<name>` reads work in expressions on all three targets. Kivy used to strip them to `0`; `code_generator.resolve_global_refs` now reads the app's globals dict. So **globals can carry the lift's state from room to room.** | `export/Kivy/code_generator.py` |

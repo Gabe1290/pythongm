@@ -205,7 +205,7 @@ def test_minimap_renders_over_raycast_3():
     pass over the first-person view."""
     from runtime.game_runner import GameRunner, GameInstance
 
-    project = str(REPO_ROOT / "samples" / "raycast_3" / "project.json")
+    project = str(REPO_ROOT / "examples" / "raycast_3" / "project.json")
     runner = GameRunner(project)
     runner.language = "en"
     for attr in ("show_message_dialog", "show_highscore_dialog",
@@ -293,7 +293,7 @@ def test_marker_lands_on_the_player_in_the_real_sample():
     actually is, within a pixel of the projected centre."""
     from runtime.game_runner import GameRunner, GameInstance
 
-    project = str(REPO_ROOT / "samples" / "raycast_3" / "project.json")
+    project = str(REPO_ROOT / "examples" / "raycast_3" / "project.json")
     runner = GameRunner(project)
     runner.language = "en"
     for attr in ("show_message_dialog", "show_highscore_dialog",
@@ -369,7 +369,7 @@ def test_minimap_is_off_until_toggled_and_alternates():
     reads 1 and sets it back to 0, so the map never appears."""
     from runtime.game_runner import GameRunner, GameInstance
 
-    runner = GameRunner(str(REPO_ROOT / "samples" / "raycast_3" / "project.json"))
+    runner = GameRunner(str(REPO_ROOT / "examples" / "raycast_3" / "project.json"))
     runner.language = "en"
     for attr in ("show_message_dialog", "show_highscore_dialog",
                  "process_pending_messages"):
@@ -437,7 +437,7 @@ def test_minimap_clears_the_android_dpad():
     dp_y1 = H - (max(y for _, y in corners) + btn)
     dp_y2 = H - min(y for _, y in corners)
 
-    hud = _json.loads((REPO_ROOT / "samples" / "raycast_3" / "objects" /
+    hud = _json.loads((REPO_ROOT / "examples" / "raycast_3" / "objects" /
                        "obj_hud.json").read_text(encoding="utf-8"))
     mm = next(a for a in hud["events"]["draw"]["actions"]
               if a["action"] == "draw_minimap")["parameters"]
@@ -538,7 +538,7 @@ class TestTrailPersistence:
         """Not limited to a literal "true"/"false" string -- show_trail goes
         through _parse_value like every other action parameter, so it can be
         a bare instance variable (e.g. a cheat-code-toggled flag; see
-        samples/raycast_3's Ctrl+C, Ctrl+T cheat in obj_hud.json)."""
+        examples/raycast_3's Ctrl+C, Ctrl+T cheat in obj_hud.json)."""
         room, _ = self._room_with_camera(0, 0)
         ex = _raycast_executor()
         hud = GameInstance("obj_hud", 0, 0, {}, action_executor=None)
@@ -568,7 +568,7 @@ def test_trail_shows_the_real_explored_path_over_raycast_3():
     doesn't wipe the room's own persisted visited-cell state)."""
     from runtime.game_runner import GameRunner
 
-    runner = GameRunner(str(REPO_ROOT / "samples" / "raycast_3" / "project.json"))
+    runner = GameRunner(str(REPO_ROOT / "examples" / "raycast_3" / "project.json"))
     runner.language = "en"
     for attr in ("show_message_dialog", "show_highscore_dialog",
                  "process_pending_messages"):

@@ -155,7 +155,7 @@ class TestRealGameRunnerIntegration:
     def test_before_step_and_after_update_fire_once_per_frame_in_order(self):
         from runtime.game_runner import GameRunner
 
-        project_json = str(REPO_ROOT / "samples" / "maze_1" / "project.json")
+        project_json = str(REPO_ROOT / "examples" / "maze_1" / "project.json")
         runner = GameRunner(project_json)
         runner.language = "en"
         runner.show_message_dialog = lambda *a, **k: None
@@ -202,7 +202,7 @@ class TestRealGameRunnerIntegration:
     def test_a_broken_extension_frame_update_does_not_stop_the_game(self):
         from runtime.game_runner import GameRunner
 
-        project_json = str(REPO_ROOT / "samples" / "maze_1" / "project.json")
+        project_json = str(REPO_ROOT / "examples" / "maze_1" / "project.json")
         runner = GameRunner(project_json)
         runner.language = "en"
         runner.show_message_dialog = lambda *a, **k: None

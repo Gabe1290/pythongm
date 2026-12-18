@@ -1,6 +1,6 @@
 """Reference projects for the modify tasks of the *Maze 3, level by level* course.
 
-Each variant is the bundled sample ``samples/maze_3`` with one modify task of a
+Each variant is the bundled sample ``examples/maze_3`` with one modify task of a
 lesson already done (docs/handouts/courses/maze_3/<lesson>/student.*.md, Part 3,
 or a challenge the teacher guide promises). They serve two purposes:
 
@@ -25,7 +25,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = ROOT / "samples" / "maze_3"
+SAMPLE = ROOT / "examples" / "maze_3"
 ZIP_NAME = "maze_3_course_reference_projects.zip"
 STAMP = (2026, 1, 1, 0, 0, 0)          # fixed date in the zip, so a rebuild gives the same bytes
 

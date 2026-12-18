@@ -1327,7 +1327,7 @@ These are smaller items worth tackling alongside the split work:
      table byte-identical; suite 4247/0.
    - [x] **Per-file "no producer" deletion** (`af56b25d`) — removed 9
      modules whose every action name appears in **none** of:
-     `events/action_types.py` `ACTION_TYPES`, any `samples/**/*.json`
+     `events/action_types.py` `ACTION_TYPES`, any `examples/**/*.json`
      `"action"` field, `importers/gmk_converter.py`,
      `editors/object_editor/python_code_parser.py`,
      `config/blockly_config.py`, `export/**/*.{py,js}`, `tests/`:

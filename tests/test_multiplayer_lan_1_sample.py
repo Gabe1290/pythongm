@@ -35,7 +35,7 @@ from events.plugin_loader import load_all_plugins  # noqa: E402
 from runtime.action_executor import ActionExecutor  # noqa: E402
 from extensions.multiplayer_lan.state import peek_multiplayer  # noqa: E402
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "multiplayer_lan_1" / "project.json")
+PROJECT_JSON = str(REPO_ROOT / "examples" / "multiplayer_lan_1" / "project.json")
 
 
 def _run_with_keys(held_key, frames, extra_post=None):
@@ -112,11 +112,11 @@ class TestMultiplayerLan1WelcomeTabAndGuide:
         # the IDE-facing LAN multiplayer examples.
         from widgets.welcome_tab import SAMPLE_PROJECTS
         paths = [p for p, _label in SAMPLE_PROJECTS]
-        assert "samples/multiplayer_lan_1" not in paths
+        assert "examples/multiplayer_lan_1" not in paths
         assert not any("LAN Multiplayer" in label for _p, label in SAMPLE_PROJECTS)
 
     def test_sample_and_its_guide_still_ship(self):
-        base = REPO_ROOT / "samples" / "multiplayer_lan_1"
+        base = REPO_ROOT / "examples" / "multiplayer_lan_1"
         assert (base / "project.json").exists()
         assert (base / "README.md").exists()
         # the guide documents the CLI launch flags

@@ -1,6 +1,6 @@
 """LAN multiplayer CLIENT on the Kivy (Android/iOS) export.
 
-A real Kivy export of ``samples/reseau_2`` is made, its ``mp_lan`` package put on
+A real Kivy export of ``examples/reseau_2`` is made, its ``mp_lan`` package put on
 ``sys.path`` exactly as the game would see it, and ``mp_lan.glue`` is driven
 against a REAL desktop host (``NetworkSession`` in host mode) over 127.0.0.1 with
 a stand-in scene and a stand-in ``main`` (the game's global store). Covers: the
@@ -41,7 +41,7 @@ def export_dir():
     loader.list_available_extensions = lambda *a, **k: [dict(i, enabled=True) for i in original(*a, **k)]
     code_generator._EXTENSION_CODEGEN = None
     try:
-        src = ROOT / "samples" / "reseau_2"
+        src = ROOT / "examples" / "reseau_2"
         data = json.loads((src / "project.json").read_text(encoding="utf-8"))
         out = Path(tempfile.mkdtemp(prefix="kivy_mp_")) / "export"
         assert KivyExporter(data, src, out).export()
@@ -425,7 +425,7 @@ def test_under_real_kivy_the_scene_hook_joins_and_spawns_a_real_ghost(tmp_path):
     loader.list_available_extensions = lambda *a, **k: [dict(i, enabled=True) for i in original(*a, **k)]
     code_generator._EXTENSION_CODEGEN = None
     try:
-        src = ROOT / "samples" / "reseau_1"
+        src = ROOT / "examples" / "reseau_1"
         data = json.loads((src / "project.json").read_text(encoding="utf-8"))
         out = tmp_path / "export"
         assert KivyExporter(data, src, out).export()

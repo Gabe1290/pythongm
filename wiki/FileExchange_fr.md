@@ -179,7 +179,7 @@ Dans un objet contrôleur de salle :
   publiées (en se rappelant le test `!= 0` ci-dessus), et vérifier une
   victoire.
 
-Voir l'exemple fourni **`samples/fichier_1`** (« Multijoueur par échange
+Voir l'exemple fourni **`examples/fichier_1`** (« Multijoueur par échange
 de fichiers — Morpion ») pour la version complète, vérification de
 victoire comprise.
 

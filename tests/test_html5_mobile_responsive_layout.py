@@ -31,7 +31,7 @@ TEMPLATE = (REPO_ROOT / "export" / "HTML5" / "templates" / "game_template.html")
 
 
 def _copy_sample(name="maze_1"):
-    src = REPO_ROOT / "samples" / name
+    src = REPO_ROOT / "examples" / name
     tmp = Path(tempfile.mkdtemp(prefix="mobile_layout_export_"))
     proj = tmp / "proj"
     shutil.copytree(src, proj)

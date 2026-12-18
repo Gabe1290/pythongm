@@ -1,4 +1,4 @@
-"""samples/raycast_6 ("The Junction" / « La jonction »), docs/RAYCAST_CEILINGS_TELEPORT_PLAN.md D5.
+"""examples/raycast_6 ("The Junction" / « La jonction »), docs/RAYCAST_CEILINGS_TELEPORT_PLAN.md D5.
 
 The committed files must match tools/gen_raycast_6_junction.py, the two rooms must share the corridor
 and its junction marker (the point of the sample), and the game must really play through the real
@@ -26,7 +26,7 @@ import pygame  # noqa: E402
 
 import gen_raycast_6_junction as gen  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "raycast_6"
+SAMPLE = ROOT / "examples" / "raycast_6"
 
 
 def test_the_committed_files_match_the_generator():

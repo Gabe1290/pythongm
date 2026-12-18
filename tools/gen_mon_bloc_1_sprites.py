@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw samples/mon_bloc_1's sprites: the player and three coin types.
+"""Draw examples/mon_bloc_1's sprites: the player and three coin types.
 
 Committed rather than hand-drawn so the art is reviewable as intent and
 can be regenerated, matching tools/gen_sky_strike_1_sprites.py's
@@ -16,7 +16,7 @@ try:
 except ImportError:
     sys.exit("Pillow is required: pip install --user pillow")
 
-ROOT = Path(__file__).resolve().parent.parent / "samples" / "mon_bloc_1"
+ROOT = Path(__file__).resolve().parent.parent / "examples" / "mon_bloc_1"
 SPRITES = ROOT / "sprites"
 
 

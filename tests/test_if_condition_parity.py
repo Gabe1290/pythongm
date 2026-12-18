@@ -130,7 +130,7 @@ def kivy_base_methods():
     from export.Kivy.kivy_exporter import KivyExporter
     from test_kivy_parity_batch import _load_project
     out = Path(tempfile.mkdtemp(prefix="cond_parity_")) / "export"
-    assert KivyExporter(_load_project("maze_1"), ROOT / "samples" / "maze_1", out).export()
+    assert KivyExporter(_load_project("maze_1"), ROOT / "examples" / "maze_1", out).export()
     src = (out / "game" / "objects" / "base_object.py").read_text(encoding="utf-8")
     cls = next(n for n in ast.parse(src).body if isinstance(n, ast.ClassDef) and n.name == "GameObject")
     lines = ["class _C:"]
@@ -220,7 +220,7 @@ def html5_answers():
     from export.HTML5.html5_exporter import HTML5Exporter
     out = Path(tempfile.mkdtemp(prefix="cond_parity_h5_")) / "o"
     out.mkdir(parents=True)
-    assert HTML5Exporter().export(ROOT / "samples" / "maze_1", out)
+    assert HTML5Exporter().export(ROOT / "examples" / "maze_1", out)
     with sync_api.sync_playwright() as pw:
         try:
             browser = pw.chromium.launch()

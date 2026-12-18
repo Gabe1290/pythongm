@@ -49,7 +49,7 @@ def test_destroy_at_position_shows_non_solid_as_a_choice(lang, shown, labels, tm
         spec = importlib.util.spec_from_file_location("a", {str(ROOT / "tools" / "maze_3_blockly_assets.py")!r})
         a = importlib.util.module_from_spec(spec); spec.loader.exec_module(a)
         p = a.Page({lang!r})
-        p.load(json.loads(open({str(ROOT / "samples" / "maze_3" / "objects" / "obj_explosion.json")!r},
+        p.load(json.loads(open({str(ROOT / "examples" / "maze_3" / "objects" / "obj_explosion.json")!r},
                                encoding="utf-8").read())["events"])
         out = p.js('''(function(){{
             var b = Blockly.getMainWorkspace().getAllBlocks(false)

@@ -18,7 +18,7 @@ os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-SAMPLE = REPO_ROOT / "samples" / "thymio_hw_test"
+SAMPLE = REPO_ROOT / "examples" / "thymio_hw_test"
 LABEL = "Thymio — Hardware test"
 ROBOTS = ["thymio_hw_1_leds", "thymio_hw_2_motors", "thymio_hw_3_counter",
           "thymio_hw_4_proximity", "thymio_hw_5_ground", "thymio_hw_6_timer"]
@@ -279,7 +279,7 @@ def test_timer_program(aesl):
 def test_welcome_tab_lists_it_and_beginner_does_not():
     from config.editions import EDITIONS
     from widgets.welcome_tab import SAMPLE_PROJECTS
-    assert ("samples/thymio_hw_test", LABEL) in SAMPLE_PROJECTS
+    assert ("examples/thymio_hw_test", LABEL) in SAMPLE_PROJECTS
     assert "thymio_hw_test" not in EDITIONS["beginner"]["sample_folders"]
     assert "thymio_hw_test" not in EDITIONS["junior"]["sample_folders"]
 

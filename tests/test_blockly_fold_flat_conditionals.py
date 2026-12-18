@@ -4,7 +4,7 @@
 
 A flat list -- a question guarding the next action, an optional Else -- used
 to appear in Blockly as an empty "if / then / else" block followed by the
-guarded actions, so samples/maze_1's goal read as "always restart the game".
+guarded actions, so examples/maze_1's goal read as "always restart the game".
 The Blockly loader now receives a folded copy in the nested form.
 
 The fold must never change meaning: the fuzz test below runs random flat
@@ -32,7 +32,7 @@ def names(actions):
     return [a["action"] for a in actions]
 
 
-# -- the bug: samples/maze_1's goal ---------------------------------------
+# -- the bug: examples/maze_1's goal ---------------------------------------
 
 def test_question_takes_the_next_action_and_the_else_branch():
     flat = [A("if_next_room_exists"), A("next_room"), A("else_action"), A("restart_game")]
@@ -174,7 +174,7 @@ def test_fold_is_equivalent_to_the_flat_list_in_the_real_runtime():
 
 def test_maze_1_goal_folds_to_what_the_game_does():
     import json
-    obj = json.loads((ROOT / "samples/maze_1/objects/obj_goal.json").read_text(encoding="utf-8"))
+    obj = json.loads((ROOT / "examples/maze_1/objects/obj_goal.json").read_text(encoding="utf-8"))
     for where in (obj["events"]["collision_with_obj_person"],
                   obj["events"]["keyboard_press"]["n"], obj["events"]["keyboard_press"]["p"]):
         out = fold_actions(where["actions"])

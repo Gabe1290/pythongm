@@ -140,7 +140,7 @@ def browser_page():
 
 def _open_fr(page, site, tmp_path, sample="maze_1"):
     z = tmp_path / f"{sample}.zip"
-    z.write_bytes(_zip_of(ROOT / "samples" / sample))
+    z.write_bytes(_zip_of(ROOT / "examples" / sample))
     page.goto(site + "?lang=fr")
     page.set_input_files("#file", str(z))
     page.wait_for_selector("#assets section[data-kind=objects]")

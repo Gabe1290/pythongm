@@ -3,7 +3,7 @@ HTML5 export.
 
 CI has no JS engine, so the structural tests (the seams exist, the extension
 registers every action and condition, the event table matches events.py) always
-run. The behavioural test exports ``samples/microbit_1`` (with a few extra
+run. The behavioural test exports ``examples/microbit_1`` (with a few extra
 authored events), loads it in headless Chromium and presses the simulated
 buttons -- it runs only where Playwright + Chromium are installed (the dev
 box) and is skipped elsewhere.
@@ -105,7 +105,7 @@ def page(tmp_path_factory):
 
     work = tmp_path_factory.mktemp("mb_h2")
     proj = work / "proj"
-    shutil.copytree(ROOT / "samples" / "microbit_1", proj)
+    shutil.copytree(ROOT / "examples" / "microbit_1", proj)
     obj_file = proj / "objects" / "microbit_1.json"
     data = json.loads(obj_file.read_text(encoding="utf-8"))
     data["events"].update(_extra_step_events())
@@ -189,7 +189,7 @@ def test_read_sensor_writes_instance_and_global_variables(page):
 def test_shake_rolls_the_die_and_the_logo_scrolls_text(page):
     _eval(page, "sim.shake();")
     page.wait_for_timeout(300)
-    obj = json.loads((ROOT / "samples" / "microbit_1" / "objects" / "microbit_1.json").read_text(encoding="utf-8"))
+    obj = json.loads((ROOT / "examples" / "microbit_1" / "objects" / "microbit_1.json").read_text(encoding="utf-8"))
     faces = [_grid(a["parameters"]["image"]) for a in obj["events"]["microbit_gesture_shake"]["actions"]
              if a["action"] == "microbit_show_image"]
     assert len(faces) == 6

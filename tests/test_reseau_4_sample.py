@@ -37,7 +37,7 @@ from runtime.action_executor import ActionExecutor  # noqa: E402
 from runtime import extension_hooks  # noqa: E402
 from extensions.multiplayer_lan.state import peek_multiplayer  # noqa: E402
 
-PROJECT_JSON = str(REPO_ROOT / "samples" / "reseau_4" / "project.json")
+PROJECT_JSON = str(REPO_ROOT / "examples" / "reseau_4" / "project.json")
 
 
 def _run(frames):
@@ -80,11 +80,11 @@ class TestSinglePlayer:
     def test_registered_in_welcome_tab_and_smoke(self):
         from widgets.welcome_tab import SAMPLE_PROJECTS
         from tools.smoke_run_samples import SAMPLES
-        assert ("samples/reseau_4", "Réseau — Salle partagée (Test Game)") in SAMPLE_PROJECTS
+        assert ("examples/reseau_4", "Réseau — Salle partagée (Test Game)") in SAMPLE_PROJECTS
         assert "reseau_4" in SAMPLES
 
     def test_guides_exist(self):
-        base = REPO_ROOT / "samples" / "reseau_4"
+        base = REPO_ROOT / "examples" / "reseau_4"
         assert (base / "README.md").exists()
         assert (base / "README.fr.md").exists()
 
@@ -92,7 +92,7 @@ class TestSinglePlayer:
 class TestWiring:
     def _ctrl_events(self):
         import json
-        d = json.loads((REPO_ROOT / "samples" / "reseau_4" / "objects" / "obj_ctrl.json").read_text())
+        d = json.loads((REPO_ROOT / "examples" / "reseau_4" / "objects" / "obj_ctrl.json").read_text())
         return d["events"]
 
     def test_h_hosts_with_a_lobby(self):
