@@ -31,69 +31,60 @@ class SamplesMixin:
         except (ValueError, OSError):
             return False
 
-    def _promote_samples_to_working_copy(self, samples_path: Path):
-        """Copy a bundled-samples project to a fresh folder under the
-        user's Documents and return the new path.
+    def _open_example_scratch(self, example_path: Path):
+        """Copy a bundled example to a fresh scratch folder and return it.
 
-        Returns the destination Path on success, None on failure (the
-        user sees a QMessageBox.warning in that case). Mirrors the
-        destination-picking logic in WelcomeTab._on_open_sample (same
-        ``<name>_2`` / ``_3`` suffix dance) so clicking a sample twice
-        from any entry point produces independent copies.
+        Opening an example never creates a student project: the copy lives under
+        ``~/.pygamemaker/examples_scratch`` (rebuilt on every open) and only an explicit
+        Save As turns it into one (docs/CLASSROOM_PROJECTS_PLAN.md, A3/A4).
+        Returns None on failure (the student sees a warning).
         """
-        import shutil
-        from utils import documents_dir
-
-        default_parent = documents_dir() / "PyGameMaker Projects"
-        try:
-            default_parent.mkdir(parents=True, exist_ok=True)
-        except OSError:
-            default_parent = Path.home()
-
-        base_name = samples_path.name
-        dest = default_parent / base_name
-        suffix = 2
-        while dest.exists():
-            dest = default_parent / f"{base_name}_{suffix}"
-            suffix += 1
+        from utils import examples
 
         try:
-            shutil.copytree(str(samples_path), str(dest))
+            dest = examples.open_example_copy(example_path)
         except Exception as exc:
-            logger.error(f"Sample copy failed: {exc}", exc_info=True)
+            logger.error(f"Example copy failed: {exc}", exc_info=True)
             QMessageBox.warning(
                 self,
                 self.tr("Could not open sample"),
                 self.tr("Failed to copy the bundled sample to:\n{0}\n\nError:\n{1}").format(
-                    str(dest), str(exc)
+                    str(examples.scratch_root() / Path(example_path).name), str(exc)
                 ),
             )
             return None
-
-        logger.info(f"Promoted bundled sample to working copy: {samples_path} -> {dest}")
-        self.update_status(
-            self.tr("Sample copied to: {0}").format(str(dest))
-        )
+        logger.info(f"Opened example {example_path} as scratch copy {dest}")
         return dest
 
-    def _strip_samples_from_recent_projects(self) -> None:
-        """One-time cleanup of pre-rc.12 in-place sample opens.
+    def _example_name(self):
+        """The example's name while an unsaved example is open, else None."""
+        from utils import examples
 
-        Before commit f8a0eb7, clicking a sample ran the GMK importer in
-        place under examples/, so the path got persisted into the user's
-        recent_projects list. Those entries are dead: clicking them now
-        promotes to a working copy (via load_project), so the original
-        Recent Projects row would silently point to a different folder
-        on next launch — confusing. Strip them once at startup.
+        path = getattr(self, 'current_project_path', None)
+        return examples.marker_example(path) if path else None
+
+    def _is_example_project(self) -> bool:
+        return self._example_name() is not None
+
+    def _strip_samples_from_recent_projects(self) -> None:
+        """Start-up clean-up of the Recent Projects list (classroom plan A3/A5).
+
+        * Scratch copies of examples left by a crashed session are deleted.
+        * Recent keeps only the student's own projects: no bundled example (the pre-rc.12
+          in-place opens included), no scratch copy, no folder that no longer exists, and no
+          project that is still completely empty.
         """
+        from utils import examples, recent_projects
+
+        try:
+            examples.wipe_scratch()
+        except Exception as exc:
+            logger.debug(f"Could not wipe the examples scratch folder: {exc}")
+
         recent = Config.get("recent_projects", [])
         if not recent:
             return
-        cleaned = [p for p in recent if not self._is_samples_path(Path(p))]
-        if len(cleaned) != len(recent):
-            removed = [p for p in recent if p not in cleaned]
-            logger.info(
-                f"Removed {len(removed)} stale examples/ path(s) from "
-                f"recent_projects: {removed}"
-            )
+        cleaned = recent_projects.prune(recent)
+        if cleaned != list(recent):
+            logger.info(f"Recent projects: removed {[p for p in recent if p not in cleaned]}")
             Config.set("recent_projects", cleaned)

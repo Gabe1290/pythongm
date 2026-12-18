@@ -3431,6 +3431,25 @@ Right-click Rooms in the asset tree to create one.</source>
 
 Z desnim klikom na Sobe v drevesu virov ustvarite novo.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_window.py" line="0"/>
+        <source>Example: {0} (not saved)</source>
+        <translation>Primer: {0} (neshranjen)</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>To je primer</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>To je primer, zato ga ni mogoče shraniti na mestu.
+
+Shranite svojo kopijo, da obdržite spremembe.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3795,6 +3814,23 @@ Right-click Rooms in the asset tree to create one.</source>
         <translation>Ta projekt še nima nobene sobe, zato ni česa igrati.
 
 Z desnim klikom na Sobe v drevesu virov ustvarite novo.</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectActionsMixin</name>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>To je primer</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>To je primer, zato ga ni mogoče shraniti na mestu.
+
+Shranite svojo kopijo, da obdržite spremembe.</translation>
     </message>
 </context>
 </TS>

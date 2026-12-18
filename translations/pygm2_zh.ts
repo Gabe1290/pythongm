@@ -9236,6 +9236,25 @@ Right-click Rooms in the asset tree to create one.</source>
 
 请在资源树中右键单击“房间”来创建房间。</translation>
     </message>
+    <message>
+        <location filename="../core/ide_window.py" line="0"/>
+        <source>Example: {0} (not saved)</source>
+        <translation>示例：{0}（未保存）</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>这是一个示例</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>这是一个示例，因此无法直接保存。
+
+请保存您自己的副本以保留更改。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10536,6 +10555,23 @@ Right-click Rooms in the asset tree to create one.</source>
         <translation>此项目还没有房间，因此没有可玩的内容。
 
 请在资源树中右键单击“房间”来创建房间。</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectActionsMixin</name>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>这是一个示例</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>这是一个示例，因此无法直接保存。
+
+请保存您自己的副本以保留更改。</translation>
     </message>
 </context>
 </TS>

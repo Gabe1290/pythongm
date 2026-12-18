@@ -9236,6 +9236,25 @@ Right-click Rooms in the asset tree to create one.</source>
 
 アセットツリーの「部屋」を右クリックして作成してください。</translation>
     </message>
+    <message>
+        <location filename="../core/ide_window.py" line="0"/>
+        <source>Example: {0} (not saved)</source>
+        <translation>例: {0}（未保存）</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>これは例です</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>これは例なので、そのまま保存できません。
+
+変更を残すには、自分のコピーを保存してください。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10536,6 +10555,23 @@ Right-click Rooms in the asset tree to create one.</source>
         <translation>このプロジェクトにはまだ部屋がないので、遊べるものがありません。
 
 アセットツリーの「部屋」を右クリックして作成してください。</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectActionsMixin</name>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>これは例です</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>これは例なので、そのまま保存できません。
+
+変更を残すには、自分のコピーを保存してください。</translation>
     </message>
 </context>
 </TS>

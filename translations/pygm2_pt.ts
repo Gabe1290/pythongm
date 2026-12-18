@@ -9236,6 +9236,25 @@ Right-click Rooms in the asset tree to create one.</source>
 
 Clique com o botão direito em Salas na árvore de recursos para criar uma.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_window.py" line="0"/>
+        <source>Example: {0} (not saved)</source>
+        <translation>Exemplo: {0} (não guardado)</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>Isto é um exemplo</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>Isto é um exemplo, por isso não pode ser guardado tal como está.
+
+Guarde a sua própria cópia para manter as alterações.</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10536,6 +10555,23 @@ Right-click Rooms in the asset tree to create one.</source>
         <translation>Este projeto ainda não tem nenhuma sala, por isso não há nada para jogar.
 
 Clique com o botão direito em Salas na árvore de recursos para criar uma.</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectActionsMixin</name>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>Isto é um exemplo</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>Isto é um exemplo, por isso não pode ser guardado tal como está.
+
+Guarde a sua própria cópia para manter as alterações.</translation>
     </message>
 </context>
 </TS>

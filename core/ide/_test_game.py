@@ -88,8 +88,13 @@ class TestGameMixin:
                 except Exception as e:
                     logger.debug(f"Could not sync editor data for {getattr(widget, 'asset_name', '?')}: {e}")
 
-        # Save project before testing
-        self.save_project()
+        # Save project before testing (an unsaved example is only flushed to its scratch copy:
+        # playing it must not open a Save As dialog)
+        if getattr(self, '_is_example_project', lambda: False)():
+            self._flush_open_editors()
+            self.project_manager.save_project()
+        else:
+            self.save_project()
 
         # Validate project and show warnings
         self._show_validation_warnings()
@@ -515,7 +520,10 @@ class TestGameMixin:
 
         # Save project first
         if self.project_manager.is_dirty():
-            self.save_project()
+            if getattr(self, '_is_example_project', lambda: False)():
+                self.project_manager.save_project()   # scratch copy only, no Save As dialog
+            else:
+                self.save_project()
 
         # For now, debug mode is the same as test mode with verbose output
         # Future: Add breakpoints, variable inspection, step-through debugging

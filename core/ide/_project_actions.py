@@ -139,10 +139,10 @@ class ProjectActionsMixin:
         # it to a working copy under <Documents>/PyGameMaker Projects/
         # before loading. The original examples/ folder stays untouched.
         if self._is_samples_path(project_path):
-            promoted = self._promote_samples_to_working_copy(project_path)
-            if promoted is None:
-                return  # copy failed; promotion code emitted its own QMessageBox
-            project_path = promoted
+            scratch = self._open_example_scratch(project_path)
+            if scratch is None:
+                return  # copy failed; the copy code emitted its own QMessageBox
+            project_path = scratch
 
         # Recent Projects records the .zip path for zip-opened projects, but
         # the folder loader looks for <zip>/project.json and always fails —
@@ -165,7 +165,8 @@ class ProjectActionsMixin:
 
         if self.project_manager.load_project(project_path):
             self.asset_tree.project_manager = self.project_manager
-            Config.set("last_project_directory", str(project_path.parent))
+            if not self._is_example_project():
+                Config.set("last_project_directory", str(project_path.parent))
             self.add_to_recent_projects(str(project_path))
             self._warn_missing_extensions()
         else:
@@ -267,6 +268,9 @@ class ProjectActionsMixin:
             Returns:
                 bool: True if save was successful, False otherwise
             """
+            if self._is_example_project():
+                # An unsaved example: Save means "keep MY copy" (classroom plan A4).
+                return self._save_example_as_my_project()
             if self.current_project_path:
                 # Ctrl+S (now owned by the IDE menu, not the editor — audit
                 # M15) must capture the active editor's unsaved edits, so pull
@@ -281,6 +285,14 @@ class ProjectActionsMixin:
             else:
                 # Delegate to save_project_as and return its result
                 return self.save_project_as()
+
+    def _save_example_as_my_project(self):
+        """Save on an unsaved example: explain, then run Save As into the student's projects."""
+        QMessageBox.information(
+            self, self.tr("This is an example"),
+            self.tr("This is an example, so it cannot be saved in place.\n\n"
+                    "Save your own copy to keep your changes."))
+        return self.save_project_as()
 
     def save_project_as(self):
             """Save the current project under a (new) name, in its own folder.
@@ -299,7 +311,12 @@ class ProjectActionsMixin:
             current_path = self.current_project_path
             old_name = (self.current_project_data.get('name')
                         or (current_path.name if current_path else "project"))
-            if current_path and Path(current_path).parent.is_dir():
+            example = self._is_example_project()
+            if example:
+                # Never offer the scratch folder: a student's copy belongs in their projects.
+                location = Path(documents_dir() / "PyGameMaker Projects")
+                current_path = None
+            elif current_path and Path(current_path).parent.is_dir():
                 location = Path(current_path).parent
             else:
                 location = Path(Config.get(
@@ -330,6 +347,14 @@ class ProjectActionsMixin:
 
             if saved:
                 Config.set("last_project_directory", str(Path(project_path).parent))
+                # The IDE now works on the new folder (it used to keep pointing at the old one).
+                self.current_project_path = Path(project_path)
+                if example:
+                    # It is the student's own project now: drop the example marker, remember it.
+                    marker = Path(project_path) / ".pygm_example"
+                    if marker.exists():
+                        marker.unlink()
+                    self.add_to_recent_projects(str(project_path))
                 self.update_status(self.tr("Project saved"))
                 self.update_window_title()
                 return True
@@ -484,9 +509,11 @@ class ProjectActionsMixin:
         # some entry points (or surprise users on a future build that
         # removes the samples dir). Anything reachable via the IDE is
         # always under the user's working area.
+        # Recent means "mine" (classroom plan A5): never an example, never its scratch copy.
         try:
-            if self._is_samples_path(Path(project_path)):
-                logger.debug(f"Skipping examples/ path in recent projects: {project_path}")
+            from utils import recent_projects
+            if not recent_projects.should_remember(str(project_path)):
+                logger.debug(f"Not a student project, left out of Recent: {project_path}")
                 return
         except Exception:
             pass

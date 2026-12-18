@@ -1,0 +1,101 @@
+"""Opening an example never creates a student project (classroom plan A3/A4/A5).
+
+Drives the real IDE window: load an example, check where it lives, that it stays out of Recent,
+that Save becomes a deliberate Save As, and that only then it becomes the student's project.
+"""
+import os
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+import sys
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from conftest import skip_without_pyside6
+
+pytestmark = skip_without_pyside6
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture
+def ide(tmp_path, monkeypatch):
+    from PySide6.QtWidgets import QApplication
+    from utils.config import Config
+    app = QApplication.instance() or QApplication([])
+    monkeypatch.setattr(Path, "home", staticmethod(lambda: tmp_path / "home"))
+    docs = tmp_path / "Documents"
+    monkeypatch.setattr("core.ide._project_actions.documents_dir", lambda: docs)
+    with patch.object(Config, "save", return_value=True):
+        Config.set("recent_projects", [])
+        from core.ide_window import PyGameMakerIDE
+        window = PyGameMakerIDE()
+        window._test_docs = docs
+        yield window
+        from conftest import dispose_qt_widget
+        dispose_qt_widget(window)
+
+
+def _recent():
+    from utils.config import Config
+    return list(Config.get("recent_projects", []))
+
+
+def test_an_example_opens_in_scratch_and_stays_out_of_recent(ide, tmp_path):
+    example = REPO / "examples" / "maze_1"
+    ide.load_project(example)
+    path = Path(ide.current_project_path)
+    assert path == tmp_path / "home" / ".pygamemaker" / "examples_scratch" / "maze_1"
+    assert ide._is_example_project() and ide._example_name() == "maze_1"
+    assert "Example: " in ide.windowTitle() and "not saved" in ide.windowTitle()
+    assert _recent() == []
+    assert not (ide._test_docs / "maze_1").exists()           # nothing in Documents
+    assert not (example / ".pygm_example").exists()           # the bundle is untouched
+    ide.load_project(example)                                 # a second click: still one fresh copy
+    assert Path(ide.current_project_path) == path
+    assert not (tmp_path / "home" / ".pygamemaker" / "examples_scratch" / "maze_1_2").exists()
+
+
+def test_save_on_an_example_becomes_save_as_and_only_then_it_is_mine(ide, tmp_path):
+    ide.load_project(REPO / "examples" / "maze_1")
+    target = ide._test_docs / "my_maze"
+    dialog = MagicMock()
+    dialog.exec.return_value = True
+    dialog.project_name.return_value = "my_maze"
+    from core.project_manager import SAVE_AS_NEW
+    dialog.target.return_value = (target, SAVE_AS_NEW)
+    with patch("core.ide._project_actions.QMessageBox") as box, \
+            patch("core.ide._project_actions.SaveProjectAsDialog", return_value=dialog) as dlg:
+        assert ide.save_project() is True
+    box.information.assert_called_once()                      # "This is an example ..."
+    assert dlg.call_args.args[2] == ide._test_docs / "PyGameMaker Projects"            # offered the student's projects folder
+    assert (target / "project.json").exists()
+    assert not (target / ".pygm_example").exists()
+    assert not ide._is_example_project()
+    assert _recent() == [str(target)]
+    assert "Example" not in ide.windowTitle()
+
+
+def test_test_game_on_an_example_does_not_ask_to_save(ide):
+    ide.load_project(REPO / "examples" / "maze_1")
+    with patch.object(ide, "save_project_as") as save_as, \
+            patch.object(ide, "_run_project_json"), \
+            patch("core.ide._test_game.QMessageBox"):
+        ide.test_game()
+    save_as.assert_not_called()
+
+
+def test_startup_cleanup_drops_dead_and_scratch_entries(ide, tmp_path):
+    from utils import examples
+    from utils.config import Config
+    mine = tmp_path / "Documents" / "mine"
+    mine.mkdir(parents=True)
+    (mine / "project.json").write_text('{"name":"mine","version":"1","assets":{"rooms":{"r":{}}}}',
+                                       encoding="utf-8")
+    scratch = examples.open_example_copy(REPO / "examples" / "maze_1")
+    Config.set("recent_projects", [str(scratch), str(tmp_path / "gone"), str(mine)])
+    ide._strip_samples_from_recent_projects()
+    assert _recent() == [str(mine)]
+    assert not examples.scratch_root().exists()               # scratch wiped at start

@@ -3431,6 +3431,25 @@ Right-click Rooms in the asset tree to create one.</source>
 
 Щёлкните правой кнопкой мыши по «Комнаты» в дереве ресурсов, чтобы создать её.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_window.py" line="0"/>
+        <source>Example: {0} (not saved)</source>
+        <translation>Пример: {0} (не сохранён)</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>Это пример</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>Это пример, поэтому его нельзя сохранить на месте.
+
+Сохраните собственную копию, чтобы сохранить изменения.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3795,6 +3814,23 @@ Right-click Rooms in the asset tree to create one.</source>
         <translation>В этом проекте ещё нет комнаты, поэтому играть не во что.
 
 Щёлкните правой кнопкой мыши по «Комнаты» в дереве ресурсов, чтобы создать её.</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectActionsMixin</name>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>Это пример</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>Это пример, поэтому его нельзя сохранить на месте.
+
+Сохраните собственную копию, чтобы сохранить изменения.</translation>
     </message>
 </context>
 </TS>

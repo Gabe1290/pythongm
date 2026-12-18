@@ -184,6 +184,7 @@ def _ide(current_path, data=None):
     ide.current_project_data = data if data is not None else {"name": "Mon jeu"}
     ide.project_manager.current_project_data = ide.current_project_data
     ide.current_project_path = current_path
+    ide._is_example_project.return_value = False
     ide.tr = lambda s: s
     ide.project_manager.save_project_as.return_value = True
     ide.project_manager.save_project.return_value = True

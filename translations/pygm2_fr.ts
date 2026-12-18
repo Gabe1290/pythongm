@@ -8475,6 +8475,25 @@ Right-click Rooms in the asset tree to create one.</source>
 
 Faites un clic droit sur Salles dans l'arbre des ressources pour en créer une.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_window.py" line="0"/>
+        <source>Example: {0} (not saved)</source>
+        <translation>Exemple : {0} (non enregistré)</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>Ceci est un exemple</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>Ceci est un exemple : il ne peut pas être enregistré tel quel.
+
+Enregistrez votre propre copie pour conserver vos modifications.</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>
@@ -12234,6 +12253,23 @@ Right-click Rooms in the asset tree to create one.</source>
         <translation>Ce projet n'a pas encore de salle : il n'y a rien à jouer.
 
 Faites un clic droit sur Salles dans l'arbre des ressources pour en créer une.</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectActionsMixin</name>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>Ceci est un exemple</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>Ceci est un exemple : il ne peut pas être enregistré tel quel.
+
+Enregistrez votre propre copie pour conserver vos modifications.</translation>
     </message>
 </context>
 </TS>

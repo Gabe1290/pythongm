@@ -10292,6 +10292,25 @@ Right-click Rooms in the asset tree to create one.</source>
 
 Kliknij prawym przyciskiem myszy Pokoje w drzewie zasobów, aby go utworzyć.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_window.py" line="0"/>
+        <source>Example: {0} (not saved)</source>
+        <translation>Przykład: {0} (niezapisany)</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>To jest przykład</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>To jest przykład, więc nie można go zapisać w miejscu.
+
+Zapisz własną kopię, aby zachować zmiany.</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>
@@ -10731,6 +10750,23 @@ Right-click Rooms in the asset tree to create one.</source>
         <translation>Ten projekt nie ma jeszcze żadnego pokoju, więc nie ma w co grać.
 
 Kliknij prawym przyciskiem myszy Pokoje w drzewie zasobów, aby go utworzyć.</translation>
+    </message>
+</context>
+<context>
+    <name>ProjectActionsMixin</name>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example</source>
+        <translation>To jest przykład</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_project_actions.py" line="0"/>
+        <source>This is an example, so it cannot be saved in place.
+
+Save your own copy to keep your changes.</source>
+        <translation>To jest przykład, więc nie można go zapisać w miejscu.
+
+Zapisz własną kopię, aby zachować zmiany.</translation>
     </message>
 </context>
 </TS>

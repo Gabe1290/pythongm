@@ -691,6 +691,8 @@ class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin
         if self.current_project_data:
             project_name = self.current_project_data.get('name', 'Untitled')
             dirty = ' *' if self.project_manager.is_dirty() else ''
+            if self._is_example_project():
+                project_name = self.tr("Example: {0} (not saved)").format(project_name)
             title = f"{project_name}{dirty} — PyGameMaker IDE"
         else:
             title = "PyGameMaker IDE"
@@ -934,6 +936,13 @@ class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin
         # close_project during teardown) (L7).
         try:
             self.project_manager._reset_zip_state()
+        except Exception:
+            pass
+
+        # Unsaved example copies live only for the session (classroom plan A3).
+        try:
+            from utils import examples
+            examples.wipe_scratch()
         except Exception:
             pass
 
