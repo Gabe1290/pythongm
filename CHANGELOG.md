@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Classroom-friendly projects.** The bundled games moved from `samples/` to `examples/` (listed in `examples/index.json`). Opening an example works on a scratch copy that never enters Recent projects; Save turns it into a project of your own. The Welcome tab lists examples according to `build_config/build_profile.json` (`"examples": "all" | "collapsed" | "hidden"`); the Beginner build shows eight and an "Examples..." dialog (File > Open Example) with search and themes. Old unchanged example copies are offered a one-time move into `PyGameMaker Projects/Old examples` (nothing is deleted).
+- **A new project has no room**, and a new room is 640 x 480. Test Game and Export say "Create a room first" instead of failing. Game-over template rooms are flagged `end_room` and never start the game. The lessons and handouts now say "Create New Room".
+
 ### Fixed
 - Web editor and HTML5 / Android exports: an alarm event built with blocks now fires. The blocks save it nested (`alarm` → `alarm_0`); only the desktop read that form, so a timer such as Catch the Star's star spawner never went off in the browser.
 

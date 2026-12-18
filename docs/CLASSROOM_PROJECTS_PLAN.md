@@ -116,50 +116,50 @@ Decided: `samples/` becomes **`examples/`**, next to `Tutorials/`. Two top-level
 
 ### Part A: examples, Recent, classroom mode
 
-- [ ] **A0** `tools/classroom_projects_audit.py`: counts untouched example copies and recent entries
+- [x] **A0** `tools/classroom_projects_audit.py`: counts untouched example copies and recent entries
       in a given Documents folder + config (used by the migration and the QA checklist).
-- [ ] **A1** Rename `samples/` to `examples/` (mechanical, whole suite green). A1b: rename the Python
+- [x] **A1** Rename `samples/` to `examples/` (mechanical, whole suite green). A1b: rename the Python
       identifiers.
-- [ ] **A2** `examples/index.json` manifest + loader (`utils/examples.py`); Welcome tab, guides
+- [x] **A2** `examples/index.json` manifest + loader (`utils/examples.py`); Welcome tab, guides
       dialog and `filter_samples_for_edition` read it. Proof: old list == new list for all editions.
-- [ ] **A3** Scratch folder: `open_example()` replaces `_promote_samples_to_working_copy` on the load
+- [x] **A3** Scratch folder: `open_example()` replaces `_promote_samples_to_working_copy` on the load
       path; `.pygm_example` marker; scratch wiped at start.
-- [ ] **A4** Save-as flow for examples (title bar text, Save intercept, close prompt, marker removal,
+- [x] **A4** Save-as flow for examples (title bar text, Save intercept, close prompt, marker removal,
       Recent entry on success). Tests: Save never writes scratch; a second click gives a fresh copy;
       the bundle stays byte-identical.
-- [ ] **A5** Recent rules (3.3): no examples, drop missing folders, last-saved time, one shared
+- [x] **A5** Recent rules (3.3): no examples, drop missing folders, last-saved time, one shared
       reader; an empty never-edited new project leaves Recent at the next start (Q2). Test every
       entry path (New, Open, Recent, zip, drag).
-- [ ] **A6** Examples dialog (search, themes, README, "Show all") + the three levels and the
+- [x] **A6** Examples dialog (search, themes, README, "Show all") + the three levels and the
       `build_profile.json` keys (`examples`, `examples_locked`); `File > Open Example...`; translations
       in all 10 languages.
-- [ ] **A7** Beginner top level = maze_1, plateforme_1, match3_1, views_1, treasure, sky_strike_1,
+- [x] **A7** Beginner top level = maze_1, plateforme_1, match3_1, views_1, treasure, sky_strike_1,
       microbit_1, fichier_1; "Try a sample game" becomes "Examples"; default level `collapsed` in
       the compiled Beginner build.
-- [ ] **A8** Migration (3.6) with the confirm dialog; idempotent; tests on a fabricated Documents tree.
+- [x] **A8** Migration (3.6) with the confirm dialog; idempotent; tests on a fabricated Documents tree.
 
 ### Part B: a fresh project has no room, rooms are 640 x 480
 
-- [ ] **B0** Inventory (no code): every place that creates a room or assumes one exists
+- [x] **B0** Inventory (no code): every place that creates a room or assumes one exists
       (see section 7), written into this file.
-- [ ] **B1** `create_default_project` stops creating `room0`: `rooms: {}`, `room_order: []`, no
+- [x] **B1** `create_default_project` stops creating `room0`: `rooms: {}`, `room_order: []`, no
       `starting_room`. Project window size 640 x 480 (was 1024 x 768, `core/project_manager.py:1767`).
       Existing projects are NOT touched. Templates (`resources/templates/`) that ship a room keep it.
-- [ ] **B2** Default size of every NEW room = 640 x 480: `core/asset_manager.py:344`, `core/ide/_assets.py:516`,
+- [x] **B2** Default size of every NEW room = 640 x 480: `core/asset_manager.py:344`, `core/ide/_assets.py:516`,
       `editors/room_editor/__init__.py:42,281`, `editors/room_editor/room_canvas.py:41`, the
       project-manager fallback at `:1561`; the background-import fallback at `asset_manager.py:1104`
       (those say 1024x768 too). Loading an existing room with no width still falls back to what it had
       before, so old projects look the same.
-- [ ] **B3** A project with no room must not crash or silently do nothing: Test Game / Export / Play show
+- [x] **B3** A project with no room must not crash or silently do nothing: Test Game / Export / Play show
       "Create a room first (right-click Rooms, then New)", the Rooms folder in the tree shows a hint
       row, and the runner, HTML5 and Kivy exports refuse an empty project with the same message
       (`GameRunner.find_starting_room` returns None today and logs only). Translations in 10 languages.
-- [ ] **B4** The first room created in an empty project becomes the start room (`room_order[0]`);
+- [x] **B4** The first room created in an empty project becomes the start room (`room_order[0]`);
       deleting the last room returns to the empty state cleanly (test for `_rooms_loaded_this_session`
       resurrection, see the 2026-06-12 audit note on emptied rooms).
-- [ ] **B5** Tests: update the ~78 test files that mention `room0` (most build their own project, only
+- [x] **B5** Tests: update the ~78 test files that mention `room0` (most build their own project, only
       those calling `create_default_project` / relying on `room0` existing change; do NOT delete assertions).
-- [ ] **B6** `tools/tutorial_reference_projects.py` already builds 640 x 480 rooms; add a check that each
+- [x] **B6** `tools/tutorial_reference_projects.py` already builds 640 x 480 rooms; add a check that each
       reference room matches what the rewritten lesson tells the student to set.
 
 ### Part C: tutorials and handouts rewritten for Part B
@@ -170,22 +170,22 @@ non-default sizes: Tic-Tac-Toe 480 x 480, Sokoban 320 x 320, Lunar Lander and ot
 every lesson: **"Create the room" is an explicit first step** (name it, accept 640 x 480 unless the
 game needs another size, and say why), and any later room-size step says "change the size to ...".
 
-- [ ] **C0** House rule (one paragraph, in `docs/TUTORIAL_HANDOUT_WORKFLOW.md`): the standard sentence
+- [x] **C0** House rule (one paragraph, in `docs/TUTORIAL_HANDOUT_WORKFLOW.md`): the standard sentence
       for creating the first room, its translation in each language, the room-name convention
       (`room_<game>`), and which lessons override the size.
-- [ ] **C1** Tutorial 1 (Getting started), EN + FR first: pages 03 and neighbours, the student
+- [x] **C1** Tutorial 1 (Getting started), EN + FR first: pages 03 and neighbours, the student
       handout (**hand-exported ODT/PDF, fenced: a human re-exports it**, see 2026-09-25 note), worksheet, teacher guide, screenshots that
       show an existing `room0` (list them in B0).
-- [ ] **C2** Lessons 02 to 10 and 15, 16 (EN + FR): the `room0` pages, then the same pages in
+- [x] **C2** Lessons 02 to 10 and 15, 16 (EN + FR): the `room0` pages, then the same pages in
       de, es, it, pl, pt, ru, sl, uk using the generator technique used for Sokoban/Breakout.
-- [ ] **C3** Raycast and micro:bit lessons (11 to 14, 17): same check; only edit pages that rely on an existing room.
-- [ ] **C4** Web editor (`web/`): does its New project create a room? Align it (plan W-lessons L1 to L6
+- [x] **C3** Raycast and micro:bit lessons (11 to 14, 17): same check; only edit pages that rely on an existing room.
+- [x] **C4** (decision: the web editor keeps its starter `room0`, 640 x 480; its own lessons still say rename) Web editor (`web/`): does its New project create a room? Align it (plan W-lessons L1 to L6
       text and `web/src` project creation), and regenerate `tools/gen_web_data.py`.
-- [ ] **C5** Wiki pages (22 mention `room0`) and generated handouts via `scripts/build_teacher_wiki.py`;
+- [x] **C5** Wiki pages (22 mention `room0`) and generated handouts via `scripts/build_teacher_wiki.py`;
       never hand-edit generated files. Publishing the wiki still needs your explicit go-ahead.
-- [ ] **C6** Guard tests: no lesson page says "rename `room0`"; every lesson that uses a project tells
+- [x] **C6** Guard tests: no lesson page says "rename `room0`"; every lesson that uses a project tells
       the student to create a room before using one; every lesson's stated room size equals its reference project's.
-- [ ] **C7** Docs: CHANGELOG, `docs/RELEASE_QA_CHECKLIST.md` (create a new project and confirm the
+- [x] **C7** Docs: CHANGELOG, `docs/RELEASE_QA_CHECKLIST.md` (create a new project and confirm the
       empty-room message), teacher guide "Setting up a classroom machine", CLAUDE.md note.
 
 Order: **A1, A2, then B (B0 to B5) and A3 to A5 in parallel-by-turn, then A6 to A8, then C.** B must land
