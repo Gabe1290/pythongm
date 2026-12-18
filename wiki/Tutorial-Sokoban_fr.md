@@ -310,7 +310,7 @@ T = Target
 
 ### Ajouter un Compteur de Mouvements
 
-Dans l'événement **Création** de `obj_game_controller`, ajoutez **Contrôle** →
+Dans l'événement **Création** de `obj_game_controller`, ajoutez **Score/Vies/Santé** →
 **Définir une variable** (Variable : `global.moves`, Value : `0`, Scope : `global`).
 
 Dans chacun des quatre événements Key Press à Déplacer sur la grille de `obj_player`,

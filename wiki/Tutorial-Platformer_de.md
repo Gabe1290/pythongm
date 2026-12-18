@@ -317,11 +317,11 @@ if self.vspeed < 0 and not keyboard.check('up'):
 Das lässt sich vollständig mit strukturierten Aktionen umsetzen — kein
 Code nötig.
 
-**Event: Create** — Aktion hinzufügen: **Steuerung** → **Variable setzen**
+**Event: Create** — Aktion hinzufügen: **Punkte/Leben/Gesundheit** → **Variable setzen**
 (Variable: `jumps_left`, Value: `2`)
 
 **Event: Collision with obj_ground** — nach **Bewegung stoppen** die Aktion
-**Steuerung** → **Variable setzen** (Variable: `jumps_left`, Value: `2`)
+**Punkte/Leben/Gesundheit** → **Variable setzen** (Variable: `jumps_left`, Value: `2`)
 hinzufügen, um beide Sprünge bei der Landung aufzufüllen.
 
 Ersetzen Sie die einzelne Aktion des bestehenden **Key Press → Up
@@ -330,7 +330,7 @@ Arrow**-Events durch drei, in dieser Reihenfolge:
    Operation: `greater`)
 2. **Steuerung** → **Block beginnen**
 3. **Move** → **Vertikale Geschwindigkeit setzen** (`-10`)
-4. **Steuerung** → **Variable setzen** (Variable: `jumps_left`, Value: `-1`,
+4. **Punkte/Leben/Gesundheit** → **Variable setzen** (Variable: `jumps_left`, Value: `-1`,
    **Relativ** aktiviert)
 5. **Steuerung** → **Block beenden**
 

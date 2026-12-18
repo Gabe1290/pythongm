@@ -202,7 +202,7 @@ codice è l'equivalente.
         verticale su un modulo già atterrato
      4. **Output** → **Mostra messaggio** (Message: `Perfect Landing! You Win!`)
    - Else Actions:
-     1. **Controllo** → **Imposta variabile** (Variable: `crashed`, Value: `true`, Scope: `self`)
+     1. **Punteggio/Vite/Salute** → **Imposta variabile** (Variable: `crashed`, Value: `true`, Scope: `self`)
      2. **Output** → **Mostra messaggio** (Message: `Crashed! Too fast!`)
      3. **Stanza** → **Riavvia stanza**
 
@@ -214,7 +214,7 @@ visto il numero.
 ### 5.4 Collisione con il Terreno
 
 **Evento: Collision with obj_ground**
-1. Aggiungi l'azione **Controllo** → **Imposta variabile** (Variable: `crashed`, Value: `true`, Scope: `self`)
+1. Aggiungi l'azione **Punteggio/Vite/Salute** → **Imposta variabile** (Variable: `crashed`, Value: `true`, Scope: `self`)
 2. Aggiungi l'azione **Output** → **Mostra messaggio** (Message: `Crashed into terrain!`)
 3. Aggiungi l'azione **Stanza** → **Riavvia stanza**
 

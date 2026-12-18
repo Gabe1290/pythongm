@@ -226,7 +226,7 @@ Vuelve a `obj_ball` y agrega estos eventos:
 **Evento: Colisión con obj_goal_left**
 1. Agregar Evento → Colisión → obj_goal_left
 2. Agregar Acción: **Movimiento** → **Saltar a Posición de Inicio** (reinicia la pelota)
-3. Agregar Acción: **Control** → **Establecer variable**
+3. Agregar Acción: **Puntuación/Vidas/Salud** → **Establecer variable**
    - Variable: `p2score`
    - Valor: `1`
    - Ámbito: `global`
@@ -235,7 +235,7 @@ Vuelve a `obj_ball` y agrega estos eventos:
 **Evento: Colisión con obj_goal_right**
 1. Agregar Evento → Colisión → obj_goal_right
 2. Agregar Acción: **Movimiento** → **Saltar a Posición de Inicio**
-3. Agregar Acción: **Control** → **Establecer variable**
+3. Agregar Acción: **Puntuación/Vidas/Salud** → **Establecer variable**
    - Variable: `p1score`
    - Valor: `1`
    - Ámbito: `global`
@@ -252,9 +252,9 @@ Vuelve a `obj_ball` y agrega estos eventos:
 
 **Evento: Crear**
 1. Agregar Evento → Crear
-2. Agregar Acción: **Control** → **Establecer variable**
+2. Agregar Acción: **Puntuación/Vidas/Salud** → **Establecer variable**
    - Variable: `p1score`, Valor: `0`, Ámbito: `global`
-3. Agregar Acción: **Control** → **Establecer variable**
+3. Agregar Acción: **Puntuación/Vidas/Salud** → **Establecer variable**
    - Variable: `p2score`, Valor: `0`, Ámbito: `global`
 
 **Evento: Dibujar**
@@ -328,11 +328,11 @@ velocidad de *animación* del sprite, no la velocidad de movimiento —
 así que rastrea la velocidad de la pelota en una variable
 personalizada:
 
-1. En el evento **Crear** de `obj_ball`, agrega **Control** →
+1. En el evento **Crear** de `obj_ball`, agrega **Puntuación/Vidas/Salud** →
    **Establecer variable** (Variable: `ball_speed`, Valor: `6`) justo después
    de la acción Empezar a moverse.
 2. En cada evento de colisión con una paleta, después de la acción
-   **Rebotar**, agrega **Control** → **Establecer variable** (Variable:
+   **Rebotar**, agrega **Puntuación/Vidas/Salud** → **Establecer variable** (Variable:
    `ball_speed`, Valor: `0.5`, **Relativo** marcado), luego
    **Movimiento** → **Establecer Velocidad** con Valor
    `self.ball_speed` para aplicar la nueva velocidad manteniendo la

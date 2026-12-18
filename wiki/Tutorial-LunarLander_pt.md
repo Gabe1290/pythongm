@@ -201,7 +201,7 @@ estilo GML), então um `if` em torno do resto do código é o equivalente.
         vertical num módulo que já pousou
      4. **Output** → **Mostrar mensagem** (Message: `Perfect Landing! You Win!`)
    - Else Actions:
-     1. **Controle** → **Definir variável** (Variable: `crashed`, Value: `true`, Scope: `self`)
+     1. **Pontuação/Vidas/Saúde** → **Definir variável** (Variable: `crashed`, Value: `true`, Scope: `self`)
      2. **Output** → **Mostrar mensagem** (Message: `Crashed! Too fast!`)
      3. **Sala** → **Reiniciar sala**
 
@@ -212,7 +212,7 @@ até o momento do contato, então o jogador já viu o número.
 ### 5.4 Colisão com o Solo
 
 **Evento: Collision with obj_ground**
-1. Adicione a ação **Controle** → **Definir variável** (Variable: `crashed`, Value: `true`, Scope: `self`)
+1. Adicione a ação **Pontuação/Vidas/Saúde** → **Definir variável** (Variable: `crashed`, Value: `true`, Scope: `self`)
 2. Adicione a ação **Output** → **Mostrar mensagem** (Message: `Crashed into terrain!`)
 3. Adicione a ação **Sala** → **Reiniciar sala**
 

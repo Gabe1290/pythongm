@@ -201,7 +201,7 @@ GML), zato je `if` okoli preostale kode enakovreden.
         nabirala navpično hitrost
      4. **Output** → **Prikaži sporočilo** (Message: `Perfect Landing! You Win!`)
    - Else Actions:
-     1. **Nadzor** → **Nastavi spremenljivko** (Variable: `crashed`, Value: `true`, Scope: `self`)
+     1. **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko** (Variable: `crashed`, Value: `true`, Scope: `self`)
      2. **Output** → **Prikaži sporočilo** (Message: `Crashed! Too fast!`)
      3. **Soba** → **Znova zaženi sobo**
 
@@ -212,7 +212,7 @@ trenutka dotika, tako da je igralec številko že videl.
 ### 5.4 Trk s Tlemi
 
 **Dogodek: Collision with obj_ground**
-1. Dodaj dejanje **Nadzor** → **Nastavi spremenljivko** (Variable: `crashed`, Value: `true`, Scope: `self`)
+1. Dodaj dejanje **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko** (Variable: `crashed`, Value: `true`, Scope: `self`)
 2. Dodaj dejanje **Output** → **Prikaži sporočilo** (Message: `Crashed into terrain!`)
 3. Dodaj dejanje **Soba** → **Znova zaženi sobo**
 

@@ -204,7 +204,7 @@ das `self`-Objekt hat keine Möglichkeit, ein Event mittendrin abzubrechen
         wieder unbemerkt Vertikalgeschwindigkeit aufzubauen
      4. **Output** → **Nachricht anzeigen** (Message: `Perfect Landing! You Win!`)
    - Else Actions:
-     1. **Steuerung** → **Variable setzen** (Variable: `crashed`, Value: `true`, Scope: `self`)
+     1. **Punkte/Leben/Gesundheit** → **Variable setzen** (Variable: `crashed`, Value: `true`, Scope: `self`)
      2. **Output** → **Nachricht anzeigen** (Message: `Crashed! Too fast!`)
      3. **Raum** → **Raum neu starten**
 
@@ -216,7 +216,7 @@ hat die Zahl also bereits gesehen.
 ### 5.4 Kollision mit dem Boden
 
 **Event: Collision with obj_ground**
-1. Aktion hinzufügen: **Steuerung** → **Variable setzen** (Variable: `crashed`, Value: `true`, Scope: `self`)
+1. Aktion hinzufügen: **Punkte/Leben/Gesundheit** → **Variable setzen** (Variable: `crashed`, Value: `true`, Scope: `self`)
 2. Aktion hinzufügen: **Output** → **Nachricht anzeigen** (Message: `Crashed into terrain!`)
 3. Aktion hinzufügen: **Raum** → **Raum neu starten**
 

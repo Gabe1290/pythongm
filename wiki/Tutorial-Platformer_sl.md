@@ -315,11 +315,11 @@ if self.vspeed < 0 and not keyboard.check('up'):
 
 To lahko narediš v celoti s strukturiranimi dejanji — koda ni potrebna.
 
-**Dogodek: Create** — Dodaj dejanje **Nadzor** → **Nastavi spremenljivko**
+**Dogodek: Create** — Dodaj dejanje **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko**
 (Variable: `jumps_left`, Value: `2`)
 
 **Dogodek: Collision with obj_ground** — za **Ustavi gibanje** dodaj
-**Nadzor** → **Nastavi spremenljivko** (Variable: `jumps_left`, Value: `2`), da ob
+**Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko** (Variable: `jumps_left`, Value: `2`), da ob
 pristanku napolniš oba skoka.
 
 Zamenjaj edino dejanje obstoječega dogodka **Key Press → Up Arrow** s
@@ -328,7 +328,7 @@ tremi, po vrsti:
    Operation: `greater`)
 2. **Nadzor** → **Začetek bloka**
 3. **Move** → **Nastavi navpično hitrost** (`-10`)
-4. **Nadzor** → **Nastavi spremenljivko** (Variable: `jumps_left`, Value: `-1`,
+4. **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko** (Variable: `jumps_left`, Value: `-1`,
    **Relativno** označeno)
 5. **Nadzor** → **Konec bloka**
 

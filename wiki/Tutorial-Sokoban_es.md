@@ -308,7 +308,7 @@ T = Objetivo
 
 ### Agregar un Contador de Movimientos
 
-En el evento **Creación** de `obj_game_controller`, agrega **Control** →
+En el evento **Creación** de `obj_game_controller`, agrega **Puntuación/Vidas/Salud** →
 **Establecer variable** (Variable: `global.moves`, Value: `0`, Scope: `global`).
 
 En cada uno de los cuatro eventos Key Press de `obj_player`, agrega una

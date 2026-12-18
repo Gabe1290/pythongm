@@ -196,14 +196,14 @@ del resto del código es el equivalente.
      *velocidad de animación del sprite*, no la magnitud del movimiento —
      una trampa real viniendo de GameMaker).
    - Then Actions:
-     1. **Control** → **Establecer variable** (Variable: `landed`, Value: `true`, Scope: `self`)
+     1. **Puntuación/Vidas/Salud** → **Establecer variable** (Variable: `landed`, Value: `true`, Scope: `self`)
      2. **Move** → **Detener movimiento**
      3. **Move** → **Establecer gravedad** (Direction: `270`, Gravity: `0`) — evita
         que la gravedad vuelva a acumular velocidad vertical de forma
         silenciosa en un módulo que ya ha aterrizado
      4. **Output** → **Mostrar mensaje** (Message: `Perfect Landing! You Win!`)
    - Else Actions:
-     1. **Control** → **Establecer variable** (Variable: `crashed`, Value: `true`, Scope: `self`)
+     1. **Puntuación/Vidas/Salud** → **Establecer variable** (Variable: `crashed`, Value: `true`, Scope: `self`)
      2. **Output** → **Mostrar mensaje** (Message: `Crashed! Too fast!`)
      3. **Sala** → **Reiniciar sala**
 
@@ -215,7 +215,7 @@ número.
 ### 5.4 Colisión con el Suelo
 
 **Evento: Collision with obj_ground**
-1. Añade la acción **Control** → **Establecer variable** (Variable: `crashed`, Value: `true`, Scope: `self`)
+1. Añade la acción **Puntuación/Vidas/Salud** → **Establecer variable** (Variable: `crashed`, Value: `true`, Scope: `self`)
 2. Añade la acción **Output** → **Mostrar mensaje** (Message: `Crashed into terrain!`)
 3. Añade la acción **Sala** → **Reiniciar sala**
 

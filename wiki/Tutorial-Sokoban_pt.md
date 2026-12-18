@@ -308,11 +308,11 @@ T = Destino
 
 ### Adicionar um Contador de Movimentos
 
-No evento **Criação** de `obj_game_controller`, adicione **Controle** →
+No evento **Criação** de `obj_game_controller`, adicione **Pontuação/Vidas/Saúde** →
 **Definir variável** (Variable: `global.moves`, Value: `0`, Scope: `global`).
 
 Em cada um dos quatro eventos Key Press de `obj_player`, adicione uma
-segunda ação logo após Mover pela grade: **Controle** → **Definir variável**
+segunda ação logo após Mover pela grade: **Pontuação/Vidas/Saúde** → **Definir variável**
 (Variable: `global.moves`, Value: `1`, Scope: `global`, **Relativo**
 marcado) — isso soma 1 ao contador a cada pressionamento de tecla,
 independentemente de o movimento ter sido realmente bloqueado por uma

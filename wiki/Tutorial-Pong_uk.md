@@ -224,7 +224,7 @@
 **Подія: Collision with obj_goal_left**
 1. Add Event → Collision → obj_goal_left
 2. Add Action: **Move** → **Перейти до стартової позиції** (перезавантажує м'яч)
-3. Add Action: **Керування** → **Задати змінну**
+3. Add Action: **Рахунок/Життя/Здоров'я** → **Задати змінну**
    - Variable: `p2score`
    - Value: `1`
    - Scope: `global`
@@ -233,7 +233,7 @@
 **Подія: Collision with obj_goal_right**
 1. Add Event → Collision → obj_goal_right
 2. Add Action: **Move** → **Перейти до стартової позиції**
-3. Add Action: **Керування** → **Задати змінну**
+3. Add Action: **Рахунок/Життя/Здоров'я** → **Задати змінну**
    - Variable: `p1score`
    - Value: `1`
    - Scope: `global`
@@ -250,9 +250,9 @@
 
 **Подія: Create**
 1. Add Event → Create
-2. Add Action: **Керування** → **Задати змінну**
+2. Add Action: **Рахунок/Життя/Здоров'я** → **Задати змінну**
    - Variable: `p1score`, Value: `0`, Scope: `global`
-3. Add Action: **Керування** → **Задати змінну**
+3. Add Action: **Рахунок/Життя/Здоров'я** → **Задати змінну**
    - Variable: `p2score`, Value: `0`, Scope: `global`
 
 **Подія: Draw**
@@ -329,7 +329,7 @@
    Variable** (Variable: `ball_speed`, Value: `6`) одразу після дії
    Start Moving Direction.
 2. У кожній події зіткнення з ракеткою, після дії **Відскок**, додайте
-   **Керування** → **Задати змінну** (Variable: `ball_speed`, Value:
+   **Рахунок/Життя/Здоров'я** → **Задати змінну** (Variable: `ball_speed`, Value:
    `0.5`, позначено "Relative"), потім **Move** → **Задати швидкість** зі
    значенням `self.ball_speed`, щоб застосувати нову швидкість,
    зберігаючи поточний напрямок (Bounce уже його змінив).

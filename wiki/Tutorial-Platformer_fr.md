@@ -316,11 +316,11 @@ if self.vspeed < 0 and not keyboard.check('up'):
 Cela peut se faire entièrement avec des actions structurées — aucun code
 nécessaire.
 
-**Événement : Create** — Ajoutez l'action **Contrôle** → **Définir une variable**
+**Événement : Create** — Ajoutez l'action **Score/Vies/Santé** → **Définir une variable**
 (Variable : `jumps_left`, Value : `2`)
 
 **Événement : Collision avec obj_ground** — après **Arrêter le mouvement**,
-ajoutez **Contrôle** → **Définir une variable** (Variable : `jumps_left`, Value :
+ajoutez **Score/Vies/Santé** → **Définir une variable** (Variable : `jumps_left`, Value :
 `2`) pour refaire le plein des deux sauts à l'atterrissage.
 
 Remplacez l'unique action de l'événement **Key Press → Up Arrow** existant
@@ -329,7 +329,7 @@ par trois, dans l'ordre :
    Operation : `greater`)
 2. **Contrôle** → **Début de bloc**
 3. **Move** → **Définir la vitesse verticale** (`-10`)
-4. **Contrôle** → **Définir une variable** (Variable : `jumps_left`, Value : `-1`,
+4. **Score/Vies/Santé** → **Définir une variable** (Variable : `jumps_left`, Value : `-1`,
    **Relatif** cochée)
 5. **Contrôle** → **Fin de bloc**
 

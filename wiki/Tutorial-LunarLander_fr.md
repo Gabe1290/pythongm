@@ -203,7 +203,7 @@ l'équivalent.
         atterrisseur déjà posé
      4. **Output** → **Afficher un message** (Message : `Perfect Landing! You Win!`)
    - Else Actions :
-     1. **Contrôle** → **Définir une variable** (Variable : `crashed`, Value : `true`, Scope : `self`)
+     1. **Score/Vies/Santé** → **Définir une variable** (Variable : `crashed`, Value : `true`, Scope : `self`)
      2. **Output** → **Afficher un message** (Message : `Crashed! Too fast!`)
      3. **Salle** → **Redémarrer la salle**
 
@@ -214,7 +214,7 @@ direct jusqu'au moment du contact, donc le joueur a déjà vu le chiffre.
 ### 5.4 Collision avec le Sol
 
 **Événement : Collision avec obj_ground**
-1. Ajoutez l'action **Contrôle** → **Définir une variable** (Variable : `crashed`, Value : `true`, Scope : `self`)
+1. Ajoutez l'action **Score/Vies/Santé** → **Définir une variable** (Variable : `crashed`, Value : `true`, Scope : `self`)
 2. Ajoutez l'action **Output** → **Afficher un message** (Message : `Crashed into terrain!`)
 3. Ajoutez l'action **Salle** → **Redémarrer la salle**
 

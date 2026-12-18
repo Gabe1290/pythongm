@@ -307,11 +307,11 @@ T = Cilj
 
 ### Dodaj Števec Potez
 
-V dogodku **Ustvarjanje** za `obj_game_controller` dodaj **Nadzor** →
+V dogodku **Ustvarjanje** za `obj_game_controller` dodaj **Rezultat/Življenja/Zdravje** →
 **Nastavi spremenljivko** (Variable: `global.moves`, Value: `0`, Scope: `global`).
 
 V vsakem od štirih dogodkov Key Press za `obj_player` dodaj drugo
-akcijo takoj za Premakni po mreži: **Nadzor** → **Nastavi spremenljivko** (Variable:
+akcijo takoj za Premakni po mreži: **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko** (Variable:
 `global.moves`, Value: `1`, Scope: `global`, **Relativno** označeno) —
 to prišteje 1 k števcu ob vsakem pritisku tipke, ne glede na to, ali je
 bil premik dejansko blokiran s steno.

@@ -308,11 +308,11 @@ T = Bersaglio
 
 ### Aggiungi un contatore di mosse
 
-Nell'evento **Creazione** di `obj_game_controller`, aggiungi **Controllo** →
+Nell'evento **Creazione** di `obj_game_controller`, aggiungi **Punteggio/Vite/Salute** →
 **Imposta variabile** (Variable: `global.moves`, Value: `0`, Scope: `global`).
 
 In ciascuno dei quattro eventi Key Press di `obj_player`, aggiungi una
-seconda azione subito dopo Muovi sulla griglia: **Controllo** → **Imposta variabile**
+seconda azione subito dopo Muovi sulla griglia: **Punteggio/Vite/Salute** → **Imposta variabile**
 (Variable: `global.moves`, Value: `1`, Scope: `global`, **Relativo**
 selezionato) — questo aggiunge 1 al contatore ad ogni pressione di tasto,
 indipendentemente dal fatto che il movimento sia stato effettivamente

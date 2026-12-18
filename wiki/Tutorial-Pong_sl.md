@@ -224,7 +224,7 @@ Pojdi nazaj k `obj_ball` in dodaj te dogodke:
 **Dogodek: Trčenje z obj_goal_left**
 1. Dodaj dogodek → Trčenje → obj_goal_left
 2. Dodaj akcijo: **Gibanje** → **Skoči na začetni položaj** (ponastavi žogo)
-3. Dodaj akcijo: **Nadzor** → **Nastavi spremenljivko**
+3. Dodaj akcijo: **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko**
    - Spremenljivka: `p2score`
    - Vrednost: `1`
    - Obseg: `global`
@@ -233,7 +233,7 @@ Pojdi nazaj k `obj_ball` in dodaj te dogodke:
 **Dogodek: Trčenje z obj_goal_right**
 1. Dodaj dogodek → Trčenje → obj_goal_right
 2. Dodaj akcijo: **Gibanje** → **Skoči na začetni položaj**
-3. Dodaj akcijo: **Nadzor** → **Nastavi spremenljivko**
+3. Dodaj akcijo: **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko**
    - Spremenljivka: `p1score`
    - Vrednost: `1`
    - Obseg: `global`
@@ -250,9 +250,9 @@ Pojdi nazaj k `obj_ball` in dodaj te dogodke:
 
 **Dogodek: Ustvari**
 1. Dodaj dogodek → Ustvari
-2. Dodaj akcijo: **Nadzor** → **Nastavi spremenljivko**
+2. Dodaj akcijo: **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko**
    - Spremenljivka: `p1score`, Vrednost: `0`, Obseg: `global`
-3. Dodaj akcijo: **Nadzor** → **Nastavi spremenljivko**
+3. Dodaj akcijo: **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko**
    - Spremenljivka: `p2score`, Vrednost: `0`, Obseg: `global`
 
 **Dogodek: Risanje**
@@ -328,7 +328,7 @@ ne hitrost gibanja — zato hitrost žoge sledi v spremenljivki po meri:
    Variable** (Spremenljivka: `ball_speed`, Vrednost: `6`) takoj za
    akcijo Začni se premikati.
 2. V vsakem dogodku trčenja z veslom, po akciji **Odbij se**, dodaj
-   **Nadzor** → **Nastavi spremenljivko** (Spremenljivka: `ball_speed`,
+   **Rezultat/Življenja/Zdravje** → **Nastavi spremenljivko** (Spremenljivka: `ball_speed`,
    Vrednost: `0.5`, označeno "Relative"), nato **Gibanje** → **Nastavi
    hitrost** z vrednostjo `self.ball_speed`, da uveljaviš novo hitrost
    ob ohranitvi trenutne smeri (Odbij se jo je že obrnil).

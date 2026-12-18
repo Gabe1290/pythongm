@@ -316,11 +316,11 @@ if self.vspeed < 0 and not keyboard.check('up'):
 
 Si può fare interamente con azioni strutturate — nessun codice necessario.
 
-**Evento: Create** — Aggiungi l'azione **Controllo** → **Imposta variabile**
+**Evento: Create** — Aggiungi l'azione **Punteggio/Vite/Salute** → **Imposta variabile**
 (Variable: `jumps_left`, Value: `2`)
 
 **Evento: Collision with obj_ground** — dopo **Ferma il movimento**, aggiungi
-**Controllo** → **Imposta variabile** (Variable: `jumps_left`, Value: `2`) per
+**Punteggio/Vite/Salute** → **Imposta variabile** (Variable: `jumps_left`, Value: `2`) per
 ricaricare entrambi i salti all'atterraggio.
 
 Sostituisci l'unica azione dell'evento **Key Press → Up Arrow** esistente
@@ -329,7 +329,7 @@ con tre, in ordine:
    Operation: `greater`)
 2. **Controllo** → **Inizio blocco**
 3. **Move** → **Imposta velocità verticale** (`-10`)
-4. **Controllo** → **Imposta variabile** (Variable: `jumps_left`, Value: `-1`,
+4. **Punteggio/Vite/Salute** → **Imposta variabile** (Variable: `jumps_left`, Value: `-1`,
    **Relativo** selezionato)
 5. **Controllo** → **Fine blocco**
 

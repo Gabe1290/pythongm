@@ -226,7 +226,7 @@ Gehen Sie zurück zu `obj_ball` und fügen Sie diese Ereignisse hinzu:
 **Ereignis: Kollision mit obj_goal_left**
 1. Ereignis hinzufügen → Kollision → obj_goal_left
 2. Aktion hinzufügen: **Bewegen** → **Zu Startposition springen** (setzt den Ball zurück)
-3. Aktion hinzufügen: **Steuerung** → **Variable setzen**
+3. Aktion hinzufügen: **Punkte/Leben/Gesundheit** → **Variable setzen**
    - Variable: `p2score`
    - Wert: `1`
    - Gültigkeitsbereich: `global`
@@ -235,7 +235,7 @@ Gehen Sie zurück zu `obj_ball` und fügen Sie diese Ereignisse hinzu:
 **Ereignis: Kollision mit obj_goal_right**
 1. Ereignis hinzufügen → Kollision → obj_goal_right
 2. Aktion hinzufügen: **Bewegen** → **Zu Startposition springen**
-3. Aktion hinzufügen: **Steuerung** → **Variable setzen**
+3. Aktion hinzufügen: **Punkte/Leben/Gesundheit** → **Variable setzen**
    - Variable: `p1score`
    - Wert: `1`
    - Gültigkeitsbereich: `global`
@@ -252,9 +252,9 @@ Gehen Sie zurück zu `obj_ball` und fügen Sie diese Ereignisse hinzu:
 
 **Ereignis: Erstellen**
 1. Ereignis hinzufügen → Erstellen
-2. Aktion hinzufügen: **Steuerung** → **Variable setzen**
+2. Aktion hinzufügen: **Punkte/Leben/Gesundheit** → **Variable setzen**
    - Variable: `p1score`, Wert: `0`, Gültigkeitsbereich: `global`
-3. Aktion hinzufügen: **Steuerung** → **Variable setzen**
+3. Aktion hinzufügen: **Punkte/Leben/Gesundheit** → **Variable setzen**
    - Variable: `p2score`, Wert: `0`, Gültigkeitsbereich: `global`
 
 **Ereignis: Zeichnen**
@@ -329,10 +329,10 @@ Sie die Ballgeschwindigkeit stattdessen in einer benutzerdefinierten
 Variable:
 
 1. Fügen Sie im **Erstellen**-Ereignis von `obj_ball` direkt nach der
-   Aktion Losbewegen (Richtung) **Steuerung** → **Variable setzen** hinzu
+   Aktion Losbewegen (Richtung) **Punkte/Leben/Gesundheit** → **Variable setzen** hinzu
    (Variable: `ball_speed`, Wert: `6`).
 2. Fügen Sie in jedem Schläger-Kollisionsereignis nach der Abprallen-Aktion
-   **Steuerung** → **Variable setzen** hinzu (Variable: `ball_speed`, Wert:
+   **Punkte/Leben/Gesundheit** → **Variable setzen** hinzu (Variable: `ball_speed`, Wert:
    `0.5`, "Relativ" aktiviert), dann **Bewegen** → **Geschwindigkeit
    setzen** mit Wert `self.ball_speed`, um die neue Geschwindigkeit bei
    gleichbleibender Richtung anzuwenden (Abprallen hat sie bereits

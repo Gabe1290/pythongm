@@ -201,7 +201,7 @@ if not self.landed and not self.crashed:
         вже приземленого модуля
      4. **Output** → **Показати повідомлення** (Message: `Perfect Landing! You Win!`)
    - Else Actions:
-     1. **Керування** → **Задати змінну** (Variable: `crashed`, Value: `true`, Scope: `self`)
+     1. **Рахунок/Життя/Здоров'я** → **Задати змінну** (Variable: `crashed`, Value: `true`, Scope: `self`)
      2. **Output** → **Показати повідомлення** (Message: `Crashed! Too fast!`)
      3. **Кімната** → **Перезапустити кімнату**
 
@@ -212,7 +212,7 @@ if not self.landed and not self.crashed:
 ### 5.4 Зіткнення із Землею
 
 **Подія: Collision with obj_ground**
-1. Додайте дію **Керування** → **Задати змінну** (Variable: `crashed`, Value: `true`, Scope: `self`)
+1. Додайте дію **Рахунок/Життя/Здоров'я** → **Задати змінну** (Variable: `crashed`, Value: `true`, Scope: `self`)
 2. Додайте дію **Output** → **Показати повідомлення** (Message: `Crashed into terrain!`)
 3. Додайте дію **Кімната** → **Перезапустити кімнату**
 
