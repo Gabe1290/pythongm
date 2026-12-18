@@ -492,6 +492,13 @@ def build_blank_project():
     from core.project_manager import ProjectManager
     data = ProjectManager()._create_default_project_data("project")
     data["settings"]["blockly_preset"] = "beginner"          # not this machine's preference
+    # The desktop's New Project has no room any more (classroom plan, part B), but the web
+    # lessons still say "rename room0": the web editor keeps a starter room until they are
+    # reworked (docs/CLASSROOM_PROJECTS_PLAN.md, C4).
+    data["assets"]["rooms"]["room0"] = {
+        "name": "room0", "asset_type": "room", "width": 640, "height": 480,
+        "background_color": "#000000", "instances": [], "creation_code": "", "created": "",
+        "modified": "", "imported": True}
     data["created"] = data["modified"] = ""
     for table in data["assets"].values():
         for entry in table.values():

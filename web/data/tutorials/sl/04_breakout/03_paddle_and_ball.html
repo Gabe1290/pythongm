@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 1: objekti, lopar in žogica</h1>
+
+    <p>Ustvarimo objekte igre in jih programirajmo, da bomo igro hitro preizkusili!</p>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>Ustvarite objekte</h2>
+    <p>Potrebujemo dve vrsti zidov, da žogica ve, v katero smer naj se odbije.</p>
+
+    <div class="step">
+        <ol>
+            <li>Z desnim klikom kliknite <strong>Objekti</strong> &rarr; <strong>Ustvari nov objekt</strong></li>
+            <li>Ustvarite <code>obj_wall_side</code> &mdash; sprite: <code>spr_wall</code>, obkljukajte <strong>Trdno</strong></li>
+            <li>Ustvarite <code>obj_wall_top</code> &mdash; sprite: <code>spr_wall</code>, obkljukajte <strong>Trdno</strong></li>
+            <li>Ustvarite <code>obj_paddle</code> &mdash; sprite: <code>spr_paddle</code>, obkljukajte <strong>Trdno</strong></li>
+            <li>Ustvarite <code>obj_ball</code> &mdash; sprite: <code>spr_ball</code>, polje Trdno pustite <strong>neobkljukano</strong></li>
+            <li>Ustvarite <code>obj_death_zone</code> &mdash; sprite: <code>spr_death_zone</code>, odkljukajte <strong>Vidno</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Zakaj dve vrsti zidov?</strong> Ko žogica zadene stranski zid, obrne
+        vodoravno smer. Ko zadene zgornji zid, obrne navpično smer.
+        Z dvema objektoma lahko programiramo različne odboje!
+    </div>
+
+    <!-- ============= PADDLE ============= -->
+    <h2>Programirajte lopar</h2>
+    <div class="step">
+        <ol>
+            <li>Dvakrat kliknite <code>obj_paddle</code>, da odprete urejevalnik objektov</li>
+            <li>Kliknite zavihek <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Kako deluje Blockly:</strong> bloke povlecite iz orodjarne na levi v delovno območje.
+        Akcijske bloke vstavite v dogodkovne bloke, da določite, kaj se zgodi.
+        Bloki se med urejanjem samodejno shranjujejo v podokno dogodkov.
+    </div>
+
+    <h2>Premik v levo</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica levo (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-num">-8</span></span>
+        </div>
+        <p>Poiščite <strong>Tipkovnica (pridržano)</strong> v kategoriji <em>Dogodki</em> in izberite <strong>Puščica levo</strong>.
+        Nato vanj vstavite <strong>nastavi vodoravno hitrost na</strong> iz kategorije <em>Gibanje</em>.
+        Vpišite <strong>-8</strong> (negativno = levo).</p>
+    </div>
+
+    <h2>Premik v desno</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica desno (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-num">8</span></span>
+        </div>
+        <p>Enako kot zgoraj, vendar izberite <strong>Puščica desno</strong> in vpišite <strong>8</strong> (pozitivno = desno).</p>
+    </div>
+
+    <h2>Ustavi, ko ni pritisnjena nobena tipka</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: brez tipke</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+        <p>Tako lopar ne drsi v nedogled, ko spustite tipko.</p>
+    </div>
+
+    <h2>Ustavi se ob stranskih zidovih</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_wall_side</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+        <p>Tako lopar ostane znotraj igralne površine.</p>
+    </div>
+
+    <div class="step">
+        <p>Imeti bi morali <strong>4 bloke dogodkov</strong>.</p>
+    </div>
+
+    <!-- ============= BALL ============= -->
+    <h2>Programirajte žogico</h2>
+    <div class="step">
+        <ol>
+            <li>Dvakrat kliknite <code>obj_ball</code>, da odprete urejevalnik objektov</li>
+            <li>Kliknite zavihek <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Zaženite žogico</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-num">3</span></span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">-3</span></span>
+        </div>
+        <p>Dogodek <strong>Ko je ustvarjen</strong> se izvede enkrat, ko se igra začne.
+        Če nastavite obe hitrosti, se žogica giblje diagonalno navzgor.</p>
+    </div>
+
+    <div class="info">
+        <strong>Zakaj dve hitrosti?</strong> Vodoravna hitrost (3) premika žogico vstran.
+        Navpična hitrost (-3) jo premika navzgor (negativno = gor). Skupaj se žogica giblje diagonalno!
+    </div>
+
+    <h2>Odboj od stranskih zidov</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_wall_side</span><br>
+            <span class="block block-move block-indent">Obrni vodoravno gibanje</span>
+        </div>
+        <p>Žogica ob stranskem zidu obrne smer levo/desno.</p>
+    </div>
+
+    <h2>Odboj od zgornjega zidu</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_wall_top</span><br>
+            <span class="block block-move block-indent">Obrni navpično gibanje</span>
+        </div>
+        <p>Žogica se ob zgornjem zidu odbije navzdol.</p>
+    </div>
+
+    <h2>Odboj od loparja</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_paddle</span><br>
+            <span class="block block-move block-indent">Obrni navpično gibanje</span>
+        </div>
+        <p>Enako kot pri zgornjem zidu &mdash; žogica se odbije nazaj navzgor.</p>
+    </div>
+
+    <h2>Žogica pade z zaslona</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_death_zone</span><br>
+            <span class="block block-move block-indent">Skoči na x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+        </div>
+        <p>Ko žogica zadene območje smrti spodaj, se ponovno pojavi nad loparjem.
+        Življenja bomo dodali pozneje &mdash; zaenkrat se žogica preprosto vrne!</p>
+    </div>
+
+    <div class="step">
+        <p>Imeti bi morali <strong>5 blokov dogodkov</strong>.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Kako deluje odboj:</strong> žogica se vedno giblje diagonalno. Ko zadene
+        navpično površino (stranski zid), obrnemo vodoravno gibanje. Ko zadene vodoravno
+        površino (zgornji zid, lopar), obrnemo navpično gibanje. Tako dobimo realističen odboj!
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da ustvarite sobo in zaigrate!
+    </div>
+</body>
+</html>

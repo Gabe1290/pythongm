@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A65CA6; }
+        .block-output { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 4: controller di gioco</h1>
+
+    <p>L’ultimo passo! Aggiungeremo un controller di gioco invisibile che gestisce le vite,
+    mostra il punteggio sullo schermo e fa perdere una vita alla palla quando cade.</p>
+
+    <!-- ============= CREATE OBJECT ============= -->
+    <h2>Crea l’oggetto controller di gioco</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo oggetto chiamato <code>obj_game_controller</code></li>
+            <li><strong>Non serve nessuno sprite</strong> (lascialo vuoto)</li>
+            <li>Lascia Solido <strong>senza spunta</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Cos’è un controller di gioco?</strong> È un oggetto invisibile che gestisce
+        cose come punteggio e vite. Poiché non ha sprite, non compare
+        nel gioco &mdash; lavora solo in background.
+    </div>
+
+    <!-- ============= INITIALIZE ============= -->
+    <h2>Inizializza vite e punteggio</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_game_controller</code> per aprire l’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+            <li>Costruisci questi blocchi:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-score block-indent">Imposta vite a <span class="block-num">3</span></span><br>
+            <span class="block block-score block-indent">Imposta punteggio a <span class="block-num">0</span></span>
+        </div>
+        <p>L’evento <strong>Quando creato</strong> viene eseguito una volta all’avvio del gioco.
+        Dà al giocatore 3 vite e azzera il punteggio.</p>
+    </div>
+
+    <!-- ============= DRAW ============= -->
+    <h2>Mostra punteggio e vite</h2>
+    <div class="step">
+        <p>Aggiungi un secondo blocco evento per mostrare punteggio e vite sullo schermo:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando disegnare</span><br>
+            <span class="block block-score block-indent">Mostra punteggio a x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
+            <span class="block block-score block-indent">Mostra vite a x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
+        </div>
+        <p>L’evento <strong>Quando disegnare</strong> viene eseguito a ogni fotogramma. Disegna sullo schermo il testo di punteggio e vite.</p>
+    </div>
+
+    <div class="step">
+        <p>Dovresti avere <strong>2 blocchi evento</strong>.</p>
+    </div>
+
+    <!-- ============= UPDATE BALL ============= -->
+    <h2>Aggiorna la palla: perdere una vita</h2>
+    <p>Per ora la palla riappare e basta quando cade. Facciamo in modo che tolga anche una vita.</p>
+
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_ball</code> per aprire l’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+            <li>Trova il blocco evento <strong>collisione con obj_death_zone</strong></li>
+            <li>Aggiungi un nuovo blocco <strong>prima</strong> del blocco di salto:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_death_zone</span><br>
+            <span class="block block-score block-indent">Aggiungi alle vite <span class="block-num">-1</span></span><br>
+            <span class="block block-move block-indent">Salta a x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+        </div>
+        <p><strong>Aggiungi alle vite -1</strong> (da <em>Variabili</em>) toglie una vita
+        ogni volta che la palla cade oltre la racchetta.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <!-- ============= PLACE IN ROOM ============= -->
+    <h2>Posiziona il controller di gioco nella stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>room_breakout</code></li>
+            <li>Posiziona <code>obj_game_controller</code> in un punto qualsiasi della stanza
+            (non ha sprite, quindi la posizione non conta)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Non dimenticarlo!</strong> Il controller di gioco deve essere nella stanza perché vite e punteggio funzionino.
+        Anche se è invisibile, deve esistere nella stanza.
+    </div>
+
+    <!-- ============= GAME OVER ============= -->
+    <h2>Game over e punteggi migliori</h2>
+    <p>Per ora, quando il giocatore finisce le vite la palla continua a riapparire
+    all’infinito. Facciamo in modo che il gioco mostri un messaggio di <strong>fine partita</strong>, mostri
+    la tabella dei punteggi migliori e poi si chiuda.</p>
+
+    <div class="info">
+        <strong>L’evento <code>Niente più vite</code></strong> viene eseguito automaticamente
+        nel momento in cui le vite del giocatore arrivano a zero. Non devi controllarlo tu
+        &mdash; aggiungi l’evento e il motore lo attiverà.
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Apri <code>obj_game_controller</code> nell’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+            <li>Aggiungi un terzo blocco evento. Da <em>Eventi</em> scegli <strong>Altro evento</strong>
+                e seleziona <strong>Niente più vite</strong></li>
+            <li>Incastra dentro questi tre blocchi, in ordine:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Altro evento: Niente più vite</span><br>
+            <span class="block block-output block-indent">Mostra messaggio "Fine del gioco!"</span><br>
+            <span class="block block-game block-indent">Show High-Score Table</span><br>
+            <span class="block block-game block-indent">End Game</span>
+        </div>
+        <ul>
+            <li><strong>Mostra messaggio</strong> (da <em>Aspetto</em>) &mdash; mostra una finestra "Fine del gioco!"</li>
+            <li><strong>Show High-Score Table</strong> (da <em>Variabili</em>) &mdash; mostra la tabella dei punteggi migliori
+                e, se il giocatore è entrato in classifica, chiede il suo nome</li>
+            <li><strong>End Game</strong> (da <em>Controllo</em>) &mdash; chiude la finestra del gioco</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>L’ordine conta!</strong> Metti <em>Show High-Score Table</em> <strong>prima</strong> di
+        <em>End Game</em>. Se termini prima il gioco, la finestra dei punteggi non ha mai
+        la possibilità di comparire.
+    </div>
+
+    <div class="step">
+        <p>Ora dovresti avere <strong>3 blocchi evento</strong> sul controller di gioco
+        (Creato, Disegna, Niente più vite).</p>
+    </div>
+
+    <!-- ============= FINAL TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Congratulazioni! Prova il tuo gioco finito!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Usa le frecce <strong>sinistra</strong> e <strong>destra</strong> per muovere la racchetta</li>
+            <li>Rompi tutti i mattoni per vincere!</li>
+            <li>Non lasciare che la palla cada oltre la racchetta &mdash; hai solo 3 vite!</li>
+            <li>Controlla punteggio e vite nell’angolo in alto a sinistra</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>Idee per metterti alla prova:</strong>
+        <ul>
+            <li>Dai ai mattoni di colore diverso punteggi diversi (rosso = 40, arancione = 30, giallo = 20, verde = 10)</li>
+            <li>Fai accelerare la palla man mano che i mattoni vengono distrutti</li>
+            <li>Aggiungi un secondo livello con una disposizione diversa dei mattoni</li>
+            <li>Riproduci un suono quando il gioco finisce (aggiungilo all’evento <em>Niente più vite</em>)</li>
+        </ul>
+    </div>
+</body>
+</html>

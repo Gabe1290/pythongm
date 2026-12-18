@@ -75,6 +75,9 @@ def test_test_game_cleans_stderr_capture_on_popen_failure(_qapp, tmp_path, monke
         def save_project(self):
             pass
 
+        def _require_a_room(self):
+            return True
+
         def _show_validation_warnings(self):
             pass
 

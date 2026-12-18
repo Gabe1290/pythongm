@@ -27,7 +27,7 @@ export class AssetError extends Error {
 // The shapes the desktop's Create menu gives a new asset (core/ide/_assets.py create_asset_with_data).
 const TEMPLATES = {
   objects: (name) => ({ name, sprite: '', visible: true, solid: false, persistent: false, asset_type: 'object', imported: true, events: {} }),
-  rooms: (name) => ({ name, width: 1024, height: 768, background_color: '#87CEEB', views_enabled: false, instances: [], asset_type: 'room', imported: true }),
+  rooms: (name) => ({ name, width: 640, height: 480, background_color: '#87CEEB', views_enabled: false, instances: [], asset_type: 'room', imported: true }),
 };
 
 export class Assets {

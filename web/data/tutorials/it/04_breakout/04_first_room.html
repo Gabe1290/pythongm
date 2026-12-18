@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #7f8c8d; font-size: 13px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: crea la stanza &mdash; si gioca!</h1>
+
+    <p>È ora di costruire la stanza e provare il gioco! Metteremo i muri lungo i bordi,
+    una zona di morte in basso, una racchetta e la palla.</p>
+
+    <h2>Crea la stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic destro su <strong>Stanze</strong> e scegli <strong>Crea nuova stanza</strong></li>
+            <li>Chiamala <code>room_breakout</code></li>
+            <li>Imposta la dimensione a <strong>640&times;480</strong> pixel</li>
+        </ol>
+    </div>
+
+    <h2>Disposizione della stanza</h2>
+    <pre>
+S T T T T T T T T T T T T T T T T T T S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                (o)                  S
+S                                     S
+S            [==RACCHETTA==]             S
+D D D D D D D D D D D D D D D D D D D D
+
+S = Muro laterale (obj_wall_side)
+T = Muro superiore (obj_wall_top)
+D = Zona di morte (obj_death_zone, invisibile)
+(o) = Palla</pre>
+
+    <h2>Posiziona gli oggetti</h2>
+
+    <h3>1. Muri laterali</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_wall_side</code> lungo i bordi <strong>sinistro e destro</strong>,
+        dall’alto in basso. Impilali in verticale per formare colonne compatte.</p>
+    </div>
+
+    <h3>2. Muro superiore</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_wall_top</code> lungo il bordo <strong>superiore</strong>,
+        tra i muri laterali.</p>
+    </div>
+
+    <h3>3. Zona di morte</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_death_zone</code> lungo il bordo <strong>inferiore</strong>.
+        Sarà invisibile durante il gioco &mdash; intercetta la palla quando cade.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Importante:</strong> in basso NON c’è nessun muro! Dal fondo aperto la palla
+        può sfuggire. La zona di morte invisibile rileva quando succede.
+    </div>
+
+    <h3>4. Racchetta</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_paddle</code> vicino al fondo della stanza, al centro in orizzontale.</p>
+    </div>
+
+    <h3>5. Palla</h3>
+    <div class="step">
+        <p>Posiziona <code>obj_ball</code> appena sopra la racchetta, vicino al centro della stanza.</p>
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Usa le frecce <strong>sinistra</strong> e <strong>destra</strong> per muovere la racchetta</li>
+            <li>La palla deve rimbalzare sui muri e sulla racchetta</li>
+            <li>Quando la palla cade oltre la racchetta, riappare al centro</li>
+        </ul>
+        <p>Se qualcosa non funziona, torna indietro e controlla i blocchi Blockly.
+        Le modifiche vengono salvate automaticamente mentre lavori, quindi i blocchi di racchetta e palla sono già attivi.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Ben fatto!</strong> Hai già un gioco giocabile con una palla che rimbalza.
+        Ora rendiamolo più interessante aggiungendo mattoni da rompere!
+    </div>
+
+    <div class="info">
+        Fai clic su "Avanti" per aggiungere la prima fila di mattoni.
+    </div>
+</body>
+</html>

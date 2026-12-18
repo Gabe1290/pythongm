@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #7f8c8d; font-size: 13px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 1: створіть кімнату &mdash; граємо!</h1>
+
+    <p>Час побудувати кімнату й перевірити гру! Розставимо стіни по краях,
+    зону загибелі внизу, ракетку та м’яч.</p>
+
+    <h2>Створіть кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою по <strong>Кімнати</strong> і виберіть <strong>Створити нову кімнату</strong></li>
+            <li>Назвіть її <code>room_breakout</code></li>
+            <li>Задайте розмір <strong>640&times;480</strong> пікселів</li>
+        </ol>
+    </div>
+
+    <h2>Розташування в кімнаті</h2>
+    <pre>
+S T T T T T T T T T T T T T T T T T T S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                (o)                  S
+S                                     S
+S            [==РАКЕТКА==]             S
+D D D D D D D D D D D D D D D D D D D D
+
+S = Бічна стіна (obj_wall_side)
+T = Верхня стіна (obj_wall_top)
+D = Зона загибелі (obj_death_zone, невидима)
+(o) = М’яч</pre>
+
+    <h2>Розставте об’єкти</h2>
+
+    <h3>1. Бічні стіни</h3>
+    <div class="step">
+        <p>Розставте <code>obj_wall_side</code> уздовж <strong>лівого та правого</strong> країв
+        згори донизу. Ставте їх одну над одною, щоб утворились суцільні колони.</p>
+    </div>
+
+    <h3>2. Верхня стіна</h3>
+    <div class="step">
+        <p>Розставте <code>obj_wall_top</code> уздовж <strong>верхнього</strong> краю,
+        між бічними стінами.</p>
+    </div>
+
+    <h3>3. Зона загибелі</h3>
+    <div class="step">
+        <p>Розставте <code>obj_death_zone</code> уздовж <strong>нижнього</strong> краю.
+        Під час гри вона невидима &mdash; вона ловить м’яч, коли він падає.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Важливо:</strong> унизу НЕМАЄ стіни! Крізь відкритий низ м’яч може втекти.
+        Невидима зона загибелі помічає, коли це стається.
+    </div>
+
+    <h3>4. Ракетка</h3>
+    <div class="step">
+        <p>Поставте <code>obj_paddle</code> біля нижнього краю кімнати, по центру по горизонталі.</p>
+    </div>
+
+    <h3>5. М’яч</h3>
+    <div class="step">
+        <p>Поставте <code>obj_ball</code> просто над ракеткою, ближче до центру кімнати.</p>
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте свою гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Рухайте ракетку стрілками <strong>вліво</strong> та <strong>вправо</strong></li>
+            <li>М’яч має відскакувати від стін і ракетки</li>
+            <li>Коли м’яч пролітає повз ракетку, він з’являється знову в центрі</li>
+        </ul>
+        <p>Якщо щось не працює, поверніться й перевірте блоки Blockly.
+        Зміни зберігаються автоматично під час редагування, тож блоки ракетки та м’яча вже працюють.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Чудово!</strong> У вас уже є гра, у яку можна грати, з м’ячем, що відскакує.
+        Тепер зробимо її цікавішою, додавши цеглу, яку можна розбити!
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати перший ряд цегли.
+    </div>
+</body>
+</html>

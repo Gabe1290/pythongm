@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 8px 0; }
+        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 1: создайте спрайты</h1>
+
+    <p>Начнём только с того, что нужно для прыгающего мяча &mdash; пока без кирпичей!
+    Каждый спрайт можно <strong>нарисовать самим</strong> или <strong>загрузить готовое изображение</strong>.</p>
+
+    <table>
+        <tr><th>Спрайт</th><th>Размер</th><th>Описание</th></tr>
+        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Маленький жёлтый круг</td></tr>
+        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>Широкий синий прямоугольник</td></tr>
+        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Серый узор из кирпичей</td></tr>
+        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>Тёмный прямоугольник (в игре невидим)</td></tr>
+    </table>
+
+    <!-- ================================================== -->
+    <h2>spr_ball (16&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li>В дереве ресурсов щёлкните правой кнопкой по <strong>Спрайты</strong> и выберите <strong>Создать новый спрайт</strong></li>
+            <li>Назовите его <code>spr_ball</code></li>
+        </ol>
+
+        <h3>Вариант А &mdash; Нарисовать самим</h3>
+        <div class="option-box">
+            <ol>
+                <li>Дважды щёлкните <code>spr_ball</code>, чтобы открыть редактор спрайтов</li>
+                <li>Нарисуйте маленький круг яркого цвета, например <strong>жёлтого</strong> или белого</li>
+                <li>Оставьте размер <strong>16&times;16 пикселей</strong></li>
+                <li>Сохраните работу клавишами <strong>Ctrl+S</strong></li>
+            </ol>
+        </div>
+
+        <h3>Вариант Б &mdash; Загрузить готовый спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Щёлкните правой кнопкой по <code>spr_ball</code> в дереве ресурсов</li>
+                <li>Выберите <strong>Импортировать изображение...</strong></li>
+                <li>Перейдите в <code>Tutorials/04_breakout/assets/</code> внутри папки PyGameMaker</li>
+                <li>Выберите <code>spr_ball.png</code> и нажмите «Открыть»</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_paddle (64&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте новый спрайт с именем <code>spr_paddle</code></li>
+        </ol>
+
+        <h3>Вариант А &mdash; Нарисовать самим</h3>
+        <div class="option-box">
+            <ol>
+                <li>Откройте редактор спрайтов и нарисуйте широкий плоский прямоугольник</li>
+                <li>Используйте яркий цвет, например <strong>синий</strong></li>
+                <li>Размер: <strong>64&times;16 пикселей</strong></li>
+            </ol>
+        </div>
+
+        <h3>Вариант Б &mdash; Загрузить готовый спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Щёлкните правой кнопкой по <code>spr_paddle</code> &rarr; <strong>Импортировать изображение...</strong></li>
+                <li>Выберите <code>Tutorials/04_breakout/assets/spr_paddle.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_wall (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте новый спрайт с именем <code>spr_wall</code></li>
+        </ol>
+
+        <h3>Вариант А &mdash; Нарисовать самим</h3>
+        <div class="option-box">
+            <ol>
+                <li>Нарисуйте узор из кирпичей или камней <strong>серых</strong> оттенков</li>
+                <li>Размер: <strong>32&times;32 пикселя</strong></li>
+            </ol>
+        </div>
+
+        <h3>Вариант Б &mdash; Загрузить готовый спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Щёлкните правой кнопкой по <code>spr_wall</code> &rarr; <strong>Импортировать изображение...</strong></li>
+                <li>Выберите <code>Tutorials/04_breakout/assets/spr_wall.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_death_zone (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте новый спрайт с именем <code>spr_death_zone</code></li>
+        </ol>
+
+        <h3>Вариант А &mdash; Нарисовать самим</h3>
+        <div class="option-box">
+            <ol>
+                <li>Нарисуйте сплошной прямоугольник любого цвета (например, тёмно-красного)</li>
+                <li>Размер: <strong>32&times;32 пикселя</strong></li>
+            </ol>
+        </div>
+
+        <h3>Вариант Б &mdash; Загрузить готовый спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Щёлкните правой кнопкой по <code>spr_death_zone</code> &rarr; <strong>Импортировать изображение...</strong></li>
+                <li>Выберите <code>Tutorials/04_breakout/assets/spr_death_zone.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="info">
+        <strong>Запомните:</strong> функция <strong>Импортировать изображение</strong> позволяет загрузить как спрайт любой файл PNG, GIF
+        или BMP. Это удобно, когда у вас есть рисунок из другой программы
+        или готовые материалы, приложенные к уроку.
+    </div>
+
+    <div class="highlight">
+        <strong>На этом пока всё!</strong> Для начала нужно всего 4 спрайта.
+        Спрайты кирпичей добавим позже, когда они понадобятся.
+    </div>
+
+    <div class="info">
+        Нажмите «Далее», чтобы создать объекты и запрограммировать ракетку и мяч.
+    </div>
+</body>
+</html>

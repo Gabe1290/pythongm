@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 8px 0; }
+        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: crea gli sprite</h1>
+
+    <p>Iniziamo solo con ciò che serve per una palla che rimbalza &mdash; ancora senza mattoni!
+    Per ogni sprite puoi <strong>disegnarlo tu</strong> oppure <strong>caricare un’immagine di esempio</strong>.</p>
+
+    <table>
+        <tr><th>Sprite</th><th>Dimensioni</th><th>Descrizione</th></tr>
+        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Piccolo cerchio giallo</td></tr>
+        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>Ampio rettangolo blu</td></tr>
+        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Motivo di mattoni grigi</td></tr>
+        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>Rettangolo scuro (invisibile nel gioco)</td></tr>
+    </table>
+
+    <!-- ================================================== -->
+    <h2>spr_ball (16&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li>Nell’albero delle risorse, fai clic destro su <strong>Sprite</strong> e scegli <strong>Crea nuovo sprite</strong></li>
+            <li>Chiamalo <code>spr_ball</code></li>
+        </ol>
+
+        <h3>Opzione A &mdash; Disegnalo tu</h3>
+        <div class="option-box">
+            <ol>
+                <li>Fai doppio clic su <code>spr_ball</code> per aprire l’editor degli sprite</li>
+                <li>Disegna un piccolo cerchio di un colore vivace come <strong>giallo</strong> o bianco</li>
+                <li>Mantieni la dimensione a <strong>16&times;16 pixel</strong></li>
+                <li>Salva il lavoro con <strong>Ctrl+S</strong></li>
+            </ol>
+        </div>
+
+        <h3>Opzione B &mdash; Carica lo sprite di esempio</h3>
+        <div class="option-box">
+            <ol>
+                <li>Fai clic destro su <code>spr_ball</code> nell’albero delle risorse</li>
+                <li>Scegli <strong>Importa immagine...</strong></li>
+                <li>Vai a <code>Tutorials/04_breakout/assets/</code> dentro la cartella di PyGameMaker</li>
+                <li>Seleziona <code>spr_ball.png</code> e fai clic su Apri</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_paddle (64&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo sprite chiamato <code>spr_paddle</code></li>
+        </ol>
+
+        <h3>Opzione A &mdash; Disegnalo tu</h3>
+        <div class="option-box">
+            <ol>
+                <li>Apri l’editor degli sprite e disegna un rettangolo ampio e piatto</li>
+                <li>Usa un colore vivace come il <strong>blu</strong></li>
+                <li>Dimensioni: <strong>64&times;16 pixel</strong></li>
+            </ol>
+        </div>
+
+        <h3>Opzione B &mdash; Carica lo sprite di esempio</h3>
+        <div class="option-box">
+            <ol>
+                <li>Fai clic destro su <code>spr_paddle</code> &rarr; <strong>Importa immagine...</strong></li>
+                <li>Seleziona <code>Tutorials/04_breakout/assets/spr_paddle.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_wall (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo sprite chiamato <code>spr_wall</code></li>
+        </ol>
+
+        <h3>Opzione A &mdash; Disegnalo tu</h3>
+        <div class="option-box">
+            <ol>
+                <li>Disegna un motivo di mattoni o pietre usando colori <strong>grigi</strong></li>
+                <li>Dimensioni: <strong>32&times;32 pixel</strong></li>
+            </ol>
+        </div>
+
+        <h3>Opzione B &mdash; Carica lo sprite di esempio</h3>
+        <div class="option-box">
+            <ol>
+                <li>Fai clic destro su <code>spr_wall</code> &rarr; <strong>Importa immagine...</strong></li>
+                <li>Seleziona <code>Tutorials/04_breakout/assets/spr_wall.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_death_zone (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo sprite chiamato <code>spr_death_zone</code></li>
+        </ol>
+
+        <h3>Opzione A &mdash; Disegnalo tu</h3>
+        <div class="option-box">
+            <ol>
+                <li>Disegna un rettangolo pieno di un colore qualsiasi (per esempio rosso scuro)</li>
+                <li>Dimensioni: <strong>32&times;32 pixel</strong></li>
+            </ol>
+        </div>
+
+        <h3>Opzione B &mdash; Carica lo sprite di esempio</h3>
+        <div class="option-box">
+            <ol>
+                <li>Fai clic destro su <code>spr_death_zone</code> &rarr; <strong>Importa immagine...</strong></li>
+                <li>Seleziona <code>Tutorials/04_breakout/assets/spr_death_zone.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="info">
+        <strong>Da ricordare:</strong> la funzione <strong>Importa immagine</strong> permette di caricare come sprite qualsiasi file PNG, GIF
+        o BMP. È utile quando hai una grafica creata con un altro programma
+        o risorse di esempio fornite con un tutorial.
+    </div>
+
+    <div class="highlight">
+        <strong>Per ora è tutto!</strong> Ci bastano 4 sprite per cominciare.
+        Aggiungeremo gli sprite dei mattoni più tardi, quando serviranno.
+    </div>
+
+    <div class="info">
+        Fai clic su "Avanti" per creare gli oggetti e programmare racchetta e palla.
+    </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #7f8c8d; font-size: 13px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 1: ustvarite sobo &mdash; igrajmo!</h1>
+
+    <p>Čas je, da zgradimo sobo in preizkusimo igro! Postavili bomo zidove ob robovih,
+    območje smrti spodaj, lopar in žogico.</p>
+
+    <h2>Ustvarite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Z desnim klikom kliknite <strong>Sobe</strong> in izberite <strong>Ustvari novo sobo</strong></li>
+            <li>Poimenujte jo <code>room_breakout</code></li>
+            <li>Velikost nastavite na <strong>640&times;480</strong> pikslov</li>
+        </ol>
+    </div>
+
+    <h2>Postavitev sobe</h2>
+    <pre>
+S T T T T T T T T T T T T T T T T T T S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                (o)                  S
+S                                     S
+S            [==LOPAR==]             S
+D D D D D D D D D D D D D D D D D D D D
+
+S = Stranski zid (obj_wall_side)
+T = Zgornji zid (obj_wall_top)
+D = Območje smrti (obj_death_zone, nevidno)
+(o) = Žogica</pre>
+
+    <h2>Postavite objekte</h2>
+
+    <h3>1. Stranski zidovi</h3>
+    <div class="step">
+        <p>Postavite <code>obj_wall_side</code> ob <strong>levem in desnem</strong> robu,
+        od zgoraj navzdol. Naložite jih navpično, da nastanejo strnjeni stebri.</p>
+    </div>
+
+    <h3>2. Zgornji zid</h3>
+    <div class="step">
+        <p>Postavite <code>obj_wall_top</code> ob <strong>zgornjem</strong> robu,
+        med stranskima zidovoma.</p>
+    </div>
+
+    <h3>3. Območje smrti</h3>
+    <div class="step">
+        <p>Postavite <code>obj_death_zone</code> ob <strong>spodnjem</strong> robu.
+        Med igro bo nevidno &mdash; ujame žogico, ko pade.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Pomembno:</strong> spodaj NI zidu! Skozi odprti spodnji rob lahko žogica
+        uide. Nevidno območje smrti zazna, kdaj se to zgodi.
+    </div>
+
+    <h3>4. Lopar</h3>
+    <div class="step">
+        <p>Postavite <code>obj_paddle</code> blizu dna sobe, vodoravno na sredino.</p>
+    </div>
+
+    <h3>5. Žogica</h3>
+    <div class="step">
+        <p>Postavite <code>obj_ball</code> tik nad lopar, blizu središča sobe.</p>
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite svojo igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Lopar premikajte s puščicama <strong>levo</strong> in <strong>desno</strong></li>
+            <li>Žogica se mora odbijati od zidov in loparja</li>
+            <li>Ko žogica pade mimo loparja, se ponovno pojavi na sredini</li>
+        </ul>
+        <p>Če kaj ne deluje, se vrnite in preverite bloke Blockly.
+        Spremembe se samodejno shranjujejo med urejanjem, zato so bloki loparja in žogice že aktivni.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Bravo!</strong> Že imate igro, ki jo lahko igrate, z odbijajočo se žogico.
+        Zdaj jo naredimo bolj zanimivo z opekami, ki jih bo mogoče razbiti!
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da dodate prvo vrsto opek.
+    </div>
+</body>
+</html>

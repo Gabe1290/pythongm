@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 8px 0; }
+        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 1: створіть спрайти</h1>
+
+    <p>Почнемо лише з того, що потрібно для м’яча, що відскакує &mdash; поки без цегли!
+    Кожен спрайт можна <strong>намалювати самим</strong> або <strong>завантажити готове зображення</strong>.</p>
+
+    <table>
+        <tr><th>Спрайт</th><th>Розмір</th><th>Опис</th></tr>
+        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Маленьке жовте коло</td></tr>
+        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>Широкий синій прямокутник</td></tr>
+        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Сірий візерунок із цегли</td></tr>
+        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>Темний прямокутник (у грі невидимий)</td></tr>
+    </table>
+
+    <!-- ================================================== -->
+    <h2>spr_ball (16&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li>У дереві ресурсів клацніть правою кнопкою по <strong>Спрайти</strong> і виберіть <strong>Створити новий спрайт</strong></li>
+            <li>Назвіть його <code>spr_ball</code></li>
+        </ol>
+
+        <h3>Варіант А &mdash; Намалювати самому</h3>
+        <div class="option-box">
+            <ol>
+                <li>Двічі клацніть <code>spr_ball</code>, щоб відкрити редактор спрайтів</li>
+                <li>Намалюйте маленьке коло яскравого кольору, наприклад <strong>жовтого</strong> або білого</li>
+                <li>Залиште розмір <strong>16&times;16 пікселів</strong></li>
+                <li>Збережіть роботу клавішами <strong>Ctrl+S</strong></li>
+            </ol>
+        </div>
+
+        <h3>Варіант Б &mdash; Завантажити готовий спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Клацніть правою кнопкою по <code>spr_ball</code> у дереві ресурсів</li>
+                <li>Виберіть <strong>Імпортувати зображення...</strong></li>
+                <li>Перейдіть до <code>Tutorials/04_breakout/assets/</code> усередині теки PyGameMaker</li>
+                <li>Виберіть <code>spr_ball.png</code> і натисніть «Відкрити»</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_paddle (64&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт з іменем <code>spr_paddle</code></li>
+        </ol>
+
+        <h3>Варіант А &mdash; Намалювати самому</h3>
+        <div class="option-box">
+            <ol>
+                <li>Відкрийте редактор спрайтів і намалюйте широкий плаский прямокутник</li>
+                <li>Використайте яскравий колір, наприклад <strong>синій</strong></li>
+                <li>Розмір: <strong>64&times;16 пікселів</strong></li>
+            </ol>
+        </div>
+
+        <h3>Варіант Б &mdash; Завантажити готовий спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Клацніть правою кнопкою по <code>spr_paddle</code> &rarr; <strong>Імпортувати зображення...</strong></li>
+                <li>Виберіть <code>Tutorials/04_breakout/assets/spr_paddle.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_wall (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт з іменем <code>spr_wall</code></li>
+        </ol>
+
+        <h3>Варіант А &mdash; Намалювати самому</h3>
+        <div class="option-box">
+            <ol>
+                <li>Намалюйте візерунок із цегли або каміння <strong>сірих</strong> відтінків</li>
+                <li>Розмір: <strong>32&times;32 пікселі</strong></li>
+            </ol>
+        </div>
+
+        <h3>Варіант Б &mdash; Завантажити готовий спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Клацніть правою кнопкою по <code>spr_wall</code> &rarr; <strong>Імпортувати зображення...</strong></li>
+                <li>Виберіть <code>Tutorials/04_breakout/assets/spr_wall.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_death_zone (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт з іменем <code>spr_death_zone</code></li>
+        </ol>
+
+        <h3>Варіант А &mdash; Намалювати самому</h3>
+        <div class="option-box">
+            <ol>
+                <li>Намалюйте суцільний прямокутник будь-якого кольору (наприклад, темно-червоного)</li>
+                <li>Розмір: <strong>32&times;32 пікселі</strong></li>
+            </ol>
+        </div>
+
+        <h3>Варіант Б &mdash; Завантажити готовий спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Клацніть правою кнопкою по <code>spr_death_zone</code> &rarr; <strong>Імпортувати зображення...</strong></li>
+                <li>Виберіть <code>Tutorials/04_breakout/assets/spr_death_zone.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="info">
+        <strong>Запам’ятайте:</strong> функція <strong>Імпортувати зображення</strong> дає змогу завантажити як спрайт будь-який файл PNG, GIF
+        або BMP. Це зручно, коли у вас є малюнок з іншої програми
+        або готові матеріали, додані до уроку.
+    </div>
+
+    <div class="highlight">
+        <strong>Поки що це все!</strong> Для початку потрібно лише 4 спрайти.
+        Спрайти цегли додамо пізніше, коли вони знадобляться.
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб створити об’єкти й запрограмувати ракетку та м’яч.
+    </div>
+</body>
+</html>
