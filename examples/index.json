@@ -1,0 +1,190 @@
+{
+ "format": 1,
+ "examples": [
+  {
+   "folder": "maze_1",
+   "title": "Maze — Level 1",
+   "theme": "Maze"
+  },
+  {
+   "folder": "maze_2",
+   "title": "Maze — Level 2",
+   "theme": "Maze"
+  },
+  {
+   "folder": "maze_3",
+   "title": "Maze — Level 3",
+   "theme": "Maze"
+  },
+  {
+   "folder": "maze_4",
+   "title": "Maze — Level 4",
+   "theme": "Maze"
+  },
+  {
+   "folder": "plateforme_1",
+   "title": "Platform — Level 1",
+   "theme": "Platform"
+  },
+  {
+   "folder": "plateforme_2",
+   "title": "Platform — Level 2",
+   "theme": "Platform"
+  },
+  {
+   "folder": "plateforme_3",
+   "title": "Platform — Level 3",
+   "theme": "Platform"
+  },
+  {
+   "folder": "match3_1",
+   "title": "Match-3 — Level 1",
+   "theme": "Match-3"
+  },
+  {
+   "folder": "match3_2",
+   "title": "Match-3 — Level 2",
+   "theme": "Match-3"
+  },
+  {
+   "folder": "match3_3",
+   "title": "Match-3 — Level 3",
+   "theme": "Match-3"
+  },
+  {
+   "folder": "views_1",
+   "title": "Views — Level 1",
+   "theme": "Views"
+  },
+  {
+   "folder": "views_2",
+   "title": "Views — Level 2",
+   "theme": "Views"
+  },
+  {
+   "folder": "raycast_1",
+   "title": "2.5 D — Level 1",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_2",
+   "title": "2.5 D — Level 2",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_3",
+   "title": "2.5 D — Level 3",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_4",
+   "title": "2.5 D — Level 4",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_5",
+   "title": "2.5 D — Level 5",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_6",
+   "title": "2.5 D — Level 6",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_7",
+   "title": "2.5 D — Level 7",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_8",
+   "title": "2.5 D — Level 8",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_9",
+   "title": "2.5 D — Level 9",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_10",
+   "title": "2.5 D — Level 10",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_11",
+   "title": "2.5 D — Level 11",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "raycast_12",
+   "title": "2.5 D — Level 12",
+   "theme": "2.5D"
+  },
+  {
+   "folder": "reseau_1",
+   "title": "Réseau — Salle partagée",
+   "theme": "Network"
+  },
+  {
+   "folder": "reseau_2",
+   "title": "Réseau — Quiz de classe",
+   "theme": "Network"
+  },
+  {
+   "folder": "reseau_3",
+   "title": "Réseau — Récolte en équipe",
+   "theme": "Network"
+  },
+  {
+   "folder": "reseau_4",
+   "title": "Réseau — Salle partagée (Test Game)",
+   "theme": "Network"
+  },
+  {
+   "folder": "fichier_1",
+   "title": "File Exchange — Tic-Tac-Toe",
+   "theme": "Network"
+  },
+  {
+   "folder": "microbit_1",
+   "title": "micro:bit — Dice and Moods",
+   "theme": "micro:bit"
+  },
+  {
+   "folder": "thymio_hw_test",
+   "title": "Thymio — Hardware test",
+   "theme": "Thymio"
+  },
+  {
+   "folder": "thymio_fiches_1",
+   "title": "Thymio — Activities: free arena",
+   "theme": "Thymio"
+  },
+  {
+   "folder": "thymio_fiches_2",
+   "title": "Thymio — Activities: walls",
+   "theme": "Thymio"
+  },
+  {
+   "folder": "thymio_fiches_3",
+   "title": "Thymio — Activities: floor and tape",
+   "theme": "Thymio"
+  },
+  {
+   "folder": "treasure",
+   "title": "Treasure",
+   "theme": "Adventure"
+  },
+  {
+   "folder": "sky_strike_1",
+   "title": "Sky Strike — Level 1",
+   "theme": "Shooter"
+  },
+  {
+   "folder": "mon_bloc_1",
+   "title": "My Blocks — Lesson 1",
+   "theme": "Blocks"
+  }
+ ]
+}

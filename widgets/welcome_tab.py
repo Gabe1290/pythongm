@@ -25,108 +25,19 @@ from PySide6.QtWidgets import (
 
 from core.logger import get_logger
 from utils.config import Config
+from utils import examples as _examples
 
 logger = get_logger(__name__)
 
-# Bundled sample games the Welcome tab can offer as starting points.
-# Paths are relative to the repo root and resolve to **native pygm2
-# project folders** (examples/<name>/project.json) — *not* .gmk files.
-# The samples ship in git so a fresh clone has them ready to play.
-# Clicking a sample copies the folder into the user's working area
-# rather than opening the original in-place, so the bundled samples
-# stay pristine. Missing folders are skipped silently by
-# `_build_left_column`, so trimming this list is also a valid way to
-# disable an entry.
-SAMPLE_PROJECTS: List[Tuple[str, str]] = [
-    ("examples/maze_1", "Maze — Level 1"),
-    ("examples/maze_2", "Maze — Level 2"),
-    ("examples/maze_3", "Maze — Level 3"),
-    ("examples/maze_4", "Maze — Level 4"),
-    ("examples/plateforme_1", "Platform — Level 1"),
-    ("examples/plateforme_2", "Platform — Level 2"),
-    ("examples/plateforme_3", "Platform — Level 3"),
-    ("examples/match3_1", "Match-3 — Level 1"),
-    ("examples/match3_2", "Match-3 — Level 2"),
-    ("examples/match3_3", "Match-3 — Level 3"),
-    ("examples/views_1", "Views — Level 1"),
-    ("examples/views_2", "Views — Level 2"),
-    ("examples/raycast_1", "2.5 D — Level 1"),
-    ("examples/raycast_2", "2.5 D — Level 2"),
-    ("examples/raycast_3", "2.5 D — Level 3"),
-    ("examples/raycast_4", "2.5 D — Level 4"),
-    ("examples/raycast_5", "2.5 D — Level 5"),
-    ("examples/raycast_6", "2.5 D — Level 6"),
-    ("examples/raycast_7", "2.5 D — Level 7"),
-    ("examples/raycast_8", "2.5 D — Level 8"),
-    ("examples/raycast_9", "2.5 D — Level 9"),
-    ("examples/raycast_10", "2.5 D — Level 10"),
-    ("examples/raycast_11", "2.5 D — Level 11"),
-    ("examples/raycast_12", "2.5 D — Level 12"),
-    # multiplayer_lan_1 ("LAN Multiplayer — Demo") is intentionally NOT
-    # listed: it has no in-game networking UI and only connects when
-    # launched from a terminal with run_game.py --net-host / --net-client,
-    # so from the Welcome tab it just runs single-player and looks broken.
-    # The reseau_* samples are the real LAN multiplayer examples; reseau_4
-    # is the one that hosts/joins straight from Test Game.
-    ("examples/reseau_1", "Réseau — Salle partagée"),
-    ("examples/reseau_2", "Réseau — Quiz de classe"),
-    ("examples/reseau_3", "Réseau — Récolte en équipe"),
-    ("examples/reseau_4", "Réseau — Salle partagée (Test Game)"),
-    # fichier_1: the file-exchange multiplayer extension's own bundled
-    # sample (docs/MULTIPLAYER_FILE_EXCHANGE_PLAN.md Phase 2) -- a
-    # different transport from the reseau_*/multiplayer_lan_1 entries
-    # above (a shared folder, not a socket), but the same "hosts/joins
-    # straight from Test Game" shape as reseau_4. Source string is
-    # English, unlike the reseau_* labels above (authored back when that
-    # extension was still French-first, see test_extension_action_i18n.py's
-    # own docstring) -- translated into all 10 shipped languages in the
-    # same commit (scripts, not committed, mirroring
-    # add_sample_name_translations.py's approach).
-    ("examples/fichier_1", "File Exchange — Tic-Tac-Toe"),
-    # microbit_1: a simulated BBC micro:bit drawn in the game window (the
-    # micro:bit extension, docs/MICROBIT_EXTENSION_PLAN.md S11). No second
-    # machine or hardware needed, so unlike the reseau_* entries it is also
-    # offered in the beginner edition. Translated like the other names.
-    ("examples/microbit_1", "micro:bit — Dice and Moods"),
-    # thymio_hw_test: six small Thymio programs for trying the Aseba export on a
-    # REAL robot (extensions/thymio). Needs the Thymio extension switched on and
-    # the robot software to be useful, so it is not in the beginner list.
-    ("examples/thymio_hw_test", "Thymio — Hardware test"),
-    # thymio_fiches_1..3: empty starter rooms for the simulator-only activity
-    # sheets in docs/thymio_fiches/ (one robot, no program: the student writes it).
-    ("examples/thymio_fiches_1", "Thymio — Activities: free arena"),
-    ("examples/thymio_fiches_2", "Thymio — Activities: walls"),
-    ("examples/thymio_fiches_3", "Thymio — Activities: floor and tape"),
-    ("examples/treasure", "Treasure"),
-    ("examples/sky_strike_1", "Sky Strike — Level 1"),
-    # docs/BLOCKLY_SCRATCH_PARITY_PLAN.md item 7: the bundled sample
-    # pairing Feature 2 ("My Blocks") with a hands-on lesson — three
-    # collision events share an obviously-repeated 2-action shape
-    # (destroy the coin + add its points), and the README walks the
-    # student through replacing the repetition with one custom block.
-    # Intentionally absent from junior/beginner's sample_folders
-    # whitelist (config/editions.py) — My Blocks is itself excluded from
-    # junior's toolbox, so teaching it there would point at a feature
-    # that tier doesn't have.
-    ("examples/mon_bloc_1", "My Blocks — Lesson 1"),
-    # `treasure` and `maze_4` were dropped after rc.12 user testing, then
-    # RE-ADDED 2026-07-16 once the GMK importer hardening closed the bugs
-    # that had made them unreliable (GM "Applies to" targeting, sprite
-    # transparency, the Sleep mis-map, question-chain scoping, nokey/step
-    # order, destroy_at_position bbox, execute_script UI metadata — see
-    # docs/GMK_IMPORTER_HARDENING_PLAN.md and the per-sample testing passes
-    # docs/{treasure,maze_4}_testing_pass.md). maze_4 carries one hand-patch
-    # (snap_to_grid on obj_person's wall collisions — pygm2 slide-to-contact
-    # vs GM revert-on-block, the maze_1 precedent); it is a genuine gameplay
-    # fix, documented in that sample's README. plateforme_1 was likewise
-    # added back once its actions round-tripped cleanly.
-    # `block_world_1`/`block_world_2` were REMOVED 2026-08-21 (still ship
-    # under examples/, just de-showcased) -- the block_world extension's
-    # rendering overhead (see TODO.md's "Block World renderer" entry) made
-    # the user decide to set that work aside in favor of `sky_strike_1`, a
-    # much cheaper vertical shooter with a similar "flying over a world"
-    # feel. Not a deletion; re-add the two tuples to bring them back.
-]
+# Bundled examples the Welcome tab can offer, read from examples/index.json (the one list the
+# Welcome tab, the Examples dialog and the guides dialog share; docs/CLASSROOM_PROJECTS_PLAN.md A2).
+# Each entry is ``("examples/<folder>", English title)`` and resolves to a native pygm2 project
+# folder. Opening one copies it to a scratch folder instead of opening the original, so the
+# bundled examples stay pristine; a missing folder is skipped silently, so trimming the manifest
+# is also a valid way to disable an entry. Listed on purpose: not multiplayer_lan_1 (it only
+# connects from a terminal, so from here it would look broken; the reseau_* examples are the real
+# LAN ones) and not block_world_* (de-showcased 2026-08-21, they still ship under examples/).
+SAMPLE_PROJECTS: List[Tuple[str, str]] = _examples.sample_projects()
 
 
 def _format_mtime(path: Path) -> str:
