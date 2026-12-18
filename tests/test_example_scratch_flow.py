@@ -88,6 +88,26 @@ def test_test_game_on_an_example_does_not_ask_to_save(ide):
     save_as.assert_not_called()
 
 
+def _scan(ide):
+    ide._offer_old_example_cleanup()
+    thread, poll = ide._old_example_scan
+    thread.join(60)
+    poll()
+
+
+def test_the_scan_for_old_copies_never_blocks_the_window(ide, monkeypatch):
+    """101 s on a school network share: it has to run off the GUI thread."""
+    import threading
+    from utils import examples
+    release = threading.Event()
+    monkeypatch.setattr(examples, "untouched_example_copies", lambda *a, **k: release.wait(30) and [])
+    ide._offer_old_example_cleanup()                             # returns while the scan is stuck
+    thread, poll = ide._old_example_scan
+    assert thread.is_alive() and thread.daemon                   # and quitting does not wait for it
+    release.set()
+    thread.join(30)
+
+
 def test_startup_cleanup_drops_dead_and_scratch_entries(ide, tmp_path):
     from utils import examples
     from utils.config import Config
@@ -103,7 +123,7 @@ def test_startup_cleanup_drops_dead_and_scratch_entries(ide, tmp_path):
 
 
 def test_old_unchanged_example_copies_are_offered_a_tidy_move(ide, tmp_path):
-    """A8: unchanged copies leave Recent at once; one question, then they are MOVED (never deleted)."""
+    """A8: unchanged copies leave Recent; one question, then they are MOVED (never deleted)."""
     import shutil
     from utils.config import Config
     projects = ide._test_docs / "PyGameMaker Projects"
@@ -114,15 +134,16 @@ def test_old_unchanged_example_copies_are_offered_a_tidy_move(ide, tmp_path):
     Config.set("recent_projects", [str(projects / "maze_1_2"), str(projects / "my_edited")])
     Config.set("old_examples_cleanup", None)
     ide._strip_samples_from_recent_projects()
-    assert _recent() == [str(projects / "my_edited")]
+    assert len(_recent()) == 2                                   # start-up does no file hashing
     with patch("core.ide._samples.QMessageBox") as box:
         box.Yes, box.No = 1, 2
         box.question.return_value = 1
-        ide._offer_old_example_cleanup()
+        _scan(ide)
+    assert _recent() == [str(projects / "my_edited")]
     assert (projects / "Old examples" / "maze_1_2" / "project.json").exists()
     assert not (projects / "maze_1_2").exists()
     assert (projects / "my_edited" / "notes.txt").exists()      # a changed copy is never touched
     assert Config.get("old_examples_cleanup") == "done"
     with patch("core.ide._samples.QMessageBox") as box:
-        ide._offer_old_example_cleanup()
+        _scan(ide)
     box.question.assert_not_called()                             # asked once
