@@ -617,7 +617,12 @@ class GameRunner(InputMixin, CollisionMixin):
                     if room_name in self.rooms:
                         return room_name
 
-        # Fallback: just use the first room in the dictionary
+        # Fallback: the first room in the dictionary, skipping template "end" rooms
+        # (a game-over screen) unless nothing else exists.
+        room_data = (self.project_data or {}).get('assets', {}).get('rooms', {})
+        for name in self.rooms:
+            if not (isinstance(room_data.get(name), dict) and room_data[name].get('end_room')):
+                return name
         return list(self.rooms.keys())[0]
 
     def test_game(self, project_path: str, language: str = 'en') -> bool:

@@ -22,6 +22,7 @@ from .object_render import (
 )
 
 from core.logger import get_logger
+from core.room_defaults import DEFAULT_ROOM_WIDTH, DEFAULT_ROOM_HEIGHT
 logger = get_logger(__name__)
 
 
@@ -38,8 +39,8 @@ class RoomCanvas(QWidget):
         # Accept focus on click so the room editor can detect when the user is mid-canvas-interaction
         # (used by the Tile Palette dimming overlay to stay dim during tile-placement clicks).
         self.setFocusPolicy(Qt.ClickFocus)
-        self.room_width = 1024
-        self.room_height = 768
+        self.room_width = DEFAULT_ROOM_WIDTH
+        self.room_height = DEFAULT_ROOM_HEIGHT
         self.background_color = QColor("#87CEEB")
 
         # Legacy single-background fields (kept for compat)

@@ -31,6 +31,26 @@ logger = get_logger(__name__)
 
 class TestGameMixin:
 
+    def _project_has_a_room(self) -> bool:
+        """True when the open project has at least one room."""
+        data = getattr(getattr(self, 'project_manager', None), 'current_project_data', None) or {}
+        return bool((data.get('assets') or {}).get('rooms'))
+
+    def _require_a_room(self) -> bool:
+        """A game needs a room to run in: a fresh project has none (Tutorial 1 creates it).
+
+        Shows a friendly hint and returns False when the open project has no room.
+        """
+        if self._project_has_a_room():
+            return True
+        QMessageBox.information(
+            self,
+            self.tr("Create a room first"),
+            self.tr("This project has no room yet, so there is nothing to play.\n\n"
+                    "Right-click Rooms in the asset tree to create one.")
+        )
+        return False
+
     def test_game(self):
         """Test the current game"""
         # Check if a game subprocess is already running
@@ -50,6 +70,9 @@ class TestGameMixin:
                 self.tr("No Project"),
                 self.tr("Please open or create a project first before testing a game.")
             )
+            return
+
+        if not self._require_a_room():
             return
 
         # Sync all open editors' data to the project before testing. Use

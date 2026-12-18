@@ -50,6 +50,13 @@ def _room_file_instances(project_dir: Path, room: str):
 def new_project(tmp_path):
     pm = _make_pm()
     assert pm.create_new_project("proj", tmp_path) is True
+    # A fresh project has no room any more (classroom plan part B): create the room these
+    # audit scenarios were written against through the real API, and register it the way
+    # create_new_project registers its rooms.
+    room = pm.asset_manager.create_asset('room0', 'rooms')
+    assert room and room['width'] == 640 and room['height'] == 480
+    pm.current_project_data['assets']['rooms']['room0'] = room
+    pm._rooms_loaded_this_session.add('room0')
     return pm, tmp_path / "proj"
 
 

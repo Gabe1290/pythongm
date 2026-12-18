@@ -3417,6 +3417,20 @@ Prüfen Sie die Internetverbindung und versuchen Sie es später erneut.</transla
         <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
         <translation>Diese Version wurde beim ersten Start nicht ordnungsgemäß beendet, daher ist Ihre vorherige Version als {0} erhalten geblieben. Um zu ihr zurückzukehren, löschen Sie {1} und benennen Sie {0} in {1} um.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Zuerst einen Raum anlegen</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Dieses Projekt hat noch keinen Raum, es gibt also nichts zu spielen.
+
+Klicken Sie im Asset-Baum mit der rechten Maustaste auf Räume, um einen anzulegen.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3764,6 +3778,23 @@ Prüfen Sie die Internetverbindung und versuchen Sie es später erneut.</transla
         <location filename="../core/updates/notice_bar.py" line="0"/>
         <source>Install</source>
         <translation>Installieren</translation>
+    </message>
+</context>
+<context>
+    <name>TestGameMixin</name>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Zuerst einen Raum anlegen</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Dieses Projekt hat noch keinen Raum, es gibt also nichts zu spielen.
+
+Klicken Sie im Asset-Baum mit der rechten Maustaste auf Räume, um einen anzulegen.</translation>
     </message>
 </context>
 </TS>

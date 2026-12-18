@@ -9222,6 +9222,20 @@ Check the internet connection and try again later.</source>
         <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
         <translation>此版本首次运行时未能正常关闭，因此您之前的版本已保留为 {0}。若要恢复到之前的版本，请删除 {1}，然后将 {0} 重命名为 {1}。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>请先创建房间</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>此项目还没有房间，因此没有可玩的内容。
+
+请在资源树中右键单击“房间”来创建房间。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10505,6 +10519,23 @@ Choose another name.</source>
 {0}
 
 请选择其他名称。</translation>
+    </message>
+</context>
+<context>
+    <name>TestGameMixin</name>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>请先创建房间</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>此项目还没有房间，因此没有可玩的内容。
+
+请在资源树中右键单击“房间”来创建房间。</translation>
     </message>
 </context>
 </TS>

@@ -42,11 +42,12 @@ def _read(name):
     return (T1 / name).read_text(encoding="utf-8")
 
 
-def test_new_project_still_starts_with_room0():
-    """The premise of the handout wording. If this ever changes, the handouts
-    must be revisited (rename step vs. create step)."""
+def test_new_project_has_no_room_yet():
+    """The premise of the handout wording changed on 2026-12-18 (classroom plan, part B):
+    a new project has NO room, so Tutorial 1 must tell students to CREATE one. The handouts
+    are rewritten in part C; until then test_student_handouts_* below is expected to follow."""
     src = (REPO / "core" / "project_manager.py").read_text(encoding="utf-8")
-    assert '["assets"]["rooms"]["room0"]' in src
+    assert '["assets"]["rooms"]["room0"]' not in src
 
 
 def test_student_handouts_rename_room0_instead_of_creating_a_room():

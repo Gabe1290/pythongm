@@ -11,15 +11,36 @@
       "events": {
         "draw": {
           "actions": [
-            { "action": "set_draw_color", "parameters": { "color": "#FFFFFF" } },
-            { "action": "draw_text", "parameters": { "x": 412, "y": 320, "text": "GAME OVER" } },
-            { "action": "draw_text", "parameters": { "x": 360, "y": 400, "text": "Press SPACE to restart" } }
+            {
+              "action": "set_draw_color",
+              "parameters": {
+                "color": "#FFFFFF"
+              }
+            },
+            {
+              "action": "draw_text",
+              "parameters": {
+                "x": 250,
+                "y": 200,
+                "text": "GAME OVER"
+              }
+            },
+            {
+              "action": "draw_text",
+              "parameters": {
+                "x": 200,
+                "y": 260,
+                "text": "Press SPACE to restart"
+              }
+            }
           ]
         },
         "keyboard": {
           "space": {
             "actions": [
-              { "action": "restart_game" }
+              {
+                "action": "restart_game"
+              }
             ]
           }
         }
@@ -30,15 +51,20 @@
     "room_gameover": {
       "name": "room_gameover",
       "asset_type": "room",
-      "width": 1024,
-      "height": 768,
+      "width": 640,
+      "height": 480,
       "background_color": "#000000",
       "views_enabled": false,
       "instances": [
-        { "object_name": "obj_gameover_text", "x": 0, "y": 0 }
+        {
+          "object_name": "obj_gameover_text",
+          "x": 0,
+          "y": 0
+        }
       ],
       "creation_code": "",
-      "imported": true
+      "imported": true,
+      "end_room": true
     }
   }
 }

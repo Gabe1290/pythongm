@@ -3417,6 +3417,20 @@ Controlla la connessione a Internet e riprova più tardi.</translation>
         <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
         <translation>Questa versione non si è chiusa correttamente la prima volta che è stata eseguita, quindi la versione precedente è conservata come {0}. Per tornarci, elimina {1} e rinomina {0} in {1}.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Crea prima una stanza</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Questo progetto non ha ancora nessuna stanza, quindi non c'è niente da giocare.
+
+Fai clic destro su Stanze nell'albero delle risorse per crearne una.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3764,6 +3778,23 @@ Controlla la connessione a Internet e riprova più tardi.</translation>
         <location filename="../core/updates/notice_bar.py" line="0"/>
         <source>Install</source>
         <translation>Installa</translation>
+    </message>
+</context>
+<context>
+    <name>TestGameMixin</name>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Crea prima una stanza</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Questo progetto non ha ancora nessuna stanza, quindi non c'è niente da giocare.
+
+Fai clic destro su Stanze nell'albero delle risorse per crearne una.</translation>
     </message>
 </context>
 </TS>

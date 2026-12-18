@@ -144,6 +144,9 @@ class ExportMixin:
             )
             return
 
+        if not self._require_a_room():
+            return
+
         # Validate project and show warnings
         self._show_validation_warnings()
 
@@ -418,7 +421,7 @@ class ExportMixin:
                 self.tr("Please open or create a project first.")
             )
             return False
-        return True
+        return self._require_a_room()
 
     def _ask_export_dir(self, suffix: str) -> str:
         """Prompt the user for an output directory, defaulting to

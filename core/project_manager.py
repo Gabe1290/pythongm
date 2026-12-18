@@ -17,6 +17,7 @@ from core.asset_types import (
 )
 
 from core.logger import get_logger
+from core.room_defaults import DEFAULT_ROOM_WIDTH, DEFAULT_ROOM_HEIGHT, end_rooms_last
 logger = get_logger(__name__)
 
 
@@ -394,6 +395,9 @@ class ProjectManager(QObject):
                     f"(format {e.fmt[0]}.{e.fmt[1]})"
                 )
                 return False
+            # Template rooms flagged "end_room" (game over screen) never start the game.
+            if isinstance(project_data.get('assets', {}).get('rooms'), dict):
+                project_data['assets']['rooms'] = end_rooms_last(project_data['assets']['rooms'])
 
             # Load asset data from separate files if they exist
             self._load_rooms_from_files(project_path, project_data)
@@ -1045,6 +1049,7 @@ class ProjectManager(QObject):
 
         # For rooms, only keep metadata (not instances) in main project.json
         if 'assets' in data and 'rooms' in data['assets']:
+            data['assets']['rooms'] = end_rooms_last(data['assets']['rooms'])
             rooms = data['assets']['rooms']
             for room_name, room_data in rooms.items():
                 # Keep room metadata but remove instances (they're in separate files)
@@ -1558,8 +1563,8 @@ class ProjectManager(QObject):
                     })
                 elif asset_type_singular == "room":
                     new_asset_data.update({
-                        "width": 1024,
-                        "height": 768,
+                        "width": DEFAULT_ROOM_WIDTH,
+                        "height": DEFAULT_ROOM_HEIGHT,
                         "background_color": "#87CEEB",
                         "background_image": "",
                         "tile_horizontal": False,
@@ -1764,8 +1769,8 @@ class ProjectManager(QObject):
             "modified": now,
             "settings": {
                 "window_title": project_name,
-                "window_width": 1024,
-                "window_height": 768,
+                "window_width": DEFAULT_ROOM_WIDTH,
+                "window_height": DEFAULT_ROOM_HEIGHT,
                 "room_speed": 60,
                 "fullscreen": False,
                 "blockly_preset": self._get_default_blockly_preset()
@@ -1777,20 +1782,8 @@ class ProjectManager(QObject):
         for asset_type in self._project_structure().keys():
             project_data["assets"][asset_type] = {}
 
-        # Create default room
-        project_data["assets"]["rooms"]["room0"] = {
-            "name": "room0",
-            "asset_type": "room",
-            "width": 1024,
-            "height": 768,
-            "background_color": "#000000",
-            "instances": [],
-            "creation_code": "",
-            "created": now,
-            "modified": now,
-            "imported": True  # Room is created within IDE, so it's immediately available
-        }
-
+        # A fresh project has NO room: the student creates the first one (Tutorial 1,
+        # docs/CLASSROOM_PROJECTS_PLAN.md part B). The first room created starts the game.
         return project_data
 
     # Map dialog display strings -> template directory names under resources/templates/

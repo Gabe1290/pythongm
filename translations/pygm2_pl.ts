@@ -10278,6 +10278,20 @@ Sprawdź połączenie z internetem i spróbuj ponownie później.</translation>
         <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
         <translation>Ta wersja nie zamknęła się poprawnie przy pierwszym uruchomieniu, więc poprzednia wersja została zachowana jako {0}. Aby do niej wrócić, usuń {1} i zmień nazwę {0} na {1}.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Najpierw utwórz pokój</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Ten projekt nie ma jeszcze żadnego pokoju, więc nie ma w co grać.
+
+Kliknij prawym przyciskiem myszy Pokoje w drzewie zasobów, aby go utworzyć.</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>
@@ -10700,6 +10714,23 @@ Choose another name.</source>
 {0}
 
 Wybierz inną nazwę.</translation>
+    </message>
+</context>
+<context>
+    <name>TestGameMixin</name>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Najpierw utwórz pokój</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Ten projekt nie ma jeszcze żadnego pokoju, więc nie ma w co grać.
+
+Kliknij prawym przyciskiem myszy Pokoje w drzewie zasobów, aby go utworzyć.</translation>
     </message>
 </context>
 </TS>

@@ -9222,6 +9222,20 @@ Check the internet connection and try again later.</source>
         <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
         <translation>このバージョンは初回起動時に正しく終了しなかったため、以前のバージョンを {0} として残しています。元に戻すには、{1} を削除し、{0} の名前を {1} に変更してください。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>まず部屋を作成してください</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>このプロジェクトにはまだ部屋がないので、遊べるものがありません。
+
+アセットツリーの「部屋」を右クリックして作成してください。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10505,6 +10519,23 @@ Choose another name.</source>
 {0}
 
 別の名前を選択してください。</translation>
+    </message>
+</context>
+<context>
+    <name>TestGameMixin</name>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>まず部屋を作成してください</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>このプロジェクトにはまだ部屋がないので、遊べるものがありません。
+
+アセットツリーの「部屋」を右クリックして作成してください。</translation>
     </message>
 </context>
 </TS>

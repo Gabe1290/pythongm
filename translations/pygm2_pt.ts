@@ -9222,6 +9222,20 @@ Verifique a conexão com a internet e tente novamente mais tarde.</translation>
         <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
         <translation>Esta versão não fechou corretamente na primeira vez que foi executada, por isso sua versão anterior foi mantida como {0}. Para voltar a ela, exclua {1} e renomeie {0} para {1}.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Crie primeiro uma sala</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Este projeto ainda não tem nenhuma sala, por isso não há nada para jogar.
+
+Clique com o botão direito em Salas na árvore de recursos para criar uma.</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>
@@ -10505,6 +10519,23 @@ Choose another name.</source>
 {0}
 
 Escolha outro nome.</translation>
+    </message>
+</context>
+<context>
+    <name>TestGameMixin</name>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Crie primeiro uma sala</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Este projeto ainda não tem nenhuma sala, por isso não há nada para jogar.
+
+Clique com o botão direito em Salas na árvore de recursos para criar uma.</translation>
     </message>
 </context>
 </TS>

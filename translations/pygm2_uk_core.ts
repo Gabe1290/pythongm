@@ -3281,6 +3281,20 @@ Check the internet connection and try again later.</source>
         <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
         <translation>Ця версія не закрилася коректно під час першого запуску, тому попередню версію збережено як {0}. Щоб повернутися до неї, видаліть {1} і перейменуйте {0} на {1}.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Спочатку створіть кімнату</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>У цьому проєкті ще немає кімнати, тож грати ніде.
+
+Натисніть правою кнопкою миші «Кімнати» в дереві ресурсів, щоб створити її.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3628,6 +3642,23 @@ Check the internet connection and try again later.</source>
         <location filename="../core/updates/notice_bar.py" line="0"/>
         <source>Install</source>
         <translation>Встановити</translation>
+    </message>
+</context>
+<context>
+    <name>TestGameMixin</name>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Спочатку створіть кімнату</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>У цьому проєкті ще немає кімнати, тож грати ніде.
+
+Натисніть правою кнопкою миші «Кімнати» в дереві ресурсів, щоб створити її.</translation>
     </message>
 </context>
 </TS>

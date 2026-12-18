@@ -45,6 +45,7 @@ def test_test_game_syncs_detached_editors(tmp_path):
         _show_validation_warnings=MagicMock(),
         update_status=lambda *a: None,
         tr=lambda s: s,
+        _require_a_room=lambda: True,  # a fresh project has no room (classroom plan B)
     )
     # test_game delegates the actual launch to _run_project_json (factored
     # out so test_object/"Play Object" can reuse it); bind the real

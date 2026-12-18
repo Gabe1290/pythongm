@@ -22,6 +22,7 @@ from widgets.asset_tree.asset_utils import validate_asset_name, ASSET_TYPE_REGIS
 from core.ide_extension_points import get_asset_tree_category
 
 from core.logger import get_logger
+from core.room_defaults import DEFAULT_ROOM_WIDTH, DEFAULT_ROOM_HEIGHT
 
 logger = get_logger(__name__)
 
@@ -513,8 +514,8 @@ class AssetsMixin:
             if asset_type == 'rooms':
                 asset_data = {
                     'name': asset_name,
-                    'width': 1024,
-                    'height': 768,
+                    'width': DEFAULT_ROOM_WIDTH,
+                    'height': DEFAULT_ROOM_HEIGHT,
                     'background_color': '#87CEEB',
                     'views_enabled': False,
                     'instances': [],

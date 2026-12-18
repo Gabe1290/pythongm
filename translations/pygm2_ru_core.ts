@@ -3417,6 +3417,20 @@ Check the internet connection and try again later.</source>
         <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
         <translation>Эта версия не закрылась корректно при первом запуске, поэтому предыдущая версия сохранена как {0}. Чтобы вернуться к ней, удалите {1} и переименуйте {0} в {1}.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Сначала создайте комнату</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>В этом проекте ещё нет комнаты, поэтому играть не во что.
+
+Щёлкните правой кнопкой мыши по «Комнаты» в дереве ресурсов, чтобы создать её.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
@@ -3764,6 +3778,23 @@ Check the internet connection and try again later.</source>
         <location filename="../core/updates/notice_bar.py" line="0"/>
         <source>Install</source>
         <translation>Установить</translation>
+    </message>
+</context>
+<context>
+    <name>TestGameMixin</name>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Сначала создайте комнату</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>В этом проекте ещё нет комнаты, поэтому играть не во что.
+
+Щёлкните правой кнопкой мыши по «Комнаты» в дереве ресурсов, чтобы создать её.</translation>
     </message>
 </context>
 </TS>

@@ -13,6 +13,7 @@ import pygame
 
 from core.asset_types import side_file_type_names
 from core.logger import get_logger
+from core.room_defaults import DEFAULT_ROOM_WIDTH, DEFAULT_ROOM_HEIGHT
 logger = get_logger(__name__)
 
 
@@ -341,8 +342,8 @@ class AssetManager(QObject):
             })
         elif asset_type == "rooms":
             asset_data.update({
-                "width": 1024,
-                "height": 768,
+                "width": DEFAULT_ROOM_WIDTH,
+                "height": DEFAULT_ROOM_HEIGHT,
                 "background": "",
                 "background_color": "#000000",
                 "instances": [],

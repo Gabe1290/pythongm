@@ -21,6 +21,7 @@ from .room_canvas import RoomCanvas
 from .object_palette import ObjectPalette
 from .tile_palette import TilePaletteDialog
 from .instance_properties import InstanceProperties
+from core.room_defaults import DEFAULT_ROOM_WIDTH, DEFAULT_ROOM_HEIGHT
 
 
 class RoomEditor(FloatableEditorMixin, QWidget):
@@ -39,8 +40,8 @@ class RoomEditor(FloatableEditorMixin, QWidget):
         self.project_path = Path(project_path)
         self.asset_name = ""
         self.current_room_properties = {
-            'width': 1024,
-            'height': 768,
+            'width': DEFAULT_ROOM_WIDTH,
+            'height': DEFAULT_ROOM_HEIGHT,
             'background_color': '#87CEEB',
             'background_image': '',
             'tile_horizontal': False,
@@ -278,8 +279,8 @@ class RoomEditor(FloatableEditorMixin, QWidget):
         from editors.block_world_editor.window import BlockWorldEditorWindow
 
         room = GameRoom(self.asset_name, {
-            'width': self.current_room_properties.get('width', 1024),
-            'height': self.current_room_properties.get('height', 768),
+            'width': self.current_room_properties.get('width', DEFAULT_ROOM_WIDTH),
+            'height': self.current_room_properties.get('height', DEFAULT_ROOM_HEIGHT),
         }, action_executor=None)
 
         self._block_world_window = BlockWorldEditorWindow(

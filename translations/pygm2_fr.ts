@@ -8461,6 +8461,20 @@ Vérifiez la connexion Internet et réessayez plus tard.</translation>
         <source>This version did not close properly the first time it ran, so your previous version is kept as {0}. To go back to it, delete {1} and rename {0} to {1}.</source>
         <translation>Cette version ne s'est pas fermée correctement lors de son premier lancement : votre version précédente est donc conservée sous le nom {0}. Pour y revenir, supprimez {1} et renommez {0} en {1}.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Créer d'abord une salle</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Ce projet n'a pas encore de salle : il n'y a rien à jouer.
+
+Faites un clic droit sur Salles dans l'arbre des ressources pour en créer une.</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>
@@ -12203,6 +12217,23 @@ Choose another name.</source>
 {0}
 
 Choisissez un autre nom.</translation>
+    </message>
+</context>
+<context>
+    <name>TestGameMixin</name>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>Create a room first</source>
+        <translation>Créer d'abord une salle</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_test_game.py" line="0"/>
+        <source>This project has no room yet, so there is nothing to play.
+
+Right-click Rooms in the asset tree to create one.</source>
+        <translation>Ce projet n'a pas encore de salle : il n'y a rien à jouer.
+
+Faites un clic droit sur Salles dans l'arbre des ressources pour en créer une.</translation>
     </message>
 </context>
 </TS>
