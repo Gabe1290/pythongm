@@ -1,5 +1,6 @@
 {
   "edition": "beginner",
   "extensions_enabled_by_default": false,
+  "extensions_enabled": ["microbit", "multiplayer_files"],
   "examples": "collapsed"
 }

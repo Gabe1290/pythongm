@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-18
+
+### Fixed
+- **The download shows all eight classroom examples.** It now starts with the micro:bit and File Exchange extensions switched on (every other extension still starts off). In 1.8.0 `microbit_1` and `fichier_1` were hidden. A choice saved in Preferences still wins.
+
 ## [1.8.0] - 2026-12-18
 
 ### Changed

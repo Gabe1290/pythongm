@@ -599,7 +599,7 @@ def is_extension_enabled(folder_name: str, manifest_default: bool = True) -> boo
     # The compiled IDE starts with every extension off (utils/build_profile.py); running from
     # source and exported games keep the manifest's own value.
     from utils import build_profile
-    return build_profile.extension_default(manifest_default)
+    return build_profile.extension_default(folder_name, manifest_default)
 
 
 def set_extension_enabled(folder_name: str, enabled: bool) -> None:

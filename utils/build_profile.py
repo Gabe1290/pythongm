@@ -5,7 +5,8 @@ of the bundle. It sets how a fresh install STARTS:
 
 * ``edition``: the edition used while the user has not chosen one -- also for the sample list, which
   otherwise shows every sample on an unset edition;
-* ``extensions_enabled_by_default``: ``false`` makes every extension start switched off.
+* ``extensions_enabled_by_default``: ``false`` makes every extension start switched off,
+  except those named (by folder) in ``extensions_enabled``.
 
 These are DEFAULTS: a choice the user saved in Preferences wins. Running from source has no profile
 file, so nothing changes there, and neither does an exported game (its bundle does not carry the
@@ -46,8 +47,10 @@ def edition(fallback=None):
     return value if isinstance(value, str) and value else fallback
 
 
-def extension_default(manifest_default: bool) -> bool:
+def extension_default(folder_name: str, manifest_default: bool) -> bool:
     """Whether an extension the user never switched should load."""
-    if load_profile().get("extensions_enabled_by_default") is False:
-        return False
+    profile = load_profile()
+    if profile.get("extensions_enabled_by_default") is False:
+        enabled = profile.get("extensions_enabled")
+        return isinstance(enabled, list) and folder_name in enabled
     return manifest_default

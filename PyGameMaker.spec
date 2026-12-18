@@ -83,7 +83,7 @@ main_script = project_dir / 'main.py'
 
 # Application metadata
 APP_NAME = 'PyGameMaker'
-VERSION = '1.8.0'
+VERSION = '1.8.1'
 
 # Collect all PySide6 data files (critical for Qt)
 pyside6_datas = collect_data_files('PySide6')
@@ -101,7 +101,7 @@ datas = [
     # fallback PWA icon (export/HTML5/html5_exporter.py).
     (str(project_dir / 'resources' / 'icon.*'), 'resources'),
     # How the compiled IDE starts (utils/build_profile.py): Beginner edition, every extension
-    # off, only the samples that need none. At the TOP of the bundle.
+    # off except micro:bit and File Exchange. At the TOP of the bundle.
     (str(project_dir / 'build_config' / 'build_profile.json'), '.'),
 ]
 

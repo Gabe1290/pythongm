@@ -26,6 +26,9 @@ EXTENSIONS = sorted(p.name for p in (ROOT / "extensions").iterdir() if (p / "ext
 NEEDING_NOTHING = ["maze_1", "maze_2", "maze_3", "maze_4", "plateforme_1", "plateforme_2",
                    "plateforme_3", "match3_1", "match3_2", "match3_3", "views_1", "views_2",
                    "treasure", "sky_strike_1"]
+# The two extensions the download starts with (the classroom examples need them).
+ON_AT_START = ["microbit", "multiplayer_files"]
+WITH_THOSE = ["microbit_1", "fichier_1"]
 
 
 @pytest.fixture()
@@ -63,6 +66,7 @@ def test_the_shipped_profile_says_what_was_asked():
     assert json.loads(SHIPPED.read_text(encoding="utf-8")) == {
         "edition": "beginner",
         "extensions_enabled_by_default": False,
+        "extensions_enabled": ON_AT_START,
         "examples": "collapsed",
     }
 
@@ -95,20 +99,22 @@ def test_a_damaged_profile_changes_nothing(monkeypatch, tmp_path, content):
     bad.write_text(content, encoding="utf-8")
     monkeypatch.setattr(build_profile, "profile_path", lambda: bad)
     assert build_profile.load_profile() == {}
-    assert build_profile.extension_default(True) is True
+    assert build_profile.extension_default("microbit", True) is True
 
 
-def test_every_extension_starts_off_in_the_compiled_ide(compiled):
+def test_only_the_named_extensions_start_on_in_the_compiled_ide(compiled):
     assert len(EXTENSIONS) >= 6
     for folder in EXTENSIONS:
-        assert plugin_loader.is_extension_enabled(folder, True) is False, folder
+        assert plugin_loader.is_extension_enabled(folder, True) is (folder in ON_AT_START), folder
     listed = plugin_loader.list_available_extensions()
-    assert listed and not any(info["enabled"] for info in listed)
+    assert sorted(i["folder"] for i in listed if i["enabled"]) == ON_AT_START
 
 
 def test_a_saved_choice_wins(compiled):
     compiled["extensions"] = {"raycast_2_5d": True}
     assert plugin_loader.is_extension_enabled("raycast_2_5d", True) is True
+    assert plugin_loader.is_extension_enabled("thymio", True) is False
+    compiled["extensions"] = {"microbit": False}
     assert plugin_loader.is_extension_enabled("microbit", True) is False
 
 
@@ -122,22 +128,30 @@ def test_the_compiled_ide_is_in_beginner_mode(compiled):
 
 
 @skip_without_pyside6
-def test_it_lists_only_beginner_samples_that_need_no_extension(compiled):
-    assert _names(filter_samples_for_edition(_samples())) == NEEDING_NOTHING
+def test_it_lists_the_beginner_samples_that_can_run(compiled):
+    assert sorted(_names(filter_samples_for_edition(_samples()))) == sorted(NEEDING_NOTHING + WITH_THOSE)
 
 
 @skip_without_pyside6
-def test_every_listed_sample_really_needs_no_extension(compiled):
+def test_every_featured_example_is_visible_in_a_fresh_download(compiled):
+    """v1.8.0 showed six of the eight: micro:bit and File Exchange started off."""
+    from config.editions import featured_example_folders
+    shown = set(_names(filter_samples_for_edition(_samples())))
+    assert set(featured_example_folders()) <= shown
+
+
+@skip_without_pyside6
+def test_every_listed_sample_needs_only_extensions_that_start_on(compiled):
     for path, _label in filter_samples_for_edition(_samples()):
         data = json.loads((ROOT / path / "project.json").read_text(encoding="utf-8"))
-        assert plugin_loader.required_extensions_for_project(data) == [], path
+        assert set(plugin_loader.required_extensions_for_project(data)) <= set(ON_AT_START), path
         assert plugin_loader.sample_works_with_enabled_extensions(ROOT / path), path
 
 
 @skip_without_pyside6
-def test_switching_the_microbit_extension_on_brings_its_beginner_sample(compiled):
-    compiled["extensions"] = {"microbit": True}
-    assert set(_names(filter_samples_for_edition(_samples()))) == set(NEEDING_NOTHING) | {"microbit_1"}
+def test_switching_the_microbit_extension_off_hides_its_sample(compiled):
+    compiled["extensions"] = {"microbit": False}
+    assert set(_names(filter_samples_for_edition(_samples()))) == set(NEEDING_NOTHING) | {"fichier_1"}
 
 
 @skip_without_pyside6
@@ -145,7 +159,7 @@ def test_a_chosen_advanced_edition_shows_more_but_nothing_that_cannot_run(compil
     compiled["edition"] = "advanced"
     shown = _names(filter_samples_for_edition(_samples()))
     assert set(NEEDING_NOTHING) <= set(shown)
-    for hidden in ("raycast_1", "raycast_6", "microbit_1", "reseau_1", "block_world_1", "fichier_1"):
+    for hidden in ("raycast_1", "raycast_6", "reseau_1", "block_world_1"):
         assert hidden not in shown, hidden
     compiled["extensions"] = {"raycast_2_5d": True}
     assert "raycast_1" in _names(filter_samples_for_edition(_samples()))
