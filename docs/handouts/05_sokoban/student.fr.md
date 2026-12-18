@@ -14,7 +14,7 @@ Un puzzle classique : tu te déplaces sur une grille, une case à la fois, et tu
 - [ ] **2.** Crée `obj_wall` (sprite `spr_wall`, **Solide**) et `obj_player` (sprite `spr_player`).
 - [ ] **3.** Dans `obj_player`, ajoute quatre événements **Touche pressée** (flèches droite, gauche, haut, bas). Chacun fait *Déplacer grille* dans sa direction avec une taille de **32**.
 - [ ] **4.** Ajoute **Quand collision avec obj_wall** avec *Arrêter le mouvement*.
-- [ ] **5.** Renomme la salle existante `room0` en `room_sokoban`, règle sa taille à 320×320 (une grille de 10×10) et sa couleur d'arrière-plan sur une couleur claire, active l'accrochage à la grille 32×32, place des murs sur le bord et quelques-uns à l'intérieur, et place le joueur.
+- [ ] **5.** Crée une salle nommée `room_sokoban`, règle sa taille à 320×320 (une grille de 10×10) et sa couleur d'arrière-plan sur une couleur claire, active l'accrochage à la grille 32×32, place des murs sur le bord et quelques-uns à l'intérieur, et place le joueur.
 
 > DONE: **Tu dois voir :** appuie sur **F5**. Chaque appui sur une touche te déplace d'exactement une case. Les murs t'arrêtent.
 

@@ -16,7 +16,7 @@ Tic-Tac-Toe for two players on two computers, with no live connection: each move
 
 ## Phase 1: The Board
 
-- [ ] **1.** Create a project `TicTacToeFiles` with the **Empty Project** template. Create `obj_game` (no sprite). Rename the existing room `room0` to `room_board`, set its size to 480×480, and place one `obj_game` in it.
+- [ ] **1.** Create a project `TicTacToeFiles` with the **Empty Project** template. Create `obj_game` (no sprite). Create a room named `room_board`, set its size to 480×480, and place one `obj_game` in it.
 - [ ] **2.** In `obj_game`, **When created** event: set nine variables to an empty text: `cell_0_0`, `cell_1_0`, `cell_2_0`, `cell_0_1`, `cell_1_1`, `cell_2_1`, `cell_0_2`, `cell_1_2`, `cell_2_2` (column first, then row).
 - [ ] **3.** **When drawing** event: first *Set draw color* white. Then four *Draw line* actions for the grid: x 190 and 290 from y 90 to 390, and y 190 and 290 from x 90 to 390.
 - [ ] **4.** **Mouse: Left Button Pressed**: nine **If** checks, one per cell, like `cell_0_0 == "" and mouse_x >= 90 and mouse_x < 190 and mouse_y >= 90 and mouse_y < 190` then *Set variable* `cell_0_0` to X.

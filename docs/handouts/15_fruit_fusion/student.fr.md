@@ -14,7 +14,7 @@ Un panier qui tient toujours un seul fruit, en commençant par une cerise. Des c
 
 - [ ] **1.** Crée un nouveau projet `FruitFusion`.
 - [ ] **2.** Crée un sprite `spr_basket_empty` (56x40, un panier marron) et un objet `obj_player` avec ce sprite.
-- [ ] **3.** Renomme la salle de départ du projet (`room0`) en `room_main`, règle sa **largeur à 640** et sa **hauteur à 480** dans ses propriétés, et place `obj_player` près du centre, en bas.
+- [ ] **3.** Crée une salle nommée `room_main` (elle fait déjà 640×480, la taille qu'il faut pour ce jeu), et place `obj_player` près du centre, en bas.
 - [ ] **4.** Dans `obj_player` : **Clavier : Flèche gauche (maintenue)** avec *Définir vitesse horizontale à -5* ; **Flèche droite (maintenue)** avec *5* ; **Clavier : Aucune touche** avec *Arrêter le mouvement*.
 
 > DONE: **Tu dois voir :** appuie sur **F5**. Gauche et Droite déplacent le panier, et il s'arrête quand tu relâches.

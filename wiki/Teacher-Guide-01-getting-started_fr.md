@@ -56,12 +56,13 @@ encore ; c'est normal, ce n'est pas une erreur.
 d'assigner le sprite à l'objet. Si le personnage d'un·e élève
 n'apparaît pas plus tard, c'est presque toujours la raison — vérifiez
 d'abord le champ Sprite de l'objet.
-6. **Renommer la salle** (`room0` → `room_game`) — Chaque nouveau projet
-contient déjà une salle nommée `room0` : les élèves la renomment au lieu
-d'en créer une. **Erreur fréquente** : ajouter une deuxième salle. Le
-jeu démarre dans la *première* salle, donc F5 ouvre alors une fenêtre
-noire vide pendant que l'objet se trouve dans l'autre salle — renommez
-`room0`, ou placez l'objet dedans.
+6. **Créer la salle** (`room_game`) — Un nouveau projet n'a pas de
+salle : les élèves créent la première (clic droit sur **Salles**,
+**Créer une nouvelle salle**). Elle fait 640×480 par défaut. **Erreur
+fréquente** : ajouter une deuxième salle plus tard et y placer l'objet.
+Le jeu démarre dans la *première* salle, donc F5 ouvre alors une
+fenêtre noire vide pendant que l'objet se trouve dans l'autre salle —
+placez l'objet dans la première salle.
 7. **Placer l'objet** — **Erreur fréquente** : ouvrir l'éditeur de
 salle mais oublier de réellement sélectionner `obj_player` dans la
 liste des objets avant de cliquer dans la salle, donc rien n'est placé.

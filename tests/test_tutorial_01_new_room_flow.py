@@ -50,12 +50,13 @@ def test_new_project_has_no_room_yet():
     assert '["assets"]["rooms"]["room0"]' not in src
 
 
-def test_student_handouts_rename_room0_instead_of_creating_a_room():
-    for lang, create_phrase in (("en", "Create New Room"), ("fr", "Créer une salle")):
+def test_student_handouts_create_the_room_instead_of_renaming_room0():
+    """Since 2026-12-18 a new project has no room: step 6 says CREATE it (and names room_game)."""
+    for lang, create_phrase in (("en", "Create New Room"), ("fr", "Créer une nouvelle salle")):
         s = _read(f"student.{lang}.md")
-        assert create_phrase not in s, f"student.{lang}.md tells students to create a room"
-        step = next(l for l in s.splitlines() if "room0" in l)
-        assert "room_game" in step, f"student.{lang}.md rename step must name room_game"
+        assert "room0" not in s, f"student.{lang}.md still mentions room0"
+        step = next(l for l in s.splitlines() if create_phrase in l)
+        assert "room_game" in step, f"student.{lang}.md create step must name room_game"
 
 
 def test_student_handout_steps_are_numbered_1_to_8_in_order():
@@ -65,10 +66,10 @@ def test_student_handout_steps_are_numbered_1_to_8_in_order():
         assert nums == list(range(1, 9)), f"student.{lang}.md steps: {nums}"
 
 
-def test_teacher_and_worksheet_match_the_rename_flow():
+def test_teacher_and_worksheet_match_the_create_flow():
     for lang in ("en", "fr"):
         t = _read(f"teacher.{lang}.md")
-        assert "room0" in t and "room_game" in t
+        assert "room0" not in t and "room_game" in t
         w = _read(f"worksheet.{lang}.md")
         assert "room_game" in w
         assert "8" in t  # "the 8 steps below" / "les 8 étapes ci-dessous"

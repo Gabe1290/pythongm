@@ -44,12 +44,12 @@ that is expected, not an error.
 the sprite to the object. If a student's character does not appear
 later, this is almost always why — check the object's Sprite field
 first.
-6. **Rename the Room** (`room0` → `room_game`) — Every new project
-already contains a room called `room0`, so students rename it rather
-than create one. **Common mistake**: adding a second room instead. The
-game starts in the *first* room, so F5 then opens an empty black
-window while the object sits in the other room — rename `room0`, or
-place the object in it.
+6. **Create the Room** (`room_game`) — A new project has no room, so
+students create their first one (right-click **Rooms**, **Create New
+Room**). It is 640×480 by default. **Common mistake**: creating a
+second room later and placing the object there. The game starts in the
+*first* room, so F5 then opens an empty black window while the object
+sits in the other room — place the object in the first room.
 7. **Place the Object** — **Common mistake**: opening the room editor
 but not actually selecting `obj_player` in the object list before
 clicking in the room, so nothing gets placed. There is no "correct"

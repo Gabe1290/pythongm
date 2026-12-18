@@ -60,9 +60,10 @@ Regarde en haut de la fenêtre :
 
 ## Partie 5 : construire une salle et jouer
 
-Ton projet a déjà une salle, **room0**. Pas besoin d'en créer une !
+Une salle est l'écran où se passe ton jeu. Un nouveau projet n'a pas encore de salle : crée-en une !
 
-- [ ] Double-clique sur **room0** dans la liste **Rooms**, à gauche.
+- [ ] Fais un clic droit sur **Rooms** dans la liste à gauche et choisis **Créer une nouvelle salle**. Appelle-la `room_main`.
+- [ ] Double-clique sur **room_main** dans la liste **Rooms**.
 - [ ] Clique sur ton objet dans la liste, puis clique dans la salle pour le
       placer.
 
@@ -70,7 +71,7 @@ Ton projet a déjà une salle, **room0**. Pas besoin d'en créer une !
 
 - [ ] Appuie sur le **triangle vert** (ou **F5**) pour jouer.
 
-> TIP : tu peux renommer **room0** si tu veux (clic droit > Renommer).
+> TIP : une nouvelle salle fait 640 sur 480 pixels : la taille de la fenêtre de ton jeu.
 
 > DONE : tu vois ton sprite dans le jeu et tu peux le faire bouger.
 
@@ -97,7 +98,7 @@ Ton jeu marche déjà. Si tu as encore du temps, ajoute des points !
 
 ![Les blocs bonus : collision avec le fruit (score + destruction), et afficher le score](images/objet_blockly_bonus.png "65%")
 
-- [ ] Retourne dans **room0** et place 2 ou 3 `obj_fruit` dans la salle.
+- [ ] Retourne dans **room_main** et place 2 ou 3 `obj_fruit` dans la salle.
 
 ![La salle avec le héros et trois fruits placés dedans](images/salle_fruits.png "65%")
 

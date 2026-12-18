@@ -18,7 +18,7 @@ Un panier qui glisse à gauche et à droite le long du bas de la salle. Des frui
 
 - [ ] **1.** Crée un nouveau projet `FruitBasket`.
 - [ ] **2.** Crée un sprite `spr_basket` (56x40, un panier marron) et un objet `obj_player` avec ce sprite.
-- [ ] **3.** Renomme la salle de départ du projet (`room0`) en `room_main`, règle sa **largeur à 640** et sa **hauteur à 480** dans ses propriétés, et place `obj_player` près du centre, en bas.
+- [ ] **3.** Crée une salle nommée `room_main` (elle fait déjà 640×480, la taille qu'il faut pour ce jeu), et place `obj_player` près du centre, en bas.
 - [ ] **4.** Dans `obj_player` : **Clavier : Flèche gauche (maintenue)** avec *Définir la vitesse horizontale à -5* ; **Flèche droite (maintenue)** avec *5* ; **Clavier : Aucune touche** avec *Arrêter le mouvement*.
 
 > **Réussi:** **Tu dois voir :** appuie sur **F5**. Gauche et Droite déplacent le panier, et il s'arrête quand tu relâches.

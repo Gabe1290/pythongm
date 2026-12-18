@@ -14,7 +14,7 @@ A basket that always holds one fruit, starting with a cherry. Cherries, strawber
 
 - [ ] **1.** Make a new project `FruitFusion`.
 - [ ] **2.** Create a sprite `spr_basket_empty` (56x40, a brown bowl shape) and an object `obj_player` with that sprite.
-- [ ] **3.** Rename the project's starting room (`room0`) to `room_main`, set its **width to 640** and **height to 480** in its properties, and place `obj_player` near the bottom center.
+- [ ] **3.** Create a room named `room_main` (it is already 640×480, the size this game needs), and place `obj_player` near the bottom center.
 - [ ] **4.** In `obj_player`: **Keyboard: Left Arrow (held)** with *Set horizontal speed to -5*; **Right Arrow (held)** with *5*; **Keyboard: No key** with *Stop movement*.
 
 > DONE: **You should see:** press **F5**. Left and Right move the basket, and it stops when you let go.

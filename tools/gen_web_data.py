@@ -242,13 +242,9 @@ def build_localized(lang, actions, events, action_types):
 # ---------------------------------------------------------------- samples
 
 def _sample_labels():
-    """[(folder, English label)] in the Welcome tab's order, read from its source without importing Qt."""
-    tree = ast.parse((ROOT / "widgets" / "welcome_tab.py").read_text(encoding="utf-8"))
-    for node in tree.body:
-        target = node.target if isinstance(node, ast.AnnAssign) else (node.targets[0] if isinstance(node, ast.Assign) else None)
-        if isinstance(target, ast.Name) and target.id == "SAMPLE_PROJECTS":
-            return [(Path(rel).name, label) for rel, label in ast.literal_eval(node.value)]
-    raise RuntimeError("SAMPLE_PROJECTS not found in widgets/welcome_tab.py")
+    """[(folder, English label)] in the Welcome tab's order, from examples/index.json (no Qt needed)."""
+    manifest = json.loads((ROOT / "examples" / "index.json").read_text(encoding="utf-8"))
+    return [(e["folder"], e["title"]) for e in manifest["examples"]]
 
 
 def _used_actions(node, found):

@@ -98,7 +98,7 @@ what to click.
 
 ![Choosing the sprite in the object's properties](tutorial_01_handout_object_en.png "45%")
 
-- [ ] **6. Rename the room.** A room is a level or screen in your game. Right-click the room `room0` and rename it `room_game`. This will be your very first level.
+- [ ] **6. Create the room.** A room is a level or screen in your game, and a new project has none yet. Right-click **Rooms** and choose **Create New Room**, then name it `room_game`. This will be your very first level.
 - [ ] **7. Place an object.** An object only appears in the game once it has been placed in a room. Double-click your room to open the Room Editor, select `obj_player` from the list, and click inside the room to place it.
 - [ ] **8. Test the game.** Press **F5** (or click the green triangle ▶ in the toolbar, or go to **Build > Test Game**). A window will open showing your room, with the object you placed inside it!
 

@@ -20,7 +20,7 @@ A classic puzzle: you walk on a grid, one square at a time, and push crates onto
 - [ ] **2.** Create `obj_wall` (sprite `spr_wall`, **Solid**) and `obj_player` (sprite `spr_player`).
 - [ ] **3.** In `obj_player` add four **Key press** events (Right, Left, Up, Down arrows). Each does *Move grid* in its direction with size **32**.
 - [ ] **4.** Add **When colliding with obj_wall** with *Stop movement*.
-- [ ] **5.** Rename the existing room `room0` to `room_sokoban`, set its size to 320×320 (a 10×10 grid) and its background color to a light color, turn on grid snap 32×32, put walls around the edge and a few inside, and place the player.
+- [ ] **5.** Create a room named `room_sokoban`, set its size to 320×320 (a 10×10 grid) and its background color to a light color, turn on grid snap 32×32, put walls around the edge and a few inside, and place the player.
 
 > **Done:** **You should see:** press **F5**. Each key press moves you exactly one square. Walls stop you.
 

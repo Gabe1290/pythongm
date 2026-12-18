@@ -99,7 +99,7 @@ avant de te dire sur quoi cliquer.
 
 ![Choisir le sprite dans les propriétés de l'objet](tutorial_01_handout_object_fr.png "45%")
 
-- [ ] **6. Renommer la salle.** Une salle est un niveau de ton jeu ou l'écran de ton jeu. Fais un clic droit sur la salle `room0` et renomme-la `room_game`. Ce sera ton tout premier niveau.
+- [ ] **6. Créer la salle.** Une salle est un niveau de ton jeu ou l'écran de ton jeu, et un nouveau projet n'en a pas encore. Fais un clic droit sur **Salles**, choisis **Créer une nouvelle salle** et nomme-la `room_game`. Ce sera ton tout premier niveau.
 - [ ] **7. Placer un objet.** Un objet n'apparaît dans le jeu qu'une fois placé dans une salle. Double-clique sur ta salle pour ouvrir l'éditeur de salles, sélectionne `obj_player` dans la liste, puis clique dans la salle pour le placer.
 - [ ] **8. Tester le jeu.** Appuie sur **F5** (ou clique sur ▶ (triangle vert) dans la barre d'icônes ou va dans **Compiler > Tester le jeu**). Une fenêtre s'ouvrira montrant ta salle, avec l'objet que tu as placé dedans !
 
