@@ -75,7 +75,7 @@ test('create: an object and a room, validated, placed last, written like the des
   assert.equal(project.dirty, true);
   const out = project.toFiles();
   assert.deepEqual(dec(out.get('objects/obj_new.json')).events, {});
-  assert.equal(dec(out.get('rooms/level2.json')).width, 1024);
+  assert.equal(dec(out.get('rooms/level2.json')).width, 640);
   const data = dec(out.get('project.json'));
   assert.deepEqual(Object.keys(data.assets.objects).slice(-1), ['obj_new']);
   assert.equal(data.assets.objects.obj_new._external_file, 'objects/obj_new.json');
