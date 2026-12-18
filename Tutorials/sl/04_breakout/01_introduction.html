@@ -10,43 +10,63 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
     </style>
 </head>
 <body>
-    <h1>Breakout: Igra razbijanja opek</h1>
+    <h1>Breakout: igra razbijanja opek</h1>
 
     <div class="game-preview">
         <img src="thumbnails/04_breakout.png" width="280" height="210" style="border-radius: 5px;">
         <p style="font-size: 24px;">&#129521;</p>
         <p><strong>BREAKOUT</strong></p>
-        <p>Razbij vse opeke z žogo in loparjem!</p>
+        <p>Z žogico in loparjem razbij vse opeke!</p>
     </div>
 
     <h2>Kaj bomo ustvarili</h2>
-    <p>V tej vadnici boš zgradil klasično igro Breakout:</p>
-    <ul>
-        <li>Lopar, ki se premika levo in desno s puščičnimi tipkami</li>
-        <li>Žoga, ki se odbija po zaslonu</li>
-        <li>Vrste barvitih opek za uničenje</li>
-        <li>Sledenje rezultatu ob razbijanju opek</li>
-        <li>Sistem življenj - izgubiš življenje, ko žoga pade</li>
-    </ul>
+    <p>V tej vaji boste korak za korakom izdelali klasično igro Breakout z
+    <strong>vizualnimi bloki Blockly</strong>. Namesto da bi vse naredili in šele nato preizkusili,
+    bomo delali po fazah &mdash; v vsaki fazi boste imeli igro, ki jo lahko igrate!</p>
 
-    <h2>Kaj se boš naučil</h2>
+    <h2>Kako poteka ta vaja</h2>
+
+    <div class="phase">
+        <strong>Faza 1 &mdash; Žogica, ki se odbija</strong><br>
+        Ustvarite lopar, žogico in zidove. Žogica se odbija in igrate lahko takoj!
+    </div>
+
+    <div class="phase">
+        <strong>Faza 2 &mdash; Prva vrsta opek</strong><br>
+        Dodajte vrsto opek za razbijanje. Spoznajte nadrejene objekte in točkovanje.
+    </div>
+
+    <div class="phase">
+        <strong>Faza 3 &mdash; Več vrst opek</strong><br>
+        Dodajte pisane vrste opek, vsaka z drugačnim številom točk.
+    </div>
+
+    <div class="phase">
+        <strong>Faza 4 &mdash; Krmilnik igre</strong><br>
+        Dodajte sistem življenj in prikaz rezultata na zaslonu.
+    </div>
+
+    <h2>Kaj se boste naučili</h2>
     <ul>
-        <li>Tipkovnično upravljanje za premikanje loparja</li>
-        <li>Mehaniko odbijanja žoge</li>
+        <li>Uporaba <strong>vizualnih blokov Blockly</strong> za programiranje obnašanja igre</li>
+        <li>Tipkovniško upravljanje loparja</li>
+        <li>Odboj žogice z bloki za obrat gibanja</li>
         <li>Uničevanje objektov ob trku</li>
-        <li>Sledenje rezultatu in življenjem</li>
-        <li>Uporabo nadrejenih objektov za podobne opeke</li>
+        <li>Uporaba <strong>nadrejenih objektov</strong> za podobne opeke</li>
+        <li>Spremljanje rezultata in življenj</li>
     </ul>
 
     <div class="highlight">
-        <strong>Potreben čas:</strong> Približno 25-30 minut
+        <strong>Potreben čas:</strong> približno 25&ndash;30 minut
     </div>
 
     <div class="info">
-        <strong>Pripravljen?</strong> Klikni "Naprej" za začetek ustvarjanja svojih spritov!
+        <strong>Pripravljeni?</strong> Kliknite »Naprej«, da ustvarite prve sprite-e!
     </div>
 </body>
 </html>

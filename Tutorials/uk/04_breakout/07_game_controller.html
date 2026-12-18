@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A65CA6; }
+        .block-output { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 4: контролер гри</h1>
+
+    <p>Останній крок! Додамо невидимий контролер гри, який веде життя,
+    показує рахунок на екрані та забирає життя, коли м’яч падає.</p>
+
+    <!-- ============= CREATE OBJECT ============= -->
+    <h2>Створіть об’єкт контролера гри</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий об’єкт з іменем <code>obj_game_controller</code></li>
+            <li><strong>Спрайт не потрібен</strong> (залиште порожнім)</li>
+            <li>Залиште «Твердий» <strong>без позначки</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Що таке контролер гри?</strong> Це невидимий об’єкт, який веде
+        такі речі, як рахунок і життя. Оскільки в нього немає спрайта, у грі
+        його не видно &mdash; він просто працює у фоні.
+    </div>
+
+    <!-- ============= INITIALIZE ============= -->
+    <h2>Початкові значення життів і рахунку</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть <code>obj_game_controller</code>, щоб відкрити редактор об’єктів</li>
+            <li>Натисніть вкладку <strong>Blockly</strong></li>
+            <li>Складіть ці блоки:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-score block-indent">Встановити життя на <span class="block-num">3</span></span><br>
+            <span class="block block-score block-indent">Встановити рахунок на <span class="block-num">0</span></span>
+        </div>
+        <p>Подія <strong>Коли створено</strong> виконується один раз під час запуску гри.
+        Вона дає гравцеві 3 життя та обнуляє рахунок.</p>
+    </div>
+
+    <!-- ============= DRAW ============= -->
+    <h2>Виведення рахунку та життів</h2>
+    <div class="step">
+        <p>Додайте другий блок події, щоб показувати рахунок і життя на екрані:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли малювати</span><br>
+            <span class="block block-score block-indent">Показати рахунок в x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
+            <span class="block block-score block-indent">Показати життя в x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
+        </div>
+        <p>Подія <strong>Коли малювати</strong> виконується в кожному кадрі. Вона виводить на екран текст рахунку та життів.</p>
+    </div>
+
+    <div class="step">
+        <p>У вас має бути <strong>2 блоки подій</strong>.</p>
+    </div>
+
+    <!-- ============= UPDATE BALL ============= -->
+    <h2>Оновіть м’яч: втрата життя</h2>
+    <p>Зараз м’яч під час падіння просто з’являється знову. Нехай він ще й забирає життя.</p>
+
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть <code>obj_ball</code>, щоб відкрити редактор об’єктів</li>
+            <li>Натисніть вкладку <strong>Blockly</strong></li>
+            <li>Знайдіть блок події <strong>зіткнення з obj_death_zone</strong></li>
+            <li>Додайте новий блок <strong>перед</strong> блоком стрибка:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_death_zone</span><br>
+            <span class="block block-score block-indent">Додати до життів <span class="block-num">-1</span></span><br>
+            <span class="block block-move block-indent">Стрибнути до x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+        </div>
+        <p><strong>Додати до життів -1</strong> (з розділу <em>Змінні</em>) забирає одне життя
+        щоразу, коли м’яч пролітає повз ракетку.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <!-- ============= PLACE IN ROOM ============= -->
+    <h2>Поставте контролер гри в кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_breakout</code></li>
+            <li>Поставте <code>obj_game_controller</code> у будь-яке місце кімнати
+            (у нього немає спрайта, тож місце не важливе)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Не забудьте!</strong> Контролер гри має бути в кімнаті, щоб працювали життя та рахунок.
+        Хоч він і невидимий, він повинен бути присутній у кімнаті.
+    </div>
+
+    <!-- ============= GAME OVER ============= -->
+    <h2>Кінець гри та таблиця рекордів</h2>
+    <p>Зараз, коли в гравця закінчуються життя, м’яч і далі з’являється
+    знову й знову. Нехай гра покаже повідомлення <strong>«Гру закінчено»</strong>, виведе
+    таблицю рекордів і закриється.</p>
+
+    <div class="info">
+        <strong>Подія <code>Немає життів</code></strong> виконується автоматично
+        у момент, коли життя гравця доходять до нуля. Перевіряти це самим не потрібно
+        &mdash; просто додайте подію, і рушій її запустить.
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>obj_game_controller</code> у редакторі об’єктів</li>
+            <li>Натисніть вкладку <strong>Blockly</strong></li>
+            <li>Додайте третій блок події. У розділі <em>Події</em> виберіть <strong>Інша подія</strong>
+                і вкажіть <strong>Немає життів</strong></li>
+            <li>Вставте всередину ці три блоки по порядку:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Інша подія: Немає життів</span><br>
+            <span class="block block-output block-indent">Показати повідомлення "Гру закінчено!"</span><br>
+            <span class="block block-game block-indent">Show High-Score Table</span><br>
+            <span class="block block-game block-indent">End Game</span>
+        </div>
+        <ul>
+            <li><strong>Показати повідомлення</strong> (з розділу <em>Вигляд</em>) &mdash; відкриває вікно "Гру закінчено!"</li>
+            <li><strong>Show High-Score Table</strong> (з розділу <em>Змінні</em>) &mdash; показує таблицю рекордів
+                і, якщо гравець потрапив до списку найкращих, питає його ім’я</li>
+            <li><strong>End Game</strong> (з розділу <em>Керування</em>) &mdash; закриває вікно гри</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>Порядок важливий!</strong> Поставте <em>Show High-Score Table</em> <strong>перед</strong>
+        <em>End Game</em>. Якщо спочатку завершити гру, вікно рекордів так і не
+        встигне з’явитися.
+    </div>
+
+    <div class="step">
+        <p>Тепер у контролера гри має бути <strong>3 блоки подій</strong>
+        (створення, малювання, немає життів).</p>
+    </div>
+
+    <!-- ============= FINAL TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Вітаємо! Перевірте готову гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Рухайте ракетку стрілками <strong>вліво</strong> та <strong>вправо</strong></li>
+            <li>Розбийте всю цеглу, щоб перемогти!</li>
+            <li>Не дозвольте м’ячу пролетіти повз ракетку &mdash; у вас лише 3 життя!</li>
+            <li>Стежте за рахунком і життями в лівому верхньому куті</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>Ідеї для самостійної роботи:</strong>
+        <ul>
+            <li>Задайте цеглі різних кольорів різну кількість очок (червоний = 40, помаранчевий = 30, жовтий = 20, зелений = 10)</li>
+            <li>Зробіть так, щоб м’яч прискорювався, коли знищується цегла</li>
+            <li>Додайте другий рівень з іншим розташуванням цегли</li>
+            <li>Відтворіть звук, коли гра закінчується (додайте його до події <em>Немає життів</em>)</li>
+        </ul>
+    </div>
+</body>
+</html>

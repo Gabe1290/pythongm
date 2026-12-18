@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: oggetti, racchetta e palla</h1>
+
+    <p>Creiamo gli oggetti del gioco e programmiamoli, così potremo provare subito il gioco!</p>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>Crea gli oggetti</h2>
+    <p>Servono due tipi di muro diversi, così la palla sa in che direzione rimbalzare.</p>
+
+    <div class="step">
+        <ol>
+            <li>Fai clic destro su <strong>Oggetti</strong> &rarr; <strong>Crea nuovo oggetto</strong></li>
+            <li>Crea <code>obj_wall_side</code> &mdash; sprite: <code>spr_wall</code>, spunta <strong>Solido</strong></li>
+            <li>Crea <code>obj_wall_top</code> &mdash; sprite: <code>spr_wall</code>, spunta <strong>Solido</strong></li>
+            <li>Crea <code>obj_paddle</code> &mdash; sprite: <code>spr_paddle</code>, spunta <strong>Solido</strong></li>
+            <li>Crea <code>obj_ball</code> &mdash; sprite: <code>spr_ball</code>, lascia Solido <strong>senza spunta</strong></li>
+            <li>Crea <code>obj_death_zone</code> &mdash; sprite: <code>spr_death_zone</code>, togli la spunta a <strong>Visibile</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Perché due tipi di muro?</strong> Quando la palla colpisce un muro laterale, inverte la
+        direzione orizzontale. Quando colpisce il muro superiore, inverte quella verticale.
+        Con due oggetti possiamo programmare rimbalzi diversi!
+    </div>
+
+    <!-- ============= PADDLE ============= -->
+    <h2>Programma la racchetta</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_paddle</code> per aprire l’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Come funziona Blockly:</strong> trascina i blocchi dalla casella degli strumenti a sinistra nell’area di lavoro.
+        Incastra i blocchi azione dentro i blocchi evento per definire cosa succede.
+        I blocchi vengono salvati automaticamente nel pannello degli eventi mentre lavori.
+    </div>
+
+    <h2>Muovi a sinistra</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia sinistra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-num">-8</span></span>
+        </div>
+        <p>Trova <strong>Tastiera (tenuto)</strong> in <em>Eventi</em> e scegli <strong>Freccia sinistra</strong>.
+        Poi incastra dentro <strong>imposta velocità orizzontale a</strong> da <em>Movimento</em>.
+        Scrivi <strong>-8</strong> (negativo = sinistra).</p>
+    </div>
+
+    <h2>Muovi a destra</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia destra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-num">8</span></span>
+        </div>
+        <p>Come sopra, ma scegli <strong>Freccia destra</strong> e scrivi <strong>8</strong> (positivo = destra).</p>
+    </div>
+
+    <h2>Fermati quando nessun tasto è premuto</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Nessun tasto</span><br>
+            <span class="block block-move block-indent">ferma movimento</span>
+        </div>
+        <p>Così la racchetta non continua a scivolare quando rilasci il tasto.</p>
+    </div>
+
+    <h2>Fermati davanti ai muri laterali</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_wall_side</span><br>
+            <span class="block block-move block-indent">ferma movimento</span>
+        </div>
+        <p>Così la racchetta resta dentro l’area di gioco.</p>
+    </div>
+
+    <div class="step">
+        <p>Dovresti avere <strong>4 blocchi evento</strong>.</p>
+    </div>
+
+    <!-- ============= BALL ============= -->
+    <h2>Programma la palla</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_ball</code> per aprire l’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Metti in moto la palla</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-num">3</span></span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-num">-3</span></span>
+        </div>
+        <p>L’evento <strong>Quando creato</strong> viene eseguito una volta all’avvio del gioco.
+        Impostando entrambe le velocità la palla si muove in diagonale verso l’alto.</p>
+    </div>
+
+    <div class="info">
+        <strong>Perché due velocità?</strong> La velocità orizzontale (3) sposta la palla di lato.
+        La velocità verticale (-3) la sposta verso l’alto (negativo = su). Insieme, la palla si muove in diagonale!
+    </div>
+
+    <h2>Rimbalza sui muri laterali</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_wall_side</span><br>
+            <span class="block block-move block-indent">Inverti movimento orizzontale</span>
+        </div>
+        <p>La palla inverte la direzione sinistra/destra quando colpisce un muro laterale.</p>
+    </div>
+
+    <h2>Rimbalza sul muro superiore</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_wall_top</span><br>
+            <span class="block block-move block-indent">Inverti movimento verticale</span>
+        </div>
+        <p>La palla rimbalza verso il basso quando colpisce il muro superiore.</p>
+    </div>
+
+    <h2>Rimbalza sulla racchetta</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_paddle</span><br>
+            <span class="block block-move block-indent">Inverti movimento verticale</span>
+        </div>
+        <p>Come per il muro superiore &mdash; la palla rimbalza di nuovo verso l’alto.</p>
+    </div>
+
+    <h2>La palla cade fuori dallo schermo</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_death_zone</span><br>
+            <span class="block block-move block-indent">Salta a x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+        </div>
+        <p>Quando la palla tocca la zona di morte in basso, riappare sopra la racchetta.
+        Aggiungeremo le vite più tardi &mdash; per ora la palla torna semplicemente in gioco!</p>
+    </div>
+
+    <div class="step">
+        <p>Dovresti avere <strong>5 blocchi evento</strong>.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Come funziona il rimbalzo:</strong> la palla si muove sempre in diagonale. Quando colpisce una
+        superficie verticale (muro laterale) invertiamo il movimento orizzontale. Quando colpisce una superficie
+        orizzontale (muro superiore, racchetta) invertiamo il movimento verticale. Il rimbalzo risulta realistico!
+    </div>
+
+    <div class="info">
+        Fai clic su "Avanti" per creare la stanza e giocare!
+    </div>
+</body>
+</html>

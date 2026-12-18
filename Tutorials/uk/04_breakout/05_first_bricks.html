@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 2: перший ряд цегли</h1>
+
+    <p>Тепер додамо цеглу, яку м’яч розбиватиме! Ми застосуємо хитрий прийом &mdash;
+    <strong>батьківський об’єкт</strong>, щоб потім, додаючи цеглу інших кольорів,
+    не переписувати код зіткнень.</p>
+
+    <!-- ============= SPRITE ============= -->
+    <h2>Створіть спрайт цегли</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт з іменем <code>spr_brick_red</code></li>
+        </ol>
+
+        <h3>Варіант А &mdash; Намалювати самому</h3>
+        <div class="option-box">
+            <ol>
+                <li>Відкрийте редактор спрайтів і намалюйте суцільний <strong>червоний</strong> прямокутник</li>
+                <li>Розмір: <strong>32&times;16 пікселів</strong></li>
+            </ol>
+        </div>
+
+        <h3>Варіант Б &mdash; Завантажити готовий спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Клацніть правою кнопкою по <code>spr_brick_red</code> &rarr; <strong>Імпортувати зображення...</strong></li>
+                <li>Виберіть <code>Tutorials/04_breakout/assets/spr_brick_red.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ============= PARENT OBJECT ============= -->
+    <h2>Створіть батьківський об’єкт цегли</h2>
+    <p>Батьківський об’єкт &mdash; це шаблон. Будь-який об’єкт, у якого він указаний батьком, автоматично
+    успадковує його поведінку під час зіткнення. Так код «м’яч б’є цеглу» ми пишемо <strong>лише один раз</strong>.</p>
+
+    <div class="step">
+        <ol>
+            <li>Створіть новий об’єкт з іменем <code>obj_brick_parent</code></li>
+            <li><strong>Спрайт не потрібен</strong> &mdash; це лише шаблон, у грі його не буде видно</li>
+            <li>Поставте прапорець <strong>Твердий</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= RED BRICK ============= -->
+    <h2>Створіть об’єкт червоної цегли</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий об’єкт з іменем <code>obj_brick_red</code></li>
+            <li>Задайте спрайт <code>spr_brick_red</code></li>
+            <li>Задайте <strong>Предок</strong> рівним <code>obj_brick_parent</code></li>
+            <li>Поставте прапорець <strong>Твердий</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Що дає вказування батька?</strong> Коли м’яч перевіряє зіткнення з
+        <code>obj_brick_parent</code>, він помічає також зіткнення з <code>obj_brick_red</code>
+        та з будь-якою іншою дочірньою цеглою, яку ми додамо пізніше. Одна подія зіткнення охоплює всі кольори!
+    </div>
+
+    <!-- ============= BALL COLLISION ============= -->
+    <h2>Додайте м’ячу зіткнення з цеглою</h2>
+    <p>Треба сказати м’ячу, що робити, коли він влучає в цеглу.</p>
+
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть <code>obj_ball</code>, щоб відкрити редактор об’єктів</li>
+            <li>Натисніть вкладку <strong>Blockly</strong> &mdash; ви побачите свої 5 наявних блоків</li>
+            <li>Додайте цей новий блок події:</li>
+        </ol>
+
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_brick_parent</span><br>
+            <span class="block block-move block-indent">Обернути вертикальний рух</span><br>
+            <span class="block block-instance block-indent">Знищити інший екземпляр</span><br>
+            <span class="block block-score block-indent">Додати до рахунку <span class="block-num">10</span></span>
+        </div>
+
+        <p>Вставте всередину три блоки:</p>
+        <ul>
+            <li><strong>Обернути вертикальний рух</strong> (з розділу <em>Рух</em>) &mdash; м’яч відскакує</li>
+            <li><strong>Знищити інший екземпляр</strong> (з розділу <em>Сенсори</em>) &mdash; знищує цеглу, а не м’яч!</li>
+            <li><strong>Додати до рахунку 10</strong> (з розділу <em>Змінні</em>) &mdash; ви отримуєте очки</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <p>Тепер у м’яча має бути <strong>6 блоків подій</strong>.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Головне:</strong> зіткнення вказане з <code>obj_brick_parent</code>, а не з
+        <code>obj_brick_red</code>. Отже, воно автоматично спрацює для кожного кольору цегли,
+        який ми додамо пізніше!
+    </div>
+
+    <!-- ============= UPDATE ROOM ============= -->
+    <h2>Додайте цеглу до кімнати</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_breakout</code></li>
+            <li>Поставте ряд <code>obj_brick_red</code> біля верху, між бічними стінами</li>
+            <li>Увімкніть <strong>прив’язку до сітки</strong> (32&times;16) для зручного вирівнювання</li>
+            <li>Заповніть увесь ряд червоною цеглою</li>
+        </ol>
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте свою гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>М’яч має відскакувати від цегли й знищувати її</li>
+            <li>Кожна цеглина додає 10 очок до рахунку</li>
+            <li>Спробуйте розбити всю цеглу!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати більше різнокольорових рядів цегли.
+    </div>
+</body>
+</html>

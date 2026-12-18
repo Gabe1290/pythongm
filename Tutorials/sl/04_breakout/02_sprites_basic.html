@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 8px 0; }
+        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Faza 1: ustvarite sprite-e</h1>
+
+    <p>Začnimo samo s tem, kar potrebujemo za odbijajočo se žogico &mdash; brez opek!
+    Vsak sprite lahko <strong>narišete sami</strong> ali <strong>naložite vzorčno sliko</strong>.</p>
+
+    <table>
+        <tr><th>Sprite</th><th>Velikost</th><th>Opis</th></tr>
+        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Majhen rumen krog</td></tr>
+        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>Širok moder pravokotnik</td></tr>
+        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Siv vzorec opek</td></tr>
+        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>Temen pravokotnik (v igri nevidno)</td></tr>
+    </table>
+
+    <!-- ================================================== -->
+    <h2>spr_ball (16&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li>V drevesu virov z desnim klikom kliknite <strong>Sprite-i</strong> in izberite <strong>Ustvari nov sprite</strong></li>
+            <li>Poimenujte ga <code>spr_ball</code></li>
+        </ol>
+
+        <h3>Možnost A &mdash; Narišite ga sami</h3>
+        <div class="option-box">
+            <ol>
+                <li>Dvakrat kliknite <code>spr_ball</code>, da odprete urejevalnik spritov</li>
+                <li>Narišite majhen krog v živi barvi, na primer <strong>rumeni</strong> ali beli</li>
+                <li>Velikost naj ostane <strong>16&times;16 pikslov</strong></li>
+                <li>Delo shranite s <strong>Ctrl+S</strong></li>
+            </ol>
+        </div>
+
+        <h3>Možnost B &mdash; Naložite vzorčni sprite</h3>
+        <div class="option-box">
+            <ol>
+                <li>Z desnim klikom kliknite <code>spr_ball</code> v drevesu virov</li>
+                <li>Izberite <strong>Uvozi sliko...</strong></li>
+                <li>Pojdite v <code>Tutorials/04_breakout/assets/</code> znotraj mape PyGameMaker</li>
+                <li>Izberite <code>spr_ball.png</code> in kliknite Odpri</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_paddle (64&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov sprite z imenom <code>spr_paddle</code></li>
+        </ol>
+
+        <h3>Možnost A &mdash; Narišite ga sami</h3>
+        <div class="option-box">
+            <ol>
+                <li>Odprite urejevalnik spritov in narišite širok, raven pravokotnik</li>
+                <li>Uporabite živo barvo, na primer <strong>modro</strong></li>
+                <li>Velikost: <strong>64&times;16 pikslov</strong></li>
+            </ol>
+        </div>
+
+        <h3>Možnost B &mdash; Naložite vzorčni sprite</h3>
+        <div class="option-box">
+            <ol>
+                <li>Z desnim klikom kliknite <code>spr_paddle</code> &rarr; <strong>Uvozi sliko...</strong></li>
+                <li>Izberite <code>Tutorials/04_breakout/assets/spr_paddle.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_wall (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov sprite z imenom <code>spr_wall</code></li>
+        </ol>
+
+        <h3>Možnost A &mdash; Narišite ga sami</h3>
+        <div class="option-box">
+            <ol>
+                <li>Narišite vzorec opek ali kamnov v <strong>sivih</strong> barvah</li>
+                <li>Velikost: <strong>32&times;32 pikslov</strong></li>
+            </ol>
+        </div>
+
+        <h3>Možnost B &mdash; Naložite vzorčni sprite</h3>
+        <div class="option-box">
+            <ol>
+                <li>Z desnim klikom kliknite <code>spr_wall</code> &rarr; <strong>Uvozi sliko...</strong></li>
+                <li>Izberite <code>Tutorials/04_breakout/assets/spr_wall.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_death_zone (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov sprite z imenom <code>spr_death_zone</code></li>
+        </ol>
+
+        <h3>Možnost A &mdash; Narišite ga sami</h3>
+        <div class="option-box">
+            <ol>
+                <li>Narišite poln pravokotnik poljubne barve (na primer temno rdeče)</li>
+                <li>Velikost: <strong>32&times;32 pikslov</strong></li>
+            </ol>
+        </div>
+
+        <h3>Možnost B &mdash; Naložite vzorčni sprite</h3>
+        <div class="option-box">
+            <ol>
+                <li>Z desnim klikom kliknite <code>spr_death_zone</code> &rarr; <strong>Uvozi sliko...</strong></li>
+                <li>Izberite <code>Tutorials/04_breakout/assets/spr_death_zone.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="info">
+        <strong>Zapomnite si:</strong> funkcija <strong>Uvozi sliko</strong> omogoča, da kot sprite naložite katero koli datoteko PNG, GIF
+        ali BMP. To je uporabno, kadar imate sliko iz drugega programa
+        ali vzorčne vire, priložene vaji.
+    </div>
+
+    <div class="highlight">
+        <strong>Za zdaj je to vse!</strong> Za začetek potrebujemo samo 4 sprite-e.
+        Sprite-e opek bomo dodali pozneje, ko jih bomo potrebovali.
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da ustvarite objekte in programirate lopar ter žogico.
+    </div>
+</body>
+</html>

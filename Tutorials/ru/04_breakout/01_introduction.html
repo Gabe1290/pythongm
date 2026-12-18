@@ -10,10 +10,12 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
     </style>
 </head>
 <body>
-    <h1>Breakout: Игра «Разбей кирпичи»</h1>
+    <h1>Breakout: игра с разбиванием кирпичей</h1>
 
     <div class="game-preview">
         <img src="thumbnails/04_breakout.png" width="280" height="210" style="border-radius: 5px;">
@@ -23,30 +25,48 @@
     </div>
 
     <h2>Что мы создадим</h2>
-    <p>В этом уроке вы создадите классическую игру Breakout:</p>
-    <ul>
-        <li>Ракетка, которая движется влево и вправо клавишами-стрелками</li>
-        <li>Мяч, который отскакивает по экрану</li>
-        <li>Ряды разноцветных кирпичей для уничтожения</li>
-        <li>Подсчёт очков при разбивании кирпичей</li>
-        <li>Система жизней — потеря жизни при падении мяча</li>
-    </ul>
+    <p>В этом уроке вы шаг за шагом создадите классическую игру Breakout с помощью
+    <strong>визуальных блоков Blockly</strong>. Вместо того чтобы строить всё и только потом проверять,
+    мы пойдём по фазам &mdash; на каждой фазе у вас будет играбельная игра!</p>
+
+    <h2>Как устроен этот урок</h2>
+
+    <div class="phase">
+        <strong>Фаза 1 &mdash; Прыгающий мяч</strong><br>
+        Создайте ракетку, мяч и стены. Мяч отскакивает, и играть можно сразу!
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 2 &mdash; Первый ряд кирпичей</strong><br>
+        Добавьте ряд кирпичей, которые можно разбить. Узнайте о родительских объектах и очках.
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 3 &mdash; Больше рядов кирпичей</strong><br>
+        Добавьте разноцветные ряды кирпичей, каждый со своими очками.
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 4 &mdash; Контроллер игры</strong><br>
+        Добавьте систему жизней и вывод счёта на экран.
+    </div>
 
     <h2>Чему вы научитесь</h2>
     <ul>
+        <li>Использовать <strong>визуальные блоки Blockly</strong> для программирования поведения игры</li>
         <li>Управление ракеткой с клавиатуры</li>
-        <li>Механика отскока мяча</li>
+        <li>Отскок мяча с помощью блоков разворота движения</li>
         <li>Уничтожение объектов при столкновении</li>
-        <li>Отслеживание счёта и жизней</li>
-        <li>Использование родительских объектов для однотипных кирпичей</li>
+        <li>Использовать <strong>родительские объекты</strong> для похожих кирпичей</li>
+        <li>Подсчёт очков и жизней</li>
     </ul>
 
     <div class="highlight">
-        <strong>Требуемое время:</strong> Около 25-30 минут
+        <strong>Необходимое время:</strong> около 25&ndash;30 минут
     </div>
 
     <div class="info">
-        <strong>Готовы?</strong> Нажмите «Далее», чтобы начать создание спрайтов!
+        <strong>Готовы?</strong> Нажмите «Далее», чтобы создать первые спрайты!
     </div>
 </body>
 </html>

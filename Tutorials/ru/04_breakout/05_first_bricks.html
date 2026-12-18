@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 2: первый ряд кирпичей</h1>
+
+    <p>Теперь добавим кирпичи, которые мяч будет разбивать! Мы применим хитрый приём &mdash;
+    <strong>родительский объект</strong>, чтобы потом, добавляя кирпичи других цветов,
+    не переписывать код столкновений.</p>
+
+    <!-- ============= SPRITE ============= -->
+    <h2>Создайте спрайт кирпича</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте новый спрайт с именем <code>spr_brick_red</code></li>
+        </ol>
+
+        <h3>Вариант А &mdash; Нарисовать самим</h3>
+        <div class="option-box">
+            <ol>
+                <li>Откройте редактор спрайтов и нарисуйте сплошной <strong>красный</strong> прямоугольник</li>
+                <li>Размер: <strong>32&times;16 пикселей</strong></li>
+            </ol>
+        </div>
+
+        <h3>Вариант Б &mdash; Загрузить готовый спрайт</h3>
+        <div class="option-box">
+            <ol>
+                <li>Щёлкните правой кнопкой по <code>spr_brick_red</code> &rarr; <strong>Импортировать изображение...</strong></li>
+                <li>Выберите <code>Tutorials/04_breakout/assets/spr_brick_red.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ============= PARENT OBJECT ============= -->
+    <h2>Создайте родительский объект кирпича</h2>
+    <p>Родительский объект &mdash; это шаблон. Любой объект, у которого он указан родителем, автоматически
+    наследует его поведение при столкновении. Так код «мяч бьёт кирпич» мы пишем <strong>всего один раз</strong>.</p>
+
+    <div class="step">
+        <ol>
+            <li>Создайте новый объект с именем <code>obj_brick_parent</code></li>
+            <li><strong>Спрайт не нужен</strong> &mdash; это просто шаблон, в игре его не будет видно</li>
+            <li>Поставьте галочку <strong>Твёрдый</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= RED BRICK ============= -->
+    <h2>Создайте объект красного кирпича</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте новый объект с именем <code>obj_brick_red</code></li>
+            <li>Задайте спрайт <code>spr_brick_red</code></li>
+            <li>Задайте <strong>Родитель</strong> равным <code>obj_brick_parent</code></li>
+            <li>Поставьте галочку <strong>Твёрдый</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Что даёт указание родителя?</strong> Когда мяч проверяет столкновение с
+        <code>obj_brick_parent</code>, он замечает также столкновения с <code>obj_brick_red</code>
+        и с любыми другими дочерними кирпичами, которые мы добавим позже. Одно событие столкновения охватывает все цвета!
+    </div>
+
+    <!-- ============= BALL COLLISION ============= -->
+    <h2>Добавьте мячу столкновение с кирпичами</h2>
+    <p>Нужно сказать мячу, что делать, когда он попадает в кирпич.</p>
+
+    <div class="step">
+        <ol>
+            <li>Дважды щёлкните <code>obj_ball</code>, чтобы открыть редактор объектов</li>
+            <li>Нажмите вкладку <strong>Blockly</strong> &mdash; вы увидите свои 5 существующих блоков</li>
+            <li>Добавьте этот новый блок события:</li>
+        </ol>
+
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_brick_parent</span><br>
+            <span class="block block-move block-indent">Развернуть вертикальное движение</span><br>
+            <span class="block block-instance block-indent">Уничтожить другой экземпляр</span><br>
+            <span class="block block-score block-indent">Добавить к счёту <span class="block-num">10</span></span>
+        </div>
+
+        <p>Вставьте внутрь три блока:</p>
+        <ul>
+            <li><strong>Развернуть вертикальное движение</strong> (из раздела <em>Движение</em>) &mdash; мяч отскакивает</li>
+            <li><strong>Уничтожить другой экземпляр</strong> (из раздела <em>Сенсоры</em>) &mdash; уничтожает кирпич, а не мяч!</li>
+            <li><strong>Добавить к счёту 10</strong> (из раздела <em>Переменные</em>) &mdash; вы получаете очки</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <p>Теперь у мяча должно быть <strong>6 блоков событий</strong>.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Главное:</strong> столкновение указано с <code>obj_brick_parent</code>, а не с
+        <code>obj_brick_red</code>. Значит, оно автоматически сработает для каждого цвета кирпича,
+        который мы добавим позже!
+    </div>
+
+    <!-- ============= UPDATE ROOM ============= -->
+    <h2>Добавьте кирпичи в комнату</h2>
+    <div class="step">
+        <ol>
+            <li>Откройте <code>room_breakout</code></li>
+            <li>Поставьте ряд <code>obj_brick_red</code> у верхнего края, между боковыми стенами</li>
+            <li>Включите <strong>привязку к сетке</strong> (32&times;16) для удобного выравнивания</li>
+            <li>Заполните целый ряд красными кирпичами</li>
+        </ol>
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте свою игру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+        <ul>
+            <li>Мяч должен отскакивать от кирпичей и уничтожать их</li>
+            <li>Каждый кирпич добавляет 10 очков к счёту</li>
+            <li>Попробуйте разбить все кирпичи!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Нажмите «Далее», чтобы добавить больше разноцветных рядов кирпичей.
+    </div>
+</body>
+</html>

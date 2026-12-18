@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 1: объекты, ракетка и мяч</h1>
+
+    <p>Создадим игровые объекты и запрограммируем их, чтобы быстро проверить игру!</p>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>Создайте объекты</h2>
+    <p>Нам нужны два вида стен, чтобы мяч знал, в каком направлении отскакивать.</p>
+
+    <div class="step">
+        <ol>
+            <li>Щёлкните правой кнопкой по <strong>Объекты</strong> &rarr; <strong>Создать новый объект</strong></li>
+            <li>Создайте <code>obj_wall_side</code> &mdash; спрайт: <code>spr_wall</code>, поставьте галочку <strong>Твёрдый</strong></li>
+            <li>Создайте <code>obj_wall_top</code> &mdash; спрайт: <code>spr_wall</code>, поставьте галочку <strong>Твёрдый</strong></li>
+            <li>Создайте <code>obj_paddle</code> &mdash; спрайт: <code>spr_paddle</code>, поставьте галочку <strong>Твёрдый</strong></li>
+            <li>Создайте <code>obj_ball</code> &mdash; спрайт: <code>spr_ball</code>, оставьте «Твёрдый» <strong>без галочки</strong></li>
+            <li>Создайте <code>obj_death_zone</code> &mdash; спрайт: <code>spr_death_zone</code>, снимите галочку <strong>Видимый</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Зачем два вида стен?</strong> Когда мяч ударяется о боковую стену, он разворачивает
+        горизонтальное направление. Когда о верхнюю &mdash; вертикальное.
+        Два объекта позволяют запрограммировать разные отскоки!
+    </div>
+
+    <!-- ============= PADDLE ============= -->
+    <h2>Запрограммируйте ракетку</h2>
+    <div class="step">
+        <ol>
+            <li>Дважды щёлкните <code>obj_paddle</code>, чтобы открыть редактор объектов</li>
+            <li>Нажмите вкладку <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Как работает Blockly:</strong> перетаскивайте блоки из панели слева в рабочую область.
+        Вставляйте блоки действий внутрь блоков событий, чтобы определить, что происходит.
+        Блоки автоматически сохраняются в панели событий по мере редактирования.
+    </div>
+
+    <h2>Движение влево</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавиатура: Стрелка влево (удержание)</span><br>
+            <span class="block block-move block-indent">задать горизонтальную скорость <span class="block-num">-8</span></span>
+        </div>
+        <p>Найдите <strong>Клавиатура (удержание)</strong> в разделе <em>События</em> и выберите <strong>Стрелка влево</strong>.
+        Затем вставьте внутрь <strong>задать горизонтальную скорость</strong> из раздела <em>Движение</em>.
+        Введите <strong>-8</strong> (минус = влево).</p>
+    </div>
+
+    <h2>Движение вправо</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавиатура: Стрелка вправо (удержание)</span><br>
+            <span class="block block-move block-indent">задать горизонтальную скорость <span class="block-num">8</span></span>
+        </div>
+        <p>То же самое, но выберите <strong>Стрелка вправо</strong> и введите <strong>8</strong> (плюс = вправо).</p>
+    </div>
+
+    <h2>Остановка, когда клавиша не нажата</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавиатура: нет клавиши</span><br>
+            <span class="block block-move block-indent">остановить движение</span>
+        </div>
+        <p>Так ракетка не будет скользить бесконечно после отпускания клавиши.</p>
+    </div>
+
+    <h2>Остановка у боковых стен</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_wall_side</span><br>
+            <span class="block block-move block-indent">остановить движение</span>
+        </div>
+        <p>Так ракетка остаётся внутри игровой области.</p>
+    </div>
+
+    <div class="step">
+        <p>У вас должно быть <strong>4 блока событий</strong>.</p>
+    </div>
+
+    <!-- ============= BALL ============= -->
+    <h2>Запрограммируйте мяч</h2>
+    <div class="step">
+        <ol>
+            <li>Дважды щёлкните <code>obj_ball</code>, чтобы открыть редактор объектов</li>
+            <li>Нажмите вкладку <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Запустите мяч</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Когда создан</span><br>
+            <span class="block block-move block-indent">задать горизонтальную скорость <span class="block-num">3</span></span><br>
+            <span class="block block-move block-indent">задать вертикальную скорость <span class="block-num">-3</span></span>
+        </div>
+        <p>Событие <strong>Когда создан</strong> выполняется один раз при запуске игры.
+        Если задать обе скорости, мяч полетит по диагонали вверх.</p>
+    </div>
+
+    <div class="info">
+        <strong>Зачем две скорости?</strong> Горизонтальная скорость (3) двигает мяч вбок.
+        Вертикальная (-3) двигает его вверх (минус = вверх). Вместе мяч движется по диагонали!
+    </div>
+
+    <h2>Отскок от боковых стен</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_wall_side</span><br>
+            <span class="block block-move block-indent">Развернуть горизонтальное движение</span>
+        </div>
+        <p>Мяч разворачивает направление влево/вправо при ударе о боковую стену.</p>
+    </div>
+
+    <h2>Отскок от верхней стены</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_wall_top</span><br>
+            <span class="block block-move block-indent">Развернуть вертикальное движение</span>
+        </div>
+        <p>Мяч отскакивает вниз при ударе о верхнюю стену.</p>
+    </div>
+
+    <h2>Отскок от ракетки</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_paddle</span><br>
+            <span class="block block-move block-indent">Развернуть вертикальное движение</span>
+        </div>
+        <p>Как и с верхней стеной &mdash; мяч отскакивает обратно вверх.</p>
+    </div>
+
+    <h2>Мяч улетает за экран</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_death_zone</span><br>
+            <span class="block block-move block-indent">Прыгнуть в x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+        </div>
+        <p>Когда мяч касается зоны гибели внизу, он появляется снова над ракеткой.
+        Жизни добавим позже &mdash; пока мяч просто возвращается!</p>
+    </div>
+
+    <div class="step">
+        <p>У вас должно быть <strong>5 блоков событий</strong>.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Как работает отскок:</strong> мяч всегда движется по диагонали. Когда он ударяется о
+        вертикальную поверхность (боковую стену), мы разворачиваем горизонтальное движение. Когда о горизонтальную
+        (верхнюю стену, ракетку) &mdash; вертикальное. Так получается реалистичный отскок!
+    </div>
+
+    <div class="info">
+        Нажмите «Далее», чтобы создать комнату и сыграть!
+    </div>
+</body>
+</html>
