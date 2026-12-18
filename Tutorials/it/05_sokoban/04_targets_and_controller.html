@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: bersagli e controller di gioco</h1>
+
+    <p>Finiamo il gioco aggiungendo i bersagli, il feedback visivo e un controller con le istruzioni!</p>
+
+    <h2>Crea gli sprite del bersaglio e della cassa a posto</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo sprite: <code>spr_target</code> (32&times;32 pixel)</li>
+            <li>Disegna una X, un rombo o un cerchio rosso o giallo per segnare il bersaglio</li>
+            <li>Premi <strong>Ctrl+S</strong> per salvare</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo sprite: <code>spr_crate_ok</code> (32&times;32 pixel)</li>
+            <li>Disegna una versione verde della tua cassa &mdash; indica una cassa messa al posto giusto</li>
+            <li>Premi <strong>Ctrl+S</strong> per salvare</li>
+        </ol>
+    </div>
+
+    <h2>Crea l’oggetto bersaglio</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic destro su <strong>Oggetti</strong> &rarr; <strong>Crea nuovo oggetto</strong></li>
+            <li>Chiamalo <code>obj_target</code> e imposta il suo sprite su <code>spr_target</code></li>
+            <li><strong>NON</strong> spuntare la casella Solido &mdash; il giocatore e le casse devono poter passare sopra i bersagli</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Perché non solido?</strong> I bersagli sono segni sul pavimento. Il giocatore ci cammina sopra e
+        le casse ci si appoggiano. Se i bersagli fossero solidi, nessuno potrebbe raggiungerli!
+    </div>
+
+    <h2>Programma la cassa: feedback visivo</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_crate</code> per aprire l’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+            <li>Aggiungi un evento <strong>Ogni passo</strong> con un controllo se/altrimenti:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ogni passo</span><br>
+            <span class="block block-control block-indent">If Collision X Offset: 0 Y Offset: 0 Against: <span class="block-val">obj_target</span> Negate: &#9744;</span><br>
+            <span class="block block-instance block-indent2">Imposta sprite a <span class="block-val">spr_crate_ok</span></span><br>
+            <span class="block block-control block-indent">Else</span><br>
+            <span class="block block-instance block-indent2">Imposta sprite a <span class="block-val">spr_crate</span></span>
+        </div>
+        <p>Trova <strong>Ogni passo</strong> nella categoria <em>Eventi</em>.
+        Poi trova <strong>If Collision</strong> nella categoria <em>Controllo</em> (il nome resta in inglese), lascia gli offset X/Y a <code>0</code>,
+        imposta <strong>Against</strong> su <code>obj_target</code> e lascia <strong>Negate</strong> senza spunta.
+        Incastra dentro un blocco <strong>Imposta sprite a</strong> (da <em>Aspetto</em>) per il caso "allora" con <code>spr_crate_ok</code>.
+        Aggiungi un blocco <strong>Else</strong> (da <em>Controllo</em>) con un altro blocco <strong>Imposta sprite a</strong> per <code>spr_crate</code>.</p>
+    </div>
+
+    <div class="info">
+        <strong>Feedback visivo:</strong> quando una cassa è su un bersaglio diventa verde. Quando viene spinta via, torna al colore normale.
+        Così il giocatore sa quali casse sono al posto giusto!
+    </div>
+
+    <h2>Crea il controller di gioco</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic destro su <strong>Oggetti</strong> &rarr; <strong>Crea nuovo oggetto</strong></li>
+            <li>Chiamalo <code>obj_controller</code></li>
+            <li>Per questo oggetto non serve nessuno sprite</li>
+        </ol>
+    </div>
+
+    <h2>Programma il controller: disegna le istruzioni</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_controller</code> per aprire l’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+            <li>Aggiungi un evento <strong>Quando disegnare</strong> per mostrare le istruzioni:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando disegnare</span><br>
+            <span class="block block-draw block-indent">Disegna testo <span class="block-val">"Spingi le casse sui bersagli!"</span> a <span class="block-val">10</span>, <span class="block-val">10</span></span>
+        </div>
+        <p>Trova <strong>Quando disegnare</strong> nella categoria <em>Eventi</em>.
+        Poi trova <strong>Disegna testo</strong> nella categoria <em>Aspetto</em>.
+        Scrivi <code>Spingi le casse sui bersagli!</code> come testo e imposta X a <strong>10</strong>, Y a <strong>10</strong>.</p>
+    </div>
+
+    <h2>Programma il controller: ricomincia il livello</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tasto premuto: R</span><br>
+            <span class="block block-game block-indent">Riavvia stanza</span>
+        </div>
+        <p>Trova <strong>Tasto premuto</strong> in <em>Eventi</em> e scegli <strong>R</strong>.
+        Poi trova <strong>Riavvia stanza</strong> nella categoria <em>Controllo</em>.
+        Così il giocatore può ricominciare il puzzle se rimane bloccato!</p>
+    </div>
+
+    <div class="step">
+        <p>Dovresti avere <strong>2 blocchi evento</strong> (Disegna + Tasto premuto R).</p>
+    </div>
+
+    <h2>Aggiorna la stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>room_sokoban</code></li>
+            <li>Posiziona le istanze di <code>obj_target</code> dove vuoi che finiscano le casse</li>
+            <li>Assicurati che il <strong>numero di bersagli sia uguale al numero di casse</strong></li>
+            <li>Posiziona <code>obj_controller</code> in un punto qualsiasi della stanza (non ha sprite, quindi non sarà visibile)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Importante:</strong> il numero di casse DEVE essere uguale al numero di bersagli!
+        Se hai 2 casse, posiziona esattamente 2 bersagli.
+    </div>
+
+    <div class="highlight">
+        <strong>Posiziona prima i bersagli!</strong> Il gioco disegna gli oggetti nell’ordine in cui li hai messi nella stanza, quindi un
+        bersaglio messo <em>dopo</em> una cassa o il giocatore viene disegnato sopra di loro &mdash; una cassa su un bersaglio sembrerebbe
+        rossa invece che verde, e il giocatore sembrerebbe sparire su un bersaglio. Quindi: posiziona i bersagli, poi
+        <strong>elimina il giocatore e le casse e posizionali di nuovo</strong> sopra.
+    </div>
+
+    <h2>Esempio di disposizione del livello</h2>
+    <pre>
+W W W W W W W W W W
+W . . . . . . . . W
+W . P . . . C . . W
+W . . W W . . . . W
+W . . W T . . C . W
+W . . . . . W W . W
+W . T . . . . . . W
+W . . . . . . . . W
+W . . . . . . . . W
+W W W W W W W W W W
+
+W = Muro       T = Bersaglio
+P = Giocatore  C = Cassa
+. = Vuoto</pre>
+
+    <div class="info">
+        <strong>Suggerimento:</strong> inizia con un puzzle semplice! Assicurati che il giocatore possa davvero risolverlo
+        seguendo mentalmente un percorso prima di posizionare gli oggetti.
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Usa i <strong>tasti freccia</strong> per camminare e spingere le casse</li>
+            <li>Spingi ogni cassa su un bersaglio &mdash; diventa <strong>verde</strong>!</li>
+            <li>Quando tutte le casse sono verdi, hai risolto il puzzle</li>
+            <li>Premi <strong>R</strong> per ricominciare il livello se rimani bloccato</li>
+            <li>Le istruzioni compaiono in alto sullo schermo</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="text-align: center;"><strong>Congratulazioni!</strong> Il tuo gioco Sokoban è completo!</p>
+    </div>
+
+    <h2>Idee per metterti alla prova</h2>
+    <div class="challenge">
+        <ul>
+            <li><strong>Livelli più difficili:</strong> crea nuove stanze con più casse e corridoi più stretti</li>
+            <li><strong>Contatore di mosse:</strong> aggiungi una variabile che conta quante mosse fa il giocatore</li>
+            <li><strong>Più stanze:</strong> crea diverse stanze di difficoltà crescente e usa <code>Vai alla stanza successiva</code> quando tutte le casse sono a posto</li>
+            <li><strong>Annulla mossa:</strong> memorizza la posizione precedente e lascia che il giocatore prema U per annullare l’ultima mossa</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -8,44 +8,75 @@
         h2 { color: #34495e; font-size: 14px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
-        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
     </style>
 </head>
 <body>
-    <h1>Сокобан: Головоломка з штовханням ящиків</h1>
+    <h1>Сокобан: головоломка з ящиками</h1>
 
     <div class="game-preview">
         <img src="thumbnails/05_sokoban.png" width="280" height="210" style="border-radius: 5px;">
-        <p style="font-size: 24px;">&#128230;</p>
-        <p><strong>СОКОБАН</strong></p>
-        <p>Штовхайте всі ящики на цільові місця!</p>
+        <p style="font-size: 24px;">&#129513;</p>
+        <p><strong>SOKOBAN</strong></p>
+        <p>Заштовхніть усі ящики на позначені місця!</p>
     </div>
 
     <h2>Що ми створимо</h2>
-    <p>У цьому посібнику ви створите класичну гру-головоломку Сокобан:</p>
-    <ul>
-        <li>Гравець, який рухається по сітці (один крок за раз)</li>
-        <li>Ящики, які гравець може штовхати (але не тягнути)</li>
-        <li>Цільові місця, куди потрібно розмістити ящики</li>
-        <li>Умова перемоги, коли всі ящики на цілях</li>
-    </ul>
+    <p>У цьому уроці ви крок за кроком створите класичну гру Сокобан за допомогою
+    <strong>візуальних блоків Blockly</strong>. Замість того щоб будувати все й лише потім перевіряти,
+    ми підемо за фазами &mdash; на кожній фазі у вас буде гра, у яку можна грати!</p>
 
-    <h2>Чого ви навчитесь</h2>
+    <h2>Як побудований цей урок</h2>
+
+    <div class="phase">
+        <strong>Фаза 1 &mdash; Гравець ходить кімнатою</strong><br>
+        Створіть гравця й стіни. Ходіть кімнатою з рухом по сітці. Грати можна одразу!
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 2 &mdash; Ящики, які можна штовхати</strong><br>
+        Додайте ящики, які гравець може штовхати. Ящики зупиняються біля стін &mdash; основна механіка Сокобана!
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 3 &mdash; Цілі, візуальний зв’язок і контролер гри</strong><br>
+        Додайте цільові місця, зміну кольору ящиків, підказки на екрані та клавішу перезапуску.
+    </div>
+
+    <h2>Чого ви навчитеся</h2>
     <ul>
-        <li>Рух по сітці (переміщення фіксованими кроками)</li>
-        <li>Механіка штовхання - виявлення та переміщення інших об'єктів</li>
-        <li>Перевірка кількох умов перед рухом</li>
-        <li>Визначення умови перемоги</li>
-        <li>Дизайн рівнів для ігор-головоломок</li>
+        <li>Рух по сітці (фіксованими кроками по 32 пікселі)</li>
+        <li>Механіка штовхання &mdash; виявлення та переміщення інших об’єктів</li>
+        <li>Візуальний зв’язок зі зміною спрайта</li>
+        <li>Малювання тексту на екрані</li>
+        <li>Проєктування рівнів для головоломок</li>
     </ul>
 
     <div class="highlight">
-        <strong>Необхідний час:</strong> Приблизно 30-35 хвилин
+        <strong>Потрібний час:</strong> приблизно 20&ndash;25 хвилин
     </div>
 
     <div class="info">
-        <strong>Готові?</strong> Натисніть "Далі", щоб почати створювати спрайти!
+        <strong>Готові?</strong> Натисніть «Далі», щоб почати Фазу 1!
     </div>
 </body>
 </html>

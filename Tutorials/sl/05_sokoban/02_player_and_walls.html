@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 1: igralec in zidovi</h1>
+
+    <p>Ustvarimo igralca, ki hodi po mreži znotraj sobe z zidovi!</p>
+
+    <h2>Najprej pripravite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Vsak nov projekt že vsebuje sobo z imenom <code>room0</code>. Z desnim klikom kliknite nanjo pod
+            <strong>Sobe</strong>, izberite <strong>Preimenuj</strong> in jo poimenujte <code>room_sokoban</code></li>
+            <li>Izberite <code>room_sokoban</code> in v podoknu <strong>Lastnosti</strong> nastavite
+            <strong>Širino</strong> in <strong>Višino</strong> na <code>320</code> (mreža 10&times;10 celic po 32 pikslov)</li>
+            <li>Kliknite <strong>Barva ozadja</strong> in izberite <strong>svetlo barvo</strong> (na primer svetlo sivo ali
+            bledo rumeno), da bodo temni zidovi in črno besedilo dobro vidni</li>
+        </ol>
+    </div>
+
+    <h2>Ustvarite sprite-e</h2>
+    <div class="step">
+        <ol>
+            <li>Z desnim klikom kliknite <strong>Sprite-i</strong> v drevesu virov &rarr; <strong>Ustvari nov sprite</strong></li>
+            <li>Poimenujte ga <code>spr_player</code> (32&times;32 pikslov)</li>
+            <li>Narišite preprostega junaka</li>
+            <li>Pritisnite <strong>Ctrl+S</strong> za shranjevanje</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Ustvarite še en sprite: <code>spr_wall</code> (32&times;32 pikslov)</li>
+            <li>Narišite temen vzorec opek ali kamnov</li>
+            <li>Pritisnite <strong>Ctrl+S</strong> za shranjevanje</li>
+        </ol>
+    </div>
+
+    <h2>Ustvarite objekte</h2>
+    <div class="step">
+        <ol>
+            <li>Z desnim klikom kliknite <strong>Objekti</strong> &rarr; <strong>Ustvari nov objekt</strong></li>
+            <li>Poimenujte ga <code>obj_wall</code>, njegov sprite nastavite na <code>spr_wall</code></li>
+            <li>Obkljukajte polje <strong>Trdno</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Ustvarite še en objekt: <code>obj_player</code></li>
+            <li>Njegov sprite nastavite na <code>spr_player</code></li>
+        </ol>
+    </div>
+
+    <h2>Programirajte igralca (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>Dvakrat kliknite <code>obj_player</code>, da odprete urejevalnik objektov</li>
+            <li>Kliknite zavihek <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Premik v desno</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: Puščica desno</span><br>
+            <span class="block block-move block-indent">Premakni po mreži desno velikost <span class="block-val">32</span></span>
+        </div>
+        <p>Poiščite <strong>Pritisk tipke</strong> v kategoriji <em>Dogodki</em> in izberite <strong>Puščica desno</strong>.
+        Nato poiščite <strong>Premakni po mreži</strong> v kategoriji <em>Gibanje</em>, nastavite smer na <strong>desno</strong>
+        in velikost na <strong>32</strong>.</p>
+    </div>
+
+    <h2>Premik levo, gor, dol</h2>
+    <div class="step">
+        <p>Ponovite za ostale tri smeri:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: Puščica levo</span><br>
+            <span class="block block-move block-indent">Premakni po mreži levo velikost <span class="block-val">32</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: Puščica gor</span><br>
+            <span class="block block-move block-indent">Premakni po mreži gor velikost <span class="block-val">32</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: Puščica dol</span><br>
+            <span class="block block-move block-indent">Premakni po mreži dol velikost <span class="block-val">32</span></span>
+        </div>
+        <p>Vsak dogodek <strong>Pritisk tipke</strong> se sproži enkrat na pritisk &mdash; odlično za gibanje po mreži!</p>
+    </div>
+
+    <h2>Ustavi se ob zidovih</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_wall</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+        <p>Poiščite <strong>Ob trku z</strong> v kategoriji <em>Dogodki</em> in v njegovem spustnem meniju izberite <code>obj_wall</code>.
+        Vanj vstavite blok <strong>ustavi gibanje</strong>. Tako igralec ne more hoditi skozi zidove.</p>
+    </div>
+
+    <div class="step">
+        <p>Imeti bi morali <strong>5 blokov dogodkov</strong> (4 tipkovniški + 1 za trk).</p>
+    </div>
+
+    <h2>Zgradite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Odprite <code>room_sokoban</code> (dvokliknite jo pod <strong>Sobe</strong>)</li>
+            <li>Vklopite pripenjanje na mrežo: <strong>32&times;32</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Postavite <code>obj_wall</code> okoli vseh robov, da nastane zaprta soba</li>
+            <li>Znotraj dodajte nekaj zidov, da nastanejo hodniki in koti</li>
+            <li>Igralca <code>obj_player</code> postavite nekam v sobo</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Kako deluje:</strong> pritisk puščice premakne igralca natanko za 32 pikslov (eno celico mreže).
+        Če igralec zadene zid, se sproži dogodek trka in gibanje se ustavi.
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite svojo igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Za hojo uporabite <strong>smerne tipke</strong></li>
+            <li>Igralec se ob vsakem pritisku premakne natanko za eno celico</li>
+            <li>Zidovi ustavijo gibanje &mdash; skozi njih ne morete</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da dodate škatle, ki jih lahko potiskate!
+    </div>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: giocatore e muri</h1>
+
+    <p>Creiamo un giocatore che cammina su una griglia dentro una stanza circondata da muri!</p>
+
+    <h2>Prima di tutto, prepara la stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Ogni nuovo progetto contiene già una stanza chiamata <code>room0</code>. Fai clic destro su di essa sotto
+            <strong>Stanze</strong>, scegli <strong>Rinomina</strong> e chiamala <code>room_sokoban</code></li>
+            <li>Seleziona <code>room_sokoban</code> e, nel pannello <strong>Proprietà</strong>, imposta
+            <strong>Larghezza</strong> e <strong>Altezza</strong> a <code>320</code> (una griglia 10&times;10 di celle da 32 pixel)</li>
+            <li>Fai clic su <strong>Colore di sfondo</strong> e scegli un <strong>colore chiaro</strong> (per esempio grigio chiaro o
+            giallo pallido), così i muri scuri e il testo nero risaltano</li>
+        </ol>
+    </div>
+
+    <h2>Crea gli sprite</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic destro su <strong>Sprite</strong> nell’albero delle risorse &rarr; <strong>Crea nuovo sprite</strong></li>
+            <li>Chiamalo <code>spr_player</code> (32&times;32 pixel)</li>
+            <li>Disegna un personaggio semplice</li>
+            <li>Premi <strong>Ctrl+S</strong> per salvare</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Crea un altro sprite: <code>spr_wall</code> (32&times;32 pixel)</li>
+            <li>Disegna un motivo scuro di mattoni o pietre</li>
+            <li>Premi <strong>Ctrl+S</strong> per salvare</li>
+        </ol>
+    </div>
+
+    <h2>Crea gli oggetti</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic destro su <strong>Oggetti</strong> &rarr; <strong>Crea nuovo oggetto</strong></li>
+            <li>Chiamalo <code>obj_wall</code> e imposta il suo sprite su <code>spr_wall</code></li>
+            <li>Spunta la casella <strong>Solido</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Crea un altro oggetto: <code>obj_player</code></li>
+            <li>Imposta il suo sprite su <code>spr_player</code></li>
+        </ol>
+    </div>
+
+    <h2>Programma il giocatore (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_player</code> per aprire l’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Muovi a destra</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tasto premuto: Freccia destra</span><br>
+            <span class="block block-move block-indent">Muovi griglia destra dimensione <span class="block-val">32</span></span>
+        </div>
+        <p>Trova <strong>Tasto premuto</strong> nella categoria <em>Eventi</em> e scegli <strong>Freccia destra</strong>.
+        Poi trova <strong>Muovi griglia</strong> nella categoria <em>Movimento</em>, imposta la direzione su <strong>destra</strong>
+        e la dimensione su <strong>32</strong>.</p>
+    </div>
+
+    <h2>Muovi a sinistra, su, giù</h2>
+    <div class="step">
+        <p>Ripeti per le altre tre direzioni:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Tasto premuto: Freccia sinistra</span><br>
+            <span class="block block-move block-indent">Muovi griglia sinistra dimensione <span class="block-val">32</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tasto premuto: Freccia su</span><br>
+            <span class="block block-move block-indent">Muovi griglia su dimensione <span class="block-val">32</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tasto premuto: Freccia giù</span><br>
+            <span class="block block-move block-indent">Muovi griglia giù dimensione <span class="block-val">32</span></span>
+        </div>
+        <p>Ogni evento <strong>Tasto premuto</strong> scatta una volta per ogni pressione &mdash; perfetto per il movimento a griglia!</p>
+    </div>
+
+    <h2>Fermati davanti ai muri</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_wall</span><br>
+            <span class="block block-move block-indent">ferma movimento</span>
+        </div>
+        <p>Trova <strong>Quando collisione con</strong> in <em>Eventi</em> e scegli <code>obj_wall</code> nel suo menu a tendina.
+        Incastra dentro un blocco <strong>ferma movimento</strong>. Così il giocatore non attraversa i muri.</p>
+    </div>
+
+    <div class="step">
+        <p>Dovresti avere <strong>5 blocchi evento</strong> (4 da tastiera + 1 di collisione).</p>
+    </div>
+
+    <h2>Costruisci la stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>room_sokoban</code> (doppio clic su di essa sotto <strong>Stanze</strong>)</li>
+            <li>Attiva l’aggancio alla griglia: <strong>32&times;32</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Posiziona <code>obj_wall</code> lungo tutti i bordi per formare una stanza chiusa</li>
+            <li>Aggiungi qualche muro all’interno per creare corridoi e angoli</li>
+            <li>Posiziona <code>obj_player</code> da qualche parte dentro la stanza</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Come funziona:</strong> premendo una freccia il giocatore si sposta esattamente di 32 pixel (una cella della griglia).
+        Se urta un muro, scatta l’evento di collisione e il movimento si ferma.
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Usa i <strong>tasti freccia</strong> per muoverti</li>
+            <li>Il giocatore si sposta di esattamente una cella a ogni pressione</li>
+            <li>I muri bloccano il movimento &mdash; non puoi attraversarli</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Fai clic su "Avanti" per aggiungere le casse da spingere!
+    </div>
+</body>
+</html>

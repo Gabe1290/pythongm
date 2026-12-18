@@ -8,44 +8,75 @@
         h2 { color: #34495e; font-size: 14px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
-        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
     </style>
 </head>
 <body>
-    <h1>Сокобан: Головоломка с Ящиками</h1>
+    <h1>Сокобан: головоломка с ящиками</h1>
 
     <div class="game-preview">
         <img src="thumbnails/05_sokoban.png" width="280" height="210" style="border-radius: 5px;">
-        <p style="font-size: 24px;">&#128230;</p>
-        <p><strong>СОКОБАН</strong></p>
-        <p>Передвиньте все ящики на целевые точки!</p>
+        <p style="font-size: 24px;">&#129513;</p>
+        <p><strong>SOKOBAN</strong></p>
+        <p>Задвиньте все ящики на отмеченные места!</p>
     </div>
 
     <h2>Что мы создадим</h2>
-    <p>В этом уроке вы создадите классическую головоломку Сокобан:</p>
-    <ul>
-        <li>Игрок, который передвигается по сетке (по одному шагу за раз)</li>
-        <li>Ящики, которые игрок может толкать (но не тянуть)</li>
-        <li>Целевые точки, куда нужно поставить ящики</li>
-        <li>Условие победы, когда все ящики на целях</li>
-    </ul>
+    <p>В этом уроке вы шаг за шагом создадите классическую игру Сокобан с помощью
+    <strong>визуальных блоков Blockly</strong>. Вместо того чтобы строить всё и только потом проверять,
+    мы пойдём по фазам &mdash; на каждой фазе у вас будет играбельная игра!</p>
+
+    <h2>Как устроен этот урок</h2>
+
+    <div class="phase">
+        <strong>Фаза 1 &mdash; Игрок ходит по комнате</strong><br>
+        Создайте игрока и стены. Ходите по комнате с движением по сетке. Играть можно сразу!
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 2 &mdash; Ящики, которые можно толкать</strong><br>
+        Добавьте ящики, которые игрок может толкать. Ящики останавливаются у стен &mdash; основная механика Сокобана!
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 3 &mdash; Цели, визуальная обратная связь и контроллер игры</strong><br>
+        Добавьте целевые места, смену цвета ящиков, подсказки на экране и клавишу перезапуска.
+    </div>
 
     <h2>Чему вы научитесь</h2>
     <ul>
-        <li>Движение по сетке (перемещение фиксированными шагами)</li>
-        <li>Механика толкания - обнаружение и перемещение других объектов</li>
-        <li>Проверка нескольких условий перед движением</li>
-        <li>Определение условия победы</li>
-        <li>Дизайн уровней для головоломок</li>
+        <li>Движение по сетке (фиксированными шагами по 32 пикселя)</li>
+        <li>Механика толкания &mdash; обнаружение и перемещение других объектов</li>
+        <li>Визуальная обратная связь со сменой спрайта</li>
+        <li>Вывод текста на экран</li>
+        <li>Проектирование уровней для головоломок</li>
     </ul>
 
     <div class="highlight">
-        <strong>Требуемое время:</strong> Около 30-35 минут
+        <strong>Необходимое время:</strong> около 20&ndash;25 минут
     </div>
 
     <div class="info">
-        <strong>Готовы?</strong> Нажмите "Далее", чтобы начать создание спрайтов!
+        <strong>Готовы?</strong> Нажмите «Далее», чтобы начать Фазу 1!
     </div>
 </body>
 </html>

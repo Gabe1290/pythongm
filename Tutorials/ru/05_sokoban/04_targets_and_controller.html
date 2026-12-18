@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 3: цели и контроллер игры</h1>
+
+    <p>Закончим игру: добавим целевые места, визуальную обратную связь и контроллер с подсказками!</p>
+
+    <h2>Создайте спрайты цели и ящика «на месте»</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте новый спрайт: <code>spr_target</code> (32&times;32 пикселя)</li>
+            <li>Нарисуйте красный или жёлтый крестик, ромб или круг, чтобы отметить цель</li>
+            <li>Нажмите <strong>Ctrl+S</strong>, чтобы сохранить</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Создайте новый спрайт: <code>spr_crate_ok</code> (32&times;32 пикселя)</li>
+            <li>Нарисуйте зелёную версию ящика &mdash; она показывает ящик, стоящий на правильном месте</li>
+            <li>Нажмите <strong>Ctrl+S</strong>, чтобы сохранить</li>
+        </ol>
+    </div>
+
+    <h2>Создайте объект цели</h2>
+    <div class="step">
+        <ol>
+            <li>Щёлкните правой кнопкой по <strong>Объекты</strong> &rarr; <strong>Создать новый объект</strong></li>
+            <li>Назовите его <code>obj_target</code>, задайте спрайт <code>spr_target</code></li>
+            <li><strong>НЕ</strong> ставьте галочку «Твёрдый» &mdash; игрок и ящики должны проходить поверх целей</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Почему не твёрдый?</strong> Цели &mdash; это отметки на полу. Игрок ходит по ним, а
+        ящики стоят сверху. Будь цели твёрдыми, до них никто не смог бы добраться!
+    </div>
+
+    <h2>Запрограммируйте ящик: визуальная обратная связь</h2>
+    <div class="step">
+        <ol>
+            <li>Дважды щёлкните <code>obj_crate</code>, чтобы открыть редактор объектов</li>
+            <li>Нажмите вкладку <strong>Blockly</strong></li>
+            <li>Добавьте событие <strong>Каждый шаг</strong> с проверкой «если/иначе»:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Каждый шаг</span><br>
+            <span class="block block-control block-indent">If Collision X Offset: 0 Y Offset: 0 Against: <span class="block-val">obj_target</span> Negate: &#9744;</span><br>
+            <span class="block block-instance block-indent2">Задать спрайт <span class="block-val">spr_crate_ok</span></span><br>
+            <span class="block block-control block-indent">Else</span><br>
+            <span class="block block-instance block-indent2">Задать спрайт <span class="block-val">spr_crate</span></span>
+        </div>
+        <p>Найдите <strong>Каждый шаг</strong> в категории <em>События</em>.
+        Затем найдите <strong>If Collision</strong> в категории <em>Управление</em> (название остаётся английским), оставьте смещения X/Y равными <code>0</code>,
+        задайте <strong>Against</strong> равным <code>obj_target</code> и оставьте <strong>Negate</strong> без галочки.
+        Вставьте внутрь блок <strong>Задать спрайт</strong> (из <em>Внешний вид</em>) для случая «тогда» со спрайтом <code>spr_crate_ok</code>.
+        Добавьте блок <strong>Else</strong> (из <em>Управление</em>) с ещё одним блоком <strong>Задать спрайт</strong> для <code>spr_crate</code>.</p>
+    </div>
+
+    <div class="info">
+        <strong>Визуальная обратная связь:</strong> когда ящик стоит на цели, он становится зелёным. Когда его сдвигают, он снова принимает обычный цвет.
+        Так игрок видит, какие ящики стоят правильно!
+    </div>
+
+    <h2>Создайте контроллер игры</h2>
+    <div class="step">
+        <ol>
+            <li>Щёлкните правой кнопкой по <strong>Объекты</strong> &rarr; <strong>Создать новый объект</strong></li>
+            <li>Назовите его <code>obj_controller</code></li>
+            <li>Для этого объекта спрайт не нужен</li>
+        </ol>
+    </div>
+
+    <h2>Запрограммируйте контроллер: вывод подсказок</h2>
+    <div class="step">
+        <ol>
+            <li>Дважды щёлкните <code>obj_controller</code>, чтобы открыть редактор объектов</li>
+            <li>Нажмите вкладку <strong>Blockly</strong></li>
+            <li>Добавьте событие <strong>При рисовании</strong>, чтобы показывать подсказки:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">При рисовании</span><br>
+            <span class="block block-draw block-indent">Нарисовать текст <span class="block-val">"Задвиньте ящики на цели!"</span> в <span class="block-val">10</span>, <span class="block-val">10</span></span>
+        </div>
+        <p>Найдите <strong>При рисовании</strong> в категории <em>События</em>.
+        Затем найдите <strong>Нарисовать текст</strong> в категории <em>Внешний вид</em>.
+        Введите <code>Задвиньте ящики на цели!</code> как текст и задайте X равным <strong>10</strong>, Y равным <strong>10</strong>.</p>
+    </div>
+
+    <h2>Запрограммируйте контроллер: перезапуск уровня</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Нажата клавиша: R</span><br>
+            <span class="block block-game block-indent">Перезапустить комнату</span>
+        </div>
+        <p>Найдите <strong>Нажата клавиша</strong> в разделе <em>События</em> и выберите <strong>R</strong>.
+        Затем найдите <strong>Перезапустить комнату</strong> в категории <em>Управление</em>.
+        Так игрок сможет начать головоломку заново, если застрянет!</p>
+    </div>
+
+    <div class="step">
+        <p>У вас должно быть <strong>2 блока событий</strong> (рисование + нажата клавиша R).</p>
+    </div>
+
+    <h2>Обновите комнату</h2>
+    <div class="step">
+        <ol>
+            <li>Откройте <code>room_sokoban</code></li>
+            <li>Поставьте экземпляры <code>obj_target</code> там, куда должны попасть ящики</li>
+            <li>Следите, чтобы <strong>число целей равнялось числу ящиков</strong></li>
+            <li>Поставьте <code>obj_controller</code> в любое место комнаты (у него нет спрайта, поэтому он не будет виден)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Важно:</strong> число ящиков ДОЛЖНО равняться числу целей!
+        Если у вас 2 ящика, поставьте ровно 2 цели.
+    </div>
+
+    <div class="highlight">
+        <strong>Сначала поставьте цели!</strong> Игра рисует объекты в том порядке, в котором вы поставили их в комнате, поэтому
+        цель, поставленная <em>после</em> ящика или игрока, рисуется поверх них &mdash; ящик на цели выглядел бы
+        красным вместо зелёного, а игрок как будто исчезал бы на цели. Поэтому: сначала поставьте цели, потом
+        <strong>удалите игрока и ящики и поставьте их заново</strong> сверху.
+    </div>
+
+    <h2>Пример расстановки уровня</h2>
+    <pre>
+W W W W W W W W W W
+W . . . . . . . . W
+W . P . . . C . . W
+W . . W W . . . . W
+W . . W T . . C . W
+W . . . . . W W . W
+W . T . . . . . . W
+W . . . . . . . . W
+W . . . . . . . . W
+W W W W W W W W W W
+
+W = Стена     T = Цель
+P = Игрок     C = Ящик
+. = Пусто</pre>
+
+    <div class="info">
+        <strong>Совет:</strong> начните с простой головоломки! Убедитесь, что игрок действительно сможет её решить,
+        мысленно проследив путь, прежде чем расставлять объекты.
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте свою игру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+        <ul>
+            <li>Ходите и толкайте ящики <strong>клавишами со стрелками</strong></li>
+            <li>Задвиньте каждый ящик на цель &mdash; он станет <strong>зелёным</strong>!</li>
+            <li>Когда все ящики зелёные, головоломка решена</li>
+            <li>Нажмите <strong>R</strong>, чтобы начать уровень заново, если застряли</li>
+            <li>Подсказки появляются вверху экрана</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="text-align: center;"><strong>Поздравляем!</strong> Ваша игра Сокобан готова!</p>
+    </div>
+
+    <h2>Идеи для самостоятельной работы</h2>
+    <div class="challenge">
+        <ul>
+            <li><strong>Более сложные уровни:</strong> создайте новые комнаты с большим числом ящиков и более узкими коридорами</li>
+            <li><strong>Счётчик ходов:</strong> добавьте переменную, которая считает, сколько ходов сделал игрок</li>
+            <li><strong>Несколько комнат:</strong> создайте несколько комнат с нарастающей сложностью и используйте <code>Перейти в следующую комнату</code>, когда все ящики на местах</li>
+            <li><strong>Отмена хода:</strong> сохраняйте предыдущую позицию и позвольте игроку нажать U, чтобы отменить последний ход</li>
+        </ul>
+    </div>
+</body>
+</html>

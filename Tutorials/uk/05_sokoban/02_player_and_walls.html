@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 1: гравець і стіни</h1>
+
+    <p>Створимо гравця, який ходить по сітці всередині кімнати зі стінами!</p>
+
+    <h2>Спочатку налаштуйте кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Кожен новий проєкт уже містить кімнату <code>room0</code>. Клацніть по ній правою кнопкою в розділі
+            <strong>Кімнати</strong>, виберіть <strong>Перейменувати</strong> і назвіть її <code>room_sokoban</code></li>
+            <li>Виберіть <code>room_sokoban</code> і на панелі <strong>Властивості</strong> задайте
+            <strong>Ширину</strong> та <strong>Висоту</strong> рівними <code>320</code> (сітка 10&times;10 клітинок по 32 пікселі)</li>
+            <li>Натисніть <strong>Колір тла</strong> і виберіть <strong>світлий колір</strong> (наприклад, світло-сірий або
+            блідо-жовтий), щоб темні стіни та чорний текст було добре видно</li>
+        </ol>
+    </div>
+
+    <h2>Створіть спрайти</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою по <strong>Спрайти</strong> у дереві ресурсів &rarr; <strong>Створити новий спрайт</strong></li>
+            <li>Назвіть його <code>spr_player</code> (32&times;32 пікселі)</li>
+            <li>Намалюйте простого персонажа</li>
+            <li>Натисніть <strong>Ctrl+S</strong>, щоб зберегти</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Створіть ще один спрайт: <code>spr_wall</code> (32&times;32 пікселі)</li>
+            <li>Намалюйте темний візерунок із цегли або каміння</li>
+            <li>Натисніть <strong>Ctrl+S</strong>, щоб зберегти</li>
+        </ol>
+    </div>
+
+    <h2>Створіть об’єкти</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою по <strong>Об’єкти</strong> &rarr; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_wall</code>, задайте спрайт <code>spr_wall</code></li>
+            <li>Поставте прапорець <strong>Твердий</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Створіть ще один об’єкт: <code>obj_player</code></li>
+            <li>Задайте йому спрайт <code>spr_player</code></li>
+        </ol>
+    </div>
+
+    <h2>Запрограмуйте гравця (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть <code>obj_player</code>, щоб відкрити редактор об’єктів</li>
+            <li>Натисніть вкладку <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Рух праворуч</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавіша натиснута: Стрілка праворуч</span><br>
+            <span class="block block-move block-indent">Рухатись по сітці праворуч розмір <span class="block-val">32</span></span>
+        </div>
+        <p>Знайдіть <strong>Клавіша натиснута</strong> у категорії <em>Події</em> і виберіть <strong>Стрілка праворуч</strong>.
+        Потім знайдіть <strong>Рухатись по сітці</strong> у категорії <em>Рух</em>, задайте напрямок <strong>праворуч</strong>
+        і розмір <strong>32</strong>.</p>
+    </div>
+
+    <h2>Рух ліворуч, вгору, вниз</h2>
+    <div class="step">
+        <p>Повторіть для решти трьох напрямків:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіша натиснута: Стрілка ліворуч</span><br>
+            <span class="block block-move block-indent">Рухатись по сітці ліворуч розмір <span class="block-val">32</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіша натиснута: Стрілка вгору</span><br>
+            <span class="block block-move block-indent">Рухатись по сітці вгору розмір <span class="block-val">32</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіша натиснута: Стрілка вниз</span><br>
+            <span class="block block-move block-indent">Рухатись по сітці вниз розмір <span class="block-val">32</span></span>
+        </div>
+        <p>Кожна подія <strong>Клавіша натиснута</strong> спрацьовує один раз на натискання &mdash; ідеально для руху по сітці!</p>
+    </div>
+
+    <h2>Зупинка біля стін</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_wall</span><br>
+            <span class="block block-move block-indent">зупинити рух</span>
+        </div>
+        <p>Знайдіть <strong>Коли зіткнення з</strong> у розділі <em>Події</em> і виберіть <code>obj_wall</code> у його випадному списку.
+        Вставте всередину блок <strong>зупинити рух</strong>. Так гравець не пройде крізь стіни.</p>
+    </div>
+
+    <div class="step">
+        <p>У вас має бути <strong>5 блоків подій</strong> (4 клавіатурні + 1 зіткнення).</p>
+    </div>
+
+    <h2>Побудуйте кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_sokoban</code> (двічі клацніть по ній у розділі <strong>Кімнати</strong>)</li>
+            <li>Увімкніть прив’язку до сітки: <strong>32&times;32</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Розставте <code>obj_wall</code> по всіх краях, щоб утворилась закрита кімната</li>
+            <li>Додайте кілька стін всередині, щоб утворилися коридори й кути</li>
+            <li>Поставте <code>obj_player</code> десь усередині кімнати</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Як це працює:</strong> натискання стрілки переміщує гравця рівно на 32 пікселі (одну клітинку сітки).
+        Якщо гравець упирається в стіну, спрацьовує подія зіткнення і рух зупиняється.
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте свою гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Ходіть за допомогою <strong>клавіш зі стрілками</strong></li>
+            <li>Гравець переміщується рівно на одну клітинку за натискання</li>
+            <li>Стіни перегороджують шлях &mdash; крізь них не пройти</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати ящики, які можна штовхати!
+    </div>
+</body>
+</html>

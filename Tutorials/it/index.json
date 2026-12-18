@@ -63,15 +63,7 @@
             "title": "Sokoban: Puzzle Spingi-Scatole",
             "folder": "05_sokoban",
             "description": "Crea un classico puzzle di spinta scatole",
-            "pages": [
-                "01_introduction.html",
-                "02_create_sprites.html",
-                "03_create_objects.html",
-                "04_crate_behavior.html",
-                "05_player_movement.html",
-                "06_win_condition.html",
-                "07_room_setup.html"
-            ],
+            "pages": ["01_introduction.html", "02_player_and_walls.html", "03_pushing_crates.html", "04_targets_and_controller.html"],
             "thumbnail": "thumbnails/05_sokoban.png"
         },
         {

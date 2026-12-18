@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 2: штовхаємо ящики</h1>
+
+    <p>Тепер додамо ящики, які гравець може штовхати &mdash; основну механіку Сокобана!</p>
+
+    <h2>Створіть спрайт ящика</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою по <strong>Спрайти</strong> &rarr; <strong>Створити новий спрайт</strong></li>
+            <li>Назвіть його <code>spr_crate</code> (32&times;32 пікселі)</li>
+            <li>Намалюйте коричневий ящик</li>
+            <li>Натисніть <strong>Ctrl+S</strong>, щоб зберегти</li>
+        </ol>
+    </div>
+
+    <h2>Створіть об’єкт ящика</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою по <strong>Об’єкти</strong> &rarr; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_crate</code>, задайте спрайт <code>spr_crate</code></li>
+            <li>Поставте прапорець <strong>Твердий</strong></li>
+        </ol>
+    </div>
+
+    <h2>Оновіть гравця: штовхання ящиків</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть <code>obj_player</code>, щоб відкрити редактор об’єктів</li>
+            <li>Натисніть вкладку <strong>Blockly</strong></li>
+            <li>Додайте нову подію зіткнення для <code>obj_crate</code>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_crate</span><br>
+            <span class="block block-control block-indent">Якщо можна штовхнути <span class="block-val">box</span> в напрямку <span class="block-val">facing</span> тоді <span class="block-val">push and move</span> інакше <span class="block-val">stop movement</span></span>
+        </div>
+        <p>Знайдіть <strong>Коли зіткнення з</strong> у розділі <em>Події</em> і виберіть <code>obj_crate</code> у його випадному списку.
+        Потім знайдіть <strong>Якщо можна штовхнути</strong> у розділі <em>Сенсори</em> &mdash; це один блок, який перевіряє,
+        чи можна штовхнути ящик у напрямку руху гравця, і сам виконує штовхання:
+        виберіть <code>obj_crate</code> у його списку об’єктів і залиште напрямок <code>перед собою</code>.
+        Блок уже сам каже, що станеться: <em>тоді штовхнути й рухатися, інакше зупинити рух</em> &mdash;
+        більше нічого заповнювати не треба.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Як працює штовхання:</strong> коли гравець зіштовхується з ящиком, рушій перевіряє,
+        чи вільне місце за ящиком (у напрямку руху гравця).
+        Якщо вільне, ящик зсувається на одну клітинку. Якщо за ним стіна або інший ящик,
+        штовхання блокується.
+    </div>
+
+    <h2>Запрограмуйте ящик: зупинка біля стін</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть <code>obj_crate</code>, щоб відкрити редактор об’єктів</li>
+            <li>Натисніть вкладку <strong>Blockly</strong></li>
+            <li>Додайте подію зіткнення для <code>obj_wall</code>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_wall</span><br>
+            <span class="block block-move block-indent">зупинити рух</span>
+        </div>
+        <p>Так ящики зупиняються, коли впираються в стіну.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Оновіть кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_sokoban</code></li>
+            <li>Поставте в кімнату 2&ndash;3 екземпляри <code>obj_crate</code></li>
+            <li>Переконайтеся, що кожен ящик має місце, куди його можна штовхати</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Порада:</strong> не ставте ящик прямо в кут &mdash; він одразу застрягне!
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте свою гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Підійдіть до ящика й штовхніть його <strong>клавішами зі стрілками</strong></li>
+            <li>Ящик зсувається на одну клітинку при штовханні</li>
+            <li>Ящики зупиняються, коли впираються в стіну</li>
+            <li>Не можна штовхнути ящик, якщо за ним інший ящик або стіна</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати цілі й завершити гру!
+    </div>
+</body>
+</html>

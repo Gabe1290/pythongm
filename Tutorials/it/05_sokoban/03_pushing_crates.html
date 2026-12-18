@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: spingere le casse</h1>
+
+    <p>Ora aggiungiamo le casse che il giocatore può spingere &mdash; il meccanismo base del Sokoban!</p>
+
+    <h2>Crea lo sprite della cassa</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic destro su <strong>Sprite</strong> &rarr; <strong>Crea nuovo sprite</strong></li>
+            <li>Chiamalo <code>spr_crate</code> (32&times;32 pixel)</li>
+            <li>Disegna una scatola marrone</li>
+            <li>Premi <strong>Ctrl+S</strong> per salvare</li>
+        </ol>
+    </div>
+
+    <h2>Crea l’oggetto cassa</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic destro su <strong>Oggetti</strong> &rarr; <strong>Crea nuovo oggetto</strong></li>
+            <li>Chiamalo <code>obj_crate</code> e imposta il suo sprite su <code>spr_crate</code></li>
+            <li>Spunta la casella <strong>Solido</strong></li>
+        </ol>
+    </div>
+
+    <h2>Aggiorna il giocatore: spingere le casse</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_player</code> per aprire l’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+            <li>Aggiungi un nuovo evento di collisione per <code>obj_crate</code>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_crate</span><br>
+            <span class="block block-control block-indent">Se può spingere <span class="block-val">box</span> in direzione <span class="block-val">facing</span> allora <span class="block-val">push and move</span> altrimenti <span class="block-val">stop movement</span></span>
+        </div>
+        <p>Trova <strong>Quando collisione con</strong> in <em>Eventi</em> e scegli <code>obj_crate</code> nel suo menu a tendina.
+        Poi trova <strong>Se può spingere</strong> in <em>Sensori</em> &mdash; è un unico blocco che controlla
+        se la cassa può essere spinta nella direzione in cui si muove il giocatore, e fa lui stesso la spinta:
+        scegli <code>obj_crate</code> nel suo menu degli oggetti e lascia la direzione su <code>davanti</code>.
+        Il blocco dice già cosa succede: <em>allora spingi e muovi, altrimenti ferma il movimento</em> &mdash;
+        non c’è nient’altro da compilare.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Come funziona la spinta:</strong> quando il giocatore urta una cassa, il motore controlla
+        se lo spazio dietro la cassa (nella direzione in cui si muove il giocatore) è libero.
+        Se lo è, la cassa viene spinta di una cella. Se dietro c’è un muro o un’altra cassa,
+        la spinta è bloccata.
+    </div>
+
+    <h2>Programma la cassa: fermarsi davanti ai muri</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_crate</code> per aprire l’editor degli oggetti</li>
+            <li>Fai clic sulla scheda <strong>Blockly</strong></li>
+            <li>Aggiungi un evento di collisione per <code>obj_wall</code>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_wall</span><br>
+            <span class="block block-move block-indent">ferma movimento</span>
+        </div>
+        <p>Così le casse si fermano quando urtano un muro.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Aggiorna la stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>room_sokoban</code></li>
+            <li>Posiziona 2&ndash;3 istanze di <code>obj_crate</code> dentro la stanza</li>
+            <li>Assicurati che ogni cassa abbia spazio per essere spostata</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Suggerimento:</strong> non mettere una cassa direttamente in un angolo &mdash; resterebbe subito bloccata!
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Avvicinati a una cassa e spingila con i <strong>tasti freccia</strong></li>
+            <li>Le casse si spostano di una cella quando vengono spinte</li>
+            <li>Le casse si fermano quando urtano un muro</li>
+            <li>Non puoi spingere una cassa se dietro c’è un’altra cassa o un muro</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Fai clic su "Avanti" per aggiungere i bersagli e finire il gioco!
+    </div>
+</body>
+</html>

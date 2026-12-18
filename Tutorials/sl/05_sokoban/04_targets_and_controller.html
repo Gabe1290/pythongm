@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: cilji in krmilnik igre</h1>
+
+    <p>Dokončajmo igro: dodajmo ciljna polja, vizualni odziv in krmilnik z navodili!</p>
+
+    <h2>Ustvarite sprite-a cilja in škatle »na mestu«</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov sprite: <code>spr_target</code> (32&times;32 pikslov)</li>
+            <li>Narišite rdeč ali rumen X, romb ali krog, ki označuje cilj</li>
+            <li>Pritisnite <strong>Ctrl+S</strong> za shranjevanje</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov sprite: <code>spr_crate_ok</code> (32&times;32 pikslov)</li>
+            <li>Narišite zeleno različico svoje škatle &mdash; ta kaže pravilno postavljeno škatlo</li>
+            <li>Pritisnite <strong>Ctrl+S</strong> za shranjevanje</li>
+        </ol>
+    </div>
+
+    <h2>Ustvarite objekt cilja</h2>
+    <div class="step">
+        <ol>
+            <li>Z desnim klikom kliknite <strong>Objekti</strong> &rarr; <strong>Ustvari nov objekt</strong></li>
+            <li>Poimenujte ga <code>obj_target</code>, njegov sprite nastavite na <code>spr_target</code></li>
+            <li><strong>NE</strong> obkljukajte polja Trdno &mdash; igralec in škatle morajo biti sposobni iti čez cilje</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Zakaj ne trdno?</strong> Cilji so oznake na tleh. Igralec hodi čez njih, škatle pa
+        stojijo na njih. Če bi bili cilji trdni, do njih ne bi mogel nihče!
+    </div>
+
+    <h2>Programirajte škatlo: vizualni odziv</h2>
+    <div class="step">
+        <ol>
+            <li>Dvakrat kliknite <code>obj_crate</code>, da odprete urejevalnik objektov</li>
+            <li>Kliknite zavihek <strong>Blockly</strong></li>
+            <li>Dodajte dogodek <strong>Vsak korak</strong> s preverjanjem če/sicer:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Vsak korak</span><br>
+            <span class="block block-control block-indent">If Collision X Offset: 0 Y Offset: 0 Against: <span class="block-val">obj_target</span> Negate: &#9744;</span><br>
+            <span class="block block-instance block-indent2">Nastavi sprite na <span class="block-val">spr_crate_ok</span></span><br>
+            <span class="block block-control block-indent">Else</span><br>
+            <span class="block block-instance block-indent2">Nastavi sprite na <span class="block-val">spr_crate</span></span>
+        </div>
+        <p>Poiščite <strong>Vsak korak</strong> v kategoriji <em>Dogodki</em>.
+        Nato poiščite <strong>If Collision</strong> v kategoriji <em>Krmiljenje</em> (ime ostane angleško), pustite odmika X/Y na <code>0</code>,
+        nastavite <strong>Against</strong> na <code>obj_target</code> in pustite <strong>Negate</strong> neobkljukano.
+        Vanj vstavite blok <strong>Nastavi sprite na</strong> (iz <em>Videz</em>) za primer »potem« s spriteom <code>spr_crate_ok</code>.
+        Dodajte blok <strong>Else</strong> (iz <em>Krmiljenje</em>) z drugim blokom <strong>Nastavi sprite na</strong> za <code>spr_crate</code>.</p>
+    </div>
+
+    <div class="info">
+        <strong>Vizualni odziv:</strong> ko je škatla na cilju, postane zelena. Ko jo potisnete stran, se vrne na običajno barvo.
+        Tako igralec vidi, katere škatle so pravilno postavljene!
+    </div>
+
+    <h2>Ustvarite krmilnik igre</h2>
+    <div class="step">
+        <ol>
+            <li>Z desnim klikom kliknite <strong>Objekti</strong> &rarr; <strong>Ustvari nov objekt</strong></li>
+            <li>Poimenujte ga <code>obj_controller</code></li>
+            <li>Za ta objekt sprite ni potreben</li>
+        </ol>
+    </div>
+
+    <h2>Programirajte krmilnik: izris navodil</h2>
+    <div class="step">
+        <ol>
+            <li>Dvakrat kliknite <code>obj_controller</code>, da odprete urejevalnik objektov</li>
+            <li>Kliknite zavihek <strong>Blockly</strong></li>
+            <li>Dodajte dogodek <strong>Pri risanju</strong>, ki prikaže navodila:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-draw block-indent">Nariši besedilo <span class="block-val">"Potisni škatle na cilje!"</span> na <span class="block-val">10</span>, <span class="block-val">10</span></span>
+        </div>
+        <p>Poiščite <strong>Pri risanju</strong> v kategoriji <em>Dogodki</em>.
+        Nato poiščite <strong>Nariši besedilo</strong> v kategoriji <em>Videz</em>.
+        Kot besedilo vpišite <code>Potisni škatle na cilje!</code> in nastavite X na <strong>10</strong>, Y na <strong>10</strong>.</p>
+    </div>
+
+    <h2>Programirajte krmilnik: ponovni začetek stopnje</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: R</span><br>
+            <span class="block block-game block-indent">Znova zaženi sobo</span>
+        </div>
+        <p>Poiščite <strong>Pritisk tipke</strong> v kategoriji <em>Dogodki</em> in izberite <strong>R</strong>.
+        Nato poiščite <strong>Znova zaženi sobo</strong> v kategoriji <em>Krmiljenje</em>.
+        Tako lahko igralec uganko začne znova, če obtiči!</p>
+    </div>
+
+    <div class="step">
+        <p>Imeti bi morali <strong>2 bloka dogodkov</strong> (risanje + pritisk tipke R).</p>
+    </div>
+
+    <h2>Posodobite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Odprite <code>room_sokoban</code></li>
+            <li>Primerke <code>obj_target</code> postavite tja, kjer naj končajo škatle</li>
+            <li>Poskrbite, da je <strong>število ciljev enako številu škatel</strong></li>
+            <li>Objekt <code>obj_controller</code> postavite kamorkoli v sobo (nima spritea, zato ne bo viden)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Pomembno:</strong> število škatel MORA biti enako številu ciljev!
+        Če imate 2 škatli, postavite natanko 2 cilja.
+    </div>
+
+    <div class="highlight">
+        <strong>Najprej postavite cilje!</strong> Igra riše stvari v vrstnem redu, v katerem ste jih postavili v sobo, zato je
+        cilj, postavljen <em>po</em> škatli ali igralcu, narisan čez njiju &mdash; škatla na cilju bi bila videti
+        rdeča namesto zelena, igralec pa bi na cilju videti izginil. Zato: postavite cilje, nato
+        <strong>izbrišite igralca in škatle ter ju postavite znova</strong> čez.
+    </div>
+
+    <h2>Primer postavitve stopnje</h2>
+    <pre>
+W W W W W W W W W W
+W . . . . . . . . W
+W . P . . . C . . W
+W . . W W . . . . W
+W . . W T . . C . W
+W . . . . . W W . W
+W . T . . . . . . W
+W . . . . . . . . W
+W . . . . . . . . W
+W W W W W W W W W W
+
+W = Zid       T = Cilj
+P = Igralec   C = Škatla
+. = Prazno</pre>
+
+    <div class="info">
+        <strong>Nasvet:</strong> začnite s preprosto uganko! Preden postavite objekte, si v mislih začrtajte pot in preverite,
+        da jo igralec res lahko reši.
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite svojo igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Za hojo in potiskanje škatel uporabite <strong>smerne tipke</strong></li>
+            <li>Vsako škatlo potisnite na cilj &mdash; postane <strong>zelena</strong>!</li>
+            <li>Ko so vse škatle zelene, ste uganko rešili</li>
+            <li>Pritisnite <strong>R</strong> za ponovni začetek stopnje, če obtičite</li>
+            <li>Navodila se prikažejo na vrhu zaslona</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="text-align: center;"><strong>Čestitamo!</strong> Vaša igra Sokoban je končana!</p>
+    </div>
+
+    <h2>Zamisli za izziv</h2>
+    <div class="challenge">
+        <ul>
+            <li><strong>Težje stopnje:</strong> ustvarite nove sobe z več škatlami in ožjimi hodniki</li>
+            <li><strong>Števec potez:</strong> dodajte spremenljivko, ki šteje, koliko potez naredi igralec</li>
+            <li><strong>Več sob:</strong> ustvarite več sob z naraščajočo težavnostjo in uporabite <code>Pojdi v naslednjo sobo</code>, ko so vse škatle na mestu</li>
+            <li><strong>Razveljavitev:</strong> shranite prejšnji položaj in igralcu dovolite, da s tipko U razveljavi zadnjo potezo</li>
+        </ul>
+    </div>
+</body>
+</html>
