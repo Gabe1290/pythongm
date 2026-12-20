@@ -1676,7 +1676,7 @@ ACTION_TYPES = {
             ),
             ActionParameter(
                 name="object", display_name="Against",
-                param_type="string", default_value="any",
+                param_type="object", default_value="any",
                 description="'any', 'solid', or an object name",
                 required=False,
                 # The dialog's "object" branch prepends these to the

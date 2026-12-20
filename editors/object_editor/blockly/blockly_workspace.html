@@ -4147,6 +4147,15 @@
             return Object.keys(window.EXTENSION_CATEGORY_COLORS).length;
         }
 
+        // Translated names of action categories the page's own table
+        // (CATEGORY_MESSAGES, blockly_i18n.js) does not know -- an
+        // extension's 'Network' or '3D View' -- sent by the IDE in its
+        // language before the toolbox is built (getCategoryMessage).
+        function setCategoryNames(names) {
+            window.EXTRA_CATEGORY_MESSAGES = names || {};
+            return Object.keys(window.EXTRA_CATEGORY_MESSAGES).length;
+        }
+
         function setExtensionEvents(allNames, menu) {
             window.EXTENSION_EVENT_NAMES = allNames || [];
             window.EXTENSION_EVENT_MENU = menu || [];
@@ -4156,6 +4165,7 @@
         window.blocklyApi = {
             setExtensionEvents: setExtensionEvents,
             setCategoryColors: setCategoryColors,
+            setCategoryNames: setCategoryNames,
             getXml: getWorkspaceXml,
             loadXml: loadWorkspaceXml,
             getCode: generatePythonCode,

@@ -2482,7 +2482,7 @@
     {
      "name": "object",
      "display_name": "Against",
-     "param_type": "string",
+     "param_type": "object",
      "default_value": "any",
      "default_label": "any",
      "choices": [

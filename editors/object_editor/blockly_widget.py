@@ -435,6 +435,27 @@ class BlocklyWidget(QWidget):
         except Exception as e:
             logger.debug(f"push extension events failed: {e}")
 
+    def _push_category_names(self, action_defs, language):
+        """Send the page the translated name of every action category, so
+        an extension's own toolbox category ('Network', '3D View') is not
+        left in English; the page's own table still wins for the core
+        groups (blockly_i18n.js getCategoryMessage)."""
+        try:
+            from core.ui_names import category_label
+            names = {}
+            for definition in action_defs:
+                category = definition.get('category')
+                if category and category not in names:
+                    label = category_label(category, lang=language)
+                    if label and label != category:
+                        names[category] = label
+            payload = json.dumps(names)
+            self.web_view.page().runJavaScript(
+                "(function(){ if (window.blocklyApi && window.blocklyApi.setCategoryNames) {"
+                f" return window.blocklyApi.setCategoryNames({payload}); }} return 0; }})()")
+        except Exception as e:
+            logger.debug(f"push category names failed: {e}")
+
     def _register_custom_blocks(self):
         """Send ActionType definitions to JavaScript to auto-generate Blockly blocks.
 
@@ -454,6 +475,7 @@ class BlocklyWidget(QWidget):
             current_lang = get_language_manager().get_current_language() or 'en'
             action_defs = build_action_defs(current_lang)
 
+            self._push_category_names(action_defs, current_lang)
             defs_json = json.dumps(action_defs)
             escaped = defs_json.replace("\\", "\\\\").replace("'", "\\'").replace("\n", "\\n")
 

@@ -2359,10 +2359,14 @@ const CATEGORY_MESSAGES = {
  * @returns {string} Translated category name or original if not found
  */
 function getCategoryMessage(category, lang) {
-    if (lang === 'en' || !CATEGORY_MESSAGES[lang]) {
+    if (lang === 'en') {
         return category; // Use default English
     }
-    return CATEGORY_MESSAGES[lang][category] || category;
+    var own = CATEGORY_MESSAGES[lang] && CATEGORY_MESSAGES[lang][category];
+    // Then the names the IDE sent (blocklyApi.setCategoryNames): an
+    // extension's own category, translated in config/ui_names.
+    var sent = window.EXTRA_CATEGORY_MESSAGES && window.EXTRA_CATEGORY_MESSAGES[category];
+    return own || sent || category;
 }
 
 // Initialize language from URL query parameter, or use English by default
