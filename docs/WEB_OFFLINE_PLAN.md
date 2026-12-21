@@ -1,6 +1,8 @@
 # The web editor without a connection (offline + install)
 
-Written 2026-12-21. Status: **plan, awaiting the owner's choices on O1–O3.** No code yet.
+Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
+D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
+editor's own address and the installed app).
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 
