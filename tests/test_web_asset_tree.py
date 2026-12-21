@@ -72,7 +72,7 @@ def test_tree_mouse_keyboard_menu_and_filter(site, tmp_path):  # noqa: F811
         assert page.inner_text("#assets section[data-kind=sounds] h2 .count") == "(0)"
         assert _rows(page, "sprites").locator("img.thumb").count() == 3
         assert _rows(page, "objects").locator("img.thumb").count() == 3      # an object shows its sprite
-        for kind, has_add in (("sprites", True), ("sounds", True), ("backgrounds", False), ("objects", True), ("rooms", True)):
+        for kind, has_add in (("sprites", True), ("sounds", True), ("backgrounds", True), ("objects", True), ("rooms", True)):
             assert page.locator(f"#assets section[data-kind={kind}] h2 button").count() == int(has_add), kind
         assert page.locator("#assets [role=treeitem][tabindex='0']").count() == 1   # one tab stop
 
@@ -158,7 +158,7 @@ def test_tree_mouse_keyboard_menu_and_filter(site, tmp_path):  # noqa: F811
         assert any("obj_renamed" in m for m in dialogs)
 
         # a long press opens the menu on a touch screen, and the tap that ends it does not open the editor
-        assert page.evaluate("window.pygmWeb.editor") is None            # deleting closed the editor
+        page.wait_for_function("window.pygmWeb.editor?.name === 'obj_wall'")    # deleting another object leaves this one open
         row = _rows(page, "objects").filter(has_text="obj_goal")
         box = row.bounding_box()
         row.dispatch_event("pointerdown", {"pointerType": "touch", "isPrimary": True, "clientX": box["x"] + 5, "clientY": box["y"] + 5})
@@ -167,6 +167,6 @@ def test_tree_mouse_keyboard_menu_and_filter(site, tmp_path):  # noqa: F811
         row.dispatch_event("pointerup", {"pointerType": "touch"})
         row.dispatch_event("click")
         page.wait_for_timeout(800)
-        assert page.evaluate("window.pygmWeb.editTicket") == ticket and page.evaluate("window.pygmWeb.editor") is None
+        assert page.evaluate("window.pygmWeb.editTicket") == ticket and page.evaluate("window.pygmWeb.editor.name") == "obj_wall"
         assert errors == []
         browser.close()

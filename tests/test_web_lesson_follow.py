@@ -287,8 +287,8 @@ def test_lesson_2_catch_the_star(site, tmp_path, browser_page):
     _place(page, "obj_player", (304, 440))
     _place(page, "obj_spawner", (20, 20))
     _place(page, "obj_game_controller", (60, 20))
-    page.get_by_label("Background").fill("#101030")
-    page.get_by_label("Background").dispatch_event("change")
+    page.get_by_label("Background Color").fill("#101030")
+    page.get_by_label("Background Color").dispatch_event("change")
     page.click("#closeEditor")
     _play_cleanly(page)
 

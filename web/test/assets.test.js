@@ -193,3 +193,42 @@ test('a rename survives a save and reopen through the zip', async () => {
   assert.equal(a2.get('objects', 'obj_player').events.collision_with_obj_brick.target_object, 'obj_brick');
   assert.equal(a2.get('rooms', 'room0').instances[2].object_name, 'obj_brick');
 });
+
+test('a background is renamed where actions and tiles name it too; a sprite only where no background has the name', () => {
+  const act = (action, parameters) => ({ action, parameters });
+  const make = () => {
+    const data = { name: 'T', assets: {
+      sprites: { spr_sky: { name: 'spr_sky' }, both: { name: 'both' } },
+      backgrounds: { sky: { name: 'sky', file_path: 'backgrounds/sky.png' }, both: { name: 'both' } },
+      objects: { o: { name: 'o', events: { create: { actions: [act('set_background', { background: 'sky' }), act('draw_background', { background: 'spr_sky' }),
+        act('show_highscore', { background: 'sky' }), act('set_background', { background: 'both' })] } } } },
+      rooms: { r: { name: 'r', instances: [], tiles: [{ background_name: 'sky', x: 0 }, { background_name: 'both', x: 1 }] } } } };
+    return Project.fromFiles(new Map([['project.json', new TextEncoder().encode(JSON.stringify(data))], ['backgrounds/sky.png', new Uint8Array([1])]])).assets();
+  };
+  const named = (assets) => assets.get('objects', 'o').events.create.actions.map((a) => a.parameters.background);
+  let assets = make();
+  assert.equal(assets.usages('backgrounds', 'sky').length, 2);
+  assert.deepEqual(assets.rename('backgrounds', 'sky', 'ciel'), { objects: ['o'], rooms: ['r'] });
+  assert.deepEqual(named(assets), ['ciel', 'spr_sky', 'sky', 'both']);                     // show_highscore's is a colour
+  assert.deepEqual(assets.get('rooms', 'r').tiles.map((x) => x.background_name), ['ciel', 'both']);
+  assert.equal(assets.get('backgrounds', 'ciel').file_path, 'backgrounds/ciel.png');
+  assets = make();
+  assets.rename('sprites', 'spr_sky', 'spr_ciel');
+  assets.rename('sprites', 'both', 'spr_both');                                            // the game shows the background
+  assert.deepEqual(named(assets), ['sky', 'spr_ciel', 'sky', 'both']);
+});
+
+test('a sprite and a background never get the same name', () => {
+  const data = { name: 'T', assets: { sprites: { hero: { name: 'hero' }, twin: { name: 'twin' } }, backgrounds: { sky: { name: 'sky' }, twin: { name: 'twin' } }, objects: { sun: { name: 'sun' } } } };
+  const assets = Project.fromFiles(new Map([['project.json', new TextEncoder().encode(JSON.stringify(data))]])).assets();
+  assert.equal(assets.validateNewName('sprites', 'Sky').code, 'exists');
+  assert.equal(assets.validateNewName('backgrounds', 'hero').code, 'exists');
+  assert.equal(assets.validateNewName('backgrounds', 'sun').valid, true);                  // an object may
+  assert.equal(assets.uniqueName('backgrounds', 'hero'), 'hero_1');
+  assert.throws(() => assets.rename('backgrounds', 'sky', 'hero'));
+  assert.deepEqual(assets.names('backgrounds'), ['sky', 'twin']);
+  assets.rename('backgrounds', 'sky', 'Sky');                                              // only its own old name
+  assets.rename('sprites', 'twin', 'twin');                                                // a project that already has a pair opens and can be repaired
+  assets.rename('sprites', 'twin', 'spr_twin');
+  assert.deepEqual(assets.names('sprites'), ['hero', 'spr_twin']);
+});

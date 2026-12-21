@@ -18,6 +18,9 @@ export const LIMITS = { imageBytes: 4 * 1024 * 1024, imageSide: 4096, soundBytes
 
 const extOf = (file) => (file.includes('.') ? file.slice(file.lastIndexOf('.') + 1).toLowerCase() : '');
 
+/** The desktop's size for a new background: that of a new room (core/room_defaults.py). */
+export const NEW_BACKGROUND = { width: 640, height: 480 };
+
 /** 'sprites', 'sounds', or null for a file that is neither. */
 export function kindOfFile(fileName) {
   const ext = extOf(fileName);
@@ -28,7 +31,7 @@ export function kindOfFile(fileName) {
 
 /** A usable asset name from a file name ("My hero?.png" -> "My hero_", "12.png" -> "sprite_12"). */
 export function nameFromFile(fileName, kind) {
-  const prefix = kind === 'sounds' ? 'sound' : 'sprite';
+  const prefix = kind.slice(0, -1);
   let name = fileName.replace(/\.[^.]*$/, '').replace(/[<>:"/\\|?*\x00-\x1f]/g, '_');
   name = [...name].slice(0, 90).join('').replace(/^[\s.]+|[\s.]+$/g, '');
   if (!name) return prefix;
@@ -38,7 +41,7 @@ export function nameFromFile(fileName, kind) {
 
 function freeName(assets, kind, base, ext) {
   const files = new Set([...assets.project.files.keys()].map((p) => p.toLowerCase()));
-  const taken = [...assets.names(kind)];
+  const taken = assets.takenNames(kind);
   for (;;) {
     const name = uniqueAssetName(base, taken);
     const paths = [`${kind}/${name}.${ext}`, `${kind}/${name}.json`, `thumbnails/${name}_thumb.png`];
@@ -54,19 +57,20 @@ export async function sha256(bytes) {
 }
 
 /**
- * Adds the file as a new sprite or sound. Returns { kind, name }.
+ * Adds the file as a new sprite or sound; a picture becomes a background when picturesAs says so. Returns { kind, name }.
  * probe(bytes, mime) -> {width, height} reads a picture; thumbnail(bytes, mime, w, h) -> PNG bytes is optional.
  */
-export async function importFile(assets, fileName, bytes, { probe, thumbnail } = {}) {
-  const kind = kindOfFile(fileName);
+export async function importFile(assets, fileName, bytes, { probe, thumbnail, picturesAs = 'sprites' } = {}) {
+  const isPicture = kindOfFile(fileName) === 'sprites';
+  const kind = isPicture ? picturesAs : kindOfFile(fileName);
   if (!kind) throw new AssetError('type', t('import_type', { file: fileName }));
   const ext = extOf(fileName);
-  const max = kind === 'sprites' ? LIMITS.imageBytes : LIMITS.soundBytes;
+  const max = isPicture ? LIMITS.imageBytes : LIMITS.soundBytes;
   if (!bytes.length) throw new AssetError('empty', t('import_unreadable', { file: fileName }));
   if (bytes.length > max) throw new AssetError('too-big', t('import_big', { file: fileName, mb: max / 1048576 }));
 
   let size = null;
-  if (kind === 'sprites') {
+  if (isPicture) {
     try { size = await probe(bytes, IMAGE_TYPES[ext]); } catch { size = null; }
     if (!size?.width || !size?.height) throw new AssetError('unreadable', t('import_unreadable', { file: fileName }));
     if (size.width > LIMITS.imageSide || size.height > LIMITS.imageSide) {
@@ -81,7 +85,9 @@ export async function importFile(assets, fileName, bytes, { probe, thumbnail } =
   const stamp = assets.now();
   const data = { name, asset_type: kind.slice(0, -1), file_path: path, imported: true, created: stamp, modified: stamp };
   if (hash) data.file_hash = hash;
-  if (size) {
+  if (kind === 'backgrounds') {
+    Object.assign(data, { width: size.width, height: size.height, tile_horizontal: false, tile_vertical: false });
+  } else if (size) {
     Object.assign(data, { width: size.width, height: size.height, frame_width: size.width, frame_height: size.height,
       origin_x: Math.floor(size.width / 2), origin_y: Math.floor(size.height / 2), frames: 1, speed: 10.0, animation_type: 'single' });
   } else {
@@ -89,35 +95,43 @@ export async function importFile(assets, fileName, bytes, { probe, thumbnail } =
   }
   assets.add(kind, name, data);
   assets.project.setFile(path, bytes);
-  if (kind === 'sprites') await refreshThumbnail(assets, name, thumbnail);
+  if (isPicture) await refreshThumbnail(assets, name, thumbnail, kind);
   return { kind, name };
 }
 
 /** An empty sprite to draw on: the desktop's Create Sprite (_new_blank_sprite_data). Returns the name used. */
-export async function drawNewSprite(assets, rawName, side = 32) {
-  const png = await encodePng(blankPicture(side, side));
-  const v = assets.validateNewName('sprites', rawName);
+export function drawNewSprite(assets, rawName, side = 32) {
+  return drawNew(assets, 'sprites', rawName, side, side, { ...sheetFields(1, side, side), origin_x: side / 2, origin_y: side / 2, precise: false, speed: 10.0 });
+}
+
+/** An empty background to draw on. Returns the name used. */
+export function drawNewBackground(assets, rawName, { width, height } = NEW_BACKGROUND) {
+  return drawNew(assets, 'backgrounds', rawName, width, height, { width, height, tile_horizontal: false, tile_vertical: false });
+}
+
+async function drawNew(assets, kind, rawName, width, height, fields) {
+  const png = await encodePng(blankPicture(width, height));
+  const v = assets.validateNewName(kind, rawName);
   if (!v.valid) throw new AssetError(v.code, v.message);
-  const path = `sprites/${v.name}.png`;
+  const path = `${kind}/${v.name}.png`;
   if ([...assets.project.files.keys()].some((p) => p.toLowerCase() === path.toLowerCase())) throw new AssetError('file-exists', t('fileExists', { file: path }));
   const stamp = assets.now();
-  assets.add('sprites', v.name, { name: v.name, asset_type: 'sprite', file_path: path, ...sheetFields(1, side, side),
-    origin_x: side / 2, origin_y: side / 2, precise: false, speed: 10.0, imported: true, created: stamp, modified: stamp });
+  assets.add(kind, v.name, { name: v.name, asset_type: kind.slice(0, -1), file_path: path, ...fields, imported: true, created: stamp, modified: stamp });
   assets.project.setFile(path, png);
   return v.name;
 }
 
-/** (Re)draws the small picture the desktop's asset tree shows: the first frame only. */
-export async function refreshThumbnail(assets, name, thumbnail) {
-  const body = assets.get('sprites', name);
+/** (Re)draws the small picture the desktop's asset tree shows: the first frame only, or the whole background. */
+export async function refreshThumbnail(assets, name, thumbnail, kind = 'sprites') {
+  const body = assets.get(kind, name);
   const bytes = body && assets.project.files.get(body.file_path);
   if (!bytes || !thumbnail) return;
   let png;
   try { png = await thumbnail(bytes, IMAGE_TYPES[extOf(body.file_path)], body.frame_width, body.frame_height); } catch { return; }
-  if (!png || assets.get('sprites', name) !== body) return;       // renamed or deleted meanwhile
+  if (!png || assets.get(kind, name) !== body) return;       // renamed or deleted meanwhile
   const path = body.thumbnail || `thumbnails/${body.name}_thumb.png`;
   assets.project.setFile(path, png);
-  if (body.thumbnail !== path) { body.thumbnail = path; assets.touch('sprites', name); }
+  if (body.thumbnail !== path) { body.thumbnail = path; assets.touch(kind, name); }
 }
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(Number(v)) || 0));

@@ -62,6 +62,7 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   const gridSize = () => Math.max(1, Math.trunc(Number(grid.value)) || 32);
 
   async function loadLooks() {
+    await project.settled();                         // a sprite or background drawn a moment ago
     for (const object of assets.names('objects')) {
       const spriteName = assets.get('objects', object)?.sprite;
       const sprite = spriteName ? assets.get('sprites', spriteName) : null;

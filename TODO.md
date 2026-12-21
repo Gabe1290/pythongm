@@ -24,6 +24,12 @@ see `docs/PROJECT_STATUS.md`.)
 
 ## IDE features
 
+### Desktop: renaming a background leaves room tiles and actions pointing at the old name (found 2026-12-21)
+`AssetManager._update_asset_references` (`core/asset_manager.py`) follows a renamed background into
+`background_image` and the eight layers, but not into a room's `tiles` (`background_name`) nor the `background`
+parameter of *Set Background* / *Draw Background*: renaming a tilesheet makes its tiles vanish. The web editor
+does follow them (`web/src/references.js`).
+
 ### Object editor: no field for an object's depth
 
 Found 2026-12-06 while writing the maze_3 course (lesson 6). Objects carry

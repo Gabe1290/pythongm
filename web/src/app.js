@@ -11,7 +11,8 @@ import { openObjectEditor } from './object_editor.js';
 import { openListEditor } from './list_editor.js';
 import { openRoomEditor } from './room_editor.js';
 import { openSpriteEditor } from './sprite_editor.js';
-import { ACCEPT, drawNewSprite, importFile, kindOfFile } from './asset_import.js';
+import { openBackgroundEditor } from './background_editor.js';
+import { ACCEPT, IMAGE_TYPES, drawNewBackground, drawNewSprite, importFile, kindOfFile } from './asset_import.js';
 import { browserProbe, browserThumbnail } from './image_probe.js';
 import { newProject } from './new_project.js';
 import { openTutorialPanel } from './tutorial_panel.js';
@@ -26,7 +27,7 @@ import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } 
 import { blocklyActions, listActions, localEvents } from './localize.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { theme: null, drawers: null, tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null };
+const state = { theme: null, drawers: null, tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null, picturesAs: 'sprites' };
 const LANGUAGE_KEY = 'pygm-web-language';
 const CREATABLE = ['objects', 'rooms'];
 
@@ -76,19 +77,20 @@ function renderAssets() {
   $('assetFilter').disabled = !p;
   if (!p) { box.replaceChildren(); return; }
   const assets = assetsOf(p);
-  const OPENERS = { objects: editObject, rooms: editRoom, sprites: editSprite };
+  const OPENERS = { objects: editObject, rooms: editRoom, sprites: editSprite, backgrounds: editBackground };
   renderTree(box, {
     kinds: TREE_ORDER,
     names: (kind) => assets.names(kind),
     title: (kind) => t('kind_' + kind),
     picture: (kind, name) => pictureOf(p, assets, kind, name),
     canOpen: (kind) => Boolean(OPENERS[kind]),
-    canAdd: (kind) => CREATABLE.includes(kind) || kind === 'sprites' || kind === 'sounds',
+    canAdd: (kind) => CREATABLE.includes(kind) || ['sprites', 'backgrounds', 'sounds'].includes(kind),
     state: state.tree,
     onOpen: (kind, name) => { state.drawers?.close(); OPENERS[kind](name); },        // a small screen's tree drawer makes way
-    addChoices: (kind) => (kind === 'sprites' ? [[t('drawSprite'), createSprite], [t('importPicture'), () => $('importInput').click()]] : null),
+    addChoices: (kind) => ({ sprites: [[t('drawSprite'), () => createPicture('sprites')], [t('importPicture'), () => pickFiles()]],
+      backgrounds: [[t('drawBackground'), () => createPicture('backgrounds')], [t('importPicture'), () => pickFiles('backgrounds')]] }[kind] || null),
     onAdd: (kind) => {
-      if (!CREATABLE.includes(kind)) { $('importInput').click(); return; }        // sounds come from files
+      if (!CREATABLE.includes(kind)) { pickFiles(); return; }        // sounds come from files
       assetAction(() => {
         const name = window.prompt(t(`newName_${kind}`), assets.uniqueName(kind, kind === 'rooms' ? 'room' : 'obj_'));
         if (name !== null) assets.create(kind, name);
@@ -105,15 +107,13 @@ function renameAsset(kind, name) {
   const p = state.project;
   if (!p) return;
   const assets = assetsOf(p);
-  assetAction(() => {
-    const to = window.prompt(t('renameTo', { name }), name);
-    if (to === null || to.trim() === name) return;
-    const wasActive = state.activeTab === `${kind}/${name}`;
-    closeEditor();
+  const to = window.prompt(t('renameTo', { name }), name);
+  if (to === null || to.trim() === name) return;
+  withoutEditor(() => {
     assets.rename(kind, name, to);
     const sel = state.tree.selected;
     if (sel?.kind === kind && sel.name === name) state.tree.selected = { kind, name: to.trim() };
-    renameTab(kind, name, to.trim(), wasActive);
+    renameTab(kind, name, to.trim());
   });
 }
 
@@ -121,15 +121,30 @@ function deleteAsset(kind, name) {
   const p = state.project;
   if (!p) return;
   const assets = assetsOf(p);
-  assetAction(() => {
-    const uses = assets.usages(kind, name);
-    if (!window.confirm(uses.length ? t('deleteUsed', { name, n: uses.length }) : t('deleteAsk', { name }))) return;
-    const key = `${kind}/${name}`;
-    const wasActive = state.activeTab === key;
-    closeEditor();
+  const uses = assets.usages(kind, name);
+  if (!window.confirm(uses.length ? t('deleteUsed', { name, n: uses.length }) : t('deleteAsk', { name }))) return;
+  withoutEditor(() => {
     assets.remove(kind, name);
-    dropTab(key, wasActive);
+    dropTab(`${kind}/${name}`);
   });
+}
+
+/** Renames or deletes while no editor holds the assets, then opens the active tab again (another asset's, usually). */
+async function withoutEditor(change) {
+  const p = state.project;
+  let problem = '';
+  closeEditor();
+  try { change(); } catch (e) {
+    if (!(e instanceof AssetError)) throw e;
+    problem = e.message;
+  }
+  const sel = state.tree.selected;
+  say(problem, problem ? 'error' : 'info');
+  const opening = openActiveTab();
+  if (sel && assetsOf(p).has(sel.kind, sel.name)) state.tree.selected = sel;       // opening a tab selects its asset
+  render();
+  await opening;
+  if (problem && state.project === p) say(problem, 'error');                       // opening clears the message
 }
 
 /** The right-hand pane: what the tree has selected, as the desktop's properties panel shows it. While a room is
@@ -213,7 +228,8 @@ function button(text, onClick) {
 // ---- editor tabs (U5): one per opened asset, the Welcome tab first; only the active one has a live editor,
 // switching rebuilds it from the project, which the editors keep up to date as they change.
 
-const OPEN_TAB = { objects: (tab) => editObject(tab.name, tab.mode || 'blocks'), rooms: (tab) => editRoom(tab.name), sprites: (tab) => editSprite(tab.name) };
+const OPEN_TAB = { objects: (tab) => editObject(tab.name, tab.mode || 'blocks'), rooms: (tab) => editRoom(tab.name), sprites: (tab) => editSprite(tab.name),
+  backgrounds: (tab) => editBackground(tab.name) };
 
 function addTab(kind, name, mode) {
   const key = `${kind}/${name}`;
@@ -233,28 +249,35 @@ function activateTab(key) {
 function closeTab(key) {
   const wasActive = state.activeTab === key;
   if (wasActive) closeEditor();
-  dropTab(key, wasActive);
+  dropTab(key);
+  if (wasActive) openActiveTab();
 }
 
-/** Removes a tab whose editor is already closed; if it was the active one, its neighbour (or Welcome) opens. */
-function dropTab(key, wasActive) {
+function openActiveTab() {
+  const tab = state.tabs.find((x) => x.key === state.activeTab);
+  if (tab) return OPEN_TAB[tab.kind](tab);
+  renderTabs();
+  return null;
+}
+
+/** Removes a tab whose editor is already closed; if it was the active one, its neighbour (or Welcome) becomes active. */
+function dropTab(key) {
   const i = state.tabs.findIndex((x) => x.key === key);
   if (i >= 0) state.tabs.splice(i, 1);
   state.unsaved.delete(key);
-  if (!wasActive) { renderTabs(); return; }
-  const next = state.tabs[i] || state.tabs[i - 1];
-  if (next) OPEN_TAB[next.kind](next);
-  else { state.activeTab = null; renderTabs(); }
+  if (state.activeTab === key) state.activeTab = (state.tabs[i] || state.tabs[i - 1])?.key ?? null;
+  renderTabs();
 }
 
-/** A renamed asset keeps its tab (and reopens under the new name if it was the open one). */
-function renameTab(kind, from, to, wasActive) {
+/** A renamed asset keeps its tab. */
+function renameTab(kind, from, to) {
   const tab = state.tabs.find((x) => x.key === `${kind}/${from}`);
   if (!tab) return;
   state.unsaved.delete(tab.key);
+  if (state.activeTab === tab.key) state.activeTab = `${kind}/${to}`;
   Object.assign(tab, { name: to, key: `${kind}/${to}` });
   state.unsaved.add(tab.key);                                   // a rename is a change too
-  if (wasActive) OPEN_TAB[kind](tab); else renderTabs();
+  renderTabs();
 }
 
 /** An editor changed its asset: the tab shows a dot until the project is saved. */
@@ -410,23 +433,51 @@ async function editSprite(name) {
   }
 }
 
-async function createSprite() {
+async function editBackground(name) {
+  const p = state.project;
+  closeEditor();
+  $('editorArea').hidden = false;
+  $('editorTitle').textContent = t('editingBackground', { name });
+  select('backgrounds', name);
+  addTab('backgrounds', name);
+  $('tabBlocks').hidden = $('tabList').hidden = true;
+  const ticket = ++state.editTicket;
+  try {
+    const editor = await openBackgroundEditor(p, assetsOf(p), name, $('blocks'), { onChange: () => changed('backgrounds', name), thumbnail: browserThumbnail });
+    if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }
+    state.editor = Object.assign(editor, { mode: 'background' });
+    say('');
+  } catch (e) {
+    closeEditor();
+    say(t('editorFailed', { detail: e.message }), 'error');
+  }
+}
+
+/** An empty sprite or background, opened to be drawn on. */
+async function createPicture(kind) {
   const p = state.project;
   const assets = assetsOf(p);
-  const asked = window.prompt(t('newName_sprites'), assets.uniqueName('sprites', 'spr_'));
+  const asked = window.prompt(t(`newName_${kind}`), assets.uniqueName(kind, kind === 'sprites' ? 'spr_' : 'bg_'));
   if (asked === null) return;
   try {
-    const name = await drawNewSprite(assets, asked);
+    const name = await (kind === 'sprites' ? drawNewSprite : drawNewBackground)(assets, asked);
     if (state.project !== p) return;
     state.editor?.refreshAssets();
-    await editSprite(name);
+    await OPEN_TAB[kind]({ name });
   } catch (e) {
     if (!(e instanceof AssetError)) throw e;
     say(e.message, 'error');
   }
 }
 
-async function importFiles(files) {
+/** Opens the file picker; the pictures chosen become sprites, or backgrounds from the + of Backgrounds. */
+function pickFiles(picturesAs = 'sprites') {
+  state.picturesAs = picturesAs;
+  $('importInput').accept = picturesAs === 'backgrounds' ? Object.keys(IMAGE_TYPES).map((e) => `.${e}`).join(',') : ACCEPT;
+  $('importInput').click();
+}
+
+async function importFiles(files, picturesAs = 'sprites') {
   const p = state.project;
   if (!p) { say(t('importNeedsProject'), 'error'); return; }
   const assets = assetsOf(p);
@@ -435,7 +486,7 @@ async function importFiles(files) {
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       if (state.project !== p) return;                      // another project was opened meanwhile
-      done.push((await importFile(assets, file.name, bytes, { probe: browserProbe, thumbnail: browserThumbnail })).name);
+      done.push((await importFile(assets, file.name, bytes, { probe: browserProbe, thumbnail: browserThumbnail, picturesAs })).name);
     } catch (e) {
       if (!(e instanceof AssetError)) throw e;
       failed.push(e.message);
@@ -761,6 +812,7 @@ async function changeLanguage(code) {
   if (open?.mode === 'blocks' || open?.mode === 'list') await editObject(open.name, open.mode);
   else if (open?.mode === 'room') await editRoom(open.name);
   else if (open?.mode === 'sprite') await editSprite(open.name);
+  else if (open?.mode === 'background') await editBackground(open.name);
   if (state.tutorial) { closeTutorial(); await toggleTutorial(); }
   render();
 }
@@ -775,7 +827,6 @@ async function init() {
   }
   menu.value = getLanguage();
   menu.addEventListener('change', () => changeLanguage(menu.value));
-  $('importInput').accept = ACCEPT;
   state.panes = setupPanes($('shell'), { label: t('resizePane') });
   const themeMenu = $('theme');
   for (const name of THEMES) { const o = document.createElement('option'); o.value = name; themeMenu.append(o); }
@@ -802,8 +853,8 @@ async function init() {
 
   $('file').addEventListener('change', (ev) => { if (ev.target.files[0]) openFile(ev.target.files[0]); ev.target.value = ''; });
   $('open').addEventListener('click', () => $('file').click());
-  $('import').addEventListener('click', () => $('importInput').click());
-  $('importInput').addEventListener('change', (ev) => { const files = [...ev.target.files]; ev.target.value = ''; if (files.length) importFiles(files); });
+  $('import').addEventListener('click', () => pickFiles());
+  $('importInput').addEventListener('change', (ev) => { const files = [...ev.target.files]; ev.target.value = ''; if (files.length) importFiles(files, state.picturesAs); });
   $('newProject').addEventListener('click', createProject);
   $('lessons').addEventListener('click', toggleTutorial);
   $('save').addEventListener('click', saveZip);

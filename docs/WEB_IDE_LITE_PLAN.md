@@ -260,8 +260,8 @@ play, sound). Until then the table above is a stand-in, not a verdict.
   - Web-only rules: digit-only names are refused (JS reorders integer-like keys) and names that differ only
     by case count as duplicates (zips are extracted on case-insensitive disks).
   - Rename finds references the desktop misses: `sub_actions` nesting and typed parameters from `actions.json`.
-  - Limits: delete has no trash and no undo; backgrounds referenced by a `set_background` parameter or by
-    tiles are not renamed; sprites/sounds/backgrounds can be renamed and deleted but not created (import is W-later).
+  - Limits: delete has no trash and no undo. (Backgrounds named by actions and tiles are renamed since P6 of
+    `WEB_PAINT_EDITORS_PLAN.md`.)
 - [x] **W4** Play: iframe + export-equivalent bundle; Stop; console errors surfaced to the page.
   Done: `web/src/play.js` + Play/Stop buttons and a message list on the page. Play builds the page from the
   project **in memory** (unsaved edits included) with `bundle.js`, and runs it with the export's own engine in

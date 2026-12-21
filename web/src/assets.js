@@ -13,6 +13,8 @@ import { findReferences, paramTypesFrom, renameReferences } from './references.j
 
 export const KINDS = ['objects', 'sprites', 'rooms', 'sounds', 'backgrounds'];
 const SIDE_KINDS = ['objects', 'rooms', 'sprites'];
+// The HTML5 game keeps both in one table, so a sprite and a background may not share a name.
+const PICTURES = ['sprites', 'backgrounds'];
 const SINGULAR = { objects: 'object', rooms: 'room', sprites: 'sprite', sounds: 'sound', backgrounds: 'background' };
 
 const te = new TextEncoder();
@@ -103,14 +105,19 @@ export class Assets {
     this.project.touch();
   }
 
-  uniqueName(kind, base) { return uniqueAssetName(base, this.names(kind)); }
+  /** The names a new asset of this kind may not use; `except`: the asset being renamed. */
+  takenNames(kind, except = null) {
+    return (PICTURES.includes(kind) ? PICTURES : [kind]).flatMap((k) => this.names(k).filter((n) => k !== kind || n !== except));
+  }
+
+  uniqueName(kind, base) { return uniqueAssetName(base, this.takenNames(kind)); }
 
   validateNewName(kind, name, except = null) {
-    return validateNewAssetName(name, this.names(kind).filter((n) => n !== except));
+    return validateNewAssetName(name, this.takenNames(kind, except));
   }
 
   _context() {
-    return { objects: this._loaded('objects'), rooms: this._loaded('rooms'), paramTypes: this.paramTypes };
+    return { objects: this._loaded('objects'), rooms: this._loaded('rooms'), paramTypes: this.paramTypes, isBackground: (name) => this.has('backgrounds', name) };
   }
 
   /** Where an asset is used: [{holderKind, holder, where}]. */
@@ -118,7 +125,7 @@ export class Assets {
     return findReferences(this._context(), kind, name).map(({ holderKind, holder, where }) => ({ holderKind, holder, where }));
   }
 
-  /** New object or room (the kinds that are authored here; sprites and sounds arrive by import). Returns the name used. */
+  /** New object or room (pictures and sounds: asset_import.js). Returns the name used. */
   create(kind, rawName) {
     if (!TEMPLATES[kind]) throw new AssetError('kind', `cannot create a ${kind} asset here`);
     const v = this.validateNewName(kind, rawName);
@@ -130,7 +137,7 @@ export class Assets {
     return v.name;
   }
 
-  /** Put an already-built asset (an imported sprite or sound) into the project. The name must be free. */
+  /** Put an already-built asset (a sprite, background or sound) into the project. The name must be free. */
   add(kind, name, data) {
     this._bucket(kind)[name] = SIDE_KINDS.includes(kind) ? {} : data;
     if (SIDE_KINDS.includes(kind)) {
@@ -143,10 +150,10 @@ export class Assets {
   /** Rename an asset and every reference to it. Returns { objects: [...], rooms: [...] } of the other assets changed. */
   rename(kind, oldName, rawNew) {
     if (!this.has(kind, oldName)) throw new AssetError('missing', `no ${SINGULAR[kind]} called ${oldName}`);
+    if (typeof rawNew === 'string' && rawNew.trim() === oldName) return { objects: [], rooms: [] };
     const v = this.validateNewName(kind, rawNew, oldName);
     if (!v.valid) throw new AssetError(v.code, v.message);
     const newName = v.name;
-    if (newName === oldName) return { objects: [], rooms: [] };
 
     const body = this.get(kind, oldName);
     this._renameFiles(kind, oldName, newName, body);

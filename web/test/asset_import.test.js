@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Project } from '../src/project.js';
 import { AssetError } from '../src/assets.js';
-import { importFile, kindOfFile, nameFromFile, setAnimation, setOrigin, LIMITS } from '../src/asset_import.js';
+import { drawNewBackground, importFile, kindOfFile, nameFromFile, setAnimation, setOrigin, LIMITS } from '../src/asset_import.js';
 
 const enc = (v) => new TextEncoder().encode(typeof v === 'string' ? v : JSON.stringify(v));
 const dec = (b) => JSON.parse(new TextDecoder().decode(b));
@@ -105,4 +105,25 @@ test('a project without sprite side files keeps the whole sprite in project.json
   assets.remove('sprites', name);
   files = p.toFiles();
   for (const f of files.keys()) assert.ok(!f.includes('dot'), f);
+});
+
+test('a picture imported as a background, a sound beside it, and a new blank background', async () => {
+  const p = make();
+  const assets = p.assets({ now: () => 'NOW' });
+  const r = await importFile(assets, '12.png', png, { probe: probe(300, 200), thumbnail: async () => enc('thumb'), picturesAs: 'backgrounds' });
+  assert.deepEqual(r, { kind: 'backgrounds', name: 'background_12' });
+  assert.equal((await importFile(assets, 'Hero.png', png, { probe: probe(9, 9), picturesAs: 'backgrounds' })).name, 'Hero_1');     // a sprite has it
+  assert.equal((await importFile(assets, 'boom.wav', png, { picturesAs: 'backgrounds' })).kind, 'sounds');
+  const name = await drawNewBackground(assets, ' bg_sky ');
+  assert.equal(name, 'bg_sky');
+  await assert.rejects(drawNewBackground(assets, 'hero'), (e) => e.code === 'exists');
+  const files = p.toFiles();
+  const { background_12: { file_hash: hash, ...got }, bg_sky: blank } = dec(files.get('project.json')).assets.backgrounds;
+  assert.match(hash, /^[0-9a-f]{64}$/);
+  assert.deepEqual(got, { name: 'background_12', asset_type: 'background', file_path: 'backgrounds/background_12.png', imported: true, created: 'NOW',
+    modified: 'NOW', width: 300, height: 200, tile_horizontal: false, tile_vertical: false, thumbnail: 'thumbnails/background_12_thumb.png' });
+  assert.deepEqual(blank, { name: 'bg_sky', asset_type: 'background', file_path: 'backgrounds/bg_sky.png', width: 640, height: 480,
+    tile_horizontal: false, tile_vertical: false, imported: true, created: 'NOW', modified: 'NOW' });
+  assert.ok(files.get('backgrounds/bg_sky.png').length > 50);
+  assert.equal([...files.keys()].some((f) => f.startsWith('backgrounds/') && f.endsWith('.json')), false);
 });

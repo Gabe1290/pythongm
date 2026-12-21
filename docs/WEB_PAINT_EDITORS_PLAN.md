@@ -1,6 +1,6 @@
 # Drawing sprites and backgrounds in the web editor — plan
 
-Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P6** (sprites, P0–P5, can be published on their own once the owner says so)**.** The owner agreed
+Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P7** (P0–P6 can be published once the owner says so)**.** The owner agreed
 to the plan and answered its three questions on 2026-12-21 (last section). Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
 background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
 (`docs/BACKGROUND_EDITOR_PLAN.md`).
@@ -158,9 +158,17 @@ backgrounds (P6–P8).
   delete compared with the desktop's `FrameTimeline`; six deliberate mistakes, all caught).
 
 **Backgrounds**
-- [ ] **P6 Backgrounds in the project.** Create (blank), import as a background (**+** on Backgrounds), open in a
+- [x] **P6 Backgrounds in the project.** Create (blank), import as a background (**+** on Backgrounds), open in a
   tab, rename, delete. References in `set_background` and tiles are renamed too (a limit noted in WEB_IDE_LITE).
   D10's check.
+  **Done 2026-12-21.** `background_editor.js`: the drawing surface on one picture, with *Resize / Scale*; P7 adds the
+  settings to the same tab. The desktop's *Create Background* makes no file, so such a background opens blank; larger than
+  2048 it is only shown. Names: `Assets.takenNames` (create, import, rename); a project that already has a pair opens
+  and can be repaired by renaming. Renaming follows `set_background`, `draw_background` and room tiles (the **desktop**
+  does not: `TODO.md`, IDE features). **Also fixed:** renaming or deleting one asset while another was open left an empty
+  middle under the active tab, which now opens again; the room editor did not wait for a picture being written.
+  Guards: `tests/test_web_backgrounds.py` and two Node tests (six deliberate mistakes; one got through at first, and its
+  test was made stricter).
 - [ ] **P7 Background editor.** `web/src/background_editor.js`: the paint canvas on one image, *Tiling* and
   *Tilesheet grid* settings with the grid drawn over the picture, and a "repeated 3 x 3" preview for checking seams.
 - [ ] **P8 Background in a room.** D11's drop-down and flags beside the room's background colour, with undo; old

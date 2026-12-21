@@ -6,7 +6,8 @@
 // names the desktop hard-codes, branches nested under sub_actions/actions are walked, and events are searched at
 // any depth. A reference the desktop misses is a bug there, not a behaviour to copy.
 //
-// ctx = { objects: Map(name -> body), rooms: Map(name -> body), paramTypes: Map(action -> Map(param -> type)) }
+// ctx = { objects: Map(name -> body), rooms: Map(name -> body), paramTypes: Map(action -> Map(param -> type)),
+//         isBackground(name) -> whether the project has a background of that name }
 
 const NESTED = ['then_actions', 'else_actions', 'sub_actions', 'actions'];
 // the parameter names the desktop treats as references to each kind
@@ -16,6 +17,10 @@ const KEYS_BY_KIND = {
 };
 // the declared parameter type that means "a name of this kind"
 const TYPE_BY_KIND = { sprites: 'sprite', sounds: 'sound', rooms: 'room', objects: 'object' };
+
+// Actions whose picture is declared as plain text (events/action_types.py). It may also name a sprite, which the
+// game finds when no background has that name.
+const PICTURE_KEYS = { set_background: ['background'], draw_background: ['background', 'background_name'] };
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -50,13 +55,16 @@ export function findReferences(ctx, kind, name) {
   const typed = TYPE_BY_KIND[kind];
   const named = KEYS_BY_KIND[kind] || [];
 
+  const drawsPicture = kind === 'backgrounds' || (kind === 'sprites' && !ctx.isBackground?.(name));
+
   const actionRefs = (objName, obj) => {
     walkEventsOf(obj, (action, where) => {
       const params = action.parameters;
       if (!isObj(params)) return;
       const types = ctx.paramTypes.get(action.action);
       for (const key of Object.keys(params)) {
-        if (params[key] === name && (named.includes(key) || (typed && types && types.get(key) === typed))) {
+        if (params[key] === name && (named.includes(key) || (typed && types && types.get(key) === typed)
+          || (drawsPicture && Object.hasOwn(PICTURE_KEYS, action.action) && PICTURE_KEYS[action.action].includes(key)))) {
           add('objects', objName, `${where}: ${action.action}.${key}`, (v) => { params[key] = v; });
         }
       }
@@ -83,6 +91,9 @@ export function findReferences(ctx, kind, name) {
       if (room.background_image === name) add('rooms', roomName, 'background', (v) => { room.background_image = v; });
       for (const layer of Array.isArray(room.backgrounds) ? room.backgrounds : []) {
         if (isObj(layer) && layer.background_image === name) add('rooms', roomName, 'background layer', (v) => { layer.background_image = v; });
+      }
+      for (const tile of Array.isArray(room.tiles) ? room.tiles : []) {
+        if (isObj(tile) && tile.background_name === name) add('rooms', roomName, 'tile', (v) => { tile.background_name = v; });
       }
     }
   }
