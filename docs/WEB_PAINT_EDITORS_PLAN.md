@@ -206,9 +206,13 @@ backgrounds (P6–P8).
   side file), pixels exact including half-transparent mixed colours, untouched pictures byte-identical, and the web's
   save equals the desktop's (`compare_projects`). No product bug found. Four deliberate mistakes caught (the first
   version of the test missed two).
-- [ ] **P11 Lessons and documentation.** Wiki `Web-Editor` (EN + FR); lesson 1 or 2 gains an optional "draw your
+- [x] **P11 Lessons and documentation.** Wiki `Web-Editor` (EN + FR); lesson 1 or 2 gains an optional "draw your
   own" step (EN + FR), with the ready-made pictures still offered; `WEB_IDE_LITE_PLAN.md`, `PROJECT_STATUS.md`,
   CLAUDE.md. Publishing only with the owner's go-ahead.
+  **Done 2026-12-21.** Lesson 1 offers drawing `spr_player` instead of adding the ready picture (followed from an empty
+  project in `tests/test_web_tutorials.py`); its interface page and lesson 4's "your own pictures" note say the web
+  draws (EN + FR). Wiki `Web-Editor` (+ `_fr`): drawing, backgrounds, a room's background. **Not published:** the
+  wiki describes what only a new *Publish web editor* run puts online, so push both together, with the owner's go-ahead.
 
 ## Checks
 

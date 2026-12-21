@@ -86,7 +86,7 @@ reference projects (`tools/tutorial_reference_projects.py`) become the parity ya
 | O3 Tests | **A Node test tier is allowed in CI** (new dependency accepted). |
 | O4 Hosting | Teachers will reach it from **Google Sites**. Google Sites cannot host a JS app itself, only embed an external page, so the app lives on a static host (**GitHub Pages, confirmed 2026-12-14**) and the site embeds it by link or iframe. **Requirement: the editor must work inside an iframe** (file open/save, storage and audio may be restricted there) and survive a school Workspace's embedding rules. Tested in W0. |
 | O5 Dependencies | **Confirmed by the owner 2026-12-14:** *vendor Blockly* (the editor cannot work without it; the desktop IDE already ships a copy in `editors/object_editor/blockly/lib`), *load Pyodide from a CDN* (needed only by `execute_code`, which beginners rarely use; the HTML5 export already does this). Revisit if a school filter blocks the CDN. |
-| O6 Assets | **Import-only is acceptable for release 1** (no sprite drawing, no sound editing). |
+| O6 Assets | **Import-only is acceptable for release 1** (no sprite drawing, no sound editing). Sprite and background drawing came later: `WEB_PAINT_EDITORS_PLAN.md` (2026-12-21). |
 
 ## Design decisions
 
@@ -420,8 +420,8 @@ play, sound). Until then the table above is a stand-in, not a verdict.
     back -- the earlier "do not open" (W2 notes, `samples.json`) is too strong; fonts/scripts are simply not
     listed or editable, and Play skips `execute_script` ("Unknown action" in the game's messages).
 
-**Later stages (not scheduled)**: sprite pixel editor and background editor
-(planned in `docs/WEB_PAINT_EDITORS_PLAN.md`); extensions one by one
+**Later stages (not scheduled)** (the sprite and background editors are built:
+`docs/WEB_PAINT_EDITORS_PLAN.md`): extensions one by one
 (each needs a JS-side action schema + the existing `export_html5.js`); WebSerial/WebUSB for
 Thymio and micro:bit (Chromium only); offline bundle (service worker + the deferred Pyodide
 offline bundle, TODO.md).

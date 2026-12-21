@@ -126,6 +126,41 @@ def test_lesson_one_from_an_empty_project(site, tmp_path, browser_page):
 
 
 @needs_browser
+@pytest.mark.parametrize("lang", ["en", "fr"])
+def test_lesson_one_drawing_your_own_sprite(site, tmp_path, browser_page, lang):
+    """docs/WEB_PAINT_EDITORS_PLAN.md P11: the optional step, followed with the words the page prints."""
+    html = (ROOT / "web" / "lessons" / lang / "01_getting_started" / "03_first_project.html").read_text(encoding="utf-8")
+    step = html[html.index("spr_player</code>.</p>"):]
+    step = step[:step.index('class="step"')]                     # the rest of step 2
+    add_menu, pencil, colour, fill, undo = re.findall(r'<span class="ui">(.*?)</span>', step)
+    page = browser_page
+    page.set_viewport_size({"width": 1500, "height": 1000})
+    page.goto(site + f"?lang={lang}")
+    page.once("dialog", lambda d: d.accept("first_game"))
+    page.click("#newProject")
+    page.wait_for_function("window.pygmWeb.project !== null")
+    page.once("dialog", lambda d: d.accept("spr_player"))
+    page.click("#assets section[data-kind=sprites] h2 button")
+    page.get_by_role("menuitem", name=add_menu).click()
+    page.wait_for_function("window.pygmWeb.editor?.name === 'spr_player'")
+    page.locator(f"button[title^='{pencil} ']").click()
+    page.get_by_label(colour, exact=True).fill("#2060c0")
+    assert page.locator(f"button[title^='{fill} ']").count() == 1
+    area = page.locator(".paintCanvas, [data-tool]").first
+    assert area.is_visible()
+    canvas = page.evaluate("""() => { const v = window.pygmWeb.editor.paint.canvas.element.getBoundingClientRect();
+      return [v.x + v.width / 2, v.y + v.height / 2]; }""")
+    page.mouse.click(*canvas)
+    drawn = "window.pygmWeb.editor.paint.canvas.picture.data.some((v) => v)"
+    assert page.evaluate(drawn)
+    page.locator(f"button[title^='{undo}']").first.click()
+    assert not page.evaluate(drawn)
+    page.mouse.click(*canvas)
+    saved = _saved(page, tmp_path)
+    assert "sprites/spr_player.png" in saved and "spr_player" in json.loads(saved["project.json"])["assets"]["sprites"]
+
+
+@needs_browser
 def test_the_desktop_note_only_shows_on_desktop_lessons(site, browser_page):
     """docs/WEB_LESSONS_PLAN.md D4: a lesson written for the web editor has no "written for the desktop" note."""
     page = browser_page

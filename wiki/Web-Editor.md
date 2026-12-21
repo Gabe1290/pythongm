@@ -6,8 +6,8 @@
 
 The **PyGameMaker web editor** is a simpler PyGameMaker that runs entirely in a web browser: nothing to
 install, and it works on a school Chromebook. It is made for the **junior** and **beginner** levels:
-objects with blocks, rooms, imported pictures and sounds, and the first four lessons. Projects move freely
-between the web editor and the desktop PyGameMaker.
+objects with blocks, rooms, sprites and backgrounds you draw or import, sounds, and the first four lessons.
+Projects move freely between the web editor and the desktop PyGameMaker.
 
 ## Opening it
 
@@ -24,10 +24,10 @@ The editor is laid out like the desktop PyGameMaker:
 - **the toolbar** at the top: small pictures, each with its name when you rest the mouse on it, and a ☰
   **Menu** at the far right for the language and the theme;
 - **the list of your project** on the left: Sprites, Sounds, Backgrounds, Objects and Rooms, with a filter
-  box, a **+** to make an object or a room, and a menu on a right-click or a long press;
-- **the editors** in the middle, one **tab** per opened sprite, object or room, after a **Welcome** tab;
+  box, a **+** to make a sprite, background, object or room, and a menu on a right-click or a long press;
+- **the editors** in the middle, one **tab** per opened sprite, background, object or room, after a **Welcome** tab;
 - **Properties** on the right: the selected asset's name, type, preview, *Rename* and *Delete* (and, while a
-  room is open, its size and background colour);
+  room is open, its size, background colour and background picture);
 - **Tutorials** on the far right when opened, and a status bar at the bottom.
 
 The panes can be resized by dragging the lines between them. On a narrow screen (a tablet, under about
@@ -40,10 +40,11 @@ buttons in the toolbar.
 |---|---|
 | **New Project** | Start an empty project (it already contains one room). |
 | **Open Project** | Open a project saved as a `.zip`, by the web editor or by the desktop PyGameMaker. You can also drag the `.zip` onto the page. |
-| **Import pictures or sounds** | Add PNG, JPG, GIF, BMP or WEBP pictures and WAV, OGG, MP3 or M4A sounds (or drag them onto the page). A picture becomes a sprite; a sound becomes a sound. |
+| **Import pictures or sounds** | Add PNG, JPG, GIF, BMP or WEBP pictures and WAV, OGG, MP3 or M4A sounds (or drag them onto the page). A picture becomes a sprite (for a background, use *Import a picture* from the **+** beside Backgrounds); a sound becomes a sound. |
 | **Objects** | A click on its name (or *Edit* in its menu) opens an object with two tabs: **Blocks** (the same Blockly blocks as the desktop) and **List** (events and actions as a list, with their settings). Above them, choose the object's sprite and its *Parent* (an object it inherits events and collisions from), and tick *Visible*, *Solid* or *Persistent*. |
-| **Rooms** | A click opens the room: pick an object and click to place it, drag to move, use the eraser or the right mouse button to remove. Grid and snap are above the room; size and background colour in Properties. *Undo* and *Redo* work here. |
-| **Sprites** | A click opens the sprite: the number of frames (side by side in the picture), the animation speed and the origin. |
+| **Rooms** | A click opens the room: pick an object and click to place it, drag to move, use the eraser or the right mouse button to remove. Grid and snap are above the room; size, background colour and background picture (repeated or stretched) in Properties. *Undo* and *Redo* work here. |
+| **Sprites** | *Draw a new sprite* (the **+** beside Sprites), or click one to open it. Draw with a pencil, eraser, colour picker, fill, line, rectangle, ellipse and selection, in any colour, also half-transparent; add, copy, move and play animation frames; set the speed, the origin and precise collision; resize; undo and redo. |
+| **Backgrounds** | *Draw a new background* (640 x 480) or import one, with the same tools. Set *Tile horizontally* and *Tile vertically*, check the edges with *Repeated 3 x 3*, and set a tilesheet grid. |
 | **▶ Test Game** | Runs the game in the middle of the page, with your latest changes, even unsaved ones (F5 inside an editor does the same). *Stop* ends it. |
 | **Export as HTML5…** | Downloads the game as one `.html` file: anyone can open it in a browser to play, no PyGameMaker needed. It is the same file the desktop's HTML5 export makes. |
 | **Tutorials** | The first four tutorials, beside the editor, with an *Add this lesson's pictures* button. In English and French they are written for the web editor itself: every step names its buttons and block drawers. In the other languages the lessons are the desktop ones, with a note saying how their steps are done here. |
@@ -76,8 +77,8 @@ Some projects use things the web editor does not have yet. They still open, play
 
 ## What it does not do (yet)
 
-- Drawing or painting sprites, and editing sounds: import pictures and sounds made elsewhere.
-- Choosing a room's background image or tiles (existing ones are shown; the background colour can be changed).
+- Editing sounds: import sounds made elsewhere.
+- Placing tiles in a room, or more than one background in it (existing ones are shown).
 - The sample games are not listed in the editor; open a sample's `.zip` instead.
 - Lessons 5 and later, and the features of the higher levels.
 

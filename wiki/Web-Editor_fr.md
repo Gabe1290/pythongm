@@ -6,8 +6,8 @@
 
 L’**éditeur web de PyGameMaker** est un PyGameMaker simplifié qui fonctionne entièrement dans un navigateur :
 rien à installer, et il marche sur un Chromebook d’école. Il est fait pour les niveaux **junior** et
-**débutant** : objets en blocs, salles, images et sons importés, et les quatre premières leçons. Les projets
-passent librement de l’éditeur web au PyGameMaker de bureau, et inversement.
+**débutant** : objets en blocs, salles, sprites et arrière-plans à dessiner ou à importer, sons, et les quatre premières
+leçons. Les projets passent librement de l’éditeur web au PyGameMaker de bureau, et inversement.
 
 ## L’ouvrir
 
@@ -24,10 +24,10 @@ L’éditeur est organisé comme le PyGameMaker de bureau :
 - **la barre d’outils** en haut : de petites images, dont le nom s’affiche quand on pose la souris dessus, et
   un **Menu** ☰ tout à droite pour la langue et le thème ;
 - **la liste de votre projet** à gauche : Sprites, Sons, Arrière-plans, Objets et Salles, avec une case de
-  filtre, un **+** pour créer un objet ou une salle, et un menu au clic droit ou par un appui long ;
-- **les éditeurs** au milieu, un **onglet** par sprite, objet ou salle ouvert, après un onglet **Bienvenue** ;
+  filtre, un **+** pour créer un sprite, un arrière-plan, un objet ou une salle, et un menu au clic droit ou par un appui long ;
+- **les éditeurs** au milieu, un **onglet** par sprite, arrière-plan, objet ou salle ouvert, après un onglet **Bienvenue** ;
 - **Propriétés** à droite : le nom, le type et l’aperçu de la ressource sélectionnée, *Renommer* et
-  *Supprimer* (et, quand une salle est ouverte, sa taille et sa couleur d’arrière-plan) ;
+  *Supprimer* (et, quand une salle est ouverte, sa taille, sa couleur et son image d’arrière-plan) ;
 - **Tutoriels** tout à droite quand ils sont ouverts, et une barre d’état en bas.
 
 On peut changer la largeur des volets en faisant glisser les traits qui les séparent. Sur un écran étroit
@@ -40,10 +40,11 @@ s’ouvrent par-dessus l’éditeur avec deux boutons de plus dans la barre d’
 |---|---|
 | **Nouveau projet** | Commencer un projet vide (il contient déjà une salle). |
 | **Ouvrir un projet** | Ouvrir un projet enregistré en `.zip`, par l’éditeur web ou par le PyGameMaker de bureau. Vous pouvez aussi glisser le `.zip` sur la page. |
-| **Importer des images ou des sons** | Ajouter des images PNG, JPG, GIF, BMP ou WEBP et des sons WAV, OGG, MP3 ou M4A (ou les glisser sur la page). Une image devient un sprite ; un son devient un son. |
+| **Importer des images ou des sons** | Ajouter des images PNG, JPG, GIF, BMP ou WEBP et des sons WAV, OGG, MP3 ou M4A (ou les glisser sur la page). Une image devient un sprite (pour un arrière-plan, utilisez *Importer une image* dans le **+** à côté d’Arrière-plans) ; un son devient un son. |
 | **Objets** | Un clic sur son nom (ou *Modifier* dans son menu) ouvre un objet avec deux onglets : **Blocs** (les mêmes blocs Blockly que sur le bureau) et **Liste** (les événements et les actions en liste, avec leurs réglages). Au-dessus, choisissez le sprite de l’objet et son *Parent* (un objet dont il hérite les événements et les collisions), et cochez *Visible*, *Solide* ou *Persistant*. |
-| **Salles** | Un clic ouvre la salle : choisissez un objet et cliquez pour le placer, faites-le glisser pour le déplacer, utilisez la *Gomme* ou le bouton droit de la souris pour l’enlever. La grille et l’aimantation sont au-dessus de la salle ; la taille et la couleur de fond dans Propriétés. *Annuler* et *Rétablir* fonctionnent ici. |
-| **Sprites** | Un clic ouvre le sprite : le nombre d’images (côte à côte dans l’image), la vitesse de l’animation et l’origine. |
+| **Salles** | Un clic ouvre la salle : choisissez un objet et cliquez pour le placer, faites-le glisser pour le déplacer, utilisez la *Gomme* ou le bouton droit de la souris pour l’enlever. La grille et l’aimantation sont au-dessus de la salle ; la taille, la couleur de fond et l’image d’arrière-plan (répétée ou étirée) dans Propriétés. *Annuler* et *Rétablir* fonctionnent ici. |
+| **Sprites** | *Dessiner un nouveau sprite* (le **+** à côté de Sprites), ou cliquez sur un sprite pour l’ouvrir. Dessinez avec le crayon, la gomme, la pipette, le remplissage, la ligne, le rectangle, l’ellipse et la sélection, dans toutes les couleurs, même à moitié transparentes ; ajoutez, dupliquez, déplacez et jouez les images d’une animation ; réglez la vitesse, l’origine et la collision précise ; redimensionnez ; annulez et rétablissez. |
+| **Arrière-plans** | *Dessiner un nouvel arrière-plan* (640 x 480) ou importez-en un, avec les mêmes outils. Réglez *Répéter horizontalement* et *Répéter verticalement*, vérifiez les bords avec *Répété 3 x 3*, et définissez une grille de tuiles. |
 | **▶ Tester le jeu** | Lance le jeu au milieu de la page, avec vos dernières modifications, même non enregistrées (F5 dans un éditeur fait de même). *Arrêter* le termine. |
 | **Exporter en HTML5…** | Télécharge le jeu en un seul fichier `.html` : n’importe qui peut l’ouvrir dans un navigateur pour jouer, sans PyGameMaker. C’est le même fichier que celui de l’export HTML5 du bureau. |
 | **Tutoriels** | Les quatre premiers tutoriels, à côté de l’éditeur, avec un bouton *Ajouter les images de cette leçon*. En français et en anglais, ils sont écrits pour l’éditeur web lui-même : chaque étape nomme ses boutons et ses tiroirs de blocs. Dans les autres langues, ce sont les leçons du bureau, avec une note qui explique comment faire leurs étapes ici. |
@@ -79,9 +80,8 @@ s’enregistrent quand même, mais :
 
 ## Ce qu’il ne fait pas (encore)
 
-- Dessiner ou peindre des sprites, et modifier des sons : importez des images et des sons faits ailleurs.
-- Choisir l’image de fond ou les tuiles d’une salle (celles qui existent sont affichées ; la couleur de fond
-  peut être changée).
+- Modifier des sons : importez des sons faits ailleurs.
+- Placer des tuiles dans une salle, ou y mettre plusieurs arrière-plans (ceux qui existent sont affichés).
 - Les jeux d’exemple ne sont pas listés dans l’éditeur : ouvrez plutôt le `.zip` d’un exemple.
 - Les leçons 5 et suivantes, et les fonctionnalités des niveaux supérieurs.
 
