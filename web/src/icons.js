@@ -49,6 +49,7 @@ export const PAINT_ICONS = Object.freeze({
   mirrorH: svg('<path d="M6.5 4v8h-5z" fill="#4a90d9" stroke="currentColor" stroke-linejoin="round"/><path d="M9.5 4v8h5z" fill="none" stroke="currentColor" stroke-linejoin="round"/>' + line('M8 2v12')),
   mirrorV: svg('<path d="M4 6.5h8v-5z" fill="#4a90d9" stroke="currentColor" stroke-linejoin="round"/><path d="M4 9.5h8v5z" fill="none" stroke="currentColor" stroke-linejoin="round"/>' + line('M2 8h12')),
   grid: svg('<path d="M2.5 2.5h11v11h-11zM2.5 6.2h11M2.5 9.8h11M6.2 2.5v11M9.8 2.5v11" fill="none" stroke="currentColor"/>'),
+  resize: svg('<rect x="2" y="7" width="7" height="7" fill="#4a90d9" stroke="currentColor"/>' + line('M2 4V2h12v12h-2M8 8l5-5M9.5 3H13v3.5')),
   zoomOut: svg('<circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/>' + line('M10.5 10.5l3.5 3.5M5 7h4')),
   zoomIn: svg('<circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/>' + line('M10.5 10.5l3.5 3.5M5 7h4M7 5v4')),
 });

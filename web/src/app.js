@@ -11,7 +11,7 @@ import { openObjectEditor } from './object_editor.js';
 import { openListEditor } from './list_editor.js';
 import { openRoomEditor } from './room_editor.js';
 import { openSpriteEditor } from './sprite_editor.js';
-import { ACCEPT, importFile, kindOfFile } from './asset_import.js';
+import { ACCEPT, drawNewSprite, importFile, kindOfFile } from './asset_import.js';
 import { browserProbe, browserThumbnail } from './image_probe.js';
 import { newProject } from './new_project.js';
 import { openTutorialPanel } from './tutorial_panel.js';
@@ -86,8 +86,9 @@ function renderAssets() {
     canAdd: (kind) => CREATABLE.includes(kind) || kind === 'sprites' || kind === 'sounds',
     state: state.tree,
     onOpen: (kind, name) => { state.drawers?.close(); OPENERS[kind](name); },        // a small screen's tree drawer makes way
+    addChoices: (kind) => (kind === 'sprites' ? [[t('drawSprite'), createSprite], [t('importPicture'), () => $('importInput').click()]] : null),
     onAdd: (kind) => {
-      if (!CREATABLE.includes(kind)) { $('importInput').click(); return; }        // pictures and sounds come from files
+      if (!CREATABLE.includes(kind)) { $('importInput').click(); return; }        // sounds come from files
       assetAction(() => {
         const name = window.prompt(t(`newName_${kind}`), assets.uniqueName(kind, kind === 'rooms' ? 'room' : 'obj_'));
         if (name !== null) assets.create(kind, name);
@@ -408,6 +409,22 @@ async function editSprite(name) {
   }
 }
 
+async function createSprite() {
+  const p = state.project;
+  const assets = assetsOf(p);
+  const asked = window.prompt(t('newName_sprites'), assets.uniqueName('sprites', 'spr_'));
+  if (asked === null) return;
+  try {
+    const name = await drawNewSprite(assets, asked);
+    if (state.project !== p) return;
+    state.editor?.refreshAssets();
+    await editSprite(name);
+  } catch (e) {
+    if (!(e instanceof AssetError)) throw e;
+    say(e.message, 'error');
+  }
+}
+
 async function importFiles(files) {
   const p = state.project;
   if (!p) { say(t('importNeedsProject'), 'error'); return; }
@@ -590,6 +607,7 @@ function stopGame() {
 async function playGame() {
   const p = state.project;
   if (!p) return;
+  state.editor?.settle?.();
   stopGame();
   $('playArea').hidden = false; $('stop').hidden = false; $('play').hidden = true;
   const log = $('console');
@@ -610,6 +628,7 @@ async function playGame() {
 async function saveZip() {
   const p = state.project;
   if (!p) return;
+  state.editor?.settle?.();
   const bytes = await p.toZip();
   const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
   const a = document.createElement('a');
@@ -626,6 +645,7 @@ async function saveZip() {
 async function exportGameFile() {
   const p = state.project;
   if (!p) return;
+  state.editor?.settle?.();
   try {
     const { html, fileName, warnings } = await exportGame(p, { language: getLanguage() });
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));

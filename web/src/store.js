@@ -64,6 +64,7 @@ export class DraftStore {
   async save(project) {
     if (!this.backend) return { ok: false, reason: 'unavailable' };
     try {
+      if (project.writers?.size) await project.settled();
       await this.backend.put(DRAFT_KEY, {
         name: project.name, savedAt: this.now(), files: Object.fromEntries(project.toFiles()),
       });

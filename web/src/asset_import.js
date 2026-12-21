@@ -1,10 +1,13 @@
 // Importing pictures and sounds (W8). The asset made here has the shape core/asset_manager.py writes
 // (_create_asset_data, update_sprite_animation) at the same paths, so the desktop opens it as its own.
-// Release 1 imports only: nothing here draws on a picture or edits a sound.
+// Drawing on a picture: sprite_editor.js.
 
 import { AssetError } from './assets.js';
 import { uniqueAssetName, validateAssetName, isIntegerLikeName } from './asset_name.js';
 import { t } from './i18n.js';
+import { encodePng } from './png.js';
+import { blankPicture } from './paint_tools.js';
+import { sheetFields } from './sprite_sheet.js';
 
 // Only what both the desktop and a browser can read (the desktop's tga/flac/aac would not play or show here).
 export const IMAGE_TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp' };
@@ -44,7 +47,7 @@ function freeName(assets, kind, base, ext) {
   }
 }
 
-async function sha256(bytes) {
+export async function sha256(bytes) {
   if (!globalThis.crypto?.subtle) return undefined;        // only on https/localhost; the field is informative
   const hash = await crypto.subtle.digest('SHA-256', bytes);
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -88,6 +91,20 @@ export async function importFile(assets, fileName, bytes, { probe, thumbnail } =
   assets.project.setFile(path, bytes);
   if (kind === 'sprites') await refreshThumbnail(assets, name, thumbnail);
   return { kind, name };
+}
+
+/** An empty sprite to draw on: the desktop's Create Sprite (_new_blank_sprite_data). Returns the name used. */
+export async function drawNewSprite(assets, rawName, side = 32) {
+  const png = await encodePng(blankPicture(side, side));
+  const v = assets.validateNewName('sprites', rawName);
+  if (!v.valid) throw new AssetError(v.code, v.message);
+  const path = `sprites/${v.name}.png`;
+  if ([...assets.project.files.keys()].some((p) => p.toLowerCase() === path.toLowerCase())) throw new AssetError('file-exists', t('fileExists', { file: path }));
+  const stamp = assets.now();
+  assets.add('sprites', v.name, { name: v.name, asset_type: 'sprite', file_path: path, ...sheetFields(1, side, side),
+    origin_x: side / 2, origin_y: side / 2, precise: false, speed: 10.0, imported: true, created: stamp, modified: stamp });
+  assets.project.setFile(path, png);
+  return v.name;
 }
 
 /** (Re)draws the small picture the desktop's asset tree shows: the first frame only. */

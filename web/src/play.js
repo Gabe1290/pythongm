@@ -47,6 +47,7 @@ async function loadRuntime(base) {
  */
 export async function play(project, container, { onConsole = () => {}, onStop = () => {}, language = 'en', base = document.baseURI } = {}) {
   const runtime = await loadRuntime(base);
+  await project.settled();
   const bundle = await buildBundle(project.toFiles(), { language, notices: runtime.notices, probe: browserProbe });
   const html = await buildPage(bundle, runtime, { headExtra: REPORTER });
   container.replaceChildren();
@@ -84,6 +85,7 @@ export function gameFileName(name) {
  */
 export async function exportGame(project, { language = 'en', base = document.baseURI } = {}) {
   const runtime = await loadRuntime(base);
+  await project.settled();
   const bundle = await buildBundle(project.toFiles(), { language, notices: runtime.notices, probe: browserProbe });
   const html = await buildPage(bundle, runtime);
   return { html, fileName: gameFileName(bundle.name), warnings: bundle.warnings };

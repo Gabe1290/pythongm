@@ -54,17 +54,12 @@ def test_import_sprite_settings_new_object_and_play(site, tmp_path, browser_page
     assert "Walker" in status and "boing" in status and "junk.png" in status
 
     page.locator("#assets section[data-kind=sprites] li", has_text="Walker").click()
-    page.wait_for_selector(".spriteCanvas")
+    page.wait_for_selector(".paintEditor")
     frames = page.get_by_label("Frames (side by side)")
     frames.fill("3")
     frames.press("Tab")
     assert page.get_by_label("Origin X").input_value() == "16"
-    canvas = page.locator(".spriteCanvas")
-    box = canvas.bounding_box()
-    zoom = box["width"] / 96
-    canvas.click(position={"x": (32 + 4) * zoom, "y": 6 * zoom})        # in the second frame
-    assert (page.get_by_label("Origin X").input_value(), page.get_by_label("Origin Y").input_value()) == ("4", "6")
-    page.get_by_role("button", name="Top left").click()
+    page.select_option(".originPreset", label="Top left")
 
     page.once("dialog", lambda d: d.accept("obj_walker"))
     page.click("#assets section[data-kind=objects] h2 button")

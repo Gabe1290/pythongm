@@ -67,6 +67,7 @@ export class Project {
     this._dataTouched = false;     // project.json must be re-serialised
     this._listeners = new Set();
     this._assets = null;
+    this.writers = new Set();      // pictures being drawn whose file is not written yet (picture_file.js)
   }
 
   /** The asset list/editing model (assets.js). `options` ({ actions }) only matters on the first call. */
@@ -98,6 +99,9 @@ export class Project {
 
   removeFile(path) { this.files.delete(path); this._changed(); }
 
+  /** Resolves when every drawn picture is in `files`. Wait for it before toFiles(). */
+  async settled() { for (const flush of [...this.writers]) await flush(); }
+
   /** The files to save: untouched ones verbatim; project.json re-serialised only if it was touched. */
   toFiles() {
     this._assets?.commit();
@@ -106,7 +110,7 @@ export class Project {
     return out;
   }
 
-  async toZip(opts) { return writeZip(this.toFiles(), opts); }
+  async toZip(opts) { await this.settled(); return writeZip(this.toFiles(), opts); }
 
   markSaved() { this.dirty = false; }
 

@@ -20,6 +20,7 @@ export function matchesFilter(name, filter) {
  * Draws the tree into box. cfg:
  *   kinds, names(kind), title(kind), picture(kind, name) -> url | null,
  *   canOpen(kind), canAdd(kind), state: { selected: {kind, name} | null, collapsed: Set, filter },
+ *   addChoices(kind) -> [[text, run], ...] | null: what + offers in a menu, instead of onAdd,
  *   onOpen(kind, name), onAdd(kind), onRename(kind, name), onDelete(kind, name), onSelect(),
  *   words: { tree, add, edit, rename, delete }
  */
@@ -64,7 +65,7 @@ export function renderTree(box, cfg) {
       add.textContent = '+';
       add.tabIndex = -1;                                   // from the keyboard: "+" on the category
       add.title = add.ariaLabel = `${cfg.words.add} (${cfg.title(kind)})`;
-      add.addEventListener('click', (e) => { e.stopPropagation(); cfg.onAdd(kind); });
+      add.addEventListener('click', (e) => { e.stopPropagation(); addTo(kind); });
       h.append(add);
     }
     h.addEventListener('click', () => { toggle(kind); });
@@ -149,15 +150,27 @@ export function renderTree(box, cfg) {
     if (openIt && cfg.canOpen(kind)) cfg.onOpen(kind, name);
   }
 
+  function addTo(kind) {
+    const choices = cfg.addChoices?.(kind);
+    if (!choices) { cfg.onAdd(kind); return; }
+    const h = box.querySelector(`section[data-kind="${kind}"] h2`);
+    const r = h.querySelector('.add').getBoundingClientRect();
+    showMenu(`${cfg.words.add} (${cfg.title(kind)})`, choices, r.left, r.bottom, () => focusItem(h));
+  }
+
   function openMenu(kind, name, x, y) {
+    const entries = [];
+    if (cfg.canOpen(kind)) entries.push([cfg.words.edit, () => cfg.onOpen(kind, name)]);
+    entries.push([cfg.words.rename, () => cfg.onRename(kind, name)], [cfg.words.delete, () => cfg.onDelete(kind, name)]);
+    showMenu(name, entries, x, y, () => box.querySelector(`section[data-kind="${kind}"] li[data-name="${CSS.escape(name)}"]`)?.focus());
+  }
+
+  function showMenu(label, entries, x, y, giveFocusBack) {
     closeMenu();
     const menu = document.createElement('div');
     menu.id = 'treeMenu';
     menu.setAttribute('role', 'menu');
-    menu.setAttribute('aria-label', name);
-    const entries = [];
-    if (cfg.canOpen(kind)) entries.push([cfg.words.edit, () => cfg.onOpen(kind, name)]);
-    entries.push([cfg.words.rename, () => cfg.onRename(kind, name)], [cfg.words.delete, () => cfg.onDelete(kind, name)]);
+    menu.setAttribute('aria-label', label);
     for (const [text, run] of entries) {
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('role', 'menuitem'); b.tabIndex = -1; b.textContent = text;
@@ -171,7 +184,7 @@ export function renderTree(box, cfg) {
       else if (e.key === 'ArrowUp') list[(i - 1 + list.length) % list.length].focus();
       else if (e.key === 'Escape' || e.key === 'Tab') {
         closeMenu();
-        box.querySelector(`section[data-kind="${kind}"] li[data-name="${CSS.escape(name)}"]`)?.focus();
+        giveFocusBack();
       } else return;
       e.preventDefault(); e.stopPropagation();
     });
@@ -215,7 +228,7 @@ export function renderTree(box, cfg) {
         if (isCat) toggle(kind); else choose(kind, name, true);
         break;
       case '+':
-        if (cfg.canAdd(kind)) cfg.onAdd(kind); else return;
+        if (cfg.canAdd(kind)) addTo(kind); else return;
         break;
       case 'F2': if (isCat) return; cfg.onRename(kind, name); break;
       case 'Delete': if (isCat) return; cfg.onDelete(kind, name); break;

@@ -97,13 +97,18 @@ def test_tree_mouse_keyboard_menu_and_filter(site, tmp_path):  # noqa: F811
         page.fill("#assetFilter", "")
         assert len(_names(page, "objects")) == 3
 
-        # + creates an object (with the desktop's naming prompt) and opens the file picker for sprites
+        # + creates an object (with the desktop's naming prompt); for sprites it offers drawing and importing
         dialogs_answers.append("obj_extra")
         page.click("#assets section[data-kind=objects] h2 button")
         page.wait_for_function("window.pygmWeb.project.assets().has('objects', 'obj_extra')")
         assert page.get_attribute("#assets section[data-kind=sprites] h2", "aria-expanded") == "false"   # still folded
         with page.expect_file_chooser() as chooser:
             page.click("#assets section[data-kind=sprites] h2 button")
+            assert page.locator("#treeMenu [role=menuitem]").all_inner_texts() == ["Draw a new sprite", "Import a picture"]
+            page.keyboard.press("Escape")
+            assert _focused(page) == "sprites" and page.locator("#treeMenu").count() == 0
+            page.keyboard.press("+")
+            page.get_by_role("menuitem", name="Import a picture").click()
         assert chooser.value.is_multiple()
 
         # right-click menu: Edit / Rename / Delete; Escape gives the focus back to the row

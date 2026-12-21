@@ -1,94 +1,151 @@
-// Sprite settings (not a drawing tool): number of frames in a strip, animation speed, origin.
+// The sprite tab: the drawing surface (paint_panel.js) on the sprite's picture, with the sprite's own settings as on
+// the desktop -- origin, precise collision, frames, speed, size. All frames are shown side by side, as in the file.
 
 import { setAnimation, setOrigin, refreshThumbnail } from './asset_import.js';
-import { loadImage } from './room_editor.js';
+import { createPaintEditor } from './paint_panel.js';
+import { createPictureWriter, readPicture } from './picture_file.js';
+import { resizeCanvas, scalePicture } from './paint_tools.js';
+import { cutFrame, frameRects, joinFrames, sheetFields } from './sprite_sheet.js';
+import { askSize } from './resize_dialog.js';
 import { t } from './i18n.js';
 
+export const MAX_SIDE = 2048;                        // larger pictures open with their settings only
+
+const half = (v) => Math.floor(v / 2);
+// _on_origin_preset_changed
+const PRESETS = {
+  originTopLeft: () => [0, 0], originTopCenter: (w) => [half(w), 0], originCenter: (w, h) => [half(w), half(h)],
+  originBottomCenter: (w, h) => [half(w), h], originBottomLeft: (w, h) => [0, h], originBottomRight: (w, h) => [w, h],
+};
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function cross(g, x, y) {
+  for (const [colour, width] of [['#000', 3], ['#fff', 1]]) {
+    g.strokeStyle = colour; g.lineWidth = width;
+    g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.stroke();
+  }
+}
+
+/** Returns { name, refreshAssets(), settle(), close() }. settle(): lay down a pasted piece before saving or playing. */
 export async function openSpriteEditor(project, assets, name, container, { onChange = () => {}, thumbnail } = {}) {
+  await project.settled();                           // the last strokes of an editor that has just closed
   const body = assets.get('sprites', name);
   if (!body) throw new Error(`no sprite called ${name}`);
-  const image = await loadImage(project, body.file_path);
-  if (!image) throw new Error(t('spriteNoImage', { file: body.file_path || '?' }));
+  const picture = await readPicture(project, body.file_path);
+  if (!picture) throw new Error(t('spriteNoImage', { file: body.file_path || '?' }));
+  const rects = () => frameRects(body, picture.width, picture.height);
 
-  const root = document.createElement('div');
-  root.className = 'spriteEditor';
-  const field = (label, value, apply) => {
-    const l = document.createElement('label');
-    const input = document.createElement('input');
-    input.type = 'number'; input.min = '0'; input.value = value;
-    input.addEventListener('change', () => { apply(input.value); });
-    l.append(`${label} `, input);
-    return { l, input };
+  // ---- settings
+  const number = (apply) => {
+    const input = el('input', { type: 'number', min: 0 });
+    input.addEventListener('change', () => { apply(input.value); changed(); });
+    return input;
   };
-  const changed = () => { show(); onChange(); };
-  const frames = field(t('frames'), 1, (v) => {
-    setAnimation(assets, name, { frames: v });
+  const labelled = (text, input) => el('label', {}, el('span', { textContent: text }), input);
+  const preset = el('select', { className: 'originPreset' }, ...Object.keys(PRESETS).map((id) => el('option', { value: id, textContent: t(id) })),
+    el('option', { value: '', textContent: t('originCustom') }));
+  preset.addEventListener('change', () => {
+    if (preset.value) { const { w, h } = rects()[0]; setOrigin(assets, name, ...PRESETS[preset.value](w, h)); }
     changed();
-    refreshThumbnail(assets, name, thumbnail);
   });
-  const speed = field(t('speed'), 0, (v) => { setAnimation(assets, name, { speed: v }); changed(); });
-  const ox = field(t('originX'), 0, (v) => { setOrigin(assets, name, v, body.origin_y); changed(); });
-  const oy = field(t('originY'), 0, (v) => { setOrigin(assets, name, body.origin_x, v); changed(); });
-  const preset = (text, point) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = text;
-    b.addEventListener('click', () => { setOrigin(assets, name, ...point()); changed(); });
-    return b;
-  };
-  const row = document.createElement('div');
-  row.className = 'row';
-  row.append(frames.l, speed.l);
-  const origin = document.createElement('div');
-  origin.className = 'row';
-  origin.append(ox.l, oy.l,
-    preset(t('originCenter'), () => [Math.floor(body.frame_width / 2), Math.floor(body.frame_height / 2)]),
-    preset(t('originTopLeft'), () => [0, 0]));
-  const hint = document.createElement('p');
-  hint.className = 'muted'; hint.textContent = t('originHint');
-  const size = document.createElement('p');
-  size.className = 'muted';
-  const scroll = document.createElement('div');
-  scroll.className = 'spriteScroll';
-  const canvas = document.createElement('canvas');
-  canvas.className = 'spriteCanvas';
-  scroll.append(canvas);
-  root.append(row, origin, hint, size, scroll);
-  container.replaceChildren(root);
+  const ox = number((v) => setOrigin(assets, name, v, body.origin_y));
+  const oy = number((v) => setOrigin(assets, name, body.origin_x, v));
+  const precise = el('input', { type: 'checkbox', className: 'precise' });
+  precise.addEventListener('change', () => { body.precise = precise.checked; assets.touch('sprites', name); changed(); });
+  const frames = number((v) => { setAnimation(assets, name, { frames: v }); refreshThumbnail(assets, name, thumbnail); });
+  const speed = number((v) => setAnimation(assets, name, { speed: v }));
+  const originBox = [el('label', { title: t('originHint') }, el('span', { textContent: t('origin') }), preset),
+    labelled(t('originX'), ox), labelled(t('originY'), oy)];
+  const preciseLabel = labelled(t('precise'), precise);
+  preciseLabel.title = t('preciseHint');
+  const size = el('span', { className: 'muted' });
+  const animation = el('div', { className: 'row' }, labelled(t('frames'), frames), labelled(t('speed'), speed), size);
 
-  let zoom = 1;
-  function show() {
-    const w = body.width || image.width; const h = body.height || image.height;
-    const n = Number(body.frames) || 1;
-    const fw = body.frame_width || w; const fh = body.frame_height || h;
-    frames.input.value = n; speed.input.value = body.speed ?? 10;
-    ox.input.value = body.origin_x ?? 0; oy.input.value = body.origin_y ?? 0;
-    size.textContent = t('spriteSize', { w, h, fw, fh });
-    zoom = Math.max(1, Math.min(8, Math.floor(512 / w), Math.floor(384 / h)));
-    canvas.width = w * zoom; canvas.height = h * zoom;
-    const g = canvas.getContext('2d');
-    g.imageSmoothingEnabled = false;
-    g.drawImage(image, 0, 0, w * zoom, h * zoom);
-    g.lineWidth = 1;
-    g.strokeStyle = '#e0007a';
-    for (let i = 1; i < n; i++) { g.beginPath(); g.moveTo(i * fw * zoom + 0.5, 0); g.lineTo(i * fw * zoom + 0.5, h * zoom); g.stroke(); }
-    for (let i = 0; i < n; i++) {                              // the origin, shown on every frame
-      const x = (i * fw + (body.origin_x || 0)) * zoom; const y = (body.origin_y || 0) * zoom;
-      g.strokeStyle = '#000'; g.lineWidth = 3; cross(g, x, y);
-      g.strokeStyle = '#fff'; g.lineWidth = 1; cross(g, x, y);
-    }
+  function marks(g, { x, y, zoom }) {
+    const all = rects();
+    g.strokeStyle = '#e0007a'; g.lineWidth = 1;
+    if (all.length > 1) for (const r of all) g.strokeRect(x + r.x * zoom + 0.5, y + r.y * zoom + 0.5, r.w * zoom, r.h * zoom);
+    for (const r of all) cross(g, x + (r.x + (body.origin_x || 0)) * zoom, y + (r.y + (body.origin_y || 0)) * zoom);
   }
-  function cross(g, x, y) { g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.moveTo(x, y - 7); g.lineTo(x, y + 7); g.stroke(); }
+  function show() {
+    const [{ w, h }] = rects();
+    ox.value = body.origin_x ?? 0; oy.value = body.origin_y ?? 0;
+    preset.value = Object.keys(PRESETS).find((id) => { const [x, y] = PRESETS[id](w, h); return x === body.origin_x && y === body.origin_y; }) ?? '';
+    precise.checked = Boolean(body.precise);
+    frames.value = Number(body.frames) || 1; speed.value = body.speed ?? 10;
+    size.textContent = t('spriteSize', { w: picture.width, h: picture.height, fw: w, fh: h });
+  }
+  function changed() { show(); paint?.canvas.redraw(); preview?.(); onChange(); }
 
-  canvas.addEventListener('pointerdown', (ev) => {
-    const r = canvas.getBoundingClientRect();
-    const px = (ev.clientX - r.left) * (canvas.width / r.width) / zoom;
-    const py = (ev.clientY - r.top) * (canvas.height / r.height) / zoom;
-    const fw = body.frame_width || image.width;
-    const frame = Math.min((Number(body.frames) || 1) - 1, Math.floor(px / fw));
-    setOrigin(assets, name, px - frame * fw, py);
-    changed();
-  });
+  // ---- the picture
+  const root = el('div', { className: 'spriteEditor' });
+  let paint = null; let preview = null; let writer = null;
+  if (picture.width <= MAX_SIDE && picture.height <= MAX_SIDE) {
+    paint = createPaintEditor({
+      picture, overlay: marks,
+      onChange: () => { writer.changed(); assets.touch('sprites', name); show(); onChange(); },
+    });
+    const { canvas } = paint;
+    writer = createPictureWriter(assets, 'sprites', body, {
+      current: () => (canvas.history.open ? { ...picture, data: canvas.history.open.before } : picture),      // a stroke may yet be cancelled
+      written: () => refreshThumbnail(assets, body.name, thumbnail),
+    });
+    paint.addCommand('resize', t('resizeTitle'), resize);
+    paint.side.append(...originBox, preciseLabel);
+    paint.below.append(animation);
+    root.append(paint.element);
+  } else {
+    const view = el('canvas', { className: 'spriteCanvas' });
+    const sheet = new OffscreenCanvas(picture.width, picture.height);
+    sheet.getContext('2d').putImageData(new ImageData(picture.data, picture.width, picture.height), 0, 0);
+    const zoom = Math.min(1, 512 / picture.width, 384 / picture.height);
+    preview = () => {
+      view.width = Math.ceil(picture.width * zoom); view.height = Math.ceil(picture.height * zoom);
+      const g = view.getContext('2d');
+      g.drawImage(sheet, 0, 0, view.width, view.height);
+      marks(g, { x: 0, y: 0, zoom });
+    };
+    preview();
+    root.append(el('p', { className: 'muted', textContent: t('paintTooLarge', { side: MAX_SIDE }) }),
+      el('div', { className: 'row' }, ...originBox, preciseLabel), animation, el('div', { className: 'spriteScroll' }, view));
+  }
+
+  /** Every frame gets the new size; the frames are then side by side, as the desktop saves them. */
+  async function resize() {
+    paint.canvas.settle();
+    const cut = rects(); const n = cut.length;
+    const asked = await askSize({ width: cut[0].w, height: cut[0].h, maxWidth: Math.floor(MAX_SIDE / n), maxHeight: MAX_SIDE });
+    if (!asked || !paint || (asked.width === cut[0].w && asked.height === cut[0].h)) return;
+    const next = joinFrames(cut.map((r) => {
+      const frame = cutFrame(picture, r);
+      return asked.scale ? scalePicture(frame, asked.width, asked.height) : resizeCanvas(frame, asked.width, asked.height, asked.anchorX, asked.anchorY);
+    }));
+    let other = sheetFields(n, asked.width, asked.height);
+    const swapFields = () => { const now = Object.fromEntries(Object.keys(other).map((k) => [k, body[k]])); Object.assign(body, other); other = now; };
+    swapFields();                                    // before replace(): it reports the change
+    if (!paint.canvas.replace(next)) return;
+    const step = paint.canvas.history.done.at(-1);   // undoing the size undoes what the sprite says about it
+    const { swap } = step;
+    step.swap = () => { swap(); swapFields(); };
+  }
+
+  container.replaceChildren(root);
   show();
-
-  return { name, refreshAssets() {}, close() { root.remove(); } };
+  return {
+    name, paint, refreshAssets() {},
+    settle() { if (paint && !paint.canvas.history.open) paint.canvas.settle(); },
+    close() {
+      const closing = paint;
+      closing?.canvas.settle();
+      paint = null;
+      closing?.close();
+      root.remove();
+      writer?.flush();
+    },
+  };
 }

@@ -347,8 +347,8 @@ export function createPaintCanvas({ picture, label = '', options = { size: 1, fi
     undo() { turn('undo'); },
     redo() { turn('redo'); },
     mirror(direction) { api.settle(); select.reset(); api.replace((direction === 'h' ? mirrorHorizontal : mirrorVertical)(picture)); },
-    /** Give the picture another content or size as one step. */
-    replace(next) { if (history.replace(picture, next)) onChange(); layout(); touched(); onState(); },
+    /** Give the picture another content or size as one step. Returns whether it changed. */
+    replace(next) { const changed = history.replace(picture, next); if (changed) onChange(); layout(); touched(); onState(); return changed; },
     get hasSelection() { return tool === 'select' && Boolean(select.rect); },
     get canPaste() { return select.canPaste; },
     copy() { if (!stroke) { select.copy(picture); onState(); } },

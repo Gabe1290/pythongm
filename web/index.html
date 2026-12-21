@@ -175,6 +175,15 @@
     .spriteScroll { max-height: 60vh; overflow: auto; }
     .spriteCanvas { display: block; touch-action: none; cursor: crosshair; background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 16px 16px; }
     .spriteEditor input[type="number"] { width: 5rem; }
+    .spriteEditor .row { margin: .3rem 0; }
+    .spriteEditor .row label { display: inline-flex; align-items: center; gap: .4rem; }
+    .resizeDialog { background: var(--surface); color: inherit; border: 1px solid var(--border-strong); border-radius: .4rem; max-width: 32rem; }
+    .resizeDialog h2 { margin: 0 0 .4rem; font-size: 1.1rem; }
+    .resizeDialog label { display: block; margin: .3rem 0; }
+    .resizeDialog .row label { display: inline-block; }
+    .resizeDialog input[type="number"] { width: 5.5rem; }
+    .anchors { display: grid; grid-template-columns: repeat(3, 3.2rem); width: max-content; }
+    .anchors[hidden] { display: none; }
     /* The drawing editors (src/paint_panel.js, src/paint_canvas.js). */
     .paintEditor { display: flex; gap: .75rem; align-items: stretch; height: max(24rem, 100vh - 15rem); }
     .paintSide { flex: none; width: 11rem; overflow-y: auto; font-size: .9rem; }
@@ -182,6 +191,7 @@
     .paintSide input[type="number"] { width: 4rem; }
     .paintSide input[type="range"] { width: 6rem; min-width: 0; }
     .paintSide input[type="color"] { width: 3.5rem; height: 2.2rem; padding: 0; }
+    .originPreset { max-width: 6.8rem; }
     .paintTools, .paintSwatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
     .paintSwatch { height: 28px; padding: 0; border-radius: .2rem; }
     .paintButton { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0; }

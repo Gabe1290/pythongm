@@ -96,7 +96,7 @@ def _object(page, name, sprite="", solid=False, visible=True, events=(), parent=
 
 def _origin_top_left(page, sprite):
     _button(page, "sprites", sprite, "Edit")
-    page.get_by_role("button", name="Top left").click()
+    page.select_option(".originPreset", label="Top left")
     page.wait_for_function(f"window.pygmWeb.project.assets().get('sprites', '{sprite}').origin_x === 0")
     page.click("#closeEditor")
 

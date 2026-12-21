@@ -1,6 +1,6 @@
 # Drawing sprites and backgrounds in the web editor — plan
 
-Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P4.** The owner agreed
+Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P5.** The owner agreed
 to the plan and answered its three questions on 2026-12-21 (last section). Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
 background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
 (`docs/BACKGROUND_EDITOR_PLAN.md`).
@@ -133,9 +133,20 @@ backgrounds (P6–P8).
   after a paste takes back the paste; a paste lands where it can be seen. **Still for P4:** the resize / scale dialog.
   Guard: `tests/test_web_paint_canvas.py` (mouse, simulated fingers, keyboard, a 2048 x 2048 picture).
   **Needs a person:** a finger on a real tablet.
-- [ ] **P4 Sprite editor.** The paint canvas joins today's settings in the sprite tab: origin marker and presets,
+- [x] **P4 Sprite editor.** The paint canvas joins today's settings in the sprite tab: origin marker and presets,
   *Precise collision*, writing the PNG, thumbnail and collision box; D4 and D5 tests. **+** on Sprites offers *Draw
   a new sprite* and *Import*.
+  **Done 2026-12-21.** `sprite_editor.js` (the tab), `picture_file.js` (reading and delayed writing),
+  `sprite_sheet.js` (cutting frames as the desktop does), `resize_dialog.js`. Strokes are written 0.4 s after the last
+  one; `project.settled()` waits for them in the zip, the draft, Test Game, the export and before a sprite opens again,
+  so new code that reads `project.files` must await it first. The file is always a PNG: a JPEG, or a PNG two sprites
+  share, gets a new free name at the first stroke. An animation is drawn as one picture, all frames side by side with
+  their borders and origins; *Resize / Scale* works per frame and is one undo step together with the sprite's size.
+  The origin is now chosen in a list or by number, no longer by clicking the picture (lessons 2 and 3, EN + FR, say so).
+  **Limits:** the HTML5 game ignores *Precise collision* (its tooltip says so; `TODO.md`, Export); its collision box
+  still follows the drawing. Autosave of the largest example (5 MB) takes about 22 ms.
+  Guards: `tests/test_web_sprite_editor.py` (six deliberate mistakes, all caught). The wiki page still says the web cannot draw:
+  change it when this is published.
 - [ ] **P5 Frames.** Frame strip with add, duplicate, delete, move left / right (new; the desktop has no move),
   play / stop, and *show the previous frame faintly*. Opens `strip_h`, `strip_v` and `grid` sheets and saves
   `strip_h`, as the desktop does. A strip wider than 4096 px is refused before the frame is added.

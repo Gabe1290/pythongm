@@ -100,5 +100,7 @@ export function createPaintEditor({ picture, onChange = () => {}, overlay = null
   useColor();
   ready = true;
   update();
-  return { element, side, bar, below, canvas, update, close() { canvas.close(); element.remove(); } };
+  /** One more button in the bar, for what only one of the editors can do. */
+  const addCommand = (icon, title, run) => { const b = iconButton(icon, title, run); b.dataset.command = icon; bar.append(group(b)); };
+  return { element, side, bar, below, canvas, update, addCommand, close() { canvas.close(); element.remove(); } };
 }

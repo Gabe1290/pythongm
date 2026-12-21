@@ -59,7 +59,7 @@ test('every key the code asks for exists in English', () => {
   for (const [, code] of sources) for (const m of code.matchAll(/\bt\(\s*'([\w]+)'/g)) if (!m[1].endsWith('_')) used.add(m[1]);   // 'kind_' + x: a family, below
   // keys built from a value: their families must be complete
   for (const kind of ['objects', 'sprites', 'rooms', 'sounds', 'backgrounds']) used.add(`kind_${kind}`).add(`count_${kind}`);
-  for (const kind of ['objects', 'rooms']) used.add(`newName_${kind}`);
+  for (const kind of ['objects', 'rooms', 'sprites']) used.add(`newName_${kind}`);
   for (const b of ['then_actions', 'else_actions', 'sub_actions', 'actions']) used.add(`branch_${b}`);
   for (const code of ['empty', 'chars', 'reserved', 'long', 'dot']) used.add(`name_${code}`);
   for (const tool of TOOLS) used.add(`paintName_${tool}`).add(`paintHint_${tool}`);

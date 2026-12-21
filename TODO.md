@@ -1885,6 +1885,9 @@ lines rather than matching their text.
 
 ## Export
 
+- **HTML5: *Precise collision* on a sprite has no effect.** `engine.js` never reads `precise`, so web games collide by
+  the rectangle around the drawing; the desktop refines it pixel by pixel. The web editor's tooltip says so. Kivy not
+  checked. Found 2026-12-21 (`docs/WEB_PAINT_EDITORS_PLAN.md`, P4).
 - **HTML5: an older room with `bg_stretch: false` still shows its background stretched.** `engine.js` always
   stretches an untiled single `background_image`; the desktop (`runtime/room.py`) honours the flag. Rooms with
   background layers are not affected. Kivy not checked. Found 2026-12-21 (`docs/WEB_PAINT_EDITORS_PLAN.md`, P0).
