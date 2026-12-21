@@ -266,7 +266,8 @@ def test_resizing_an_animation_resizes_each_frame(studio):
     assert [sprite[k] for k in ("width", "height", "frame_width", "frame_height", "frames", "animation_type")] == [40, 8, 10, 8, 4, "strip_h"]
     assert _pixels(files["sprites/Walk.png"]) == ((40, 8), {(1 + 10 * i, 1): (50 * i + 50, 0, 0, 255) for i in range(4)})
     studio.do("undo")
-    assert studio.body("Walk")["animation_type"] == "grid" and studio.js("[c.picture.width, c.picture.height]") == [16, 16]
+    assert studio.body("Walk")["animation_type"] == "grid" and studio.js("[c.picture.width, c.picture.height]") == [8, 8]
+    assert _pixels(studio.saved()["sprites/Walk.png"]) == _pixels(_png((16, 16), paint)), "the sheet is back as it was"
 
 
 def test_frames_are_cut_like_the_desktop(studio):

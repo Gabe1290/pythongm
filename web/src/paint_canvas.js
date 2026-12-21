@@ -23,9 +23,10 @@ function checkPattern(ctx) {
 /** onChange(step): the picture changed (step: the undo step when it was undone or redone, whose picture may be another one).
  *  onPick(colour), onTool(id): the picker chose a colour / a key or the picker changed the tool.
  *  onState(): zoom, selection or undo availability may have changed.
- *  overlay(ctx, {x, y, zoom}): draws over the picture (origin marker, tile grid). */
+ *  overlay(ctx, {x, y, zoom}): draws over the picture (origin marker, tile grid).
+ *  underlay(ctx, {zoom}): draws under it, from its top left corner (the previous frame). */
 export function createPaintCanvas({ picture, label = '', options = { size: 1, filled: false }, onChange = () => {}, onPick = () => {},
-  onTool = () => {}, onState = () => {}, overlay = null }) {
+  onTool = () => {}, onState = () => {}, overlay = null, underlay = null }) {
   const view = document.createElement('div');
   view.className = 'paintView';
   const space = document.createElement('div');       // as large as the enlarged picture, so the browser scrolls
@@ -122,6 +123,7 @@ export function createPaintCanvas({ picture, label = '', options = { size: 1, fi
     const y0 = Math.max(0, Math.floor(-oy / zoom)); const y1 = Math.min(h, Math.ceil((vh - oy) / zoom));
     ctx.fillRect(x0 * zoom, y0 * zoom, (x1 - x0) * zoom, (y1 - y0) * zoom);
     ctx.imageSmoothingEnabled = false;
+    if (underlay) { ctx.save(); underlay(ctx, { zoom }); ctx.restore(); }
     if (x1 > x0 && y1 > y0) ctx.drawImage(sheet, x0, y0, x1 - x0, y1 - y0, x0 * zoom, y0 * zoom, (x1 - x0) * zoom, (y1 - y0) * zoom);
     if (select.floating) ctx.drawImage(lifted, select.rect.x * zoom, select.rect.y * zoom, lifted.width * zoom, lifted.height * zoom);
     if (grid && zoom >= 4) {

@@ -399,7 +399,8 @@ async function editSprite(name) {
   $('tabBlocks').hidden = $('tabList').hidden = true;
   const ticket = ++state.editTicket;
   try {
-    const editor = await openSpriteEditor(p, assetsOf(p), name, $('blocks'), { onChange: () => changed('sprites', name), thumbnail: browserThumbnail });
+    const editor = await openSpriteEditor(p, assetsOf(p), name, $('blocks'), { onChange: () => changed('sprites', name), thumbnail: browserThumbnail,
+      reopen: () => { if (state.project === p && ticket === state.editTicket) editSprite(name); } });
     if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }
     state.editor = Object.assign(editor, { mode: 'sprite' });
     say('');

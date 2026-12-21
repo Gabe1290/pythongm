@@ -1,7 +1,7 @@
 // A sprite's frames inside its one picture file, cut as the desktop's sprite editor cuts them
 // (SpriteEditor.load_data) and put back side by side as it saves them (strip_h).
 
-import { blankPicture, stamp } from './paint_tools.js';
+import { blankPicture } from './paint_tools.js';
 
 /** Where each frame lies in a width x height picture: [{x, y, w, h}], never empty (what cannot be cut is one frame). */
 export function frameRects(body, width, height) {
@@ -29,9 +29,19 @@ export function cutFrame(picture, { x, y, w, h }) {
 export function joinFrames(frames) {
   const { width, height } = frames[0];
   const out = blankPicture(width * frames.length, height);
-  frames.forEach((f, i) => stamp(out, f, i * width, 0));
+  const row = width * 4;
+  frames.forEach((f, i) => {
+    for (let y = 0; y < height; y++) out.data.set(f.data.subarray(y * row, (y + 1) * row), (y * out.width + i * width) * 4);
+  });
   return out;
 }
 
 /** What the sprite's data says about a picture of `n` frames of w x h (SpriteEditor.get_data). */
 export const sheetFields = (n, w, h) => ({ width: w * n, height: h, frame_width: w, frame_height: h, frames: n, animation_type: n > 1 ? 'strip_h' : 'single' });
+
+/** The picture on a canvas of its own size, for drawing it scaled. */
+export function rasterOf(picture) {
+  const canvas = new OffscreenCanvas(picture.width, picture.height);
+  canvas.getContext('2d').putImageData(new ImageData(picture.data, picture.width, picture.height), 0, 0);
+  return canvas;
+}

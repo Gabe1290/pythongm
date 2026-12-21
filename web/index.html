@@ -191,6 +191,11 @@
     .paintSide input[type="number"] { width: 4rem; }
     .paintSide input[type="range"] { width: 6rem; min-width: 0; }
     .paintSide input[type="color"] { width: 3.5rem; height: 2.2rem; padding: 0; }
+    .frameStrip .paintBar { align-items: center; }
+    .frameList { display: flex; gap: 4px; overflow-x: auto; position: relative; padding: .3rem 0; }
+    .frameThumb { flex: none; padding: 3px; font-size: .75rem; line-height: 1.1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .frameThumb canvas { background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 8px 8px; }
+    .frameThumb[aria-pressed="true"] { border-color: var(--pressed-border); box-shadow: inset 0 0 0 2px var(--pressed-border); }
     .originPreset { max-width: 6.8rem; }
     .paintTools, .paintSwatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
     .paintSwatch { height: 28px; padding: 0; border-radius: .2rem; }

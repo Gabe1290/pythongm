@@ -50,6 +50,12 @@ export const PAINT_ICONS = Object.freeze({
   mirrorV: svg('<path d="M4 6.5h8v-5z" fill="#4a90d9" stroke="currentColor" stroke-linejoin="round"/><path d="M4 9.5h8v5z" fill="none" stroke="currentColor" stroke-linejoin="round"/>' + line('M2 8h12')),
   grid: svg('<path d="M2.5 2.5h11v11h-11zM2.5 6.2h11M2.5 9.8h11M6.2 2.5v11M9.8 2.5v11" fill="none" stroke="currentColor"/>'),
   resize: svg('<rect x="2" y="7" width="7" height="7" fill="#4a90d9" stroke="currentColor"/>' + line('M2 4V2h12v12h-2M8 8l5-5M9.5 3H13v3.5')),
+  frameAdd: svg('<rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor"/>' + line('M8 5v6M5 8h6')),
+  frameLeft: svg(line('M13 8H3M7 4L3 8l4 4')),
+  frameRight: svg(line('M3 8h10M9 4l4 4-4 4')),
+  framePlay: svg('<path d="M4 2.5l9 5.5-9 5.5z" fill="#3fa34d" stroke="currentColor" stroke-width=".6" stroke-linejoin="round"/>'),
+  frameStop: svg('<rect x="3.5" y="3.5" width="9" height="9" fill="#d9534f" stroke="currentColor" stroke-width=".6"/>'),
+  framePrevious: svg('<rect x="2" y="2" width="8" height="8" fill="#4a90d9" fill-opacity=".3" stroke="currentColor" stroke-dasharray="1.5 1.5"/><rect x="6" y="6" width="8" height="8" fill="#4a90d9" stroke="currentColor"/>'),
   zoomOut: svg('<circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/>' + line('M10.5 10.5l3.5 3.5M5 7h4')),
   zoomIn: svg('<circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/>' + line('M10.5 10.5l3.5 3.5M5 7h4M7 5v4')),
 });

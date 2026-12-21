@@ -1,6 +1,6 @@
 # Drawing sprites and backgrounds in the web editor — plan
 
-Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P5.** The owner agreed
+Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P6** (sprites, P0–P5, can be published on their own once the owner says so)**.** The owner agreed
 to the plan and answered its three questions on 2026-12-21 (last section). Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
 background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
 (`docs/BACKGROUND_EDITOR_PLAN.md`).
@@ -140,16 +140,22 @@ backgrounds (P6–P8).
   `sprite_sheet.js` (cutting frames as the desktop does), `resize_dialog.js`. Strokes are written 0.4 s after the last
   one; `project.settled()` waits for them in the zip, the draft, Test Game, the export and before a sprite opens again,
   so new code that reads `project.files` must await it first. The file is always a PNG: a JPEG, or a PNG two sprites
-  share, gets a new free name at the first stroke. An animation is drawn as one picture, all frames side by side with
-  their borders and origins; *Resize / Scale* works per frame and is one undo step together with the sprite's size.
+  share, gets a new free name at the first stroke. *Resize / Scale* works per frame and is one undo step together with the sprite's size.
   The origin is now chosen in a list or by number, no longer by clicking the picture (lessons 2 and 3, EN + FR, say so).
   **Limits:** the HTML5 game ignores *Precise collision* (its tooltip says so; `TODO.md`, Export); its collision box
   still follows the drawing. Autosave of the largest example (5 MB) takes about 22 ms.
   Guards: `tests/test_web_sprite_editor.py` (six deliberate mistakes, all caught). The wiki page still says the web cannot draw:
   change it when this is published.
-- [ ] **P5 Frames.** Frame strip with add, duplicate, delete, move left / right (new; the desktop has no move),
+- [x] **P5 Frames.** Frame strip with add, duplicate, delete, move left / right (new; the desktop has no move),
   play / stop, and *show the previous frame faintly*. Opens `strip_h`, `strip_v` and `grid` sheets and saves
   `strip_h`, as the desktop does. A strip wider than 4096 px is refused before the frame is added.
+  **Done 2026-12-21.** `frame_strip.js` (the strip) and `sprite_editor.js` (`reshape`: every change of the frames is one
+  undo step, in the same history as the strokes; undoing a stroke shows the frame it was on). The file is joined into
+  `strip_h` only once something is drawn or a frame changes; until then an opened sheet, whatever its layout, keeps its
+  bytes. *Frames (side by side)* still cuts an imported strip and can now be undone. Any key or press outside the strip
+  stops the animation at the frame shown, as on the desktop. The previous frame is shown under the drawing at 30 %, never
+  on the first frame. The 2048 limit is now per frame. Guard: `tests/test_web_sprite_frames.py` (random add / duplicate /
+  delete compared with the desktop's `FrameTimeline`; six deliberate mistakes, all caught).
 
 **Backgrounds**
 - [ ] **P6 Backgrounds in the project.** Create (blank), import as a background (**+** on Backgrounds), open in a

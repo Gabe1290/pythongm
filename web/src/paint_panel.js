@@ -19,11 +19,11 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
-export function createPaintEditor({ picture, onChange = () => {}, overlay = null }) {
+export function createPaintEditor({ picture, onChange = () => {}, overlay = null, underlay = null }) {
   const options = { size: 1, filled: false };
   let ready = false;
   const canvas = createPaintCanvas({
-    picture, options, overlay, onChange, label: t('paintArea'),
+    picture, options, overlay, underlay, onChange, label: t('paintArea'),
     onPick: (color) => showColor(color),
     onTool: () => update(),
     onState: () => { if (ready) update(); },
