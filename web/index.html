@@ -197,6 +197,12 @@
     .frameThumb canvas { background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 8px 8px; }
     .frameThumb[aria-pressed="true"] { border-color: var(--pressed-border); box-shadow: inset 0 0 0 2px var(--pressed-border); }
     .originPreset { max-width: 6.8rem; }
+    .bgSettings { margin: .6rem 0; padding: .1rem .5rem .4rem; border: 1px solid var(--border); border-radius: .3rem; min-width: 0; }
+    .bgSettings legend { padding: 0 .3rem; }
+    .bgLarge { display: flex; gap: .75rem; align-items: flex-start; }
+    .repeatDialog { background: var(--surface); color: inherit; border: 1px solid var(--border-strong); border-radius: .4rem; max-width: 95vw; max-height: 95vh; }
+    .repeatDialog h2 { margin: 0 0 .4rem; font-size: 1.1rem; }
+    .repeatDialog canvas { cursor: default; }
     .paintTools, .paintSwatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
     .paintSwatch { height: 28px; padding: 0; border-radius: .2rem; }
     .paintButton { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0; }

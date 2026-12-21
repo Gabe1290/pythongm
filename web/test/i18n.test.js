@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { CATALOGS, LANGUAGES, LANGUAGE_NAMES, pickLanguage, setLanguage, t } from '../src/i18n.js';
 import { TOOLS } from '../src/paint_panel.js';
+import { TILE_FIELDS } from '../src/tile_sheet.js';
 
 const en = CATALOGS.en;
 const SRC = new URL('../src/', import.meta.url);
@@ -59,10 +60,11 @@ test('every key the code asks for exists in English', () => {
   for (const [, code] of sources) for (const m of code.matchAll(/\bt\(\s*'([\w]+)'/g)) if (!m[1].endsWith('_')) used.add(m[1]);   // 'kind_' + x: a family, below
   // keys built from a value: their families must be complete
   for (const kind of ['objects', 'sprites', 'rooms', 'sounds', 'backgrounds']) used.add(`kind_${kind}`).add(`count_${kind}`);
-  for (const kind of ['objects', 'rooms', 'sprites']) used.add(`newName_${kind}`);
+  for (const kind of ['objects', 'rooms', 'sprites', 'backgrounds']) used.add(`newName_${kind}`);
   for (const b of ['then_actions', 'else_actions', 'sub_actions', 'actions']) used.add(`branch_${b}`);
   for (const code of ['empty', 'chars', 'reserved', 'long', 'dot']) used.add(`name_${code}`);
   for (const tool of TOOLS) used.add(`paintName_${tool}`).add(`paintHint_${tool}`);
+  for (const field of Object.keys(TILE_FIELDS)) { used.add(`bg_${field}`); if (!field.startsWith('tile_')) used.add(`bg_${field}Hint`); }
   const missing = [...used].filter((k) => !(k in en));
   assert.deepEqual(missing, []);
 });

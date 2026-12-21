@@ -1,6 +1,6 @@
 # Drawing sprites and backgrounds in the web editor — plan
 
-Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P7** (P0–P6 can be published once the owner says so)**.** The owner agreed
+Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P8** (P0–P7 can be published once the owner says so)**.** The owner agreed
 to the plan and answered its three questions on 2026-12-21 (last section). Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
 background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
 (`docs/BACKGROUND_EDITOR_PLAN.md`).
@@ -169,8 +169,15 @@ backgrounds (P6–P8).
   middle under the active tab, which now opens again; the room editor did not wait for a picture being written.
   Guards: `tests/test_web_backgrounds.py` and two Node tests (six deliberate mistakes; one got through at first, and its
   test was made stricter).
-- [ ] **P7 Background editor.** `web/src/background_editor.js`: the paint canvas on one image, *Tiling* and
+- [x] **P7 Background editor.** `web/src/background_editor.js`: the paint canvas on one image, *Tiling* and
   *Tilesheet grid* settings with the grid drawn over the picture, and a "repeated 3 x 3" preview for checking seams.
+  **Done 2026-12-21.** `tile_sheet.js` (the grid: the desktop's fields, limits and starting values; its tiles compared with
+  the desktop's on 60 random sheets), `tiling_preview.js` (a window, as large as the page allows). As on the desktop, all
+  grid numbers are written when one changes and none before; settings never touch the picture's file and are not undo
+  steps. They also work on a picture too large to draw on. Tiles under 3 screen pixels are not outlined. Guard:
+  `tests/test_web_background_settings.py` (six deliberate mistakes, all caught).
+  **For P8:** nothing reads a background's own *Tile horizontally / vertically* yet, on the desktop either: a game uses
+  the room's. Take them as the starting values when a room is given the background.
 - [ ] **P8 Background in a room.** D11's drop-down and flags beside the room's background colour, with undo; old
   single-background rooms are converted exactly as `_migrate_backgrounds` does. The web room, Test Game and the
   desktop engine show the same frame.
