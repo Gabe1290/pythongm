@@ -1,0 +1,150 @@
+# Drawing sprites and backgrounds in the web editor — plan
+
+Written 2026-12-21. Resume state: the checkboxes under **Units**. Nothing is started; the decisions below are
+proposals for the owner to confirm. Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
+background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
+(`docs/BACKGROUND_EDITOR_PLAN.md`).
+
+## Why
+
+On the web a student can only import pictures. To draw a hero, or change one pixel of a lesson's ball, they need
+another program or the desktop IDE. Backgrounds are worse off: the web cannot create one, open one, or put one in
+a room.
+
+## Where things stand (checked in the code, 2026-12-21)
+
+| | Desktop | Web today |
+|---|---|---|
+| New sprite | blank 32 x 32 PNG, origin 16, 16, editor opens (`core/ide/_assets.py`) | **+** opens the file picker only |
+| Sprite editor | 8 tools, brush 1–16, palette, frames, mirror, resize / scale, zoom, grid, undo | frames in a strip, speed, origin (`web/src/sprite_editor.js`) |
+| New background | asset with no file; the editor starts blank | none; an imported picture always becomes a sprite |
+| Background editor | same tools on one image + tiling and tileset settings | none |
+| Background in a room | eight layers, set in the properties panel | drawn, but cannot be chosen |
+
+The desktop editors share their tools, so the web needs **one paint surface used twice**, plus a frame strip for
+sprites and a settings panel for backgrounds.
+
+**Two existing bugs found while planning (P0):**
+1. *Web:* the room editor reads `tile_horizontal` / `tile_vertical` on background **layers**; the real keys are
+   `tile_h` / `tile_v`. It also ignores `stretch`, and shows a layer whose `visible` is missing (the game hides it).
+   So a room with tiled or stretched layers looks different from the game.
+2. *Desktop:* `examples/raycast_4`'s `spr_face` has `animation_type: "strip"`, which `SpriteEditor.load_data` does
+   not know. With 4 frames it finds none and falls back to one **blank** frame; saving would erase the picture.
+   (Read in the code, not yet reproduced.)
+
+## Decisions (proposed)
+
+- **D1 One paint module, no library.** Plain JS like the rest of `web/`. The pixel work (`paint_tools.js`) takes an
+  RGBA array and has no DOM, so Node can test it; the canvas (`paint_canvas.js`) only shows and points.
+- **D2 The desktop's tools and pixels.** Pencil, eraser, picker, fill, line, rectangle, ellipse, select; same keys
+  (P E I G L R O S), brush sizes, 16 colours. The algorithms are ported, and a differential test compares them with
+  the desktop's Python tools pixel by pixel.
+- **D3 The desktop's file format.** Always PNG; frames in one horizontal strip; the same metadata as
+  `SpriteEditor.get_data` and `BackgroundEditor.get_data`. Unknown keys are kept. Adding a frame does **not** move
+  the origin (today's web *Frames* box does; it stays for cutting an imported strip).
+- **D4 Never rewrite a picture nobody drew on.** Opening a sprite, or changing only its speed, origin or tiling,
+  leaves the file's bytes alone. A JPEG becomes a PNG at the first pixel changed; the old file is removed, and the
+  new path must be free.
+- **D5 Write through.** Each finished stroke goes to the project (the web has no per-editor Save), so tabs,
+  autosave and Test Game always see the current picture. PNG encoding is asynchronous: closing the tab, Save, Test
+  Game and Export must wait for the last write.
+- **D6 Undo in the editor**, one step per stroke, storing only the changed rectangle, with a memory cap (about
+  64 MB, oldest steps dropped). As in the room editor, history ends when the tab closes.
+- **D7 Size limits.** New sprite 32 x 32; new background 640 x 480 (the size of a new room; the desktop falls back
+  to 1024 x 768). Drawing up to 2048 x 2048; larger pictures (import allows 4096) open with settings only, and a
+  message says why.
+- **D8 Touch first.** Pointer events; one finger draws, two fingers scroll and zoom; visible − / + zoom and Undo
+  buttons; tool buttons at least 40 px. Ctrl + wheel zooms.
+- **D9 Same interface, same words.** Tools in a left strip, canvas in the centre, frames below, settings where the
+  desktop has them (origin and tiling in the editor, not in the Properties pane). Words come from the desktop's
+  `SpriteEditor` / `BackgroundEditor` translations, in all ten languages.
+- **D10 No name shared by a sprite and a background.** The HTML5 game keeps both in one table, so one would replace
+  the other. The web refuses it when creating, importing or renaming.
+- **D11 One background per room first.** The room gets a *Background* drop-down with *Tile horizontally*,
+  *Tile vertically* and *Stretch*, which edits layer 0. A project's other seven layers are kept and drawn, not
+  edited. Placing tiles from a tileset is a separate, later plan.
+
+## Units
+
+One commit each, pushed; full web tests in Chromium after each. Sprites (P1–P5) can be published before
+backgrounds (P6–P8).
+
+**Before starting**
+- [ ] **P0 Fix the two bugs above.** Web layers drawn as the engine does (`_drawBgLayers`); the desktop reads
+  `"strip"` as `strip_h`, and never replaces a picture it could not cut with a blank one. One commit each, with a
+  test that fails first.
+- [ ] **P1 Spike: exact pixels.** A canvas 2D context stores premultiplied colour, so a half-transparent pixel can
+  change slightly on load and save. 19 of the 309 example PNGs have such pixels. Compare, in Chromium and Firefox:
+  (a) canvas 2D; (b) decoding with `premultiplyAlpha: 'none'` read back through WebGL; (c) our own small PNG writer
+  (`CompressionStream`). Also time fill, undo and PNG writing at 640 x 480 and 2048 x 2048. *Go when* a load → one
+  pixel changed → save leaves every other pixel identical, or the owner accepts the measured difference.
+
+**Sprites**
+- [ ] **P2 Pixel tools without a screen.** `web/src/paint_tools.js` and `paint_history.js`: the eight tools, mirror,
+  resize (nine anchors), scale, changed-rectangle undo. Node tests, plus the differential test against
+  `sprite_tools.py` over random strokes. Scaling is smoothed by Qt, so only its size and edges are compared.
+- [ ] **P3 Paint canvas.** `web/src/paint_canvas.js`: chequerboard, integer zoom 1–64, pixel grid, brush outline,
+  shape preview, moving selection, mouse / touch / keyboard. Colour panel: 16 colours, any colour, transparency.
+  Strokes interrupted by the browser are undone.
+- [ ] **P4 Sprite editor.** The paint canvas joins today's settings in the sprite tab: origin marker and presets,
+  *Precise collision*, writing the PNG, thumbnail and collision box; D4 and D5 tests. **+** on Sprites offers *Draw
+  a new sprite* and *Import*.
+- [ ] **P5 Frames.** Frame strip with add, duplicate, delete, move left / right (new; the desktop has no move),
+  play / stop, and *show the previous frame faintly*. Opens `strip_h`, `strip_v` and `grid` sheets and saves
+  `strip_h`, as the desktop does. A strip wider than 4096 px is refused before the frame is added.
+
+**Backgrounds**
+- [ ] **P6 Backgrounds in the project.** Create (blank), import as a background (**+** on Backgrounds), open in a
+  tab, rename, delete. References in `set_background` and tiles are renamed too (a limit noted in WEB_IDE_LITE).
+  D10's check.
+- [ ] **P7 Background editor.** `web/src/background_editor.js`: the paint canvas on one image, *Tiling* and
+  *Tilesheet grid* settings with the grid drawn over the picture, and a "repeated 3 x 3" preview for checking seams.
+- [ ] **P8 Background in a room.** D11's drop-down and flags beside the room's background colour, with undo; old
+  single-background rooms are converted exactly as `_migrate_backgrounds` does. The web room, Test Game and the
+  desktop engine show the same frame.
+
+**Finish**
+- [ ] **P9 Languages and small screens.** All ten catalogues complete; the editor usable at 1500, 1024 and 768 px,
+  by keyboard, and in the three themes.
+- [ ] **P10 Round trip.** Draw on the web → open and save in the desktop editors → reopen on the web: same pixels
+  and metadata, both ways (`tools/compare_projects.py`). Chromium and Firefox.
+- [ ] **P11 Lessons and documentation.** Wiki `Web-Editor` (EN + FR); lesson 1 or 2 gains an optional "draw your
+  own" step (EN + FR), with the ready-made pictures still offered; `WEB_IDE_LITE_PLAN.md`, `PROJECT_STATUS.md`,
+  CLAUDE.md. Publishing only with the owner's go-ahead.
+
+## Checks
+
+- Tests that matter most: tools equal to the desktop's pixel by pixel; an untouched picture byte-identical; no
+  stroke lost when a tab closes or Test Game starts at once; undo / redo back to the exact pixels.
+- Each new guard is checked by breaking the code once.
+- The Node tests run only in the publish workflow unless Node is installed: install it on the development machine
+  before P2. Browser tests need Playwright and otherwise skip silently (`-rs`).
+- **People, not tests:** a student draws a sprite with a mouse and with a finger on a tablet; someone looks at the
+  tool icons in the three themes.
+
+## Risks
+
+| Risk | Answer |
+|---|---|
+| Half-transparent pixels change on save | P1 decides before anything is built on it; D4 |
+| The last stroke is lost because PNG writing is asynchronous | D5, with a test that closes and plays immediately |
+| Large backgrounds are slow or fill the memory | D6, D7; P1 measures them |
+| Two fingers draw instead of scrolling | D8; a second finger cancels the stroke; tested on a real tablet |
+| Autosave rewrites the whole project after each stroke | the existing 1.5 s delay; measured in P4 with a large project |
+| Web and desktop tools drift apart | the differential test runs both |
+
+## Not in scope
+
+Eight-layer editing, the tile palette, layers inside a picture, text on pictures, filters, animated GIF import,
+a sound editor, changing the desktop editors (apart from P0).
+
+## Size
+
+About 5–7 sessions: P0–P1 one, P2–P3 one to two, P4–P5 one to two, P6–P8 one, P9–P11 one. The largest unknowns are
+exact pixels (P1) and touch (P3).
+
+## Questions for the owner
+
+1. **Order:** sprites first and published on their own (proposed), or both together?
+2. **Junior:** the same eight tools as Beginner (proposed), or a shorter set (pencil, eraser, fill, picker)?
+3. **New background size:** 640 x 480 like a new room (proposed), or the desktop's 1024 x 768?

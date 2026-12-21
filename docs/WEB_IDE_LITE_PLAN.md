@@ -420,7 +420,8 @@ play, sound). Until then the table above is a stand-in, not a verdict.
     back -- the earlier "do not open" (W2 notes, `samples.json`) is too strong; fonts/scripts are simply not
     listed or editable, and Play skips `execute_script` ("Unknown action" in the game's messages).
 
-**Later stages (not scheduled)**: sprite pixel editor; background editor; extensions one by one
+**Later stages (not scheduled)**: sprite pixel editor and background editor
+(planned in `docs/WEB_PAINT_EDITORS_PLAN.md`); extensions one by one
 (each needs a JS-side action schema + the existing `export_html5.js`); WebSerial/WebUSB for
 Thymio and micro:bit (Chromium only); offline bundle (service worker + the deferred Pyodide
 offline bundle, TODO.md).
