@@ -46,8 +46,11 @@ _CONTAINER_EVENTS = ("keyboard", "keyboard_press", "keyboard_release")
 
 # action name -> {param name: asset category} for actions whose asset-
 # referencing parameter has no typed param_type to key off of.
+# These two show a background, or a sprite when no background has the name
+# ("background" in show_highscore is a colour, so it is not listed).
 _UNTYPED_ASSET_PARAMS = {
-    "draw_background": {"background": "backgrounds"},
+    "set_background": ("background", "background_name"),
+    "draw_background": ("background", "background_name"),
 }
 
 
@@ -66,6 +69,14 @@ class AssetUsage:
     location: str
     object_name: Optional[str] = None
     room_name: Optional[str] = None
+
+
+def _room_backgrounds(room_data: Dict[str, Any]) -> List[Any]:
+    """The backgrounds a room names: the older single one and its layers."""
+    layers = room_data.get("backgrounds")
+    return [room_data.get("background_image")] + [
+        layer.get("background_image") for layer in (layers if isinstance(layers, list) else [])
+        if isinstance(layer, dict)]
 
 
 def find_asset_usages(project_data: Dict[str, Any], asset_type: str,
@@ -94,6 +105,9 @@ def find_asset_usages(project_data: Dict[str, Any], asset_type: str,
         objects = {}
     if not isinstance(rooms, dict):
         rooms = {}
+
+    names_a_picture = asset_type == "backgrounds" or (
+        asset_type == "sprites" and asset_name not in (assets.get("backgrounds") or {}))
 
     # --- Object-level fields (sprite, parent) ---
     if asset_type == "sprites":
@@ -124,9 +138,8 @@ def find_asset_usages(project_data: Dict[str, Any], asset_type: str,
             action_name = action.get("action")
             params = action.get("parameters") if isinstance(action.get("parameters"), dict) else {}
 
-            category = _UNTYPED_ASSET_PARAMS.get(action_name, {})
-            for param_name, param_category in category.items():
-                if param_category == asset_type and params.get(param_name) == asset_name:
+            for param_name in _UNTYPED_ASSET_PARAMS.get(action_name, ()):
+                if names_a_picture and params.get(param_name) == asset_name:
                     usages.append(AssetUsage(
                         "action_param", f"{_obj_name} / {event_name} / {action_name}",
                         object_name=_obj_name))
@@ -175,7 +188,7 @@ def find_asset_usages(project_data: Dict[str, Any], asset_type: str,
     for room_name, room_data in rooms.items():
         if not isinstance(room_data, dict):
             continue
-        if asset_type == "backgrounds" and room_data.get("background_image") == asset_name:
+        if asset_type == "backgrounds" and asset_name in _room_backgrounds(room_data):
             usages.append(AssetUsage("room_background", f"{room_name} (room background)",
                                       room_name=room_name))
         if asset_type == "backgrounds":

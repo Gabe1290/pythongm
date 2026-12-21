@@ -24,11 +24,6 @@ see `docs/PROJECT_STATUS.md`.)
 
 ## IDE features
 
-### Desktop: a background used only as a room's background layer counts as unused (found 2026-12-21)
-`utils/asset_usage.py` looks at a room's `background_image` and `tiles`, not at its eight `backgrounds` layers, nor at
-*Set Background*: *Clean up unused assets* offers such a background for deletion (it goes to the trash), and deleting it
-gives no warning. The web editor counts them.
-
 ### Object editor: no field for an object's depth
 
 Found 2026-12-06 while writing the maze_3 course (lesson 6). Objects carry

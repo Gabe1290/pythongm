@@ -123,6 +123,46 @@ def test_draw_background_untyped_param():
     assert any(u.kind == "action_param" and "draw_background" in u.location for u in usages)
 
 
+def _project(rooms=None, actions=(), backgrounds=("bg_sky",)):
+    return {"assets": {
+        "backgrounds": {name: {} for name in backgrounds},
+        "sprites": {"spr_a": {}},
+        "objects": {"obj_a": {"events": {"create": {"actions": list(actions)}}}},
+        "rooms": rooms or {},
+    }}
+
+
+def test_room_background_layer():
+    """A background shown by one of a room's eight layers is in use, hidden or not."""
+    for visible in (True, False):
+        data = _project({"rm_1": {"background_image": "", "backgrounds": [
+            {"background_image": "", "visible": False}, {"background_image": "bg_sky", "visible": visible},
+            {"background_image": "bg_sky", "visible": True}]}})
+        usages = find_asset_usages(data, "backgrounds", "bg_sky")
+        assert [(u.kind, u.room_name) for u in usages] == [("room_background", "rm_1")]
+        assert "backgrounds" not in find_unused_assets(data)
+    broken = _project({"rm_1": {"backgrounds": [None, "bg_sky", {}]}, "rm_2": {"backgrounds": None}})
+    assert find_unused_assets(broken)["backgrounds"] == ["bg_sky"]
+
+
+@pytest.mark.parametrize("action, param", [("set_background", "background"), ("draw_background", "background"),
+                                           ("set_background", "background_name")])
+def test_background_actions_name_a_background_or_a_sprite(action, param):
+    data = _project(actions=[{"action": action, "parameters": {param: "bg_sky"}}])
+    assert [u.kind for u in find_asset_usages(data, "backgrounds", "bg_sky")] == ["action_param"]
+    sprite = _project(actions=[{"action": action, "parameters": {param: "spr_a"}}])
+    assert [u.kind for u in find_asset_usages(sprite, "sprites", "spr_a")] == ["action_param"]
+    # a background of the same name is the one the action shows
+    both = _project(actions=[{"action": action, "parameters": {param: "spr_a"}}], backgrounds=("spr_a",))
+    assert find_asset_usages(both, "sprites", "spr_a") == []
+    assert len(find_asset_usages(both, "backgrounds", "spr_a")) == 1
+
+
+def test_a_high_score_colour_is_not_a_background():
+    data = _project(actions=[{"action": "show_highscore", "parameters": {"background": "bg_sky"}}])
+    assert find_asset_usages(data, "backgrounds", "bg_sky") == []
+
+
 def test_play_sound_plugin_action_is_found():
     # play_sound lives in plugins/audio_actions.py, not the static
     # ACTION_TYPES dict — get_action_type() returns None for it until
