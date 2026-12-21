@@ -134,7 +134,7 @@
    "custom_execute_script": "📜 Exécuter un script Script: Argument 0: Argument 1: Argument 2: Argument 3: Argument 4:",
    "custom_exit_event": "🚪 Quitter l'événement",
    "custom_game_end": "🛑🎮 Terminer le jeu",
-   "custom_if_collision": "❓💥 Si collision Décalage X: ? Décalage Y: ? Contre: any Négation: false",
+   "custom_if_collision": "❓💥 Si collision Décalage X: ? Décalage Y: ? Contre: n'importe lequel Négation: false",
    "custom_if_object_exists": "❓ Si l'objet existe Objet: (aucun) Négation: false",
    "custom_restart_game": "🔁🎮 Redémarrer le Jeu",
    "custom_set_background": "🖼️ Définir l'arrière-plan Arrière-plan: Visible: true Premier plan: false Répéter horizontalement: false Répéter verticalement: false Vitesse de défilement horizontal: ? Vitesse de défilement vertical: ?",
