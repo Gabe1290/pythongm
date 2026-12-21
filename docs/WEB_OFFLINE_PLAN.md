@@ -2,7 +2,7 @@
 
 Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
 D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
-editor's own address and the installed app).
+editor's own address and the installed app). OF0 done 2026-12-21; next **OF1**.
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 
@@ -68,7 +68,7 @@ or making the Google Sites embed work offline (see O3).
 - **D6 — Projects stay where they are.** Drafts stay in IndexedDB, saving stays the `.zip`.
   The editor asks the browser to keep its storage (`navigator.storage.persist()`) so a full
   disk does not silently evict the cached editor or the drafts; the answer is only reported,
-  never required.
+  never required, and it is asked only from a user action (Firefox shows a prompt; OF0).
 
 ## Open questions for the owner
 
@@ -79,7 +79,7 @@ or making the Google Sites embed work offline (see O3).
   in `THIRD_PARTY_LICENSES.md`), *not* cached by default; a menu entry *"Make Python games work
   offline (17 MB)"* caches them on that device. Play and Export then embed them in the game page
   (the desktop's `EMBEDDED_PYODIDE` format), because the sandboxed game iframe is not served by the
-  worker (to confirm in OF0).
+  worker (confirmed in OF0).
   (c) Always cache them: simplest, but every device pays 17 MB for the few Python examples.
 - **O2 — Installable app (web app manifest + icons)?** Recommended **yes**: it costs one manifest
   and two icons, and on a Chromebook it is the natural "use it without the browser bar" path.
@@ -92,11 +92,31 @@ or making the Google Sites embed work offline (see O3).
 
 ## Units
 
-- [ ] **OF0 — Spike (throwaway, findings written here).** In headless Chromium, with a 20-line
-  worker under `web/serve.py`: does the worker serve (a) the Blockly iframe (same origin; expected
-  yes), (b) requests from the sandboxed `srcdoc` game iframe (expected **no**: opaque origin),
-  (c) a reload with `set_offline(True)`; what `navigator.storage.estimate()` reports; Firefox too.
-  The answer to (b) decides how OF6 feeds Pyodide to a game. Nothing committed but the notes.
+- [x] **OF0 — Spike (throwaway, findings written here). Done 2026-12-21.** A copy of `web/` served
+  under `/pythongm/` (like Pages) by `web/serve.py`, with a probe worker that cached every same-origin
+  GET (network first) and recorded what it saw; headless Chromium 161 and Firefox 162 (Playwright 1.66).
+  The two browsers agreed on every point:
+  - **The worker registers and controls the editor** at `/pythongm/` (`127.0.0.1` is a secure context).
+  - **(a) The Blockly iframe is served by the worker** (it is controlled; `blockly_compressed.js` went
+    through it).
+  - **(b) The sandboxed `srcdoc` game iframe is NOT.** A `<script src>` in it loads straight from the
+    network (the worker never sees it), and a `fetch()` of a site file from it *fails* (opaque origin,
+    no CORS headers on the site). So offline, the game page may contain **no** outside `src` and must
+    not fetch site files -- true today (Play inlines engine, pako and the data), and OF2 pins it.
+  - **(e) A `blob:` URL made by the editor does not run as a script** in the sandboxed iframe either.
+  - **Handing 25 MB to the game iframe** (Pyodide is ~17 MB): inline in the `srcdoc` (the desktop export's
+    `EMBEDDED_PYODIDE` format) took 915 ms in Chromium, 635 ms in Firefox; a transferred `ArrayBuffer`
+    sent by `postMessage` took 23 / 8 ms. **Decision for OF6: inline**, for Play and Export alike -- one
+    path, the format the engine already reads, and the cost (under a second) is paid only by Python games.
+    `postMessage` stays a later optimisation; it would need a second loading path in the engine.
+  - **(c) Offline reload works:** with the network off, the editor reopened from the worker's cache
+    (title, all 21 toolbar/menu buttons, no page error), and an outside fetch failed as expected.
+  - **(d) Storage:** quota ~10.7 GB (Chromium), ~1.6 GB (Firefox) on this box; the editor used ~2 MB.
+    `navigator.storage.persist()` returned `false` in Chromium (it grants by engagement / installation),
+    and in Firefox it **asks the user** and the promise waits for the answer (headless: forever). So D6
+    is refined: ask only from a user action (the "available offline" menu entry or the Python download),
+    never on page load, and never wait on the answer.
+
 - [ ] **OF1 — The offline list.** `tools/gen_web_data.py` writes `web/data/offline.json`
   (`{"version": <hash>, "files": [{"path", "size", "sha256"}]}`). It lists exactly what the
   publish workflow ships: the exclusions (`test/`, `package.json`, `lessons/`, plus `serve.py`,
