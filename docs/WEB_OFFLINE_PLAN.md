@@ -1,0 +1,158 @@
+# The web editor without a connection (offline + install)
+
+Written 2026-12-21. Status: **plan, awaiting the owner's choices on O1–O3.** No code yet.
+Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
+(CLAUDE.md session-limit rule).
+
+## Goal
+
+After **one** visit to https://gabe1290.github.io/pythongm/, the web editor opens and works
+with no connection: the editor, every language, the lessons, Blockly, Play and Export. A
+student on a Chromebook can also *install* it (it gets its own window and a shelf icon).
+When a new version is published, it reaches the cached copy without ever reloading the page
+under a student who is working.
+
+Not a goal: anything that needs a server (there is none), syncing projects between devices,
+or making the Google Sites embed work offline (see O3).
+
+## What exists today (measured 2026-12-21)
+
+- **Everything the editor fetches comes from its own address.** `web/index.html` loads one
+  module (`src/app.js`); the rest is relative `fetch()`es: `data/actions.json`,
+  `data/editions.json`, `data/events.json`, `data/blank_project.json`, `data/i18n/<lang>.json`,
+  `data/tutorials/**` (the lesson pages and their pictures), `data/runtime/{template.html,
+  engine.js, pako.min.js, notices.json}` (Play and Export), and `data/blockly/**` (the Blockly
+  page, loaded in a same-origin iframe). No CDN, no fonts from outside.
+- **Size of the published site:** about 6.2 MB on disk in `web/`, of which the publish workflow
+  ships less (it removes `test/`, `package.json`, `lessons/`). Biggest parts: `data/blockly`
+  2.2 MB, `data/tutorials` 1.8 MB, `data/i18n` 0.8 MB, `src` 0.5 MB.
+- **Projects are already local.** A project is opened from and saved to a `.zip`; the open project
+  is autosaved as a draft in IndexedDB (`src/store.js`) and offered back on the next visit.
+- **Play** builds the game page in the editor (`src/play.js` + `src/bundle.js`) and runs it in an
+  `<iframe sandbox="allow-scripts allow-modals">` written with `srcdoc`, so the game has an
+  *opaque origin* on purpose (it cannot reach the drafts). **Export** writes the same page as a
+  file; since 2026-08 that file is self-contained (pako is inlined).
+- **The one outside fetch: Pyodide**, for games that use Python (`execute_code`; the match-3
+  examples). The engine loads it from `cdn.jsdelivr.net/pyodide/v0.26.4/` *inside the game
+  iframe*. The desktop export can instead embed the Pyodide core files in the page
+  (`export/HTML5/pyodide_bundle.py`: pinned version and SHA-256 per file, cached in
+  `~/.pygamemaker/pyodide_cache/`; `EMBEDDED_PYODIDE` in `engine.js`), about 17 MB more. The web
+  editor does not offer that. Note: a Python game in the web editor's Play has **never been
+  verified even online** (WEB_IDE_LITE_PLAN W4 notes).
+- **No service worker, no web app manifest.** Hosting is GitHub Pages (HTTPS, a project site
+  under `/pythongm/`), published only by the manual *Publish web editor* workflow.
+- **Local testing:** `web/serve.py` serves on `127.0.0.1`, which browsers treat as a secure
+  context, so a service worker can be tested locally. The browser tests use Playwright
+  (Chromium, Firefox), which can switch a page's network off (`context.set_offline(True)`).
+
+## Decisions (recommended; the owner may change them before work starts)
+
+- **D1 — A hand-written service worker (`web/sw.js`), no Workbox, no build step.** The site has
+  no bundler and no npm dependencies; a ~150-line worker keeps it that way and stays readable as a
+  teaching example.
+- **D2 — Cache the whole editor on the first visit** (everything in the offline list, ~6 MB), not
+  page by page as it is used. Otherwise a lesson or a language the student never opened online is
+  missing in class. The list is **generated** (`tools/gen_web_data.py` writes
+  `web/data/offline.json`: every file the published site holds, with its size and SHA-256) and a
+  freshness test fails when it is stale, like the other generated data.
+- **D3 — A version is the hash of that list.** The worker's cache is named after it, so a
+  publish that changes any file is a new version and an unchanged publish is not.
+- **D4 — Site files: cache first.** Once installed, the editor never waits for the network.
+  The worker only answers same-origin `GET`s for files in the list; anything else goes to the
+  network untouched (and fails offline, as it should).
+- **D5 — Updates never reload by themselves.** A new version installs in the background and
+  waits; the editor shows a small notice, *"A new version is ready — Reload"*. Reload flushes the
+  draft first. A version that is never accepted takes over the next time every tab is closed.
+- **D6 — Projects stay where they are.** Drafts stay in IndexedDB, saving stays the `.zip`.
+  The editor asks the browser to keep its storage (`navigator.storage.persist()`) so a full
+  disk does not silently evict the cached editor or the drafts; the answer is only reported,
+  never required.
+
+## Open questions for the owner
+
+- **O1 — Python games offline?** Pyodide is ~17 MB (the core files the desktop export already
+  pins), against ~6 MB for the whole editor.
+  (a) Not offline: keep loading it from the CDN, and say so in the editor and the wiki.
+  (b) **Recommended:** publish the pinned files with the site (`data/pyodide/`, MPL-2.0, notice
+  in `THIRD_PARTY_LICENSES.md`), *not* cached by default; a menu entry *"Make Python games work
+  offline (17 MB)"* caches them on that device. Play and Export then embed them in the game page
+  (the desktop's `EMBEDDED_PYODIDE` format), because the sandboxed game iframe is not served by the
+  worker (to confirm in OF0).
+  (c) Always cache them: simplest, but every device pays 17 MB for the few Python examples.
+- **O2 — Installable app (web app manifest + icons)?** Recommended **yes**: it costs one manifest
+  and two icons, and on a Chromebook it is the natural "use it without the browser bar" path.
+  No (only offline in the browser tab) is also coherent.
+- **O3 — The Google Sites embed.** A service worker inside an iframe on another site is
+  *partitioned* (Chrome keys its storage by the top-level site, other browsers may block it).
+  Recommended: support offline only at the editor's own address and the installed app, and say
+  so in the hosting doc; the embed keeps working online exactly as now. (W0b, the real embed
+  test, is still a human step.)
+
+## Units
+
+- [ ] **OF0 — Spike (throwaway, findings written here).** In headless Chromium, with a 20-line
+  worker under `web/serve.py`: does the worker serve (a) the Blockly iframe (same origin; expected
+  yes), (b) requests from the sandboxed `srcdoc` game iframe (expected **no**: opaque origin),
+  (c) a reload with `set_offline(True)`; what `navigator.storage.estimate()` reports; Firefox too.
+  The answer to (b) decides how OF7 feeds Pyodide to a game. Nothing committed but the notes.
+- [ ] **OF1 — The offline list.** `tools/gen_web_data.py` writes `web/data/offline.json`
+  (`{"version": <hash>, "files": [{"path", "size", "sha256"}]}`). It lists exactly what the
+  publish workflow ships: the exclusions (`test/`, `package.json`, `lessons/`, plus `serve.py`,
+  `README.md`, `__pycache__`) move to one place both use, and a test pins the workflow's `rm` line to
+  it. Tests: freshness (regenerating changes nothing), every listed file exists with that hash,
+  every file the editor fetches (the `fetch()`es above, the Blockly page's scripts and message
+  files, the tutorial pictures) is listed.
+- [ ] **OF2 — The service worker.** `web/sw.js` (install: fetch every listed file into
+  `pygm-web-<version>`, fail the install if any is missing; activate: delete other `pygm-web-*`
+  caches; fetch: D4). `src/app.js` registers it on `http(s)` only (never `file://`; the editor
+  already refuses `file://`). The publish workflow needs no change (the worker is a file of the
+  site). Browser tests (Chromium + Firefox): load once, go offline, reload → the editor opens;
+  open a tutorial, an object's Blockly tab, Play a project, Export; switch language offline.
+- [ ] **OF3 — Updates (D5).** The notice and its Reload button, in the ten interface languages
+  (`web/src/i18n/`; check the Node tests' SAME list, run `tools/run_web_node_tests.py`). Browser
+  test with two versions served one after the other: the old page keeps working, shows the notice,
+  and after Reload runs the new version with the draft intact; an unchanged publish shows nothing.
+- [ ] **OF4 — Saying where it stands.** A quiet "Offline" mark in the toolbar while the network
+  is gone, and *"Available offline"* (with the cache size and the persist answer, D6) in the ☰ menu
+  once the install finished; a first visit that is interrupted says the editor is not ready
+  offline yet instead of failing later. Ten languages.
+- [ ] **OF5 — Installable (if O2 = yes).** `web/manifest.webmanifest` (name, `start_url` and
+  `scope` `./`, `display: standalone`, theme colours from `docs/web_look/colors.json`), icons 192
+  and 512 px (plus a maskable one) made from `resources/icon.png` by the generator, `<link
+  rel="manifest">` in `index.html`. Test: Chromium's DevTools protocol
+  (`Page.getInstallabilityErrors`) reports no error; the icons are listed in `offline.json`.
+- [ ] **OF6 — Python games (per O1).** For (b): the generator copies the pinned Pyodide core files
+  into `web/data/pyodide/` from the desktop's checked cache (same SHA-256 table, never a fresh
+  unpinned download); the menu entry caches them; `play.js`/Export embed them when the project
+  uses Python and the files are cached, else fall back to the CDN with a clear message offline.
+  Browser test: a match-3 example plays offline after the download; and first, the online check
+  W4 never did. For (a): only the message and the wiki sentence.
+- [ ] **OF7 — Documentation.** `docs/WEB_HOSTING.md` (how caching and updates work, how to force a
+  fresh copy, O3), wiki `Web-Editor` EN + FR (*Using it without internet*, *Installing it*),
+  WEB_IDE_LITE_PLAN's "Later stages" pointing here, PROJECT_STATUS. Publishing the site and the wiki
+  stays a separate step that needs the owner's approval.
+
+## Testing
+
+- Browser tests follow the web set's rules (CLAUDE.md 2026-12-21): Playwright from a scratch
+  `--target` install, `LANG=en_US.UTF-8 LANGUAGE=en`, skip cleanly without Playwright (read `-rs`).
+  Each test serves the site from its own `web/serve.py` instance on a fresh port, so caches and
+  registrations never leak between tests (a worker is tied to its origin).
+- Offline is real: `context.set_offline(True)`, then a reload, then the action; not a mocked
+  `fetch`. Every test also checks the page logged no error.
+- Mutation-check each unit (drop a file from the list, skip `skipWaiting` gating, break the cache
+  name), as for the other web plans.
+- Not automatable, for the QA checklist: installing on a real Chromebook, a school's managed
+  Chrome policy, and a lesson taught with the Wi-Fi off.
+
+## Risks
+
+| Risk | Mitigation |
+|---|---|
+| A student keeps an old cached version forever. | D3/D5: every publish is a new version; the notice; a stale version takes over at the next full close. WEB_HOSTING.md says how to force it. |
+| A bad publish gets cached everywhere. | The install fails as a whole if any file is missing (never half a version); the previous version stays until the new one is complete. |
+| Drafts lost on update. | Reload flushes the draft first; draft format is guarded by `project_format.js` already. |
+| Storage eviction on a full or managed device. | D6 asks for persistence and reports it; the `.zip` remains the real save, as the lessons already teach. |
+| The game iframe bypasses the worker. | OF0 measures it before OF6 is designed around it. |
+| Google Sites embed. | O3: documented as online-only. |
+| Pyodide licence and size. | MPL-2.0 notice; opt-in per device (O1 b); pinned hashes reused from the desktop. |
