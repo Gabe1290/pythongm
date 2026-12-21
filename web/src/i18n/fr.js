@@ -119,7 +119,7 @@ export default {
   undo: 'Annuler', redo: 'Rétablir', erase: 'Gomme',
   eraseHint: 'Retirer en cliquant ou en glissant (ou avec le bouton droit)',
   toFront: 'Au premier plan', toBack: 'À l’arrière-plan',
-  roomObject: 'Objet', roomGrid: 'Grille', roomSnap: 'Aimanter', roomWidth: 'Largeur', roomHeight: 'Hauteur', roomBackground: 'Fond',
+  roomObject: 'Objet', roomGrid: 'Grille', roomSnap: 'Aimanter', roomStretch: 'Étirer',
   roomInfo: '{n} instance(s)',
   roomInfoSelected: '{n} instance(s) · {object} en {x}, {y}',
   resizePane: 'Glisser pour redimensionner',

@@ -3,7 +3,7 @@
 
 import { t } from './i18n.js';
 import { drawLayer, visibleLayers } from './background_layers.js';
-import { History, addCommand, removeCommand, moveCommand, reorderCommand, propertyCommand, newInstance,
+import { History, addCommand, removeCommand, moveCommand, reorderCommand, propertyCommand, backgroundCommand, backgroundLayers, newInstance,
   instancesAt, footprint, objectOf, clampSize, snap } from './room_model.js';
 
 const IMAGE_TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', bmp: 'image/bmp', webp: 'image/webp' };
@@ -24,7 +24,7 @@ export async function loadImage(project, path) {
 }
 
 /** Returns { name, refreshAssets(), close() }. onChange() runs after every change to the room.
- *  fields: where Width / Height / Background Color go (the properties pane, as on the desktop); without it they
+ *  fields: where the room's size, colour and background go (the properties pane, as on the desktop); without it they
  *  stay in the editor's own row. Grid and Snap stay with the editor either way, as on the desktop's room toolbar. */
 export async function openRoomEditor(project, assets, name, container, { onChange = () => {}, fields = null } = {}) {
   const room = assets.get('rooms', name);
@@ -36,6 +36,7 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   let selected = null;
   let tool = 'place';
   let gesture = null;
+  let choice = 0;                   // of a background: loading its picture takes a moment
 
   const canvas = el('canvas', { className: 'roomCanvas', tabIndex: 0 });
   const palette = el('select', { className: 'palette' });
@@ -44,6 +45,9 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   const width = el('input', { type: 'number', className: 'roomWidth' });
   const height = el('input', { type: 'number', className: 'roomHeight' });
   const color = el('input', { type: 'color', className: 'roomColor' });
+  const picture = el('select', { className: 'roomBackground' });
+  const flags = Object.fromEntries([['tile_h', 'roomTileH'], ['tile_v', 'roomTileV'], ['stretch', 'roomStretch']]
+    .map(([key, className]) => [key, el('input', { type: 'checkbox', className })]));
   const info = el('p', { className: 'muted roomInfo' });
   const undo = button(t('undo'), () => step(() => history.undo()), 'Ctrl+Z');
   const redo = button(t('redo'), () => step(() => history.redo()), 'Ctrl+Y');
@@ -52,10 +56,13 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   const front = button(t('toFront'), () => reorder(true));
   const back = button(t('toBack'), () => reorder(false));
   const labelled = (text, input) => el('label', {}, `${text} `, input);
+  const properties = [labelled(t('paneWidth'), width), labelled(t('paneHeight'), height), labelled(t('paneBackgroundColor'), color),
+    labelled(t('paneBackground'), picture), labelled(t('bg_tileH'), flags.tile_h), labelled(t('bg_tileV'), flags.tile_v),
+    labelled(t('roomStretch'), flags.stretch)];
   const root = el('div', { className: 'roomEditor' },
     el('div', { className: 'row' }, labelled(t('roomObject'), palette), erase, undo, redo, del, front, back),
     el('div', { className: 'row' }, labelled(t('roomGrid'), grid), labelled(t('roomSnap'), snapBox),
-      ...(fields ? [] : [labelled(t('roomWidth'), width), labelled(t('roomHeight'), height), labelled(t('roomBackground'), color)])),
+      ...(fields ? [] : properties)),
     el('div', { className: 'roomScroll' }, canvas), info);
 
   const infoOf = (object) => looks.get(object) || plain;
@@ -73,13 +80,44 @@ export async function openRoomEditor(project, assets, name, container, { onChang
       looks.set(object, { image, w: fw, h: fh, ox: Number(sprite?.origin_x) || 0, oy: Number(sprite?.origin_y) || 0 });
     }
     const used = [room.background_image, ...(room.backgrounds || []).map((l) => l?.background_image), ...(room.tiles || []).map((t) => t?.background_name)];
-    for (const bg of new Set(used.filter(Boolean))) backgrounds.set(bg, await loadImage(project, assets.get('backgrounds', bg)?.file_path));
+    for (const bg of new Set(used.filter(Boolean))) await loadBackground(bg);
   }
+  async function loadBackground(bg) { backgrounds.set(bg, await loadImage(project, assets.get('backgrounds', bg)?.file_path)); }
 
   function fillPalette() {
     const current = palette.value;
     palette.replaceChildren(...assets.names('objects').map((n) => el('option', { value: n, textContent: n })));
     if (assets.has('objects', current)) palette.value = current;
+  }
+
+  /** The first layer when the game shows it. A hidden layer, or one without a picture, counts as no background. */
+  function shownBackground() {
+    const [layer] = backgroundLayers(room);
+    return layer.visible && layer.background_image ? layer : null;
+  }
+
+  function drawBackgroundFields() {
+    const layer = shownBackground();
+    const names = assets.names('backgrounds');
+    if (layer && !names.includes(layer.background_image)) names.push(layer.background_image);     // deleted since: still say so
+    if (names.join('\n') !== picture.dataset.names) {
+      picture.dataset.names = names.join('\n');
+      picture.replaceChildren(el('option', { value: '', textContent: t('paneNone') }), ...names.map((n) => el('option', { value: n, textContent: n })));
+    }
+    picture.value = layer?.background_image || '';
+    for (const [key, box] of Object.entries(flags)) { box.checked = Boolean(layer?.[key]); box.disabled = !layer; }
+    if (layer?.tile_h || layer?.tile_v || Number(layer?.hspeed) || Number(layer?.vspeed)) flags.stretch.disabled = true;   // the game never stretches a repeated picture
+  }
+
+  async function chooseBackground(bg) {
+    const asked = ++choice;
+    if (!bg) { step(() => history.run(backgroundCommand(room, { visible: false, background_image: '' }))); return; }
+    await project.settled();                         // it may have been drawn a moment ago
+    await loadBackground(bg);
+    if (asked !== choice) return;                    // another one was chosen meanwhile
+    // It starts repeated or not as the background itself is set; from then on the room's own boxes decide.
+    const own = assets.get('backgrounds', bg);
+    step(() => history.run(backgroundCommand(room, { visible: true, background_image: bg, tile_h: Boolean(own?.tile_horizontal), tile_v: Boolean(own?.tile_vertical) })));
   }
 
   function changed() {
@@ -135,6 +173,7 @@ export async function openRoomEditor(project, assets, name, container, { onChang
     }
     for (const [input, value] of [[width, w], [height, h]]) if (document.activeElement !== input) input.value = value;
     color.value = /^#[0-9a-f]{6}$/i.test(room.background_color || '') ? room.background_color : '#87ceeb';
+    drawBackgroundFields();
     undo.disabled = !history.canUndo; redo.disabled = !history.canRedo;
     del.disabled = front.disabled = back.disabled = !selected;
     erase.setAttribute('aria-pressed', String(tool === 'erase'));
@@ -267,12 +306,14 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   width.onchange = () => step(() => history.run(propertyCommand(room, 'width', clampSize(width.value, clampSize(room.width, 1024)))) || (draw(), false));
   height.onchange = () => step(() => history.run(propertyCommand(room, 'height', clampSize(height.value, clampSize(room.height, 768)))) || (draw(), false));
   color.onchange = () => step(() => history.run(propertyCommand(room, 'background_color', color.value)));
+  picture.onchange = () => chooseBackground(picture.value);
+  for (const [key, box] of Object.entries(flags)) box.onchange = () => step(() => history.run(backgroundCommand(room, { [key]: box.checked })));
   grid.onchange = snapBox.onchange = () => draw();
 
   await loadLooks();
   fillPalette();
   container.replaceChildren(root);
-  if (fields) fields.replaceChildren(labelled(t('paneWidth'), width), labelled(t('paneHeight'), height), labelled(t('paneBackgroundColor'), color));
+  if (fields) fields.replaceChildren(...properties);
   draw();
   return {
     name,

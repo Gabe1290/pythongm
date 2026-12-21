@@ -120,7 +120,7 @@ export default {
   undo: 'Отменить', redo: 'Повторить', erase: 'Ластик',
   eraseHint: 'Щёлкните или проведите, чтобы удалить (или правой кнопкой мыши)',
   toFront: 'На передний план', toBack: 'На задний план',
-  roomObject: 'Объект', roomGrid: 'Сетка', roomSnap: 'Привязка', roomWidth: 'Ширина', roomHeight: 'Высота', roomBackground: 'Фон',
+  roomObject: 'Объект', roomGrid: 'Сетка', roomSnap: 'Привязка', roomStretch: 'Растянуть',
   roomInfo: 'экземпляры: {n}',
   roomInfoSelected: 'экземпляры: {n} · {object} в {x}, {y}',
   resizePane: 'Потяните, чтобы изменить размер',

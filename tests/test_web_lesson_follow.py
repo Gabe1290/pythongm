@@ -111,8 +111,8 @@ def _room_setup(page, old, new, width, height, colour=None):
         box.fill(str(value))
         box.dispatch_event("change")
     if colour:
-        page.get_by_label("Background").fill(colour)
-        page.get_by_label("Background").dispatch_event("change")
+        page.get_by_label("Background Color").fill(colour)
+        page.get_by_label("Background Color").dispatch_event("change")
 
 
 def _place(page, obj, *points):

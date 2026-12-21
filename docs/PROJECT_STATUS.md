@@ -439,7 +439,7 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
   (rewritten for the new layout by WEB_DESKTOP_LOOK U7); L3 (Pong), L4 (Parent setting), L5 (Breakout) and L6 (wrap-up) done 2026-12-16 -- **closed**;
   published 2026-12-16 (Pages run 49920592155, live wiki `02bf32f`).
 - `WEB_PAINT_EDITORS_PLAN.md` — drawing sprites and backgrounds in the web editor. **Open**: plan agreed
-  2026-12-21, P0 (two bug fixes), P1 (exact pixels: `web/src/png.js`), P2 (tools and undo), P3 (the canvas and its panel), P4 (the sprite editor), P5 (frames) P6 (backgrounds: create, import, draw, rename) and P7 (their tiling and tilesheet settings) done; not published yet; next is P8 (a background in a room).
+  2026-12-21, P0 (two bug fixes), P1 (exact pixels: `web/src/png.js`), P2 (tools and undo), P3 (the canvas and its panel), P4 (the sprite editor), P5 (frames) P6 (backgrounds: create, import, draw, rename), P7 (their tiling and tilesheet settings) and P8 (a background in a room) done; not published yet; next is P9 (languages and small screens).
 - `WEB_DESKTOP_LOOK_PLAN.md` — the web editor laid out like the desktop IDE. **U0–U8 done 2026-12-16**
   (toolbar with the desktop's names, asset tree, Properties pane, tabs, Default/Light/Dark themes,
   small-screen drawers, lessons 1–2 and the wiki page updated). **Published 2026-12-16** (Pages run 49833961940,

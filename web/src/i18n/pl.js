@@ -120,7 +120,7 @@ export default {
   undo: 'Cofnij', redo: 'Ponów', erase: 'Gumka',
   eraseHint: 'Kliknij lub przeciągnij, aby usunąć (albo prawym przyciskiem myszy)',
   toFront: 'Na wierzch', toBack: 'Na spód',
-  roomObject: 'Obiekt', roomGrid: 'Siatka', roomSnap: 'Przyciąganie', roomWidth: 'Szerokość', roomHeight: 'Wysokość', roomBackground: 'Tło',
+  roomObject: 'Obiekt', roomGrid: 'Siatka', roomSnap: 'Przyciąganie', roomStretch: 'Rozciągnij',
   roomInfo: 'instancje: {n}',
   roomInfoSelected: 'instancje: {n} · {object} w {x}, {y}',
   resizePane: 'Przeciągnij, aby zmienić rozmiar',

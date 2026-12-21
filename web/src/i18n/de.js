@@ -119,7 +119,7 @@ export default {
   undo: 'Rückgängig', redo: 'Wiederholen', erase: 'Radierer',
   eraseHint: 'Durch Klicken oder Ziehen entfernen (oder mit der rechten Maustaste)',
   toFront: 'Nach vorne', toBack: 'Nach hinten',
-  roomObject: 'Objekt', roomGrid: 'Raster', roomSnap: 'Einrasten', roomWidth: 'Breite', roomHeight: 'Höhe', roomBackground: 'Hintergrund',
+  roomObject: 'Objekt', roomGrid: 'Raster', roomSnap: 'Einrasten', roomStretch: 'Strecken',
   roomInfo: '{n} Instanz(en)',
   roomInfoSelected: '{n} Instanz(en) · {object} bei {x}, {y}',
   resizePane: 'Ziehen, um die Größe zu ändern',

@@ -120,7 +120,7 @@ export default {
   undo: 'Razveljavi', redo: 'Uveljavi', erase: 'Radirka',
   eraseHint: 'Kliknite ali povlecite za brisanje (ali z desnim gumbom miške)',
   toFront: 'V ospredje', toBack: 'V ozadje',
-  roomObject: 'Objekt', roomGrid: 'Mreža', roomSnap: 'Pripni', roomWidth: 'Širina', roomHeight: 'Višina', roomBackground: 'Ozadje',
+  roomObject: 'Objekt', roomGrid: 'Mreža', roomSnap: 'Pripni', roomStretch: 'Raztegni',
   roomInfo: 'primerki: {n}',
   roomInfoSelected: 'primerki: {n} · {object} na {x}, {y}',
   resizePane: 'Povlecite za spremembo velikosti',

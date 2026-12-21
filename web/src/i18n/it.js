@@ -119,7 +119,7 @@ export default {
   undo: 'Annulla', redo: 'Ripeti', erase: 'Gomma',
   eraseHint: 'Togli facendo clic o trascinando (oppure con il tasto destro)',
   toFront: 'In primo piano', toBack: 'In secondo piano',
-  roomObject: 'Oggetto', roomGrid: 'Griglia', roomSnap: 'Aggancia', roomWidth: 'Larghezza', roomHeight: 'Altezza', roomBackground: 'Sfondo',
+  roomObject: 'Oggetto', roomGrid: 'Griglia', roomSnap: 'Aggancia', roomStretch: 'Adatta',
   roomInfo: '{n} istanza/e',
   roomInfoSelected: '{n} istanza/e · {object} in {x}, {y}',
   resizePane: 'Trascina per ridimensionare',

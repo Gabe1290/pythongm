@@ -54,6 +54,42 @@ export function propertyCommand(room, key, value) {
   };
 }
 
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const emptyLayer = () => ({ visible: false, foreground: false, background_image: '', x: 0, y: 0, tile_h: false, tile_v: false,
+  hspeed: 0, vspeed: 0, stretch: false });
+
+/** The room's eight background layers as the desktop edits them (_migrate_backgrounds in
+ *  widgets/enhanced_properties_panel.py): the older single background becomes the first one. A single background
+ *  that the game shows because every layer is hidden does too, so that what is edited is what is seen. */
+export function backgroundLayers(room) {
+  const saved = Array.isArray(room.backgrounds) && isObj(room.backgrounds[0]) ? room.backgrounds : [];
+  const layers = saved.map((l) => (isObj(l) ? { ...l } : emptyLayer()));
+  if (!layers.length || (room.background_image && !layers.some((l) => l.visible))) {
+    layers[0] = emptyLayer();
+    if (room.background_image) {
+      Object.assign(layers[0], { visible: true, background_image: room.background_image,
+        tile_h: room.tile_horizontal ?? false, tile_v: room.tile_vertical ?? false,
+        hspeed: room.bg_hspeed ?? 0, vspeed: room.bg_vspeed ?? 0, stretch: room.bg_stretch ?? true });
+    }
+  }
+  while (layers.length < 8) layers.push(emptyLayer());
+  return layers.slice(0, 8);
+}
+
+/** Changes the first layer; the other seven are kept. A room without a picture there also forgets its older single
+ *  background, which the game would show again as soon as no layer is visible. */
+export function backgroundCommand(room, change) {
+  const layers = backgroundLayers(room);
+  if (Object.entries(change).every(([key, value]) => layers[0][key] === value)) return null;
+  Object.assign(layers[0], change);
+  const commands = [propertyCommand(room, 'backgrounds', layers)];
+  if (!layers[0].background_image && room.background_image) commands.push(propertyCommand(room, 'background_image', ''));
+  return {
+    apply(r) { for (const c of commands) c.apply(r); },
+    revert(r) { for (const c of commands) c.revert(r); },
+  };
+}
+
 export class History {
   constructor(room, limit = 200) { this.room = room; this.done = []; this.undone = []; this.limit = limit; }
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { History, addCommand, removeCommand, moveCommand, reorderCommand, propertyCommand, newInstance, instancesAt, clampSize, snap } from '../src/room_model.js';
+import { History, addCommand, removeCommand, moveCommand, reorderCommand, propertyCommand, backgroundCommand, backgroundLayers, newInstance, instancesAt, clampSize, snap } from '../src/room_model.js';
 
 const room = () => ({ width: 320, instances: [{ object_name: 'a', x: 0, y: 0, extra: 1 }, { object: 'b', x: 32, y: 0 }] });
 const info = () => ({ w: 32, h: 32, ox: 0, oy: 0 });
@@ -47,4 +47,18 @@ test('sizes and snapping', () => {
   assert.equal(clampSize('abc', 99), 99);
   assert.equal(snap(95, 32), 64);
   assert.equal(snap(95.6, 0), 96);
+});
+
+test('a background goes in the first layer, and undoes back to the older single one', () => {
+  const r = { background_image: 'old', tile_vertical: true }; const h = new History(r);
+  const original = structuredClone(r);
+  assert.equal(h.run(backgroundCommand(r, { background_image: 'old' })), false);      // it is already shown
+  h.run(backgroundCommand(r, { background_image: 'sky', stretch: false }));
+  assert.equal(r.backgrounds.length, 8);
+  assert.deepEqual([r.backgrounds[0].background_image, r.backgrounds[0].visible, r.backgrounds[0].tile_v, r.backgrounds[0].stretch], ['sky', true, true, false]);
+  h.run(backgroundCommand(r, { visible: false, background_image: '' }));
+  assert.equal(r.background_image, '');                                                  // or the game would show it again
+  assert.equal(backgroundLayers(r)[0].visible, false);
+  while (h.undo());
+  assert.deepEqual(r, original);
 });

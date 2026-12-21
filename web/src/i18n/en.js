@@ -120,7 +120,7 @@ export default {
   undo: 'Undo', redo: 'Redo', erase: 'Erase',
   eraseHint: 'Remove by clicking or dragging (or use the right button)',
   toFront: 'To front', toBack: 'To back',
-  roomObject: 'Object', roomGrid: 'Grid', roomSnap: 'Snap', roomWidth: 'Width', roomHeight: 'Height', roomBackground: 'Background',
+  roomObject: 'Object', roomGrid: 'Grid', roomSnap: 'Snap', roomStretch: 'Stretch',
   roomInfo: '{n} instance(s)',
   roomInfoSelected: '{n} instance(s) · {object} at {x}, {y}',
   resizePane: 'Drag to resize',

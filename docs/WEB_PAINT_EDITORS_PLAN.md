@@ -1,6 +1,6 @@
 # Drawing sprites and backgrounds in the web editor — plan
 
-Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P8** (P0–P7 can be published once the owner says so)**.** The owner agreed
+Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P9** (P0–P8 can be published once the owner says so)**.** The owner agreed
 to the plan and answered its three questions on 2026-12-21 (last section). Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
 background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
 (`docs/BACKGROUND_EDITOR_PLAN.md`).
@@ -178,9 +178,16 @@ backgrounds (P6–P8).
   `tests/test_web_background_settings.py` (six deliberate mistakes, all caught).
   **For P8:** nothing reads a background's own *Tile horizontally / vertically* yet, on the desktop either: a game uses
   the room's. Take them as the starting values when a room is given the background.
-- [ ] **P8 Background in a room.** D11's drop-down and flags beside the room's background colour, with undo; old
+- [x] **P8 Background in a room.** D11's drop-down and flags beside the room's background colour, with undo; old
   single-background rooms are converted exactly as `_migrate_backgrounds` does. The web room, Test Game and the
   desktop engine show the same frame.
+  **Done 2026-12-21.** *Background* with *Tile horizontally / vertically* and *Stretch* under the room's colour in the
+  Properties pane (`backgroundLayers` / `backgroundCommand` in `web/src/room_model.js`); 100 random rooms convert as
+  `_migrate_backgrounds` converts them. Two differences from the desktop's window, on purpose: choosing a picture also
+  makes the layer visible, and *None* also empties the older `background_image`, which the game would otherwise show
+  again. A room whose layers are all hidden while an older single background shows gets that one as its first layer.
+  Choosing a background starts from its own repeat settings; a repeated one cannot be stretched, as in the game.
+  Frames compared with `engine.js` and `runtime/room.py`. Guard: `tests/test_web_room_background.py`.
 
 **Finish**
 - [ ] **P9 Languages and small screens.** All ten catalogues complete; the editor usable at 1500, 1024 and 768 px,

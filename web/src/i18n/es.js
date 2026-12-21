@@ -119,7 +119,7 @@ export default {
   undo: 'Deshacer', redo: 'Rehacer', erase: 'Borrar',
   eraseHint: 'Quitar haciendo clic o arrastrando (o con el botón derecho)',
   toFront: 'Al frente', toBack: 'Al fondo',
-  roomObject: 'Objeto', roomGrid: 'Cuadrícula', roomSnap: 'Alinear', roomWidth: 'Ancho', roomHeight: 'Alto', roomBackground: 'Fondo',
+  roomObject: 'Objeto', roomGrid: 'Cuadrícula', roomSnap: 'Alinear', roomStretch: 'Estirar',
   roomInfo: '{n} instancia(s)',
   roomInfoSelected: '{n} instancia(s) · {object} en {x}, {y}',
   resizePane: 'Arrastra para cambiar el tamaño',

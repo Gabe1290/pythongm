@@ -120,7 +120,7 @@ export default {
   undo: 'Скасувати', redo: 'Повторити', erase: 'Гумка',
   eraseHint: 'Клацніть або проведіть, щоб видалити (або правою кнопкою миші)',
   toFront: 'На передній план', toBack: 'На задній план',
-  roomObject: "Об'єкт", roomGrid: 'Сітка', roomSnap: "Прив'язка", roomWidth: 'Ширина', roomHeight: 'Висота', roomBackground: 'Тло',
+  roomObject: "Об'єкт", roomGrid: 'Сітка', roomSnap: "Прив'язка", roomStretch: 'Розтягнути',
   roomInfo: 'екземпляри: {n}',
   roomInfoSelected: 'екземпляри: {n} · {object} у {x}, {y}',
   resizePane: 'Потягніть, щоб змінити розмір',
