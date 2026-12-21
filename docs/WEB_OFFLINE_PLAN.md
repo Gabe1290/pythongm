@@ -94,7 +94,7 @@ or making the Google Sites embed work offline (see O3).
   worker under `web/serve.py`: does the worker serve (a) the Blockly iframe (same origin; expected
   yes), (b) requests from the sandboxed `srcdoc` game iframe (expected **no**: opaque origin),
   (c) a reload with `set_offline(True)`; what `navigator.storage.estimate()` reports; Firefox too.
-  The answer to (b) decides how OF7 feeds Pyodide to a game. Nothing committed but the notes.
+  The answer to (b) decides how OF6 feeds Pyodide to a game. Nothing committed but the notes.
 - [ ] **OF1 — The offline list.** `tools/gen_web_data.py` writes `web/data/offline.json`
   (`{"version": <hash>, "files": [{"path", "size", "sha256"}]}`). It lists exactly what the
   publish workflow ships: the exclusions (`test/`, `package.json`, `lessons/`, plus `serve.py`,
