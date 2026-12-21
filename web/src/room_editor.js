@@ -2,6 +2,7 @@
 // order, undo/redo. Pointer events throughout, so a tablet works like a mouse.
 
 import { t } from './i18n.js';
+import { drawLayer, visibleLayers } from './background_layers.js';
 import { History, addCommand, removeCommand, moveCommand, reorderCommand, propertyCommand, newInstance,
   instancesAt, footprint, objectOf, clampSize, snap } from './room_model.js';
 
@@ -90,24 +91,17 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   function removeSelected() { if (selected && history.run(removeCommand(room, [selected]))) changed(); }
   function reorder(toFront) { if (selected && history.run(reorderCommand(room, selected, toFront))) changed(); }
 
-  function drawImageLayer(ctx, image, tileX, tileY, x = 0, y = 0) {
-    if (!image) return;
-    for (let ty = y; ty < canvas.height; ty += image.height) {
-      for (let tx = x; tx < canvas.width; tx += image.width) { ctx.drawImage(image, tx, ty); if (!tileX) break; }
-      if (!tileY) break;
-    }
-  }
-
   function draw() {
     const w = clampSize(room.width, 1024); const h = clampSize(room.height, 768);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = room.background_color || '#87CEEB';
     ctx.fillRect(0, 0, w, h);
-    drawImageLayer(ctx, backgrounds.get(room.background_image), room.tile_horizontal, room.tile_vertical);
-    for (const layer of room.backgrounds || []) {
-      if (layer && layer.visible !== false) drawImageLayer(ctx, backgrounds.get(layer.background_image), layer.tile_horizontal, layer.tile_vertical, layer.x || 0, layer.y || 0);
-    }
+    const layers = visibleLayers(room);
+    const drawLayers = (foreground) => {
+      for (const layer of layers) if (Boolean(layer.foreground) === foreground) drawLayer(ctx, layer, backgrounds.get(layer.background_image), w, h);
+    };
+    drawLayers(false);
     for (const t of room.tiles || []) {
       const image = backgrounds.get(t.background_name);
       if (image) ctx.drawImage(image, t.tile_x, t.tile_y, t.width, t.height, t.x, t.y, t.width, t.height);
@@ -126,6 +120,7 @@ export async function openRoomEditor(project, assets, name, container, { onChang
       }
       ctx.restore();
     }
+    drawLayers(true);
     if (snapBox.checked) {
       const g = gridSize();
       ctx.beginPath();
