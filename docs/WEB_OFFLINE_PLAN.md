@@ -2,7 +2,7 @@
 
 Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
 D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
-editor's own address and the installed app). OF0 and OF1 done 2026-12-21; next **OF2**.
+editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21; next **OF3**.
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 
@@ -136,12 +136,28 @@ or making the Google Sites embed work offline (see O3).
   the USB route still copies the whole `web/` folder, `serve.py` included. Tests:
   `tests/test_web_offline_list.py` (13, all six mutations caught); `test_web_hosting.py` builds its
   site folder with the same code.
-- [ ] **OF2 — The service worker.** `web/sw.js` (install: fetch every listed file into
+- [x] **OF2 — The service worker.** `web/sw.js` (install: fetch every listed file into
   `pygm-web-<version>`, fail the install if any is missing; activate: delete other `pygm-web-*`
   caches; fetch: D4). `src/app.js` registers it on `http(s)` only (never `file://`; the editor
   already refuses `file://`). The publish workflow needs no change (the worker is a file of the
   site). Browser tests (Chromium + Firefox): load once, go offline, reload → the editor opens;
   open a tutorial, an object's Blockly tab, Play a project, Export; switch language offline.
+  **Done 2026-12-21.** As built: `web/sw.js` (~70 lines) is hand-written except its `VERSION` line,
+  which `tools/web_offline.py` writes (the browser installs a new worker only when the worker file
+  changes, so it must carry the list's version; a worker out of step counts as stale). Install fetches
+  `data/offline.json` with `no-store`, refuses a list of another version, caches every file with
+  `cache: 'reload'` (skips the 10-minute Pages HTTP cache) and deletes its cache if any file fails, so no
+  half version is left. Activate deletes other `pygm-web-*` caches and claims the open tabs, so the first
+  visit is already served offline without a reload (a *new* version still waits, D5). Fetch answers
+  from the cache by path, ignoring the query (`?lang=fr`); the folder itself means `index.html`;
+  `data/offline.json` always goes to the network. Registration is `web/src/offline.js`, never awaited,
+  never throws, `updateViaCache: 'none'`. **Not on this computer's own address** (`127.0.0.1`,
+  `localhost`, `[::1]`: `web/serve.py`, the USB route, where the editor is served from the disk anyway
+  and a cache would only hide a developer's edits and slow every other browser test) unless the address
+  has `?sw=on`; `?sw=off` turns it off anywhere. Tests: `tests/test_web_offline_browser.py` (10;
+  Chromium + Firefox: install, offline reload, new project, Play, Export, Blockly, a lesson, French
+  never loaded online; a missing file fails the install cleanly; no worker on loopback; the game page
+  loads nothing by URL); seven mutations all caught.
 - [ ] **OF3 — Updates (D5).** The notice and its Reload button, in the ten interface languages
   (`web/src/i18n/`; check the Node tests' SAME list, run `tools/run_web_node_tests.py`). Browser
   test with two versions served one after the other: the old page keeps working, shows the notice,

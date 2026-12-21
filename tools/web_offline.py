@@ -6,6 +6,7 @@ copies them with --site) and the offline list use it, so what is published and w
 worker caches can never drift apart.
 
     web/data/offline.json   {"format", "version", "bytes", "files": [{"path", "size", "sha256"}]}
+    web/sw.js               the service worker (hand-written); only its VERSION line is written here
                             every file of the site the editor may load, for the service worker to
                             cache on the first visit (D2). "version" is a hash of the list, so any
                             change to any file makes a new version and an unchanged site does not (D3).
@@ -22,6 +23,7 @@ the list after writing the other data, so regenerating the data never leaves it 
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -38,6 +40,8 @@ EXCLUDED_FILES = ("package.json", "serve.py", "README.md")
 # Published, but not in the list: the list itself, and the service worker (the browser fetches and
 # updates its worker on its own; caching it would only get in the way).
 NOT_LISTED = (LIST_NAME, "sw.js")
+WORKER = "sw.js"
+VERSION_LINE = re.compile(r"^const VERSION = '([0-9a-f]*)';$", re.M)
 TEXT_SUFFIXES = (".html", ".js", ".json", ".css", ".svg", ".txt", ".webmanifest", ".md")
 
 
@@ -79,14 +83,37 @@ def render(data):
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 
 
+def worker_version(web=WEB):
+    """The VERSION written in sw.js (None without a worker or its line)."""
+    f = web / WORKER
+    m = f.is_file() and VERSION_LINE.search(f.read_text(encoding="utf-8"))
+    return m.group(1) if m else None
+
+
 def write(web=WEB):
+    data = build(web)
     with open(web / LIST_NAME, "w", encoding="utf-8", newline="\n") as f:
-        f.write(render(build(web)))
+        f.write(render(data))
+    # The browser installs a new worker only when sw.js changes, so it carries the list's version.
+    worker = web / WORKER
+    if worker.is_file():
+        text = worker.read_text(encoding="utf-8")
+        if not VERSION_LINE.search(text):
+            raise ValueError(f"web/{WORKER} has no line: const VERSION = '...';")
+        new = VERSION_LINE.sub(f"const VERSION = '{data['version']}';", text, count=1)
+        if new != text:
+            with open(worker, "w", encoding="utf-8", newline="\n") as f:
+                f.write(new)
 
 
 def is_stale(web=WEB):
     f = web / LIST_NAME
-    return not f.is_file() or json.loads(f.read_text(encoding="utf-8")) != build(web)
+    if not f.is_file():
+        return True
+    data = build(web)
+    if json.loads(f.read_text(encoding="utf-8")) != data:
+        return True
+    return (web / WORKER).is_file() and worker_version(web) != data["version"]
 
 
 def copy_site(dest, web=WEB):

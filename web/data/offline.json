@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "d7a5a8c1f258b0a1",
- "bytes": 4973189,
+ "version": "547f8e9d7e62ab5b",
+ "bytes": 4974756,
  "files": [
   {
    "path": "data/actions.json",
@@ -1510,8 +1510,8 @@
   },
   {
    "path": "src/app.js",
-   "size": 41151,
-   "sha256": "c7d7af775dfc945f20f3d4e4dcab4f6837051f052442cbf09cb2f78655f91f3f"
+   "size": 41291,
+   "sha256": "f7778904b51d5a2ae76dd8153d3732e2f6ae516f7491344cab1d46092333ff56"
   },
   {
    "path": "src/asset_import.js",
@@ -1657,6 +1657,11 @@
    "path": "src/object_parent.js",
    "size": 622,
    "sha256": "216f41e322cf0f2c914e5bee81dc283e9d8a252560c5c9c34453e22ca95efcdd"
+  },
+  {
+   "path": "src/offline.js",
+   "size": 1427,
+   "sha256": "05df52a76064662aaaebf5a4e9a7fe35ed9be439e556093699fb24905e73ddd9"
   },
   {
    "path": "src/paint_canvas.js",

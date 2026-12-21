@@ -25,6 +25,7 @@ import { validateNewAssetName } from './asset_name.js';
 import { parentChoices } from './object_parent.js';
 import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
+import { registerWorker } from './offline.js';
 
 const $ = (id) => document.getElementById(id);
 const state = { theme: null, drawers: null, tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null, picturesAs: 'sprites' };
@@ -904,6 +905,7 @@ async function init() {
   render();
   await offerRecovery();
   window.pygmWeb = state;   // handle for the browser test
+  state.worker = registerWorker();   // offline (OF2): never awaited, never fails the editor
 }
 
 init();
