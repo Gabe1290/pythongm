@@ -1,6 +1,6 @@
 # Drawing sprites and backgrounds in the web editor — plan
 
-Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P1.** The owner agreed
+Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P2.** The owner agreed
 to the plan and answered its three questions on 2026-12-21 (last section). Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
 background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
 (`docs/BACKGROUND_EDITOR_PLAN.md`).
@@ -79,11 +79,36 @@ backgrounds (P6–P8).
   is cut row by row, and a picture that cannot be cut is shown whole (`tests/test_sprite_editor_unknown_strip.py`);
   its thumbnail shows the first frame. New desktop backgrounds are 640 x 480. Left over: the HTML5 game ignores
   `bg_stretch: false` (`TODO.md`, Export).
-- [ ] **P1 Spike: exact pixels.** A canvas 2D context stores premultiplied colour, so a half-transparent pixel can
+- [x] **P1 Spike: exact pixels.** A canvas 2D context stores premultiplied colour, so a half-transparent pixel can
   change slightly on load and save. 19 of the 309 example PNGs have such pixels. Compare, in Chromium and Firefox:
   (a) canvas 2D; (b) decoding with `premultiplyAlpha: 'none'` read back through WebGL; (c) our own small PNG writer
   (`CompressionStream`). Also time fill, undo and PNG writing at 640 x 480 and 2048 x 2048. *Go when* a load → one
   pixel changed → save leaves every other pixel identical, or the owner accepts the measured difference.
+  **Done 2026-12-21: GO, with our own PNG reader and writer** (`web/src/png.js`, no library, no graphics card).
+  Chromium 161 and Firefox 162, all 309 example pictures plus one holding every opacity:
+
+  | Way | Visible pixels changed in the examples | Every opacity |
+  |---|---|---|
+  | (a) canvas 2D | 16 files, about 6,900 pixels, by at most 1 of 255 | 43,600 of 65,280 pixels, by up to 127 |
+  | (b) WebGL reading | none | none (not used: it needs WebGL) |
+  | (c) `png.js`, read → write → read | **none** | **none** |
+
+  The canvas also ignores the pixel values of a file with a gamma setting; `png.js` does not. It leaves
+  interlaced and 16-bit PNGs, and other formats, to the browser: there the canvas is exact for opaque pictures.
+  Guard: `tests/test_web_png.py` (both browsers, 13 kinds of PNG; four deliberate mistakes caught).
+  Times on the dev box (Chromium / Firefox, ms), school computers will be slower:
+
+  | | 640 x 480 | 2048 x 2048 |
+  |---|---|---|
+  | write a drawing | 10 / 7 | 117 / 89 |
+  | write pure noise (worst case) | 36 / 35 | 465 / 485 |
+  | read a drawing | 7 / 6 | 93 / 81 |
+  | fill everything | 3 / 2 | 86 / 66 |
+  | copy the whole picture (an undo step) | 0.4, 1.2 MB | 7 / 6, 16 MB |
+
+  **For P2–P4:** keep the picture as our own RGBA array and use the canvas only to show it; write the PNG a moment
+  after the last stroke rather than after each one, and at once when a tab closes, Save, Test Game or Export
+  needs it. D7's 2048 limit stands.
 
 **Sprites**
 - [ ] **P2 Pixel tools without a screen.** `web/src/paint_tools.js` and `paint_history.js`: the eight tools, mirror,
