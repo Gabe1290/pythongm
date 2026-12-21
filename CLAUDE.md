@@ -2963,3 +2963,18 @@ as a scratch copy that never enters Recent; Save makes it a project. A new proje
 `room0`, and so do its lessons. The Tutorial 1 student handout ODT/PDF is hand-exported: a human must update it
 for "create a room". Nothing published (wiki, Pages). IDE tests that open examples must patch `documents_dir` in
 both `utils` and `core.ide._project_actions`, or they touch the real Documents folder.
+
+**2026-12-21 — Drawing sprites and backgrounds in the web editor (plan `docs/WEB_PAINT_EDITORS_PLAN.md`): P0–P9 done,
+not published.** Next: **P10** (web ↔ desktop round trip, Chromium + Firefox), then **P11** (lessons, wiki `Web-Editor`
+EN + FR, which still says the web cannot draw). The owner approves units one at a time, and every publish. Suggested:
+publish after P11.
+- **Browser tests on a new machine:** `pip install --target <scratch>/pw playwright`, then
+  `PYTHONPATH=<scratch>/pw python3 -m playwright install chromium firefox`; run with `LANG=en_US.UTF-8 LANGUAGE=en
+  QT_QPA_PLATFORM=offscreen PYTHONPATH=<scratch>/pw`. Without Playwright they skip silently (`-rs`). The whole web set
+  takes ~7 minutes in one process; split `tests/test_web*.py` over 7 parallel pytest processes for ~90 s.
+- **No Node needed:** `tools/run_web_node_tests.py` runs `web/test/*.test.js` in Chromium. Do it after touching
+  `web/src/i18n/` or a word, or the publish workflow is the first to notice.
+- **Landmines:** a test that builds a Qt editor must set `widget.is_modified = False` before disposing it (a hidden
+  "save?" box hangs the run); anything reading `project.files` awaits `project.settled()` first (pictures are written a
+  moment after a stroke); a "deliberate mistake" that is a JavaScript syntax error makes every test time out and proves
+  nothing; after editing `web/lessons/**` run `tools/gen_web_data.py`.
