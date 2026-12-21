@@ -1,6 +1,6 @@
 # Drawing sprites and backgrounds in the web editor — plan
 
-Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P9** (P0–P8 can be published once the owner says so)**.** The owner agreed
+Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P10** (P0–P9 can be published once the owner says so)**.** The owner agreed
 to the plan and answered its three questions on 2026-12-21 (last section). Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
 background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
 (`docs/BACKGROUND_EDITOR_PLAN.md`).
@@ -190,8 +190,14 @@ backgrounds (P6–P8).
   Frames compared with `engine.js` and `runtime/room.py`. Guard: `tests/test_web_room_background.py`.
 
 **Finish**
-- [ ] **P9 Languages and small screens.** All ten catalogues complete; the editor usable at 1500, 1024 and 768 px,
+- [x] **P9 Languages and small screens.** All ten catalogues complete; the editor usable at 1500, 1024 and 768 px,
   by keyboard, and in the three themes.
+  **Done 2026-12-21.** The catalogues were already complete. Fixed: long words cut off in the tool column (German), in
+  the room's properties (all languages, worst in Russian) and in the frame settings beside a lesson; on a small screen
+  the keyboard's place was lost when an asset was opened from the tree, and drawing a new picture left the tree over
+  the editor. The drawing area is taller. Guard: `tests/test_web_paint_screens.py` (ten languages at three sizes, with and
+  without a lesson; contrast in the three themes; a sprite drawn and a room dressed by keyboard only). Not checked: a
+  real tablet, and native speakers have not read the words.
 - [ ] **P10 Round trip.** Draw on the web → open and save in the desktop editors → reopen on the web: same pixels
   and metadata, both ways (`tools/compare_projects.py`). Chromium and Firefox.
 - [ ] **P11 Lessons and documentation.** Wiki `Web-Editor` (EN + FR); lesson 1 or 2 gains an optional "draw your

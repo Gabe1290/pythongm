@@ -55,7 +55,7 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   const del = button(t('delete'), () => removeSelected());
   const front = button(t('toFront'), () => reorder(true));
   const back = button(t('toBack'), () => reorder(false));
-  const labelled = (text, input) => el('label', {}, `${text} `, input);
+  const labelled = (text, input) => el('label', {}, `${text.replace(/ :$/, '\u00a0:')} `, input);     // French: never a colon on a line of its own
   const properties = [labelled(t('paneWidth'), width), labelled(t('paneHeight'), height), labelled(t('paneBackgroundColor'), color),
     labelled(t('paneBackground'), picture), labelled(t('bg_tileH'), flags.tile_h), labelled(t('bg_tileV'), flags.tile_v),
     labelled(t('roomStretch'), flags.stretch)];

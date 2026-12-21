@@ -86,7 +86,7 @@ function renderAssets() {
     canOpen: (kind) => Boolean(OPENERS[kind]),
     canAdd: (kind) => CREATABLE.includes(kind) || ['sprites', 'backgrounds', 'sounds'].includes(kind),
     state: state.tree,
-    onOpen: (kind, name) => { state.drawers?.close(); OPENERS[kind](name); },        // a small screen's tree drawer makes way
+    onOpen: (kind, name) => openFromTree(() => OPENERS[kind](name)),
     addChoices: (kind) => ({ sprites: [[t('drawSprite'), () => createPicture('sprites')], [t('importPicture'), () => pickFiles()]],
       backgrounds: [[t('drawBackground'), () => createPicture('backgrounds')], [t('importPicture'), () => pickFiles('backgrounds')]] }[kind] || null),
     onAdd: (kind) => {
@@ -453,6 +453,16 @@ async function editBackground(name) {
   }
 }
 
+/** On a small screen the tree is a drawer: it makes way for the editor. The keyboard's place goes from the hidden tree to
+ *  the asset's tab, just before the editor; on a wide screen it stays in the tree. */
+function openFromTree(open) {
+  const hides = state.drawers?.current() === 'tree';
+  state.drawers?.close();
+  const opened = open();
+  if (hides) $('tabs').querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
+  return opened;
+}
+
 /** An empty sprite or background, opened to be drawn on. */
 async function createPicture(kind) {
   const p = state.project;
@@ -463,7 +473,7 @@ async function createPicture(kind) {
     const name = await (kind === 'sprites' ? drawNewSprite : drawNewBackground)(assets, asked);
     if (state.project !== p) return;
     state.editor?.refreshAssets();
-    await OPEN_TAB[kind]({ name });
+    await openFromTree(() => OPEN_TAB[kind]({ name }));
   } catch (e) {
     if (!(e instanceof AssetError)) throw e;
     say(e.message, 'error');

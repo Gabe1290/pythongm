@@ -125,7 +125,7 @@
     #assets span.thumb { border-radius: 3px; background: #9aa6c4; }
     #assets span.kind-objects { background: #d9973b; } #assets span.kind-rooms { background: #4f9a5b; } #assets span.kind-sounds { background: #8a63c7; border-radius: 50%; }
     /* U4: the properties pane, as on the desktop (Asset Information / Properties / Preview). */
-    #properties fieldset { border: 1px solid var(--border); border-radius: .3rem; margin: 0 0 .6rem; padding: .3rem .6rem .5rem; font-size: .9rem; }
+    #properties fieldset { min-width: 0; border: 1px solid var(--border); border-radius: .3rem; margin: 0 0 .6rem; padding: .3rem .6rem .5rem; font-size: .9rem; }
     #properties legend { padding: 0 .3rem; font-weight: 600; }
     #properties dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .6rem; margin: .2rem 0; }
     #properties dt { color: var(--muted); }
@@ -133,10 +133,11 @@
     #properties .row { margin: .4rem 0 0; gap: .4rem; }
     #properties [hidden] { display: none; }
     #properties button { padding: .2rem .7rem; font-size: .88rem; }
-    #paneEditorFields { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .6rem; align-items: center; margin: .2rem 0; }
+    #paneEditorFields { display: grid; grid-template-columns: fit-content(60%) minmax(0, 1fr); gap: .3rem .6rem; align-items: center; margin: .2rem 0; }
     #paneEditorFields[hidden] { display: none; }
     #paneEditorFields label { display: contents; }
-    #paneEditorFields input[type="number"] { width: 6rem; }
+    #paneEditorFields input[type="number"] { width: 6rem; max-width: 100%; box-sizing: border-box; }
+    #paneEditorFields select { min-width: 0; width: 100%; }
     #paneEditorFields input[type="checkbox"] { justify-self: start; }
     #panePreview { min-height: 4rem; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(var(--checker) 0% 25%, var(--surface) 0% 50%) 0 0 / 12px 12px; }
     #panePreview img { max-width: 100%; max-height: 12rem; image-rendering: pixelated; }
@@ -177,7 +178,7 @@
     .spriteCanvas { display: block; touch-action: none; cursor: crosshair; background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 16px 16px; }
     .spriteEditor input[type="number"] { width: 5rem; }
     .spriteEditor .row { margin: .3rem 0; }
-    .spriteEditor .row label { display: inline-flex; align-items: center; gap: .4rem; }
+    .spriteEditor .row label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
     .resizeDialog { background: var(--surface); color: inherit; border: 1px solid var(--border-strong); border-radius: .4rem; max-width: 32rem; }
     .resizeDialog h2 { margin: 0 0 .4rem; font-size: 1.1rem; }
     .resizeDialog label { display: block; margin: .3rem 0; }
@@ -186,10 +187,10 @@
     .anchors { display: grid; grid-template-columns: repeat(3, 3.2rem); width: max-content; }
     .anchors[hidden] { display: none; }
     /* The drawing editors (src/paint_panel.js, src/paint_canvas.js). */
-    .paintEditor { display: flex; gap: .75rem; align-items: stretch; height: max(24rem, 100vh - 15rem); }
-    .paintSide { flex: none; width: 11rem; overflow-y: auto; font-size: .9rem; }
+    .paintEditor { display: flex; gap: .75rem; align-items: stretch; height: max(24rem, 100vh - 12rem); }
+    .paintSide { flex: none; width: 11.5rem; overflow-y: auto; font-size: .9rem; }
     .paintSide label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: .45rem 0; }
-    .paintSide input[type="number"] { width: 4rem; }
+    .paintSide input[type="number"] { flex: 0 1 4rem; width: 4rem; min-width: 3rem; }
     .paintSide input[type="range"] { width: 6rem; min-width: 0; }
     .paintSide input[type="color"] { width: 3.5rem; height: 2.2rem; padding: 0; }
     .frameStrip .paintBar { align-items: center; }
@@ -197,7 +198,8 @@
     .frameThumb { flex: none; padding: 3px; font-size: .75rem; line-height: 1.1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .frameThumb canvas { background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0 / 8px 8px; }
     .frameThumb[aria-pressed="true"] { border-color: var(--pressed-border); box-shadow: inset 0 0 0 2px var(--pressed-border); }
-    .originPreset { max-width: 6.8rem; }
+    .paintSide select { min-width: 0; flex: 0 1 6.8rem; }
+    .paintSide label > span { overflow-wrap: break-word; }
     .bgSettings { margin: .6rem 0; padding: .1rem .5rem .4rem; border: 1px solid var(--border); border-radius: .3rem; min-width: 0; }
     .bgSettings legend { padding: 0 .3rem; }
     .bgLarge { display: flex; gap: .75rem; align-items: flex-start; }
@@ -211,7 +213,7 @@
     .paintButton .icon { width: 22px; height: 22px; }
     .paintMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .4rem; }
     .paintBar { display: flex; flex-wrap: wrap; gap: .3rem .8rem; }
-    .paintGroup { display: inline-flex; align-items: center; gap: 2px; }
+    .paintGroup { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
     .paintZoom { min-width: 2.6rem; text-align: center; font-size: .9rem; }
     .paintView { flex: 1; min-height: 10rem; overflow: scroll; border: 1px solid var(--border-strong); border-radius: .3rem; background: #c8c8c8; }
     .paintView canvas { display: block; position: sticky; left: 0; top: 0; touch-action: none; cursor: crosshair; }
