@@ -1102,18 +1102,18 @@ class AssetManager(QObject):
                         "tile_vertical": False
                     })
             except (FileNotFoundError, OSError, IOError) as e:
-                logger.warning("Could not read background image %s: %s — using default 1024x768", file_path, e)
+                logger.warning("Could not read background image %s: %s — using the default size", file_path, e)
                 asset_data.update({
-                    "width": 1024,
-                    "height": 768,
+                    "width": DEFAULT_ROOM_WIDTH,
+                    "height": DEFAULT_ROOM_HEIGHT,
                     "tile_horizontal": False,
                     "tile_vertical": False
                 })
             except Exception:
-                logger.exception("Unexpected error reading background %s — using default 1024x768", file_path)
+                logger.exception("Unexpected error reading background %s — using the default size", file_path)
                 asset_data.update({
-                    "width": 1024,
-                    "height": 768,
+                    "width": DEFAULT_ROOM_WIDTH,
+                    "height": DEFAULT_ROOM_HEIGHT,
                     "tile_horizontal": False,
                     "tile_vertical": False
                 })

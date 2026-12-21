@@ -110,7 +110,7 @@ class TestBackgroundEditor:
         assert out["imported"] is True
 
     def test_defaults_for_minimal_template(self, qtbot):
-        """No keys at all: blank 1024x768 canvas, every setting off/default."""
+        """No keys at all: blank 640x480 canvas, every setting off/default."""
         from editors.background_editor import BackgroundEditor
         editor = BackgroundEditor()
         qtbot.addWidget(editor)
@@ -119,7 +119,7 @@ class TestBackgroundEditor:
         out = editor.get_data()
         assert out["tile_horizontal"] is False
         assert out["tile_vertical"] is False
-        assert (out["width"], out["height"]) == (1024, 768)
+        assert (out["width"], out["height"]) == (640, 480)
         assert editor.use_as_tileset_check.isChecked() is False
         assert editor.tile_w_spin.value() == 16
         assert editor.tile_h_spin.value() == 16

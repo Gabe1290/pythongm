@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from core.logger import get_logger
+from core.room_defaults import DEFAULT_ROOM_HEIGHT, DEFAULT_ROOM_WIDTH
 from editors.base_editor import BaseEditor
 from editors.sprite_editor.color_palette import ColorPaletteWidget
 from editors.sprite_editor.sprite_canvas import SpriteCanvas
@@ -40,10 +41,10 @@ from editors.sprite_editor.sprite_tools import (
 
 logger = get_logger(__name__)
 
-# Size of a new background with no image yet (same default as
-# core/asset_manager.py _create_asset_data).
-DEFAULT_WIDTH = 1024
-DEFAULT_HEIGHT = 768
+# Size of a new background with no image yet: that of a new room (same default
+# as core/asset_manager.py _create_asset_data).
+DEFAULT_WIDTH = DEFAULT_ROOM_WIDTH
+DEFAULT_HEIGHT = DEFAULT_ROOM_HEIGHT
 
 # The tileset fields, in the Tile Palette's order.
 TILESET_FIELDS = ("tile_width", "tile_height", "h_sep", "v_sep",

@@ -339,3 +339,15 @@ class TestLargeImagePaintCost:
         canvas._draw_grid(painter, ox, oy, 1024, 768, 8)
         vp = canvas.viewport().rect()
         assert 0 < painter.calls <= vp.width() // 8 + vp.height() // 8 + 4
+
+
+def test_a_new_background_has_the_size_of_a_new_room(tmp_path):
+    """640 x 480 in both places that choose it (owner's decision, 2026-12-21)."""
+    from core.asset_manager import AssetManager
+    from core.room_defaults import DEFAULT_ROOM_HEIGHT, DEFAULT_ROOM_WIDTH
+    from editors.background_editor import background_editor_main as editor
+    assert (editor.DEFAULT_WIDTH, editor.DEFAULT_HEIGHT) == (DEFAULT_ROOM_WIDTH, DEFAULT_ROOM_HEIGHT) == (640, 480)
+    unreadable = tmp_path / "bg.png"
+    unreadable.write_bytes(b"not a picture")
+    data = AssetManager(str(tmp_path))._create_asset_data(unreadable, "backgrounds", "bg")
+    assert (data["width"], data["height"]) == (640, 480)
