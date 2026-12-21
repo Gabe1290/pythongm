@@ -198,8 +198,14 @@ backgrounds (P6–P8).
   the editor. The drawing area is taller. Guard: `tests/test_web_paint_screens.py` (ten languages at three sizes, with and
   without a lesson; contrast in the three themes; a sprite drawn and a room dressed by keyboard only). Not checked: a
   real tablet, and native speakers have not read the words.
-- [ ] **P10 Round trip.** Draw on the web → open and save in the desktop editors → reopen on the web: same pixels
+- [x] **P10 Round trip.** Draw on the web → open and save in the desktop editors → reopen on the web: same pixels
   and metadata, both ways (`tools/compare_projects.py`). Chromium and Firefox.
+  **Done 2026-12-21.** `tests/test_web_paint_roundtrip.py`, Chromium and Firefox: a two-frame sprite and a tiled
+  tileset background in a room, drawn on the web, opened and saved by the real desktop IDE (untouched, then with a
+  pixel added to each), reopened on the web. Metadata kept (the desktop keeps a sprite's and a room's settings in the
+  side file), pixels exact including half-transparent mixed colours, untouched pictures byte-identical, and the web's
+  save equals the desktop's (`compare_projects`). No product bug found. Four deliberate mistakes caught (the first
+  version of the test missed two).
 - [ ] **P11 Lessons and documentation.** Wiki `Web-Editor` (EN + FR); lesson 1 or 2 gains an optional "draw your
   own" step (EN + FR), with the ready-made pictures still offered; `WEB_IDE_LITE_PLAN.md`, `PROJECT_STATUS.md`,
   CLAUDE.md. Publishing only with the owner's go-ahead.

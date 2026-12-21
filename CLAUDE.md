@@ -2964,9 +2964,8 @@ as a scratch copy that never enters Recent; Save makes it a project. A new proje
 for "create a room". Nothing published (wiki, Pages). IDE tests that open examples must patch `documents_dir` in
 both `utils` and `core.ide._project_actions`, or they touch the real Documents folder.
 
-**2026-12-21 — Drawing sprites and backgrounds in the web editor (plan `docs/WEB_PAINT_EDITORS_PLAN.md`): P0–P9 done,
-not published.** Next: **P10** (web ↔ desktop round trip, Chromium + Firefox), then **P11** (lessons, wiki `Web-Editor`
-EN + FR, which still says the web cannot draw). The owner approves units one at a time, and every publish. Suggested:
+**2026-12-21 — Drawing sprites and backgrounds in the web editor (plan `docs/WEB_PAINT_EDITORS_PLAN.md`): P0–P10 done,
+not published.** Next: **P11** (lessons, wiki `Web-Editor` EN + FR, which still says the web cannot draw). The owner approves units one at a time, and every publish. Suggested:
 publish after P11.
 - **Browser tests on a new machine:** `pip install --target <scratch>/pw playwright`, then
   `PYTHONPATH=<scratch>/pw python3 -m playwright install chromium firefox`; run with `LANG=en_US.UTF-8 LANGUAGE=en
