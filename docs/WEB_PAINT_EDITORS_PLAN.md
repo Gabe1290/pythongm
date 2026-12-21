@@ -117,9 +117,9 @@ backgrounds (P6–P8).
   **Done 2026-12-21.** `tests/test_web_paint_tools.py`: 300 pictures per tool, four random strokes each, plus
   random cut / copy / paste / drag sequences, mirrors and resizes: every pixel equal. Not compared exactly: scaling
   (same size, close colours) and a half-transparent selection laid on other pixels (within 2 of 255). As on the
-  desktop, *Size* changes the pencil and eraser only, and scaling up smooths pixel art. One difference on purpose:
-  the desktop's pencil and eraser leave a gap when a stroke comes in from beyond the left edge (its bug,
-  `TODO.md`); the web does not. A picture stays the same object through resize and undo, so the canvas (P3) and
+  desktop, *Size* changes the pencil and eraser only, and scaling up smooths pixel art. The comparison found
+  a desktop bug (a pencil or eraser stroke coming in from beyond the left edge left a gap), fixed the same day.
+  A picture stays the same object through resize and undo, so the canvas (P3) and
   frames (P5) can hold on to it; an undo step stores one copy of the changed rectangle and swaps it.
 - [ ] **P3 Paint canvas.** `web/src/paint_canvas.js`: chequerboard, integer zoom 1–64, pixel grid, brush outline,
   shape preview, moving selection, mouse / touch / keyboard. Colour panel: 16 colours, any colour, transparency.

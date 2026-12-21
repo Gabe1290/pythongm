@@ -1,8 +1,7 @@
 """The web drawing tools draw what the desktop's do, pixel for pixel.
 
 Random strokes run through editors/sprite_editor/sprite_tools.py and web/src/paint_tools.js. The one allowed
-differences: a half-transparent selection laid over other pixels is mixed by Qt with its own rounding, and the
-desktop's pencil and eraser skip a line that starts left of the picture (its bug, see TODO.md; the web draws it).
+difference: a half-transparent selection laid over other pixels is mixed by Qt with its own rounding.
 """
 import base64
 import os
@@ -118,8 +117,7 @@ def _picture(rng, w, h, colours=COLOURS):
 
 
 def _stroke(rng, tool, w, h):
-    left = 0 if tool in ("pencil", "eraser") else -4
-    points = [(rng.randint(left, w + 3), rng.randint(-4, h + 3)) for _ in range(rng.randint(3, 6))]
+    points = [(rng.randint(-4, w + 3), rng.randint(-4, h + 3)) for _ in range(rng.randint(3, 6))]
     if rng.random() < 0.15:
         points = [points[0]] * 2                               # a plain click
     return ["stroke", tool, rng.randint(1, 16) if rng.random() < 0.5 else rng.randint(1, 3), rng.random() < 0.5,
@@ -160,6 +158,7 @@ def test_a_stroke_coming_in_from_the_left_edge_has_no_gap(page):
     clear = base64.b64encode(bytes(10 * 3 * 4)).decode()
     job = {"w": 10, "h": 3, "pixels": clear, "steps": [["stroke", "pencil", 1, False, (1, 2, 3, 255), [(-3, 1), (6, 1), (6, 1)]]]}
     [web] = page.evaluate(RUN, [job])
+    assert _desktop(job)["pixels"] == base64.b64decode(web["pixels"])
     row = base64.b64decode(web["pixels"])[40:80]
     assert row == bytes([1, 2, 3, 255]) * 7 + bytes(12)
 

@@ -92,28 +92,23 @@ class PencilTool(BaseTool):
 
     def __init__(self):
         super().__init__()
-        self._last_x = -1
-        self._last_y = -1
+        self._last = None
 
     def on_press(self, image, x, y, color):
-        self._last_x = x
-        self._last_y = y
+        self._last = (x, y)
         self._draw_brush(image, x, y, color)
 
     def on_move(self, image, x, y, color):
-        if self._last_x >= 0:
-            for px, py in bresenham_line(self._last_x, self._last_y, x, y):
+        if self._last is not None:              # a stroke is under way (x may be negative)
+            for px, py in bresenham_line(*self._last, x, y):
                 self._draw_brush(image, px, py, color)
-        self._last_x = x
-        self._last_y = y
+        self._last = (x, y)
 
     def on_release(self, image, x, y, color):
-        self._last_x = -1
-        self._last_y = -1
+        self._last = None
 
     def reset(self):
-        self._last_x = -1
-        self._last_y = -1
+        self._last = None
 
     def _draw_brush(self, image, cx, cy, color):
         half = self.size // 2
@@ -131,29 +126,24 @@ class EraserTool(BaseTool):
 
     def __init__(self):
         super().__init__()
-        self._last_x = -1
-        self._last_y = -1
+        self._last = None
         self._transparent = QColor(0, 0, 0, 0)
 
     def on_press(self, image, x, y, color):
-        self._last_x = x
-        self._last_y = y
+        self._last = (x, y)
         self._erase(image, x, y)
 
     def on_move(self, image, x, y, color):
-        if self._last_x >= 0:
-            for px, py in bresenham_line(self._last_x, self._last_y, x, y):
+        if self._last is not None:              # a stroke is under way (x may be negative)
+            for px, py in bresenham_line(*self._last, x, y):
                 self._erase(image, px, py)
-        self._last_x = x
-        self._last_y = y
+        self._last = (x, y)
 
     def on_release(self, image, x, y, color):
-        self._last_x = -1
-        self._last_y = -1
+        self._last = None
 
     def reset(self):
-        self._last_x = -1
-        self._last_y = -1
+        self._last = None
 
     def _erase(self, image, cx, cy):
         half = self.size // 2

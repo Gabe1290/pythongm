@@ -24,10 +24,6 @@ see `docs/PROJECT_STATUS.md`.)
 
 ## IDE features
 
-- **Sprite and Background editors: a pencil or eraser stroke that comes in from beyond the left edge leaves a gap.**
-  `PencilTool` / `EraserTool` (`editors/sprite_editor/sprite_tools.py`) use `_last_x >= 0` to mean "a stroke is under
-  way", but x is negative left of the picture. Use `None` instead. Found 2026-12-21 comparing with the web tools.
-
 ### Object editor: no field for an object's depth
 
 Found 2026-12-06 while writing the maze_3 course (lesson 6). Objects carry
