@@ -2,7 +2,7 @@
 
 Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
 D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
-editor's own address and the installed app). OF0 done 2026-12-21; next **OF1**.
+editor's own address and the installed app). OF0 and OF1 done 2026-12-21; next **OF2**.
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 
@@ -117,13 +117,25 @@ or making the Google Sites embed work offline (see O3).
     is refined: ask only from a user action (the "available offline" menu entry or the Python download),
     never on page load, and never wait on the answer.
 
-- [ ] **OF1 — The offline list.** `tools/gen_web_data.py` writes `web/data/offline.json`
+- [x] **OF1 — The offline list.** `tools/gen_web_data.py` writes `web/data/offline.json`
   (`{"version": <hash>, "files": [{"path", "size", "sha256"}]}`). It lists exactly what the
   publish workflow ships: the exclusions (`test/`, `package.json`, `lessons/`, plus `serve.py`,
   `README.md`, `__pycache__`) move to one place both use, and a test pins the workflow's `rm` line to
   it. Tests: freshness (regenerating changes nothing), every listed file exists with that hash,
   every file the editor fetches (the `fetch()`es above, the Blockly page's scripts and message
   files, the tutorial pictures) is listed.
+  **Done 2026-12-21.** As built: the list and the site rules live in `tools/web_offline.py`
+  (standard library only); `gen_web_data.py` rewrites the list last and `--check` reports it stale.
+  Rather than pin an `rm` line, the workflow now *copies the site through the same code*
+  (`python3 tools/web_offline.py --site _site`), which refuses to copy if the list is stale -- so a
+  publish cannot ship a list that does not match its files. The list also carries `format` and
+  `bytes` (the total, for OF4's "Available offline" and the quota check); `version` is the first 16
+  hex digits of the sha256 of the path/hash lines. `sw.js` is published but never listed. Hashes are
+  of the text with CRLF turned into LF, so a Windows checkout agrees with the Linux publisher.
+  Result: 354 files, 4.97 MB. `serve.py` and `README.md` are no longer on Pages (they were before);
+  the USB route still copies the whole `web/` folder, `serve.py` included. Tests:
+  `tests/test_web_offline_list.py` (13, all six mutations caught); `test_web_hosting.py` builds its
+  site folder with the same code.
 - [ ] **OF2 — The service worker.** `web/sw.js` (install: fetch every listed file into
   `pygm-web-<version>`, fail the install if any is missing; activate: delete other `pygm-web-*`
   caches; fetch: D4). `src/app.js` registers it on `http(s)` only (never `file://`; the editor

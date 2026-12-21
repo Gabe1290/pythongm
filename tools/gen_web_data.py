@@ -11,6 +11,7 @@ the committed files are stale.
     web/data/samples.json   the bundled samples the web editor can open, and why it cannot open the rest
     web/data/i18n/<lang>.json  what differs from English in each interface language (action, event and
                             category names, from the desktop's own tables; W10)
+    web/data/offline.json   every file of the published site, for the service worker (tools/web_offline.py)
 
 Usage (from the repo root):
     python tools/gen_web_data.py              # rewrite web/data/*.json
@@ -32,6 +33,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+import web_offline  # noqa: E402  (stdlib only; the offline list, docs/WEB_OFFLINE_PLAN.md OF1)
 
 OUT_DIR = ROOT / "web" / "data"
 WEB_EDITIONS = ("junior", "beginner")           # D5
@@ -545,6 +548,9 @@ def main(argv=None):
         for n in stale_tutorials():
             stale.append(n)
             print(f"STALE: web/data/tutorials/{n} -- run: python tools/gen_web_data.py")
+        if not stale and web_offline.is_stale():          # only meaningful once the rest is current
+            stale.append(web_offline.LIST_NAME)
+            print(f"STALE: web/{web_offline.LIST_NAME} -- run: python tools/gen_web_data.py")
         return 1 if stale else 0
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -564,6 +570,8 @@ def main(argv=None):
     print("wrote web/data/blockly/")
     write_tutorials()
     print("wrote web/data/tutorials/")
+    web_offline.write()                                    # last: it lists every file written above
+    print(f"wrote web/{web_offline.LIST_NAME}")
     if args.zips:
         dest = Path(args.zips)
         dest.mkdir(parents=True, exist_ok=True)

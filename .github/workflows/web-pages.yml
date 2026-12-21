@@ -33,10 +33,10 @@ jobs:
         working-directory: web
         run: node --test
       - name: Site folder (the editor without its tests)
+        # tools/web_offline.py decides what is published (the same list the service worker caches);
+        # it refuses if web/data/offline.json is stale. Standard library only.
         run: |
-          mkdir -p _site
-          cp -r web/. _site/
-          rm -rf _site/test _site/package.json _site/lessons   # lessons: sources of data/tutorials/
+          python3 tools/web_offline.py --site _site
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

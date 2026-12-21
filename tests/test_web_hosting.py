@@ -1,7 +1,7 @@
 """W13 of docs/WEB_IDE_LITE_PLAN.md: the ways to host the web editor that docs/WEB_HOSTING.md describes.
 
 - GitHub Pages: .github/workflows/web-pages.yml runs only when started by hand (publishing is the owner's
-  decision) and publishes web/ without its tests; that exact folder works on its own.
+  decision) and publishes web/ without its tests (tools/web_offline.py decides which files); that exact folder works on its own.
 - USB stick / any computer with Python: web/serve.py serves the editor on 127.0.0.1 with the right file types,
   even when the computer's own type table calls .js text/plain (the Windows registry trap).
 - Opened straight from file:// the editor does not work -- the reason serve.py exists; pinned so the docs'
@@ -25,7 +25,9 @@ WEB = ROOT / "web"
 WORKFLOW = ROOT / ".github" / "workflows" / "web-pages.yml"
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(ROOT / "tools"))
 from test_web_app_browser import _browser_ok  # noqa: E402
+import web_offline  # noqa: E402
 
 needs_browser = pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Chromium")
 
@@ -49,7 +51,7 @@ def test_publishing_only_runs_when_started_by_hand():
     assert _triggers(text) == {"workflow_dispatch"}
     assert not re.search(r"^on:[ \t]*\S", text, re.M), "a one-line on: would hide a push trigger"
     assert "node --test" in text                                    # the web tests gate the publish
-    assert "cp -r web/. _site/" in text and "rm -rf _site/test _site/package.json" in text
+    assert "python3 tools/web_offline.py --site _site" in text     # the site = the offline list's files
 
 
 def test_the_trigger_reader_sees_a_push_trigger():
@@ -59,10 +61,8 @@ def test_the_trigger_reader_sees_a_push_trigger():
 
 
 def _site(tmp_path):
-    """The folder the Pages workflow publishes: web/ without test/, package.json and lessons/."""
-    site = tmp_path / "_site"
-    shutil.copytree(WEB, site, ignore=shutil.ignore_patterns("test", "package.json", "lessons", "__pycache__"))
-    return site
+    """The folder the Pages workflow publishes, made the way it makes it (tools/web_offline.py --site)."""
+    return web_offline.copy_site(tmp_path / "_site")
 
 
 @pytest.fixture()
@@ -105,7 +105,8 @@ def test_serve_sends_the_right_types_and_stays_on_this_computer(tmp_path, poison
 
 
 def test_serve_as_a_script_prints_its_address_and_takes_another_port_when_busy(tmp_path):
-    copy = _site(tmp_path)
+    copy = tmp_path / "stick"                                     # the USB route: the whole web/ folder
+    shutil.copytree(WEB, copy, ignore=shutil.ignore_patterns("__pycache__"))
     blocker = _serve_module().make_server(0, copy)                # its port is taken: the script must move on
     busy = blocker.server_address[1]
     proc = subprocess.Popen([sys.executable, str(copy / "serve.py"), "--no-browser", "--port", str(busy)],
