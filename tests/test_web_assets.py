@@ -78,7 +78,8 @@ def fixture():
         "objects": {
             "obj_player": {"name": "obj_player", "asset_type": "object", "sprite": "spr_a", "parent": "obj_base", "events": {
                 "create": {"actions": [act("set_sprite", sprite="spr_a"), act("play_sound", sound="boom"), act("play_music", music="tune"),
-                                       act("goto_room", room="level"), act("create_instance", object="obj_wall")]},
+                                       act("goto_room", room="level"), act("create_instance", object="obj_wall"),
+                                       act("set_background", background="sky"), act("draw_background", background="spr_b"), act("show_highscore", background="sky")]},
                 "collision_with_obj_wall": {"actions": [act("if_can_push", object_type="obj_wall")], "target_object": "obj_wall"},
                 "not_collision_with_obj_wall": {"actions": []},
                 "keyboard": {"left": {"actions": [act("set_sprite", sprite="spr_a")]}, "right": {"actions": [act("play_sound", sound="boom")]}},
@@ -92,6 +93,7 @@ def fixture():
         },
         "rooms": {
             "menu": {"name": "menu", "asset_type": "room", "background_image": "sky", "backgrounds": [{"background_image": "sky"}, {"background_image": ""}],
+                     "tiles": [{"background_name": "sky", "x": 0}, {"background_name": "", "x": 16}],
                      "instances": [{"object_name": "obj_wall", "x": 0, "y": 0}, {"object": "obj_wall", "x": 1, "y": 1}, {"object_name": "obj_player", "x": 2, "y": 2}]},
             "level": {"name": "level", "asset_type": "room", "instances": [{"object_name": "obj_wall", "x": 5, "y": 5}]},
             "last": {"name": "last", "asset_type": "room", "instances": []},
@@ -101,6 +103,7 @@ def fixture():
 
 SCENARIOS = [
     ("sprites", "spr_a", "spr_hero"),
+    ("sprites", "spr_b", "spr_drawn"),     # shown by Draw Background
     ("objects", "obj_wall", "obj_brick"),
     ("objects", "obj_base", "obj_root"),
     ("sounds", "boom", "bang"),

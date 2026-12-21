@@ -138,3 +138,49 @@ class TestNestedActionReferenceRename:
         else_action = (am.assets_cache["objects"]["obj_ctrl"]["events"]["step"]
                        ["actions"][0]["parameters"]["else_actions"][0])
         assert else_action["parameters"]["object"] == "obj_spook"  # M5
+
+
+class TestBackgroundRenameFollowsTilesAndActions:
+    """Renaming a tilesheet used to make its tiles vanish from every room."""
+
+    @staticmethod
+    def _act(action, name, **more):
+        return {"action": action, "parameters": {"background": name, **more}}
+
+    def _project(self, tmp_path):
+        am = _manager(tmp_path)
+        nested = {"action": "if_condition", "parameters": {
+            "then_actions": [self._act("set_background", "sky")],
+            "else_actions": [self._act("draw_background", "spr_sky")]}}
+        am.assets_cache["backgrounds"] = {n: {"name": n, "asset_type": "background"} for n in ("sky", "both")}
+        am.assets_cache["sprites"] = {n: {"name": n, "asset_type": "sprite"} for n in ("spr_sky", "both")}
+        am.assets_cache["rooms"] = {"r": {"name": "r", "instances": [], "tiles": [
+            {"background_name": "sky", "x": 0}, {"background_name": "both", "x": 16}]},
+            "old": {"name": "old", "instances": [], "tiles": None}}
+        am.assets_cache["objects"] = {"o": {"name": "o", "events": {
+            "create": {"actions": [self._act("set_background", "sky"), self._act("set_background", "both"), nested]},
+            "keyboard": {"left": {"actions": [self._act("draw_background", "sky"),
+                                              self._act("show_highscore", "sky")]}}}}}
+        return am
+
+    def _names(self, am):
+        events = am.assets_cache["objects"]["o"]["events"]
+        first, second, nested = events["create"]["actions"]
+        found = [first, second, *nested["parameters"]["then_actions"], *nested["parameters"]["else_actions"],
+                 *events["keyboard"]["left"]["actions"]]
+        return [a["parameters"]["background"] for a in found]
+
+    def test_a_background(self, tmp_path):
+        am = self._project(tmp_path)
+        assert am.rename_asset("backgrounds", "sky", "ciel") is True
+        tiles = am.assets_cache["rooms"]["r"]["tiles"]
+        assert [t["background_name"] for t in tiles] == ["ciel", "both"]
+        # show_highscore's "background" is a colour, whatever it says
+        assert self._names(am) == ["ciel", "both", "ciel", "spr_sky", "ciel", "sky"]
+        assert "modified" in am.assets_cache["rooms"]["r"] and "modified" not in am.assets_cache["rooms"]["old"]
+
+    def test_a_sprite_shown_as_a_background(self, tmp_path):
+        am = self._project(tmp_path)
+        assert am.rename_asset("sprites", "spr_sky", "spr_ciel") is True
+        assert am.rename_asset("sprites", "both", "spr_both") is True      # the background "both" is what is shown
+        assert self._names(am) == ["sky", "both", "sky", "spr_ciel", "sky", "sky"]

@@ -613,6 +613,10 @@ class AssetManager(QObject):
 
                 # Update set_sprite action parameters across all objects
                 self._update_param_in_all_actions(old_name, new_name, "sprite")
+                # Set Background / Draw Background may show a sprite too; when
+                # a background has the same name, that one is shown.
+                if old_name not in self.assets_cache.get("backgrounds", {}):
+                    self._update_background_actions(old_name, new_name)
 
             elif asset_type == "objects":
                 # Update object references in rooms. Instances are keyed
@@ -716,18 +720,33 @@ class AssetManager(QObject):
                         if isinstance(layer, dict) and layer.get("background_image") == old_name:
                             layer["background_image"] = new_name
                             room_modified = True
+                    # Tiles cut from a tilesheet: left on the old name, they
+                    # vanished from the room.
+                    for tile in room_data.get("tiles") or []:
+                        if isinstance(tile, dict) and tile.get("background_name") == old_name:
+                            tile["background_name"] = new_name
+                            room_modified = True
                     if room_modified:
                         room_data["modified"] = datetime.now().isoformat()
                         logger.debug(f"  📝 Updated background reference in room '{room_name}': {old_name} → {new_name}")
+                self._update_background_actions(old_name, new_name)
 
         except Exception as e:
             logger.warning(f"⚠️ Error updating asset references: {e}")
 
-    def _update_param_in_all_actions(self, old_name, new_name, param_key):
+    def _update_background_actions(self, old_name, new_name):
+        """The 'background' parameter names a picture in these two actions
+        only (in show_highscore it is a colour)."""
+        actions = ("set_background", "draw_background")
+        self._update_param_in_all_actions(old_name, new_name, "background", actions)
+        self._update_param_in_all_actions(old_name, new_name, "background_name", actions)
+
+    def _update_param_in_all_actions(self, old_name, new_name, param_key, only_actions=None):
         """Update a specific parameter across all actions in all objects.
 
         Used when renaming sprites, sounds, or rooms to update references
         like set_sprite(sprite=old_name), sound_play(sound=old_name), etc.
+        only_actions: the action names to look at (default: every action).
         """
         def update_action_list(actions):
             """Update param_key across an action list, recursing into nested
@@ -738,7 +757,8 @@ class AssetManager(QObject):
                 if not isinstance(action, dict):
                     continue
                 params = action.get("parameters", {})
-                if params.get(param_key) == old_name:
+                if (params.get(param_key) == old_name
+                        and (only_actions is None or action.get("action") in only_actions)):
                     params[param_key] = new_name
                     changed = True
                 for nested_key in ("then_actions", "else_actions"):

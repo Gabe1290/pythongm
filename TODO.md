@@ -24,11 +24,10 @@ see `docs/PROJECT_STATUS.md`.)
 
 ## IDE features
 
-### Desktop: renaming a background leaves room tiles and actions pointing at the old name (found 2026-12-21)
-`AssetManager._update_asset_references` (`core/asset_manager.py`) follows a renamed background into
-`background_image` and the eight layers, but not into a room's `tiles` (`background_name`) nor the `background`
-parameter of *Set Background* / *Draw Background*: renaming a tilesheet makes its tiles vanish. The web editor
-does follow them (`web/src/references.js`).
+### Desktop: a background used only as a room's background layer counts as unused (found 2026-12-21)
+`utils/asset_usage.py` looks at a room's `background_image` and `tiles`, not at its eight `backgrounds` layers, nor at
+*Set Background*: *Clean up unused assets* offers such a background for deletion (it goes to the trash), and deleting it
+gives no warning. The web editor counts them.
 
 ### Object editor: no field for an object's depth
 

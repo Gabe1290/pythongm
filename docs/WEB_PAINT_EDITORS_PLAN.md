@@ -164,8 +164,8 @@ backgrounds (P6–P8).
   **Done 2026-12-21.** `background_editor.js`: the drawing surface on one picture, with *Resize / Scale*; P7 adds the
   settings to the same tab. The desktop's *Create Background* makes no file, so such a background opens blank; larger than
   2048 it is only shown. Names: `Assets.takenNames` (create, import, rename); a project that already has a pair opens
-  and can be repaired by renaming. Renaming follows `set_background`, `draw_background` and room tiles (the **desktop**
-  does not: `TODO.md`, IDE features). **Also fixed:** renaming or deleting one asset while another was open left an empty
+  and can be repaired by renaming. Renaming follows `set_background`, `draw_background` and room tiles (so does the
+  desktop since the same day). **Also fixed:** renaming or deleting one asset while another was open left an empty
   middle under the active tab, which now opens again; the room editor did not wait for a picture being written.
   Guards: `tests/test_web_backgrounds.py` and two Node tests (six deliberate mistakes; one got through at first, and its
   test was made stricter).
