@@ -37,7 +37,8 @@ def test_rules_use_the_variables():
     rules = STYLE.split('[data-theme="dark"]')[1].split("\n    }\n", 1)[1]
     fixed = set(re.findall(r"#[0-9a-fA-F]{3,6}\b", rules))
     allowed = {"#9aa6c4", "#d9973b", "#4f9a5b", "#8a63c7",   # the tree's placeholder pictures per kind
-               "#555", "#ddd", "#fff"}                        # room backdrop, sprite checkerboard, lesson page
+               "#555", "#ddd", "#fff",                        # room backdrop, sprite checkerboard, lesson page
+               "#c8c8c8"}                                     # around the picture being drawn: neutral in every theme
     assert fixed <= allowed, fixed - allowed
 
 

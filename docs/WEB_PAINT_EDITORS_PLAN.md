@@ -1,6 +1,6 @@
 # Drawing sprites and backgrounds in the web editor — plan
 
-Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P3.** The owner agreed
+Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P4.** The owner agreed
 to the plan and answered its three questions on 2026-12-21 (last section). Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
 background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
 (`docs/BACKGROUND_EDITOR_PLAN.md`).
@@ -121,9 +121,18 @@ backgrounds (P6–P8).
   a desktop bug (a pencil or eraser stroke coming in from beyond the left edge left a gap), fixed the same day.
   A picture stays the same object through resize and undo, so the canvas (P3) and
   frames (P5) can hold on to it; an undo step stores one copy of the changed rectangle and swaps it.
-- [ ] **P3 Paint canvas.** `web/src/paint_canvas.js`: chequerboard, integer zoom 1–64, pixel grid, brush outline,
+- [x] **P3 Paint canvas.** `web/src/paint_canvas.js`: chequerboard, integer zoom 1–64, pixel grid, brush outline,
   shape preview, moving selection, mouse / touch / keyboard. Colour panel: 16 colours, any colour, transparency.
   Strokes interrupted by the browser are undone.
+  **Done 2026-12-21.** `web/src/paint_canvas.js` (surface) and `web/src/paint_panel.js` (`createPaintEditor`: tools,
+  size, filled, colours and opacity on the left; undo, copy / cut / paste / delete / select all, mirror, grid and zoom
+  above; empty `side` and `below` for P4, P5 and P7 to fill). **Nothing in the page opens it yet**: P4 does. The
+  words are the desktop's `SpriteEditor` ones in all ten languages (31 keys `paint…`; *Color*, *Opacity*, *Drawing
+  area* and *Rectangle* are ours). Keyboard: arrows move a cursor, Space draws, one Space starts a shape and the next
+  ends it, Escape cancels. Different from the desktop on purpose: picking an empty spot keeps the colour; undo right
+  after a paste takes back the paste; a paste lands where it can be seen. **Still for P4:** the resize / scale dialog.
+  Guard: `tests/test_web_paint_canvas.py` (mouse, simulated fingers, keyboard, a 2048 x 2048 picture).
+  **Needs a person:** a finger on a real tablet.
 - [ ] **P4 Sprite editor.** The paint canvas joins today's settings in the sprite tab: origin marker and presets,
   *Precise collision*, writing the PNG, thumbnail and collision box; D4 and D5 tests. **+** on Sprites offers *Draw
   a new sprite* and *Import*.

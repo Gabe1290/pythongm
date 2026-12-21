@@ -27,3 +27,28 @@ export const ICONS = Object.freeze({
   propertiesToggle: svg('<rect x="1.5" y="1.5" width="13" height="13" rx="1" fill="none" stroke="currentColor"/><path d="M4 5h3M4 8h3M4 11h3" stroke="currentColor"/><rect x="8.5" y="4" width="4" height="2" fill="#4a90d9"/><rect x="8.5" y="7" width="4" height="2" fill="#4a90d9"/><rect x="8.5" y="10" width="4" height="2" fill="#4a90d9"/>'),
   menuButton: svg('<path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'),
 });
+
+// The drawing editors (paint_panel.js): the desktop's tools (SpriteEditor._make_tool_icon) and commands.
+const line = (d, extra = '') => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
+export const PAINT_ICONS = Object.freeze({
+  pencil: svg('<path d="M3 13l.8-3.2 7.4-7.4 2.4 2.4-7.4 7.4z" fill="#f2c94c" stroke="currentColor" stroke-linejoin="round"/><path d="M3 13l.8-3.2 2.4 2.4z" fill="currentColor"/>'),
+  eraser: svg('<path d="M2.5 10l6-6.5 5 4.5-5 5.5h-3z" fill="#f29cab" stroke="currentColor" stroke-linejoin="round"/>' + line('M5.5 6.8l5 4.5')),
+  color_picker: svg('<path d="M9 4.5l2.5 2.5-6 6-3 .5.5-3z" fill="#e3f0fb" stroke="currentColor" stroke-linejoin="round"/><path d="M8.5 3l4.5 4.5M10.5 5.5l2-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'),
+  fill: svg('<path d="M3 8.5l5-5 5 5-5 5z" fill="#4a90d9" stroke="currentColor" stroke-linejoin="round"/>' + line('M8 3.5l-2-2') + '<path d="M14 10.5c1 1.6 1.2 2.8 0 3-1.2-.2-1-1.4 0-3z" fill="#4a90d9" stroke="currentColor" stroke-width=".6"/>'),
+  line: svg(line('M3 13l10-10')),
+  rectangle: svg('<rect x="2.5" y="4" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.4"/>'),
+  ellipse: svg('<ellipse cx="8" cy="8" rx="5.8" ry="4.3" fill="none" stroke="currentColor" stroke-width="1.4"/>'),
+  select: svg('<rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 1.6"/>'),
+  undo: svg(line('M6 3l-3 3 3 3M3 6h6.5a3.5 3.5 0 0 1 0 7h-3')),
+  redo: svg(line('M10 3l3 3-3 3M13 6h-6.5a3.5 3.5 0 0 0 0 7h3')),
+  copy: svg('<rect x="2.5" y="2.5" width="8" height="8" fill="none" stroke="currentColor"/><rect x="5.5" y="5.5" width="8" height="8" fill="#e3f0fb" stroke="currentColor"/>'),
+  cut: svg(line('M5 10.5l6-8M11 10.5l-6-8') + '<circle cx="4" cy="12" r="1.8" fill="none" stroke="currentColor"/><circle cx="12" cy="12" r="1.8" fill="none" stroke="currentColor"/>'),
+  paste: svg('<rect x="3" y="3" width="10" height="11" rx="1" fill="#f7dc83" stroke="currentColor"/><rect x="5.5" y="1.5" width="5" height="3" fill="#fff" stroke="currentColor"/>' + line('M5.5 8h5M5.5 11h5')),
+  remove: svg(line('M3 4.5h10M6.5 4.5v-2h3v2M4.5 4.5l.7 9h5.6l.7-9')),
+  selectAll: svg('<rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-dasharray="2 1.6"/><rect x="5" y="5" width="6" height="6" fill="#4a90d9"/>'),
+  mirrorH: svg('<path d="M6.5 4v8h-5z" fill="#4a90d9" stroke="currentColor" stroke-linejoin="round"/><path d="M9.5 4v8h5z" fill="none" stroke="currentColor" stroke-linejoin="round"/>' + line('M8 2v12')),
+  mirrorV: svg('<path d="M4 6.5h8v-5z" fill="#4a90d9" stroke="currentColor" stroke-linejoin="round"/><path d="M4 9.5h8v5z" fill="none" stroke="currentColor" stroke-linejoin="round"/>' + line('M2 8h12')),
+  grid: svg('<path d="M2.5 2.5h11v11h-11zM2.5 6.2h11M2.5 9.8h11M6.2 2.5v11M9.8 2.5v11" fill="none" stroke="currentColor"/>'),
+  zoomOut: svg('<circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/>' + line('M10.5 10.5l3.5 3.5M5 7h4')),
+  zoomIn: svg('<circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/>' + line('M10.5 10.5l3.5 3.5M5 7h4M7 5v4')),
+});

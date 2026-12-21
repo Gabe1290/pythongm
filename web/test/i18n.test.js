@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { CATALOGS, LANGUAGES, LANGUAGE_NAMES, pickLanguage, setLanguage, t } from '../src/i18n.js';
+import { TOOLS } from '../src/paint_panel.js';
 
 const en = CATALOGS.en;
 const SRC = new URL('../src/', import.meta.url);
@@ -14,11 +15,11 @@ const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1])
 const SAME = {
   all: new Set(['title', 'roomInfo', 'summary', 'editingSprite', 'propSprite', 'paneSprite']),
   fr: new Set(['kind_sprites', 'count_sprites', 'count_scripts', 'editingSprite', 'propSprite', 'propVisible', 'pageOf',
-    'branch_actions', 'target_object', 'roomObject', 'collisionWith', 'menu', 'propParent']),
+    'branch_actions', 'target_object', 'roomObject', 'collisionWith', 'menu', 'propParent', 'paintName_rectangle', 'paintName_ellipse']),
   // the desktop's own German words
   de: new Set(['kind_sprites', 'kind_sounds', 'propPersistent', 'group_alarm', 'alarmN', 'lessons', 'assetTree', 'paneName',
-    'paneFrames', 'panePersistent']),
-  es: new Set(['kind_sprites', 'count_sprites', 'propVisible', 'paneVisible', 'paneNo']),
+    'paneFrames', 'panePersistent', 'paintName_ellipse']),
+  es: new Set(['kind_sprites', 'count_sprites', 'propVisible', 'paneVisible', 'paneNo', 'paintColor']),
   it: new Set(['group_mouse', 'menu', 'paneFile', 'paneNo']),
   pt: new Set(['kind_sprites', 'count_sprites', 'group_mouse', 'menu']),
   pl: new Set(['stop', 'group_alarm', 'alarmN', 'menu']),
@@ -61,6 +62,7 @@ test('every key the code asks for exists in English', () => {
   for (const kind of ['objects', 'rooms']) used.add(`newName_${kind}`);
   for (const b of ['then_actions', 'else_actions', 'sub_actions', 'actions']) used.add(`branch_${b}`);
   for (const code of ['empty', 'chars', 'reserved', 'long', 'dot']) used.add(`name_${code}`);
+  for (const tool of TOOLS) used.add(`paintName_${tool}`).add(`paintHint_${tool}`);
   const missing = [...used].filter((k) => !(k in en));
   assert.deepEqual(missing, []);
 });
