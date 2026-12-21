@@ -1,7 +1,7 @@
 # Drawing sprites and backgrounds in the web editor — plan
 
-Written 2026-12-21. Resume state: the checkboxes under **Units**. Nothing is started; the decisions below are
-proposals for the owner to confirm. Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
+Written 2026-12-21. Resume state: the checkboxes under **Units**. **Next: P1.** The owner agreed
+to the plan and answered its three questions on 2026-12-21 (last section). Parent: `docs/WEB_IDE_LITE_PLAN.md` ("Later stages": sprite pixel editor,
 background editor). Desktop models: `editors/sprite_editor/`, `editors/background_editor/`
 (`docs/BACKGROUND_EDITOR_PLAN.md`).
 
@@ -30,9 +30,9 @@ sprites and a settings panel for backgrounds.
    So a room with tiled or stretched layers looks different from the game.
 2. *Desktop:* `examples/raycast_4`'s `spr_face` has `animation_type: "strip"`, which `SpriteEditor.load_data` does
    not know. With 4 frames it finds none and falls back to one **blank** frame; saving would erase the picture.
-   (Read in the code, not yet reproduced.)
+   (Reproduced by a test, then fixed.)
 
-## Decisions (proposed)
+## Decisions
 
 - **D1 One paint module, no library.** Plain JS like the rest of `web/`. The pixel work (`paint_tools.js`) takes an
   RGBA array and has no DOM, so Node can test it; the canvas (`paint_canvas.js`) only shows and points.
@@ -50,8 +50,8 @@ sprites and a settings panel for backgrounds.
   Game and Export must wait for the last write.
 - **D6 Undo in the editor**, one step per stroke, storing only the changed rectangle, with a memory cap (about
   64 MB, oldest steps dropped). As in the room editor, history ends when the tab closes.
-- **D7 Size limits.** New sprite 32 x 32; new background 640 x 480 (the size of a new room; the desktop falls back
-  to 1024 x 768). Drawing up to 2048 x 2048; larger pictures (import allows 4096) open with settings only, and a
+- **D7 Size limits.** New sprite 32 x 32; new background 640 x 480, the size of a new room (the desktop too since P0;
+  it was 1024 x 768). Drawing up to 2048 x 2048; larger pictures (import allows 4096) open with settings only, and a
   message says why.
 - **D8 Touch first.** Pointer events; one finger draws, two fingers scroll and zoom; visible − / + zoom and Undo
   buttons; tool buttons at least 40 px. Ctrl + wheel zooms.
@@ -70,9 +70,15 @@ One commit each, pushed; full web tests in Chromium after each. Sprites (P1–P5
 backgrounds (P6–P8).
 
 **Before starting**
-- [ ] **P0 Fix the two bugs above.** Web layers drawn as the engine does (`_drawBgLayers`); the desktop reads
+- [x] **P0 Fix the two bugs above.** Web layers drawn as the engine does (`_drawBgLayers`); the desktop reads
   `"strip"` as `strip_h`, and never replaces a picture it could not cut with a blank one. One commit each, with a
   test that fails first.
+  **Done 2026-12-21.** Web: `web/src/background_layers.js`, compared pixel by pixel with the real `engine.js` in
+  `tests/test_web_background_layers.py`; foreground layers now cover the instances, a visible layer replaces the
+  older single background, and that one is stretched unless `bg_stretch` is false. Desktop: any unknown layout word
+  is cut row by row, and a picture that cannot be cut is shown whole (`tests/test_sprite_editor_unknown_strip.py`);
+  its thumbnail shows the first frame. New desktop backgrounds are 640 x 480. Left over: the HTML5 game ignores
+  `bg_stretch: false` (`TODO.md`, Export).
 - [ ] **P1 Spike: exact pixels.** A canvas 2D context stores premultiplied colour, so a half-transparent pixel can
   change slightly on load and save. 19 of the 309 example PNGs have such pixels. Compare, in Chromium and Firefox:
   (a) canvas 2D; (b) decoding with `premultiplyAlpha: 'none'` read back through WebGL; (c) our own small PNG writer
@@ -143,8 +149,8 @@ a sound editor, changing the desktop editors (apart from P0).
 About 5–7 sessions: P0–P1 one, P2–P3 one to two, P4–P5 one to two, P6–P8 one, P9–P11 one. The largest unknowns are
 exact pixels (P1) and touch (P3).
 
-## Questions for the owner
+## The owner's answers (2026-12-21)
 
-1. **Order:** sprites first and published on their own (proposed), or both together?
-2. **Junior:** the same eight tools as Beginner (proposed), or a shorter set (pencil, eraser, fill, picker)?
-3. **New background size:** 640 x 480 like a new room (proposed), or the desktop's 1024 x 768?
+1. **Order:** sprites first, published on their own (publishing still needs a go-ahead each time).
+2. **Junior:** the same eight tools as Beginner.
+3. **New background size:** 640 x 480 like a new room, on the desktop as well.

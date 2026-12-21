@@ -1885,6 +1885,10 @@ lines rather than matching their text.
 
 ## Export
 
+- **HTML5: an older room with `bg_stretch: false` still shows its background stretched.** `engine.js` always
+  stretches an untiled single `background_image`; the desktop (`runtime/room.py`) honours the flag. Rooms with
+  background layers are not affected. Kivy not checked. Found 2026-12-21 (`docs/WEB_PAINT_EDITORS_PLAN.md`, P0).
+
 ### ~~Kivy export: "Destroy all instances of <object>" destroys the caller instead~~ (DONE 2026-11-19)
 - Found 2026-11-06 building the Junior "Treasure Maze" lesson
   (`docs/junior/lessons/maze2/`): a key that runs `destroy_instance` with
