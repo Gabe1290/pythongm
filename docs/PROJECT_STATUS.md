@@ -438,8 +438,8 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 - `WEB_LESSONS_PLAN.md` — lessons 1–4 rewritten for the web editor (EN + FR). L1–L2 done 2026-12-15
   (rewritten for the new layout by WEB_DESKTOP_LOOK U7); L3 (Pong), L4 (Parent setting), L5 (Breakout) and L6 (wrap-up) done 2026-12-16 -- **closed**;
   published 2026-12-16 (Pages run 49920592155, live wiki `02bf32f`).
-- `WEB_PAINT_EDITORS_PLAN.md` — drawing sprites and backgrounds in the web editor. **All units done, waiting to be published**: plan agreed
-  2026-12-21, P0 (two bug fixes), P1 (exact pixels: `web/src/png.js`), P2 (tools and undo), P3 (the canvas and its panel), P4 (the sprite editor), P5 (frames) P6 (backgrounds: create, import, draw, rename), P7 (their tiling and tilesheet settings) P8 (a background in a room) and P9 (languages, small screens, keyboard, themes), P10 (round trip with the desktop) and P11 (lessons and wiki, EN + FR) done; **not published** (web editor and wiki go together, on the owner's go-ahead).
+- `WEB_PAINT_EDITORS_PLAN.md` — drawing sprites and backgrounds in the web editor. **All units done and published 2026-12-21**: plan agreed
+  2026-12-21, P0 (two bug fixes), P1 (exact pixels: `web/src/png.js`), P2 (tools and undo), P3 (the canvas and its panel), P4 (the sprite editor), P5 (frames) P6 (backgrounds: create, import, draw, rename), P7 (their tiling and tilesheet settings) P8 (a background in a room) and P9 (languages, small screens, keyboard, themes), P10 (round trip with the desktop) and P11 (lessons and wiki, EN + FR) done. Left: a person drawing on a real tablet.
 - `WEB_DESKTOP_LOOK_PLAN.md` — the web editor laid out like the desktop IDE. **U0–U8 done 2026-12-16**
   (toolbar with the desktop's names, asset tree, Properties pane, tabs, Default/Light/Dark themes,
   small-screen drawers, lessons 1–2 and the wiki page updated). **Published 2026-12-16** (Pages run 49833961940,

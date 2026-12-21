@@ -211,8 +211,8 @@ backgrounds (P6–P8).
   CLAUDE.md. Publishing only with the owner's go-ahead.
   **Done 2026-12-21.** Lesson 1 offers drawing `spr_player` instead of adding the ready picture (followed from an empty
   project in `tests/test_web_tutorials.py`); its interface page and lesson 4's "your own pictures" note say the web
-  draws (EN + FR). Wiki `Web-Editor` (+ `_fr`): drawing, backgrounds, a room's background. **Not published:** the
-  wiki describes what only a new *Publish web editor* run puts online, so push both together, with the owner's go-ahead.
+  draws (EN + FR). Wiki `Web-Editor` (+ `_fr`): drawing, backgrounds, a room's background. **Published 2026-12-21**
+  with the owner's go-ahead (Pages run 50816148042, live wiki `3aada4c`).
 
 ## Checks
 
