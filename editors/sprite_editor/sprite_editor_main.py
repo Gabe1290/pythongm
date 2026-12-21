@@ -973,7 +973,9 @@ class SpriteEditor(BaseEditor):
                             y = i * frame_height
                             if y + frame_height <= full_image.height():
                                 frames.append(full_image.copy(0, y, frame_width, frame_height))
-                    elif animation_type == "grid":
+                    elif frame_width > 0 and frame_height > 0:
+                        # "grid", and any word this editor does not know (raycast_4 says "strip"): row by row,
+                        # as the engine cuts it. A one-row sheet is the same as strip_h.
                         cols = max(1, full_image.width() // frame_width)
                         for i in range(num_frames):
                             col = i % cols
@@ -983,6 +985,11 @@ class SpriteEditor(BaseEditor):
                             if (x + frame_width <= full_image.width() and
                                     y + frame_height <= full_image.height()):
                                 frames.append(full_image.copy(x, y, frame_width, frame_height))
+
+                    # Nothing could be cut: show the whole picture. Falling through to the blank frame below
+                    # would let the next save erase it.
+                    if not frames:
+                        frames.append(full_image)
 
         # Fallback: create a single blank frame
         if not frames:

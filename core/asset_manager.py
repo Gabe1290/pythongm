@@ -945,7 +945,7 @@ class AssetManager(QObject):
                 # For sprite strips/sheets, extract only the first frame
                 if sprite_data:
                     animation_type = sprite_data.get("animation_type", "single")
-                    if animation_type in ("strip_h", "strip_v", "grid"):
+                    if animation_type != "single":
                         frame_width = sprite_data.get("frame_width", img.width)
                         frame_height = sprite_data.get("frame_height", img.height)
                         # Extract first frame (top-left corner)
