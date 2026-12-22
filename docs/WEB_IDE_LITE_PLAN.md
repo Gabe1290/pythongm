@@ -424,7 +424,7 @@ play, sound). Until then the table above is a stand-in, not a verdict.
 `docs/WEB_PAINT_EDITORS_PLAN.md`): extensions one by one
 (each needs a JS-side action schema + the existing `export_html5.js`); WebSerial/WebUSB for
 Thymio and micro:bit (Chromium only). The offline bundle (service worker, update notice, installable
-app, opt-in offline Pyodide) is **built**: `docs/WEB_OFFLINE_PLAN.md` (OF0-OF7, 2026-12-21/22), not yet published.
+app, opt-in offline Pyodide) is **built**: `docs/WEB_OFFLINE_PLAN.md` (OF0-OF7, 2026-12-21/22), published 2026-12-22.
 
 ## Risks
 

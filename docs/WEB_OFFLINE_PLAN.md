@@ -2,8 +2,8 @@
 
 Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
 D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
-editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3 to OF7 2026-12-22: **all units done**. Not published yet: the
-site and the wiki go out together when the owner approves (the publish workflow, then `scripts/sync_wiki.sh push`).
+editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3 to OF7 2026-12-22: **all units done**. **Published 2026-12-22**
+(owner approved: Pages run 51052657058, live wiki `70961e9`); the live site was checked offline in Chromium.
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 

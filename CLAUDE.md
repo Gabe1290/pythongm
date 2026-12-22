@@ -2978,7 +2978,7 @@ published the same day** (Pages run 50816148042, live wiki `3aada4c`). Any re-pu
   nothing; after editing `web/lessons/**` run `tools/gen_web_data.py`.
 
 **2026-12-22 — The web editor works offline and installs (plan `docs/WEB_OFFLINE_PLAN.md`, OF0–OF7 all done,
-NOT published).** Service worker `web/sw.js` + generated list `web/data/offline.json` (`tools/web_offline.py`);
+published 2026-12-22: Pages run 51052657058, live wiki `70961e9`).** Service worker `web/sw.js` + generated list `web/data/offline.json` (`tools/web_offline.py`);
 "new version" notice with Reload (draft kept, tab reopened); Offline mark and ☰ status; manifest + icons
 (`tools/web_install.py`); opt-in offline Python (`tools/web_pyodide.py`, `web/src/python_offline.js`). Publishing
 the site and the wiki needs the owner's approval, as always.
