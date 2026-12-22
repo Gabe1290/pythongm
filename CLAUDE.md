@@ -2976,3 +2976,19 @@ published the same day** (Pages run 50816148042, live wiki `3aada4c`). Any re-pu
   "save?" box hangs the run); anything reading `project.files` awaits `project.settled()` first (pictures are written a
   moment after a stroke); a "deliberate mistake" that is a JavaScript syntax error makes every test time out and proves
   nothing; after editing `web/lessons/**` run `tools/gen_web_data.py`.
+
+**2026-12-22 — The web editor works offline and installs (plan `docs/WEB_OFFLINE_PLAN.md`, OF0–OF7 all done,
+NOT published).** Service worker `web/sw.js` + generated list `web/data/offline.json` (`tools/web_offline.py`);
+"new version" notice with Reload (draft kept, tab reopened); Offline mark and ☰ status; manifest + icons
+(`tools/web_install.py`); opt-in offline Python (`tools/web_pyodide.py`, `web/src/python_offline.js`). Publishing
+the site and the wiki needs the owner's approval, as always.
+- **Two HTML5 engine bugs fixed on the way (desktop export too):** since 2026-08-21 no Python game worked in
+  HTML5 (Create ran before Pyodide was ready; a Python room now waits, `_waitingForPython`), and the desktop's
+  "embed Python" export never started Python in a real browser (Pyodide passes a URL object to fetch).
+- **Landmines:** the Pyodide files (~14 MB) are NOT in git: `web/data/pyodide/` is git-ignored, filled by
+  `tools/web_pyodide.py --site _site` in the publish workflow (pinned SHA-256 read from
+  `export/HTML5/pyodide_bundle.py`) or `--web` locally; the real-Pyodide browser tests skip without
+  `~/.pygamemaker/pyodide_cache/`. Headless Chromium's `Page.getInstallabilityErrors` says "no errors" even with
+  no manifest (useless); `test_web_install.py` checks the parsed manifest instead. A manifest `"id": "./"`
+  resolves against the ORIGIN. The worker is off on 127.0.0.1/localhost unless `?sw=on` (tests use it). Two
+  publishes in the same second look unchanged to the test server (it compares file dates to the second).

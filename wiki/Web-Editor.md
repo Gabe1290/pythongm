@@ -61,6 +61,29 @@ buttons in the toolbar.
   `.zip` often.
 - Opening another project while the open one has unsaved changes asks first.
 
+## Using it without internet
+
+After you have opened the editor once with a connection, it also opens and works **without internet** at the
+same address: the lessons, every language, **▶ Test Game** and **Export as HTML5…**.
+
+- While the network is gone, an **Offline** mark appears in the toolbar. The ☰ **Menu** says *Available
+  offline* once the editor is ready; until then it says *Not ready to work offline yet*.
+- **Keep it on this device**, in the ☰ menu, asks the browser not to remove the editor and your draft when the
+  disk is full. Saving a `.zip` stays the safe way to keep your work.
+- **Games that use Python** (the match-3 samples) need one more step: in the ☰ menu, choose *Make Python games
+  work offline* (about 14 MB) while connected. The menu then says *Python games work offline on this device.*,
+  and the games you export carry Python inside them.
+- When a new version of the editor is published, a notice says *A new version of the editor is ready.* Press
+  **Reload** when it suits you: your project and its open tab come back as they were.
+- Inside a page of another site (the editor embedded in Google Sites, for example), it works only online.
+
+## Installing it
+
+On a Chromebook, or in Chrome or Edge on a computer, the editor can be installed as an app: use the install
+icon at the right of the address bar, or *Install* in the browser's ⋮ menu. It then opens in its own window
+from an icon on the shelf, shares your draft with the page, and works without internet like it. On an iPad:
+Share → *Add to Home Screen*.
+
 ## Moving between the web editor and the desktop
 
 A `.zip` saved by the web editor opens in the desktop PyGameMaker unchanged, and a desktop project saved as
@@ -87,5 +110,5 @@ Some projects use things the web editor does not have yet. They still open, play
 - **Test Game** in the web editor uses the same game engine as the HTML5 export, not the desktop one. A game can
   behave slightly differently from *Test Game* in the desktop PyGameMaker.
 - Games that run Python code (the *Execute Code* action, used by the match-3 samples) need internet access
-  when they start.
+  when they start, unless this device has done *Make Python games work offline* (see above).
 - Nothing you make is sent anywhere: your projects stay in your browser and in the files you save.

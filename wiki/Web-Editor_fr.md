@@ -63,6 +63,31 @@ s’ouvrent par-dessus l’éditeur avec deux boutons de plus dans la barre d’
 - Ouvrir un autre projet alors que celui qui est ouvert a des modifications non enregistrées demande d’abord
   confirmation.
 
+## L’utiliser sans Internet
+
+Une fois l’éditeur ouvert une première fois avec une connexion, il s’ouvre et fonctionne aussi **sans
+Internet** à la même adresse : les leçons, toutes les langues, **▶ Tester le jeu** et **Exporter en HTML5…**.
+
+- Quand le réseau manque, une marque **Hors ligne** apparaît dans la barre d’outils. Le **Menu** ☰ indique
+  *Disponible hors ligne* une fois l’éditeur prêt ; avant cela, il indique *Pas encore prêt hors ligne*.
+- **Le garder sur cet appareil**, dans le menu ☰, demande au navigateur de ne pas effacer l’éditeur ni votre
+  brouillon quand le disque est plein. Enregistrer un `.zip` reste la façon sûre de garder votre travail.
+- **Les jeux qui utilisent Python** (les exemples match-3) demandent une étape de plus : dans le menu ☰,
+  choisissez *Faire marcher les jeux Python hors ligne* (environ 14 Mo) pendant que vous êtes connecté. Le menu
+  indique ensuite *Les jeux Python marchent hors ligne sur cet appareil.*, et les jeux que vous exportez
+  emportent Python avec eux.
+- Quand une nouvelle version de l’éditeur est publiée, un message indique
+  *Une nouvelle version de l’éditeur est prête.* Appuyez sur **Recharger** quand cela vous convient : votre
+  projet et son onglet ouvert reviennent tels quels.
+- Dans une page d’un autre site (l’éditeur intégré à Google Sites, par exemple), il ne fonctionne qu’en ligne.
+
+## L’installer
+
+Sur un Chromebook, ou dans Chrome ou Edge sur un ordinateur, l’éditeur peut s’installer comme une
+application : utilisez l’icône d’installation à droite de la barre d’adresse, ou *Installer* dans le menu ⋮
+du navigateur. Il s’ouvre alors dans sa propre fenêtre depuis une icône de l’étagère, partage votre brouillon
+avec la page, et fonctionne sans Internet comme elle. Sur un iPad : Partager → *Sur l’écran d’accueil*.
+
 ## Passer de l’éditeur web au bureau
 
 Un `.zip` enregistré par l’éditeur web s’ouvre sans changement dans le PyGameMaker de bureau, et un projet du
@@ -90,6 +115,7 @@ s’enregistrent quand même, mais :
 - **Tester le jeu** dans l’éditeur web utilise le même moteur de jeu que l’export HTML5, pas celui du bureau. Un jeu
   peut se comporter un peu différemment de *Tester le jeu* dans le PyGameMaker de bureau.
 - Les jeux qui exécutent du code Python (l’action *Exécuter du code*, utilisée par les exemples match-3) ont
-  besoin d’Internet au moment où ils démarrent.
+  besoin d’Internet au moment où ils démarrent, sauf si cet appareil a fait *Faire marcher les jeux Python hors
+  ligne* (voir plus haut).
 - Rien de ce que vous créez n’est envoyé nulle part : vos projets restent dans votre navigateur et dans les
   fichiers que vous enregistrez.

@@ -2,7 +2,8 @@
 
 Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
 D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
-editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3, OF4, OF5 and OF6 2026-12-22; next **OF7**.
+editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3 to OF7 2026-12-22: **all units done**. Not published yet: the
+site and the wiki go out together when the owner approves (the publish workflow, then `scripts/sync_wiki.sh push`).
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 
@@ -253,10 +254,18 @@ or making the Google Sites embed work offline (see O3).
   (8), `tests/test_html5_offline_pyodide_browser.py` (2, the desktop offline export in real Chromium),
   `tests/test_html5_python_room_waits.py` (2), and three Node tests; every mutation caught after three test
   gaps were closed. The real-Pyodide tests skip where the desktop cache is absent (CI).
-- [ ] **OF7 — Documentation.** `docs/WEB_HOSTING.md` (how caching and updates work, how to force a
+- [x] **OF7 — Documentation.** `docs/WEB_HOSTING.md` (how caching and updates work, how to force a
   fresh copy, O3), wiki `Web-Editor` EN + FR (*Using it without internet*, *Installing it*),
   WEB_IDE_LITE_PLAN's "Later stages" pointing here, PROJECT_STATUS. Publishing the site and the wiki
   stays a separate step that needs the owner's approval.
+  **Done 2026-12-22.** `docs/WEB_HOSTING.md`: what is hosted now (the Python runtime added at publish time),
+  the publish steps (`tools/web_offline.py` then `tools/web_pyodide.py`), the same two commands for any other
+  host, HTTPS needed for the offline copy and installing, the USB route (no offline copy; `web_pyodide.py
+  --web` for Python games), new sections *Working without internet* (incl. O3: not in a Google Sites embed),
+  *Updates* (how a new version arrives, how to force a fresh copy, `?sw=off`) and *Installing it*, and three
+  troubleshooting rows. Wiki `Web-Editor` EN + FR: *Using it without internet* and *Installing it*, the
+  Python note; `tests/test_wiki_web_editor_page.py` now also checks that the pages quote the five new
+  interface texts exactly. `WEB_IDE_LITE_PLAN.md`'s later stages and `PROJECT_STATUS.md` point here.
 
 ## Testing
 

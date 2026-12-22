@@ -20,7 +20,9 @@ HOSTING = ROOT / "docs" / "WEB_HOSTING.md"
 QUOTED = ["newProject", "open", "save", "importFiles", "edit", "tabBlocks", "tabList", "propVisible", "propSolid", "propPersistent",
           "undo", "redo", "play", "exportGame", "lessons", "menu", "language", "theme", "theme_default", "theme_light",
           "theme_dark", "paneTitle", "welcome", "rename", "delete", "propParent", "addPictures",
-          "drawSprite", "drawBackground", "importPicture", "bg_tileH", "bg_tileV", "backgroundRepeated"]
+          "drawSprite", "drawBackground", "importPicture", "bg_tileH", "bg_tileV", "backgroundRepeated",
+          # OF7 (docs/WEB_OFFLINE_PLAN.md): working without internet
+          "offlineMark", "offlineKeep", "updateReady", "updateReload", "pythonOfflineKept"]
 
 
 def _catalogue(lang):

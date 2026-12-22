@@ -423,8 +423,8 @@ play, sound). Until then the table above is a stand-in, not a verdict.
 **Later stages (not scheduled)** (the sprite and background editors are built:
 `docs/WEB_PAINT_EDITORS_PLAN.md`): extensions one by one
 (each needs a JS-side action schema + the existing `export_html5.js`); WebSerial/WebUSB for
-Thymio and micro:bit (Chromium only); offline bundle (service worker + the deferred Pyodide
-offline bundle) -- now planned in `docs/WEB_OFFLINE_PLAN.md`.
+Thymio and micro:bit (Chromium only). The offline bundle (service worker, update notice, installable
+app, opt-in offline Pyodide) is **built**: `docs/WEB_OFFLINE_PLAN.md` (OF0-OF7, 2026-12-21/22), not yet published.
 
 ## Risks
 
