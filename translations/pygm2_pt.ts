@@ -1992,6 +1992,16 @@ Deseja salvar mesmo assim?</translation>
         <source>Stay destroyed</source>
         <translation>Permanece destruído</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Depth:</source>
+        <translation>Profundidade:</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Drawing order: objects with a lower depth are drawn in front (for example -10 in front of 0, 0 in front of 10)</source>
+        <translation>Ordem de desenho: objetos com profundidade menor são desenhados à frente (por exemplo, -10 à frente de 0, 0 à frente de 10)</translation>
+    </message>
 </context>
 <context>
     <name>ActionConfigDialog</name>    <message>

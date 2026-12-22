@@ -193,7 +193,7 @@ in-app page-count check).
       teacher guide via `course.json` `solutions`; landing page section (U1).
       `sync_wiki.sh check` (2026-12-06): DRIFT — the course's 122 new entries
       + Teacher-Resources, and 156 unrelated pages from earlier work.
-      **Open:** the object editor's missing depth field (TODO.md).
+      ~~**Open:** the object editor's missing depth field (TODO.md).~~ Done 2026-12-23: the object editor has a Depth field; the course notes now point to it.
       Publishing done (2026-12-06). PDFs done 2026-12-06 (git log: "first
       course PDFs"), with the session-scratchpad fonts + fpdf2 and the
       generator fixes of the Blockly course's PDF commit; published.

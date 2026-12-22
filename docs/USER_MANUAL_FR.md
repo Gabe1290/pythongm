@@ -460,7 +460,7 @@ Les objets definissent les entites de jeu avec des proprietes, des evenements et
 | Visible | Oui | Si les instances sont dessinees |
 | Solide | Non | Si l'objet bloque le mouvement |
 | Persistant | Non | Si les instances survivent aux changements de salle |
-| Profondeur | 0 | Ordre de dessin (plus haut = derriere, plus bas = devant) |
+| Profondeur | 0 | Ordre de dessin (plus haut = derrière, plus bas = devant) |
 | Parent | Aucun | Objet parent pour l'heritage |
 
 ### Objets parents

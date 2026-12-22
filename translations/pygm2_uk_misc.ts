@@ -168,6 +168,16 @@
         <source>Stay destroyed</source>
         <translation>Лишається знищеним</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Depth:</source>
+        <translation>Глибина:</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Drawing order: objects with a lower depth are drawn in front (for example -10 in front of 0, 0 in front of 10)</source>
+        <translation>Порядок малювання: об’єкти з меншою глибиною малюються попереду (наприклад, -10 перед 0, 0 перед 10)</translation>
+    </message>
 </context>
 <context>
     <name>ThymioPlaygroundWindow</name>

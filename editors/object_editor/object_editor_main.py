@@ -1077,6 +1077,11 @@ class ObjectEditor(BaseEditor):
             'asset_type': 'object',
             'imported': True
         }
+        # Depth: written when it is set (or the object already had one), so objects that never used it
+        # keep their files unchanged. A save merges into the stored object (ProjectManager.update_asset).
+        depth = properties.get('depth', self.current_object_properties.get('depth', 0))
+        if depth or 'depth' in self.current_object_properties:
+            object_data['depth'] = depth
 
         # Add Blockly workspace data
         if hasattr(self, 'blockly_tab') and self.blockly_tab:

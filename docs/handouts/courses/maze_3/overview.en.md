@@ -42,4 +42,4 @@ The students change the sample in every lesson, so each handout asks them to sav
 Good to know before you start:
 
 - Level 5 has a second flag two squares from the start, which ends the game at once. Lesson 7 warns the students and makes deleting it the first modify task.
-- Objects have a depth (lesson 6: the explosion is drawn in front of the walls), but the object editor has no depth field, so students can neither see nor change it.
+- Objects have a depth (lesson 6: the explosion is drawn in front of the walls). The object editor shows it in its **Depth** field, next to Parent; a lower depth is drawn in front.

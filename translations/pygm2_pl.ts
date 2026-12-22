@@ -2349,6 +2349,16 @@ Czy mimo to zapisać?</translation>
         <source>Once destroyed, this object stays gone when the room restarts (resets on a full game restart)</source>
         <translation>Po zniszczeniu ten obiekt pozostaje usunięty po ponownym uruchomieniu sali (resetuje się przy pełnym restarcie gry)</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Depth:</source>
+        <translation>Głębokość:</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Drawing order: objects with a lower depth are drawn in front (for example -10 in front of 0, 0 in front of 10)</source>
+        <translation>Kolejność rysowania: obiekty o mniejszej głębokości są rysowane z przodu (na przykład -10 przed 0, 0 przed 10)</translation>
+    </message>
 </context>
 <context>
     <name>ThymioEventsPanel</name>

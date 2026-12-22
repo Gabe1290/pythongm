@@ -46,4 +46,4 @@ Good to know before you start:
 - Blockly drags a block with every block under it. Several lessons show how to remove a single block (right-click, **Delete Block**) and how to change a value without dragging (click it and type).
 - Some settings of an action have no field on its block. The one the course meets is **Applies to** (lesson 6: the plate's **Change Instance** works on every bomb); the block keeps it, and students see it in the **📋 Event List** tab.
 - Level 5 has a second flag two squares from the start, which ends the game at once. Lesson 7 warns the students and makes deleting it the first modify task.
-- Objects have a depth (lesson 6: the explosion is drawn in front of the walls), but the object editor has no depth field, so students can neither see nor change it.
+- Objects have a depth (lesson 6: the explosion is drawn in front of the walls). The object editor shows it in its **Depth** field, next to Parent; a lower depth is drawn in front.

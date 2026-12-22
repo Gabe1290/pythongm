@@ -46,4 +46,4 @@ Bon à savoir avant de commencer :
 - Blockly déplace un bloc avec tous les blocs qui sont sous lui. Plusieurs leçons montrent comment enlever un seul bloc (clic droit, **Supprimer le bloc**) et comment changer une valeur sans faire glisser (cliquer dessus et taper).
 - Certains réglages d'une action n'ont pas de champ sur son bloc. Celui que le cours rencontre est **S'applique à** (leçon 6 : le **Changer d'instance** de la plaque agit sur toutes les bombes) ; le bloc le garde, et les élèves le voient dans l'onglet **📋 Liste des événements**.
 - Le niveau 5 a un deuxième drapeau deux cases après le départ, qui termine tout de suite la partie. La leçon 7 prévient les élèves et en fait la première modification.
-- Les objets ont une profondeur (leçon 6 : l'explosion est dessinée devant les murs), mais l'éditeur d'objet n'a pas de champ de profondeur ; les élèves ne peuvent donc ni la voir ni la changer.
+- Les objets ont une profondeur (leçon 6 : l'explosion est dessinée devant les murs). L'éditeur d'objet la montre dans son champ **Profondeur**, à côté de Parent ; une profondeur plus basse est dessinée devant.

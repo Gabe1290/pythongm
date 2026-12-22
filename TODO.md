@@ -24,7 +24,13 @@ see `docs/PROJECT_STATUS.md`.)
 
 ## IDE features
 
-### Object editor: no field for an object's depth
+### ~~Object editor: no field for an object's depth~~ (DONE 2026-12-23)
+
+**Done:** a **Depth** spin box next to Parent in the object editor (`editors/object_editor/object_properties_panel.py`,
+range -1,000,000 to 1,000,000, tooltip says a lower depth is drawn in front), translated in all eleven languages. A save
+writes `depth` only when it is set or the object already had one, so other object files stay unchanged. The maze_3 and
+maze_3_blockly teacher notes (lesson 6 + overview) now point to the field, and the Sokoban teacher note offers it as a
+second fix for targets drawn over crates. Guard: `tests/test_object_editor_depth.py`. Original note:
 
 Found 2026-12-06 while writing the maze_3 course (lesson 6). Objects carry
 a `depth` (the runtime draws lower depths in front: maze_3's explosion is

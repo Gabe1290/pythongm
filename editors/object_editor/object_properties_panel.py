@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 """
 Object Properties Panel
-Manages object properties: visible, persistent, solid, sprite
+Manages object properties: visible, persistent, solid, sprite, depth
 """
 
 from typing import Dict, Any
-from PySide6.QtWidgets import QGroupBox, QHBoxLayout, QVBoxLayout, QCheckBox, QComboBox, QLabel
+from PySide6.QtWidgets import QGroupBox, QHBoxLayout, QVBoxLayout, QCheckBox, QComboBox, QLabel, QSpinBox
 from PySide6.QtCore import Signal
 
 
 class ObjectPropertiesPanel(QGroupBox):
-    """Panel for object properties (visible, persistent, solid, parent)"""
+    """Panel for object properties (visible, persistent, solid, parent, depth)"""
 
-    property_changed = Signal(str, object)  # property_name, value (bool or str)
+    property_changed = Signal(str, object)  # property_name, value (bool, str or int)
+
+    # Depth: lower is drawn in front (runtime/room.py sorts by depth, highest first).
+    # GameMaker's own range; the samples use -1000 .. 1000000 (tiles default to 1000000).
+    DEPTH_MIN = -1_000_000
+    DEPTH_MAX = 1_000_000
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -53,6 +58,22 @@ class ObjectPropertiesPanel(QGroupBox):
         selectors_layout.addSpacing(12)
         selectors_layout.addWidget(QLabel(self.tr("Parent:")))
         selectors_layout.addWidget(self.parent_combo)
+
+        # Depth: which objects are drawn in front of which (TODO.md, found 2026-12-06).
+        self.depth_spin = QSpinBox()
+        self.depth_spin.setRange(self.DEPTH_MIN, self.DEPTH_MAX)
+        self.depth_spin.setValue(0)
+        self.depth_spin.setToolTip(
+            self.tr("Drawing order: objects with a lower depth are drawn in front "
+                    "(for example -10 in front of 0, 0 in front of 10)")
+        )
+        self.depth_spin.setMinimumWidth(80)
+        self.depth_spin.valueChanged.connect(lambda v: self.property_changed.emit('depth', int(v)))
+        depth_label = QLabel(self.tr("Depth:"))
+        depth_label.setBuddy(self.depth_spin)
+        selectors_layout.addSpacing(12)
+        selectors_layout.addWidget(depth_label)
+        selectors_layout.addWidget(self.depth_spin)
         selectors_layout.addStretch()
 
         main_layout.addLayout(selectors_layout)
@@ -168,6 +189,7 @@ class ObjectPropertiesPanel(QGroupBox):
         self.persistent_checkbox.blockSignals(True)
         self.remember_destroyed_checkbox.blockSignals(True)
         self.solid_checkbox.blockSignals(True)
+        self.depth_spin.blockSignals(True)
 
         # Load sprite
         sprite_name = data.get('sprite', '')
@@ -195,6 +217,7 @@ class ObjectPropertiesPanel(QGroupBox):
         self.persistent_checkbox.setChecked(data.get('persistent', False))
         self.remember_destroyed_checkbox.setChecked(data.get('remember_destroyed', False))
         self.solid_checkbox.setChecked(data.get('solid', False))
+        self.depth_spin.setValue(self.depth_of(data))
 
         # Unblock signals after loading
         self.sprite_combo.blockSignals(False)
@@ -203,6 +226,16 @@ class ObjectPropertiesPanel(QGroupBox):
         self.persistent_checkbox.blockSignals(False)
         self.remember_destroyed_checkbox.blockSignals(False)
         self.solid_checkbox.blockSignals(False)
+        self.depth_spin.blockSignals(False)
+
+    @classmethod
+    def depth_of(cls, data: Dict[str, Any]) -> int:
+        """An object's depth as a whole number in range (0 when absent or unreadable), as the spin box shows it."""
+        try:
+            value = int(float(data.get('depth', 0) or 0))
+        except (TypeError, ValueError, OverflowError):
+            return 0
+        return max(cls.DEPTH_MIN, min(cls.DEPTH_MAX, value))
 
     def get_properties(self) -> Dict[str, Any]:
         """Get current property values"""
@@ -216,4 +249,5 @@ class ObjectPropertiesPanel(QGroupBox):
             'persistent': self.persistent_checkbox.isChecked(),
             'remember_destroyed': self.remember_destroyed_checkbox.isChecked(),
             'solid': self.solid_checkbox.isChecked(),
+            'depth': self.depth_spin.value(),
         }

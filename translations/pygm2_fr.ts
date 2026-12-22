@@ -4455,6 +4455,16 @@ Faites plutôt un clic droit sur {1} et ajoutez l'action à cet endroit.</transl
         <source>Once destroyed, this object stays gone when the room restarts (resets on a full game restart)</source>
         <translation>Une fois détruit, cet objet reste absent lors du redémarrage de la salle (réinitialisé lors d'un redémarrage complet du jeu)</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Depth:</source>
+        <translation>Profondeur :</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Drawing order: objects with a lower depth are drawn in front (for example -10 in front of 0, 0 in front of 10)</source>
+        <translation>Ordre d’affichage : les objets de profondeur plus basse sont dessinés devant (par exemple -10 devant 0, 0 devant 10)</translation>
+    </message>
 </context>
 <context>
     <name>OpenProjectDialog</name>

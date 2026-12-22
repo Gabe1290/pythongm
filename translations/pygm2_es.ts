@@ -4191,6 +4191,16 @@ Haga clic derecho en {1} y añada la acción allí.</translation>
         <source>Stay destroyed</source>
         <translation>Permanece destruido</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Depth:</source>
+        <translation>Profundidad:</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Drawing order: objects with a lower depth are drawn in front (for example -10 in front of 0, 0 in front of 10)</source>
+        <translation>Orden de dibujo: los objetos con menor profundidad se dibujan delante (por ejemplo, -10 delante de 0, 0 delante de 10)</translation>
+    </message>
 </context>
 <context>
     <name>OpenProjectDialog</name>

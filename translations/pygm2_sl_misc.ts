@@ -168,6 +168,16 @@
         <source>Stay destroyed</source>
         <translation>Ostane uničen</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Depth:</source>
+        <translation>Globina:</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Drawing order: objects with a lower depth are drawn in front (for example -10 in front of 0, 0 in front of 10)</source>
+        <translation>Vrstni red risanja: predmeti z manjšo globino so narisani spredaj (na primer -10 pred 0, 0 pred 10)</translation>
+    </message>
 </context>
 <context>
     <name>ThymioPlaygroundWindow</name>

@@ -1370,6 +1370,16 @@ Do you want to save anyway?</source>
         <source>Stay destroyed</source>
         <translation>破壊されたまま</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Depth:</source>
+        <translation>深さ:</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_properties_panel.py" line="0"/>
+        <source>Drawing order: objects with a lower depth are drawn in front (for example -10 in front of 0, 0 in front of 10)</source>
+        <translation>描画順: 深さが小さいオブジェクトほど手前に描かれます（例: -10 は 0 の手前、0 は 10 の手前）</translation>
+    </message>
 </context>
 <context>
     <name>TutorialPanel</name>

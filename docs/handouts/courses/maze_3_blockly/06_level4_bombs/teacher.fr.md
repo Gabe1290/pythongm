@@ -25,7 +25,7 @@ Le niveau 4 ajoute trois objets. `obj_trigger` (une plaque) exécute, dans **Qua
 
 **L'explosion.** Son **Quand créé** contient **Sauter à x:** -200 **y:** -200 **relatif** ; **Détruire à une position** **Objet:** `non solide`, **X:** `200+16`, **Y:** `200+16`, **Relatif:** coché, **Rayon:** 64 ; **Sauter à x:** 200 **y:** 200 **relatif**. Le point visé est le milieu de la case de la bombe. **Détruire à une position** avec `non solide` détruit toutes les instances non solides à portée, l'explosion comprise ; se tenir à 200 pixels pendant le tir la met hors de portée. L'animation a 16 images ; l'explosion reste à l'écran 16 étapes (environ une demi-seconde à la vitesse de salle 30), puis **Autre événement : Fin de l'animation** exécute **Détruire cette instance**.
 
-**La profondeur.** La bombe a la profondeur 10 et l'explosion −10 (une profondeur plus basse est dessinée devant). L'éditeur d'objet n'a pas de champ de profondeur, donc les élèves ne peuvent ni la voir ni la changer dans l'IDE ; n'en parlez que s'ils demandent pourquoi l'explosion recouvre les murs.
+**La profondeur.** La bombe a la profondeur 10 et l'explosion −10 (une profondeur plus basse est dessinée devant). Les élèves la voient dans le champ **Profondeur** de l'éditeur d'objet, à côté de Parent. S'ils demandent pourquoi l'explosion recouvre les murs (profondeur 0), ouvrez `obj_explosion` ensemble : avec une profondeur de 20, l'explosion est dessinée derrière les murs.
 
 **La deuxième plaque.** Elle est derrière la porte en bas à droite (leçon 4 : la porte s'ouvre quand les dix bonbons du milieu sont mangés). Elle exécute les mêmes blocs, mais il ne reste alors plus de bombe, donc **Changer d'instance** n'a rien à changer. Vérifié : la plaque disparaît et rien n'explose.
 

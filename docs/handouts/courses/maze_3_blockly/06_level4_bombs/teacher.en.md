@@ -25,7 +25,7 @@ Level 4 adds three objects. `obj_trigger` (a plate) runs, in **When colliding wi
 
 **The explosion.** Its **When created** holds **Jump to x:** -200 **y:** -200 **relative**; **Destroy at Position** **Object:** `non-solid`, **X:** `200+16`, **Y:** `200+16`, **Relative:** ticked, **Radius:** 64; **Jump to x:** 200 **y:** 200 **relative**. The target point is the middle of the bomb's square. **Destroy at Position** with `non-solid` destroys every non-solid instance in range, the explosion included; standing 200 pixels away while it fires keeps it out of range. The animation has 16 pictures; the explosion is on screen for 16 steps (about half a second at room speed 30), then **Other event: Animation End** runs **Destroy this instance**.
 
-**Depth.** The bomb has depth 10 and the explosion −10 (a lower depth is drawn in front). The object editor has no depth field, so students cannot see or change it in the IDE; mention it only if they ask why the explosion covers the walls.
+**Depth.** The bomb has depth 10 and the explosion −10 (a lower depth is drawn in front). Students can see it in the object editor's **Depth** field, next to Parent. If they ask why the explosion covers the walls (depth 0), open `obj_explosion` together: set its depth to 20 and the explosion is drawn behind the walls.
 
 **The second plate.** It is behind the door at the bottom right (lesson 4: the door opens when the ten middle sweets are eaten). It runs the same blocks, but by then there are no bombs left, so **Change Instance** has nothing to change. Checked: the plate disappears and nothing explodes.
 
