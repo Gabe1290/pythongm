@@ -8518,6 +8518,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
 
 Les déplacer dans un dossier « Old examples » pour garder une liste de projets claire ? Rien n'est supprimé.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Save Game as a Web Page</source>
+        <translation>Enregistrer le jeu comme page web</translation>
+    </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Web pages (*.html *.htm)</source>
+        <translation>Pages web (*.html *.htm)</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>

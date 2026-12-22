@@ -3474,6 +3474,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
 
 Vuoi spostarle in una cartella chiamata «Old examples» per tenere in ordine l'elenco dei progetti? Non viene eliminato nulla.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Save Game as a Web Page</source>
+        <translation>Salva il gioco come pagina web</translation>
+    </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Web pages (*.html *.htm)</source>
+        <translation>Pagine web (*.html *.htm)</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

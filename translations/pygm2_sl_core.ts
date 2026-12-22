@@ -3474,6 +3474,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
 
 Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden? Nič se ne izbriše.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Save Game as a Web Page</source>
+        <translation>Shrani igro kot spletno stran</translation>
+    </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Web pages (*.html *.htm)</source>
+        <translation>Spletne strani (*.html *.htm)</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

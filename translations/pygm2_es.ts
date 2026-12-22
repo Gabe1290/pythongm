@@ -8160,6 +8160,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
 
 ¿Quieres moverlas a una carpeta llamada «Old examples» para mantener ordenada tu lista de proyectos? No se borra nada.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Save Game as a Web Page</source>
+        <translation>Guardar el juego como página web</translation>
+    </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Web pages (*.html *.htm)</source>
+        <translation>Páginas web (*.html *.htm)</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>

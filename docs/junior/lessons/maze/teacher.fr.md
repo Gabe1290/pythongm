@@ -98,11 +98,12 @@ Le message peut dire ce qu'on veut, la ponctuation ne pose pas de problème.
 
 ## Exporter
 
-Fichier > Exporter en HTML5 demande un dossier et propose d'ouvrir le jeu dans
-le navigateur. Le résultat est **un seul fichier**, nommé d'après le projet. Ce
-jeu ne contient aucun code Python : il n'a pas besoin d'internet pour jouer. La
-barre au-dessus du jeu affiche **Score** et **Lives** ; ce labyrinthe ne les
-utilise pas, donc les élèves peuvent poser des questions. On peut les ignorer.
+Fichier > Exporter en HTML5 ouvre une fenêtre d'enregistrement ordinaire, avec
+le nom du projet déjà rempli, puis propose d'ouvrir le jeu dans le navigateur.
+Le résultat est **un seul fichier** (`.html`). Ce jeu ne contient aucun code
+Python : il n'a pas besoin d'internet pour jouer. La barre au-dessus du jeu
+affiche **Score** et **Lives** ; ce labyrinthe ne les utilise pas, donc les
+élèves peuvent poser des questions. On peut les ignorer.
 
 ## Jouer sur un téléphone
 

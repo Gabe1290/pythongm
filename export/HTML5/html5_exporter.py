@@ -346,6 +346,7 @@ class HTML5Exporter:
             """Export project to HTML5"""
             export_settings = export_settings or {}
             self.last_error_message = None
+            self.last_output_file = None
             # Extensions the project uses that are switched OFF, so their
             # code is left out of the page (see _collect_extension_js) and
             # their actions do nothing in the browser. Filled in below once
@@ -489,6 +490,12 @@ class HTML5Exporter:
                 # writing) because the PWA manifest's start_url needs it too.
                 safe_name = _sanitize_filename(str(project_name)) or "game"
                 html_filename = f"{safe_name}.html"
+                # The IDE asks for the file itself (a standard "Save As"
+                # window): export_settings['html_filename'] is then the name
+                # the author chose, kept as is (only the folder part dropped).
+                chosen = export_settings.get('html_filename')
+                if chosen and Path(str(chosen)).name:
+                    html_filename = Path(str(chosen)).name
 
                 # pako/engine.js: inlined (default) or written as their own
                 # files and referenced by <script src=...> (external_assets).
@@ -559,6 +566,7 @@ class HTML5Exporter:
                 with open(output_file, 'w', encoding='utf-8') as f:
                     f.write(html_content)
 
+                self.last_output_file = output_file
                 file_size_kb = output_file.stat().st_size / 1024
 
                 logger.info("  Export complete!")

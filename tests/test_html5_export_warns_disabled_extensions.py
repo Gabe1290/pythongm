@@ -63,7 +63,7 @@ def test_the_ide_shows_the_warning_after_a_successful_export(tmp_path):
     ide.current_project_data = {"name": "jeu"}
     ide.tr = lambda s: s
     with patch("export.HTML5.html5_exporter.HTML5Exporter", return_value=fake), \
-         patch("core.ide_exporters.QFileDialog.getExistingDirectory", return_value=str(tmp_path)), \
+         patch("core.ide_exporters.QFileDialog.getSaveFileName", return_value=(str(tmp_path / "jeu.html"), "")), \
          patch.object(IDEExporters, "_ask_offline_pyodide", return_value=False), \
          patch("core.ide_exporters.QMessageBox") as box:
         box.question.return_value = box.No
@@ -82,7 +82,7 @@ def test_the_ide_stays_quiet_when_nothing_is_disabled(tmp_path):
     ide.current_project_data = {"name": "jeu"}
     ide.tr = lambda s: s
     with patch("export.HTML5.html5_exporter.HTML5Exporter", return_value=fake), \
-         patch("core.ide_exporters.QFileDialog.getExistingDirectory", return_value=str(tmp_path)), \
+         patch("core.ide_exporters.QFileDialog.getSaveFileName", return_value=(str(tmp_path / "jeu.html"), "")), \
          patch.object(IDEExporters, "_ask_offline_pyodide", return_value=False), \
          patch("core.ide_exporters.QMessageBox") as box:
         box.question.return_value = box.No

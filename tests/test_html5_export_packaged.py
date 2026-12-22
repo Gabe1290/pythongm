@@ -107,8 +107,8 @@ def test_export_crash_shows_a_dialog(tmp_path):
 
     with patch("export.HTML5.html5_exporter.HTML5Exporter",
                side_effect=FileNotFoundError("engine.js")), \
-         patch("core.ide_exporters.QFileDialog.getExistingDirectory",
-               return_value=str(tmp_path)), \
+         patch("core.ide_exporters.QFileDialog.getSaveFileName",
+               return_value=(str(tmp_path / "Mon jeu.html"), "")), \
          patch("core.ide_exporters.QMessageBox") as box:
         IDEExporters(ide).export_html5()   # must not raise
 

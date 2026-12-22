@@ -9289,6 +9289,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
 
 要将它们移到名为“Old examples”的文件夹中以保持项目列表整洁吗？不会删除任何内容。</translation>
     </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Save Game as a Web Page</source>
+        <translation>将游戏保存为网页</translation>
+    </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Web pages (*.html *.htm)</source>
+        <translation>网页 (*.html *.htm)</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

@@ -9289,6 +9289,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
 
 プロジェクト一覧をすっきりさせるため、「Old examples」フォルダに移動しますか？何も削除されません。</translation>
     </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Save Game as a Web Page</source>
+        <translation>ゲームをWebページとして保存</translation>
+    </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Web pages (*.html *.htm)</source>
+        <translation>Webページ (*.html *.htm)</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

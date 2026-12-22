@@ -10345,6 +10345,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
 
 Przenieść je do folderu „Old examples”, aby lista projektów była czytelna? Nic nie jest usuwane.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Save Game as a Web Page</source>
+        <translation>Zapisz grę jako stronę internetową</translation>
+    </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Web pages (*.html *.htm)</source>
+        <translation>Strony internetowe (*.html *.htm)</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>

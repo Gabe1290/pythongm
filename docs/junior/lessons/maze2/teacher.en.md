@@ -141,10 +141,11 @@ Solid.
 
 ## Exporting
 
-File > Export as HTML5 asks for a folder and offers to open the game in the
-browser. The result is **one file**, named after the project. This game has no
-Python code, so it needs no internet to play. The bar above the game shows
-**Score** and **Lives**, which this game really uses.
+File > Export as HTML5 opens an ordinary save window, with the project's name
+already filled in, and then offers to open the game in the browser. The result
+is **one file** (`.html`). This game has no Python code, so it needs no internet
+to play. The bar above the game shows **Score** and **Lives**, which this game
+really uses.
 
 ## Playing on a Phone
 

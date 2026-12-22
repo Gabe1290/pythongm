@@ -3338,6 +3338,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
 
 Перенести їх до теки «Old examples», щоб список проєктів був охайним? Нічого не видаляється.</translation>
     </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Save Game as a Web Page</source>
+        <translation>Зберегти гру як вебсторінку</translation>
+    </message>
+    <message>
+        <location filename="../core/ide_exporters.py" line="0"/>
+        <source>Web pages (*.html *.htm)</source>
+        <translation>Вебсторінки (*.html *.htm)</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

@@ -94,13 +94,9 @@ class IDEExporters:
 
         offline_pyodide = self._ask_offline_pyodide()
 
-        output_dir = QFileDialog.getExistingDirectory(
-            self.ide,
-            self.ide.tr("Select Export Directory"),
-            str(Path.home())
-        )
-
-        if output_dir:
+        output_file = self._ask_html_file()
+        if output_file:
+            output_dir = str(output_file.parent)
             exporter = HTML5Exporter()
 
             # Show progress
@@ -112,7 +108,8 @@ class IDEExporters:
             # asked. See export/message_localizer.py.
             from core.language_manager import current_language_code
             export_settings = {'offline_pyodide': offline_pyodide,
-                               'language': current_language_code()}
+                               'language': current_language_code(),
+                               'html_filename': output_file.name}
             progress_callback = None
             if offline_pyodide:
                 progress_callback = lambda frac, msg: self.ide.update_status(msg)
@@ -141,14 +138,8 @@ class IDEExporters:
                 if getattr(exporter, 'disabled_extensions_used', None):
                     self.ide._show_disabled_extensions_warning(exporter.disabled_extensions_used)
 
-                # Reuse the exporter's own filename sanitization so the
-                # success message + "Open in browser" point at the file that
-                # was actually written — a name with ':' / '<>' is sanitized
-                # on write, so recomputing the raw name opened nothing (#5).
-                from export.HTML5.html5_exporter import _sanitize_filename
-                _name = self.ide.current_project_data.get('name', 'game')
-                _safe = _sanitize_filename(str(_name)) or 'game'
-                output_file = Path(output_dir) / f"{_safe}.html"
+                # The file the exporter really wrote (#5: never recompute it).
+                output_file = getattr(exporter, 'last_output_file', None) or output_file
 
                 reply = QMessageBox.question(
                     self.ide,
@@ -169,6 +160,28 @@ class IDEExporters:
                     self.ide.tr("Failed to export game as HTML5. Check console for details.")
                 )
                 self.ide.update_status(self.ide.tr("Export failed"))
+
+    def _ask_html_file(self):
+        """A standard "Save As" window for the exported page: students see the
+        other .html files and name the file, instead of picking a folder.
+        Starts on the Desktop with the project's name. Returns a Path ending
+        in .html (added when the student typed none), or None when cancelled.
+        Qt asks before overwriting an existing file."""
+        from utils import desktop_dir
+        from export.HTML5.html5_exporter import _sanitize_filename
+        name = (self.ide.current_project_data or {}).get('name', 'game')
+        default = desktop_dir() / f"{_sanitize_filename(str(name)) or 'game'}.html"
+        path, _ = QFileDialog.getSaveFileName(
+            self.ide,
+            self.ide.tr("Save Game as a Web Page"),
+            str(default),
+            self.ide.tr("Web pages (*.html *.htm)"))
+        if not path:
+            return None
+        path = Path(path)
+        if path.suffix.lower() not in ('.html', '.htm'):
+            path = path.with_name(path.name + '.html')
+        return path
 
     @staticmethod
     def _open_directory(path):
