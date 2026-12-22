@@ -25,7 +25,7 @@ import { validateNewAssetName } from './asset_name.js';
 import { parentChoices } from './object_parent.js';
 import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
-import { registerWorker } from './offline.js';
+import { registerWorker, watchForUpdate, applyUpdate } from './offline.js';
 
 const $ = (id) => document.getElementById(id);
 const state = { theme: null, drawers: null, tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null, picturesAs: 'sprites' };
@@ -722,6 +722,43 @@ async function exportGameFile() {
   }
 }
 
+// ---- updates (OF3): a new published version waits until the student presses Reload on the notice.
+
+const RESUME = 'pygm-web-resume';    // sessionStorage: what to reopen after the update's reload
+
+/** Before the update's reload: the draft is written now, and the open tabs are remembered for this tab only.
+ *  If the draft cannot be written, nothing is promised: the usual "leave the page?" question still comes. */
+async function keepForUpdate() {
+  state.autosaver?.cancel();
+  if (!state.project) return;
+  const r = await state.store.save(state.project);
+  if (!r.ok) return;
+  try {
+    sessionStorage.setItem(RESUME, JSON.stringify({ dirty: !!state.project.dirty, activeTab: state.activeTab,
+      tabs: state.tabs.map(({ kind, name, mode }) => ({ kind, name, mode })) }));
+    state.leaving = true;
+  } catch { /* no sessionStorage: the draft is still offered back by the recovery notice */ }
+}
+
+/** After the update's reload: reopen the draft and its tabs without asking. True if it did. */
+async function resumeAfterUpdate() {
+  let resume = null;
+  try { resume = JSON.parse(sessionStorage.getItem(RESUME)); sessionStorage.removeItem(RESUME); } catch { return false; }
+  if (!resume) return false;
+  try {
+    const draft = await state.store.load();
+    if (!draft) return false;
+    draft.dirty = resume.dirty;
+    await setProject(draft);
+    state.tabs = (resume.tabs || []).filter((tab) => OPEN_TAB[tab.kind]).map((tab) => ({ ...tab, key: `${tab.kind}/${tab.name}` }));
+    state.activeTab = state.tabs.some((tab) => tab.key === resume.activeTab) ? resume.activeTab : null;
+    try { await openActiveTab(); } catch { state.activeTab = null; renderTabs(); }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function offerRecovery() {
   const draft = await state.store.peek();
   if (!draft) return;
@@ -778,6 +815,7 @@ function applyTexts() {
   $('assetFilter').setAttribute('aria-label', t('filterAssets'));
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
+  $('updateText').textContent = t('updateReady'); $('updateReload').textContent = t('updateReload');
   $('restore').textContent = t('recover'); $('discard').textContent = t('discard');
   $('welcomeTitle').textContent = t('welcome');
   $('welcomeNew').textContent = t('newProject'); $('welcomeOpen').textContent = t('open');
@@ -899,13 +937,18 @@ async function init() {
     try { const draft = await state.store.load(); draft.dirty = true; await setProject(draft); say(''); } catch (e) { say(describeError(e), 'error'); }
   });
   $('discard').addEventListener('click', async () => { await state.store.clear(); $('recover').hidden = true; });
-  window.addEventListener('beforeunload', (ev) => { if (state.project?.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
+  window.addEventListener('beforeunload', (ev) => { if (state.project?.dirty && !state.leaving) { ev.preventDefault(); ev.returnValue = ''; } });
+  $('updateReload').addEventListener('click', async () => {
+    $('updateReload').disabled = true;
+    await applyUpdate(await state.worker, keepForUpdate);
+  });
 
   await state.languageReady;
   render();
-  await offerRecovery();
+  if (!(await resumeAfterUpdate())) await offerRecovery();
   window.pygmWeb = state;   // handle for the browser test
   state.worker = registerWorker();   // offline (OF2): never awaited, never fails the editor
+  state.worker.then((reg) => watchForUpdate(reg, () => { $('update').hidden = false; }));   // OF3
 }
 
 init();

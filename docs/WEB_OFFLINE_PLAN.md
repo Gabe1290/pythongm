@@ -2,7 +2,7 @@
 
 Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
 D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
-editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21; next **OF3**.
+editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3 2026-12-22; next **OF4**.
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 
@@ -158,10 +158,26 @@ or making the Google Sites embed work offline (see O3).
   Chromium + Firefox: install, offline reload, new project, Play, Export, Blockly, a lesson, French
   never loaded online; a missing file fails the install cleanly; no worker on loopback; the game page
   loads nothing by URL); seven mutations all caught.
-- [ ] **OF3 — Updates (D5).** The notice and its Reload button, in the ten interface languages
+- [x] **OF3 — Updates (D5).** The notice and its Reload button, in the ten interface languages
   (`web/src/i18n/`; check the Node tests' SAME list, run `tools/run_web_node_tests.py`). Browser
   test with two versions served one after the other: the old page keeps working, shows the notice,
   and after Reload runs the new version with the draft intact; an unchanged publish shows nothing.
+  **Done 2026-12-22.** As built: `web/src/offline.js` gained `watchForUpdate` (announces once a new
+  version has *installed* while the page is controlled by an older one; a first visit and an unchanged
+  publish announce nothing; an editor left open asks again every hour and when the network comes back)
+  and `applyUpdate` (keep the draft, send the waiting worker `{type: 'take-over'}`, reload on
+  `controllerchange`). `sw.js` answers that message with `skipWaiting()`. The notice (`#update`,
+  `role="status"`, above the recovery notice) says *"A new version of the editor is ready."* with a
+  *Reload* button, in the ten languages. Reload writes the draft at once (not waiting for the autosave),
+  remembers the open tabs in `sessionStorage`, and after the reload reopens the project and the active
+  tab without the recovery question and without "leave the page?"; if the draft cannot be written the
+  usual question still comes. An ordinary reload afterwards behaves as before. Other open tabs of the
+  editor keep showing the notice. Tests: `web/test/offline.test.js` (9, stand-in worker objects) and
+  `tests/test_web_offline_update.py` (6, Chromium + Firefox, two publishes served one after the other);
+  ten mutations all caught. **Test landmine:** the local server answers "not modified" by the file's
+  date, to the second, so a second publish written in the same second as the first is never seen by
+  Chromium's update check; the test dates the second publish a minute later (real publishes are
+  minutes apart).
 - [ ] **OF4 — Saying where it stands.** A quiet "Offline" mark in the toolbar while the network
   is gone, and *"Available offline"* (with the cache size and the persist answer, D6) in the ☰ menu
   once the install finished; a first visit that is interrupted says the editor is not ready

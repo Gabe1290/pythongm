@@ -106,6 +106,7 @@
     button:disabled { opacity: .5; cursor: default; }
     .row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
     #status[data-kind="error"] { color: var(--error); font-weight: 600; }
+    #update { background: var(--recover-bg); border: 1px solid var(--recover-border); padding: .5rem 1rem; border-radius: .4rem; margin-bottom: .5rem; }
     #recover { background: var(--recover-bg); border: 1px solid var(--recover-border); padding: .75rem 1rem; border-radius: .4rem; }
     /* U3: the asset tree, as on the desktop. */
     #assetFilter { width: 100%; box-sizing: border-box; font: inherit; font-size: .9rem; padding: .25rem .4rem; margin-bottom: .4rem; border: 1px solid var(--border); border-radius: .3rem; background: var(--input); color: var(--text); }
@@ -257,6 +258,9 @@
   <div class="splitter" data-pane="tree"></div>
   <main id="centre">
     <div id="tabs" role="tablist"></div>
+    <div id="update" role="status" hidden>
+      <span id="updateText"></span> <button id="updateReload" type="button"></button>
+    </div>
     <div id="recover" hidden>
       <strong id="recoverTitle"></strong>
       <p id="recoverText"></p>

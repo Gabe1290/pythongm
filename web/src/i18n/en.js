@@ -35,6 +35,8 @@ export default {
   recoverText: 'A project called "{name}" was kept in this browser ({when}).',
   recover: 'Restore it',
   discard: 'Discard',
+  updateReady: 'A new version of the editor is ready.',
+  updateReload: 'Reload',
   tooNew: 'This project was saved by a newer version of PyGameMaker (format {fmt}); this editor understands up to {max}. It was not opened, so nothing can be overwritten.',
   noProjectJson: 'This zip does not contain a project.json file.',
   ambiguous: 'This zip contains several projects; open one project at a time.',

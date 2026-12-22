@@ -35,6 +35,8 @@ export default {
   recoverText: 'V tem brskalniku je shranjen projekt »{name}« ({when}).',
   recover: 'Obnovi',
   discard: 'Zavrzi',
+  updateReady: 'Nova različica urejevalnika je pripravljena.',
+  updateReload: 'Znova naloži',
   tooNew: 'Ta projekt je shranila novejša različica PyGameMakerja (format {fmt}); ta urejevalnik razume formate do {max}. Ni bil odprt, zato se nič ne more prepisati.',
   noProjectJson: 'V tem zipu ni datoteke project.json.',
   ambiguous: 'V tem zipu je več projektov; odpirajte enega naenkrat.',
