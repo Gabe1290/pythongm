@@ -61,11 +61,14 @@
     .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     #toolbar .sep { width: 1px; align-self: stretch; margin: .2rem .25rem; background: var(--border); }
     #toolbar .spacer { flex: 1; }
+    #offlineMark { font-size: .85rem; padding: .15rem .5rem; border-radius: 1rem; border: 1px solid var(--border); color: var(--muted); }
+    #offlineMark[hidden] { display: none; }
     .menuWrap { position: relative; }
     #mainMenu { position: absolute; right: 0; top: calc(100% + .3rem); z-index: 20; min-width: 15rem; padding: .6rem .8rem; background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; box-shadow: 0 4px 14px var(--shadow); }
     #mainMenu label + label { margin-top: .4rem; }
     #mainMenu label { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
     #mainMenu p { margin: .5rem 0 0; }
+    #mainMenu > button { margin-top: .4rem; }
     .panes { flex: 1; min-height: 0; display: flex; }
     .pane { flex: none; overflow: auto; box-sizing: border-box; background: var(--surface); }
     #treePane { width: var(--tree-w, 250px); padding: .5rem .6rem; }
@@ -244,12 +247,15 @@
   <button id="propertiesToggle" class="tool drawerToggle" type="button" aria-expanded="false"></button>
   <input id="file" type="file" accept=".zip,application/zip" hidden>
   <span class="spacer"></span>
+  <span id="offlineMark" role="status" hidden></span>
   <div class="menuWrap">
     <button id="menuButton" class="tool" type="button" aria-expanded="false" aria-controls="mainMenu"></button>
     <div id="mainMenu" hidden>
       <label><span id="languageLabel"></span><select id="language"></select></label>
       <label><span id="themeLabel"></span><select id="theme"></select></label>
       <p id="autosave" class="muted"></p>
+      <p id="offlineState" class="muted" hidden></p>
+      <button id="keepOffline" type="button" hidden></button>
     </div>
   </div>
 </header>

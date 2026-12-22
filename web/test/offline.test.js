@@ -1,8 +1,9 @@
-// OF3 of docs/WEB_OFFLINE_PLAN.md: when the "new version" notice appears, and what Reload does.
+// OF3 and OF4 of docs/WEB_OFFLINE_PLAN.md: when the "new version" notice appears, what Reload does, and what
+// the editor says about its offline copy.
 // Stand-ins replace the browser's service-worker objects; the real ones are in tests/test_web_offline_update.py.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { watchForUpdate, applyUpdate, wantsWorker, UPDATE_EVERY_MS } from '../src/offline.js';
+import { watchForUpdate, applyUpdate, wantsWorker, UPDATE_EVERY_MS, offlineStatus, watchOffline } from '../src/offline.js';
 
 class Events {
   constructor() { this.handlers = {}; }
@@ -113,4 +114,44 @@ test('Reload with no waiting version (another tab switched already) just reloads
 test('wantsWorker is unchanged by OF3', () => {
   assert.equal(wantsWorker('https://gabe1290.github.io/pythongm/'), true);
   assert.equal(wantsWorker('http://127.0.0.1:8000/'), false);
+});
+
+// ---- OF4
+
+function statusWindow({ href = 'https://gabe1290.github.io/pythongm/', sw = true, list = { bytes: 4970000 }, persisted = false } = {}) {
+  const win = new Events();
+  win.location = { href };
+  win.document = { baseURI: href };
+  win.navigator = sw ? { serviceWorker: new Events(), storage: { persisted: async () => persisted } } : {};
+  win.asked = [];
+  win.caches = { match: async (url) => { win.asked.push(url); return list && { json: async () => list }; } };
+  return win;
+}
+
+test('the offline state, case by case', async () => {
+  const reg = (o) => Object.assign(new Events(), { installing: null, waiting: null, active: null }, o);
+  assert.deepEqual(await offlineStatus(null, statusWindow({ href: 'http://127.0.0.1:8000/' })), { kind: 'none' });
+  assert.deepEqual(await offlineStatus(null, statusWindow()), { kind: 'unavailable' });
+  assert.deepEqual(await offlineStatus(reg({}), statusWindow({ sw: false })), { kind: 'unavailable' });
+  assert.deepEqual(await offlineStatus(reg({ installing: {} }), statusWindow()), { kind: 'preparing' });
+  assert.deepEqual(await offlineStatus(reg({}), statusWindow()), { kind: 'notReady' });
+  assert.deepEqual(await offlineStatus(reg({ waiting: {} }), statusWindow()), { kind: 'preparing' });   // installed, not yet active
+  const win = statusWindow();
+  assert.deepEqual(await offlineStatus(reg({ active: {} }), win), { kind: 'ready', bytes: 4970000, persisted: false });
+  assert.deepEqual(win.asked, ['https://gabe1290.github.io/pythongm/data/offline.json']);
+  assert.deepEqual(await offlineStatus(reg({ active: {} }), statusWindow({ persisted: true })), { kind: 'ready', bytes: 4970000, persisted: true });
+  assert.deepEqual(await offlineStatus(reg({ active: {}, waiting: {} }), statusWindow({ list: null })), { kind: 'ready', bytes: null, persisted: false });
+});
+
+test('the offline state is followed through installs, controllers and the network', () => {
+  const win = statusWindow();
+  const installing = fakeWorker('installing');
+  const r = Object.assign(new Events(), { installing, waiting: null, active: null });
+  let n = 0;
+  watchOffline(r, () => n++, win);
+  installing.become('installed'); assert.equal(n, 1);
+  const next = fakeWorker('installing'); r.installing = next; r.fire('updatefound'); assert.equal(n, 2);
+  next.become('redundant'); assert.equal(n, 3);
+  win.navigator.serviceWorker.fire('controllerchange'); win.fire('offline'); win.fire('online');
+  assert.equal(n, 6);
 });

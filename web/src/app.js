@@ -25,7 +25,7 @@ import { validateNewAssetName } from './asset_name.js';
 import { parentChoices } from './object_parent.js';
 import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
-import { registerWorker, watchForUpdate, applyUpdate } from './offline.js';
+import { registerWorker, watchForUpdate, applyUpdate, offlineStatus, watchOffline } from './offline.js';
 
 const $ = (id) => document.getElementById(id);
 const state = { theme: null, drawers: null, tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null, picturesAs: 'sprites' };
@@ -759,6 +759,40 @@ async function resumeAfterUpdate() {
   }
 }
 
+// ---- where the offline copy stands (OF4): the toolbar's "Offline" mark, a line and a button in the ☰ menu.
+
+const OFFLINE_LINE = { unavailable: 'offlineUnavailable', preparing: 'offlinePreparing', notReady: 'offlineNotReady' };
+
+/** Megabytes with one decimal, written the interface language's way. */
+function megabytes(bytes) {
+  return (bytes / 1e6).toLocaleString(getLanguage(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+async function renderOffline() {
+  const online = navigator.onLine !== false;
+  $('offlineMark').hidden = online;
+  const st = await offlineStatus(await state.worker);
+  const line = $('offlineState'), keep = $('keepOffline');
+  line.hidden = st.kind === 'none';
+  keep.hidden = true;
+  if (st.kind === 'ready') {
+    const parts = [t('offlineReady', { size: st.bytes === null ? '?' : megabytes(st.bytes) })];
+    if (st.persisted) parts.push(t('offlineKept'));
+    else if (state.persistAnswer === false) parts.push(t('offlineMayClear'));
+    else if (st.persisted === false) keep.hidden = false;
+    line.textContent = parts.join(' ');
+  } else if (st.kind !== 'none') {
+    line.textContent = t(OFFLINE_LINE[st.kind]);
+  }
+  $('offlineMark').title = online ? '' : (st.kind === 'ready' ? line.textContent : t('offlineNotReady'));
+  // the network is gone before the editor was stored: say it now, not when a lesson or a language fails later
+  if (!online && st.kind !== 'ready' && st.kind !== 'none' && !state.toldNotReady) {
+    state.toldNotReady = true;
+    say(t('offlineNotReady'), 'error');
+  }
+  if (online) state.toldNotReady = false;
+}
+
 async function offerRecovery() {
   const draft = await state.store.peek();
   if (!draft) return;
@@ -815,6 +849,8 @@ function applyTexts() {
   $('assetFilter').setAttribute('aria-label', t('filterAssets'));
   $('dropHint').textContent = t('dropHint'); $('note').textContent = t('keepsInBrowser');
   $('recoverTitle').textContent = t('recoverTitle');
+  $('offlineMark').textContent = t('offlineMark'); $('keepOffline').textContent = t('offlineKeep');
+  if (state.worker) renderOffline();
   $('updateText').textContent = t('updateReady'); $('updateReload').textContent = t('updateReload');
   $('restore').textContent = t('recover'); $('discard').textContent = t('discard');
   $('welcomeTitle').textContent = t('welcome');
@@ -938,6 +974,11 @@ async function init() {
   });
   $('discard').addEventListener('click', async () => { await state.store.clear(); $('recover').hidden = true; });
   window.addEventListener('beforeunload', (ev) => { if (state.project?.dirty && !state.leaving) { ev.preventDefault(); ev.returnValue = ''; } });
+  $('keepOffline').addEventListener('click', () => {
+    $('keepOffline').disabled = true;                // asked once; Firefox shows its own question and waits (D6)
+    navigator.storage.persist().then((ok) => { state.persistAnswer = ok; }, () => { state.persistAnswer = false; })
+      .then(() => { $('keepOffline').disabled = false; renderOffline(); });
+  });
   $('updateReload').addEventListener('click', async () => {
     $('updateReload').disabled = true;
     await applyUpdate(await state.worker, keepForUpdate);
@@ -949,6 +990,7 @@ async function init() {
   window.pygmWeb = state;   // handle for the browser test
   state.worker = registerWorker();   // offline (OF2): never awaited, never fails the editor
   state.worker.then((reg) => watchForUpdate(reg, () => { $('update').hidden = false; }));   // OF3
+  state.worker.then((reg) => { watchOffline(reg, renderOffline); renderOffline(); });          // OF4
 }
 
 init();

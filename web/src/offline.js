@@ -1,4 +1,5 @@
-// Offline: register the service worker (web/sw.js, docs/WEB_OFFLINE_PLAN.md OF2) and announce new versions (OF3).
+// Offline: register the service worker (web/sw.js, docs/WEB_OFFLINE_PLAN.md OF2) announce new versions (OF3)
+// and say where the offline copy stands (OF4).
 //
 // Only on http(s) -- the editor never runs from file:// anyway. Not on this computer's own address
 // (127.0.0.1, localhost: web/serve.py, the USB route), where the editor is already served from the disk and a
@@ -67,4 +68,41 @@ export async function applyUpdate(reg, keep, win = window) {
   if (!waiting) { win.location.reload(); return; }
   win.navigator.serviceWorker.addEventListener('controllerchange', () => win.location.reload(), { once: true });
   waiting.postMessage({ type: 'take-over' });
+}
+
+/**
+ * Where the offline copy stands (OF4), for the ☰ menu:
+ *   none         no worker wanted at this address (this computer's own address): nothing to say
+ *   unavailable  wanted, but this browser or this page refuses service workers (a private window, an embed, O3)
+ *   preparing    the first version is still being stored
+ *   notReady     nothing stored (the first visit was cut off, or the install failed); the next visit retries
+ *   ready        a version is stored; with `bytes` (its size, from the stored list) and `persisted`
+ *                (true / false: the browser's answer to "keep it"; null: this browser cannot say)
+ * Never asks the browser anything that shows a question (D6: persist() is asked only from a click).
+ */
+export async function offlineStatus(reg, win = window) {
+  if (!wantsWorker(win.location.href)) return { kind: 'none' };
+  if (!reg || !('serviceWorker' in win.navigator)) return { kind: 'unavailable' };
+  if (!reg.active) return { kind: reg.installing || reg.waiting ? 'preparing' : 'notReady' };
+  let bytes = null;
+  try {
+    const list = await win.caches.match(new URL('data/offline.json', win.document.baseURI).href);
+    if (list) bytes = (await list.json()).bytes ?? null;
+  } catch { /* the size is only shown */ }
+  let persisted = null;
+  try { if (win.navigator.storage?.persisted) persisted = await win.navigator.storage.persisted(); } catch { /* unknown */ }
+  return { kind: 'ready', bytes, persisted };
+}
+
+/** Calls onChange() whenever the offline state may have moved: a worker found, installed or failed, a new
+ *  controller, the network gone or back. */
+export function watchOffline(reg, onChange, win = window) {
+  const follow = (w) => { if (w) w.addEventListener('statechange', () => onChange()); };
+  if (reg) {
+    follow(reg.installing); follow(reg.waiting);
+    reg.addEventListener('updatefound', () => { follow(reg.installing); onChange(); });
+  }
+  if ('serviceWorker' in win.navigator) win.navigator.serviceWorker.addEventListener('controllerchange', () => onChange());
+  win.addEventListener('online', () => onChange());
+  win.addEventListener('offline', () => onChange());
 }

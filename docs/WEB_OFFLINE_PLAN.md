@@ -2,7 +2,7 @@
 
 Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
 D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
-editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3 2026-12-22; next **OF4**.
+editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3 and OF4 2026-12-22; next **OF5**.
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 
@@ -178,10 +178,25 @@ or making the Google Sites embed work offline (see O3).
   date, to the second, so a second publish written in the same second as the first is never seen by
   Chromium's update check; the test dates the second publish a minute later (real publishes are
   minutes apart).
-- [ ] **OF4 — Saying where it stands.** A quiet "Offline" mark in the toolbar while the network
+- [x] **OF4 — Saying where it stands.** A quiet "Offline" mark in the toolbar while the network
   is gone, and *"Available offline"* (with the cache size and the persist answer, D6) in the ☰ menu
   once the install finished; a first visit that is interrupted says the editor is not ready
   offline yet instead of failing later. Ten languages.
+  **Done 2026-12-22.** As built: `offlineStatus(reg)` in `web/src/offline.js` gives one of `none` (this
+  computer's own address: nothing said), `unavailable` (the browser or the page refuses service workers),
+  `preparing`, `notReady` (nothing stored: a cut-off first visit or a failed install) or `ready` (with the
+  size from the stored list and `storage.persisted()`); `watchOffline` re-renders on a worker found,
+  installed or failed, a new controller, and the network going or coming back. The toolbar's `#offlineMark`
+  ("Offline", a small pill before ☰) shows while `navigator.onLine` is false; its tooltip repeats the
+  state. The ☰ menu's `#offlineState` line says *"Available offline (5.0 MB)."* (megabytes in the
+  language's own number format, "Mo"/"МБ" where that is the word), and a *"Keep it on this device"* button
+  calls `navigator.storage.persist()` only when clicked; the answer is then shown ("keeps it" / "may
+  remove it if the device runs out of space"). Going offline while not `ready` puts *"Not ready to work
+  offline yet: open the editor once more with a connection and wait a moment."* in the status line, once
+  per loss of network. Eight words, ten languages (German "Offline" is in the Node test's SAME list).
+  Tests: `web/test/offline.test.js` (+2) and `tests/test_web_offline_status.py` (10, Chromium + Firefox;
+  the click on "keep it" is Chromium only, since Firefox's question waits forever headless); nine
+  mutations all caught.
 - [ ] **OF5 — Installable (if O2 = yes).** `web/manifest.webmanifest` (name, `start_url` and
   `scope` `./`, `display: standalone`, theme colours from `docs/web_look/colors.json`), icons 192
   and 512 px (plus a maskable one) made from `resources/icon.png` by the generator, `<link

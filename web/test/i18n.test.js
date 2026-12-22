@@ -18,7 +18,7 @@ const SAME = {
   fr: new Set(['kind_sprites', 'count_sprites', 'count_scripts', 'editingSprite', 'propSprite', 'propVisible', 'pageOf',
     'branch_actions', 'target_object', 'roomObject', 'collisionWith', 'menu', 'propParent', 'paintName_rectangle', 'paintName_ellipse']),
   // the desktop's own German words
-  de: new Set(['kind_sprites', 'kind_sounds', 'propPersistent', 'group_alarm', 'alarmN', 'lessons', 'assetTree', 'paneName',
+  de: new Set(['offlineMark', 'kind_sprites', 'kind_sounds', 'propPersistent', 'group_alarm', 'alarmN', 'lessons', 'assetTree', 'paneName',
     'paneFrames', 'panePersistent', 'paintName_ellipse']),
   es: new Set(['kind_sprites', 'count_sprites', 'propVisible', 'paneVisible', 'paneNo', 'paintColor']),
   it: new Set(['group_mouse', 'menu', 'paneFile', 'paneNo']),
