@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-22
+
+### Changed
+- **Export as HTML5 asks with an ordinary "Save as" window.** It used to ask for a folder, so students could not see their other `.html` files or tell what the game would be called. The window now starts on the Desktop with the project's name, shows web pages, adds `.html` when none is typed and asks before replacing a file; the game is saved under exactly that name.
+
+### Fixed
+- **HTML5 export: games with Python code work again.** Since 1.2.0 a room's Create event could run before Python had loaded, so its code was skipped (the three match-3 examples showed errors and no board). A room that uses Python now waits for it.
+- **HTML5 export with the Python runtime bundled ("works offline") really works offline.** The browser still fetched one Python file from the internet, so the game did not start without a connection.
+- **HTML5 export: "Precise collision" on a sprite works.** Collision events and the "is this place free" checks look at the drawn pixels when both sprites are precise, as on the desktop; walls still stop movement by the rectangle on both.
+- **HTML5 export: a room set not to stretch its background** shows the picture at its own size.
+- **HTML5 export: a sprite's automatic collision box** counts only pixels more than half opaque, as on the desktop, so a faint edge no longer makes it bigger.
+- Renaming a background keeps its tiles in every room, and the Set Background and Draw Background actions that use it. "Clean up unused assets" no longer offers a background used only by a room's layers or by those actions.
+- The sprite editor opens a picture whose frame layout it does not know with its frames, instead of a blank frame that saving would have kept; a stroke coming in from beyond the left edge has no gap.
+- A new background is 640 x 480, like a new room.
+- Blockly in another language: an extension's own category (Network, 3D View…) and If Collision's "Against" are translated.
+
 ## [1.8.1] - 2026-12-18
 
 ### Fixed

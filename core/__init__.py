@@ -15,7 +15,7 @@ Core functionality and business logic:
 
 from .logger import get_logger, configure_logging, enable_debug, disable_debug
 
-__version__ = "1.8.1"
+__version__ = "1.9.0"
 
 try:
     from .ide_window import PyGameMakerIDE
