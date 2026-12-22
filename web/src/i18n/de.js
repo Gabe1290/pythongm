@@ -215,7 +215,7 @@ export default {
   originBottomRight: 'Unten rechts',
   originCustom: 'Benutzerdefiniert',
   precise: 'Genaue Kollision',
-  preciseHint: 'Nur die gezeichneten Pixel berühren sich, nicht das Rechteck darum. Das gilt im Programm auf dem Computer; ein Webspiel nimmt das Rechteck.',
+  preciseHint: 'Nur die gezeichneten Pixel berühren sich, nicht das Rechteck darum.',
   resizeTitle: 'Größe ändern / Skalieren',
   resizeNow: 'Aktuelle Größe: {w} x {h}',
   resizeScale: 'Bild auf die neue Größe strecken',

@@ -216,7 +216,7 @@ export default {
   originBottomRight: 'Spodaj desno',
   originCustom: 'Po meri',
   precise: 'Natančen trk',
-  preciseHint: 'Dotikajo se samo narisane pike, ne pravokotnik okoli njih. To deluje v programu na računalniku; spletna igra uporablja pravokotnik.',
+  preciseHint: 'Dotikajo se samo narisane pike, ne pravokotnik okoli njih.',
   resizeTitle: 'Spremeni velikost / Povečaj',
   resizeNow: 'Trenutna velikost: {w} x {h}',
   resizeScale: 'Raztegni sliko na novo velikost',

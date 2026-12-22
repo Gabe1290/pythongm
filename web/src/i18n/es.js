@@ -215,7 +215,7 @@ export default {
   originBottomRight: 'Abajo a la derecha',
   originCustom: 'Personalizado',
   precise: 'Colisión precisa',
-  preciseHint: 'Solo se tocan los píxeles dibujados, no el rectángulo que los rodea. Funciona en el programa de ordenador; un juego web usa el rectángulo.',
+  preciseHint: 'Solo se tocan los píxeles dibujados, no el rectángulo que los rodea.',
   resizeTitle: 'Redimensionar / Escalar',
   resizeNow: 'Tamaño actual: {w} x {h}',
   resizeScale: 'Estirar la imagen al nuevo tamaño',

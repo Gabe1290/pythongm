@@ -216,7 +216,7 @@ export default {
   originBottomRight: 'Prawy dolny róg',
   originCustom: 'Własny',
   precise: 'Precyzyjna kolizja',
-  preciseHint: 'Stykają się tylko narysowane piksele, a nie prostokąt wokół nich. Działa to w programie na komputerze; gra w przeglądarce używa prostokąta.',
+  preciseHint: 'Stykają się tylko narysowane piksele, a nie prostokąt wokół nich.',
   resizeTitle: 'Zmień rozmiar / skaluj',
   resizeNow: 'Obecny rozmiar: {w} x {h}',
   resizeScale: 'Rozciągnij obraz do nowego rozmiaru',

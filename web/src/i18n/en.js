@@ -216,7 +216,7 @@ export default {
   originBottomRight: 'Bottom right',
   originCustom: 'Custom',
   precise: 'Precise collision',
-  preciseHint: 'Only the drawn pixels touch, not the rectangle around them. This works in the desktop program; a web game uses the rectangle.',
+  preciseHint: 'Only the drawn pixels touch, not the rectangle around them.',
   resizeTitle: 'Resize / Scale',
   resizeNow: 'Current size: {w} x {h}',
   resizeScale: 'Stretch the picture to the new size',

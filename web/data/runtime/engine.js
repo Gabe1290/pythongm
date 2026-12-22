@@ -3990,7 +3990,7 @@ class GameObject {
         for (const other of game.currentRoom.instances) {
             if (other === this || !other.solid) continue;
             const otherRect = other.getBoundingBox();
-            if (this.rectsCollide(testRect, otherRect)) {
+            if (this.rectsCollide(testRect, otherRect) && this.preciseHit(x, y, other)) {
                 return true;
             }
         }
@@ -4015,7 +4015,7 @@ class GameObject {
         for (const other of game.currentRoom.instances) {
             if (other === this) continue;
             const otherRect = other.getBoundingBox();
-            if (this.rectsCollide(testRect, otherRect)) {
+            if (this.rectsCollide(testRect, otherRect) && this.preciseHit(x, y, other)) {
                 colliding.push(other);
             }
         }
@@ -4029,6 +4029,26 @@ class GameObject {
         });
 
         return colliding[0];
+    }
+
+    // Pixel-perfect refinement after a box hit (desktop
+    // runtime/collision.py _precise_refine): only when either sprite is
+    // precise, never for a rotated or scaled instance; the box answer stands
+    // unless BOTH sprites have masks (see spriteFrameMask). (myX, myY) is where my
+    // ORIGIN is being tested; the other instance is where it stands.
+    preciseHit(myX, myY, other) {
+        const a = this.spriteInfo, b = other.spriteInfo;
+        if (!a || !b || !(a.precise || b.precise)) return true;
+        if (this.rotation || other.rotation || this.scale_x !== 1 || this.scale_y !== 1 ||
+            other.scale_x !== 1 || other.scale_y !== 1) return true;
+        const m1 = spriteFrameMask(this.sprite, a, this.image_index);
+        const m2 = spriteFrameMask(other.sprite, b, other.image_index);
+        if (m1 === undefined || m2 === undefined) return false;   // a precise picture still loading
+        if (!m1 || !m2) return true;
+        // Masks cover the whole frame, so align them at the frames' top-left corners.
+        const dx = Math.trunc((other.x - b.origin_x) - (myX - a.origin_x));
+        const dy = Math.trunc((other.y - b.origin_y) - (myY - a.origin_y));
+        return masksOverlap(m1, m2, dx, dy);
     }
 
     // Strict overlap (edges merely touching never counts), with a tiny
@@ -4124,7 +4144,8 @@ class GameObject {
             // Same 1e-6 tolerance as rectsCollide(): positions pick up float noise (416 - 72 * 5.3333 is not exactly 32), and
             // a probe that counts a 1e-12 overlap with the wall it is touching made monster_all reverse instead of turn.
             if (left < b.x + b.width - PLACE_EPS && left + w > b.x + PLACE_EPS &&
-                top < b.y + b.height - PLACE_EPS && top + h > b.y + PLACE_EPS) {
+                top < b.y + b.height - PLACE_EPS && top + h > b.y + PLACE_EPS &&
+                this.preciseHit(atX, atY, inst)) {
                 if (filter === 'all' || filter === 'any') return true;
                 if (filter === 'solid') { if (inst.solid) return true; }
                 else if (inst.name === filter || inst.objectName === filter) return true;
@@ -4277,7 +4298,7 @@ class GameObject {
 
             const otherRect = other.getBoundingBox();
 
-            if (this.rectsCollide(myRect, otherRect)) {
+            if (this.rectsCollide(myRect, otherRect) && this.preciseHit(this.x, this.y, other)) {
                 const collisionKey = resolveCollisionEvent(this.events, other.name, game);
 
                 if (collisionKey) {
@@ -4338,6 +4359,67 @@ class GameObject {
 GameObject._nextInstanceId = 0;
 
 
+// Per-frame collision masks for precise sprites, built once per picture from
+// its pixels: a pixel counts when its alpha is above 127, as pygame's
+// mask.from_surface does on the desktop. Frames sit side by side in the strip
+// (the same slicing GameObject.render draws). Null when there is no mask to
+// use -- the sprite is not precise (the desktop builds masks only for precise
+// sprites, so one precise sprite against a plain one keeps the box answer),
+// the picture failed to load, or its pixels cannot be read. Undefined while
+// a precise picture is still loading: the engine starts before its pictures
+// arrive, and a box answer then would fire collisions the pixels rule out.
+const _spriteMasks = new WeakMap();
+function spriteFrameMask(img, info, imageIndex) {
+    if (!img || !info || !info.precise) return null;
+    if (!img.complete) return undefined;
+    if (!img.naturalWidth) return null;
+    let masks = _spriteMasks.get(img);
+    if (masks === undefined) {
+        masks = null;
+        try {
+            const w = img.naturalWidth, h = img.naturalHeight;
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const g = c.getContext('2d');
+            g.drawImage(img, 0, 0);
+            const px = g.getImageData(0, 0, w, h).data;
+            const fw = Math.max(1, Math.min(info.width, w)), fh = Math.max(1, Math.min(info.height, h));
+            const n = Math.max(1, info.frames || 1);
+            masks = [];
+            for (let f = 0; f < n; f++) {
+                const bits = new Uint8Array(fw * fh);
+                const x0 = n > 1 ? f * fw : 0;
+                for (let y = 0; y < fh; y++) {
+                    for (let x = 0; x < fw; x++) {
+                        const sx = x0 + x;
+                        if (sx < w && px[(y * w + sx) * 4 + 3] > 127) bits[y * fw + x] = 1;
+                    }
+                }
+                masks.push({ w: fw, h: fh, bits });
+            }
+        } catch (e) {
+            masks = null;
+        }
+        _spriteMasks.set(img, masks);
+    }
+    if (!masks) return null;
+    const i = ((Math.floor(imageIndex || 0) % masks.length) + masks.length) % masks.length;
+    return masks[i];
+}
+
+// Do two masks share a set pixel when m2's top-left sits at (dx, dy) in
+// m1's coordinates? (pygame Mask.overlap)
+function masksOverlap(m1, m2, dx, dy) {
+    const x0 = Math.max(0, dx), x1 = Math.min(m1.w, dx + m2.w);
+    const y0 = Math.max(0, dy), y1 = Math.min(m1.h, dy + m2.h);
+    for (let y = y0; y < y1; y++) {
+        for (let x = x0; x < x1; x++) {
+            if (m1.bits[y * m1.w + x] && m2.bits[(y - dy) * m2.w + (x - dx)]) return true;
+        }
+    }
+    return false;
+}
+
 class GameRoom {
     constructor(data) {
         this.name = data.name;
@@ -4347,6 +4429,9 @@ class GameRoom {
         this.bgImage = data.background_image || '';
         this.tileHorizontal = data.tile_horizontal || false;
         this.tileVertical = data.tile_vertical || false;
+        // Untiled background image: stretched to the room unless the room
+        // says bg_stretch false (desktop runtime/room.py, same truthiness).
+        this.bgStretch = data.bg_stretch === undefined ? true : !!data.bg_stretch;
         this.instances = [];
         this.backgroundSprite = null;
 
@@ -4738,8 +4823,10 @@ class GameRoom {
                         }
                     }
                 }
-            } else {
+            } else if (this.bgStretch) {
                 ctx.drawImage(this.backgroundSprite, 0, 0, this.width, this.height);
+            } else {
+                ctx.drawImage(this.backgroundSprite, 0, 0);
             }
         }
 
@@ -5024,6 +5111,8 @@ class Game {
             bbox_top: hasBbox ? parseInt(meta.bbox_top) : 0,
             bbox_right: hasBbox ? parseInt(meta.bbox_right) : fw,
             bbox_bottom: hasBbox ? parseInt(meta.bbox_bottom) : fh,
+            // Pixel-perfect collision, opt-in per sprite (desktop sprite.precise).
+            precise: meta.precise === true || meta.precise === 'true' || meta.precise === 1,
         };
     }
 

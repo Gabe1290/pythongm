@@ -1885,12 +1885,16 @@ lines rather than matching their text.
 
 ## Export
 
-- **HTML5: *Precise collision* on a sprite has no effect.** `engine.js` never reads `precise`, so web games collide by
-  the rectangle around the drawing; the desktop refines it pixel by pixel. The web editor's tooltip says so. Kivy not
-  checked. Found 2026-12-21 (`docs/WEB_PAINT_EDITORS_PLAN.md`, P4).
-- **HTML5: an older room with `bg_stretch: false` still shows its background stretched.** `engine.js` always
-  stretches an untiled single `background_image`; the desktop (`runtime/room.py`) honours the flag. Rooms with
-  background layers are not affected. Kivy not checked. Found 2026-12-21 (`docs/WEB_PAINT_EDITORS_PLAN.md`, P0).
+- ~~**HTML5: *Precise collision* on a sprite has no effect.**~~ **DONE 2026-12-22**: `engine.js` refines a box hit
+  with per-frame pixel masks (alpha > 127, as pygame) in collision events and the place-free checks, only when both
+  sprites are precise, never rotated/scaled -- the desktop's `_precise_refine` rules; the solid-wall stop stays on the
+  rectangle on both. Pinned position by position against the desktop: `tests/test_html5_precise_and_bg_stretch.py`.
+  Kivy not checked.
+- ~~**HTML5: an older room with `bg_stretch: false` still shows its background stretched.**~~ **DONE 2026-12-22**
+  (same test file). Kivy not checked.
+- **HTML5: a sprite with no explicit collision box uses the whole frame.** The desktop (`runtime/sprite.py`
+  `_compute_collision_bbox`) shrinks it to the opaque pixels of frame 0; `engine.js` `makeSpriteInfo` keeps the full
+  frame, so a sprite with clear edges collides earlier in a web game. Found 2026-12-22 fixing the two items above.
 
 ### ~~Kivy export: "Destroy all instances of <object>" destroys the caller instead~~ (DONE 2026-11-19)
 - Found 2026-11-06 building the Junior "Treasure Maze" lesson
