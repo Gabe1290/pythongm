@@ -10,7 +10,8 @@ export async function browserThumbnail(bytes, mime, frameWidth, frameHeight) {
   return new Uint8Array(await (await canvas.convertToBlob({ type: 'image/png' })).arrayBuffer());
 }
 
-// Browser image probe for bundle.js: size and the opaque-pixel bounds of the top-left frame.
+// Browser image probe for bundle.js: size and the bounds of the top-left frame's drawn pixels (alpha above 127,
+// as the desktop's pygame mask and HTML5Exporter._fill_auto_collision_bbox).
 export async function browserProbe(bytes, mime) {
   const bitmap = await createImageBitmap(new Blob([bytes], { type: mime }));
   const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
@@ -23,7 +24,7 @@ export async function browserProbe(bytes, mime) {
       const { data } = ctx.getImageData(0, 0, fw, fh);
       let l = fw; let t = fh; let r = 0; let b = 0; let any = false;
       for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) {
-        if (data[(y * fw + x) * 4 + 3] !== 0) { any = true; if (x < l) l = x; if (x >= r) r = x + 1; if (y < t) t = y; if (y >= b) b = y + 1; }
+        if (data[(y * fw + x) * 4 + 3] > 127) { any = true; if (x < l) l = x; if (x >= r) r = x + 1; if (y < t) t = y; if (y >= b) b = y + 1; }
       }
       return any ? [l, t, r, b] : null;
     },

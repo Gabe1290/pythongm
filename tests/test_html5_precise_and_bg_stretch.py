@@ -5,6 +5,10 @@
    runtime/collision.py _precise_refine does -- collision events and the "is this place free" checks; the
    solid-wall stop stays on the rectangle, as on the desktop.
 2. A room with ``bg_stretch: false`` showed its background stretched; it is now drawn at its own size.
+3. The automatic collision box (a sprite with no box of its own) is written into the game data by both
+   exporters (HTML5Exporter._fill_auto_collision_bbox, the web editor's bundle.js + image_probe.js). They
+   counted every pixel that is not fully clear; the desktop counts only alpha above 127, so a faint edge
+   made the web box bigger. Both now use the desktop's threshold.
 
 The browser tests export a made-up project with the desktop HTML5 exporter and run it in headless Chromium
 (skipped where Playwright is missing, as in CI). The pixel rules are compared, position by position, with
@@ -26,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from test_html5_raycast_stairs import needs_browser  # noqa: E402
+from test_web_bundle import page, site  # noqa: E402,F401  (fixtures for the web editor test)
 
 ENGINE = (ROOT / "export" / "HTML5" / "templates" / "engine.js").read_text(encoding="utf-8")
 BOX = {"bbox_left": 0, "bbox_top": 0, "bbox_right": 32, "bbox_bottom": 32}   # same box on both targets
@@ -47,6 +52,15 @@ def _pictures(folder):
     save("spr_two", 64, 32, [(0, 0, 6, 32), (32, 26, 32, 6)])
     save("spr_full", 32, 32, [(0, 0, 32, 32)])
     save("spr_bg", 32, 32, [(0, 0, 32, 32)], (255, 0, 0, 255))
+    # no collision box of their own: the box around the drawn pixels of frame 0
+    save("spr_auto_dot", 32, 32, [(5, 9, 7, 3)])
+    save("spr_auto_clear", 32, 32, [])
+    save("spr_auto_two", 64, 32, [(3, 3, 2, 2), (40, 0, 20, 30)])
+    s = pygame.Surface((32, 32), pygame.SRCALPHA)
+    s.fill((255, 255, 255, 100))                       # alpha 100: not drawn for a collision
+    s.fill((255, 255, 255, 200), (10, 20, 4, 4))       # alpha 200: drawn
+    s.fill((255, 255, 255, 128), (30, 2, 1, 1))        # 128: just above the threshold
+    pygame.image.save(s, str(folder / "spr_auto_faint.png"))
 
 
 SPRITES = {
@@ -56,19 +70,28 @@ SPRITES = {
 }
 
 
+AUTO = {
+    "spr_auto_dot": dict(frames=1, width=32, origin_x=0, origin_y=0, precise=False),
+    "spr_auto_clear": dict(frames=1, width=32, origin_x=0, origin_y=0, precise=False),
+    "spr_auto_two": dict(frames=2, width=64, origin_x=0, origin_y=0, precise=False, animation_type="strip_h"),
+    "spr_auto_faint": dict(frames=1, width=32, origin_x=4, origin_y=4, precise=True),
+}
+
+
 def _sprite_entry(name, d):
     e = {"name": name, "asset_type": "sprite", "file_path": f"sprites/{name}.png", "width": d["width"],
          "height": 32, "origin_x": d["origin_x"], "origin_y": d["origin_y"], "frames": d["frames"],
          "frame_width": 32, "frame_height": 32, "animation_type": d.get("animation_type", "single"),
          "speed": 0, "precise": d["precise"]}
-    e.update(BOX)
+    if name not in AUTO:
+        e.update(BOX)
     return e
 
 
 def _project(tmp_path, bg_stretch=None):
     proj = tmp_path / "proj"
     _pictures(proj / "sprites")
-    sprites = {n: _sprite_entry(n, d) for n, d in SPRITES.items()}
+    sprites = {n: _sprite_entry(n, d) for n, d in {**SPRITES, **AUTO}.items()}
     sprites["spr_bg"] = _sprite_entry("spr_bg", dict(frames=1, width=32, origin_x=0, origin_y=0, precise=False))
 
     def obj(name, sprite, events=None):
@@ -77,11 +100,13 @@ def _project(tmp_path, bg_stretch=None):
     hit = {"collision_with_obj_b": {"actions": [
         {"action": "set_variable", "parameters": {"variable": "hits", "value": "1", "relative": True}}]}}
     objects = {"obj_a": obj("obj_a", "spr_dot", hit), "obj_b": obj("obj_b", "spr_dot"),
-               "obj_two": obj("obj_two", "spr_two"), "obj_full": obj("obj_full", "spr_full")}
+               "obj_two": obj("obj_two", "spr_two"), "obj_full": obj("obj_full", "spr_full"),
+               "obj_auto": obj("obj_auto", "spr_auto_two")}
     room = {"name": "room0", "asset_type": "room", "width": 320, "height": 240, "background_color": "#0000ff",
             "instances": [{"object_name": "obj_a", "x": 40, "y": 40}, {"object_name": "obj_b", "x": 60, "y": 40},
                           {"object_name": "obj_two", "x": 200, "y": 150},
-                          {"object_name": "obj_full", "x": 260, "y": 150}],
+                          {"object_name": "obj_full", "x": 260, "y": 150},
+                          {"object_name": "obj_auto", "x": 100, "y": 150}],
             "tiles": []}
     if bg_stretch is not None:
         room["background_image"] = "spr_bg"
@@ -226,3 +251,54 @@ def test_the_web_hint_no_longer_says_web_games_use_the_rectangle():
     for f in (ROOT / "web" / "src" / "i18n").glob("*.js"):
         line = next(l for l in f.read_text(encoding="utf-8").splitlines() if "preciseHint:" in l)
         assert line.count(".") == 1, (f.name, line)
+
+
+def _desktop_boxes(tmp_path):
+    import pygame
+    from runtime.sprite import GameSprite
+    pygame.display.init()
+    pygame.display.set_mode((1, 1))
+    _pictures(tmp_path / "pics")
+    out = {}
+    for n, d in AUTO.items():
+        sp = GameSprite(str(tmp_path / "pics" / f"{n}.png"), _sprite_entry(n, d))
+        out[n] = [sp.bbox_left, sp.bbox_top, sp.bbox_right, sp.bbox_bottom]
+    return out
+
+
+def test_the_desktop_works_out_these_boxes(tmp_path):
+    assert _desktop_boxes(tmp_path) == {"spr_auto_dot": [5, 9, 12, 12], "spr_auto_clear": [0, 0, 32, 32],
+                                        "spr_auto_two": [3, 3, 5, 5], "spr_auto_faint": [10, 2, 31, 24]}
+
+
+@needs_browser
+def test_html5_works_out_the_same_automatic_boxes(tmp_path):
+    expected = _desktop_boxes(tmp_path)
+    with _page(_project(tmp_path), tmp_path) as pg:
+        got = pg.evaluate("""(names) => Object.fromEntries(names.map((n) => { const i = game.makeSpriteInfo(n);
+            return [n, [i.bbox_left, i.bbox_top, i.bbox_right, i.bbox_bottom]]; }))""", list(AUTO))
+        # the exporter wrote the box into the game data; a placed instance collides by it
+        placed = pg.evaluate("""(() => { const i = game.currentRoom.instances.find((o) => o.name === 'obj_auto');
+            return i.getBoundingBox(); })()""")
+        # a sprite WITH its own box keeps it
+        own = pg.evaluate("(() => { const i = game.makeSpriteInfo('spr_dot'); return [i.bbox_left, i.bbox_right]; })()")
+    assert got == expected
+    assert placed == {"x": 103, "y": 153, "width": 2, "height": 2}
+    assert own == [0, 32]
+
+
+# Keep this test LAST in the file: the borrowed module-scoped `page` keeps a Playwright session open until the
+# module ends, and the tests above start their own.
+@needs_browser
+def test_the_web_editor_writes_the_same_boxes(page, tmp_path, monkeypatch):
+    """The web editor builds its games in the browser (web/src/bundle.js + image_probe.js), not with the Python
+    exporter: the same project gives the same game data, faint pixels included."""
+    from test_web_bundle import compare, web_blob, web_build, zip_of
+    proj = _project(tmp_path)
+    expected = _desktop_boxes(tmp_path)
+    compare(page, proj, tmp_path / "cmp", monkeypatch)
+    sprites = web_blob(web_build(page, zip_of(proj))["html"], "gameData")["assets"]["sprites"]
+    drawn = [n for n in AUTO if n != "spr_auto_clear"]
+    assert {n: [sprites[n][k] for k in ("bbox_left", "bbox_top", "bbox_right", "bbox_bottom")] for n in drawn} \
+        == {n: expected[n] for n in drawn}
+    assert "bbox_left" not in sprites["spr_auto_clear"]          # nothing drawn: the engine keeps the full frame

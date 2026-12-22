@@ -1892,9 +1892,10 @@ lines rather than matching their text.
   Kivy not checked.
 - ~~**HTML5: an older room with `bg_stretch: false` still shows its background stretched.**~~ **DONE 2026-12-22**
   (same test file). Kivy not checked.
-- **HTML5: a sprite with no explicit collision box uses the whole frame.** The desktop (`runtime/sprite.py`
-  `_compute_collision_bbox`) shrinks it to the opaque pixels of frame 0; `engine.js` `makeSpriteInfo` keeps the full
-  frame, so a sprite with clear edges collides earlier in a web game. Found 2026-12-22 fixing the two items above.
+- ~~**HTML5: a sprite with no explicit collision box uses the whole frame.**~~ Overstated when written: both exporters
+  already write the automatic box into the game data. The real difference, **fixed 2026-12-22**: they counted every
+  pixel not fully clear, the desktop only alpha above 127, so a faint edge made the web box bigger
+  (`tests/test_html5_precise_and_bg_stretch.py`).
 
 ### ~~Kivy export: "Destroy all instances of <object>" destroys the caller instead~~ (DONE 2026-11-19)
 - Found 2026-11-06 building the Junior "Treasure Maze" lesson

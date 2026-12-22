@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "f29cb852dd8549e0",
- "bytes": 5178265,
+ "version": "279a13e924fdf31b",
+ "bytes": 5178362,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -1665,8 +1665,8 @@
   },
   {
    "path": "src/image_probe.js",
-   "size": 1674,
-   "sha256": "65a1887f3397caca25563f94b9242a83d886ba535fb40e25a187467faa50005e"
+   "size": 1771,
+   "sha256": "100aa17a1f7aacea663edf6429e8636bcce9d1567939f314a2356d645f57fbc5"
   },
   {
    "path": "src/list_editor.js",

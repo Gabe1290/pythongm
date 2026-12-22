@@ -791,7 +791,10 @@ class HTML5Exporter:
         frame_width = max(1, min(frame_width, img.width))
         frame_height = max(1, min(frame_height, img.height))
         frame0 = img.crop((0, 0, frame_width, frame_height))
-        bbox = frame0.split()[-1].getbbox()  # alpha channel's non-zero bounds
+        # A pixel counts when its alpha is above 127, as pygame's
+        # mask.from_surface does on the desktop (a faint, half-clear edge is
+        # not part of the box there either).
+        bbox = frame0.split()[-1].point(lambda a: 255 if a > 127 else 0).getbbox()
         if bbox is None:
             return  # fully transparent frame -- leave unset, engine.js falls back to full frame
         sprite_data['bbox_left'] = bbox[0]
