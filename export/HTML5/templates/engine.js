@@ -574,7 +574,9 @@ class PythonBridge {
         // way it was found.
         const originalFetch = window.fetch;
         window.fetch = (input, init) => {
-            const url = typeof input === 'string' ? input : (input && input.url) || '';
+            // Pyodide passes a URL object (not a string, not a Request): read the
+            // address from any of the three, or the wasm goes to the network.
+            const url = (input && typeof input === 'object' && 'url' in input) ? String(input.url) : String(input || '');
             if (url.endsWith('pyodide.asm.wasm')) {
                 return Promise.resolve(new Response(wasmBytes, {
                     status: 200, headers: { 'Content-Type': 'application/wasm' }
@@ -584,7 +586,11 @@ class PythonBridge {
         };
         try {
             this.pyodide = await loadPyodide({
-                indexURL: 'pygm-embedded-pyodide/',
+                // Absolute, on the reserved .invalid domain: a page written with srcdoc (the web
+                // editor's Test Game) has no address of its own to resolve a relative folder
+                // against ("Invalid URL"), and nothing must ever be fetched from it -- the one
+                // file asked for, the wasm, is answered above from this page.
+                indexURL: 'https://pygm-embedded.invalid/pyodide/',
                 lockFileURL: 'data:application/json;base64,' + files['pyodide-lock.json'],
                 stdLibURL: 'data:application/zip;base64,' + files['python_stdlib.zip'],
             });

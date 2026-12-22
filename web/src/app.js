@@ -26,6 +26,7 @@ import { parentChoices } from './object_parent.js';
 import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
 import { registerWorker, watchForUpdate, applyUpdate, offlineStatus, watchOffline } from './offline.js';
+import { pythonOfflineState, downloadPython } from './python_offline.js';
 
 const $ = (id) => document.getElementById(id);
 const state = { theme: null, drawers: null, tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null, picturesAs: 'sprites' };
@@ -681,7 +682,8 @@ async function playGame() {
       li.dataset.level = level; li.textContent = text;        // text from the game: never innerHTML
       log.append(li);
     } });
-    say('');
+    say(state.game.python === 'internet' && navigator.onLine === false ? t('pythonNeedsDownload') : '',
+      state.game.python === 'internet' && navigator.onLine === false ? 'warn' : 'info');
   } catch (e) {
     stopGame();
     say(t('playFailed', { detail: e.message }), 'error');
@@ -710,7 +712,8 @@ async function exportGameFile() {
   if (!p) return;
   state.editor?.settle?.();
   try {
-    const { html, fileName, warnings } = await exportGame(p, { language: getLanguage() });
+    const { html, fileName, warnings, python } = await exportGame(p, { language: getLanguage() });
+    if (python === 'internet') warnings.push(t('pythonExportOnline'));
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     const a = document.createElement('a');
     a.href = url; a.download = fileName;
@@ -785,12 +788,47 @@ async function renderOffline() {
     line.textContent = t(OFFLINE_LINE[st.kind]);
   }
   $('offlineMark').title = online ? '' : (st.kind === 'ready' ? line.textContent : t('offlineNotReady'));
+  renderPythonOffline();
   // the network is gone before the editor was stored: say it now, not when a lesson or a language fails later
   if (!online && st.kind !== 'ready' && st.kind !== 'none' && !state.toldNotReady) {
     state.toldNotReady = true;
     say(t('offlineNotReady'), 'error');
   }
   if (online) state.toldNotReady = false;
+}
+
+// ---- Python games offline (OF6): the runtime is downloaded only when asked, then kept on this device.
+
+async function renderPythonOffline() {
+  const button = $('pythonOffline'), line = $('pythonState');
+  if (state.pythonDownload) return;                       // the progress text stays until the download ends
+  const py = await pythonOfflineState();
+  button.hidden = py.kept || py.size === null || !('caches' in window);
+  line.hidden = !py.kept && !state.pythonFailed;
+  if (py.size !== null) button.textContent = t('pythonOfflineGet', { size: megabytes(py.size) });
+  line.textContent = py.kept ? t('pythonOfflineKept') : (state.pythonFailed ? t('pythonOfflineFailed', { detail: state.pythonFailed }) : '');
+}
+
+async function getPythonOffline() {
+  const button = $('pythonOffline'), line = $('pythonState');
+  state.pythonDownload = true;
+  button.disabled = true;
+  line.hidden = false;
+  line.textContent = t('pythonOfflineProgress', { n: 0 });
+  try { navigator.storage?.persist?.().catch(() => {}); } catch { /* only asked, never waited for (D6) */ }
+  try {
+    await downloadPython({ onProgress: (f) => { line.textContent = t('pythonOfflineProgress', { n: Math.floor(f * 100) }); } });
+    state.pythonDownload = false;
+    state.pythonFailed = null;
+  } catch (e) {
+    state.pythonDownload = false;
+    state.pythonFailed = e.message;
+    button.disabled = false;
+    line.textContent = t('pythonOfflineFailed', { detail: e.message });
+    return;
+  }
+  button.disabled = false;
+  renderPythonOffline();
 }
 
 async function offerRecovery() {
@@ -974,6 +1012,7 @@ async function init() {
   });
   $('discard').addEventListener('click', async () => { await state.store.clear(); $('recover').hidden = true; });
   window.addEventListener('beforeunload', (ev) => { if (state.project?.dirty && !state.leaving) { ev.preventDefault(); ev.returnValue = ''; } });
+  $('pythonOffline').addEventListener('click', getPythonOffline);
   $('keepOffline').addEventListener('click', () => {
     $('keepOffline').disabled = true;                // asked once; Firefox shows its own question and waits (D6)
     navigator.storage.persist().then((ok) => { state.persistAnswer = ok; }, () => { state.persistAnswer = false; })

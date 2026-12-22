@@ -10,6 +10,7 @@
 
 import { buildBundle, buildPage } from './bundle.js';
 import { browserProbe } from './image_probe.js';
+import { needsPython, embeddedPyodide, withEmbeddedPyodide } from './python_offline.js';
 
 // Runs before the engine: forwards errors and console output to the editor.
 const REPORTER = `<script>
@@ -25,6 +26,17 @@ const REPORTER = `<script>
   });
 })();
 </script>`;
+
+/**
+ * OF6: a game that uses Python gets the runtime inside its page when this device keeps it (python_offline.js),
+ * else loads it from the internet as before. state: 'none' (no Python), 'embedded' or 'internet'.
+ */
+async function pythonFor(bundle, runtime, base) {
+  if (!needsPython(bundle.gameData)) return { runtime, state: 'none' };
+  const embedded = await embeddedPyodide({ base });
+  if (!embedded) return { runtime, state: 'internet' };
+  return { runtime: { ...runtime, engine: withEmbeddedPyodide(runtime.engine, embedded) }, state: 'embedded' };
+}
 
 let runtimeCache = null;
 async function loadRuntime(base) {
@@ -49,7 +61,8 @@ export async function play(project, container, { onConsole = () => {}, onStop = 
   const runtime = await loadRuntime(base);
   await project.settled();
   const bundle = await buildBundle(project.toFiles(), { language, notices: runtime.notices, probe: browserProbe });
-  const html = await buildPage(bundle, runtime, { headExtra: REPORTER });
+  const python = await pythonFor(bundle, runtime, base);
+  const html = await buildPage(bundle, python.runtime, { headExtra: REPORTER });
   container.replaceChildren();
   const frame = document.createElement('iframe');
   frame.setAttribute('sandbox', 'allow-scripts allow-modals');
@@ -67,7 +80,7 @@ export async function play(project, container, { onConsole = () => {}, onStop = 
   frame.addEventListener('load', () => frame.focus());
   for (const w of bundle.warnings) onConsole({ level: 'warn', text: w });
   return {
-    frame, bundle,
+    frame, bundle, python: python.state,
     stop() { window.removeEventListener('message', listener); frame.remove(); },
   };
 }
@@ -87,6 +100,7 @@ export async function exportGame(project, { language = 'en', base = document.bas
   const runtime = await loadRuntime(base);
   await project.settled();
   const bundle = await buildBundle(project.toFiles(), { language, notices: runtime.notices, probe: browserProbe });
-  const html = await buildPage(bundle, runtime);
-  return { html, fileName: gameFileName(bundle.name), warnings: bundle.warnings };
+  const python = await pythonFor(bundle, runtime, base);
+  const html = await buildPage(bundle, python.runtime);
+  return { html, fileName: gameFileName(bundle.name), warnings: bundle.warnings, python: python.state };
 }

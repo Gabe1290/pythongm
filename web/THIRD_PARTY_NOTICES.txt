@@ -1,0 +1,20 @@
+PyGameMaker Web uses the following software by others. Each keeps its own licence.
+
+Blockly -- the block editor
+  https://github.com/google/blockly
+  Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  Files: data/blockly/lib/
+
+pako 2.1.0 -- zip and gzip
+  https://github.com/nodeca/pako
+  MIT License and Zlib License (as stated in the file's own header)
+  File: data/runtime/pako.min.js (also inside every exported game)
+
+Pyodide 0.26.4 -- Python in the browser, for games that use Python
+  https://github.com/pyodide/pyodide (source code of this exact version: tag 0.26.4)
+  Mozilla Public License 2.0 (https://www.mozilla.org/MPL/2.0/)
+  Files: data/pyodide/ (downloaded to a device only when "Make Python games work offline" is chosen,
+  and then placed inside a Python game's page by Test Game and Export). The files are the unchanged
+  release files, checked by SHA-256 against data/pyodide.json.
+  python_stdlib.zip holds the Python standard library: Python Software Foundation License
+  (https://docs.python.org/3/license.html).

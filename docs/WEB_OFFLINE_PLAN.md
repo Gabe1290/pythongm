@@ -2,7 +2,7 @@
 
 Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
 D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
-editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3, OF4 and OF5 2026-12-22; next **OF6**.
+editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3, OF4, OF5 and OF6 2026-12-22; next **OF7**.
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 
@@ -218,12 +218,41 @@ or making the Google Sites embed work offline (see O3).
   would have made the app's identity all of `gabe1290.github.io`; the manifest has no `id` (it defaults to
   the start address). Tests: `tests/test_web_install.py` (7); ten mutations all caught. Not checked:
   installing on a real Chromebook (QA checklist).
-- [ ] **OF6 — Python games (per O1).** For (b): the generator copies the pinned Pyodide core files
+- [x] **OF6 — Python games (per O1).** For (b): the generator copies the pinned Pyodide core files
   into `web/data/pyodide/` from the desktop's checked cache (same SHA-256 table, never a fresh
   unpinned download); the menu entry caches them; `play.js`/Export embed them when the project
   uses Python and the files are cached, else fall back to the CDN with a clear message offline.
   Browser test: a match-3 example plays offline after the download; and first, the online check
   W4 never did. For (a): only the message and the wiki sentence.
+  **Done 2026-12-22.** The online check came first and found that **no Python game had worked in HTML5 since
+  2026-08-21**, plus a second, older bug; both fixed in the engine (desktop export and web alike):
+  (1) `1b8f5707`: Pyodide loads in the background, so a room's Create event ran before Python was ready and
+  its `execute_code` was skipped (the match-3 examples build their board there: AttributeErrors, no game). A
+  room holding an object that uses Python now waits for Python (`_waitingForPython`, "Loading Python…"); other
+  rooms start at once. (2) The desktop's "embed Python" export (2026-08-14) never started Python in a real
+  browser: engine.js answers Pyodide's wasm request from the page but only recognised a string or a Request,
+  and Pyodide passes a URL object, so the wasm went to the network. Also `indexURL` is now absolute on the
+  reserved `.invalid` domain, since a `srcdoc` page (Test Game) cannot resolve a relative folder.
+  As built: the files are **not in git** (as on the desktop). `tools/web_pyodide.py` reads the version and
+  SHA-256 pins out of `export/HTML5/pyodide_bundle.py` by parsing it (the export package imports Qt), writes
+  the committed, listed `web/data/pyodide.json` (name, size, SHA-256, gzip flag per file), and fills
+  `<site>/data/pyodide/` from the desktop cache or the pinned CDN address, refusing any other hash; the
+  publish workflow runs `--site _site` after the site copy (no other workflow change). `data/pyodide/` is
+  neither copied by `web_offline.copy_site` nor listed, and is git-ignored. In the browser,
+  `web/src/python_offline.js`: ☰ → *"Make Python games work offline (13.8 MB)"* downloads every file,
+  checks size and SHA-256, keeps all or none in the cache `pygm-pyodide-<version>` (older versions deleted),
+  shows progress and then *"Python games work offline on this device."*. Play and Export put the kept files
+  into the game page in the desktop's `EMBEDDED_PYODIDE` format (loader scripts gzipped with the browser's
+  `CompressionStream`). Without them: Play offline says *"This game uses Python, which needs a connection
+  here…"*, and Export adds that the file loads Python from the internet. Licences: a published
+  `web/THIRD_PARTY_NOTICES.txt` (Pyodide MPL-2.0 with its source address, the Python standard library's PSF
+  licence, Blockly, pako), since there was no top-level THIRD_PARTY_LICENSES.md. Tests:
+  `tests/test_web_python_offline.py` (8, Chromium + Firefox: download, offline Play of match3_1 with its
+  Create code run, the exported file playing on its own offline, the warning without the download, a
+  tampered file refused, web/desktop agreement on which projects use Python), `tests/test_web_pyodide_tool.py`
+  (8), `tests/test_html5_offline_pyodide_browser.py` (2, the desktop offline export in real Chromium),
+  `tests/test_html5_python_room_waits.py` (2), and three Node tests; every mutation caught after three test
+  gaps were closed. The real-Pyodide tests skip where the desktop cache is absent (CI).
 - [ ] **OF7 — Documentation.** `docs/WEB_HOSTING.md` (how caching and updates work, how to force a
   fresh copy, O3), wiki `Web-Editor` EN + FR (*Using it without internet*, *Installing it*),
   WEB_IDE_LITE_PLAN's "Later stages" pointing here, PROJECT_STATUS. Publishing the site and the wiki

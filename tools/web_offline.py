@@ -40,6 +40,9 @@ EXCLUDED_FILES = ("package.json", "serve.py", "README.md")
 # Published, but not in the list: the list itself, and the service worker (the browser fetches and
 # updates its worker on its own; caching it would only get in the way).
 NOT_LISTED = (LIST_NAME, "sw.js")
+# Published, but neither copied nor listed here: the Python runtime for Python games offline (~14 MB, OF6). It is
+# not in git; tools/web_pyodide.py --site fills it after this copy, and a device stores it only when asked.
+SEPARATE_FOLDERS = ("data/pyodide/",)
 WORKER = "sw.js"
 VERSION_LINE = re.compile(r"^const VERSION = '([0-9a-f]*)';$", re.M)
 TEXT_SUFFIXES = (".html", ".js", ".json", ".css", ".svg", ".txt", ".webmanifest", ".md")
@@ -53,7 +56,8 @@ def site_files(web=WEB):
             continue
         rel = f.relative_to(web).as_posix()
         parts = rel.split("/")
-        if parts[0] in EXCLUDED_DIRS or "__pycache__" in parts or rel in EXCLUDED_FILES or f.suffix == ".pyc":
+        if (parts[0] in EXCLUDED_DIRS or "__pycache__" in parts or rel in EXCLUDED_FILES or f.suffix == ".pyc"
+                or rel.startswith(SEPARATE_FOLDERS)):
             continue
         out.append(rel)
     return sorted(out)

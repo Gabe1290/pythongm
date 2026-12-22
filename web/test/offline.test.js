@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { watchForUpdate, applyUpdate, wantsWorker, UPDATE_EVERY_MS, offlineStatus, watchOffline } from '../src/offline.js';
+import { downloadPython, withEmbeddedPyodide, MARKER } from '../src/python_offline.js';
 
 class Events {
   constructor() { this.handlers = {}; }
@@ -154,4 +155,55 @@ test('the offline state is followed through installs, controllers and the networ
   next.become('redundant'); assert.equal(n, 3);
   win.navigator.serviceWorker.fire('controllerchange'); win.fire('offline'); win.fire('online');
   assert.equal(n, 6);
+});
+
+// ---- OF6 (python_offline.js), with stand-ins for fetch and the cache
+
+async function sha(bytes) {
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function pythonWindow({ failPut = false } = {}) {
+  const a = new TextEncoder().encode('first file'), b = new TextEncoder().encode('second');
+  const files = [{ name: 'a.js', size: a.length, sha256: await sha(a), gzip: true }, { name: 'b.wasm', size: b.length, sha256: await sha(b), gzip: false }];
+  const desc = { version: '9.9', folder: 'data/pyodide', bytes: a.length + b.length, files };
+  const store = new Map(), deleted = [];
+  const win = {
+    crypto,
+    fetch: async (url) => {
+      const u = String(url);
+      if (u.endsWith('data/pyodide.json')) return new Response(JSON.stringify(desc));
+      if (u.endsWith('/a.js')) return new Response(a);
+      if (u.endsWith('/b.wasm')) return new Response(b);
+      return new Response('', { status: 404 });
+    },
+    caches: {
+      open: async (name) => ({ put: async (u, r) => { if (failPut && store.size) throw new Error('quota'); store.set(name + ' ' + u, r); } }),
+      keys: async () => ['pygm-pyodide-1.0', 'pygm-web-x', 'pygm-pyodide-9.9'],
+      delete: async (name) => { deleted.push(name); return true; },
+    },
+  };
+  return { win, store, deleted };
+}
+
+test('the Python download keeps every file, then deletes older versions only', async () => {
+  const { win, store, deleted } = await pythonWindow();
+  const seen = [];
+  await downloadPython({ base: 'https://x.example/pythongm/', win, onProgress: (f) => seen.push(f) });
+  assert.equal(store.size, 2);
+  assert.deepEqual(deleted, ['pygm-pyodide-1.0']);
+  assert.equal(seen.at(-1), 1);
+});
+
+test('a failure while storing leaves nothing behind', async () => {
+  const { win, deleted } = await pythonWindow({ failPut: true });
+  await assert.rejects(downloadPython({ base: 'https://x.example/pythongm/', win }), /quota/);
+  assert.deepEqual(deleted, ['pygm-pyodide-9.9']);
+});
+
+test('the runtime goes into the engine only at its marker', () => {
+  assert.equal(withEmbeddedPyodide('a\n' + MARKER + '\nb', '{"x":1}'), 'a\nconst EMBEDDED_PYODIDE = {"x":1};\nb');
+  assert.equal(withEmbeddedPyodide('no marker', '{"x":1}'), 'no marker');
+  assert.equal(withEmbeddedPyodide('a ' + MARKER, null), 'a ' + MARKER);
+  assert.equal(withEmbeddedPyodide(MARKER, '"$&"'), 'const EMBEDDED_PYODIDE = "$&";');   // no replacement patterns
 });

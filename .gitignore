@@ -114,3 +114,5 @@ debug_tests/
 
 # Sample zips built for local web-editor development (tools/gen_web_data.py --zips web/data/samples)
 web/data/samples/
+# The Python runtime for Python games offline (tools/web_pyodide.py --web; not in git, ~14 MB)
+web/data/pyodide/
