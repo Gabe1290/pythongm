@@ -471,9 +471,10 @@ class PythonBridge {
         this.ready = false;
     }
 
-    // Does any object event (top level, nested branches, keyboard sub-maps)
-    // contain an execute_code action?
-    static projectNeedsPython(gameData) {
+    // Does any event of this object (top level, nested branches, keyboard
+    // sub-maps) contain an execute_code action?
+    static objectNeedsPython(obj) {
+        if (!obj || typeof obj !== 'object') return false;
         const scanActions = (actions) => (actions || []).some(a => {
             if (!a || typeof a !== 'object') return false;
             if (a.action === 'execute_code' || a.action_type === 'execute_code') return true;
@@ -481,19 +482,21 @@ class PythonBridge {
             return scanActions(p.then_actions) || scanActions(p.else_actions) ||
                    scanActions(p.actions) || scanActions(a.sub_actions);
         });
-        const objects = (gameData && gameData.assets && gameData.assets.objects) || {};
-        for (const obj of Object.values(objects)) {
-            if (!obj || typeof obj !== 'object') continue;
-            for (const ev of Object.values(obj.events || {})) {
-                if (!ev || typeof ev !== 'object') continue;
-                if (scanActions(ev.actions)) return true;
-                // keyboard/keyboard_press style sub-event maps
-                for (const sub of Object.values(ev)) {
-                    if (sub && typeof sub === 'object' && scanActions(sub.actions)) return true;
-                }
+        for (const ev of Object.values(obj.events || {})) {
+            if (!ev || typeof ev !== 'object') continue;
+            if (scanActions(ev.actions)) return true;
+            // keyboard/keyboard_press style sub-event maps
+            for (const sub of Object.values(ev)) {
+                if (sub && typeof sub === 'object' && scanActions(sub.actions)) return true;
             }
         }
         return false;
+    }
+
+    // Does any object of the project contain an execute_code action?
+    static projectNeedsPython(gameData) {
+        const objects = (gameData && gameData.assets && gameData.assets.objects) || {};
+        return Object.values(objects).some(obj => PythonBridge.objectNeedsPython(obj));
     }
 
     _b64ToBytes(b64) {
@@ -5493,6 +5496,7 @@ class Game {
     // One logic step: input, extension per-step hooks, then the room. Exactly
     // what the loop used to do once per animation frame.
     _logicStep() {
+        if (this._waitingForPython()) return;
         if (!this.paused && Date.now() >= this._sleepUntil) {
             this.processKeyboard();
             this.processKeyboardRelease();
@@ -5501,6 +5505,21 @@ class Game {
                 this.currentRoom.step(this);
             }
         }
+    }
+
+    // True while Python is still loading and the current room holds an object
+    // that uses it: the room then does not start (no Create, no Step) until
+    // Python is ready, so Python written in a Create event is not skipped.
+    // Pyodide loads in the background, so a room without Python starts at once.
+    _waitingForPython() {
+        if (!this.python || this.python.ready || this.pythonError || !this.currentRoom) return false;
+        const objects = (this.gameData && this.gameData.assets && this.gameData.assets.objects) || {};
+        const cache = this._pythonObjects || (this._pythonObjects = {});
+        return this.currentRoom.instances.some(inst => {
+            const name = inst.name;
+            if (!(name in cache)) cache[name] = PythonBridge.objectNeedsPython(objects[name]);
+            return cache[name];
+        });
     }
 
     // The game runs at a fixed LOGIC rate of 60 steps per real second,
@@ -5559,6 +5578,15 @@ class Game {
             this.ctx.font = 'bold 48px Arial';
             this.ctx.textAlign = 'center';
             this.ctx.fillText('PAUSED', this.canvas.width / 2, this.canvas.height / 2);
+        }
+
+        if (this._waitingForPython()) {
+            this.ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+            this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+            this.ctx.fillStyle = 'white';
+            this.ctx.font = '16px Arial';
+            this.ctx.textAlign = 'center';
+            this.ctx.fillText('Loading Python…', this.canvas.width / 2, this.canvas.height / 2);
         }
 
         if (this.pythonError) {
@@ -5857,10 +5885,10 @@ window.addEventListener('load', async () => {
         // call execute_code at all, until a CDN fetch of the ~10MB+
         // runtime finishes. execute_code already no-ops gracefully with a
         // one-time console.warn (see the 'execute_code' case) when
-        // game.python isn't ready yet, so this is safe: non-Python rooms
-        // are unaffected, and a room whose CREATE event needs Python
-        // should re-check readiness on a later frame (e.g. a step-event
-        // lazy-init guard) rather than assume the very first frame has it.
+        // game.python isn't ready yet, and a room holding an object that
+        // uses Python waits for it before it starts (_waitingForPython), so
+        // non-Python rooms are unaffected and a Python Create event still
+        // runs (the match-3 examples build their board there).
         window.game.initPython().catch(err =>
             console.error('❌ Python runtime failed to load:', err));
         window.game.start();
