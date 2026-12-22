@@ -1,0 +1,9 @@
+{
+  "source": "resources/icon.png",
+  "sha256": "c14fa38b108e3e9bbeda137c3cc97bb48123458016bd103ccf0751963fe87051",
+  "icons": [
+    "icon-192.png",
+    "icon-512.png",
+    "icon-maskable-512.png"
+  ]
+}

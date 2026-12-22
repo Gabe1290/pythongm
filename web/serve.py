@@ -31,6 +31,7 @@ TYPES = {
     ".css": "text/css; charset=utf-8",
     ".svg": "image/svg+xml",
     ".png": "image/png",
+    ".webmanifest": "application/manifest+json",
     ".cur": "image/x-icon",
     ".wav": "audio/wav",
     ".ogg": "audio/ogg",

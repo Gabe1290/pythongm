@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 import web_offline  # noqa: E402  (stdlib only; the offline list, docs/WEB_OFFLINE_PLAN.md OF1)
+import web_install  # noqa: E402  (the app manifest and its icons, OF5)
 
 OUT_DIR = ROOT / "web" / "data"
 WEB_EDITIONS = ("junior", "beginner")           # D5
@@ -548,6 +549,9 @@ def main(argv=None):
         for n in stale_tutorials():
             stale.append(n)
             print(f"STALE: web/data/tutorials/{n} -- run: python tools/gen_web_data.py")
+        for n in web_install.stale():
+            stale.append(n)
+            print(f"STALE: web/{n} -- run: python tools/gen_web_data.py")
         if not stale and web_offline.is_stale():          # only meaningful once the rest is current
             stale.append(web_offline.LIST_NAME)
             print(f"STALE: web/{web_offline.LIST_NAME} -- run: python tools/gen_web_data.py")
@@ -570,6 +574,8 @@ def main(argv=None):
     print("wrote web/data/blockly/")
     write_tutorials()
     print("wrote web/data/tutorials/")
+    for n in web_install.write():
+        print(f"wrote web/{n}")
     web_offline.write()                                    # last: it lists every file written above
     print(f"wrote web/{web_offline.LIST_NAME}")
     if args.zips:

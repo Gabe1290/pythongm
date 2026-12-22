@@ -2,7 +2,7 @@
 
 Written 2026-12-21. Status: **agreed 2026-12-21** -- the owner took the recommendations on
 D1–D6 and O1–O3 (O1 = (b) opt-in Pyodide download per device, O2 = installable, O3 = offline only at the
-editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3 and OF4 2026-12-22; next **OF5**.
+editor's own address and the installed app). OF0, OF1 and OF2 done 2026-12-21, OF3, OF4 and OF5 2026-12-22; next **OF6**.
 Resume state: the checkboxes under "Units". One unit ≈ one commit, pushed after each
 (CLAUDE.md session-limit rule).
 
@@ -197,11 +197,27 @@ or making the Google Sites embed work offline (see O3).
   Tests: `web/test/offline.test.js` (+2) and `tests/test_web_offline_status.py` (10, Chromium + Firefox;
   the click on "keep it" is Chromium only, since Firefox's question waits forever headless); nine
   mutations all caught.
-- [ ] **OF5 — Installable (if O2 = yes).** `web/manifest.webmanifest` (name, `start_url` and
+- [x] **OF5 — Installable (if O2 = yes).** `web/manifest.webmanifest` (name, `start_url` and
   `scope` `./`, `display: standalone`, theme colours from `docs/web_look/colors.json`), icons 192
   and 512 px (plus a maskable one) made from `resources/icon.png` by the generator, `<link
   rel="manifest">` in `index.html`. Test: Chromium's DevTools protocol
   (`Page.getInstallabilityErrors`) reports no error; the icons are listed in `offline.json`.
+  **Done 2026-12-22.** As built: `tools/web_install.py` (called by `gen_web_data.py`, write and `--check`)
+  writes `web/manifest.webmanifest` (name *PyGameMaker Web*, short name *PyGameMaker*, `start_url`/`scope`
+  `./`, `standalone`, background `#efefef` and theme `#ffffff` from colors.json's default theme) and
+  `web/icons/` (192 and 512 px from `resources/icon.png`, and a 512 px maskable one: the icon on its own
+  radial gradient, redrawn to the edges, at 92 % so the controller stays inside the 80 % safe circle). The
+  icons are judged fresh by `icons/source.json` (the source picture's SHA-256), not pixel by pixel, since
+  Pillow versions resize differently. `index.html` links the manifest, a favicon, an apple-touch-icon and
+  `theme-color`; `serve.py` sends `application/manifest+json`. Everything is in the offline list.
+  **Two findings:** (1) the plan's test, DevTools `Page.getInstallabilityErrors`, cannot be used: headless
+  Chromium 161 returns no error even for a page with no manifest, and `beforeinstallprompt` never fires
+  headless. The test instead checks Chrome's install conditions on the manifest *as Chromium parsed it*
+  (`Page.getAppManifest`: no errors, standalone, name, 192 and 512 PNG icons, start address = scope = id,
+  the start address controlled by the worker). (2) An `"id": "./"` is resolved against the *origin*, so it
+  would have made the app's identity all of `gabe1290.github.io`; the manifest has no `id` (it defaults to
+  the start address). Tests: `tests/test_web_install.py` (7); ten mutations all caught. Not checked:
+  installing on a real Chromebook (QA checklist).
 - [ ] **OF6 — Python games (per O1).** For (b): the generator copies the pinned Pyodide core files
   into `web/data/pyodide/` from the desktop's checked cache (same SHA-256 table, never a fresh
   unpinned download); the menu entry caches them; `play.js`/Export embed them when the project

@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "b557b42b43eedbbc",
- "bytes": 4991046,
+ "version": "42659b378ff183fc",
+ "bytes": 5153874,
  "files": [
   {
    "path": "data/actions.json",
@@ -1504,9 +1504,34 @@
    "sha256": "3c6aaa105c54e35f996b01b78f0859305389858f23f7fb3c93a4f6b421570bd3"
   },
   {
+   "path": "icons/icon-192.png",
+   "size": 21381,
+   "sha256": "972c0c9b9752151e52d08b1e57885fb9e79da1371b449baad954b7ece79341fd"
+  },
+  {
+   "path": "icons/icon-512.png",
+   "size": 68267,
+   "sha256": "62ce66d2112b675bce6312421276a3c42a44e88b55adefb497e0eb70e0b422e0"
+  },
+  {
+   "path": "icons/icon-maskable-512.png",
+   "size": 71970,
+   "sha256": "abe29f3fdb86b74af35f065d2e84717aa3abe0cfe852fdccafe70403d1cdce39"
+  },
+  {
+   "path": "icons/source.json",
+   "size": 203,
+   "sha256": "ec06ceab4bff35cf998a6a59e4b0d3a95baa194c74eaea7316bf87ee5cfd5ad5"
+  },
+  {
    "path": "index.html",
-   "size": 23221,
-   "sha256": "23866e839ea91150c44fe505aa3d8b02f84d30403dbc1c8ed98b1217ddeb8344"
+   "size": 23546,
+   "sha256": "a05f0a15c3f533fd494f07d50bc720ca2c98e15e9a93a9547a5f4c23b37c3637"
+  },
+  {
+   "path": "manifest.webmanifest",
+   "size": 682,
+   "sha256": "1a16adc0568d4692a93dcbfef8d44377d6630468cc04ff1a85edd9c2d20b7781"
   },
   {
    "path": "src/app.js",

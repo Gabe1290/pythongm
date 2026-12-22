@@ -441,7 +441,7 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 - `WEB_PAINT_EDITORS_PLAN.md` — drawing sprites and backgrounds in the web editor. **All units done and published 2026-12-21**: plan agreed
   2026-12-21, P0 (two bug fixes), P1 (exact pixels: `web/src/png.js`), P2 (tools and undo), P3 (the canvas and its panel), P4 (the sprite editor), P5 (frames) P6 (backgrounds: create, import, draw, rename), P7 (their tiling and tilesheet settings) P8 (a background in a room) and P9 (languages, small screens, keyboard, themes), P10 (round trip with the desktop) and P11 (lessons and wiki, EN + FR) done. Left: a person drawing on a real tablet.
 - `WEB_OFFLINE_PLAN.md` — the web editor without a connection (service worker, updates, install,
-  Python games offline). Agreed 2026-12-21 (recommendations taken on O1–O3); OF0 (spike), OF1 (the offline list) and OF2 (the service worker) done the same day, OF3 (the update notice) and OF4 (saying where it stands) 2026-12-22; OF5 next.
+  Python games offline). Agreed 2026-12-21 (recommendations taken on O1–O3); OF0 (spike), OF1 (the offline list) and OF2 (the service worker) done the same day, OF3 (the update notice), OF4 (saying where it stands) and OF5 (installable) 2026-12-22; OF6 next.
 - `WEB_DESKTOP_LOOK_PLAN.md` — the web editor laid out like the desktop IDE. **U0–U8 done 2026-12-16**
   (toolbar with the desktop's names, asset tree, Properties pane, tabs, Default/Light/Dark themes,
   small-screen drawers, lessons 1–2 and the wiki page updated). **Published 2026-12-16** (Pages run 49833961940,
