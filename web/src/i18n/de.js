@@ -119,6 +119,8 @@ export default {
   moveUp: 'Nach oben', moveDown: 'Nach unten', removeAction: 'Aktion entfernen',
   cannotEditAction: 'Diese Aktion kann hier nicht bearbeitet werden. Ihre Einstellungen bleiben erhalten.',
   conditionReadOnly: 'Bedingung (in „Blöcke“ ändern): {settings}',
+  condCount: 'Anzahl von {object} {operator} {value}', condCollision: 'Kollision mit {object} bei ({x}, {y})',
+  condKey: 'Taste {key} gedrückt', condMouse: 'Maus: {check}', condChance: '{chance} % Wahrscheinlichkeit',
   addAction: '+ Aktion hinzufügen…',
   addEvent: '+ Ereignis hinzufügen…',
   removeEvent: 'Ereignis entfernen',

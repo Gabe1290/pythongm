@@ -3,6 +3,7 @@
 // Text from the project goes through textContent / .value only.
 
 import { t } from './i18n.js';
+import { conditionText } from './condition_text.js';
 import { listEvents, eventLabel, addableEvents, addEvent, removeEvent, newAction, moveItem, parseValue } from './event_model.js';
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -127,8 +128,7 @@ export function openListEditor(project, assets, name, container, { actions, cata
           }
         }
         if (NOT_OFFERED.has(type)) {
-          const settings = Object.entries(action.parameters).filter(([k]) => !BRANCHES.includes(k) && !['target', 'target_object'].includes(k));
-          item.append(el('p', { className: 'muted', textContent: t('conditionReadOnly', { settings: settings.map(([k, v]) => `${k} = ${JSON.stringify(v)}`).join(', ') }) }));
+          item.append(el('p', { className: 'muted', textContent: t('conditionReadOnly', { settings: conditionText(action.parameters) }) }));
         }
       }
       // branches: the ones the action declares, plus any the project already stores on it

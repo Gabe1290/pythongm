@@ -119,6 +119,8 @@ export default {
   moveUp: 'Sposta su', moveDown: 'Sposta giù', removeAction: 'Togli l’azione',
   cannotEditAction: 'Questa azione non si può modificare qui. Le sue impostazioni vengono conservate.',
   conditionReadOnly: 'Condizione (da cambiare in Blocchi): {settings}',
+  condCount: 'numero di {object} {operator} {value}', condCollision: 'collisione con {object} in ({x}, {y})',
+  condKey: 'tasto {key} premuto', condMouse: 'mouse: {check}', condChance: '{chance} % di probabilità',
   addAction: '+ Aggiungi un’azione…',
   addEvent: '+ Aggiungi un evento…',
   removeEvent: 'Togli l’evento',

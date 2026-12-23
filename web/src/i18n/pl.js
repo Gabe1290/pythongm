@@ -120,6 +120,8 @@ export default {
   moveUp: 'W górę', moveDown: 'W dół', removeAction: 'Usuń akcję',
   cannotEditAction: 'Tej akcji nie można tutaj edytować. Jej ustawienia zostają zachowane.',
   conditionReadOnly: 'Warunek (zmień go w „Blokach”): {settings}',
+  condCount: 'liczba {object} {operator} {value}', condCollision: 'kolizja z {object} w ({x}, {y})',
+  condKey: 'klawisz {key} wciśnięty', condMouse: 'mysz: {check}', condChance: '{chance}% szans',
   addAction: '+ Dodaj akcję…',
   addEvent: '+ Dodaj zdarzenie…',
   removeEvent: 'Usuń zdarzenie',

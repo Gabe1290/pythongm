@@ -120,6 +120,8 @@ export default {
   moveUp: 'Gor', moveDown: 'Dol', removeAction: 'Odstrani dejanje',
   cannotEditAction: 'Tega dejanja tukaj ni mogoče urejati. Njegove nastavitve se ohranijo.',
   conditionReadOnly: 'Pogoj (spremenite ga v »Blokih«): {settings}',
+  condCount: 'število {object} {operator} {value}', condCollision: 'trk z {object} pri ({x}, {y})',
+  condKey: 'tipka {key} pritisnjena', condMouse: 'miška: {check}', condChance: '{chance} % verjetnost',
   addAction: '+ Dodaj dejanje…',
   addEvent: '+ Dodaj dogodek…',
   removeEvent: 'Odstrani dogodek',

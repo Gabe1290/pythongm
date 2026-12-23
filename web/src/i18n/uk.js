@@ -120,6 +120,8 @@ export default {
   moveUp: 'Вгору', moveDown: 'Вниз', removeAction: 'Видалити дію',
   cannotEditAction: 'Цю дію не можна змінити тут. Її параметри зберігаються.',
   conditionReadOnly: 'Умова (змінюється в «Блоках»): {settings}',
+  condCount: 'кількість {object} {operator} {value}', condCollision: 'зіткнення з {object} у ({x}, {y})',
+  condKey: 'клавішу {key} натиснуто', condMouse: 'миша: {check}', condChance: 'шанс {chance} %',
   addAction: '+ Додати дію…',
   addEvent: '+ Додати подію…',
   removeEvent: 'Видалити подію',

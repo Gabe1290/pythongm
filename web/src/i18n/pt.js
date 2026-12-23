@@ -119,6 +119,8 @@ export default {
   moveUp: 'Subir', moveDown: 'Descer', removeAction: 'Remover a ação',
   cannotEditAction: 'Esta ação não pode ser editada aqui. As configurações dela são mantidas.',
   conditionReadOnly: 'Condição (mude em Blocos): {settings}',
+  condCount: 'número de {object} {operator} {value}', condCollision: 'colisão com {object} em ({x}, {y})',
+  condKey: 'tecla {key} pressionada', condMouse: 'mouse: {check}', condChance: '{chance} % de chance',
   addAction: '+ Adicionar uma ação…',
   addEvent: '+ Adicionar um evento…',
   removeEvent: 'Remover o evento',

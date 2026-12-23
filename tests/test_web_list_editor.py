@@ -101,3 +101,19 @@ def test_an_event_removed_in_the_list_does_not_come_back_from_the_saved_blocks(s
     assert frame.evaluate("Blockly.getMainWorkspace().getAllBlocks(false).map(b => b.type).filter(t => t !== 'math_number').sort()") == ["event_create", "score_set"]
     body = json.loads(_saved(page, tmp_path)["objects/obj_new.json"])
     assert list(body["events"]) == ["create"]
+
+
+def test_a_condition_changed_in_blocks_reads_as_a_condition(site, tmp_path, browser_page):
+    """The read-only If Condition line says the condition ("key control pressed",
+    "cheat_stage == 1"), not the stored settings as key = JSON (2026-12-23)."""
+    page = browser_page
+    src = ROOT / "examples" / "raycast_3"
+    good = tmp_path / "p.zip"
+    good.write_bytes(_zip_of(src))
+    _open(page, site, good)
+    _list(page, "obj_hud")
+    lines = page.eval_on_selector_all("[data-action=if_condition] > p.muted", "els => els.map(e => e.textContent)")
+    assert "Condition (change it in Blocks): key control pressed" in lines, lines
+    assert "Condition (change it in Blocks): cheat_stage == 1" in lines, lines
+    assert not any("condition_type" in s or '"' in s for s in lines), lines
+    assert page.inner_text("#dirty") == ""

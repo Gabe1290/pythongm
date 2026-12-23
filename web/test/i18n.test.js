@@ -21,8 +21,8 @@ const SAME = {
   de: new Set(['offlineMark', 'kind_sprites', 'kind_sounds', 'propPersistent', 'group_alarm', 'alarmN', 'lessons', 'assetTree', 'paneName',
     'paneFrames', 'panePersistent', 'paintName_ellipse']),
   es: new Set(['kind_sprites', 'count_sprites', 'propVisible', 'paneVisible', 'paneNo', 'paintColor']),
-  it: new Set(['group_mouse', 'menu', 'paneFile', 'paneNo']),
-  pt: new Set(['kind_sprites', 'count_sprites', 'group_mouse', 'menu']),
+  it: new Set(['group_mouse', 'condMouse', 'menu', 'paneFile', 'paneNo']),
+  pt: new Set(['kind_sprites', 'count_sprites', 'group_mouse', 'condMouse', 'menu']),
   pl: new Set(['stop', 'group_alarm', 'alarmN', 'menu']),
   sl: new Set(['group_alarm', 'alarmN']),
 };

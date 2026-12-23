@@ -120,6 +120,8 @@ export default {
   moveUp: 'Вверх', moveDown: 'Вниз', removeAction: 'Удалить действие',
   cannotEditAction: 'Это действие нельзя изменить здесь. Его параметры сохраняются.',
   conditionReadOnly: 'Условие (меняется в «Блоках»): {settings}',
+  condCount: 'количество {object} {operator} {value}', condCollision: 'столкновение с {object} в ({x}, {y})',
+  condKey: 'клавиша {key} нажата', condMouse: 'мышь: {check}', condChance: 'шанс {chance} %',
   addAction: '+ Добавить действие…',
   addEvent: '+ Добавить событие…',
   removeEvent: 'Удалить событие',

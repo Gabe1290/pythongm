@@ -120,6 +120,8 @@ export default {
   moveUp: 'Move up', moveDown: 'Move down', removeAction: 'Remove action',
   cannotEditAction: 'This action cannot be edited here. Its settings are kept.',
   conditionReadOnly: 'Condition (change it in Blocks): {settings}',
+  condCount: 'number of {object} {operator} {value}', condCollision: 'collision with {object} at ({x}, {y})',
+  condKey: 'key {key} pressed', condMouse: 'mouse: {check}', condChance: '{chance}% chance',
   addAction: '+ Add action…',
   addEvent: '+ Add event…',
   removeEvent: 'Remove event',
