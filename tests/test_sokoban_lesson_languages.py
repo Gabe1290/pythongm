@@ -9,17 +9,16 @@ ROOT = Path(__file__).resolve().parent.parent / "Tutorials"
 LANGS = ["de", "es", "pl", "pt", "it", "ru", "sl", "uk"]
 # Real names, measured in the editor with each language selected.
 COLLISION = {"de": "Wenn Kollision mit", "es": "Al chocar con",
-             "pl": "Gdy kolizja z", "pt": "When colliding with",
+             "pl": "Gdy kolizja z", "pt": "Ao colidir com",
              "it": "Quando collisione con", "ru": "При столкновении с", "sl": "Ob trku z", "uk": "Коли зіткнення з"}
-SENSING = {"de": "Fühlen", "es": "Sensores", "pl": "Czujniki", "pt": "Sensing",
+SENSING = {"de": "Fühlen", "es": "Sensores", "pl": "Czujniki", "pt": "Sensores",
            "it": "Sensori", "ru": "Сенсоры", "sl": "Zaznavanje", "uk": "Сенсори"}
-LOOKS = {"de": "Aussehen", "es": "Apariencia", "pl": "Wygląd", "pt": "Looks",
+LOOKS = {"de": "Aussehen", "es": "Apariencia", "pl": "Wygląd", "pt": "Aparência",
          "it": "Aspetto", "ru": "Внешний вид", "sl": "Videz", "uk": "Вигляд"}
-CONTROL = {"de": "Steuerung", "es": "Control", "pl": "Sterowanie", "pt": "Control",
+CONTROL = {"de": "Steuerung", "es": "Control", "pl": "Sterowanie", "pt": "Controle",
            "it": "Controllo", "ru": "Управление", "sl": "Krmiljenje", "uk": "Керування"}
-# The Else block (custom_else_action) as each workspace draws it, without its icon; pt's
-# workspace is not translated yet.
-ELSE = {"de": "Sonst", "es": "Si no", "pl": "W przeciwnym razie", "pt": "Else",
+# The Else block (custom_else_action) as each workspace draws it, without its icon.
+ELSE = {"de": "Sonst", "es": "Si no", "pl": "W przeciwnym razie", "pt": "Senão",
         "it": "Altrimenti", "ru": "Иначе", "sl": "Sicer", "uk": "Інакше"}
 
 

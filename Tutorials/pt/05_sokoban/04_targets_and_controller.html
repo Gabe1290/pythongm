@@ -70,19 +70,19 @@
         <ol>
             <li>Dê um duplo clique em <code>obj_crate</code> para abrir o Editor de Objetos</li>
             <li>Clique na aba <strong>Blockly</strong></li>
-            <li>Adicione um evento <strong>Step</strong> com uma verificação if/else:</li>
+            <li>Adicione um evento <strong>A cada passo</strong> com uma verificação if/else:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Step</span><br>
-            <span class="block block-control block-indent">If colliding with <span class="block-val">obj_target</span></span><br>
-            <span class="block block-instance block-indent2">Set sprite to <span class="block-val">spr_crate_ok</span></span><br>
-            <span class="block block-control block-indent">Else</span><br>
-            <span class="block block-instance block-indent2">Set sprite to <span class="block-val">spr_crate</span></span>
+            <span class="block block-event">A cada passo</span><br>
+            <span class="block block-control block-indent">Se colisão Deslocamento X: 0 Deslocamento Y: 0 Contra: <span class="block-val">obj_target</span> Negar: &#9744;</span><br>
+            <span class="block block-instance block-indent2">Definir sprite para <span class="block-val">spr_crate_ok</span></span><br>
+            <span class="block block-control block-indent">Senão</span><br>
+            <span class="block block-instance block-indent2">Definir sprite para <span class="block-val">spr_crate</span></span>
         </div>
-        <p>Encontre <strong>Step</strong> na categoria <em>Events</em>.
-        Depois encontre <strong>If Collision</strong> na categoria <em>Control</em>, deixe os deslocamentos X/Y em <code>0</code> e defina <strong>Against</strong> como <code>obj_target</code>.
-        Encaixe um bloco <strong>Set Sprite</strong> (de <em>Looks</em>) dentro para o caso "then" com <code>spr_crate_ok</code>.
-        Adicione um bloco <strong>Else</strong> (de <em>Control</em>) com outro bloco <strong>Set Sprite</strong> para <code>spr_crate</code>.</p>
+        <p>Encontre <strong>A cada passo</strong> na categoria <em>Eventos</em>.
+        Depois encontre <strong>Se colisão</strong> na categoria <em>Controle</em>, deixe os deslocamentos X/Y em <code>0</code> e defina <strong>Contra</strong> como <code>obj_target</code>.
+        Encaixe um bloco <strong>Definir sprite para</strong> (de <em>Aparência</em>) dentro para o caso "then" com <code>spr_crate_ok</code>.
+        Adicione um bloco <strong>Senão</strong> (de <em>Controle</em>) com outro bloco <strong>Definir sprite para</strong> para <code>spr_crate</code>.</p>
     </div>
 
     <div class="info">
@@ -104,30 +104,30 @@
         <ol>
             <li>Dê um duplo clique em <code>obj_controller</code> para abrir o Editor de Objetos</li>
             <li>Clique na aba <strong>Blockly</strong></li>
-            <li>Adicione um evento <strong>Draw</strong> para mostrar instruções:</li>
+            <li>Adicione um evento <strong>Ao desenhar</strong> para mostrar instruções:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Draw</span><br>
-            <span class="block block-draw block-indent">Draw Text <span class="block-val">"Empurre as caixas para os alvos!"</span> at <span class="block-val">10</span>, <span class="block-val">10</span></span>
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-draw block-indent">Desenhar texto <span class="block-val">"Empurre as caixas para os alvos!"</span> em x: <span class="block-val">10</span> y: <span class="block-val">10</span></span>
         </div>
-        <p>Encontre <strong>Draw</strong> na categoria <em>Events</em>.
-        Depois encontre <strong>Draw Text</strong> na categoria <em>Looks</em>.
+        <p>Encontre <strong>Ao desenhar</strong> na categoria <em>Eventos</em>.
+        Depois encontre <strong>Desenhar texto</strong> na categoria <em>Aparência</em>.
         Digite <code>Empurre as caixas para os alvos!</code> como o texto, e defina X como <strong>10</strong>, Y como <strong>10</strong>.</p>
     </div>
 
     <h2>Programe o controlador: reiniciar nível</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Key press: R</span><br>
-            <span class="block block-game block-indent">Restart Room</span>
+            <span class="block block-event">Tecla pressionada: R</span><br>
+            <span class="block block-game block-indent">Reiniciar a sala</span>
         </div>
-        <p>Encontre <strong>Key press</strong> em <em>Events</em> e selecione <strong>R</strong>.
-        Depois encontre <strong>Restart Room</strong> na categoria <em>Control</em>.
+        <p>Encontre <strong>Tecla pressionada</strong> em <em>Eventos</em> e selecione <strong>R</strong>.
+        Depois encontre <strong>Reiniciar a sala</strong> na categoria <em>Controle</em>.
         Isso permite ao jogador reiniciar o quebra-cabeça se ficar preso!</p>
     </div>
 
     <div class="step">
-        <p>Você deve ter <strong>2 blocos de evento</strong> (Draw + Key press R).</p>
+        <p>Você deve ter <strong>2 blocos de evento</strong> (Ao desenhar + Tecla pressionada: R).</p>
     </div>
 
     <h2>Atualize a sala</h2>
@@ -188,7 +188,7 @@ P = Jogador    C = Caixa
         <ul>
             <li><strong>Níveis mais difíceis:</strong> Crie novas salas com mais caixas e corredores mais apertados</li>
             <li><strong>Contador de movimentos:</strong> Adicione uma variável para contar quantos movimentos o jogador faz</li>
-            <li><strong>Múltiplas salas:</strong> Crie várias salas com dificuldade crescente e use <code>Go to next room</code> quando todas as caixas estiverem posicionadas</li>
+            <li><strong>Múltiplas salas:</strong> Crie várias salas com dificuldade crescente e use <code>Ir para a próxima sala</code> quando todas as caixas estiverem posicionadas</li>
             <li><strong>Recurso de desfazer:</strong> Armazene a posição anterior e deixe o jogador pressionar U para desfazer o último movimento</li>
         </ul>
     </div>

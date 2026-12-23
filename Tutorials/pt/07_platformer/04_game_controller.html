@@ -57,28 +57,28 @@
         </ol>
     </div>
 
-    <h2>Inicialize a pontuação e as vidas (Create Event)</h2>
+    <h2>Inicialize a pontuação e as vidas (Ao ser criado)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Create</span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-val">0</span></span><br>
-            <span class="block block-score block-indent">Set lives to <span class="block-val">3</span></span>
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-score block-indent">Definir pontuação para <span class="block-val">0</span></span><br>
+            <span class="block block-score block-indent">Definir vidas para <span class="block-val">3</span></span>
         </div>
-        <p>Encontre <strong>Create</strong> em <em>Events</em>.
-        De <em>Variables</em>, encaixe <strong>Set Score</strong> com valor <strong>0</strong>
-        e <strong>Set Lives</strong> com valor <strong>3</strong>.</p>
+        <p>Encontre <strong>Ao ser criado</strong> em <em>Eventos</em>.
+        De <em>Variáveis</em>, encaixe <strong>Definir pontuação para</strong> com valor <strong>0</strong>
+        e <strong>Definir vidas para</strong> com valor <strong>3</strong>.</p>
     </div>
 
-    <h2>Desenhe a pontuação e as vidas (Draw Event)</h2>
+    <h2>Desenhe a pontuação e as vidas (Ao desenhar)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Draw</span><br>
-            <span class="block block-draw block-indent">Draw score at x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
-            <span class="block block-draw block-indent">Draw lives at x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-draw block-indent">Mostrar pontuação em x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">Mostrar vidas em x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
         </div>
-        <p>Encontre <strong>Draw</strong> em <em>Events</em>.
-        De <em>Variables</em>, encaixe <strong>Draw Score</strong> na posição (10, 10)
-        e <strong>Draw Lives</strong> na posição (200, 10).
+        <p>Encontre <strong>Ao desenhar</strong> em <em>Eventos</em>.
+        De <em>Variáveis</em>, encaixe <strong>Mostrar pontuação</strong> na posição (10, 10)
+        e <strong>Mostrar vidas</strong> na posição (200, 10).
         A pontuação e as vidas aparecerão na área superior esquerda da tela.</p>
     </div>
 
@@ -94,12 +94,12 @@
         <p>Agora abra o editor Blockly de <code>obj_player</code> e atualize a colisão com espinho.
         Encontre o bloco de colisão existente com <code>obj_spike</code> e adicione um bloco antes do restart:</p>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_spike</span><br>
-            <span class="block block-score block-indent">Add to lives <span class="block-val">-1</span></span><br>
-            <span class="block block-room block-indent">Restart room</span>
+            <span class="block block-event">Ao colidir com obj_spike</span><br>
+            <span class="block block-score block-indent">Somar às vidas <span class="block-val">-1</span></span><br>
+            <span class="block block-room block-indent">Reiniciar a sala</span>
         </div>
-        <p>Adicione <strong>Add to Lives</strong> (de <em>Variables</em>) com valor <strong>-1</strong>
-        antes do bloco Restart Room. Agora cada espinho custa uma vida!</p>
+        <p>Adicione <strong>Somar às vidas</strong> (de <em>Variáveis</em>) com valor <strong>-1</strong>
+        antes do bloco Reiniciar a sala. Agora cada espinho custa uma vida!</p>
         <ol>
         </ol>
     </div>

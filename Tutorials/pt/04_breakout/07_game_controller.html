@@ -56,11 +56,11 @@
             <li>Construa estes blocos:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Create Event</span><br>
-            <span class="block block-score block-indent">Set lives to <span class="block-num">3</span></span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-score block-indent">Definir vidas para <span class="block-num">3</span></span><br>
+            <span class="block block-score block-indent">Definir pontuação para <span class="block-num">0</span></span>
         </div>
-        <p>O Create Event roda uma vez quando o jogo começa.
+        <p>O evento Ao ser criado roda uma vez quando o jogo começa.
         Ele dá ao jogador 3 vidas e zera a pontuação.</p>
     </div>
 
@@ -69,11 +69,11 @@
     <div class="step">
         <p>Adicione um segundo bloco de evento para mostrar a pontuação e as vidas na tela:</p>
         <div class="blockly-group">
-            <span class="block block-event">Draw Event</span><br>
-            <span class="block block-score block-indent">Draw score at x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
-            <span class="block block-score block-indent">Draw lives at x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-score block-indent">Mostrar pontuação em x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
+            <span class="block block-score block-indent">Mostrar vidas em x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
         </div>
-        <p>O Draw Event roda a cada quadro. Ele desenha o texto da pontuação e das vidas na tela.</p>
+        <p>O evento Ao desenhar roda a cada quadro. Ele desenha o texto da pontuação e das vidas na tela.</p>
     </div>
 
     <div class="step">
@@ -88,15 +88,15 @@
         <ol>
             <li>Dê um duplo clique em <code>obj_ball</code> para abrir o Editor de Objetos</li>
             <li>Clique na aba <strong>Blockly</strong></li>
-            <li>Encontre o bloco de evento <strong>collision with obj_death_zone</strong></li>
+            <li>Encontre o bloco de evento <strong>Ao colidir com obj_death_zone</strong></li>
             <li>Adicione um novo bloco <strong>antes</strong> do bloco de salto:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_death_zone</span><br>
-            <span class="block block-score block-indent">Add to lives <span class="block-num">-1</span></span><br>
-            <span class="block block-move block-indent">Jump to x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+            <span class="block block-event">Ao colidir com obj_death_zone</span><br>
+            <span class="block block-score block-indent">Somar às vidas <span class="block-num">-1</span></span><br>
+            <span class="block block-move block-indent">Saltar para x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
         </div>
-        <p><strong>Add to lives -1</strong> (de <em>Variables</em>) subtrai uma vida
+        <p><strong>Somar às vidas -1</strong> (de <em>Variáveis</em>) subtrai uma vida
         toda vez que a bola cai além da raquete.</p>
     </div>
 
@@ -125,7 +125,7 @@
     a tabela de recordes, e então fechar.</p>
 
     <div class="info">
-        <strong>O evento <code>No More Lives</code></strong> roda automaticamente no
+        <strong>O evento <code>Sem vidas</code></strong> roda automaticamente no
         momento em que as vidas do jogador chegam a zero. Você não precisa verificar isso
         você mesmo &mdash; basta adicionar o evento e o motor vai disparar.
     </div>
@@ -134,33 +134,33 @@
         <ol>
             <li>Abra <code>obj_game_controller</code> no Editor de Objetos</li>
             <li>Clique na aba <strong>Blockly</strong></li>
-            <li>Adicione um terceiro bloco de evento. Em <em>Events</em>, escolha <strong>Other event</strong>
-                e selecione <strong>No More Lives</strong></li>
+            <li>Adicione um terceiro bloco de evento. Em <em>Eventos</em>, escolha <strong>Outro evento</strong>
+                e selecione <strong>Sem vidas</strong></li>
             <li>Encaixe estes três blocos dentro, em ordem:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When No More Lives</span><br>
-            <span class="block block-output block-indent">Show message "Fim de Jogo!"</span><br>
-            <span class="block block-game block-indent">Show Highscore</span><br>
-            <span class="block block-game block-indent">End Game</span>
+            <span class="block block-event">Outro evento: Sem vidas</span><br>
+            <span class="block block-output block-indent">Mostrar mensagem "Fim de Jogo!"</span><br>
+            <span class="block block-game block-indent">Mostrar tabela de recordes</span><br>
+            <span class="block block-game block-indent">Encerrar jogo</span>
         </div>
         <ul>
-            <li><strong>Show message</strong> (de <em>Looks</em>) &mdash; exibe um diálogo "Fim de Jogo!"</li>
-            <li><strong>Show High-Score Table</strong> (de <em>Variables</em>) &mdash; exibe a tabela de recordes
+            <li><strong>Mostrar mensagem</strong> (de <em>Aparência</em>) &mdash; exibe um diálogo "Fim de Jogo!"</li>
+            <li><strong>Mostrar tabela de recordes</strong> (de <em>Variáveis</em>) &mdash; exibe a tabela de recordes
                 e, se o jogador entrou na lista dos melhores, pede o nome dele</li>
-            <li><strong>End Game</strong> (de <em>Control</em>) &mdash; fecha a janela do jogo</li>
+            <li><strong>Encerrar jogo</strong> (de <em>Controle</em>) &mdash; fecha a janela do jogo</li>
         </ul>
     </div>
 
     <div class="highlight">
-        <strong>A ordem importa!</strong> Coloque <em>Show High-Score Table</em> <strong>antes</strong> de
-        <em>End Game</em>. Se você encerrar o jogo primeiro, o diálogo de recorde nunca tem
+        <strong>A ordem importa!</strong> Coloque <em>Mostrar tabela de recordes</em> <strong>antes</strong> de
+        <em>Encerrar jogo</em>. Se você encerrar o jogo primeiro, o diálogo de recorde nunca tem
         chance de aparecer.
     </div>
 
     <div class="step">
         <p>Agora você deve ter <strong>3 blocos de evento</strong> no controlador de jogo
-        (Create, Draw, No More Lives).</p>
+        (Ao ser criado, Ao desenhar, Sem vidas).</p>
     </div>
 
     <!-- ============= FINAL TEST ============= -->
@@ -181,7 +181,7 @@
             <li>Dê valores de pontos diferentes para cada cor de bloco (vermelho = 40, laranja = 30, amarelo = 20, verde = 10)</li>
             <li>Faça a bola acelerar conforme os blocos são destruídos</li>
             <li>Adicione um segundo nível com um layout de blocos diferente</li>
-            <li>Toque um som quando o jogo terminar (adicione-o ao evento <em>No More Lives</em>)</li>
+            <li>Toque um som quando o jogo terminar (adicione-o ao evento <em>Sem vidas</em>)</li>
         </ul>
     </div>
 </body>

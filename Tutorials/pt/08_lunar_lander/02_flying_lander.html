@@ -75,14 +75,14 @@
     <h2>Programe o módulo (Blockly)</h2>
     <p>Dê um duplo clique em <code>obj_lander</code> e abra a aba <strong>Blockly</strong>.</p>
 
-    <h2>1. Ative a gravidade (Create Event)</h2>
+    <h2>1. Ative a gravidade (Ao ser criado)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Create</span><br>
-            <span class="block block-move block-indent">Set Gravity: direction <span class="block-val">270</span>, strength <span class="block-val">0.05</span></span>
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-move block-indent">Definir direção da gravidade: <span class="block-val">270</span> força: <span class="block-val">0.05</span></span>
         </div>
-        <p>Encontre <strong>Create</strong> na categoria <em>Events</em>.
-        Depois encontre <strong>Set Gravity</strong> na categoria <em>Motion</em>.
+        <p>Encontre <strong>Ao ser criado</strong> na categoria <em>Eventos</em>.
+        Depois encontre <strong>Definir direção da gravidade</strong> na categoria <em>Movimento</em>.
         Defina a direção como <strong>270</strong> (para baixo) e a força como <strong>0.05</strong>.</p>
     </div>
 
@@ -94,42 +94,42 @@
     <h2>2. Impulso para cima (Up Arrow segurada)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Up Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set vspeed <span class="block-val">-2</span></span>
+            <span class="block block-event">Teclado: Seta para cima (mantida)</span><br>
+            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-val">-2</span></span>
         </div>
-        <p>Encontre <strong>Keyboard (held)</strong> em <em>Events</em>, escolha <strong>Up Arrow</strong>.
-        Adicione <strong>Set vspeed</strong> (de <em>Motion</em>) com valor <strong>-2</strong>.
+        <p>Encontre <strong>Teclado (mantida)</strong> em <em>Eventos</em>, escolha <strong>Seta para cima</strong>.
+        Adicione <strong>definir velocidade vertical para</strong> (de <em>Movimento</em>) com valor <strong>-2</strong>.
         Um vspeed negativo move o módulo para cima (impulso contra a gravidade).</p>
     </div>
 
     <h2>3. Guie para a esquerda (Left Arrow segurada)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Left Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set hspeed <span class="block-val">-2</span></span>
+            <span class="block block-event">Teclado: Seta para a esquerda (mantida)</span><br>
+            <span class="block block-move block-indent">definir velocidade horizontal para <span class="block-val">-2</span></span>
         </div>
-        <p>Encontre <strong>Keyboard (held)</strong> em <em>Events</em>, escolha <strong>Left Arrow</strong>.
-        Adicione <strong>Set hspeed</strong> (de <em>Motion</em>) com valor <strong>-2</strong>.</p>
+        <p>Encontre <strong>Teclado (mantida)</strong> em <em>Eventos</em>, escolha <strong>Seta para a esquerda</strong>.
+        Adicione <strong>definir velocidade horizontal para</strong> (de <em>Movimento</em>) com valor <strong>-2</strong>.</p>
     </div>
 
     <h2>4. Guie para a direita (Right Arrow segurada)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Right Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set hspeed <span class="block-val">2</span></span>
+            <span class="block block-event">Teclado: Seta para a direita (mantida)</span><br>
+            <span class="block block-move block-indent">definir velocidade horizontal para <span class="block-val">2</span></span>
         </div>
-        <p>Encontre <strong>Keyboard (held)</strong> em <em>Events</em>, escolha <strong>Right Arrow</strong>.
-        Adicione <strong>Set hspeed</strong> (de <em>Motion</em>) com valor <strong>2</strong>.</p>
+        <p>Encontre <strong>Teclado (mantida)</strong> em <em>Eventos</em>, escolha <strong>Seta para a direita</strong>.
+        Adicione <strong>definir velocidade horizontal para</strong> (de <em>Movimento</em>) com valor <strong>2</strong>.</p>
     </div>
 
     <h2>5. Pare o horizontal quando nenhuma tecla for pressionada</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: No key</span><br>
-            <span class="block block-move block-indent">Set hspeed <span class="block-val">0</span></span>
+            <span class="block block-event">Teclado: nenhuma tecla</span><br>
+            <span class="block block-move block-indent">definir velocidade horizontal para <span class="block-val">0</span></span>
         </div>
-        <p>Encontre <strong>Keyboard: No key</strong> em <em>Events</em>.
-        Adicione <strong>Set hspeed</strong> com valor <strong>0</strong>.
+        <p>Encontre <strong>Teclado: nenhuma tecla</strong> em <em>Eventos</em>.
+        Adicione <strong>definir velocidade horizontal para</strong> com valor <strong>0</strong>.
         Isso para o movimento horizontal quando nenhuma seta é pressionada, mas a gravidade continua puxando o módulo para baixo!</p>
     </div>
 

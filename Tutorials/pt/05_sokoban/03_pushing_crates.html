@@ -61,14 +61,14 @@
             <li>Adicione um novo evento de colisão para <code>obj_crate</code>:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_crate</span><br>
-            <span class="block block-control block-indent">If Can Push <span class="block-val">box</span> in direction <span class="block-val">facing</span> then <span class="block-val">push and move</span> else <span class="block-val">stop movement</span></span>
+            <span class="block block-event">Ao colidir com obj_crate</span><br>
+            <span class="block block-control block-indent">Se puder empurrar <span class="block-val">box</span> na direção <span class="block-val">para a frente</span> então <span class="block-val">empurrar e avançar</span> senão <span class="block-val">parar o movimento</span></span>
         </div>
-        <p>Encontre <strong>When colliding with</strong> em <em>Events</em> e escolha <code>obj_crate</code> no menu suspenso.
-        Depois encontre <strong>If Can Push</strong> em <em>Sensing</em> &mdash; ele verifica se a caixa pode ser
+        <p>Encontre <strong>Ao colidir com</strong> em <em>Eventos</em> e escolha <code>obj_crate</code> no menu suspenso.
+        Depois encontre <strong>Se puder empurrar</strong> em <em>Sensores</em> &mdash; ele verifica se a caixa pode ser
         empurrada na direção em que o jogador está se movendo e faz o empurrão ele mesmo: escolha
         <code>obj_crate</code> no menu de objeto e deixe a direção em <code>facing</code>. O bloco já diz o que acontece:
-        <em>then push and move, else stop movement</em> &mdash; não há mais nada a preencher.</p>
+        <em>então empurrar e avançar, senão parar o movimento</em> &mdash; não há mais nada a preencher.</p>
     </div>
 
     <div class="highlight">
@@ -86,8 +86,8 @@
             <li>Adicione um evento de colisão para <code>obj_wall</code>:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">Ao colidir com obj_wall</span><br>
+            <span class="block block-move block-indent">parar o movimento</span>
         </div>
         <p>Isso garante que as caixas parem ao atingir uma parede.</p>
     </div>

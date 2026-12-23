@@ -45,26 +45,26 @@
     <h2>Programe o controlador (Blockly)</h2>
     <p>Dê um duplo clique em <code>obj_game_controller</code> e abra a aba <strong>Blockly</strong>.</p>
 
-    <h2>1. Inicialize a pontuação (Create Event)</h2>
+    <h2>1. Inicialize a pontuação (Ao ser criado)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Create</span><br>
-            <span class="block block-score block-indent">Set Score <span class="block-val">0</span></span>
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-score block-indent">Definir pontuação para <span class="block-val">0</span></span>
         </div>
-        <p>Encontre <strong>Create</strong> em <em>Events</em>.
-        Adicione <strong>Set Score</strong> (de <em>Variables</em>) com valor <strong>0</strong>.
+        <p>Encontre <strong>Ao ser criado</strong> em <em>Eventos</em>.
+        Adicione <strong>Definir pontuação para</strong> (de <em>Variáveis</em>) com valor <strong>0</strong>.
         Isso redefine a pontuação toda vez que a sala inicia.</p>
     </div>
 
-    <h2>2. Desenhe o texto do HUD (Draw Event)</h2>
+    <h2>2. Desenhe o texto do HUD (Ao desenhar)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Draw</span><br>
-            <span class="block block-draw block-indent">Draw Text <span class="block-val">"Lunar Lander"</span> at <span class="block-val">10</span>, <span class="block-val">10</span></span><br>
-            <span class="block block-draw block-indent">Draw Text <span class="block-val">"Pouse na plataforma verde!"</span> at <span class="block-val">10</span>, <span class="block-val">30</span></span>
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-draw block-indent">Desenhar texto <span class="block-val">"Lunar Lander"</span> em x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">Desenhar texto <span class="block-val">"Pouse na plataforma verde!"</span> em x: <span class="block-val">10</span> y: <span class="block-val">30</span></span>
         </div>
-        <p>Encontre <strong>Draw</strong> em <em>Events</em>.
-        Adicione dois blocos <strong>Draw Text</strong> (de <em>Looks</em>) &mdash;
+        <p>Encontre <strong>Ao desenhar</strong> em <em>Eventos</em>.
+        Adicione dois blocos <strong>Desenhar texto</strong> (de <em>Aparência</em>) &mdash;
         um para o título do jogo na posição (10, 10) e um para as instruções na posição (10, 30).</p>
     </div>
 

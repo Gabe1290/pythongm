@@ -65,22 +65,22 @@
     <h2>Reiniciar pontuação no início</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Create Event</span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-score block-indent">Definir pontuação para <span class="block-num">0</span></span>
         </div>
-        <p>De <em>Events</em>, arraste um bloco <strong>Create Event</strong>.
-        De <em>Variables</em>, encaixe <strong>Set Score</strong> dentro e digite <strong>0</strong>.</p>
+        <p>De <em>Eventos</em>, arraste um bloco <strong>Ao ser criado</strong>.
+        De <em>Variáveis</em>, encaixe <strong>Definir pontuação para</strong> dentro e digite <strong>0</strong>.</p>
         <p>Isso garante que a pontuação comece em zero toda vez que a sala carrega.</p>
     </div>
 
     <h2>Exibir pontuação na tela</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Draw Event</span><br>
-            <span class="block block-score block-indent">Draw score at x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-score block-indent">Mostrar pontuação em x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
         </div>
-        <p>De <em>Events</em>, arraste um bloco <strong>Draw Event</strong>.
-        De <em>Variables</em>, encaixe <strong>Draw Score</strong> dentro.
+        <p>De <em>Eventos</em>, arraste um bloco <strong>Ao desenhar</strong>.
+        De <em>Variáveis</em>, encaixe <strong>Mostrar pontuação</strong> dentro.
         Defina x como <strong>10</strong> e y como <strong>10</strong> (canto superior esquerdo).</p>
     </div>
 
@@ -92,8 +92,8 @@
     </div>
 
     <div class="highlight">
-        <strong>Como funciona:</strong> O Create Event roda uma vez quando o objeto aparece na sala,
-        definindo a pontuação como 0. O Draw Event roda a cada quadro e exibe
+        <strong>Como funciona:</strong> O evento Ao ser criado roda uma vez quando o objeto aparece na sala,
+        definindo a pontuação como 0. O evento Ao desenhar roda a cada quadro e exibe
         "Score: X" no canto superior esquerdo. Conforme o jogador coleta moedas,
         a pontuação se atualiza automaticamente!
     </div>
@@ -136,7 +136,7 @@
         <p>Quer tornar seu jogo de labirinto ainda melhor? Tente estes desafios:</p>
         <ul>
             <li><strong>Múltiplos níveis:</strong> Crie salas adicionais (<code>room_maze2</code>, <code>room_maze3</code>)
-            com labirintos mais difíceis. Mude o bloco <strong>Restart room</strong> da saída para <strong>Go to next room</strong>.</li>
+            com labirintos mais difíceis. Mude o bloco <strong>Reiniciar a sala</strong> da saída para <strong>Ir para a próxima sala</strong>.</li>
             <li><strong>Cronômetro:</strong> Adicione um cronômetro regressivo usando uma variável. Se o tempo acabar, reinicie a sala!</li>
             <li><strong>Inimigos:</strong> Crie um objeto inimigo patrulhador que se move de um lado para o outro.
             Se o jogador colidir com o inimigo, reinicie a sala.</li>

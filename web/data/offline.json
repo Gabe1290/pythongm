@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "d6fe463bab1df0cf",
- "bytes": 5331380,
+ "version": "7f460a482c029533",
+ "bytes": 5331867,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -1030,23 +1030,23 @@
   },
   {
    "path": "data/tutorials/pt/02_first_game/02_moving_player.html",
-   "size": 4877,
-   "sha256": "51f0b4a0ef5a39fab72e27a8ed963f42af71a914b9a1e982d435a6b3953bd8c3"
+   "size": 4931,
+   "sha256": "aa2aac8cd8d4b60ef7de9476912f4e3a6174d3213671a88e4d9534c84dbbf5c5"
   },
   {
    "path": "data/tutorials/pt/02_first_game/03_falling_stars.html",
-   "size": 5063,
-   "sha256": "1d62a61e2edb03e666fb0cd8c4c91532d72c3f69d35b8af98400d3a8aadf3f01"
+   "size": 5097,
+   "sha256": "3c39609fcac60efda0cc9277379089bda5324a7d4890d7a09906cb8c73c368e0"
   },
   {
    "path": "data/tutorials/pt/02_first_game/04_scoring.html",
-   "size": 5111,
-   "sha256": "f81424601ba81a8ec1adcddee6831cdcb3ab0694a8c6a51c30f8b10236ae5e05"
+   "size": 5174,
+   "sha256": "032764f8b812c68c50b4c1499b9cdf5a9af04d44ef381620758d798e938f62ef"
   },
   {
    "path": "data/tutorials/pt/02_first_game/05_finishing.html",
-   "size": 3239,
-   "sha256": "8998c28c53cbaf7f875e3564ecf673c5f495c6b14da8d5bcf0416e85183e91f3"
+   "size": 3247,
+   "sha256": "71cfbffba32e19574c2cafc1eb4a5b97741cf5c5c95a205643057a50f33118a3"
   },
   {
    "path": "data/tutorials/pt/03_pong/01_introduction.html",
@@ -1055,18 +1055,18 @@
   },
   {
    "path": "data/tutorials/pt/03_pong/02_paddles_and_ball.html",
-   "size": 8268,
-   "sha256": "64109c54afb371a6aeed0e9b3130f975e26f9394fea78739108afc1d07e55240"
+   "size": 8277,
+   "sha256": "542c7aa4a7f5f3fd0f50d7e639b93d1edc44dd54d2571f6610732a6e674a7d9f"
   },
   {
    "path": "data/tutorials/pt/03_pong/03_goals_and_scoring.html",
-   "size": 5105,
-   "sha256": "727667dea6a130518bb08485a2831fbbb220757681352c2e02cbca6f395244e8"
+   "size": 5131,
+   "sha256": "066fc196c3001337c174286f38334a52dc9a4229d3255eded34b0ef457c8b2bb"
   },
   {
    "path": "data/tutorials/pt/03_pong/04_score_display.html",
-   "size": 4821,
-   "sha256": "bb4fe275f43745120958ace014e60c552e49092b4f11ffadcf6c47736b3dfb4a"
+   "size": 4861,
+   "sha256": "0e42effd3f0f501dafd3a711ad8ce8ce33856f65b162529276c45b9883e7feb2"
   },
   {
    "path": "data/tutorials/pt/04_breakout/01_introduction.html",
@@ -1080,8 +1080,8 @@
   },
   {
    "path": "data/tutorials/pt/04_breakout/03_paddle_and_ball.html",
-   "size": 8767,
-   "sha256": "b9eb33df36265239d53a1e4ece5db3282efe572ea84b1704247edd6fdb32ab9f"
+   "size": 8879,
+   "sha256": "c0ab5c81edf4bca35f903e484c4ad78e3a439075fba6b32b9fb6ec0bb2109d24"
   },
   {
    "path": "data/tutorials/pt/04_breakout/04_first_room.html",
@@ -1090,8 +1090,8 @@
   },
   {
    "path": "data/tutorials/pt/04_breakout/05_first_bricks.html",
-   "size": 7227,
-   "sha256": "344afda4b7fa20b4c746091202cba584bd2ac74109f2ae7cb09a8afa5a7af29b"
+   "size": 7257,
+   "sha256": "c84247de29dbd7f349dc6b361080c25108625a95a13d42454d18af79ead5c12a"
   },
   {
    "path": "data/tutorials/pt/04_breakout/06_more_bricks.html",
@@ -1100,8 +1100,8 @@
   },
   {
    "path": "data/tutorials/pt/04_breakout/07_game_controller.html",
-   "size": 9519,
-   "sha256": "0ad82d134bc4218558303ccbf633fa5317f7f09ef1f795a7bf43b231f184b651"
+   "size": 9630,
+   "sha256": "87748b93cb7689536443687900b3a70eb4449d6c834829eb6566d0f642485909"
   },
   {
    "path": "data/tutorials/ru/01_getting_started/01_welcome.html",
