@@ -68,6 +68,12 @@ ALLOWED = {
     # Slovenian: "do" and "test" are Blockly's own Slovenian, "Sprite" and
     # "obsidian" the IDE's own Slovenian terms (config/ui_names/sl.py).
     "sl": _EVERYWHERE | _ENGLISH_KEYCAPS | {"Sprite:", "do", "obsidian", "test"},
+    # Spanish: the same words; "Sprite" and "Script" are the IDE's own Spanish terms
+    # (config/ui_names/es.py), "global" a keyword students type, "3 - Central" a Thymio sound.
+    "es": _EVERYWHERE | _ENGLISH_KEYCAPS | {
+        "Color:", "color:", "Control", "Script:", "Sensor:", "Sprite:", "Variable:", "Variables", "Visible:",
+        "global", "horizontal", "vertical", "variable", "3 - Central",
+    },
 }
 
 

@@ -1010,9 +1010,13 @@ name these blocks in English to match the screen, would then need the same conve
 
 ### The Blockly WORKSPACE is translated in only 5 of the 11 languages (found 2026-11-22)
 
+**Update 2026-12-23: 8 of 11 now** -- Russian (2026-11-23), Slovenian (2026-12-13) and Spanish
+(2026-12-23) were added (`docs/OPEN_WORK_2026-11-22.md` U3-U5 is the resume state). Still English:
+**pt, ja, zh**. The note below is the original.
+
 `editors/object_editor/blockly/blockly_i18n.js`'s `BLOCK_MESSAGES` / `CATEGORY_MESSAGES` /
 `BLOCKLY_MSG_TRANSLATIONS` (and now `THYMIO_BLOCK_MESSAGES`) have fr, pl, de, it and uk only. In
-**es, ru, sl, pt, ja and zh every block in the Blockly workspace -- core and Thymio -- shows
+**es, ru, sl, pt, ja and zh every block in the Blockly workspace -- core and Thymio -- showed
 English**, while the rest of the IDE (menus, dialogs, the Configure Blocks dialog) is translated.
 Sizeable: `BLOCK_MESSAGES` alone is ~260 keys per language (pl was built from fr's key set, see
 `tests/test_blockly_i18n_pl.py`, which shows how to pin parity). Not started.

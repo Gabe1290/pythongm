@@ -1,7 +1,1459 @@
 {
  "format": 1,
  "language": "es",
- "blockly": {},
+ "blockly": {
+  "move_grid": {
+   "display_name": "Mover por cuadrícula",
+   "description": "Mover una celda de la cuadrícula en la dirección indicada",
+   "parameters": {
+    "direction": {
+     "display_name": "Dirección",
+     "default_label": "derecha",
+     "choice_labels": [
+      "izquierda",
+      "derecha",
+      "arriba",
+      "abajo"
+     ]
+    },
+    "grid_size": {
+     "display_name": "Tamaño de la cuadrícula"
+    }
+   }
+  },
+  "set_hspeed": {
+   "display_name": "Establecer velocidad horizontal",
+   "description": "Establecer la velocidad de movimiento horizontal",
+   "parameters": {
+    "speed": {
+     "display_name": "Velocidad horizontal"
+    }
+   }
+  },
+  "set_vspeed": {
+   "display_name": "Establecer velocidad vertical",
+   "description": "Establecer la velocidad de movimiento vertical",
+   "parameters": {
+    "speed": {
+     "display_name": "Velocidad vertical"
+    }
+   }
+  },
+  "stop_movement": {
+   "display_name": "Detener movimiento",
+   "description": "Poner ambas velocidades a cero"
+  },
+  "snap_to_grid": {
+   "display_name": "Ajustar a la cuadrícula",
+   "description": "Alinear la posición de la instancia a la cuadrícula",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Tamaño de la cuadrícula"
+    }
+   }
+  },
+  "if_on_grid": {
+   "display_name": "Si en la cuadrícula",
+   "description": "Comprobar si el objeto está alineado a la cuadrícula",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Tamaño de la cuadrícula"
+    },
+    "then_actions": {
+     "display_name": "Acciones entonces"
+    },
+    "else_actions": {
+     "display_name": "Acciones si no"
+    }
+   }
+  },
+  "stop_if_no_keys": {
+   "display_name": "Detener si no hay teclas pulsadas",
+   "description": "Detener el movimiento en la cuadrícula cuando no se pulsa ninguna tecla de movimiento (perfecto para un ajuste suave a la cuadrícula)",
+   "parameters": {
+    "grid_size": {
+     "display_name": "Tamaño de la cuadrícula"
+    }
+   }
+  },
+  "if_condition": {
+   "display_name": "Si condición",
+   "description": "Comprobación condicional con acciones entonces/si no"
+  },
+  "if_collision_at": {
+   "display_name": "Si colisión en",
+   "description": "Comprobar una colisión en una posición",
+   "parameters": {
+    "x": {
+     "display_name": "Posición X"
+    },
+    "y": {
+     "display_name": "Posición Y"
+    },
+    "object_type": {
+     "display_name": "Tipo de objeto",
+     "default_label": "cualquiera",
+     "choice_labels": [
+      "cualquiera",
+      "sólido"
+     ]
+    },
+    "then_actions": {
+     "display_name": "Acciones entonces"
+    },
+    "else_actions": {
+     "display_name": "Acciones si no"
+    }
+   }
+  },
+  "if_can_push": {
+   "display_name": "Si se puede empujar",
+   "description": "Comprobar si se puede empujar una caja/objeto en la dirección actual (estilo Sokoban)",
+   "parameters": {
+    "direction": {
+     "display_name": "Dirección",
+     "default_label": "hacia delante",
+     "choice_labels": [
+      "hacia delante"
+     ]
+    },
+    "object_type": {
+     "display_name": "Tipo de objeto"
+    },
+    "then_action": {
+     "display_name": "Acción entonces",
+     "choice_labels": [
+      "push_and_move",
+      "ninguno"
+     ]
+    },
+    "else_action": {
+     "display_name": "Acción si no",
+     "choice_labels": [
+      "stop_movement",
+      "ninguno"
+     ]
+    }
+   }
+  },
+  "set_variable": {
+   "display_name": "Establecer variable",
+   "description": "Establecer una variable de instancia o global",
+   "parameters": {
+    "value": {
+     "display_name": "Valor"
+    },
+    "scope": {
+     "display_name": "Ámbito",
+     "default_label": "uno mismo",
+     "choice_labels": [
+      "uno mismo",
+      "el otro",
+      "global"
+     ]
+    },
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "test_variable": {
+   "display_name": "Comprobar variable",
+   "description": "Comprobar el valor de una variable de instancia o global",
+   "parameters": {
+    "value": {
+     "display_name": "Valor"
+    },
+    "scope": {
+     "display_name": "Ámbito",
+     "default_label": "uno mismo",
+     "choice_labels": [
+      "uno mismo",
+      "el otro",
+      "global"
+     ]
+    },
+    "operation": {
+     "display_name": "Operación",
+     "default_label": "igual",
+     "choice_labels": [
+      "igual",
+      "menor",
+      "mayor",
+      "menor o igual",
+      "mayor o igual",
+      "distinto"
+     ]
+    }
+   }
+  },
+  "show_message": {
+   "display_name": "Mostrar mensaje",
+   "description": "Mostrar un mensaje",
+   "parameters": {
+    "message": {
+     "display_name": "Mensaje"
+    }
+   }
+  },
+  "restart_room": {
+   "display_name": "Reiniciar sala",
+   "description": "Reiniciar la sala actual"
+  },
+  "next_room": {
+   "display_name": "Sala siguiente",
+   "description": "Ir a la sala siguiente"
+  },
+  "enable_views": {
+   "display_name": "Habilitar vistas",
+   "description": "Activar o desactivar el sistema de cámara/vista de la sala (permite que un nivel se desplace cuando es más grande que la ventana)",
+   "parameters": {
+    "enable": {
+     "display_name": "Activar"
+    }
+   }
+  },
+  "set_view": {
+   "display_name": "Configurar vista",
+   "description": "Configurar una vista de cámara: qué parte de la sala muestra, dónde se dibuja en pantalla y un objeto a seguir",
+   "parameters": {
+    "view": {
+     "display_name": "Vista (0-7)"
+    },
+    "view_x": {
+     "display_name": "Vista X (sala)"
+    },
+    "view_y": {
+     "display_name": "Vista Y (sala)"
+    },
+    "view_w": {
+     "display_name": "Ancho de la vista"
+    },
+    "view_h": {
+     "display_name": "Alto de la vista"
+    },
+    "port_x": {
+     "display_name": "Puerto X (pantalla)"
+    },
+    "port_y": {
+     "display_name": "Puerto Y (pantalla)"
+    },
+    "port_w": {
+     "display_name": "Ancho del puerto"
+    },
+    "port_h": {
+     "display_name": "Alto del puerto"
+    },
+    "follow": {
+     "display_name": "Objeto a seguir"
+    },
+    "hborder": {
+     "display_name": "Borde H"
+    },
+    "vborder": {
+     "display_name": "Borde V"
+    },
+    "hspeed": {
+     "display_name": "Desplazamiento H máx."
+    },
+    "vspeed": {
+     "display_name": "Desplazamiento V máx."
+    }
+   }
+  },
+  "previous_room": {
+   "display_name": "Sala anterior",
+   "description": "Ir a la sala anterior"
+  },
+  "if_next_room_exists": {
+   "display_name": "Si existe sala siguiente",
+   "description": "Comprobar si hay una sala siguiente después de la actual",
+   "parameters": {
+    "then_actions": {
+     "display_name": "Acciones entonces"
+    },
+    "else_actions": {
+     "display_name": "Acciones si no"
+    }
+   }
+  },
+  "if_previous_room_exists": {
+   "display_name": "Si existe sala anterior",
+   "description": "Comprobar si hay una sala anterior antes de la actual",
+   "parameters": {
+    "then_actions": {
+     "display_name": "Acciones entonces"
+    },
+    "else_actions": {
+     "display_name": "Acciones si no"
+    }
+   }
+  },
+  "move_free": {
+   "display_name": "Movimiento libre",
+   "description": "Mover en una dirección precisa (0-360 grados)",
+   "parameters": {
+    "direction": {
+     "display_name": "Dirección"
+    },
+    "speed": {
+     "display_name": "Velocidad"
+    }
+   }
+  },
+  "set_gravity": {
+   "display_name": "Establecer gravedad",
+   "description": "Establecer la dirección y la fuerza de la gravedad",
+   "parameters": {
+    "direction": {
+     "display_name": "Dirección"
+    },
+    "gravity": {
+     "display_name": "Gravedad"
+    }
+   }
+  },
+  "set_friction": {
+   "display_name": "Establecer fricción",
+   "description": "Establecer la fricción (desaceleración)",
+   "parameters": {
+    "friction": {
+     "display_name": "Fricción"
+    }
+   }
+  },
+  "reverse_horizontal": {
+   "display_name": "Invertir horizontal",
+   "description": "Invertir la dirección del movimiento horizontal"
+  },
+  "reverse_vertical": {
+   "display_name": "Invertir vertical",
+   "description": "Invertir la dirección del movimiento vertical"
+  },
+  "bounce": {
+   "display_name": "Rebotar",
+   "description": "Rebotar en objetos sólidos"
+  },
+  "move_to_contact": {
+   "display_name": "Mover hasta el contacto",
+   "description": "Mover en una dirección hasta tocar un objeto (o la distancia máxima)",
+   "parameters": {
+    "direction": {
+     "display_name": "Dirección"
+    },
+    "max_distance": {
+     "display_name": "Distancia máx."
+    },
+    "object": {
+     "display_name": "Contra",
+     "default_label": "todos",
+     "choice_labels": [
+      "todos",
+      "sólido"
+     ]
+    }
+   }
+  },
+  "wrap_around_room": {
+   "display_name": "Envolver alrededor de la sala",
+   "description": "Reaparecer en el lado opuesto de la sala"
+  },
+  "set_speed": {
+   "display_name": "Establecer velocidad",
+   "description": "Establecer la velocidad de movimiento (magnitud)",
+   "parameters": {
+    "speed": {
+     "display_name": "Velocidad"
+    }
+   }
+  },
+  "set_direction": {
+   "display_name": "Establecer dirección",
+   "description": "Establecer la dirección del movimiento",
+   "parameters": {
+    "direction": {
+     "display_name": "Dirección"
+    }
+   }
+  },
+  "test_expression": {
+   "display_name": "Comprobar expresión",
+   "description": "Comprobar si una expresión es verdadera",
+   "parameters": {
+    "expression": {
+     "display_name": "Expresión"
+    },
+    "then_actions": {
+     "display_name": "Acciones entonces"
+    },
+    "else_actions": {
+     "display_name": "Acciones si no"
+    }
+   }
+  },
+  "check_empty": {
+   "display_name": "Comprobar si vacío",
+   "description": "Verdadero cuando (x, y) está libre de colisiones. Usa con start_block/end_block para condicionar la(s) acción(es) siguiente(s), al estilo GM.",
+   "parameters": {
+    "relative": {
+     "display_name": "Relativo"
+    },
+    "objects": {
+     "display_name": "Objetos",
+     "default_label": "sólido",
+     "choice_labels": [
+      "sólido",
+      "todos"
+     ]
+    }
+   }
+  },
+  "start_block": {
+   "display_name": "Inicio de bloque",
+   "description": "Iniciar un bloque de acciones (para agrupar)"
+  },
+  "end_block": {
+   "display_name": "Fin de bloque",
+   "description": "Terminar un bloque de acciones"
+  },
+  "else_action": {
+   "display_name": "Si no",
+   "description": "Marca la rama «si no» de una condición"
+  },
+  "repeat": {
+   "display_name": "Repetir",
+   "description": "Repetir la acción/el bloque siguiente N veces",
+   "parameters": {
+    "times": {
+     "display_name": "Veces"
+    },
+    "actions": {
+     "display_name": "Acciones"
+    }
+   }
+  },
+  "exit_event": {
+   "display_name": "Salir del evento",
+   "description": "Detener la ejecución de las acciones restantes en este evento"
+  },
+  "set_alarm": {
+   "display_name": "Establecer alarma",
+   "description": "Establecer una alarma",
+   "parameters": {
+    "alarm_number": {
+     "display_name": "Número de alarma"
+    },
+    "steps": {
+     "display_name": "Pasos"
+    }
+   }
+  },
+  "sleep": {
+   "display_name": "Pausa",
+   "description": "Pausar el juego durante un número de milisegundos y luego continuar. Los sonidos siguen sonando durante la pausa (por ejemplo, para dejar que un sonido termine antes de cambiar de sala). Nota: el renderizado y la entrada se congelan durante la pausa, así que mantén duraciones cortas.",
+   "parameters": {
+    "milliseconds": {
+     "display_name": "Milisegundos"
+    }
+   }
+  },
+  "set_score": {
+   "display_name": "Establecer puntuación",
+   "description": "Establecer la puntuación, o sumarle con «Relativo»",
+   "parameters": {
+    "value": {
+     "display_name": "Valor de puntuación"
+    },
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "set_lives": {
+   "display_name": "Establecer vidas",
+   "description": "Establecer las vidas, o sumarles con «Relativo»",
+   "parameters": {
+    "value": {
+     "display_name": "Vidas"
+    },
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "set_health": {
+   "display_name": "Establecer salud",
+   "description": "Establecer la salud, o sumarle con «Relativo»",
+   "parameters": {
+    "value": {
+     "display_name": "Salud"
+    },
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "set_window_caption": {
+   "display_name": "Establecer título de ventana",
+   "description": "Configurar la visualización de puntuación/vidas/salud en el título de la ventana",
+   "parameters": {
+    "show_score": {
+     "display_name": "Mostrar puntuación"
+    },
+    "show_lives": {
+     "display_name": "Mostrar vidas"
+    },
+    "show_health": {
+     "display_name": "Mostrar salud"
+    },
+    "caption": {
+     "display_name": "Prefijo del título"
+    }
+   }
+  },
+  "destroy_instance": {
+   "display_name": "Destruir instancia",
+   "description": "Destruir una instancia"
+  },
+  "destroy_at_position": {
+   "display_name": "Destruir en posición",
+   "description": "Destruir instancias dentro de un radio de (x, y)",
+   "parameters": {
+    "object": {
+     "display_name": "Objeto",
+     "default_label": "todos",
+     "choice_labels": [
+      "todos",
+      "sólido",
+      "no sólido"
+     ]
+    },
+    "relative": {
+     "display_name": "Relativo"
+    },
+    "radius": {
+     "display_name": "Radio"
+    }
+   }
+  },
+  "create_instance": {
+   "display_name": "Crear instancia",
+   "description": "Crear una nueva instancia",
+   "parameters": {
+    "object": {
+     "display_name": "Objeto"
+    },
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "change_instance": {
+   "display_name": "Cambiar instancia",
+   "description": "Transformar en otro tipo de objeto",
+   "parameters": {
+    "object": {
+     "display_name": "Convertir en"
+    },
+    "perform_events": {
+     "display_name": "Ejecutar eventos"
+    }
+   }
+  },
+  "set_sprite": {
+   "display_name": "Establecer sprite",
+   "description": "Cambiar el sprite y/o el fotograma/velocidad de animación de una instancia",
+   "parameters": {
+    "subimage": {
+     "display_name": "Fotograma"
+    },
+    "speed": {
+     "display_name": "Velocidad"
+    }
+   }
+  },
+  "jump_to_position": {
+   "display_name": "Saltar a posición",
+   "description": "Mover instantáneamente a una posición",
+   "parameters": {
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "game_end": {
+   "display_name": "Finalizar juego",
+   "description": "Finalizar el juego"
+  },
+  "comment": {
+   "display_name": "Comentario",
+   "description": "Un comentario en la lista de acciones (sin efecto en ejecución)",
+   "parameters": {
+    "text": {
+     "display_name": "Comentario"
+    }
+   }
+  },
+  "goto_room": {
+   "display_name": "Ir a la sala",
+   "description": "Cambiar a una sala específica",
+   "parameters": {
+    "room": {
+     "display_name": "Sala"
+    },
+    "transition": {
+     "display_name": "Transición",
+     "default_label": "ninguno",
+     "choice_labels": [
+      "ninguno"
+     ]
+    }
+   }
+  },
+  "set_room_speed": {
+   "display_name": "Establecer velocidad de la sala",
+   "description": "Cambiar la velocidad de fotogramas del juego (fotogramas por segundo)",
+   "parameters": {
+    "speed": {
+     "display_name": "Velocidad (FPS)"
+    }
+   }
+  },
+  "set_room_persistent": {
+   "display_name": "Establecer persistencia de la sala",
+   "description": "Si la sala actual conserva su estado activo (posiciones de instancias, instancias destruidas, etc.) cuando el jugador la abandona y vuelve más tarde, en lugar de reconstruirla desde cero según su diseño original cada vez",
+   "parameters": {
+    "persistent": {
+     "display_name": "Persistente"
+    }
+   }
+  },
+  "set_background_color": {
+   "display_name": "Establecer color de fondo",
+   "description": "Cambiar el color de fondo de la sala actual",
+   "parameters": {
+    "show_color": {
+     "display_name": "Mostrar color"
+    }
+   }
+  },
+  "set_background": {
+   "display_name": "Establecer fondo",
+   "description": "Establecer la imagen de fondo de la sala actual, con opciones de mosaico y desplazamiento",
+   "parameters": {
+    "background": {
+     "display_name": "Fondo"
+    },
+    "foreground": {
+     "display_name": "Primer plano"
+    },
+    "tiled_h": {
+     "display_name": "Repetir en horizontal"
+    },
+    "tiled_v": {
+     "display_name": "Repetir en vertical"
+    },
+    "hspeed": {
+     "display_name": "Velocidad de desplazamiento horizontal"
+    },
+    "vspeed": {
+     "display_name": "Velocidad de desplazamiento vertical"
+    }
+   }
+  },
+  "create_random_instance": {
+   "display_name": "Crear instancia aleatoria",
+   "description": "Crear uno de varios tipos de objeto elegido al azar",
+   "parameters": {
+    "object1": {
+     "display_name": "Objeto 1"
+    },
+    "object2": {
+     "display_name": "Objeto 2"
+    },
+    "object3": {
+     "display_name": "Objeto 3"
+    },
+    "object4": {
+     "display_name": "Objeto 4"
+    }
+   }
+  },
+  "start_moving_direction": {
+   "display_name": "Empezar a moverse (dirección)",
+   "description": "Empezar a moverse en una dirección a una velocidad dada",
+   "parameters": {
+    "directions": {
+     "display_name": "Direcciones",
+     "choice_labels": [
+      "arriba-izquierda",
+      "arriba",
+      "arriba-derecha",
+      "izquierda",
+      "parar",
+      "derecha",
+      "abajo-izquierda",
+      "abajo",
+      "abajo-derecha"
+     ]
+    },
+    "direction_expr": {
+     "display_name": "Expresión de dirección"
+    },
+    "speed": {
+     "display_name": "Velocidad"
+    }
+   }
+  },
+  "execute_code": {
+   "display_name": "Ejecutar código",
+   "description": "Ejecutar un bloque de código Python integrado",
+   "parameters": {
+    "code": {
+     "display_name": "Código"
+    }
+   }
+  },
+  "execute_script": {
+   "display_name": "Ejecutar script",
+   "description": "Ejecutar uno de los scripts del proyecto",
+   "parameters": {
+    "arg0": {
+     "display_name": "Argumento 0"
+    },
+    "arg1": {
+     "display_name": "Argumento 1"
+    },
+    "arg2": {
+     "display_name": "Argumento 2"
+    },
+    "arg3": {
+     "display_name": "Argumento 3"
+    },
+    "arg4": {
+     "display_name": "Argumento 4"
+    }
+   }
+  },
+  "test_health": {
+   "display_name": "Comprobar salud",
+   "description": "Condición: comparar la salud actual con un valor",
+   "parameters": {
+    "operation": {
+     "display_name": "Operación",
+     "default_label": "igual",
+     "choice_labels": [
+      "igual",
+      "menor",
+      "mayor",
+      "menor o igual",
+      "mayor o igual",
+      "distinto"
+     ]
+    },
+    "value": {
+     "display_name": "Valor"
+    }
+   }
+  },
+  "show_highscore": {
+   "display_name": "Mostrar tabla de récords",
+   "description": "Mostrar el diálogo de la tabla de récords",
+   "parameters": {
+    "background": {
+     "display_name": "Color de fondo"
+    },
+    "new_color": {
+     "display_name": "Color de la nueva entrada"
+    },
+    "other_color": {
+     "display_name": "Color de las demás entradas"
+    },
+    "allow_new_entry": {
+     "display_name": "Permitir nueva entrada"
+    }
+   }
+  },
+  "if_object_exists": {
+   "display_name": "Si el objeto existe",
+   "description": "Condición: verdadero si existe al menos una instancia del objeto",
+   "parameters": {
+    "object": {
+     "display_name": "Objeto"
+    },
+    "not_flag": {
+     "display_name": "Negar"
+    }
+   }
+  },
+  "restart_game": {
+   "display_name": "Reiniciar juego",
+   "description": "Reiniciar el juego desde la sala inicial"
+  },
+  "jump_to_start": {
+   "display_name": "Saltar a la posición inicial",
+   "description": "Devolver la instancia a su posición de creación"
+  },
+  "if_collision": {
+   "display_name": "Si colisión",
+   "description": "Condición: verdadero si la instancia colisionaría en el desplazamiento (x, y)",
+   "parameters": {
+    "x": {
+     "display_name": "Desplazamiento X"
+    },
+    "y": {
+     "display_name": "Desplazamiento Y"
+    },
+    "object": {
+     "display_name": "Contra",
+     "default_label": "cualquiera",
+     "choice_labels": [
+      "cualquiera",
+      "sólido"
+     ]
+    },
+    "not_flag": {
+     "display_name": "Negar"
+    }
+   }
+  },
+  "set_direction_speed": {
+   "display_name": "Establecer dirección y velocidad",
+   "description": "Establecer la dirección (en grados) y la magnitud de velocidad de la instancia",
+   "parameters": {
+    "direction": {
+     "display_name": "Dirección"
+    },
+    "speed": {
+     "display_name": "Velocidad"
+    }
+   }
+  },
+  "create_moving_instance": {
+   "display_name": "Crear instancia en movimiento",
+   "description": "Crear una instancia e iniciarla en una dirección",
+   "parameters": {
+    "object": {
+     "display_name": "Objeto"
+    },
+    "speed": {
+     "display_name": "Velocidad"
+    },
+    "direction": {
+     "display_name": "Dirección"
+    }
+   }
+  },
+  "draw_score": {
+   "display_name": "Dibujar puntuación",
+   "description": "Dibujar la puntuación actual en la pantalla",
+   "parameters": {
+    "caption": {
+     "display_name": "Título"
+    },
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "draw_text": {
+   "display_name": "Dibujar texto",
+   "description": "Dibujar una cadena de texto en una posición",
+   "parameters": {
+    "text": {
+     "display_name": "Texto"
+    },
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "draw_lives": {
+   "display_name": "Dibujar vidas",
+   "description": "Dibujar el número de vidas actual como imágenes de sprite repetidas",
+   "parameters": {
+    "scale": {
+     "display_name": "Escala"
+    },
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "set_draw_font": {
+   "display_name": "Establecer fuente de dibujo",
+   "description": "Establecer la fuente y la alineación para el siguiente dibujo de texto",
+   "parameters": {
+    "font": {
+     "display_name": "Fuente"
+    },
+    "halign": {
+     "display_name": "Alineación horizontal",
+     "default_label": "izquierda",
+     "choice_labels": [
+      "izquierda",
+      "centro",
+      "derecha"
+     ]
+    },
+    "valign": {
+     "display_name": "Alineación vertical",
+     "default_label": "arriba",
+     "choice_labels": [
+      "arriba",
+      "medio",
+      "abajo"
+     ]
+    }
+   }
+  },
+  "test_alignment": {
+   "display_name": "Comprobar alineación a la cuadrícula",
+   "description": "Condición: verdadero si la instancia está alineada a una cuadrícula",
+   "parameters": {
+    "hsnap": {
+     "display_name": "Ajuste horizontal"
+    },
+    "vsnap": {
+     "display_name": "Ajuste vertical"
+    }
+   }
+  },
+  "set_draw_color": {
+   "display_name": "Establecer color de dibujo",
+   "description": "Establecer el color usado por las siguientes acciones draw_*"
+  },
+  "fill_color": {
+   "display_name": "Rellenar pantalla con color",
+   "description": "Rellenar toda el área de visualización con un color uniforme"
+  },
+  "jump_to_random": {
+   "display_name": "Saltar a posición aleatoria",
+   "description": "Teletransportar a una posición aleatoria (opcionalmente ajustada a la cuadrícula)",
+   "parameters": {
+    "snap_h": {
+     "display_name": "Ajuste horizontal"
+    },
+    "snap_v": {
+     "display_name": "Ajuste vertical"
+    }
+   }
+  },
+  "draw_scaled_text": {
+   "display_name": "Dibujar texto escalado",
+   "description": "Dibujar texto a una escala arbitraria",
+   "parameters": {
+    "text": {
+     "display_name": "Texto"
+    },
+    "xscale": {
+     "display_name": "Escala X"
+    },
+    "yscale": {
+     "display_name": "Escala Y"
+    }
+   }
+  },
+  "draw_rectangle": {
+   "display_name": "Dibujar rectángulo",
+   "description": "Dibujar un rectángulo relleno o solo contorno",
+   "parameters": {
+    "filled": {
+     "display_name": "Relleno"
+    }
+   }
+  },
+  "draw_circle": {
+   "display_name": "Dibujar círculo",
+   "description": "Dibujar un círculo relleno o solo contorno",
+   "parameters": {
+    "radius": {
+     "display_name": "Radio"
+    },
+    "filled": {
+     "display_name": "Relleno"
+    }
+   }
+  },
+  "draw_line": {
+   "display_name": "Dibujar línea",
+   "description": "Dibujar una línea entre dos puntos"
+  },
+  "draw_ellipse": {
+   "display_name": "Dibujar elipse",
+   "description": "Dibujar una elipse rellena o solo contorno dentro de un recuadro",
+   "parameters": {
+    "filled": {
+     "display_name": "Relleno"
+    }
+   }
+  },
+  "draw_arrow": {
+   "display_name": "Dibujar flecha",
+   "description": "Dibujar una flecha de un punto a otro",
+   "parameters": {
+    "tip_size": {
+     "display_name": "Tamaño de la punta"
+    }
+   }
+  },
+  "draw_sprite": {
+   "display_name": "Dibujar sprite",
+   "description": "Dibujar un fotograma de sprite en una posición",
+   "parameters": {
+    "subimage": {
+     "display_name": "Fotograma"
+    }
+   }
+  },
+  "draw_background": {
+   "display_name": "Dibujar fondo",
+   "description": "Dibujar una imagen de fondo, opcionalmente en mosaico por toda la pantalla",
+   "parameters": {
+    "background": {
+     "display_name": "Fondo"
+    },
+    "tiled": {
+     "display_name": "En mosaico"
+    }
+   }
+  },
+  "draw_variable": {
+   "display_name": "Dibujar variable",
+   "description": "Dibujar el valor de una variable en la pantalla"
+  },
+  "draw_health_bar": {
+   "display_name": "Dibujar barra de salud",
+   "description": "Dibujar la salud actual como una barra de dos colores",
+   "parameters": {
+    "back_color": {
+     "display_name": "Color de fondo de la barra"
+    },
+    "bar_color": {
+     "display_name": "Color de la barra"
+    }
+   }
+  },
+  "set_alpha": {
+   "display_name": "Establecer transparencia",
+   "description": "Establecer la transparencia de dibujo para los siguientes dibujos",
+   "parameters": {
+    "alpha": {
+     "display_name": "Alfa"
+    }
+   }
+  },
+  "set_color": {
+   "display_name": "Establecer color",
+   "description": "Establecer el color y la transparencia de dibujo para los siguientes dibujos",
+   "parameters": {
+    "alpha": {
+     "display_name": "Alfa"
+    }
+   }
+  },
+  "set_image_index": {
+   "display_name": "Establecer índice de imagen",
+   "description": "Establecer el fotograma de animación actual del sprite de la instancia",
+   "parameters": {
+    "frame": {
+     "display_name": "Fotograma"
+    }
+   }
+  },
+  "set_image_speed": {
+   "display_name": "Establecer velocidad de imagen",
+   "description": "Establecer la velocidad de reproducción de la animación del sprite de la instancia",
+   "parameters": {
+    "speed": {
+     "display_name": "Velocidad"
+    }
+   }
+  },
+  "start_animation": {
+   "display_name": "Iniciar animación",
+   "description": "Reanudar la animación del sprite de la instancia (image_speed = 1)"
+  },
+  "stop_animation": {
+   "display_name": "Detener animación",
+   "description": "Pausar la animación del sprite de la instancia (image_speed = 0)"
+  },
+  "test_score": {
+   "display_name": "Comprobar puntuación",
+   "description": "Condición: comparar la puntuación con un valor",
+   "parameters": {
+    "value": {
+     "display_name": "Valor"
+    },
+    "operation": {
+     "display_name": "Comparación",
+     "default_label": "igual",
+     "choice_labels": [
+      "igual",
+      "menor",
+      "mayor",
+      "menor o igual",
+      "mayor o igual",
+      "distinto"
+     ]
+    }
+   }
+  },
+  "test_lives": {
+   "display_name": "Comprobar vidas",
+   "description": "Condición: comparar el número de vidas con un valor",
+   "parameters": {
+    "value": {
+     "display_name": "Valor"
+    },
+    "operation": {
+     "display_name": "Comparación",
+     "default_label": "igual",
+     "choice_labels": [
+      "igual",
+      "menor",
+      "mayor",
+      "menor o igual",
+      "mayor o igual",
+      "distinto"
+     ]
+    }
+   }
+  },
+  "test_chance": {
+   "display_name": "Comprobar probabilidad",
+   "description": "Condición: verdadero con probabilidad 1 entre «sides»",
+   "parameters": {
+    "sides": {
+     "display_name": "Lados"
+    }
+   }
+  },
+  "test_question": {
+   "display_name": "Hacer una pregunta",
+   "description": "Condición: mostrar un diálogo sí/no; verdadero si el usuario responde sí",
+   "parameters": {
+    "question": {
+     "display_name": "Pregunta"
+    }
+   }
+  },
+  "test_instance_count": {
+   "display_name": "Comprobar número de instancias",
+   "description": "Condición: comparar el número de instancias de un objeto",
+   "parameters": {
+    "object": {
+     "display_name": "Objeto"
+    },
+    "number": {
+     "display_name": "Número"
+    },
+    "operation": {
+     "display_name": "Comparación",
+     "default_label": "igual",
+     "choice_labels": [
+      "igual",
+      "menor",
+      "mayor",
+      "menor o igual",
+      "mayor o igual",
+      "distinto"
+     ]
+    }
+   }
+  },
+  "check_sound": {
+   "display_name": "Comprobar reproducción de sonido",
+   "description": "Condición: verdadero si el sonido indicado se está reproduciendo actualmente",
+   "parameters": {
+    "sound": {
+     "display_name": "Sonido"
+    },
+    "not_flag": {
+     "display_name": "Negar"
+    }
+   }
+  },
+  "check_room": {
+   "display_name": "Comprobar sala",
+   "description": "Condición: verdadero si la sala actual coincide",
+   "parameters": {
+    "room": {
+     "display_name": "Sala"
+    },
+    "not_flag": {
+     "display_name": "Negar"
+    }
+   }
+  },
+  "stop_sound": {
+   "display_name": "Detener sonido",
+   "description": "Detener un sonido en reproducción",
+   "parameters": {
+    "sound": {
+     "display_name": "Sonido"
+    }
+   }
+  },
+  "move_towards_point": {
+   "display_name": "Mover hacia un punto",
+   "description": "Mover hacia un punto a una velocidad dada",
+   "parameters": {
+    "speed": {
+     "display_name": "Velocidad"
+    }
+   }
+  },
+  "open_webpage": {
+   "display_name": "Abrir página web",
+   "description": "Abrir una URL en el navegador predeterminado"
+  },
+  "show_video": {
+   "display_name": "Mostrar un vídeo",
+   "description": "Reproduce un archivo de vídeo en el reproductor predeterminado del sistema: se abre en una ventana aparte, no se dibuja dentro del propio juego",
+   "parameters": {
+    "filename": {
+     "display_name": "Archivo de vídeo"
+    },
+    "fullscreen": {
+     "display_name": "Pantalla completa"
+    }
+   }
+  },
+  "show_info": {
+   "display_name": "Mostrar información del juego",
+   "description": "Mostrar la pantalla de información del juego"
+  },
+  "splash_show_text": {
+   "display_name": "Pantalla: mostrar texto",
+   "description": "Muestra un mensaje y pausa el juego hasta que el jugador lo cierra",
+   "parameters": {
+    "text": {
+     "display_name": "Texto"
+    }
+   }
+  },
+  "splash_show_image": {
+   "display_name": "Pantalla: mostrar imagen",
+   "description": "Muestra un sprite a pantalla completa y pausa el juego hasta que el jugador lo cierra"
+  },
+  "save_game": {
+   "display_name": "Guardar la partida",
+   "description": "Guarda en un archivo la sala actual, la puntuación, las vidas, la salud, las variables globales y el estado de las instancias",
+   "parameters": {
+    "filename": {
+     "display_name": "Nombre de archivo"
+    }
+   }
+  },
+  "load_game": {
+   "display_name": "Cargar la partida",
+   "description": "Restaura la sala, la puntuación, las vidas, la salud, las variables globales y el estado de las instancias desde un archivo guardado",
+   "parameters": {
+    "filename": {
+     "display_name": "Nombre de archivo"
+    }
+   }
+  },
+  "set_room_caption": {
+   "display_name": "Establecer título de sala",
+   "description": "Establecer el título de la ventana del juego",
+   "parameters": {
+    "caption": {
+     "display_name": "Título"
+    }
+   }
+  },
+  "clear_highscore": {
+   "display_name": "Borrar tabla de récords",
+   "description": "Borrar todas las entradas de la tabla de récords"
+  },
+  "create_particle_system": {
+   "display_name": "Crear sistema de partículas",
+   "description": "Crea un sistema de partículas asociado a esta instancia (sustituye cualquier otro existente)",
+   "parameters": {
+    "depth": {
+     "display_name": "Profundidad"
+    }
+   }
+  },
+  "destroy_particle_system": {
+   "display_name": "Destruir sistema de partículas",
+   "description": "Elimina el sistema de partículas de esta instancia, borrando todas sus partículas y emisores"
+  },
+  "clear_particles": {
+   "display_name": "Borrar partículas",
+   "description": "Elimina todas las partículas activas, pero conserva los tipos de partícula y los emisores"
+  },
+  "create_particle_type": {
+   "display_name": "Crear tipo de partícula",
+   "description": "Define una nueva apariencia o comportamiento de partícula (el identificador de tipo devuelto se guarda para la siguiente acción que use un tipo de partícula)",
+   "parameters": {
+    "size_min": {
+     "display_name": "Tamaño mín."
+    },
+    "size_max": {
+     "display_name": "Tamaño máx."
+    },
+    "size_increase": {
+     "display_name": "Cambio de tamaño/paso"
+    },
+    "alpha": {
+     "display_name": "Alfa"
+    },
+    "speed_min": {
+     "display_name": "Velocidad mín."
+    },
+    "speed_max": {
+     "display_name": "Velocidad máx."
+    },
+    "direction_min": {
+     "display_name": "Dirección mín."
+    },
+    "direction_max": {
+     "display_name": "Dirección máx."
+    },
+    "life_min": {
+     "display_name": "Vida mín. (pasos)"
+    },
+    "life_max": {
+     "display_name": "Vida máx. (pasos)"
+    }
+   }
+  },
+  "create_emitter": {
+   "display_name": "Crear emisor",
+   "description": "Crea una zona emisora de partículas (el identificador devuelto se guarda para la siguiente acción que use un emisor)",
+   "parameters": {
+    "width": {
+     "display_name": "Ancho"
+    },
+    "height": {
+     "display_name": "Altura"
+    },
+    "shape": {
+     "display_name": "Forma",
+     "default_label": "rectángulo",
+     "choice_labels": [
+      "rectángulo",
+      "elipse",
+      "rombo",
+      "línea"
+     ]
+    }
+   }
+  },
+  "destroy_emitter": {
+   "display_name": "Destruir emisor",
+   "description": "Destruye el emisor creado más recientemente"
+  },
+  "burst_particles": {
+   "display_name": "Lanzar partículas",
+   "description": "Lanza una ráfaga única de partículas desde el emisor creado más recientemente",
+   "parameters": {
+    "particle_type": {
+     "display_name": "Tipo de partícula"
+    },
+    "number": {
+     "display_name": "Número"
+    }
+   }
+  },
+  "stream_particles": {
+   "display_name": "Emitir partículas en continuo",
+   "description": "Emite partículas de forma continua en cada paso desde el emisor creado más recientemente (0 para detenerlo)",
+   "parameters": {
+    "particle_type": {
+     "display_name": "Tipo de partícula"
+    },
+    "number": {
+     "display_name": "Cantidad/paso"
+    }
+   }
+  },
+  "set_timeline": {
+   "display_name": "Definir la línea de tiempo",
+   "description": "Define la etiqueta de la línea de tiempo de esta instancia y pone su posición a 0 (solo registro: consulta la nota de la categoría)",
+   "parameters": {
+    "timeline": {
+     "display_name": "Línea de tiempo"
+    }
+   }
+  },
+  "set_timeline_position": {
+   "display_name": "Definir la posición en la línea de tiempo",
+   "description": "Define (o desplaza) la posición de esta instancia en la línea de tiempo",
+   "parameters": {
+    "position": {
+     "display_name": "Posición"
+    },
+    "relative": {
+     "display_name": "Relativo"
+    }
+   }
+  },
+  "set_timeline_speed": {
+   "display_name": "Definir la velocidad de la línea de tiempo",
+   "description": "Define el multiplicador de velocidad de la línea de tiempo",
+   "parameters": {
+    "speed": {
+     "display_name": "Velocidad"
+    }
+   }
+  },
+  "start_timeline": {
+   "display_name": "Iniciar la línea de tiempo",
+   "description": "Inicia o reanuda la línea de tiempo desde la posición actual"
+  },
+  "pause_timeline": {
+   "display_name": "Pausar la línea de tiempo",
+   "description": "Pausa la reproducción de la línea de tiempo en la posición actual"
+  },
+  "stop_timeline": {
+   "display_name": "Detener la línea de tiempo",
+   "description": "Detiene la línea de tiempo y devuelve la posición a 0"
+  },
+  "play_sound": {
+   "display_name": "Reproducir sonido",
+   "description": "Reproducir un efecto de sonido una vez",
+   "parameters": {
+    "sound": {
+     "display_name": "Sonido"
+    },
+    "volume": {
+     "display_name": "Volumen"
+    }
+   }
+  },
+  "play_music": {
+   "display_name": "Reproducir música",
+   "description": "Reproducir música de fondo (en bucle)",
+   "parameters": {
+    "music": {
+     "display_name": "Música"
+    },
+    "loop": {
+     "display_name": "En bucle"
+    },
+    "volume": {
+     "display_name": "Volumen"
+    }
+   }
+  },
+  "stop_music": {
+   "display_name": "Detener música",
+   "description": "Detener la música de fondo"
+  },
+  "set_volume": {
+   "display_name": "Establecer volumen",
+   "description": "Establecer el volumen general de sonido/música",
+   "parameters": {
+    "volume": {
+     "display_name": "Volumen"
+    }
+   }
+  }
+ },
  "names": {
   "actions": {
    "move_grid": {

@@ -51,10 +51,13 @@ def test_lookup_functions_fall_back_to_english():
     assert get_translated_action_display_name("bounce", "en", "Bounce") == "Bounce"
     assert get_translated_action_description("bounce", "en", "Bounce off") == "Bounce off"
     assert get_translated_param_label("Speed", "en") == "Speed"
-    # A language whose Blockly workspace is not translated (Spanish: the hand-written blocks are
+    # A language whose Blockly workspace is not translated (Portuguese: the hand-written blocks are
     # English) keeps generated blocks English too, rather than mixing two languages.
-    assert get_translated_action_display_name("bounce", "es", "Bounce") == "Bounce"
-    assert get_translated_param_label("Speed", "es") == "Speed"
+    assert get_translated_action_display_name("bounce", "pt", "Bounce") == "Bounce"
+    assert get_translated_param_label("Speed", "pt") == "Speed"
+    # Spanish has a translated workspace since 2026-12-23: generated blocks take the panel's names.
+    assert get_translated_action_display_name("bounce", "es", "Bounce") == "Rebotar"
+    assert get_translated_param_label("Speed", "es") == "Velocidad"
     # An unknown label (typo, or a label this table never covered) is
     # returned unchanged rather than raising.
     assert get_translated_param_label("Something Unmapped", "fr") == "Something Unmapped"
@@ -147,7 +150,7 @@ def test_register_custom_blocks_keeps_english_when_english_is_active(_qapp):
 
 
 def test_register_custom_blocks_untranslated_language_falls_back_to_english(_qapp):
-    """A language whose Blockly workspace is not translated (Spanish) renders generated blocks in
+    """A language whose Blockly workspace is not translated (Portuguese) renders generated blocks in
     the same raw English as its hand-written ones -- never a KeyError, never a blank label."""
     from events.plugin_loader import load_all_plugins
     load_all_plugins()
@@ -160,7 +163,7 @@ def test_register_custom_blocks_untranslated_language_falls_back_to_english(_qap
 
     manager = get_language_manager()
     previous_language = manager.get_current_language()
-    manager.set_language("es")
+    manager.set_language("pt")
     ide = _IDE()
     widget = BlocklyWidget(ide)
     try:
