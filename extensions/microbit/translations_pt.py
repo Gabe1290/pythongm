@@ -120,3 +120,24 @@ EVENTS = {
     "microbit_radio_received": "Mensagem de rádio recebida",
     "microbit_sound_done": "Som concluído",
 }
+
+# The labels of its drop-down values (the block still stores the English value).
+CHOICES = {
+    "ab": "A+B",
+    "logo": "logotipo",
+    "shake": "sacudida",
+    "face up": "tela para cima",
+    "face down": "tela para baixo",
+    "freefall": "queda livre",
+    "accelerometer x": "acelerômetro x",
+    "accelerometer y": "acelerômetro y",
+    "accelerometer z": "acelerômetro z",
+    "acceleration strength": "intensidade da aceleração",
+    "compass heading": "rumo da bússola",
+    "light level": "nível de luz",
+    "temperature": "temperatura",
+    "sound level": "nível de som",
+    "pin 0 analog": "pino 0 analógico",
+    "pin 1 analog": "pino 1 analógico",
+    "pin 2 analog": "pino 2 analógico",
+}

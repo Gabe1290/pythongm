@@ -74,6 +74,13 @@ ALLOWED = {
         "Color:", "color:", "Control", "Script:", "Sensor:", "Sprite:", "Variable:", "Variables", "Visible:",
         "global", "horizontal", "vertical", "variable", "3 - Central",
     },
+    # Portuguese: "item" is Blockly's own Portuguese (its default variable name); "mouse", "Script",
+    # "Sensor" and "Sprite" the IDE's own Portuguese terms (config/ui_names/pt.py); "Volume",
+    # "horizontal", "vertical" Portuguese words too; "global" a keyword students type.
+    "pt": _EVERYWHERE | _ENGLISH_KEYCAPS | {
+        "Script:", "Sensor:", "Sprite:", "Volume:", "global", "horizontal", "item", "mouse",
+        "mouse x", "mouse y", "vertical", "3 - Central",
+    },
 }
 
 
