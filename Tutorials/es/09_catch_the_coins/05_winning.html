@@ -51,15 +51,15 @@
 
         <p style="margin-top: 8px;"><strong>Muestra el mensaje de victoria:</strong></p>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-draw block-indent">Draw text <span class="block-text">¡GANASTE!</span> at x:<span class="block-num">412</span> y:<span class="block-num">320</span></span><br>
-            <span class="block block-draw block-indent">Draw text <span class="block-text">Pulsa ESPACIO para jugar de nuevo</span> at x:<span class="block-num">340</span> y:<span class="block-num">400</span></span>
+            <span class="block block-event">Al dibujar</span><br>
+            <span class="block block-draw block-indent">Dibujar texto <span class="block-text">¡GANASTE!</span> en x:<span class="block-num">412</span> y:<span class="block-num">320</span></span><br>
+            <span class="block block-draw block-indent">Dibujar texto <span class="block-text">Pulsa ESPACIO para jugar de nuevo</span> en x:<span class="block-num">340</span> y:<span class="block-num">400</span></span>
         </div>
 
         <p style="margin-top: 8px;"><strong>Reinicia con espacio:</strong></p>
         <div class="blockly-group">
-            <span class="block block-event">Key press: space</span><br>
-            <span class="block block-game block-indent">Restart Game</span>
+            <span class="block block-event">Tecla pulsada: Espacio</span><br>
+            <span class="block block-game block-indent">Reiniciar juego</span>
         </div>
     </div>
 
@@ -81,21 +81,21 @@
         <ol>
             <li>Abre <code>obj_player</code></li>
             <li>Haz clic en la pestaña <strong>Blockly</strong></li>
-            <li>Añade este evento <strong>Every step</strong>:</li>
+            <li>Añade este evento <strong>En cada paso</strong>:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Every step</span><br>
-            <span class="block block-control block-indent">Test Instance Count Object: <span class="block-text">obj_coin</span> Number: <span class="block-num">0</span> Comparison: equal</span><br>
-            <span class="block block-control block-indent">Start Block</span><br>
-            <span class="block block-room block-indent">Go to room <span class="block-text">room_win</span></span><br>
-            <span class="block block-control block-indent">End Block</span>
+            <span class="block block-event">En cada paso</span><br>
+            <span class="block block-control block-indent">Comprobar número de instancias Objeto: <span class="block-text">obj_coin</span> Número: <span class="block-num">0</span> Comparación: igual</span><br>
+            <span class="block block-control block-indent">Inicio de bloque</span><br>
+            <span class="block block-room block-indent">Ir a la sala <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">Fin de bloque</span>
         </div>
 
         <div class="info" style="margin-top: 10px;">
-            <strong>Qué hace esto:</strong> El bloque <strong>Test Instance Count</strong> mira la sala
+            <strong>Qué hace esto:</strong> El bloque <strong>Comprobar número de instancias</strong> mira la sala
             y cuenta cuántas instancias de <code>obj_coin</code> siguen vivas. Cuando las has
             atrapado todas, el conteo es cero, la comparación <code>== 0</code> es verdadera, y la
-            acción <strong>Go to room</strong> se ejecuta.
+            acción <strong>Ir a la sala</strong> se ejecuta.
         </div>
     </div>
 
@@ -121,7 +121,7 @@
 
     <div class="highlight">
         <strong>Prueba esto a continuación:</strong> añade más monedas, coloca un segundo enemigo, o cambia
-        las velocidades de la moneda y el enemigo en sus eventos <strong>When created</strong>.
+        las velocidades de la moneda y el enemigo en sus eventos <strong>Al crearse</strong>.
         Cada cambio es solo un número que puedes editar y probar.
     </div>
 </body>

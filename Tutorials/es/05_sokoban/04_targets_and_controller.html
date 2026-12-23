@@ -70,20 +70,20 @@
         <ol>
             <li>Haz doble clic en <code>obj_crate</code> para abrir el editor de objetos</li>
             <li>Haz clic en la pestaña <strong>Blockly</strong></li>
-            <li>Añade un evento <strong>Every step</strong> con una comprobación si/si no:</li>
+            <li>Añade un evento <strong>En cada paso</strong> con una comprobación si/si no:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Every step</span><br>
-            <span class="block block-control block-indent">If Collision X Offset: 0 Y Offset: 0 Against: <span class="block-val">obj_target</span> Negate: &#9744;</span><br>
-            <span class="block block-instance block-indent2">Set sprite to <span class="block-val">spr_crate_ok</span></span><br>
-            <span class="block block-control block-indent">Else</span><br>
-            <span class="block block-instance block-indent2">Set sprite to <span class="block-val">spr_crate</span></span>
+            <span class="block block-event">En cada paso</span><br>
+            <span class="block block-control block-indent">Si colisión Desplazamiento X: 0 Desplazamiento Y: 0 Contra: <span class="block-val">obj_target</span> Negar: &#9744;</span><br>
+            <span class="block block-instance block-indent2">Fijar sprite en <span class="block-val">spr_crate_ok</span></span><br>
+            <span class="block block-control block-indent">Si no</span><br>
+            <span class="block block-instance block-indent2">Fijar sprite en <span class="block-val">spr_crate</span></span>
         </div>
-        <p>Busca <strong>Every step</strong> en la categoría <em>Events</em>.
-        Luego busca <strong>If Collision</strong> en la categoría <em>Control</em>, deja los desplazamientos X/Y en <code>0</code>,
-        pon <strong>Against</strong> en <code>obj_target</code> y deja <strong>Negate</strong> sin marcar.
-        Encaja dentro un bloque <strong>Set Sprite</strong> (de <em>Looks</em>) para el caso «then» con <code>spr_crate_ok</code>.
-        Añade un bloque <strong>Else</strong> (de <em>Control</em>) con otro bloque <strong>Set Sprite</strong> para <code>spr_crate</code>.</p>
+        <p>Busca <strong>En cada paso</strong> en la categoría <em>Eventos</em>.
+        Luego busca <strong>Si colisión</strong> en la categoría <em>Control</em>, deja los desplazamientos X/Y en <code>0</code>,
+        pon <strong>Contra</strong> en <code>obj_target</code> y deja <strong>Negar</strong> sin marcar.
+        Encaja dentro un bloque <strong>Fijar sprite en</strong> (de <em>Apariencia</em>) para el caso «then» con <code>spr_crate_ok</code>.
+        Añade un bloque <strong>Si no</strong> (de <em>Control</em>) con otro bloque <strong>Fijar sprite en</strong> para <code>spr_crate</code>.</p>
     </div>
 
     <div class="info">
@@ -105,30 +105,30 @@
         <ol>
             <li>Haz doble clic en <code>obj_controller</code> para abrir el editor de objetos</li>
             <li>Haz clic en la pestaña <strong>Blockly</strong></li>
-            <li>Añade un evento <strong>When drawing</strong> que muestre las instrucciones:</li>
+            <li>Añade un evento <strong>Al dibujar</strong> que muestre las instrucciones:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-draw block-indent">Draw Text <span class="block-val">"Push crates onto targets!"</span> at <span class="block-val">10</span>, <span class="block-val">10</span></span>
+            <span class="block block-event">Al dibujar</span><br>
+            <span class="block block-draw block-indent">Dibujar texto <span class="block-val">"Push crates onto targets!"</span> en x: <span class="block-val">10</span> y: <span class="block-val">10</span></span>
         </div>
-        <p>Busca <strong>When drawing</strong> en la categoría <em>Events</em>.
-        Luego busca <strong>Draw Text</strong> en la categoría <em>Looks</em>.
+        <p>Busca <strong>Al dibujar</strong> en la categoría <em>Eventos</em>.
+        Luego busca <strong>Dibujar texto</strong> en la categoría <em>Apariencia</em>.
         Escribe <code>Push crates onto targets!</code> como texto y pon X en <strong>10</strong> e Y en <strong>10</strong>.</p>
     </div>
 
     <h2>Programar el controlador: reiniciar el nivel</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Key press: R</span><br>
-            <span class="block block-game block-indent">Restart Room</span>
+            <span class="block block-event">Tecla pulsada: R</span><br>
+            <span class="block block-game block-indent">Reiniciar la sala</span>
         </div>
-        <p>Busca <strong>Key press</strong> en <em>Events</em> y elige <strong>R</strong>.
-        Luego busca <strong>Restart Room</strong> en la categoría <em>Control</em>.
+        <p>Busca <strong>Tecla pulsada</strong> en <em>Eventos</em> y elige <strong>R</strong>.
+        Luego busca <strong>Reiniciar la sala</strong> en la categoría <em>Control</em>.
         ¡Así el jugador puede reiniciar el rompecabezas si se queda atascado!</p>
     </div>
 
     <div class="step">
-        <p>Deberías tener <strong>2 bloques de evento</strong> (Draw + Key press R).</p>
+        <p>Deberías tener <strong>2 bloques de evento</strong> (Al dibujar + Tecla pulsada: R).</p>
     </div>
 
     <h2>Cambiar la sala</h2>
@@ -196,7 +196,7 @@ P = Player   C = Crate
         <ul>
             <li><strong>Niveles más difíciles:</strong> crea salas nuevas con más cajas y pasillos más estrechos</li>
             <li><strong>Contador de movimientos:</strong> añade una variable que cuente cuántos movimientos hace el jugador</li>
-            <li><strong>Varias salas:</strong> crea varias salas cada vez más difíciles y usa <code>Go to next room</code> cuando todas las cajas estén colocadas</li>
+            <li><strong>Varias salas:</strong> crea varias salas cada vez más difíciles y usa <code>Ir a la sala siguiente</code> cuando todas las cajas estén colocadas</li>
             <li><strong>Deshacer:</strong> guarda la posición anterior y deja que el jugador pulse U para deshacer el último movimiento</li>
         </ul>
     </div>

@@ -65,28 +65,28 @@
     <h2>Mover a la izquierda</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Left Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set horizontal speed to <span class="block-num">-8</span></span>
+            <span class="block block-event">Teclado: Flecha izquierda (mantenida)</span><br>
+            <span class="block block-move block-indent">fijar velocidad horizontal en <span class="block-num">-8</span></span>
         </div>
-        <p>Busca <strong>Keyboard (held)</strong> en <em>Events</em> y elige <strong>Left Arrow</strong>.
-        Luego encaja <strong>Set Horizontal Speed</strong> de <em>Motion</em> dentro.
+        <p>Busca <strong>Teclado (mantenida)</strong> en <em>Eventos</em> y elige <strong>Flecha izquierda</strong>.
+        Luego encaja <strong>fijar velocidad horizontal en</strong> de <em>Movimiento</em> dentro.
         Escribe <strong>-8</strong> (negativo = izquierda).</p>
     </div>
 
     <h2>Mover a la derecha</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Right Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set horizontal speed to <span class="block-num">8</span></span>
+            <span class="block block-event">Teclado: Flecha derecha (mantenida)</span><br>
+            <span class="block block-move block-indent">fijar velocidad horizontal en <span class="block-num">8</span></span>
         </div>
-        <p>Igual que arriba, pero elige <strong>Right Arrow</strong> y escribe <strong>8</strong> (positivo = derecha).</p>
+        <p>Igual que arriba, pero elige <strong>Flecha derecha</strong> y escribe <strong>8</strong> (positivo = derecha).</p>
     </div>
 
     <h2>Detenerse cuando no se pulsa ninguna tecla</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: No key</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">Teclado: ninguna tecla</span><br>
+            <span class="block block-move block-indent">detener el movimiento</span>
         </div>
         <p>Así la pala no sigue deslizándose sin fin cuando sueltas la tecla.</p>
     </div>
@@ -94,8 +94,8 @@
     <h2>Detenerse en las paredes laterales</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall_side</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">Al chocar con obj_wall_side</span><br>
+            <span class="block block-move block-indent">detener el movimiento</span>
         </div>
         <p>Así la pala se queda dentro de la zona de juego.</p>
     </div>
@@ -116,11 +116,11 @@
     <h2>Poner la pelota en movimiento</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-move block-indent">Set horizontal speed to <span class="block-num">3</span></span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">-3</span></span>
+            <span class="block block-event">Al crearse</span><br>
+            <span class="block block-move block-indent">fijar velocidad horizontal en <span class="block-num">3</span></span><br>
+            <span class="block block-move block-indent">fijar velocidad vertical en <span class="block-num">-3</span></span>
         </div>
-        <p>El evento <strong>When created</strong> se ejecuta una vez cuando empieza el juego.
+        <p>El evento <strong>Al crearse</strong> se ejecuta una vez cuando empieza el juego.
         Con las dos velocidades, la pelota sube en diagonal.</p>
     </div>
 
@@ -132,8 +132,8 @@
     <h2>Rebotar en las paredes laterales</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall_side</span><br>
-            <span class="block block-move block-indent">Reverse horizontal movement</span>
+            <span class="block block-event">Al chocar con obj_wall_side</span><br>
+            <span class="block block-move block-indent">Invertir movimiento horizontal</span>
         </div>
         <p>La pelota invierte su dirección izquierda/derecha al chocar con una pared lateral.</p>
     </div>
@@ -141,8 +141,8 @@
     <h2>Rebotar en la pared de arriba</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall_top</span><br>
-            <span class="block block-move block-indent">Reverse vertical movement</span>
+            <span class="block block-event">Al chocar con obj_wall_top</span><br>
+            <span class="block block-move block-indent">Invertir movimiento vertical</span>
         </div>
         <p>La pelota rebota hacia abajo al chocar con la pared de arriba.</p>
     </div>
@@ -150,8 +150,8 @@
     <h2>Rebotar en la pala</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_paddle</span><br>
-            <span class="block block-move block-indent">Reverse vertical movement</span>
+            <span class="block block-event">Al chocar con obj_paddle</span><br>
+            <span class="block block-move block-indent">Invertir movimiento vertical</span>
         </div>
         <p>Igual que con la pared de arriba &mdash; la pelota rebota hacia arriba.</p>
     </div>
@@ -159,8 +159,8 @@
     <h2>La pelota cae fuera de la pantalla</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_death_zone</span><br>
-            <span class="block block-move block-indent">Jump to x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+            <span class="block block-event">Al chocar con obj_death_zone</span><br>
+            <span class="block block-move block-indent">Saltar a x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
         </div>
         <p>Cuando la pelota toca la zona mortal de abajo, reaparece encima de la pala.
         Las vidas las añadiremos más adelante &mdash; ¡de momento la pelota simplemente vuelve!</p>

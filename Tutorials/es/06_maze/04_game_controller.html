@@ -65,35 +65,35 @@
     <h2>Poner la puntuación a cero al empezar</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">Al crearse</span><br>
+            <span class="block block-score block-indent">Fijar puntuación en <span class="block-num">0</span></span>
         </div>
-        <p>Desde <em>Events</em>, arrastra un bloque <strong>When created</strong>.
-        Desde <em>Variables</em>, encaja dentro <strong>Set Score to</strong> y escribe <strong>0</strong>.</p>
+        <p>Desde <em>Eventos</em>, arrastra un bloque <strong>Al crearse</strong>.
+        Desde <em>Variables</em>, encaja dentro <strong>Fijar puntuación en</strong> y escribe <strong>0</strong>.</p>
         <p>Así la puntuación empieza en cero cada vez que se carga la sala.</p>
     </div>
 
     <h2>Mostrar la puntuación en pantalla</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Draw score at x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+            <span class="block block-event">Al dibujar</span><br>
+            <span class="block block-score block-indent">Mostrar puntuación en x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
         </div>
-        <p>Desde <em>Events</em>, arrastra un bloque <strong>When drawing</strong>.
-        Desde <em>Variables</em>, encaja dentro <strong>Draw Score</strong>.
+        <p>Desde <em>Eventos</em>, arrastra un bloque <strong>Al dibujar</strong>.
+        Desde <em>Variables</em>, encaja dentro <strong>Mostrar puntuación</strong>.
         Pon x en <strong>10</strong> e y en <strong>10</strong> (esquina superior izquierda).</p>
     </div>
 
     <h2>Aplicar tus bloques</h2>
     <div class="step">
         <ol>
-            <li>Deberías tener <strong>2 bloques de evento</strong> en el área de trabajo (Create y Draw)</li>
+            <li>Deberías tener <strong>2 bloques de evento</strong> en el área de trabajo (Al crearse y Al dibujar)</li>
         </ol>
     </div>
 
     <div class="highlight">
-        <strong>Cómo funciona:</strong> el evento <strong>When created</strong> se ejecuta una vez cuando el objeto aparece en la sala
-        y pone la puntuación a 0. El evento <strong>When drawing</strong> se ejecuta en cada fotograma y muestra
+        <strong>Cómo funciona:</strong> el evento <strong>Al crearse</strong> se ejecuta una vez cuando el objeto aparece en la sala
+        y pone la puntuación a 0. El evento <strong>Al dibujar</strong> se ejecuta en cada fotograma y muestra
         «Score: X» en la esquina superior izquierda. ¡A medida que el jugador recoge monedas,
         la puntuación se actualiza sola!
     </div>
@@ -139,7 +139,7 @@
         <p>¿Quieres mejorar todavía más tu juego de laberinto? Prueba estos retos:</p>
         <ul>
             <li><strong>Varios niveles:</strong> crea más salas (<code>room_maze2</code>, <code>room_maze3</code>)
-            con laberintos más difíciles. Cambia el bloque <strong>Restart room</strong> de la salida por <strong>Go to next room</strong>.</li>
+            con laberintos más difíciles. Cambia el bloque <strong>Reiniciar la sala</strong> de la salida por <strong>Ir a la sala siguiente</strong>.</li>
             <li><strong>Temporizador:</strong> añade una cuenta atrás con una variable. ¡Si se acaba el tiempo, la sala vuelve a empezar!</li>
             <li><strong>Enemigos:</strong> crea un enemigo que patrulle de un lado a otro.
             Si el jugador choca con él, la sala vuelve a empezar.</li>

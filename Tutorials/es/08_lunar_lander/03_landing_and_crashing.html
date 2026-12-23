@@ -59,15 +59,15 @@
     <h2>1. Aterrizar en la plataforma (¡éxito!)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_pad</span><br>
-            <span class="block block-move block-indent">Stop movement</span><br>
-            <span class="block block-move block-indent">Set Gravity: direction 270, strength <span class="block-val">0</span></span><br>
-            <span class="block block-game block-indent">Show Message <span class="block-val">"Landing successful!"</span></span>
+            <span class="block block-event">Al chocar con obj_pad</span><br>
+            <span class="block block-move block-indent">detener el movimiento</span><br>
+            <span class="block block-move block-indent">Fijar dirección de la gravedad: 270 fuerza: <span class="block-val">0</span></span><br>
+            <span class="block block-game block-indent">Mostrar mensaje <span class="block-val">"Landing successful!"</span></span>
         </div>
-        <p>Busca <strong>Collision</strong> en <em>Events</em> y escribe <code>obj_pad</code>.
-        Añade <strong>Stop Movement</strong> (de <em>Motion</em>) para parar el módulo.
-        Añade <strong>Set Gravity</strong> (de <em>Motion</em>) con la dirección <strong>270</strong> y la fuerza <strong>0</strong>,
-        y luego <strong>Show Message</strong> (de <em>Looks</em>) con tu texto de victoria.</p>
+        <p>Busca <strong>Al chocar con</strong> en <em>Eventos</em> y escribe <code>obj_pad</code>.
+        Añade <strong>detener el movimiento</strong> (de <em>Movimiento</em>) para parar el módulo.
+        Añade <strong>Fijar dirección de la gravedad</strong> (de <em>Movimiento</em>) con la dirección <strong>270</strong> y la fuerza <strong>0</strong>,
+        y luego <strong>Mostrar mensaje</strong> (de <em>Apariencia</em>) con tu texto de victoria.</p>
         <div class="highlight"><strong>¿Por qué apagar la gravedad?</strong> La gravedad sigue empujando el módulo posado contra la plataforma en cada fotograma,
         y cada empujón vuelve a activar la colisión &mdash; así que el mensaje aparecería una y otra vez. Si apagas la gravedad después de aterrizar,
         aparece una sola vez.</div>
@@ -76,20 +76,20 @@
     <h2>2. Estrellarse contra el suelo (¡fracaso!)</h2>
     <div class="danger">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_ground</span><br>
-            <span class="block block-game block-indent">Show Message <span class="block-val">"Crashed!"</span></span><br>
-            <span class="block block-game block-indent">Restart Room</span>
+            <span class="block block-event">Al chocar con obj_ground</span><br>
+            <span class="block block-game block-indent">Mostrar mensaje <span class="block-val">"Crashed!"</span></span><br>
+            <span class="block block-game block-indent">Reiniciar la sala</span>
         </div>
-        <p>Busca <strong>Collision</strong> en <em>Events</em> y escribe <code>obj_ground</code>.
-        Añade <strong>Show Message</strong> (de <em>Looks</em>) con un texto de choque,
-        y luego <strong>Restart Room</strong> (de <em>Control</em>).
+        <p>Busca <strong>Al chocar con</strong> en <em>Eventos</em> y escribe <code>obj_ground</code>.
+        Añade <strong>Mostrar mensaje</strong> (de <em>Apariencia</em>) con un texto de choque,
+        y luego <strong>Reiniciar la sala</strong> (de <em>Control</em>).
         ¡Chocar con el suelo rocoso reinicia el nivel!</p>
     </div>
 
     <h2>Aplicar tus bloques</h2>
     <div class="step">
         <ol>
-            <li>Ahora deberías tener <strong>7 bloques de evento</strong> en total (Create + 3 de teclado + No key + 2 colisiones)</li>
+            <li>Ahora deberías tener <strong>7 bloques de evento</strong> en total (Al crearse + 3 de teclado + Teclado: ninguna tecla + 2 colisiones)</li>
         </ol>
     </div>
 

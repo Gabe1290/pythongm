@@ -47,29 +47,29 @@
     <div class="step">
         <p>Añade este evento para que la puntuación empiece en cero cada vez:</p>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">Al crearse</span><br>
+            <span class="block block-score block-indent">Fijar puntuación en <span class="block-num">0</span></span>
         </div>
     </div>
 
     <h2>Atrapa una moneda (suma puntos y destrúyela)</h2>
     <div class="step">
-        <p>Añade un evento <strong>Collision</strong> con <code>obj_coin</code>:</p>
+        <p>Añade un evento <strong>Al chocar con</strong> <code>obj_coin</code>:</p>
         <div class="blockly-group">
-            <span class="block block-event">Collision with obj_coin</span><br>
-            <span class="block block-score block-indent">Add to score <span class="block-num">1</span></span><br>
-            <span class="block block-instance block-indent">Destroy other instance</span>
+            <span class="block block-event">Al chocar con obj_coin</span><br>
+            <span class="block block-score block-indent">Sumar a la puntuación <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Destruir la otra instancia</span>
         </div>
-        <p style="margin-top: 8px;"><strong>Destroy other instance</strong> significa "destruye la moneda que acabamos de tocar" &mdash;
+        <p style="margin-top: 8px;"><strong>Destruir la otra instancia</strong> significa "destruye la moneda que acabamos de tocar" &mdash;
         no al jugador.</p>
     </div>
 
     <h2>Choca con el enemigo (fin del juego)</h2>
     <div class="step">
-        <p>Añade otro evento <strong>Collision</strong>, esta vez con <code>obj_enemy</code>:</p>
+        <p>Añade otro evento <strong>Al chocar con</strong>, esta vez con <code>obj_enemy</code>:</p>
         <div class="blockly-group">
-            <span class="block block-event">Collision with obj_enemy</span><br>
-            <span class="block block-room block-indent">Go to room <span class="block-text">room_gameover</span></span>
+            <span class="block block-event">Al chocar con obj_enemy</span><br>
+            <span class="block block-room block-indent">Ir a la sala <span class="block-text">room_gameover</span></span>
         </div>
         <p style="margin-top: 8px;">La sala <code>room_gameover</code> viene de la
         plantilla <strong>"Con pantalla de fin de juego"</strong> &mdash; ya muestra
@@ -78,16 +78,16 @@
 
     <h2>Muestra la puntuación en pantalla</h2>
     <div class="step">
-        <p>Añade un evento <strong>When drawing</strong> para que la puntuación sea visible mientras juegas:</p>
+        <p>Añade un evento <strong>Al dibujar</strong> para que la puntuación sea visible mientras juegas:</p>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Draw Score at x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+            <span class="block block-event">Al dibujar</span><br>
+            <span class="block block-score block-indent">Mostrar puntuación en x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
         </div>
     </div>
 
     <div class="step">
         <p>Tu <code>obj_player</code> ahora tiene:
-        <strong>When created</strong>, <strong>When drawing</strong>, <strong>dos colisiones</strong>,
+        <strong>Al crearse</strong>, <strong>Al dibujar</strong>, <strong>dos colisiones</strong>,
         y los <strong>tres eventos de teclado</strong> de la Fase 1 &mdash; <strong>siete bloques de eventos en total</strong>.</p>
     </div>
 

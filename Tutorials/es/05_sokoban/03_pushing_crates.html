@@ -61,14 +61,14 @@
             <li>Añade un nuevo evento de colisión con <code>obj_crate</code>:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_crate</span><br>
-            <span class="block block-control block-indent">If Can Push <span class="block-val">box</span> in direction <span class="block-val">facing</span> then <span class="block-val">push and move</span> else <span class="block-val">stop movement</span></span>
+            <span class="block block-event">Al chocar con obj_crate</span><br>
+            <span class="block block-control block-indent">Si se puede empujar <span class="block-val">box</span> en dirección <span class="block-val">hacia delante</span> entonces <span class="block-val">empujar y avanzar</span> si no <span class="block-val">detener el movimiento</span></span>
         </div>
-        <p>Busca <strong>When colliding with</strong> en <em>Events</em> y elige <code>obj_crate</code> en su menú desplegable.
-        Luego busca <strong>If Can Push</strong> en <em>Sensing</em> &mdash; es un solo bloque que comprueba
+        <p>Busca <strong>Al chocar con</strong> en <em>Eventos</em> y elige <code>obj_crate</code> en su menú desplegable.
+        Luego busca <strong>Si se puede empujar</strong> en <em>Sensores</em> &mdash; es un solo bloque que comprueba
         si la caja se puede empujar en la dirección en que se mueve el jugador, y hace el empujón él mismo:
         elige <code>obj_crate</code> en su menú de objeto y deja la dirección en <code>facing</code>.
-        El bloque ya dice lo que ocurre: <em>then push and move, else stop movement</em> &mdash;
+        El bloque ya dice lo que ocurre: <em>entonces empujar y avanzar, si no detener el movimiento</em> &mdash;
         no hay nada más que rellenar.</p>
     </div>
 
@@ -87,8 +87,8 @@
             <li>Añade un evento de colisión con <code>obj_wall</code>:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">Al chocar con obj_wall</span><br>
+            <span class="block block-move block-indent">detener el movimiento</span>
         </div>
         <p>Así las cajas se detienen al chocar con una pared.</p>
     </div>

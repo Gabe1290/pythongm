@@ -44,18 +44,18 @@
     <h2>Activar la vista 2.5D</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-view block-indent">Enable Raycast View &mdash; Field of View <span class="block-num">66</span> Cell Size <span class="block-num">32</span> Render Distance <span class="block-num">20</span></span>
+            <span class="block block-event">Al crearse</span><br>
+            <span class="block block-view block-indent">Habilitar vista Raycast &mdash; Campo de visión <span class="block-num">66</span> Tamaño de casilla <span class="block-num">32</span> Distancia de dibujo <span class="block-num">20</span></span>
         </div>
         <ol>
             <li>Haz doble clic en <code>obj_player</code> para abrir el editor de objetos y haz clic en la pestaña <strong>Blockly</strong></li>
-            <li>Añade un nuevo evento <strong>When created</strong> (de <em>Events</em>)</li>
-            <li>Busca <strong>Enable Raycast View</strong> en la categoría <em>3D View</em> y encájalo dentro</li>
-            <li>Pon <strong>Cell Size</strong> en <code>32</code> &mdash; tiene que coincidir con la cuadrícula de tu laberinto</li>
-            <li>Deja <strong>Camera Object</strong> vacío &mdash; eso significa «quien ejecute esta acción», es decir, el jugador</li>
+            <li>Añade un nuevo evento <strong>Al crearse</strong> (de <em>Eventos</em>)</li>
+            <li>Busca <strong>Habilitar vista Raycast</strong> en la categoría <em>Vista 3D</em> y encájalo dentro</li>
+            <li>Pon <strong>Tamaño de casilla</strong> en <code>32</code> &mdash; tiene que coincidir con la cuadrícula de tu laberinto</li>
+            <li>Deja <strong>Objeto cámara</strong> vacío &mdash; eso significa «quien ejecute esta acción», es decir, el jugador</li>
         </ol>
         <div class="info">
-            ¿No ves <em>3D View</em> en la caja de herramientas? Abre <strong>Archivo &rarr;
+            ¿No ves <em>Vista 3D</em> en la caja de herramientas? Abre <strong>Archivo &rarr;
             Configuración del proyecto... &rarr; Extensiones</strong> y marca <strong>2.5D
             Raycast View</strong>.
         </div>
@@ -64,33 +64,33 @@
     <h2>Hacer que la cámara mire hacia donde mira tu sprite</h2>
     <div class="step">
         <p>Vuelve a los mismos 4 eventos de las flechas de la Fase 1 y añade <strong>un
-        bloque más</strong> a cada uno &mdash; <strong>Set Facing Angle</strong>
-        (de <em>3D View</em>), con los ángulos de una brújula: 0 =
+        bloque más</strong> a cada uno &mdash; <strong>Establecer ángulo de mirada</strong>
+        (de <em>Vista 3D</em>), con los ángulos de una brújula: 0 =
         derecha, 90 = arriba, 180 = izquierda, 270 = abajo.</p>
 
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Right Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set horizontal speed to <span class="block-num">4</span></span><br>
-            <span class="block block-instance block-indent">Set sprite to <span class="block-str">spr_player_right</span></span><br>
-            <span class="block block-view block-indent">Set Facing Angle <span class="block-num">0</span></span>
+            <span class="block block-event">Teclado: Flecha derecha (mantenida)</span><br>
+            <span class="block block-move block-indent">fijar velocidad horizontal en <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Fijar sprite en <span class="block-str">spr_player_right</span></span><br>
+            <span class="block block-view block-indent">Establecer ángulo de mirada <span class="block-num">0</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Left Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set horizontal speed to <span class="block-num">-4</span></span><br>
-            <span class="block block-instance block-indent">Set sprite to <span class="block-str">spr_player_left</span></span><br>
-            <span class="block block-view block-indent">Set Facing Angle <span class="block-num">180</span></span>
+            <span class="block block-event">Teclado: Flecha izquierda (mantenida)</span><br>
+            <span class="block block-move block-indent">fijar velocidad horizontal en <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Fijar sprite en <span class="block-str">spr_player_left</span></span><br>
+            <span class="block block-view block-indent">Establecer ángulo de mirada <span class="block-num">180</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Up Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">-4</span></span><br>
-            <span class="block block-instance block-indent">Set sprite to <span class="block-str">spr_player_up</span></span><br>
-            <span class="block block-view block-indent">Set Facing Angle <span class="block-num">90</span></span>
+            <span class="block block-event">Teclado: Flecha arriba (mantenida)</span><br>
+            <span class="block block-move block-indent">fijar velocidad vertical en <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Fijar sprite en <span class="block-str">spr_player_up</span></span><br>
+            <span class="block block-view block-indent">Establecer ángulo de mirada <span class="block-num">90</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Down Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">4</span></span><br>
-            <span class="block block-instance block-indent">Set sprite to <span class="block-str">spr_player_down</span></span><br>
-            <span class="block block-view block-indent">Set Facing Angle <span class="block-num">270</span></span>
+            <span class="block block-event">Teclado: Flecha abajo (mantenida)</span><br>
+            <span class="block block-move block-indent">fijar velocidad vertical en <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Fijar sprite en <span class="block-str">spr_player_down</span></span><br>
+            <span class="block block-view block-indent">Establecer ángulo de mirada <span class="block-num">270</span></span>
         </div>
 
         <div class="highlight">
@@ -104,8 +104,7 @@
 
     <h2>Las paredes ya bloquean al jugador</h2>
     <div class="info">
-        ¡Aquí no hay nada que añadir! Tu evento <strong>When colliding with obj_wall &rarr; Stop
-        movement</strong> de la Fase 1 ya hace que las paredes detengan al jugador
+        ¡Aquí no hay nada que añadir! Tu evento <strong>Al chocar con obj_wall &rarr; detener el movimiento</strong> de la Fase 1 ya hace que las paredes detengan al jugador
         &mdash; funciona exactamente igual tanto si la sala se dibuja desde arriba como
         en primera persona.
     </div>
@@ -124,20 +123,20 @@
 
     <h2>Si algo se ve mal</h2>
     <table class="t"><tr><th>Lo que ves</th><th>Causa probable</th></tr>
-    <tr><td>La sala normal vista desde arriba, sin cambios</td><td>Falta el evento <strong>When created</strong> con <strong>Enable Raycast View</strong>, o <em>2.5D Raycast View</em> no está marcado en Archivo &rarr; Configuración del proyecto... &rarr; Extensiones</td></tr>
-    <tr><td>Atraviesas las paredes</td><td><code>obj_wall</code> no es <strong>Sólido</strong>, o se borró el evento <strong>When colliding with obj_wall</strong> de la Fase 1</td></tr>
-    <tr><td>Las paredes se ven mal o hay huecos</td><td>Un bloque de pared no está en la cuadrícula de 32 píxeles, o <strong>Cell Size</strong> no es <code>32</code></td></tr>
-    <tr><td>La cámara no gira cuando te mueves</td><td>Falta un bloque <strong>Set Facing Angle</strong> en uno de los 4 eventos de las flechas, o tiene el número equivocado</td></tr>
-    <tr><td>El giro parece al revés (a la izquierda ves lo que debería estar a la derecha)</td><td>Se han intercambiado dos valores de <strong>Set Facing Angle</strong> &mdash; compara 0/90/180/270 con la lista de arriba</td></tr>
+    <tr><td>La sala normal vista desde arriba, sin cambios</td><td>Falta el evento <strong>Al crearse</strong> con <strong>Habilitar vista Raycast</strong>, o <em>2.5D Raycast View</em> no está marcado en Archivo &rarr; Configuración del proyecto... &rarr; Extensiones</td></tr>
+    <tr><td>Atraviesas las paredes</td><td><code>obj_wall</code> no es <strong>Sólido</strong>, o se borró el evento <strong>Al chocar con obj_wall</strong> de la Fase 1</td></tr>
+    <tr><td>Las paredes se ven mal o hay huecos</td><td>Un bloque de pared no está en la cuadrícula de 32 píxeles, o <strong>Tamaño de casilla</strong> no es <code>32</code></td></tr>
+    <tr><td>La cámara no gira cuando te mueves</td><td>Falta un bloque <strong>Establecer ángulo de mirada</strong> en uno de los 4 eventos de las flechas, o tiene el número equivocado</td></tr>
+    <tr><td>El giro parece al revés (a la izquierda ves lo que debería estar a la derecha)</td><td>Se han intercambiado dos valores de <strong>Establecer ángulo de mirada</strong> &mdash; compara 0/90/180/270 con la lista de arriba</td></tr>
     </table>
 
     <h2>¿Quieres más?</h2>
     <div class="highlight">
         Hay dos acciones más de 3D View si quieres seguir explorando por tu cuenta:
-        <strong>Draw Minimap</strong> (un pequeño mapa visto desde arriba en una esquina de la
-        pantalla) y <strong>Draw DOOM HUD</strong> (una barra de estado clásica con
+        <strong>Dibujar minimapa</strong> (un pequeño mapa visto desde arriba en una esquina de la
+        pantalla) y <strong>Dibujar HUD DOOM</strong> (una barra de estado clásica con
         salud y puntuación). Ninguna se explica aquí &mdash; ¡prueba a encajar una en el
-        evento When drawing de tu <code>obj_game_controller</code> y mira qué pasa!
+        evento Al dibujar de tu <code>obj_game_controller</code> y mira qué pasa!
     </div>
 
     <div class="info">

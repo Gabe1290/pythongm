@@ -45,35 +45,35 @@
     <h2>Programar el controlador (Blockly)</h2>
     <p>Haz doble clic en <code>obj_game_controller</code> y abre la pestaña <strong>Blockly</strong>.</p>
 
-    <h2>1. Inicializar la puntuación (When created)</h2>
+    <h2>1. Inicializar la puntuación (Al crearse)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set Score to <span class="block-val">0</span></span>
+            <span class="block block-event">Al crearse</span><br>
+            <span class="block block-score block-indent">Fijar puntuación en <span class="block-val">0</span></span>
         </div>
-        <p>Busca <strong>When created</strong> en <em>Events</em>.
-        Añade <strong>Set Score to</strong> (de <em>Variables</em>) con el valor <strong>0</strong>.
+        <p>Busca <strong>Al crearse</strong> en <em>Eventos</em>.
+        Añade <strong>Fijar puntuación en</strong> (de <em>Variables</em>) con el valor <strong>0</strong>.
         Así la puntuación vuelve a cero cada vez que empieza la sala.</p>
     </div>
 
-    <h2>2. Dibujar el texto del marcador (When drawing)</h2>
+    <h2>2. Dibujar el texto del marcador (Al dibujar)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-draw block-indent">Set Draw Color Color: <span class="block-val">#ffffff</span></span><br>
-            <span class="block block-draw block-indent">Draw Text <span class="block-val">"Lunar Lander"</span> at <span class="block-val">10</span>, <span class="block-val">10</span></span><br>
-            <span class="block block-draw block-indent">Draw Text <span class="block-val">"Land on the green pad!"</span> at <span class="block-val">10</span>, <span class="block-val">30</span></span>
+            <span class="block block-event">Al dibujar</span><br>
+            <span class="block block-draw block-indent">Establecer color de dibujo Color: <span class="block-val">#ffffff</span></span><br>
+            <span class="block block-draw block-indent">Dibujar texto <span class="block-val">"Lunar Lander"</span> en x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">Dibujar texto <span class="block-val">"Land on the green pad!"</span> en x: <span class="block-val">10</span> y: <span class="block-val">30</span></span>
         </div>
-        <p>Busca <strong>When drawing</strong> en <em>Events</em>.
-        Primero añade <strong>Set Draw Color</strong> (blanco) &mdash; el texto se dibuja en negro por defecto, y en una sala negra es invisible.
-        Luego añade dos bloques <strong>Draw Text</strong> (de <em>Looks</em>) &mdash;
+        <p>Busca <strong>Al dibujar</strong> en <em>Eventos</em>.
+        Primero añade <strong>Establecer color de dibujo</strong> (blanco) &mdash; el texto se dibuja en negro por defecto, y en una sala negra es invisible.
+        Luego añade dos bloques <strong>Dibujar texto</strong> (de <em>Apariencia</em>) &mdash;
         uno para el título del juego en la posición (10, 10) y otro para las instrucciones en la posición (10, 30).</p>
     </div>
 
     <h2>Aplicar tus bloques</h2>
     <div class="step">
         <ol>
-            <li>Deberías tener <strong>2 bloques de evento</strong> (Create + Draw)</li>
+            <li>Deberías tener <strong>2 bloques de evento</strong> (Al crearse + Al dibujar)</li>
         </ol>
     </div>
 

@@ -68,35 +68,35 @@
     <h2>Recoger monedas</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_coin</span><br>
-            <span class="block block-score block-indent">Add to score <span class="block-val">10</span></span><br>
-            <span class="block block-instance block-indent">Destroy other instance</span>
+            <span class="block block-event">Al chocar con obj_coin</span><br>
+            <span class="block block-score block-indent">Sumar a la puntuación <span class="block-val">10</span></span><br>
+            <span class="block block-instance block-indent">Destruir la otra instancia</span>
         </div>
-        <p>Busca <strong>Collision</strong> en <em>Events</em> y escribe <code>obj_coin</code>.
-        Encaja <strong>Add to Score</strong> (de <em>Variables</em>) con el valor <strong>10</strong>.
-        Luego encaja <strong>Destroy Instance</strong> (de <em>Sensing</em>) en <strong>Other</strong>,
+        <p>Busca <strong>Al chocar con</strong> en <em>Eventos</em> y escribe <code>obj_coin</code>.
+        Encaja <strong>Sumar a la puntuación</strong> (de <em>Variables</em>) con el valor <strong>10</strong>.
+        Luego encaja <strong>Destruir la otra instancia</strong> (de <em>Sensores</em>),
         para que la moneda desaparezca al recogerla.</p>
     </div>
 
     <h2>Tocar un pincho</h2>
     <div class="danger">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_spike</span><br>
-            <span class="block block-room block-indent">Restart room</span>
+            <span class="block block-event">Al chocar con obj_spike</span><br>
+            <span class="block block-room block-indent">Reiniciar la sala</span>
         </div>
-        <p>Busca <strong>Collision</strong> en <em>Events</em> y escribe <code>obj_spike</code>.
-        Encaja <strong>Restart Room</strong> (de <em>Control</em>) dentro.
+        <p>Busca <strong>Al chocar con</strong> en <em>Eventos</em> y escribe <code>obj_spike</code>.
+        Encaja <strong>Reiniciar la sala</strong> (de <em>Control</em>) dentro.
         ¡Cuando el jugador toca un pincho, el nivel vuelve a empezar!</p>
     </div>
 
     <h2>Llegar a la bandera</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_flag</span><br>
-            <span class="block block-output block-indent">Show message <span class="block-val">"You Win!"</span></span>
+            <span class="block block-event">Al chocar con obj_flag</span><br>
+            <span class="block block-output block-indent">Mostrar mensaje <span class="block-val">"You Win!"</span></span>
         </div>
-        <p>Busca <strong>Collision</strong> en <em>Events</em> y escribe <code>obj_flag</code>.
-        Encaja <strong>Show Message</strong> (de <em>Looks</em>) y escribe <strong>You Win!</strong>.
+        <p>Busca <strong>Al chocar con</strong> en <em>Eventos</em> y escribe <code>obj_flag</code>.
+        Encaja <strong>Mostrar mensaje</strong> (de <em>Apariencia</em>) y escribe <strong>You Win!</strong>.
         ¡Aparece una ventana cuando el jugador llega a la bandera!</p>
     </div>
 

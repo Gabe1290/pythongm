@@ -34,14 +34,14 @@
             <li>Añade este nuevo bloque de evento (conserva tus bloques de movimiento):</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_star</span><br>
-            <span class="block block-score block-indent">Add to score <span class="block-num">10</span></span><br>
-            <span class="block block-instance block-indent">Destroy other instance</span>
+            <span class="block block-event">Al chocar con obj_star</span><br>
+            <span class="block block-score block-indent">Sumar a la puntuación <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">Destruir la otra instancia</span>
         </div>
         <p>Cuando el jugador toca una estrella:</p>
         <ul>
-            <li><strong>Add to score 10</strong> (de <em>Variables</em>) &mdash; gana 10 puntos</li>
-            <li><strong>Destroy other instance</strong> (de <em>Sensing</em>) &mdash; la estrella desaparece</li>
+            <li><strong>Sumar a la puntuación 10</strong> (de <em>Variables</em>) &mdash; gana 10 puntos</li>
+            <li><strong>Destruir la otra instancia</strong> (de <em>Sensores</em>) &mdash; la estrella desaparece</li>
         </ul>
     </div>
 
@@ -64,12 +64,12 @@
             <li>Añade estos bloques:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">Al crearse</span><br>
+            <span class="block block-score block-indent">Fijar puntuación en <span class="block-num">0</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Draw score at x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+            <span class="block block-event">Al dibujar</span><br>
+            <span class="block block-score block-indent">Mostrar puntuación en x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
         </div>
     </div>
 
@@ -77,17 +77,17 @@
     <div class="step">
         <ol>
             <li>Doble clic en <code>obj_star</code> &rarr; pestaña <strong>Blockly</strong></li>
-            <li>Añade este evento (conserva el evento When created que ya tienes):</li>
+            <li>Añade este evento (conserva el evento Al crearse que ya tienes):</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Other event: Outside Room</span><br>
-            <span class="block block-instance block-indent">Destroy this instance</span>
+            <span class="block block-event">Otro evento: Fuera de la sala</span><br>
+            <span class="block block-instance block-indent">Destruir esta instancia</span>
         </div>
         <div class="info">
-            <strong>Cómo encontrar «Outside Room»:</strong> no es un bloque propio
-            &mdash; en la categoría <strong>Events</strong> de la caja de herramientas de Blockly,
-            arrastra el bloque <strong>Other event:</strong> y elige
-            «Outside Room» en su lista desplegable.
+            <strong>Cómo encontrar «Fuera de la sala»:</strong> no es un bloque propio
+            &mdash; en la categoría <strong>Eventos</strong> de la caja de herramientas de Blockly,
+            arrastra el bloque <strong>Otro evento:</strong> y elige
+            «Fuera de la sala» en su lista desplegable.
         </div>
         <p>Las estrellas que caen por la parte inferior de la pantalla se destruyen para que no se acumulen en la memoria.</p>
     </div>

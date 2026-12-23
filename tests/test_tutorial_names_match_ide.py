@@ -122,3 +122,51 @@ def test_wiki_pages_use_the_ide_names(lang, registry):
                 if cat != want:
                     problems.append((page.name, f"{cat} -> {name}", f"want {want}"))
     assert not problems, problems[:15]
+
+
+# --- pretend Blockly blocks (docs/OPEN_WORK_2026-11-22.md U13) ---------------------------------------
+# A Blockly lesson draws its blocks as HTML; in a language whose Blockly workspace is translated, those
+# blocks and the block names in the prose read as that workspace shows them, never as the English ones.
+GROUP = re.compile(r'<div class="blockly-group">(.*?)</div>', re.S)
+VALUE = re.compile(r'<span class="block-(?:num|val|str|text)">.*?</span>')
+WORDS = re.compile(r"[A-Za-z]{3}")
+MOCK_LANGS = ["de", "es", "fr"]
+
+
+def _mock_lines(html):
+    for group in GROUP.findall(html):
+        for raw in group.split("<br>"):
+            text = " ".join(re.sub(r"<[^>]+>", "", raw).split())
+            if WORDS.search(text):
+                yield raw, text
+
+
+@pytest.fixture(scope="module")
+def english_blocks():
+    lines, labels = set(), set()
+    for page in (ROOT / "Tutorials").glob("[0-9]*/*.html"):
+        for raw, text in _mock_lines(page.read_text(encoding="utf-8")):
+            lines.add(text)
+            label = " ".join(re.sub(r"<[^>]+>", "", VALUE.split(raw)[0]).split()).strip(" :")
+            if WORDS.search(label):
+                labels.add(label.casefold())
+    assert len(lines) > 150 and "set horizontal speed to" in labels
+    return lines, labels
+
+
+@pytest.mark.parametrize("lang", MOCK_LANGS)
+def test_pretend_blocks_are_not_english(lang, english_blocks):
+    from config.blockly_generated_block_i18n import BLOCKLY_WORKSPACE_LANGUAGES
+    assert lang in BLOCKLY_WORKSPACE_LANGUAGES
+    lines, labels = english_blocks
+    bad = []
+    for page in sorted((ROOT / "Tutorials" / lang).glob("[0-9]*/*.html")):
+        html = page.read_text(encoding="utf-8")
+        if not GROUP.search(html):
+            continue
+        bad += [(page.name, text) for _, text in _mock_lines(html) if text in lines]
+        for inner in re.findall(r"<(?:strong|em)>([^<]*)</(?:strong|em)>", html):
+            name = " ".join(inner.split()).strip(" :")
+            if name.casefold() in labels:
+                bad.append((page.name, name))
+    assert not bad, bad[:15]

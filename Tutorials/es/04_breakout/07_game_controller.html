@@ -56,11 +56,11 @@
             <li>Construye estos bloques:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set lives to <span class="block-num">3</span></span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">Al crearse</span><br>
+            <span class="block block-score block-indent">Fijar vidas en <span class="block-num">3</span></span><br>
+            <span class="block block-score block-indent">Fijar puntuación en <span class="block-num">0</span></span>
         </div>
-        <p>El evento <strong>When created</strong> se ejecuta una vez cuando empieza el juego.
+        <p>El evento <strong>Al crearse</strong> se ejecuta una vez cuando empieza el juego.
         Da 3 vidas al jugador y pone la puntuación a cero.</p>
     </div>
 
@@ -69,11 +69,11 @@
     <div class="step">
         <p>Añade un segundo bloque de evento que muestre la puntuación y las vidas en pantalla:</p>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Draw score at x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
-            <span class="block block-score block-indent">Draw lives at x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
+            <span class="block block-event">Al dibujar</span><br>
+            <span class="block block-score block-indent">Mostrar puntuación en x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
+            <span class="block block-score block-indent">Mostrar vidas en x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
         </div>
-        <p>El evento <strong>When drawing</strong> se ejecuta en cada fotograma. Pinta en pantalla el texto de la puntuación y las vidas.</p>
+        <p>El evento <strong>Al dibujar</strong> se ejecuta en cada fotograma. Pinta en pantalla el texto de la puntuación y las vidas.</p>
     </div>
 
     <div class="step">
@@ -92,11 +92,11 @@
             <li>Añade un bloque nuevo <strong>antes</strong> del bloque de salto:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_death_zone</span><br>
-            <span class="block block-score block-indent">Add to lives <span class="block-num">-1</span></span><br>
-            <span class="block block-move block-indent">Jump to x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+            <span class="block block-event">Al chocar con obj_death_zone</span><br>
+            <span class="block block-score block-indent">Sumar a las vidas <span class="block-num">-1</span></span><br>
+            <span class="block block-move block-indent">Saltar a x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
         </div>
-        <p><strong>Add to lives -1</strong> (de <em>Variables</em>) resta una vida
+        <p><strong>Sumar a las vidas -1</strong> (de <em>Variables</em>) resta una vida
         cada vez que la pelota pasa por debajo de la pala.</p>
     </div>
 
@@ -125,7 +125,7 @@
     la tabla de récords y se cierre.</p>
 
     <div class="info">
-        <strong>El evento <code>No More Lives</code></strong> se ejecuta automáticamente en el
+        <strong>El evento <code>Sin vidas</code></strong> se ejecuta automáticamente en el
         momento en que las vidas del jugador llegan a cero. No tienes que comprobarlo tú
         &mdash; solo añade el evento y el motor lo activará.
     </div>
@@ -134,33 +134,33 @@
         <ol>
             <li>Abre <code>obj_game_controller</code> en el editor de objetos</li>
             <li>Haz clic en la pestaña <strong>Blockly</strong></li>
-            <li>Añade un tercer bloque de evento. En <em>Events</em>, elige <strong>Other event</strong>
-                y luego <strong>No More Lives</strong></li>
+            <li>Añade un tercer bloque de evento. En <em>Eventos</em>, elige <strong>Otro evento</strong>
+                y luego <strong>Sin vidas</strong></li>
             <li>Encaja estos tres bloques dentro, en este orden:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Other event: No More Lives</span><br>
-            <span class="block block-output block-indent">Show message "Game Over!"</span><br>
-            <span class="block block-game block-indent">Show High-Score Table</span><br>
-            <span class="block block-game block-indent">End Game</span>
+            <span class="block block-event">Otro evento: Sin vidas</span><br>
+            <span class="block block-output block-indent">Mostrar mensaje "Game Over!"</span><br>
+            <span class="block block-game block-indent">Mostrar tabla de récords</span><br>
+            <span class="block block-game block-indent">Finalizar juego</span>
         </div>
         <ul>
-            <li><strong>Show message</strong> (de <em>Looks</em>) &mdash; muestra una ventana «Game Over!»</li>
-            <li><strong>Show High-Score Table</strong> (de <em>Variables</em>) &mdash; muestra la tabla de récords
+            <li><strong>Mostrar mensaje</strong> (de <em>Apariencia</em>) &mdash; muestra una ventana «Game Over!»</li>
+            <li><strong>Mostrar tabla de récords</strong> (de <em>Variables</em>) &mdash; muestra la tabla de récords
                 y, si el jugador ha entrado en la lista, le pide su nombre</li>
-            <li><strong>End Game</strong> (de <em>Control</em>) &mdash; cierra la ventana del juego</li>
+            <li><strong>Finalizar juego</strong> (de <em>Control</em>) &mdash; cierra la ventana del juego</li>
         </ul>
     </div>
 
     <div class="highlight">
-        <strong>¡El orden importa!</strong> Pon <em>Show High-Score Table</em> <strong>antes</strong> de
-        <em>End Game</em>. Si terminas el juego primero, la ventana de récords no tiene
+        <strong>¡El orden importa!</strong> Pon <em>Mostrar tabla de récords</em> <strong>antes</strong> de
+        <em>Finalizar juego</em>. Si terminas el juego primero, la ventana de récords no tiene
         ocasión de aparecer.
     </div>
 
     <div class="step">
         <p>Ahora el controlador del juego debería tener <strong>3 bloques de evento</strong>
-        (Create, Draw, No More Lives).</p>
+        (Al crearse, Al dibujar, Sin vidas).</p>
     </div>
 
     <!-- ============= FINAL TEST ============= -->
@@ -176,12 +176,12 @@
     </div>
 
     <div class="highlight">
-        <strong>Challenge Ideas:</strong>
+        <strong>Ideas de retos:</strong>
         <ul>
             <li>Da valores distintos a cada color de ladrillo (rojo = 40, naranja = 30, amarillo = 20, verde = 10)</li>
             <li>Haz que la pelota acelere a medida que se destruyen ladrillos</li>
             <li>Añade un segundo nivel con otra distribución de ladrillos</li>
-            <li>Reproduce un sonido cuando termine el juego (añádelo al evento <em>No More Lives</em>)</li>
+            <li>Reproduce un sonido cuando termine el juego (añádelo al evento <em>Sin vidas</em>)</li>
         </ul>
     </div>
 </body>

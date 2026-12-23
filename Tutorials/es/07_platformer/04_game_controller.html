@@ -57,38 +57,38 @@
         </ol>
     </div>
 
-    <h2>Inicializar la puntuación y las vidas (Other event: Game Start)</h2>
+    <h2>Inicializar la puntuación y las vidas (Otro evento: Inicio del juego)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Other event: Game Start</span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-val">0</span></span><br>
-            <span class="block block-score block-indent">Set lives to <span class="block-val">3</span></span>
+            <span class="block block-event">Otro evento: Inicio del juego</span><br>
+            <span class="block block-score block-indent">Fijar puntuación en <span class="block-val">0</span></span><br>
+            <span class="block block-score block-indent">Fijar vidas en <span class="block-val">3</span></span>
         </div>
-        <p>Busca <strong>Other Events</strong> en <em>Events</em> y elige <strong>Game Start</strong>.
-        Desde <em>Variables</em>, encaja <strong>Set Score to</strong> con el valor <strong>0</strong>
-        y <strong>Set Lives</strong> con el valor <strong>3</strong>.</p>
-        <div class="highlight"><strong>¿Por qué Game Start y no When created?</strong> Un evento When created se vuelve a ejecutar cada vez que la sala
-        vuelve a empezar &mdash; y un pincho reinicia la sala. Si las vidas se pusieran a 3 en When created, cada pincho te
-        devolvería las vidas y nunca se acabarían. <strong>Game Start</strong> se ejecuta una sola vez, al empezar el juego.</div>
+        <p>Busca <strong>Otro evento</strong> en <em>Eventos</em> y elige <strong>Inicio del juego</strong>.
+        Desde <em>Variables</em>, encaja <strong>Fijar puntuación en</strong> con el valor <strong>0</strong>
+        y <strong>Fijar vidas en</strong> con el valor <strong>3</strong>.</p>
+        <div class="highlight"><strong>¿Por qué Inicio del juego y no Al crearse?</strong> Un evento Al crearse se vuelve a ejecutar cada vez que la sala
+        vuelve a empezar &mdash; y un pincho reinicia la sala. Si las vidas se pusieran a 3 en Al crearse, cada pincho te
+        devolvería las vidas y nunca se acabarían. <strong>Inicio del juego</strong> se ejecuta una sola vez, al empezar el juego.</div>
     </div>
 
-    <h2>Dibujar la puntuación y las vidas (When drawing)</h2>
+    <h2>Dibujar la puntuación y las vidas (Al dibujar)</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-draw block-indent">Draw score at x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
-            <span class="block block-draw block-indent">Draw lives at x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
+            <span class="block block-event">Al dibujar</span><br>
+            <span class="block block-draw block-indent">Mostrar puntuación en x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">Mostrar vidas en x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
         </div>
-        <p>Busca <strong>When drawing</strong> en <em>Events</em>.
-        Desde <em>Variables</em>, encaja <strong>Draw Score</strong> en la posición (10, 10)
-        y <strong>Draw Lives</strong> en la posición (200, 10).
+        <p>Busca <strong>Al dibujar</strong> en <em>Eventos</em>.
+        Desde <em>Variables</em>, encaja <strong>Mostrar puntuación</strong> en la posición (10, 10)
+        y <strong>Mostrar vidas</strong> en la posición (200, 10).
         La puntuación y las vidas aparecerán en la parte superior izquierda de la pantalla.</p>
     </div>
 
     <h2>Aplicar tus bloques</h2>
     <div class="step">
         <ol>
-            <li>Deberías tener <strong>2 bloques de evento</strong> (Game Start + Draw)</li>
+            <li>Deberías tener <strong>2 bloques de evento</strong> (Otro evento: Inicio del juego + Al dibujar)</li>
         </ol>
     </div>
 
@@ -97,12 +97,12 @@
         <p>Ahora abre el editor Blockly de <code>obj_player</code> y cambia la colisión con los pinchos.
         Busca el bloque de colisión con <code>obj_spike</code> y añade un bloque antes del reinicio:</p>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_spike</span><br>
-            <span class="block block-score block-indent">Add to lives <span class="block-val">-1</span></span><br>
-            <span class="block block-room block-indent">Restart room</span>
+            <span class="block block-event">Al chocar con obj_spike</span><br>
+            <span class="block block-score block-indent">Sumar a las vidas <span class="block-val">-1</span></span><br>
+            <span class="block block-room block-indent">Reiniciar la sala</span>
         </div>
-        <p>Añade <strong>Add to Lives</strong> (de <em>Variables</em>) con el valor <strong>-1</strong>
-        antes del bloque Restart Room. ¡Ahora cada pincho cuesta una vida!</p>
+        <p>Añade <strong>Sumar a las vidas</strong> (de <em>Variables</em>) con el valor <strong>-1</strong>
+        antes del bloque Reiniciar la sala. ¡Ahora cada pincho cuesta una vida!</p>
         <ol>
         </ol>
     </div>
