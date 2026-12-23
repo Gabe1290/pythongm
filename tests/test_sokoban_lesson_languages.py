@@ -8,15 +8,19 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent / "Tutorials"
 LANGS = ["de", "es", "pl", "pt", "it", "ru", "sl", "uk"]
 # Real names, measured in the editor with each language selected.
-COLLISION = {"de": "Wenn Kollision mit", "es": "When colliding with",
+COLLISION = {"de": "Wenn Kollision mit", "es": "Al chocar con",
              "pl": "Gdy kolizja z", "pt": "When colliding with",
              "it": "Quando collisione con", "ru": "При столкновении с", "sl": "Ob trku z", "uk": "Коли зіткнення з"}
-SENSING = {"de": "Fühlen", "es": "Sensing", "pl": "Czujniki", "pt": "Sensing",
+SENSING = {"de": "Fühlen", "es": "Sensores", "pl": "Czujniki", "pt": "Sensing",
            "it": "Sensori", "ru": "Сенсоры", "sl": "Zaznavanje", "uk": "Сенсори"}
-LOOKS = {"de": "Aussehen", "es": "Looks", "pl": "Wygląd", "pt": "Looks",
+LOOKS = {"de": "Aussehen", "es": "Apariencia", "pl": "Wygląd", "pt": "Looks",
          "it": "Aspetto", "ru": "Внешний вид", "sl": "Videz", "uk": "Вигляд"}
 CONTROL = {"de": "Steuerung", "es": "Control", "pl": "Sterowanie", "pt": "Control",
            "it": "Controllo", "ru": "Управление", "sl": "Krmiljenje", "uk": "Керування"}
+# The Else block (custom_else_action) as each workspace draws it, without its icon; pt's
+# workspace is not translated yet.
+ELSE = {"de": "Sonst", "es": "Si no", "pl": "W przeciwnym razie", "pt": "Else",
+        "it": "Altrimenti", "ru": "Иначе", "sl": "Sicer", "uk": "Інакше"}
 
 
 def test_every_language_uses_the_four_page_structure():
@@ -63,4 +67,5 @@ def test_controller_blocks_name_the_real_drawers(lang):
     s = page(lang, "04_targets_and_controller.html")
     assert f"<em>{LOOKS[lang]}</em>" in s
     assert f"<em>{CONTROL[lang]}</em>" in s
-    assert "<strong>Else</strong>" in s
+    assert f"<strong>{ELSE[lang]}</strong>" in s
+    assert f'block-control block-indent">{ELSE[lang]}<' in s
