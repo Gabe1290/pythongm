@@ -171,6 +171,9 @@ def build_events():
 # The interface languages of the web editor besides English (plan W10: French first, then the languages
 # the lessons exist in). ja / zh have no lessons yet and wait.
 WEB_LANGUAGES = ("fr", "de", "es", "it", "pl", "pt", "ru", "sl", "uk")
+# Blockly's message file per language, where it is not named after the code (web/src/object_editor.js
+# BLOCKLY_MESSAGE_FILE and editors/object_editor/blockly_widget.py _BLOCKLY_MESSAGE_FILES say the same).
+BLOCKLY_MESSAGE_FILE = {"zh": "zh-hans"}
 
 
 def build_localized(lang, actions, events, action_types):
@@ -383,7 +386,7 @@ def generate_blockly():
     """The desktop's own Blockly page, unchanged (W5): {relative path: bytes}. The editor drives it through
     window.blocklyApi. Of lib/msg/ (Blockly's own text, loaded by the desktop for the IDE language), only
     the web editor's languages are copied."""
-    wanted = {f"lib/msg/{lang}.js" for lang in WEB_LANGUAGES}
+    wanted = {f"lib/msg/{BLOCKLY_MESSAGE_FILE.get(lang, lang)}.js" for lang in WEB_LANGUAGES}
     out = {}
     for f in sorted(BLOCKLY_SOURCE.rglob("*")):
         rel = f.relative_to(BLOCKLY_SOURCE).as_posix()

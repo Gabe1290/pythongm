@@ -20,6 +20,10 @@ async function waitFor(test, timeout = 20000) {
   }
 }
 
+/** Blockly's message file is named after the language code, except Chinese (Blockly ships zh-hans / zh-hant;
+ *  the IDE's Chinese is simplified). Same table as blockly_widget._BLOCKLY_MESSAGE_FILES. */
+export const BLOCKLY_MESSAGE_FILE = { zh: 'zh-hans' };
+
 /** What the desktop does for the IDE language (blockly_widget._set_blockly_language): Blockly's own message
  *  file for the built-in blocks, then setBlocklyLanguage and our own wording on top of Blockly's file
  *  (applyBlocklyMsgTranslations), all before any block is registered. */
@@ -27,7 +31,7 @@ async function applyBlocklyLanguage(win, lang) {
   if (!lang || lang === 'en') return;
   await new Promise((resolve) => {
     const script = win.document.createElement('script');
-    script.src = `lib/msg/${lang}.js`;
+    script.src = `lib/msg/${BLOCKLY_MESSAGE_FILE[lang] || lang}.js`;
     script.onload = resolve;
     script.onerror = resolve;            // missing file: the built-in blocks stay in English, as on the desktop
     win.document.head.append(script);
