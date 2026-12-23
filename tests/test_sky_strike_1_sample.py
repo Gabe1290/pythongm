@@ -110,12 +110,24 @@ class TestSkyStrike1Smoke:
         one real authoring bug this session: spawning fully off-screen at
         y=-30/-40 triggered an IMMEDIATE outside_room self-destruct, since
         that event fires once a sprite is entirely outside the room, at
-        creation time as much as in flight)."""
-        runner = _run(75)
+        creation time as much as in flight).
+
+        Each spawn is counted a few steps after it is due, not at the end of
+        the run: a plane spawned near a side edge drifts sideways (hspeed
+        -1/0/+1) and legitimately leaves the room -- and destroys itself --
+        about 30 steps later, which made an end-of-run count fail about one
+        run in 150."""
         from collections import Counter
-        counts = Counter(i.object_name for i in runner.current_room.instances)
-        assert counts["obj_enemy_plane"] >= 1
-        assert counts["obj_ground_target"] >= 1
+        seen = {}
+
+        def snapshot(f, runner):
+            if f in (45, 75):
+                seen[f] = Counter(i.object_name
+                                  for i in runner.current_room.instances)
+
+        _run(76, on_tick=snapshot)
+        assert seen[45]["obj_enemy_plane"] >= 1
+        assert seen[75]["obj_ground_target"] >= 1
 
     def test_bullet_destroys_enemy_plane_and_scores(self):
         def place(f, runner):
