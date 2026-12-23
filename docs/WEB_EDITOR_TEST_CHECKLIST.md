@@ -1,27 +1,26 @@
 # Web editor — hand-test checklist
 
-Live site: https://gabe1290.github.io/pythongm/ — or the newest local copy:
-`python3 web/serve.py` (the Blockly *Applies to* field is only in the local copy
-until the next publish). Use one desktop browser, then repeat the starred (★)
-items in a second browser and on a tablet or phone.
+Live site: https://gabe1290.github.io/pythongm/ (or a local copy with
+`python3 web/serve.py`, for changes not yet published). Use one desktop browser,
+then repeat the starred (★) items in a second browser and on a tablet or phone.
 
 ## Start and projects
-- [ ] ★ The page opens without errors; the Welcome tab shows
-- [ ] **New Project** → a project with a starter room
-- [ ] **Open Project** with a desktop `.zip` (e.g. an exported example) → every asset is listed
-- [ ] Drop a `.zip` onto the page → it opens
-- [ ] Reload the page mid-edit → "Unsaved work found" → **Restore it** brings the work back
-- [ ] **Save Project** downloads a `.zip`; it opens in the desktop PyGameMaker
+- [X] ★ The page opens without errors; the Welcome tab shows
+- [X] **New Project** → a project with a starter room
+- [X] **Open Project** with a desktop `.zip` (e.g. an exported example) → every asset is listed
+- [X] Drop a `.zip` onto the page → it opens
+- [X] Reload the page mid-edit → "Unsaved work found" → **Restore it** brings the work back
+- [x] **Save Project** downloads a `.zip`; it opens in the desktop PyGameMaker
 
 ## Layout
-- [ ] ★ The asset tree: click opens, **+** makes an asset, right-click (long-press on touch) → Rename / Delete
-- [ ] Properties pane: Rename / Delete; an open room's size and colour change
-- [ ] Panes resize by dragging; editor tabs open and close
-- [ ] ★ Under 1100 px wide the tree and Properties become drawers
-- [ ] ☰ menu: Language (try French: accents correct), Theme Default / Light / Dark
+- [x] ★ The asset tree: click opens, **+** makes an asset, right-click (long-press on touch) → Rename / Delete
+- [x] Properties pane: Rename / Delete; an open room's size and colour change
+- [x] Panes resize by dragging; editor tabs open and close
+- [x] ★ Under 1100 px wide the tree and Properties become drawers
+- [x] ☰ menu: Language (try French: accents correct), Theme Default / Light / Dark
 
 ## Editors
-- [ ] Sprite: draw, import a PNG, frames and origin, the picture shows in the tree
+- [x] Sprite: draw, import a PNG, frames and origin, the picture shows in the tree
 - [ ] Background: draw and save; it shows in a room
 - [ ] Room: place instances, drag-paint along a grid, delete, change size
 - [ ] Object: Sprite / Visible / Solid / Parent; **Blocks** tab adds events and actions; **List** tab shows the same
@@ -41,7 +40,7 @@ items in a second browser and on a tablet or phone.
 - [ ] ☰ shows "Available offline"; turn the network off, reload → the editor still opens, **Offline** mark shows
 - [ ] **Make Python games work offline** downloads; a Python game then plays without network
 - [ ] ★ Install the editor (browser's install button) → it opens as an app
-- [ ] After a new publish: "A new version of the editor is ready" → **Reload** keeps the draft
+- [X] After a new publish: "A new version of the editor is ready" → **Reload** keeps the draft
 
 ## Notes
 Problems found (what, where, browser):
