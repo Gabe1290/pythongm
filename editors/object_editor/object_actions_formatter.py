@@ -24,18 +24,46 @@ def _language():
         return "en"
 
 
-def _labels(action_name, lang):
-    """{param key: label in the IDE language}, for a non-English IDE (docs/OPEN_WORK_2026-11-22.md U1).
-    English keeps the parameter keys, exactly as before."""
-    if lang == "en":
-        return {}
+def _action(action_name):
     try:
         from events.action_types import get_action_type
+        return get_action_type(action_name)
+    except Exception:
+        return None
+
+
+def _labels(action_name, lang):
+    """{param key: label in the IDE language} (English too: the label the action dialog shows)."""
+    try:
         from core.ui_names import param_label
-        action = get_action_type(action_name)
+        action = _action(action_name)
         return {p.name: param_label(p, lang=lang) for p in (action.parameters if action else [])}
     except Exception:
         return {}
+
+
+def _words(key):
+    """A parameter key no action declares, as words: "target_object" -> "Target object"."""
+    text = str(key).replace("_", " ").strip()
+    return text[:1].upper() + text[1:]
+
+
+def _pair(label, value):
+    # The pattern is translated so each language keeps its own punctuation (French "Vitesse : 4").
+    return _Qt.translate("ActionParametersFormatter", "{0}: {1}").format(label, value)
+
+
+def _applies_to(params, lang):
+    """GameMaker's "Applies to" (target / target_object), as the Event List dialog and the block
+    show it; nothing for Self (the default; "sel" is its legacy spelling)."""
+    target = params.get("target")
+    if target == "other":
+        shown = _value("other", lang)
+    elif target == "object":
+        shown = params.get("target_object") or _value("object", lang)
+    else:
+        return None
+    return _Qt.translate("ActionParametersFormatter", "Applies to: {0}").format(shown)
 
 
 def _value(value, lang):
@@ -149,19 +177,38 @@ class ActionParametersFormatter:
         else:
             param_list = []
             labels = _labels(action_name, lang)
+            action = _action(action_name)
+            # "target" is GameMaker's Applies to unless the action declares its own "target"
+            # parameter (the network actions' recipient).
+            applies_to = "target" not in {p.name for p in (action.parameters if action else [])}
+            if applies_to:
+                shown = _applies_to(params, lang)
+                if shown:
+                    param_list.append(shown)
             for k, v in params.items():
                 # Skip verbose parameters
                 if k in ["then_actions", "else_actions", "then_action_params", "else_action_params"]:
                     continue
+                if applies_to and k in ("target", "target_object"):
+                    continue
                 # Skip translation dicts (shown as indicator instead)
                 if k.endswith("_translations") and isinstance(v, dict):
                     continue
+                if v is None or v == "" or v == []:
+                    continue
+
+                if isinstance(v, bool):
+                    v = "✓" if v else "✗"
+                elif isinstance(v, list):
+                    v = ", ".join(str(_value(x, lang)) for x in v)
+                else:
+                    v = _value(v, lang)
 
                 # Shorten long values
                 if isinstance(v, str) and len(v) > 20:
                     v = v[:17] + "..."
 
-                param_list.append(f"{labels.get(k, k)}={_value(v, lang)}")
+                param_list.append(_pair(labels.get(k) or _words(k), v))
 
             # A question with nested branches (as Blockly writes it): say
             # how many actions each branch holds, or the row looks empty.

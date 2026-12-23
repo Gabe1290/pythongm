@@ -971,9 +971,10 @@ parameter label, drop-down word and category in all ten languages, and the Stand
 menus, the action dialog and the If editor show them (drop-downs still save the English value). The wiki
 generators read the same tables, so the wiki and the editor cannot drift. **Documents (U8) done 2026-11-22:** in-app
 tutorials, handouts and wiki pages name things as the screen they describe shows them (see U8 in the
-plan for the rule and what was left on purpose). Also not done: the
-panel's code-like parameter summary column (`object_actions_formatter.py`: `key=value`, `with:`,
-`then:`). No native speaker has read any of it.
+plan for the rule and what was left on purpose). **The panel's parameter summary column DONE
+2026-12-23** (`object_actions_formatter.py`): it reads `Label: value` in every language, English
+included (it showed raw keys, `alarm_number=0`), yes/no settings as ✓ / ✗, no empty values, and
+**Applies to** as on the block; `tests/test_action_summary_i18n.py`. No native speaker has read any of it.
 
 ### In-app lessons 02-08: German and Spanish brought up to date; Italian, Russian, Slovenian, Ukrainian still the older curriculum (found 2026-11-22)
 

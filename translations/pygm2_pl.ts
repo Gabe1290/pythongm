@@ -10659,6 +10659,16 @@ Przenieść je do folderu „Old examples”, aby lista projektów była czyteln
         <source>[{0} translations]</source>
         <translation>[tłumaczenia: {0}]</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
+        <source>{0}: {1}</source>
+        <translation>{0}: {1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
+        <source>Applies to: {0}</source>
+        <translation>Dotyczy: {0}</translation>
+    </message>
 </context>
 <context>
     <name>UpdateNoticeBar</name>

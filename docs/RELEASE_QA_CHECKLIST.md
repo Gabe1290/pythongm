@@ -919,9 +919,9 @@ each row names what used to be wrong so a regression is recognisable.
   list (**Création**, **Étape**, **Appui sur une touche**…), the *Add Event* / *Add Action* menus and their
   categories, and the action dialog (title, description, parameter labels) are French; a drop-down such as
   *Déplacer sur la grille → Direction* shows **droite** and the project still saves `right` (open a saved
-  project, change nothing, save: the file is unchanged). Repeat in Japanese and Polish for width. Known: the
-  second column of the events list is a code-like `key=value` summary and stays English; tutorials and
-  wiki pages still name many actions in English (U8 of the plan).
+  project, change nothing, save: the file is unchanged). Repeat in Japanese and Polish for width. The second
+  column of the events list reads `Label : valeur` (2026-12-23: labels, ✓ / ✗, *S'applique à*). Known:
+  tutorials and wiki pages still name many actions in English (U8 of the plan).
 - L [ ] M [ ] W [ ] **The Thymio tab is translated** (2026-11-22, `docs/THYMIO_PANEL_I18N_PLAN.md`; checked by
   tests in the running widgets, never by eye): with the editor in French, open **thymio_1** → **Thymio** tab. The
   event tree (**Bouton central**…), the action rows (**Avancer**, **Régler la LED du dessus**…), the category menus,

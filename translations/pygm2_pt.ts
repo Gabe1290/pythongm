@@ -10464,6 +10464,16 @@ Quer movê-las para uma pasta chamada «Old examples» para manter a lista de pr
         <source>[{0} translations]</source>
         <translation>[{0} traduções]</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
+        <source>{0}: {1}</source>
+        <translation>{0}: {1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
+        <source>Applies to: {0}</source>
+        <translation>Aplica-se a: {0}</translation>
+    </message>
 </context>
 <context>
     <name>UpdateNoticeBar</name>

@@ -82,7 +82,7 @@ def test_generic_action_with_then_actions_is_still_summarized_cleanly(_qapp):
 
     assert "set_score" not in row_text
     assert "then_actions" not in row_text
-    assert "check=true" in row_text
+    assert "Check: true" in row_text
 
     ed.deleteLater()
 

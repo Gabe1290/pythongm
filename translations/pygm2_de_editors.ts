@@ -3744,5 +3744,15 @@ Klicken Sie stattdessen mit der rechten Maustaste auf {1} und fügen Sie die Akt
         <source>[{0} translations]</source>
         <translation>[{0} Übersetzungen]</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
+        <source>{0}: {1}</source>
+        <translation>{0}: {1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
+        <source>Applies to: {0}</source>
+        <translation>Gilt für: {0}</translation>
+    </message>
 </context>
 </TS>

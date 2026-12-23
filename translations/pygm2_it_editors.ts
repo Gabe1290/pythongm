@@ -3744,5 +3744,15 @@ Fai invece clic destro su {1} e aggiungi lì l'azione.</translation>
         <source>[{0} translations]</source>
         <translation>[{0} traduzioni]</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
+        <source>{0}: {1}</source>
+        <translation>{0}: {1}</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_actions_formatter.py" line="0"/>
+        <source>Applies to: {0}</source>
+        <translation>Si applica a: {0}</translation>
+    </message>
 </context>
 </TS>
