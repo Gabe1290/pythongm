@@ -56,7 +56,7 @@ Write `obj_trigger`, `obj_bomb` or `obj_explosion`.
 <br>
 
 
-3. The **Change Instance** block does not say which objects it changes. Where did you find it, and what is it set to?
+3. Which objects does the **Change Instance** block change? Where on the block does it say so?
 
 <br>
 
@@ -77,7 +77,7 @@ Write `obj_trigger`, `obj_bomb` or `obj_explosion`.
 ## Part D: Try it
 
 - [ ] I stepped on the plate and watched both bombs explode
-- [ ] I found **Applies to** in the Event List and can say what it is set to
+- [ ] I found **Applies to** on the block and can say what it is set to
 - [ ] I set the explosion's **Radius** to 32 and found which sweet survives
 - [ ] I removed the jumps and saw the explosion disappear at once
 

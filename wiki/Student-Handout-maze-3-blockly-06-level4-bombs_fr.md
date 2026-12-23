@@ -30,11 +30,11 @@ Comment un objet peut changer **d'autres** objets : marcher sur une plaque trans
 ![Les blocs de la plaque](images/handouts/maze_3_blockly_06_level4_bombs/blocks_obj_trigger__collision_with_obj_person_fr.png)
 
 - [ ] **3.** Ouvre `obj_trigger` (la plaque) et son onglet Blockly. **Quand collision avec** `obj_person` contient **Jouer un son**, **Changer d'instance**, **Détruire cette instance**.
-- [ ] **4.** **Changer d'instance** montre **Changer en:** `obj_explosion` et **Exécuter les événements:** coché. Mais **quels** objets change-t-il ? Le bloc ne le dit pas ! Clique sur l'onglet **📋 Liste des événements**, sélectionne l'événement de collision et double-clique sur *Changer d'instance* : **S'applique à** vaut **Objet :** `obj_bomb`. Le bloc agit sur toutes les bombes de la salle, pas sur la plaque. Les blocs ne peuvent ni montrer ni changer **S'applique à**, mais ils le gardent. Ferme la fenêtre et reviens à l'onglet **🧩 Blockly**.
+- [ ] **4.** **Changer d'instance** montre **Changer en:** `obj_explosion` et **Exécuter les événements:** coché. Mais **quels** objets change-t-il ? Lis la fin du bloc : **S'applique à:** **Objet** `obj_bomb`. Le bloc agit sur toutes les bombes de la salle, pas sur la plaque.
 - [ ] **5.** Chaque bombe devient donc une explosion, au même endroit, et, comme **Exécuter les événements:** est coché, le **Quand créé** de l'explosion s'exécute. Ensuite **Détruire cette instance** supprime la plaque elle-même (l'objet qui l'exécute).
 - [ ] **6.** Ouvre `obj_bomb` : son onglet Blockly est vide. Une bombe ne fait rien ; elle attend que quelque chose d'autre la change.
 
-> **Réussi:** **Tu dois savoir :** une action peut **s'appliquer à** d'autres objets (regarde dans la liste des événements pour le voir) ; **Changer d'instance** transforme toutes les instances d'un objet en un autre objet.
+> **Réussi:** **Tu dois savoir :** une action peut **s'appliquer à** d'autres objets (le champ **S'applique à:** à la fin de son bloc) ; **Changer d'instance** transforme toutes les instances d'un objet en un autre objet.
 
 ### L'explosion
 
@@ -69,7 +69,7 @@ Enregistre d'abord une copie (**Fichier > Enregistrer le projet sous...**). Test
 
 | Ce qui ne va pas | Cause la plus probable | Que faire |
 |---|---|---|
-| Les bombes restent et le chat disparaît | Un nouveau bloc **Changer d'instance** a été ajouté : un nouveau bloc s'applique à la plaque elle-même, donc la plaque devient l'explosion, juste sous le chat | Dans la **📋 Liste des événements**, double-clique sur *Changer d'instance* et règle **S'applique à** sur **Objet :** `obj_bomb` |
+| Les bombes restent et le chat disparaît | Un nouveau bloc **Changer d'instance** a été ajouté : un nouveau bloc s'applique à la plaque elle-même (**S'applique à:** **Soi-même**), donc la plaque devient l'explosion, juste sous le chat | Sur le bloc, règle **S'applique à:** sur **Objet** et choisis `obj_bomb` |
 | L'explosion apparaît mais n'efface rien | **Exécuter les événements:** est décoché, donc le **Quand créé** de l'explosion ne s'exécute pas | Coche **Exécuter les événements:** |
 | On ne voit pas d'explosion, mais les bonbons partent | Les sauts ont été supprimés (étape 14) | Remets les deux blocs **Sauter à x:** |
 | L'explosion ne disparaît jamais | **Autre événement : Fin de l'animation** manque | Ajoute-le avec **Détruire cette instance** dedans |
@@ -86,7 +86,7 @@ Enregistre d'abord une copie (**Fichier > Enregistrer le projet sous...**). Test
 
 | Terme | Ce que ça veut dire |
 |---|---|
-| S'applique à | Sur quel objet agit une action : lui-même, l'autre dans une collision, ou toutes les instances d'un objet (visible dans la liste des événements) |
+| S'applique à | Sur quel objet agit une action : lui-même, l'autre dans une collision, ou toutes les instances d'un objet (le champ **S'applique à:** du bloc) |
 | Changer d'instance | Transforme des instances en un autre objet, au même endroit |
 | Non solide | Pas solide : les bonbons, les monstres, le chat, l'explosion elle-même |
 | Rayon | La distance autour d'un point, en pixels |

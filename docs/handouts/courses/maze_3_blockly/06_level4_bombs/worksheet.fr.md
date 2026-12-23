@@ -41,7 +41,7 @@ Relie chaque mot à ce qu'il veut dire. Écris la lettre à côté du numéro.
 
 [[notes:3]]
 
-3. Le bloc **Changer d'instance** ne dit pas quels objets il change. Où l'as-tu trouvé, et quelle est sa valeur ?
+3. Quels objets le bloc **Changer d'instance** change-t-il ? Où le bloc l'indique-t-il ?
 
 [[notes:3]]
 
@@ -52,7 +52,7 @@ Relie chaque mot à ce qu'il veut dire. Écris la lettre à côté du numéro.
 ## Partie D : Essaie
 
 - [ ] J'ai marché sur la plaque et regardé les deux bombes exploser
-- [ ] J'ai trouvé **S'applique à** dans la liste des événements et je sais dire sa valeur
+- [ ] J'ai trouvé **S'applique à** sur le bloc et je sais dire sa valeur
 - [ ] J'ai mis le **Rayon** de l'explosion à 32 et trouvé quel bonbon reste
 - [ ] J'ai supprimé les sauts et vu l'explosion disparaître tout de suite
 

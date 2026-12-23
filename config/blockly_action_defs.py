@@ -50,5 +50,8 @@ def build_action_defs(language: str = 'en') -> List[Dict[str, Any]]:
             'category': action_type.category,
             'icon': action_type.icon or '',
             'parameters': params,
+            # GM's "Applies to" (Self / Other / Object): the block gets the same selector as the
+            # Event List's action dialog, saved as `target` / `target_object` (TODO.md, 2026-12-06).
+            'supports_applies_to': bool(getattr(action_type, 'supports_applies_to', False)),
         })
     return action_defs

@@ -30,11 +30,11 @@ How one object can change **other** objects: stepping on a plate turns every bom
 ![The blocks of the plate](images/handouts/maze_3_blockly_06_level4_bombs/blocks_obj_trigger__collision_with_obj_person_en.png)
 
 - [ ] **3.** Open `obj_trigger` (the plate) and its Blockly tab. **When colliding with** `obj_person` holds **Play Sound**, **Change Instance**, **Destroy this instance**.
-- [ ] **4.** **Change Instance** shows **Change Into:** `obj_explosion` and **Perform Events:** ticked. But **which** objects does it change? The block does not say! Click the **📋 Event List** tab, select the collision event and double-click *Change Instance*: **Applies to** is set to **Object:** `obj_bomb`. The block works on every bomb in the room, not on the plate. The blocks cannot show or change **Applies to**, but they keep it. Close the window and go back to the **🧩 Blockly** tab.
+- [ ] **4.** **Change Instance** shows **Change Into:** `obj_explosion` and **Perform Events:** ticked. But **which** objects does it change? Read the end of the block: **Applies to:** **Object** `obj_bomb`. The block works on every bomb in the room, not on the plate.
 - [ ] **5.** So each bomb becomes an explosion, at the same place, and, because **Perform Events:** is ticked, the explosion's **When created** runs. Then **Destroy this instance** removes the plate itself (the object that runs it).
 - [ ] **6.** Open `obj_bomb`: its Blockly tab is empty. A bomb does nothing; it waits for something else to change it.
 
-> **Done:** **You should know:** an action can **apply to** other objects (look in the Event List to see it); **Change Instance** turns every instance of one object into another object.
+> **Done:** **You should know:** an action can **apply to** other objects (the **Applies to:** field at the end of its block); **Change Instance** turns every instance of one object into another object.
 
 ### The explosion
 
@@ -69,7 +69,7 @@ Save a copy first (**File > Save Project As...**). Test each change with **F5**.
 
 | What is wrong | Most likely cause | What to do |
 |---|---|---|
-| The bombs stay and the cat vanishes | A new **Change Instance** block was added: a new block applies to the plate itself, so the plate becomes the explosion, right under the cat | In the **📋 Event List**, double-click *Change Instance* and set **Applies to** to **Object:** `obj_bomb` |
+| The bombs stay and the cat vanishes | A new **Change Instance** block was added: a new block applies to the plate itself (**Applies to:** **Self**), so the plate becomes the explosion, right under the cat | On the block, set **Applies to:** to **Object** and choose `obj_bomb` |
 | The explosion appears but clears nothing | **Perform Events:** is unticked, so the explosion's **When created** does not run | Tick **Perform Events:** |
 | No explosion is seen, but the sweets go | The jumps were removed (step 14) | Put the two **Jump to x:** blocks back |
 | The explosion never goes away | **Other event: Animation End** is missing | Add it with **Destroy this instance** inside |
@@ -86,7 +86,7 @@ Save a copy first (**File > Save Project As...**). Test each change with **F5**.
 
 | Term | What it means |
 |---|---|
-| Applies to | Which object an action works on: itself, the other one in a collision, or every instance of an object (seen in the Event List) |
+| Applies to | Which object an action works on: itself, the other one in a collision, or every instance of an object (the **Applies to:** field on the block) |
 | Change Instance | Turns instances into another object, at the same place |
 | Non-solid | Not solid: sweets, monsters, the cat, the explosion itself |
 | Radius | The distance around a point, in pixels |

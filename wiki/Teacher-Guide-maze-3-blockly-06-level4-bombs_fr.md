@@ -12,7 +12,7 @@ Sixième leçon de *Labyrinthe 3 avec Blockly* (exemple **Labyrinthe — Niveau 
 
 Le niveau 4 ajoute trois objets. `obj_trigger` (une plaque) exécute, dans **Quand collision avec** `obj_person`, **Jouer un son**, **Changer d'instance** (en `obj_explosion`, **Exécuter les événements:** coché) et **Détruire cette instance**. `obj_bomb` n'a aucun bloc. `obj_explosion` s'écarte de 200 pixels avec **Sauter à x:**, exécute **Détruire à une position** (`non solide`, rayon 64) en visant le milieu de la case de la bombe, revient, et se supprime dans **Autre événement : Fin de l'animation**. Les deux idées de la leçon : une action peut **s'appliquer à** d'autres objets, et un bloc qui touche « tout ce qui est à portée » peut toucher l'objet qui l'exécute.
 
-> WARNING: **S'applique à n'est pas montré sur les blocs.** Le bloc **Changer d'instance** agit sur **Objet :** `obj_bomb`, mais le bloc Blockly n'a pas de champ pour cela : il ne peut ni montrer ni changer **S'applique à**. Il le garde : modifier un autre champ du bloc, ou enregistrer, le laisse inchangé (vérifié par un aller-retour dans la vraie page Blockly). Les élèves le voient dans l'onglet **📋 Liste des événements** (étape 4). Un bloc **Changer d'instance** pris neuf dans la boîte à outils s'applique à l'objet qui l'exécute, la plaque.
+> **Astuce:** **S'applique à est montré à la fin du bloc.** Le bloc **Changer d'instance** indique **S'applique à:** **Objet** `obj_bomb` (étape 4) ; les élèves peuvent le changer là, comme dans la liste des événements. Un bloc **Changer d'instance** pris neuf dans la boîte à outils s'applique à **Soi-même**, l'objet qui l'exécute : la plaque.
 
 > **Info:** Lien avec les mathématiques : le rayon est une distance, `√(dx² + dy²)`. Elle est mesurée jusqu'à la position de chaque instance, son coin en haut à gauche, pas son milieu ; c'est pourquoi la petite explosion de l'étape 13 n'est pas symétrique.
 
@@ -40,7 +40,7 @@ Le niveau 4 ajoute trois objets. `obj_trigger` (une plaque) exécute, dans **Qua
 **Modifier (étapes 13 et 14).** Étape 13 : cliquer sur le **64** après **Rayon:** et taper 32. Étape 14 : clic droit sur chaque bloc **Sauter à x:**, puis **Supprimer le bloc** (faire glisser le premier emmènerait les blocs qui sont sous lui), puis mettre **X:** et **Y:** de **Détruire à une position** à `16`. Les deux modifications, faites exactement ainsi dans la vraie page Blockly, ont été vérifiées dans le moteur : avec le rayon 32, le bonbon du passage tout à gauche reste ; sans les sauts, les bonbons disparaissent toujours mais l'explosion n'apparaît jamais, pas même une image.
 
 **Erreurs fréquentes** (toutes vérifiées dans le jeu) :
-- Un bloc **Changer d'instance** pris dans la boîte à outils (pour remplacer un bloc supprimé) s'applique à la plaque elle-même : la plaque devient une explosion, juste sous le chat, et l'explosion fait disparaître le chat ; les bombes restent. Corrigez-le dans la **📋 Liste des événements** : double-cliquez sur *Changer d'instance* et réglez **S'applique à** sur **Objet :** `obj_bomb`.
+- Un bloc **Changer d'instance** pris dans la boîte à outils (pour remplacer un bloc supprimé) s'applique à la plaque elle-même : la plaque devient une explosion, juste sous le chat, et l'explosion fait disparaître le chat ; les bombes restent. Corrigez-le sur le bloc : réglez **S'applique à:** sur **Objet** et choisissez `obj_bomb`.
 - **Exécuter les événements:** décoché : les explosions apparaissent mais leur **Quand créé** ne s'exécute jamais, donc rien n'est effacé (la **Fin de l'animation** les supprime quand même).
 - **Autre événement : Fin de l'animation** supprimé : les explosions restent à l'écran pour toujours.
 
@@ -50,7 +50,7 @@ Le niveau 4 ajoute trois objets. `obj_trigger` (une plaque) exécute, dans **Qua
 
 | Terme | Ce que ça veut dire ici |
 |---|---|
-| S'applique à | Sur quel objet agit une action : Soi-même, Autre, ou toutes les instances d'un Objet (réglé dans la liste des événements, pas sur le bloc) |
+| S'applique à | Sur quel objet agit une action : Soi-même, Autre, ou toutes les instances d'un Objet (réglé sur le bloc, ou dans la liste des événements) |
 | Changer d'instance | Transforme des instances en un autre objet, au même endroit |
 | Exécuter les événements | Sur Changer d'instance : exécute le **Quand créé** du nouvel objet |
 | Non solide | Toute instance dont l'objet n'est pas Solide |
@@ -64,7 +64,7 @@ Le niveau 4 ajoute trois objets. `obj_trigger` (une plaque) exécute, dans **Qua
 - Qu'est-ce qu'une plaque pourrait changer d'autre ? (Des portes en sol, des monstres en bonbons…)
 - S'écarter est-il le seul moyen d'empêcher l'explosion de se détruire ? (Un filtre sur un seul objet : `obj_diamond`.) Pourquoi l'auteur a-t-il peut-être choisi `non solide` ?
 - Que se passerait-il si un monstre se trouvait à côté d'une bombe au moment de l'explosion ?
-- Pourquoi les blocs laissent-ils peut-être **S'applique à** de côté ? Est-ce un problème ?
+- Un nouveau bloc **Changer d'instance** s'applique à **Soi-même**. Pourquoi est-ce un choix raisonnable ?
 
 ## Différenciation
 
@@ -81,7 +81,7 @@ Le niveau 4 ajoute trois objets. `obj_trigger` (une plaque) exécute, dans **Qua
 
 1. 1 : **Sauter à x:** -200 **y:** -200 **relatif** : s'écarter de 200 pixels vers la gauche et vers le haut. 2 : **Détruire à une position** `non solide`, `200+16`, `200+16`, **Relatif:** coché, rayon 64 : détruire toutes les instances non solides près du milieu de la case de la bombe. 3 : **Sauter à x:** 200 **y:** 200 **relatif** : revenir.
 2. L'explosion est non solide elle aussi, donc elle se détruirait tout de suite et on ne la verrait jamais. Elle s'écarte de 200 pixels, tire sur un point situé à 200+16 pixels de là (de nouveau sur la case de la bombe), et revient.
-3. Dans l'onglet **📋 Liste des événements**, en double-cliquant sur *Changer d'instance* : **S'applique à** vaut **Objet :** `obj_bomb`.
+3. À la fin du bloc *Changer d'instance* : **S'applique à:** **Objet** `obj_bomb`.
 4. La première plaque a déjà changé les deux bombes en explosions, qui se sont supprimées. **Changer d'instance** s'applique à toutes les `obj_bomb`, et il n'en reste aucune.
 
 **Parties D et E :** réalisation et bilan. Partie 3, étape 13 : le bonbon tout à gauche, en (32, 96), reste. La distance est mesurée jusqu'au coin en haut à gauche de chaque bonbon : celui-là est à environ 51 pixels du point visé (80, 80) ; les trois autres sont à environ 23 pixels du leur.

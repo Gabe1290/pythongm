@@ -3593,6 +3593,10 @@ window.thymioMsg = thymioMsg;
 // on any text a workspace language leaves in English.
 const BLOCK_TEXT_MESSAGES = {
     'fr': {
+        "Applies to": "S'applique à",
+        "Self": "Soi-même",
+        "Other": "Autre",
+        "Object": "Objet",
         "(none)": "(aucun)",
         "✏ Custom name...": "✏ Nom personnalisé...",
         "Move at direction": "Se déplacer dans la direction",
@@ -3690,6 +3694,10 @@ const BLOCK_TEXT_MESSAGES = {
         "else": "sinon",
     },
     'de': {
+        "Applies to": "Gilt für",
+        "Self": "Selbst",
+        "Other": "Anderes",
+        "Object": "Objekt",
         "(none)": "(keins)",
         "✏ Custom name...": "✏ Eigener Name...",
         "Move at direction": "Bewegen in Richtung",
@@ -3787,6 +3795,10 @@ const BLOCK_TEXT_MESSAGES = {
         "else": "sonst",
     },
     'it': {
+        "Applies to": "Si applica a",
+        "Self": "Sé stesso",
+        "Other": "Altro",
+        "Object": "Oggetto",
         "(none)": "(nessuno)",
         "✏ Custom name...": "✏ Nome personalizzato...",
         "Move at direction": "Muovi in direzione",
@@ -3884,6 +3896,10 @@ const BLOCK_TEXT_MESSAGES = {
         "else": "altrimenti",
     },
     'pl': {
+        "Applies to": "Dotyczy",
+        "Self": "Siebie",
+        "Other": "Inny",
+        "Object": "Obiekt",
         "(none)": "(brak)",
         "✏ Custom name...": "✏ Własna nazwa...",
         "Move at direction": "Poruszaj się w kierunku",
@@ -3981,6 +3997,10 @@ const BLOCK_TEXT_MESSAGES = {
         "else": "w przeciwnym razie",
     },
     'uk': {
+        "Applies to": "Застосовується до",
+        "Self": "Сам",
+        "Other": "Інший",
+        "Object": "Об'єкт",
         "(none)": "(немає)",
         "✏ Custom name...": "✏ Власна назва...",
         "Move at direction": "Рухатися в напрямку",
@@ -4078,6 +4098,10 @@ const BLOCK_TEXT_MESSAGES = {
         "else": "інакше",
     },
     'ru': {
+        "Applies to": "Применяется к",
+        "Self": "Сам",
+        "Other": "Другой",
+        "Object": "Объект",
         "(none)": "(нет)",
         "✏ Custom name...": "✏ Своё имя...",
         "Move at direction": "Двигаться в направлении",
@@ -4175,6 +4199,10 @@ const BLOCK_TEXT_MESSAGES = {
         "else": "иначе",
     },
     'sl': {
+        "Applies to": "Velja za",
+        "Self": "Sam",
+        "Other": "Drugi",
+        "Object": "Objekt",
         "(none)": "(nič)",
         "✏ Custom name...": "✏ Lastno ime ...",
         "Move at direction": "Premikaj se v smeri",

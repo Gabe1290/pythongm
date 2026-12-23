@@ -20,7 +20,7 @@
 
 1. 1: **Jump to x:** -200 **y:** -200 **relative**: step 200 pixels left and up. 2: **Destroy at Position** `non-solid`, `200+16`, `200+16`, **Relative:** ticked, radius 64: destroy every non-solid instance near the middle of the bomb's square. 3: **Jump to x:** 200 **y:** 200 **relative**: come back.
 2. The explosion is non-solid too, so it would destroy itself at once and never be seen. It steps 200 pixels away, fires at a point 200+16 pixels from there (back at the bomb's square), and returns.
-3. In the **📋 Event List** tab, by double-clicking *Change Instance*: **Applies to** is **Object:** `obj_bomb`.
+3. At the end of the *Change Instance* block: **Applies to:** **Object** `obj_bomb`.
 4. The first plate already changed both bombs into explosions, which removed themselves. **Change Instance** applies to every `obj_bomb` and there are none left.
 
 **Parts D and E:** completion and reflection. Part 3, step 13: the far-left sweet, at (32, 96), survives. The distance is measured to each sweet's top-left corner: that one is about 51 pixels from the blast point (80, 80); the other three are about 23 pixels from theirs.

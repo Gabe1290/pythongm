@@ -145,7 +145,9 @@ rows (e.g. a block dropped outside the event block does nothing).
       `OUTSIDE_BLOCKLY`); passes the first course's check.
 - [x] B8 — lesson 6 (level 4: triggers and bombs) (git log: "B8"). Applies to
       has no field on the Blockly block (kept, but invisible): step 4 sends
-      students to the Event List tab; TODO.md entry. The jumps are removed with
+      students to the Event List tab; TODO.md entry. (Done 2026-12-23: blocks of
+      actions with Applies to now end with a Self / Other / Object field, and
+      step 4 reads it on the block.) The jumps are removed with
       right-click Delete Block (harness task `without_jumps`).
 - [x] B9 — lesson 7 (level 5: blocks and holes) (git log: "B9"). The cat's
       rock event goes to the trash; to put it back, a fresh Snap to grid size

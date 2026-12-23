@@ -1141,7 +1141,7 @@
         {
           "depth": 1,
           "name": "🔄 Change Instance",
-          "text": "🔄 Change Instance Change Into: obj_explosion Perform Events: ✓",
+          "text": "🔄 Change Instance Change Into: obj_explosion Perform Events: ✓ Applies to: Object obj_bomb",
           "type": "custom_change_instance"
         },
         {
@@ -2295,7 +2295,7 @@
         {
           "depth": 1,
           "name": "🔄 Changer d'instance",
-          "text": "🔄 Changer d'instance Changer en: obj_explosion Exécuter les événements: ✓",
+          "text": "🔄 Changer d'instance Changer en: obj_explosion Exécuter les événements: ✓ S'applique à: Objet obj_bomb",
           "type": "custom_change_instance"
         },
         {

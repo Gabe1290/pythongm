@@ -41,7 +41,14 @@ explosion covers the walls nor change it. The course's teacher guide and
 overview state this limit; drop that note when a Depth spin box lands
 (object editor properties, written to the object JSON like `solid`).
 
-### Blockly blocks don't show or edit an action's "Applies to"
+### ~~Blockly blocks don't show or edit an action's "Applies to"~~ (DONE 2026-12-23)
+
+Done: a generated block of an action with `supports_applies_to` (Change
+Instance) ends with **Applies to:** Self / Other / Object (+ an object
+drop-down, shown only for Object), saved as `target` / `target_object`
+exactly as the Event List dialog does; an action with no target saves no
+target keys. Lesson 6 reads it on the block. `tests/test_blockly_applies_to.py`.
+Destroy keeps its hand-written self / other / object blocks.
 
 Found 2026-12-06 while writing the maze_3 Blockly course (lesson 6). An
 action's **Applies to** (`target` / `target_object`, e.g. maze_3's plate

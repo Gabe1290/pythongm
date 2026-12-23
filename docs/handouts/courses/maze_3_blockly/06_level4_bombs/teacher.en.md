@@ -6,7 +6,7 @@ Sixth lesson of *Maze 3 with Blockly* (sample **Maze — Level 3**). Students sh
 
 Level 4 adds three objects. `obj_trigger` (a plate) runs, in **When colliding with** `obj_person`, **Play Sound**, **Change Instance** (into `obj_explosion`, **Perform Events:** ticked) and **Destroy this instance**. `obj_bomb` has no blocks. `obj_explosion` steps 200 pixels aside with **Jump to x:**, runs **Destroy at Position** (`non-solid`, radius 64) aimed back at the middle of the bomb's square, jumps back, and removes itself in **Other event: Animation End**. The lesson's two ideas: an action can **apply to** other objects, and a block that hits "everything in range" can hit the object that runs it.
 
-> WARNING: **Applies to is not shown on the blocks.** The **Change Instance** block works on **Object:** `obj_bomb`, but the Blockly block has no field for it: it can neither show nor change **Applies to**. It does keep it: editing another field of the block, or saving, leaves it unchanged (checked by a round trip through the real Blockly page). Students see it in the **📋 Event List** tab (step 4). A **Change Instance** block taken fresh from the toolbox applies to the object that runs it, the plate.
+> TIP: **Applies to is shown at the end of the block.** The **Change Instance** block reads **Applies to:** **Object** `obj_bomb` (step 4); students can change it there, as in the Event List. A **Change Instance** block taken fresh from the toolbox applies to **Self**, the object that runs it: the plate.
 
 > INFO: Maths hook: the radius is a distance, `√(dx² + dy²)`. It is measured to each instance's position, its top-left corner, not its middle, which is why the smaller blast in step 13 is not symmetrical.
 
@@ -32,7 +32,7 @@ Level 4 adds three objects. `obj_trigger` (a plate) runs, in **When colliding wi
 **Modify (steps 13-14).** Step 13: click the **64** after **Radius:** and type 32. Step 14: right-click each **Jump to x:** block and choose **Delete Block** (dragging the first one would take the blocks under it along), then set **X:** and **Y:** of **Destroy at Position** to `16`. Both edits, made exactly this way in the real Blockly page, were checked in the engine: with radius 32 the far-left passage sweet survives; without the jumps the sweets still go but the explosion never appears, not even for one frame.
 
 **Common errors** (all checked in the game):
-- A **Change Instance** block taken from the toolbox (to replace one that was deleted) applies to the plate itself: the plate turns into an explosion, right under the cat, and the explosion blows the cat away; the bombs stay. Fix it in the **📋 Event List**: double-click *Change Instance* and set **Applies to** to **Object:** `obj_bomb`.
+- A **Change Instance** block taken from the toolbox (to replace one that was deleted) applies to the plate itself: the plate turns into an explosion, right under the cat, and the explosion blows the cat away; the bombs stay. Fix it on the block: set **Applies to:** to **Object** and choose `obj_bomb`.
 - **Perform Events:** unticked: explosions appear but their **When created** never runs, so nothing is cleared (**Animation End** still removes them).
 - **Other event: Animation End** deleted: the explosions stay on screen for ever.
 
@@ -41,7 +41,7 @@ Level 4 adds three objects. `obj_trigger` (a plate) runs, in **When colliding wi
 ## Vocabulary Introduced
 
 | Term | What it means here |
-| Applies to | Which object an action works on: Self, Other, or every instance of an Object (set in the Event List, not on the block) |
+| Applies to | Which object an action works on: Self, Other, or every instance of an Object (set on the block, or in the Event List) |
 | Change Instance | Turns instances into another object, at the same place |
 | Perform Events | On Change Instance: run the new object's **When created** |
 | Non-solid | Every instance whose object is not Solid |
@@ -54,7 +54,7 @@ Level 4 adds three objects. `obj_trigger` (a plate) runs, in **When colliding wi
 - What else could a plate change? (Doors into floor, monsters into sweets...)
 - Is stepping aside the only way to stop the explosion destroying itself? (A filter for one object only: `obj_diamond`.) Why might the author have chosen `non-solid`?
 - What would happen if a monster stood next to a bomb when it exploded?
-- Why might the blocks leave **Applies to** out? Is it a problem?
+- A new **Change Instance** block applies to **Self**. Why is that a sensible default?
 
 ## Differentiation
 
@@ -71,7 +71,7 @@ Level 4 adds three objects. `obj_trigger` (a plate) runs, in **When colliding wi
 
 1. 1: **Jump to x:** -200 **y:** -200 **relative**: step 200 pixels left and up. 2: **Destroy at Position** `non-solid`, `200+16`, `200+16`, **Relative:** ticked, radius 64: destroy every non-solid instance near the middle of the bomb's square. 3: **Jump to x:** 200 **y:** 200 **relative**: come back.
 2. The explosion is non-solid too, so it would destroy itself at once and never be seen. It steps 200 pixels away, fires at a point 200+16 pixels from there (back at the bomb's square), and returns.
-3. In the **📋 Event List** tab, by double-clicking *Change Instance*: **Applies to** is **Object:** `obj_bomb`.
+3. At the end of the *Change Instance* block: **Applies to:** **Object** `obj_bomb`.
 4. The first plate already changed both bombs into explosions, which removed themselves. **Change Instance** applies to every `obj_bomb` and there are none left.
 
 **Parts D and E:** completion and reflection. Part 3, step 13: the far-left sweet, at (32, 96), survives. The distance is measured to each sweet's top-left corner: that one is about 51 pixels from the blast point (80, 80); the other three are about 23 pixels from theirs.

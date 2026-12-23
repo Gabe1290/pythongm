@@ -20,7 +20,7 @@
 
 1. 1 : **Sauter à x:** -200 **y:** -200 **relatif** : s'écarter de 200 pixels vers la gauche et vers le haut. 2 : **Détruire à une position** `non solide`, `200+16`, `200+16`, **Relatif:** coché, rayon 64 : détruire toutes les instances non solides près du milieu de la case de la bombe. 3 : **Sauter à x:** 200 **y:** 200 **relatif** : revenir.
 2. L'explosion est non solide elle aussi, donc elle se détruirait tout de suite et on ne la verrait jamais. Elle s'écarte de 200 pixels, tire sur un point situé à 200+16 pixels de là (de nouveau sur la case de la bombe), et revient.
-3. Dans l'onglet **📋 Liste des événements**, en double-cliquant sur *Changer d'instance* : **S'applique à** vaut **Objet :** `obj_bomb`.
+3. À la fin du bloc *Changer d'instance* : **S'applique à:** **Objet** `obj_bomb`.
 4. La première plaque a déjà changé les deux bombes en explosions, qui se sont supprimées. **Changer d'instance** s'applique à toutes les `obj_bomb`, et il n'en reste aucune.
 
 **Parties D et E :** réalisation et bilan. Partie 3, étape 13 : le bonbon tout à gauche, en (32, 96), reste. La distance est mesurée jusqu'au coin en haut à gauche de chaque bonbon : celui-là est à environ 51 pixels du point visé (80, 80) ; les trois autres sont à environ 23 pixels du leur.

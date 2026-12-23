@@ -594,6 +594,33 @@
         }
 
         /**
+         * GM's "Applies to" on a generated block (an action with supports_applies_to, e.g.
+         * Change Instance): Self / Other / Object, and the object drop-down shown only for
+         * Object. Saved as `target` / `target_object`, exactly like the Event List's action
+         * dialog (events/action_editor.py). TODO.md "Blockly blocks don't show or edit an
+         * action's Applies to" (2026-12-06).
+         */
+        function addAppliesToInput(block, label) {
+            var objectField = createAssetField('objects', '', [[_assetEmptyLabel(), '']]);
+            var targetField = new Blockly.FieldDropdown([
+                [blockText('Self'), 'self'], [blockText('Other'), 'other'], [blockText('Object'), 'object']
+            ], function(value) {
+                objectField.setVisible(value === 'object');
+                var b = this.getSourceBlock();
+                if (b && b.rendered) {
+                    if (b.queueRender) b.queueRender(); else if (b.render) b.render();
+                }
+                return value;
+            });
+            var input = block.appendDummyInput('APPLIES_TO');
+            if (label) input.appendField(label);
+            input.appendField(blockText('Applies to') + ':')
+                 .appendField(targetField, 'TARGET')
+                 .appendField(objectField, 'TARGET_OBJECT');
+            objectField.setVisible(false);
+        }
+
+        /**
          * Create a dynamic Blockly dropdown field that is populated from
          * window.BLOCKLY_ASSET_LISTS[assetKey]. The current value is always
          * preserved (even if it's not in the list, e.g. an asset that was
@@ -3954,6 +3981,10 @@
                                 }
                             }
 
+                            if (d.supports_applies_to) {
+                                addAppliesToInput(this, params.length === 0 ? null : (firstDone ? null : label));
+                            }
+
                             if (hasInlineInputs) {
                                 this.setInputsInline(true);
                             }
@@ -4037,6 +4068,19 @@
                 }
             }
 
+            // Applies to: written when it is not Self, or when the action already carried a
+            // target (so a block fresh from the toolbox saves exactly as before). The field wins
+            // over the remembered original below.
+            if (def.supports_applies_to) {
+                var target = block.getFieldValue('TARGET') || 'self';
+                var hadTarget = block.pygmExtraParams &&
+                    ('target' in block.pygmExtraParams || 'target_object' in block.pygmExtraParams);
+                if (target !== 'self' || hadTarget) {
+                    params.target = target;
+                    params.target_object = target === 'object' ? (block.getFieldValue('TARGET_OBJECT') || '') : '';
+                }
+            }
+
             // docs/BLOCKLY_BLOCK_AUDIT_2026-10-08.md B5: this generic
             // dynamic-block path builds `params` from ONLY the action's
             // declared ActionParameter list, same gap as the hand-written
@@ -4087,6 +4131,12 @@
                         field.setValue(String(value));
                     }
                 }
+            }
+
+            if (def.supports_applies_to && block.getField('TARGET')) {
+                var target = params.target;                       // 'sel' / '' / absent: Self
+                block.setFieldValue((target === 'other' || target === 'object') ? target : 'self', 'TARGET');
+                if (params.target_object) block.getField('TARGET_OBJECT').setValue(String(params.target_object));
             }
         };
 
