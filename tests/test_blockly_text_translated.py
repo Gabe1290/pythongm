@@ -80,7 +80,8 @@ ALLOWED = {
     "pt": _EVERYWHERE | _ENGLISH_KEYCAPS | {
         "Script:", "Sensor:", "Sprite:", "Volume:", "global", "horizontal", "item", "mouse",
         "mouse x", "mouse y", "vertical", "3 - Central",
-    },
+    },    # Japanese: provisional, trimmed to what the render shows.
+    "ja": _EVERYWHERE | _ENGLISH_KEYCAPS,
 }
 
 
@@ -119,6 +120,24 @@ def test_every_block_is_built(audit):
     # The audit really reached the blocks this test is about.
     for block in ("if_condition", "event_mouse", "event_thymio_tap", "custom_microbit_read_sensor"):
         assert block in audit["en"], block
+
+
+# Words where our own table (BLOCKLY_MSG_TRANSLATIONS) differs from Blockly's bundled message file:
+# the page must show ours. Until 2026-12-24 the widget loaded Blockly's file AFTER applying the
+# table, so Blockly's won ("arredonda", "true") and the table never took effect.
+OUR_WORDING = {
+    "pt": ("math_round", "arredondar"),   # Blockly's pt.js: "arredonda"
+    "ja": ("logic_boolean", "真"),        # Blockly's ja.js: "true"
+    "es": ("math_single", "valor absoluto"),  # Blockly's es.js: "absoluto"
+}
+
+
+@pytest.mark.parametrize("lang", sorted(OUR_WORDING))
+def test_our_blockly_wording_wins_over_blocklys_file(audit, lang):
+    if lang not in audit:
+        pytest.skip(f"no {lang} result")
+    block, word = OUR_WORDING[lang]
+    assert word in audit[lang][block], (lang, block, audit[lang][block])
 
 
 @pytest.mark.parametrize("lang", sorted(ALLOWED))

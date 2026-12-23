@@ -1010,9 +1010,9 @@ name these blocks in English to match the screen, would then need the same conve
 
 ### The Blockly WORKSPACE is translated in only 5 of the 11 languages (found 2026-11-22)
 
-**Update 2026-12-24: 9 of 11 now** -- Russian (2026-11-23), Slovenian (2026-12-13), Spanish
-(2026-12-23) and Portuguese (2026-12-24) were added (`docs/OPEN_WORK_2026-11-22.md` U3-U6 is the
-resume state). Still English: **ja, zh**. The note below is the original.
+**Update 2026-12-24: 10 of 11 now** -- Russian (2026-11-23), Slovenian (2026-12-13), Spanish
+(2026-12-23), Portuguese and Japanese (2026-12-24) were added (`docs/OPEN_WORK_2026-11-22.md` U3-U7
+is the resume state). Still English: **zh**. The note below is the original.
 
 `editors/object_editor/blockly/blockly_i18n.js`'s `BLOCK_MESSAGES` / `CATEGORY_MESSAGES` /
 `BLOCKLY_MSG_TRANSLATIONS` (and now `THYMIO_BLOCK_MESSAGES`) have fr, pl, de, it and uk only. In

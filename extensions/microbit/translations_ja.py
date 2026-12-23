@@ -116,3 +116,24 @@ EVENTS = {
     "microbit_radio_received": "無線メッセージを受信",
     "microbit_sound_done": "音が終わった",
 }
+
+# The labels of its drop-down values (the block still stores the English value).
+CHOICES = {
+    "ab": "A+B",
+    "logo": "ロゴ",
+    "shake": "振った",
+    "face up": "画面が上",
+    "face down": "画面が下",
+    "freefall": "自由落下",
+    "accelerometer x": "加速度 x",
+    "accelerometer y": "加速度 y",
+    "accelerometer z": "加速度 z",
+    "acceleration strength": "加速度の強さ",
+    "compass heading": "方位",
+    "light level": "明るさ",
+    "temperature": "温度",
+    "sound level": "音の大きさ",
+    "pin 0 analog": "ピン0 アナログ",
+    "pin 1 analog": "ピン1 アナログ",
+    "pin 2 analog": "ピン2 アナログ",
+}

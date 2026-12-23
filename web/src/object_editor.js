@@ -21,7 +21,8 @@ async function waitFor(test, timeout = 20000) {
 }
 
 /** What the desktop does for the IDE language (blockly_widget._set_blockly_language): Blockly's own message
- *  file for the built-in blocks, then setBlocklyLanguage, both before any block is registered. */
+ *  file for the built-in blocks, then setBlocklyLanguage and our own wording on top of Blockly's file
+ *  (applyBlocklyMsgTranslations), all before any block is registered. */
 async function applyBlocklyLanguage(win, lang) {
   if (!lang || lang === 'en') return;
   await new Promise((resolve) => {
@@ -32,6 +33,7 @@ async function applyBlocklyLanguage(win, lang) {
     win.document.head.append(script);
   });
   if (typeof win.setBlocklyLanguage === 'function') win.setBlocklyLanguage(lang);
+  if (typeof win.applyBlocklyMsgTranslations === 'function') win.applyBlocklyMsgTranslations(lang);
 }
 
 /** The labels summarizeIssues fills in, in the interface language. */

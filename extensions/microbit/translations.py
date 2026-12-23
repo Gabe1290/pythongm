@@ -173,7 +173,7 @@ _LANGUAGES = {
 _CHOICES = {"fr": _CHOICES_FR}
 for _lang, _module in (("de", translations_de), ("it", translations_it), ("ru", translations_ru),
                        ("uk", translations_uk), ("pl", translations_pl), ("sl", translations_sl),
-                       ("es", translations_es), ("pt", translations_pt)):
+                       ("es", translations_es), ("pt", translations_pt), ("ja", translations_ja)):
     _CHOICES[_lang] = _module.CHOICES
 
 PLUGIN_GENERATED_BLOCK_TRANSLATIONS = {

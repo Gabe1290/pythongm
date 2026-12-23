@@ -518,9 +518,13 @@ class BlocklyWidget(QWidget):
             except OSError as e:
                 logger.debug(f"Blockly message file not loaded ({messages}): {e}")
 
-        # Call JavaScript function to set the language
+        # Call JavaScript function to set the language, then re-apply our own Blockly.Msg wording
+        # (BLOCKLY_MSG_TRANSLATIONS, blockly_i18n.js): the page applied it once at load, before the
+        # message file above replaced Blockly.Msg -- without this second pass Blockly's file wins and
+        # the table never takes effect.
         self.web_view.page().runJavaScript(
             f"if (typeof setBlocklyLanguage !== 'undefined') {{ setBlocklyLanguage('{current_lang}'); }}"
+            f" if (typeof applyBlocklyMsgTranslations !== 'undefined') {{ applyBlocklyMsgTranslations('{current_lang}'); }}"
         )
 
     def setup_web_channel(self):
