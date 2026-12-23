@@ -97,6 +97,7 @@ class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin
         self.setup_ui()
         self.setup_connections()
         self.restore_geometry()
+        self.apply_toolbar_visibility()
 
         # One-time cleanup of pre-rc.12 in-place sample paths that may
         # be sitting in the user's recent_projects from older sessions.

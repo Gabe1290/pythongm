@@ -404,6 +404,11 @@ Einige Änderungen erfordern möglicherweise einen Neustart der IDE, um wirksam 
         <source>Once a day, ask GitHub whether a newer PyGameMaker exists and show a notice if so. Nothing is installed without your click, and only the PyGameMaker version is sent. Help &gt; Check for Updates works even when this is off.</source>
         <translation>Einmal täglich bei GitHub nachfragen, ob es eine neuere PyGameMaker-Version gibt, und gegebenenfalls einen Hinweis anzeigen. Ohne Ihren Klick wird nichts installiert, und es wird nur die PyGameMaker-Version gesendet. Hilfe &gt; Nach Updates suchen funktioniert auch, wenn diese Option ausgeschaltet ist.</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Show toolbar</source>
+        <translation>Werkzeugleiste anzeigen</translation>
+    </message>
 </context>
 <context>
     <name>PyGameMakerIDE</name>

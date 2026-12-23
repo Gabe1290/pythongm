@@ -483,6 +483,11 @@ class MenuBuilderMixin:
             toolbar = self.addToolBar(self.tr("Main"))
             toolbar.setObjectName("MainToolbar")
         toolbar.setMovable(False)
+        # Not offered in the right-click menu of the menu bar / toolbar:
+        # students unticked it there by accident, and the saved window layout
+        # then kept it hidden at every start. Its visibility is the
+        # 'Show toolbar' preference (apply_toolbar_visibility).
+        toolbar.toggleViewAction().setVisible(False)
         # docs/KID_UI_SIMPLIFICATION_PLAN.md Phase 2.5: bigger click
         # targets for the junior tier. Unlike the theme/font defaults in
         # main.py's setup_application(), there's no saved-preference
@@ -582,6 +587,15 @@ class MenuBuilderMixin:
         apply_toolbar_contributions(self, toolbar)
 
         toolbar.update()
+
+    def apply_toolbar_visibility(self):
+        """Show or hide the main toolbar from the 'Show toolbar' preference.
+        Called after the saved window layout is restored (which may hold a
+        toolbar hidden by an older version) and after Preferences closes."""
+        from utils.config import Config
+        toolbar = self.findChild(QToolBar, "MainToolbar")
+        if toolbar is not None:
+            toolbar.setVisible(Config.get_appearance_config()['show_toolbar'])
 
     def create_status_bar(self):
         self.status_bar = self.statusBar()

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The toolbar can no longer be hidden by accident.** Students right-clicked the menu bar, unticked the toolbar, and it then stayed hidden at every start. It is no longer offered in that menu; whether it shows is now the **Show toolbar** checkbox in Preferences > Appearance (on by default), and a toolbar hidden by an older version comes back at the next start.
+
 ## [1.9.0] - 2026-12-22
 
 ### Changed

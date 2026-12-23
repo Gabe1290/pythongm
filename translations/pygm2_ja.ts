@@ -3704,6 +3704,11 @@ Some changes may require restarting the IDE to take effect.</source>
         <source>Once a day, ask GitHub whether a newer PyGameMaker exists and show a notice if so. Nothing is installed without your click, and only the PyGameMaker version is sent. Help &gt; Check for Updates works even when this is off.</source>
         <translation>1 日に 1 回、新しい PyGameMaker があるかを GitHub に問い合わせ、ある場合はお知らせを表示します。クリックしない限り何もインストールされず、送信されるのは PyGameMaker のバージョンだけです。「ヘルプ &gt; 更新を確認」はこの設定がオフでも使えます。</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Show toolbar</source>
+        <translation>ツールバーを表示</translation>
+    </message>
 </context>
 <context>
     <name>PlaygroundEditor</name>

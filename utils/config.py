@@ -333,6 +333,9 @@ class Config:
             'theme': appearance_config.get('theme', 'default'),
             'ui_scale': appearance_config.get('ui_scale', 1.0),
             'show_tooltips': appearance_config.get('show_tooltips', True),
+            # The main toolbar is shown unless Preferences turns it off; it
+            # can no longer be hidden from the right-click menu.
+            'show_toolbar': appearance_config.get('show_toolbar', True) is not False,
         }
 
     @classmethod

@@ -404,6 +404,11 @@ Nekatere spremembe lahko zahtevajo ponovni zagon IDE, da začnejo veljati.</tran
         <source>Once a day, ask GitHub whether a newer PyGameMaker exists and show a notice if so. Nothing is installed without your click, and only the PyGameMaker version is sent. Help &gt; Check for Updates works even when this is off.</source>
         <translation>Enkrat na dan vpraša GitHub, ali obstaja novejša različica PyGameMakerja, in v tem primeru prikaže obvestilo. Brez vašega klika se nič ne namesti, pošlje pa se le različica PyGameMakerja. Pomoč &gt; Preveri posodobitve deluje tudi, ko je ta možnost izklopljena.</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Show toolbar</source>
+        <translation>Pokaži orodno vrstico</translation>
+    </message>
 </context>
 <context>
     <name>PyGameMakerIDE</name>

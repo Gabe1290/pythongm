@@ -169,6 +169,10 @@ class PreferencesDialog(QDialog):
         self.tooltips_check = QCheckBox(self.tr("Show tooltips"))
         theme_form.addRow("", self.tooltips_check)
 
+        # Show the main toolbar (the row of icons under the menus)
+        self.toolbar_check = QCheckBox(self.tr("Show toolbar"))
+        theme_form.addRow("", self.toolbar_check)
+
         appearance_layout.addWidget(theme_group)
         appearance_layout.addStretch()
 
@@ -415,6 +419,7 @@ class PreferencesDialog(QDialog):
         self.theme_combo.setCurrentText(appearance_config['theme'].title())
         self.scale_spin.setValue(appearance_config['ui_scale'])
         self.tooltips_check.setChecked(appearance_config['show_tooltips'])
+        self.toolbar_check.setChecked(appearance_config['show_toolbar'])
 
         # Editor settings
         editor_config = Config.get_editor_config()
@@ -521,7 +526,8 @@ class PreferencesDialog(QDialog):
         Config.set_appearance_config(
             theme=self.theme_combo.currentText().lower(),
             ui_scale=self.scale_spin.value(),
-            show_tooltips=self.tooltips_check.isChecked()
+            show_tooltips=self.tooltips_check.isChecked(),
+            show_toolbar=self.toolbar_check.isChecked()
         )
 
         # Apply theme immediately

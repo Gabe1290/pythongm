@@ -33,6 +33,7 @@ class DialogsMixin:
             from dialogs.preferences_dialog import PreferencesDialog
             dialog = PreferencesDialog(self)
             dialog.exec()
+            self.apply_toolbar_visibility()
 
     def configure_blockly(self):
         """Open Blockly configuration dialog to customize available blocks"""
