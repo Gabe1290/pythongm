@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Primeira fusão</h1>
+
+    <p>Agora vamos fazer cerejas caírem do céu e ensinar à cesta o que
+    fazer quando uma cai dentro dela.</p>
+
+    <h2>Crie o sprite da cereja</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um novo sprite chamado <code>spr_fruit_cherry</code></li>
+            <li>Defina o tamanho como <strong>20&times;20</strong> e desenhe um pequeno círculo vermelho</li>
+        </ol>
+    </div>
+
+    <h2>Crie o objeto da cereja</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um novo objeto chamado <code>obj_fruit_cherry</code></li>
+            <li>Defina o sprite dele como <code>spr_fruit_cherry</code></li>
+            <li>Clique na aba <strong>Blockly</strong> e adicione estes dois eventos:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Outro evento: Fora da sala</span><br>
+            <span class="block block-instance block-indent">Destruir esta instância</span>
+        </div>
+        <p>O primeiro evento a faz cair. O segundo a remove sem alarde se
+        ela chegar ao fundo da sala sem ser pega &mdash; nada
+        se acumula, e sempre vem outra a caminho.</p>
+        <div class="info">
+            <strong>Como encontrar "Fora da sala":</strong> não é um bloco próprio
+            &mdash; na categoria <strong>Eventos</strong> da caixa de ferramentas do Blockly,
+            procure o bloco <strong>Outro evento:</strong>, arraste-o e depois
+            escolha "Fora da sala" na lista suspensa dele.
+        </div>
+    </div>
+
+    <h2>Crie o gerador de cerejas</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um novo objeto chamado <code>obj_spawn_cherry</code> &mdash; ele não precisa de
+            <strong>nenhum sprite</strong>: é invisível e só faz aparecer cerejas</li>
+            <li>Clique na aba <strong>Blockly</strong> e adicione estes dois eventos:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-control block-indent">Definir alarme <span class="block-num">0</span> para <span class="block-num">90</span> passos</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Quando o alarme 0 tocar</span><br>
+            <span class="block block-instance block-indent">Criar <span class="block-num">obj_fruit_cherry</span> em x: <span class="block-num">inteiro aleatório de 0 a 620</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Definir alarme <span class="block-num">0</span> para <span class="block-num">90</span> passos</span>
+        </div>
+        <p>O alarme é definido de novo cada vez que toca, então chega uma cereja
+        nova mais ou menos a cada <strong>1,5 segundo</strong>. Para o <strong>x</strong>,
+        arraste um bloco <strong>inteiro aleatório de ... a ...</strong> (categoria
+        Math) para o encaixe x, com <strong>0</strong> e
+        <strong>620</strong> &mdash; a sala tem <strong>640</strong> de largura e
+        a cereja <strong>20</strong>, então 620 (640&minus;20) é o ponto mais
+        à direita em que ela pode aparecer e ainda caber inteira dentro da
+        sala.</p>
+        <ol>
+            <li>Abra <code>room_main</code> e coloque um <code>obj_spawn_cherry</code>
+            em qualquer lugar &mdash; ele não vai aparecer quando você jogar.</li>
+        </ol>
+    </div>
+
+    <h2>A cesta começa carregando uma cereja</h2>
+    <div class="step">
+        <ol>
+            <li>Abra <code>obj_player</code>, dê um duplo clique no campo de sprite dele e troque-o
+            de <code>spr_basket_empty</code> por um novo sprite <code>spr_basket_cherry</code></li>
+            <li>Defina o tamanho como <strong>56&times;40</strong>, desenhe a mesma tigela de
+            antes e acrescente dentro um pequeno círculo vermelho para a cereja</li>
+        </ol>
+        <p>A partir de agora, a imagem da cesta sempre mostra o que ela
+        carrega. Ela começa carregando uma cereja, por isso não é preciso se preocupar
+        com uma "cesta vazia".</p>
+    </div>
+
+    <h2>Lembrar a pontuação e o que você carrega</h2>
+    <div class="step">
+        <ol>
+            <li>Ainda na aba Blockly de <code>obj_player</code>, adicione este evento:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-score block-indent">Definir pontuação para <span class="block-num">0</span></span><br>
+            <span class="block block-instance block-indent">Definir variável Variável: held_level Valor: <span class="block-num">1</span> Âmbito: self Relativo: não</span>
+        </div>
+        <p><code>held_level</code> é um número que nós inventamos: <strong>1</strong>
+        quer dizer "carrega uma cereja", <strong>2</strong> vai querer dizer "carrega um morango",
+        e assim por diante. É assim que a cesta lembra o que carrega.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-score block-indent">Mostrar pontuação em x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <h2>Pegar uma cereja</h2>
+    <div class="step">
+        <ol>
+            <li>Adicione um evento de <strong>colisão</strong> com <code>obj_fruit_cherry</code>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao colidir com obj_fruit_cherry</span><br>
+            <span class="block block-control block-indent">Se a variável <span class="block-num">held_level</span> == <span class="block-num">1</span> então</span><br>
+            <span class="block block-instance block-indent2">Definir variável Variável: held_level Valor: <span class="block-num">2</span> Âmbito: self Relativo: não</span><br>
+            <span class="block block-score block-indent2">Somar à pontuação <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent2">Definir sprite para <span class="block-num">spr_basket_strawberry</span></span><br>
+            <span class="block block-control block-indent">senão</span><br>
+            <span class="block block-score block-indent2">Somar à pontuação <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Destruir a outra instância</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>O que isto faz:</strong> <code>held_level</code> começa em <strong>1</strong>
+            (uma cereja), e uma cereja que cai também é "nível 1" &mdash;
+            elas <strong>combinam</strong>, então é executado o ramo <em>Se</em>: a cesta passa para o
+            nível 2 (um morango), você ganha <strong>10</strong> pontos e a imagem da cesta
+            muda. Se algum dia você pegar uma cereja carregando já
+            algo maior, elas não combinam, então é executado o ramo <em>Senão</em>:
+            só <strong>1</strong> ponto, e nada mais muda. Nos dois casos, a
+            cereja pega (a <em>outra</em> instância da colisão &mdash; não a
+            cesta) desaparece.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste o seu jogo!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
+        <ul>
+            <li>Pegue uma cereja que cai &rarr; a cesta vira um <strong>morango</strong>
+            e a pontuação sobe <strong>10</strong></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clique em "Próximo" para acrescentar morangos e fundir até uma laranja &mdash; é
+        de novo exatamente a mesma receita.
+    </div>
+</body>
+</html>

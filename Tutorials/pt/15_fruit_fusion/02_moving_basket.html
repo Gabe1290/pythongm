@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: Cesta que se move</h1>
+
+    <p>Vamos começar com uma cesta que se move para a esquerda e para a direita com as setas.</p>
+
+    <h2>Crie um novo projeto</h2>
+    <div class="step">
+        <ol>
+            <li>Vá a <code>Arquivo &gt; Novo Projeto</code></li>
+            <li>Nomeie-o <strong>FruitFusion</strong></li>
+        </ol>
+    </div>
+
+    <h2>Crie o sprite da cesta</h2>
+    <div class="step">
+        <ol>
+            <li>Clique com o botão direito em <strong>Sprites</strong> na árvore de recursos &rarr; <strong>Criar Novo Sprite</strong></li>
+            <li>Nomeie-o <code>spr_basket_empty</code></li>
+            <li>Dê um duplo clique nele para abrir o Editor de Sprites e defina o tamanho como <strong>56&times;40</strong></li>
+            <li>Desenhe uma tigela marrom simples, mais larga em cima</li>
+            <li>Pressione <strong>Ctrl+S</strong> para salvar</li>
+        </ol>
+        <div class="info">
+            Prefere usar imagens prontas em vez de desenhar as suas? Há
+            uma página extra sobre isso no fim deste tutorial &mdash; por
+            enquanto, desenhe algo simples e siga em frente.
+        </div>
+    </div>
+
+    <h2>Crie o objeto da cesta</h2>
+    <div class="step">
+        <ol>
+            <li>Clique com o botão direito em <strong>Objetos</strong> &rarr; <strong>Criar Novo Objeto</strong></li>
+            <li>Nomeie-o <code>obj_player</code></li>
+            <li>Defina o sprite dele como <code>spr_basket_empty</code></li>
+        </ol>
+    </div>
+
+    <h2>Coloque a cesta na sala</h2>
+    <div class="step">
+        <ol>
+            <li>Clique com o botão direito em <strong>Salas</strong> &rarr; <strong>Criar Nova Sala</strong> e nomeie-a <code>room_main</code></li>
+            <li>Abra a sala (duplo clique). Ela já tem <strong>640&times;480</strong>, o tamanho de que este jogo precisa</li>
+            <li>Coloque <code>obj_player</code> <strong>embaixo, no centro</strong></li>
+        </ol>
+    </div>
+
+    <h2>Acrescente o movimento da cesta</h2>
+    <div class="step">
+        <ol>
+            <li>Dê um duplo clique em <code>obj_player</code> para abrir o Editor de Objetos</li>
+            <li>Clique na aba <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Mover para a esquerda</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Teclado: Seta para a esquerda (mantida)</span><br>
+            <span class="block block-move block-indent">definir velocidade horizontal para <span class="block-num">-5</span></span>
+        </div>
+    </div>
+
+    <h2>Mover para a direita</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Teclado: Seta para a direita (mantida)</span><br>
+            <span class="block block-move block-indent">definir velocidade horizontal para <span class="block-num">5</span></span>
+        </div>
+    </div>
+
+    <h2>Parar quando nenhuma tecla está pressionada</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Teclado: nenhuma tecla</span><br>
+            <span class="block block-move block-indent">parar o movimento</span>
+        </div>
+    </div>
+
+    <div class="step">
+        <p>Você deve ter <strong>3 blocos de evento</strong>.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste o seu jogo!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
+        <ul>
+            <li>Use as setas <strong>esquerda</strong> e <strong>direita</strong> para mover a cesta</li>
+            <li>Por enquanto ela pode sair da tela &mdash; as frutas vêm a seguir!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clique em "Próximo" para fazer a primeira fruta cair do céu.
+    </div>
+</body>
+</html>

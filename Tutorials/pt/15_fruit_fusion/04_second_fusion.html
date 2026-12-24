@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Segunda fusão</h1>
+
+    <div class="highlight">
+        <strong>Repare numa coisa:</strong> esta fase inteira são <em>exatamente os mesmos
+        quatro passos</em> da fase 2, só que com "morango" em vez de "cereja"
+        e os números 2/3 em vez de 1/2. Depois de construir um nível de
+        fruta, você já sabe construir o seguinte.
+    </div>
+
+    <h2>Crie o sprite e o objeto do morango</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um sprite <code>spr_fruit_strawberry</code>, de 26&times;26, um círculo
+            vermelho-rosado</li>
+            <li>Crie um objeto <code>obj_fruit_strawberry</code> com esse sprite</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Outro evento: Fora da sala</span><br>
+            <span class="block block-instance block-indent">Destruir esta instância</span>
+        </div>
+        <div class="info">
+            De novo o bloco <strong>Outro evento:</strong> (categoria Eventos)
+            &mdash; escolha "Fora da sala" na lista suspensa dele.
+        </div>
+    </div>
+
+    <h2>Crie o gerador de morangos</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um objeto <code>obj_spawn_strawberry</code> (sem sprite)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-control block-indent">Definir alarme <span class="block-num">0</span> para <span class="block-num">120</span> passos</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Quando o alarme 0 tocar</span><br>
+            <span class="block block-instance block-indent">Criar <span class="block-num">obj_fruit_strawberry</span> em x: <span class="block-num">inteiro aleatório de 0 a 614</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Definir alarme <span class="block-num">0</span> para <span class="block-num">120</span> passos</span>
+        </div>
+        <p>Uma espera um pouco mais longa (<strong>120</strong> passos, 2 segundos) que a do
+        gerador de cerejas &mdash; dois tipos de fruta caindo no mesmo ritmo seriam muita coisa
+        para acompanhar ao mesmo tempo. O <strong>614</strong> (em vez de 620) é porque o
+        morango tem <strong>26</strong> de largura em vez de 20: 640&minus;26 = 614.</p>
+        <ol>
+            <li>Abra <code>room_main</code> e coloque um <code>obj_spawn_strawberry</code> em qualquer lugar</li>
+        </ol>
+    </div>
+
+    <h2>A cesta carrega um morango</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um novo sprite <code>spr_basket_orange</code></li>
+            <li>Defina o tamanho como <strong>56&times;40</strong>, desenhe a mesma tigela de
+            antes e acrescente dentro um círculo laranja</li>
+        </ol>
+    </div>
+
+    <h2>Pegar um morango</h2>
+    <div class="step">
+        <ol>
+            <li>Abra a aba Blockly de <code>obj_player</code> e adicione outro evento de colisão:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao colidir com obj_fruit_strawberry</span><br>
+            <span class="block block-control block-indent">Se a variável <span class="block-num">held_level</span> == <span class="block-num">2</span> então</span><br>
+            <span class="block block-instance block-indent2">Definir variável Variável: held_level Valor: <span class="block-num">3</span> Âmbito: self Relativo: não</span><br>
+            <span class="block block-score block-indent2">Somar à pontuação <span class="block-num">20</span></span><br>
+            <span class="block block-instance block-indent2">Definir sprite para <span class="block-num">spr_basket_orange</span></span><br>
+            <span class="block block-control block-indent">senão</span><br>
+            <span class="block block-score block-indent2">Somar à pontuação <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Destruir a outra instância</span>
+        </div>
+        <p>É o mesmo padrão da fase anterior: uma captura que combina (você carrega um
+        morango, nível 2, e pega um morango) se funde numa laranja
+        (nível 3) e vale mais pontos, porque foram precisos mais passos para chegar
+        até ali.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste o seu jogo!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
+        <ul>
+            <li>Pegue uma cereja e depois um morango &rarr; a cesta acaba virando uma
+            <strong>laranja</strong>, e você somou <strong>10 + 20 = 30</strong> pontos</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clique em "Próximo" para a última fusão &mdash; com ela você vence o jogo.
+    </div>
+</body>
+</html>

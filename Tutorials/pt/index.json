@@ -174,6 +174,20 @@
                 "03_minimap.html",
                 "04_status_bar.html"
             ]
+        },
+        {
+            "title": "Fusão de frutas: pegue e funda!",
+            "folder": "15_fruit_fusion",
+            "description": "Pegue as frutas que caem e funda as iguais em algo maior -- vença fazendo uma melancia!",
+            "thumbnail": "thumbnails/15_fruit_fusion.png",
+            "pages": [
+                "01_introduction.html",
+                "02_moving_basket.html",
+                "03_first_fusion.html",
+                "04_second_fusion.html",
+                "05_winning.html",
+                "06_import_sprites.html"
+            ]
         }
     ]
 }

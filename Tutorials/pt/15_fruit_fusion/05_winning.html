@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 4: Vencer</h1>
+
+    <p>Mais uma fruta, mais uma fusão &mdash; e desta vez, fundir até
+    o topo vence o jogo.</p>
+
+    <h2>Crie o sprite e o objeto da laranja</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um sprite <code>spr_fruit_orange</code>, de 32&times;32, um círculo laranja</li>
+            <li>Crie um objeto <code>obj_fruit_orange</code> com esse sprite</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Outro evento: Fora da sala</span><br>
+            <span class="block block-instance block-indent">Destruir esta instância</span>
+        </div>
+        <div class="info">
+            De novo o bloco <strong>Outro evento:</strong> (categoria Eventos)
+            &mdash; escolha "Fora da sala" na lista suspensa dele.
+        </div>
+    </div>
+
+    <h2>Crie o gerador de laranjas</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um objeto <code>obj_spawn_orange</code> (sem sprite)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-control block-indent">Definir alarme <span class="block-num">0</span> para <span class="block-num">150</span> passos</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Quando o alarme 0 tocar</span><br>
+            <span class="block block-instance block-indent">Criar <span class="block-num">obj_fruit_orange</span> em x: <span class="block-num">inteiro aleatório de 0 a 608</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Definir alarme <span class="block-num">0</span> para <span class="block-num">150</span> passos</span>
+        </div>
+        <p><strong>608</strong> porque a laranja tem <strong>32</strong> de largura:
+        640&minus;32 = 608 &mdash; a mesma conta da cereja e do morango,
+        só que com o tamanho desta fruta.</p>
+        <ol>
+            <li>Abra <code>room_main</code> e coloque um <code>obj_spawn_orange</code> em qualquer lugar</li>
+        </ol>
+        <p><strong>Não existe "melancia que cai"</strong>, nem sprite nem gerador &mdash; uma
+        melancia é só algo em que a sua cesta se transforma, nunca algo
+        que cai do céu. É a meta, não um ingrediente.</p>
+    </div>
+
+    <h2>Construa a sala de vitória</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um objeto <code>obj_win_text</code> &mdash; ele não precisa de sprite</li>
+            <li>Abra a aba Blockly dele e adicione estes dois eventos:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-draw block-indent">Desenhar texto <span class="block-text">YOU WIN! You made a watermelon!</span> em x: <span class="block-num">120</span> y: <span class="block-num">220</span></span><br>
+            <span class="block block-draw block-indent">Desenhar texto <span class="block-text">Press SPACE to play again</span> em x: <span class="block-num">190</span> y: <span class="block-num">260</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tecla pressionada: Espaço</span><br>
+            <span class="block block-game block-indent">Reiniciar jogo</span>
+        </div>
+        <ol>
+            <li>Crie uma nova sala chamada <code>room_win</code></li>
+            <li>Dê a ela uma cor de fundo viva e festiva (verde-claro ou dourado)</li>
+            <li>Coloque dentro uma instância de <code>obj_win_text</code> em qualquer lugar</li>
+        </ol>
+    </div>
+
+    <h2>A cesta carrega uma melancia</h2>
+    <div class="step">
+        <ol>
+            <li>Crie um novo sprite <code>spr_basket_watermelon</code></li>
+            <li>Defina o tamanho como <strong>56&times;40</strong>, desenhe a mesma tigela de
+            antes e acrescente dentro um círculo verde com listras de melancia</li>
+        </ol>
+    </div>
+
+    <h2>Pegar uma laranja</h2>
+    <div class="step">
+        <ol>
+            <li>Abra a aba Blockly de <code>obj_player</code> e adicione o último evento de colisão:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao colidir com obj_fruit_orange</span><br>
+            <span class="block block-control block-indent">Se a variável <span class="block-num">held_level</span> == <span class="block-num">3</span> então</span><br>
+            <span class="block block-instance block-indent2">Definir variável Variável: held_level Valor: <span class="block-num">4</span> Âmbito: self Relativo: não</span><br>
+            <span class="block block-score block-indent2">Somar à pontuação <span class="block-num">50</span></span><br>
+            <span class="block block-instance block-indent2">Definir sprite para <span class="block-num">spr_basket_watermelon</span></span><br>
+            <span class="block block-room block-indent2">Ir para a sala <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">senão</span><br>
+            <span class="block block-score block-indent2">Somar à pontuação <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Destruir a outra instância</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>O que isto faz:</strong> o mesmo padrão das duas primeiras fusões,
+            com uma linha nova: no momento em que a fusão dá certo (uma laranja pega
+            uma laranja), <strong>Ir para a sala room_win</strong> é executado ali mesmo, dentro
+            do ramo <em>Se</em>. Não existe em nenhum outro lugar um passo separado de "já venci?"
+            &mdash; você vence exatamente quando acontece a quarta fusão.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste o jogo completo!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
+        <ul>
+            <li>Pegue uma cereja &rarr; morango (+10)</li>
+            <li>Pegue um morango &rarr; laranja (+20)</li>
+            <li>Pegue uma laranja &rarr; <strong>melancia &mdash; YOU WIN!</strong> (+50)</li>
+            <li>Pressione <strong>ESPAÇO</strong> na tela de vitória para jogar de novo</li>
+        </ul>
+    </div>
+
+    <h2>Você construiu um jogo completo!</h2>
+    <p>Parabéns &mdash; é um jogo de fusão completo com:</p>
+    <ul>
+        <li>Entrada do jogador (movimento pelo teclado)</li>
+        <li>Três tipos de colisão, todos tratados do mesmo jeito</li>
+        <li>Uma variável que lembra o que você carrega</li>
+        <li>Um bloco Se / Senão que decide entre dois resultados</li>
+        <li>O sprite de um objeto que muda durante o jogo</li>
+        <li>Uma pontuação que cresce e uma tela de vitória clara</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Experimente depois:</strong> faça a fruta cair mais rápido (diminua os
+        números de alarme dos geradores), dê à cesta um quarto gerador para um tipo
+        de fruta extra antes da melancia, ou acrescente vidas que diminuem quando
+        você erra muitas vezes seguidas &mdash; cada mudança é só um número ou
+        um bloco que você pode editar e testar.
+    </div>
+
+    <div class="info">
+        Clique em "Próximo" para uma página extra opcional sobre como trocar os seus desenhos
+        por gráficos prontos.
+    </div>
+</body>
+</html>
