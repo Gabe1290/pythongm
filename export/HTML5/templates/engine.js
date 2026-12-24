@@ -1603,48 +1603,29 @@ class GameObject {
 
     // GAMEMAKER 7.0: Movement processing
     processMovement(game) {
-        // Desktop's gravity/friction accumulate ONCE PER REAL STEP, at
-        // exactly settings.room_speed steps/second (GameRunner.fps — the
-        // pygame clock's real tick rate; see runtime/game_runner.py). This
-        // loop is NOT clocked to room_speed — it runs at the browser's true,
-        // uncapped rate (~60fps via requestAnimationFrame) — so accumulating
-        // gravity/friction at their raw per-step magnitude here would make
-        // them accrue at whatever the real frame rate happens to be, not at
-        // room_speed. When room_speed < 60 (this promo game's rooms are all
-        // 30) that shrinks the discretized area under the velocity curve —
-        // concretely, HALVES a jump's peak height, since a jump's arc is a
-        // fixed number of STEPS regardless of real fps, and running twice as
-        // many of those steps per real second (60 vs the intended 30) means
-        // reaching peak velocity in half the real time, over half the
-        // accumulated distance. Scaling accumulation by the SAME factor
-        // roomSpeedFactor below scales the final position delta by fixes
-        // this: over any span of real time, this loop then accrues exactly
-        // as much velocity, over exactly as much distance, as the same span
-        // running at the room's configured room_speed would — reproducing
-        // desktop's real-world jump height (and fall/friction curves)
-        // exactly, not just its real-world constant-velocity walk speed
-        // (which the position-delta scaling alone already got right).
-        const roomSpeedFactor = (game && game.currentRoom) ? game.currentRoom.roomSpeed / 60 : 1;
+        // Everything here is per STEP, exactly as on the desktop: the game
+        // loop runs as many steps a second as the room's speed (room_speed),
+        // so no quantity needs rescaling to real time.
 
         // Apply gravity (GM 7.0: adds to speed each step)
         if (this._gravity !== 0) {
             const gravRad = this._gravity_direction * Math.PI / 180;
-            this._hspeed += this._gravity * Math.cos(gravRad) * roomSpeedFactor;
-            this._vspeed += -this._gravity * Math.sin(gravRad) * roomSpeedFactor;
+            this._hspeed += this._gravity * Math.cos(gravRad);
+            this._vspeed += -this._gravity * Math.sin(gravRad);
             this.syncSpeedDirectionFromComponents();
         }
 
         // Apply friction (GM 7.0: reduces speed towards zero)
         if (this._friction !== 0) {
-            const scaledFriction = this._friction * roomSpeedFactor;
-            if (Math.abs(this._hspeed) > scaledFriction) {
-                this._hspeed -= scaledFriction * Math.sign(this._hspeed);
+            const friction = this._friction;
+            if (Math.abs(this._hspeed) > friction) {
+                this._hspeed -= friction * Math.sign(this._hspeed);
             } else {
                 this._hspeed = 0;
             }
 
-            if (Math.abs(this._vspeed) > scaledFriction) {
-                this._vspeed -= scaledFriction * Math.sign(this._vspeed);
+            if (Math.abs(this._vspeed) > friction) {
+                this._vspeed -= friction * Math.sign(this._vspeed);
             } else {
                 this._vspeed = 0;
             }
@@ -1680,14 +1661,9 @@ class GameObject {
         // implicit "solid blocks movement" rule (e.g. the raycast_1..4
         // player, whose wall collision events are deliberately empty) able
         // to walk straight through walls only on this export target.
-        // Scaled by roomSpeedFactor (set_room_speed) — see GameRoom's
-        // roomSpeed comment and this method's own opening comment (gravity/
-        // friction accumulation above uses the SAME factor now, so a jump's
-        // real-world height matches desktop, not just a walk's real-world
-        // speed).
         if (this._hspeed !== 0 || this._vspeed !== 0) {
-            const newX = this.x + this._hspeed * roomSpeedFactor;
-            const newY = this.y + this._vspeed * roomSpeedFactor;
+            const newX = this.x + this._hspeed;
+            const newY = this.y + this._vspeed;
 
             if (!game || !game.currentRoom) {
                 // No room context to check blockers against (shouldn't
@@ -2899,11 +2875,13 @@ class GameObject {
                 break;
 
             case 'set_room_speed': {
-                // See GameRoom's roomSpeed comment: scales hspeed/vspeed's
-                // final position delta, not the game loop's call rate.
+                // The game loop steps roomSpeed times a second. Like the
+                // desktop (GameRunner.fps), the new speed holds for the rest
+                // of the game, in every room, until changed again.
                 let speed = parseInt(params.speed, 10);
                 if (isNaN(speed)) speed = 30;
                 speed = Math.max(1, Math.min(240, speed));
+                game._roomSpeedOverride = speed;
                 if (game.currentRoom) game.currentRoom.roomSpeed = speed;
                 break;
             }
@@ -4442,14 +4420,9 @@ class GameRoom {
         // fresh (see Game.changeRoom/buildRoom below — HTML5 previously
         // always reused every room forever, the opposite default from
         // Kivy, and the same bug shape the desktop runtime had before its
-        // own fix). `roomSpeed` scales hspeed/vspeed's per-tick position
-        // delta AND gravity/friction's per-tick accumulation
-        // (GameObject.processMovement) by the same factor — NOT the game
-        // loop's call rate, which stays uncapped/rAF-driven — reproducing
-        // desktop's true step-rate model (GameRunner.fps real steps/sec)
-        // at whatever real frame rate this loop actually runs at, for both
-        // constant-velocity motion (walking) and accelerating motion
-        // (a jump's real-world peak height).
+        // own fix). `roomSpeed` is how many steps a second the game loop
+        // runs while this room is current (Game.gameLoop), as the desktop's
+        // clock ticks at room_speed (GameRunner.fps).
         this.persistent = !!data.persistent;
         this.roomSpeed = 60;
         this.showBackgroundColor = true;
@@ -4952,10 +4925,8 @@ class GameRoom {
         });
     }
 
-    // One step of each layer's scroll, scaled by roomSpeed/60 like the
-    // set_background scroll above.
+    // One step of each layer's scroll (pixels per step, as on the desktop).
     _advanceBgLayerScroll() {
-        const factor = this.roomSpeed / 60;
         this.bgLayers.forEach((layer, i) => {
             if (!layer || !layer.visible) return;
             const hspeed = Number(layer.hspeed) || 0, vspeed = Number(layer.vspeed) || 0;
@@ -4963,8 +4934,8 @@ class GameRoom {
             const img = this._bgLayerImage(layer);
             if (!img) return;
             const scroll = this.bgLayerScroll[i] || (this.bgLayerScroll[i] = [0, 0]);
-            scroll[0] = ((scroll[0] + hspeed * factor) % img.width + img.width) % img.width;
-            scroll[1] = ((scroll[1] + vspeed * factor) % img.height + img.height) % img.height;
+            scroll[0] = ((scroll[0] + hspeed) % img.width + img.width) % img.width;
+            scroll[1] = ((scroll[1] + vspeed) % img.height + img.height) % img.height;
         });
     }
 
@@ -4999,19 +4970,16 @@ class GameRoom {
         }
     }
 
-    // Advances the dynamic background's scroll offset one tick, scaled by
-    // roomSpeed/60 — same scale factor GameObject.processMovement applies
-    // to hspeed/vspeed, so a faster roomSpeed scrolls the background
-    // faster too.
+    // Advances the dynamic background's scroll offset one step (pixels per
+    // step, as on the desktop; a faster roomSpeed means more steps a second).
     _advanceDynamicBgScroll() {
         if (this.dynamicBgHspeed === 0 && this.dynamicBgVspeed === 0) return;
         const sprites = this._gameRef ? this._gameRef.sprites : null;
         const img = sprites ? sprites[this.dynamicBgName] : null;
         if (!img || !img.complete) return;
-        const factor = this.roomSpeed / 60;
         const iw = img.width || 1, ih = img.height || 1;
-        this.dynamicBgScrollX = ((this.dynamicBgScrollX + this.dynamicBgHspeed * factor) % iw + iw) % iw;
-        this.dynamicBgScrollY = ((this.dynamicBgScrollY + this.dynamicBgVspeed * factor) % ih + ih) % ih;
+        this.dynamicBgScrollX = ((this.dynamicBgScrollX + this.dynamicBgHspeed) % iw + iw) % iw;
+        this.dynamicBgScrollY = ((this.dynamicBgScrollY + this.dynamicBgVspeed) % ih + ih) % ih;
     }
 }
 
@@ -5465,19 +5433,13 @@ class Game {
         room._gameRef = this;  // so renderRaycastView can resolve textures
 
         // Desktop's GameRunner reads settings.room_speed ONCE, globally, into
-        // self.fps -- the pygame clock's real tick rate, so hspeed/vspeed
-        // apply at exactly that many real steps per second (no per-tick
-        // scaling there). HTML5's game loop is uncapped/rAF-driven instead,
-        // so GameRoom.roomSpeed exists purely to reproduce the same real-
-        // world speed by scaling the per-frame position delta (see its
-        // constructor comment) -- but it was hardcoded to 60 regardless of
-        // what the project actually configured, so any project with
-        // room_speed != 60 played at the wrong real-world speed on this
-        // target only (e.g. the promo game's room_speed: 30 made HTML5 run
-        // exactly 2x desktop's real speed). set_room_speed can still change
-        // it at runtime same as before; this only fixes the STARTING value.
+        // self.fps -- the pygame clock's tick rate, i.e. steps per second.
+        // The game loop here steps GameRoom.roomSpeed times a second, so it
+        // starts from the same setting; a set_room_speed earlier in the game
+        // wins, as it does on the desktop (_roomSpeedOverride).
         const configuredSpeed = parseFloat(this.gameData.settings && this.gameData.settings.room_speed);
-        room.roomSpeed = (!isNaN(configuredSpeed) && configuredSpeed > 0) ? configuredSpeed : 60;
+        room.roomSpeed = (this._roomSpeedOverride > 0) ? this._roomSpeedOverride
+            : ((!isNaN(configuredSpeed) && configuredSpeed > 0) ? configuredSpeed : 60);
 
         if (room.bgImage && sprites[room.bgImage]) {
             room.backgroundSprite = sprites[room.bgImage];
@@ -5617,17 +5579,21 @@ class Game {
         });
     }
 
-    // The game runs at a fixed LOGIC rate of 60 steps per real second,
-    // whatever the screen's refresh rate. Every per-step quantity in this
-    // engine (hspeed/vspeed, the roomSpeed/60 scale factor, alarms, gravity)
-    // was written assuming a 60 Hz step; a loop that stepped once per
-    // requestAnimationFrame ran up to 2x too fast on a 90/120 Hz phone or
-    // monitor. Drawing still happens once per animation frame.
+    // The game runs as many LOGIC steps per real second as the current
+    // room's speed (room_speed, default 60), whatever the screen's refresh
+    // rate -- exactly like the desktop, whose clock ticks at room_speed. So
+    // every per-step quantity (hspeed/vspeed, alarms, gravity, animation,
+    // Step-event counters) means the same thing on both. (It used to step
+    // 60 times a second always and rescale only movement, so alarms and
+    // step counters ran twice as fast in a 30-speed room.) Drawing still
+    // happens once per animation frame.
     gameLoop(frameTime) {
         if (!this.running) return;
 
-        const STEP_MS = 1000 / 60;
-        const TOLERANCE_MS = 2;          // forgive vsync jitter so 60 Hz never skips/doubles a step
+        const rate = (this._roomSpeedOverride > 0) ? this._roomSpeedOverride
+            : ((this.currentRoom && this.currentRoom.roomSpeed > 0) ? this.currentRoom.roomSpeed : 60);
+        const STEP_MS = 1000 / rate;
+        const TOLERANCE_MS = 2;          // forgive vsync jitter so a 60-speed room on 60 Hz never skips/doubles a step
         const MAX_STEPS_PER_FRAME = 5;   // after a stall, drop the backlog instead of racing to catch up
         const nowT = (typeof frameTime === 'number') ? frameTime : performance.now();
         let dtMs = (this._lastFrameTime === null || this._lastFrameTime === undefined)

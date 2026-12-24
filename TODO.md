@@ -1944,6 +1944,17 @@ lines rather than matching their text.
 
 ## Export
 
+- ~~**HTML5 and Kivy: 60 game steps a second whatever the room speed.**~~ **DONE 2026-12-24**: the desktop's
+  clock ticks `settings.room_speed` times a second; both exports stepped 60 times and rescaled only movement, so
+  alarms, Step-event counters and gravity timing ran 60/room_speed too fast (raycast_8's lift twice as fast at
+  room speed 30), and Kivy also ignored `settings.room_speed` entirely. Now `engine.js` steps `roomSpeed` times a
+  second with nothing rescaled, Kivy bakes the speed in and schedules each scene's update at it, and
+  `set_room_speed` holds for the rest of the game on both, as on the desktop. Tests:
+  `tests/test_html5_fixed_step_loop.py` (30 steps/s at 60/120/144 Hz), `tests/test_kivy_room_actions.py`.
+- **Kivy: sprite animation runs on seconds, not steps (found 2026-12-24, not changed).** `_advance_animation`
+  adds `image_speed * dt` with `image_speed` from the sprite's speed (frames per second); the desktop adds
+  `image_speed` subimages per step. Changing it alters how every Kivy sample animates, so it wants its own unit
+  with a look at each sample. HTML5 already follows the desktop rule.
 - ~~**HTML5: *Precise collision* on a sprite has no effect.**~~ **DONE 2026-12-22**: `engine.js` refines a box hit
   with per-frame pixel masks (alpha > 127, as pygame) in collision events and the place-free checks, only when both
   sprites are precise, never rotated/scaled -- the desktop's `_precise_refine` rules; the solid-wall stop stays on the

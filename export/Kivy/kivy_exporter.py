@@ -639,6 +639,22 @@ def get_game_app():
     return _game_app
 
 
+# Steps per second: the project's room speed (settings.room_speed), as on the
+# desktop, whose clock ticks at that rate -- so alarms, Step-event counters,
+# gravity and speeds per step all mean the same thing on both. A
+# set_room_speed changes it for the rest of the game
+# (GameApp.room_speed_override), as on the desktop.
+ROOM_SPEED = {room_speed}
+
+
+def _step_interval(scene=None):
+    """Seconds between two game steps (Clock.schedule_interval)."""
+    rate = getattr(_game_app, 'room_speed_override', None) if _game_app is not None else None
+    if not rate:
+        rate = getattr(scene, 'room_speed', None) or ROOM_SPEED
+    return 1.0 / max(1.0, float(rate))
+
+
 # Sound playback — SoundLoader-backed, cached by exported asset path so a
 # repeated sound effect loads once. Failures are logged, never fatal.
 _sound_cache = {{}}
@@ -1026,7 +1042,7 @@ def show_message(message):
                 a2 = get_game_app()
                 if a2 and a2.scene and not a2.update_event:
                     a2.update_event = Clock.schedule_interval(
-                        a2.scene.update, 1.0/60.0)
+                        a2.scene.update, _step_interval(a2.scene))
         if hasattr(app, '_msg_overlay'):
             app._msg_overlay.show(str(message), on_dismiss=_on_overlay_dismiss)
         else:
@@ -1071,7 +1087,7 @@ def show_message(message):
             a2 = get_game_app()
             if a2 and a2.scene and not a2.update_event:
                 a2.update_event = Clock.schedule_interval(
-                    a2.scene.update, 1.0/60.0)
+                    a2.scene.update, _step_interval(a2.scene))
 
     popup.bind(on_dismiss=on_dismiss)
     btn.bind(on_release=popup.dismiss)
@@ -1129,7 +1145,7 @@ def show_splash_image(sprite_path):
         Window.unbind(on_key_down=on_key_down)
         a2 = get_game_app()
         if a2 and a2.scene and not a2.update_event:
-            a2.update_event = Clock.schedule_interval(a2.scene.update, 1.0/60.0)
+            a2.update_event = Clock.schedule_interval(a2.scene.update, _step_interval(a2.scene))
 
     popup.bind(on_dismiss=on_dismiss)
     Window.bind(on_key_down=on_key_down)
@@ -1514,8 +1530,8 @@ class GameApp(App):
                 Window.size = (ADJUSTED_WIDTH, ADJUSTED_HEIGHT)
             Clock.schedule_once(force_size, 0.1)
 
-        # Schedule game loop at 60 FPS
-        self.update_event = Clock.schedule_interval(self.scene.update, 1.0/60.0)
+        # Schedule the game loop at the room speed (steps per second)
+        self.update_event = Clock.schedule_interval(self.scene.update, _step_interval(self.scene))
 
         return self.root_layout
 
@@ -1854,7 +1870,7 @@ class GameApp(App):
 
             # 7. Start update loop for new scene
             self.update_event = Clock.schedule_interval(
-                new_scene.update, 1.0/60.0)
+                new_scene.update, _step_interval(new_scene))
 
             _log(f"_do_room_switch: SUCCESS - switched to {{room_name}}")
 
@@ -1898,6 +1914,7 @@ if __name__ == '__main__':
             room_meta_str=room_meta_str,
             project_meta_repr=project_meta_repr,
             project_name=project_name_literal,
+            room_speed=self._project_room_speed(),
             first_room_class=first_room_class,
             needs_dpad=self._project_uses_keyboard(),
             needs_map_button=self._project_binds_key('m'),
@@ -2412,10 +2429,20 @@ class {class_name}(Widget):
         # exact scene instance on a revisit instead of rebuilding fresh (see
         # GameApp._do_room_switch); `room_speed` calibrates per-step
         # hspeed/vspeed into real-world velocity (see
-        # GameObject._process_movement) the same way the desktop runtime's
-        # FPS does, independent of Kivy's own fixed-rate Clock callback.
+        # GameObject._process_movement), and GameApp schedules this scene's
+        # update() room_speed times a second (main._step_interval), as the
+        # desktop's clock ticks at room_speed. It starts from the project's
+        # settings.room_speed, or from an earlier set_room_speed, which (as
+        # on the desktop) holds for the rest of the game.
         self.persistent = {persistent}
-        self.room_speed = 60.0
+        self.room_speed = {room_speed}
+        try:
+            from main import get_game_app as _get_app
+            _override = getattr(_get_app(), 'room_speed_override', None)
+            if _override:
+                self.room_speed = float(_override)
+        except Exception:
+            pass
         # Pre-declared so set_background_color can target whichever one this
         # room actually built (non-views uses _bg_color_instr, a views room's
         # Fbo uses _fbo_clear) without an AttributeError on the other.
@@ -2671,13 +2698,24 @@ class {class_name}(Widget):
 
     def set_room_speed(self, fps):
         """Runtime set_room_speed action. See __init__'s room_speed comment:
-        this scales real-world velocity the same way the desktop runtime's
-        FPS clock does, without touching Kivy's own render/update rate."""
+        the game now steps this many times a second, in every room for the
+        rest of the game, as on the desktop (GameRunner.fps)."""
         try:
             fps = int(fps)
         except (TypeError, ValueError):
             fps = 60
         self.room_speed = max(1, min(240, fps))
+        try:
+            from main import get_game_app
+            from kivy.clock import Clock
+            app = get_game_app()
+            if app is not None:
+                app.room_speed_override = self.room_speed
+                if getattr(app, 'scene', None) is self and getattr(app, 'update_event', None):
+                    app.update_event.cancel()
+                    app.update_event = Clock.schedule_interval(self.update, 1.0 / self.room_speed)
+        except Exception:
+            pass
 
     def set_background_color(self, rgb, show=True):
         """Runtime set_background_color action. `show=False` fills black
@@ -3507,6 +3545,7 @@ class {class_name}(Widget):
             height=height,
             persistent=persistent,
             foreground=foreground,
+            room_speed=self._project_room_speed(),
             views_enabled=views_enabled,
             views_repr=views_repr,
             window_width=window_width,
@@ -6581,6 +6620,16 @@ game development environment for Python.
         if not sanitized or sanitized[0].isdigit():
             sanitized = f"room_{sanitized}"
         return sanitized
+
+    def _project_room_speed(self):
+        """settings.room_speed as the desktop reads it (GameRunner: int,
+        clamped to 1..240, default 60), as a float literal for the export."""
+        speed = (self.project_data.get('settings') or {}).get('room_speed')
+        try:
+            speed = max(1, min(240, int(speed)))
+        except (TypeError, ValueError, OverflowError):
+            speed = 60
+        return float(speed)
 
     def _get_room_class_name(self, room_name: str) -> str:
         """Convert a room name to a valid PascalCase class identifier.

@@ -1,4 +1,5 @@
-"""The HTML5 game loop runs 60 logic steps per real second at ANY refresh rate.
+"""The HTML5 game loop runs room_speed logic steps per real second (60 by
+default, as on the desktop) at ANY refresh rate.
 
 It used to take one step per requestAnimationFrame, so a 90/120 Hz phone or
 monitor ran every exported game up to 2x too fast (TODO.md, found 2026-11-03).
@@ -27,7 +28,10 @@ def _loop():
 
 def test_loop_is_a_fixed_step_accumulator_not_one_step_per_frame():
     loop = _loop()
-    assert "const STEP_MS = 1000 / 60;" in loop
+    # steps per second = the room speed, as on the desktop (2026-12-24: it
+    # used to be a fixed 60, so alarms ran twice as fast in a 30-speed room)
+    assert "const STEP_MS = 1000 / rate;" in loop
+    assert "this.currentRoom.roomSpeed" in loop and "this._roomSpeedOverride" in loop
     assert "this._stepAcc" in loop and "this._logicStep()" in loop
     assert "requestAnimationFrame((t) => this.gameLoop(t))" in loop
     # the simulation lives in _logicStep, no longer straight in the frame callback
@@ -100,3 +104,29 @@ def test_a_long_stall_drops_the_backlog(page):
     steps = page.evaluate("""() => { window.__steps = 0; window.__t += 10000;
         const q = window.__q; window.__q = []; q.forEach(cb => cb(window.__t)); return window.__steps; }""")
     assert steps <= 1
+
+
+@pytest.mark.parametrize("hz", [60, 120, 144])
+def test_a_thirty_speed_room_takes_thirty_steps_a_second(page, hz):
+    """The desktop clock ticks room_speed times a second, so an alarm of 30
+    steps lasts one second there; it must here too, at any refresh rate."""
+    page.evaluate("() => { window.game.currentRoom.roomSpeed = 30; }")
+    try:
+        steps = page.evaluate(_DRIVE, [hz, 2.0, 0])
+    finally:
+        page.evaluate("() => { window.game.currentRoom.roomSpeed = 60; }")
+    assert abs(steps - 60) <= 2, f"{hz} Hz gave {steps} steps in 2 s (want 60)"
+
+
+def test_set_room_speed_sets_the_rate_for_the_rest_of_the_game(page):
+    """Desktop's set_room_speed changes GameRunner.fps, which every later
+    room keeps; the override must win over a room's own speed."""
+    page.evaluate("""() => { const g = window.game; g.currentRoom.instances[0].executeAction(
+        {action: 'set_room_speed', parameters: {speed: 45}}, g); }""")
+    try:
+        assert page.evaluate("() => window.game._roomSpeedOverride") == 45
+        page.evaluate("() => { window.game.currentRoom.roomSpeed = 60; }")
+        steps = page.evaluate(_DRIVE, [60, 2.0, 0])
+    finally:
+        page.evaluate("() => { window.game._roomSpeedOverride = null; window.game.currentRoom.roomSpeed = 60; }")
+    assert abs(steps - 90) <= 2, f"gave {steps} steps in 2 s (want 90)"

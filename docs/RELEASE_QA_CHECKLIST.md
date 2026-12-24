@@ -558,7 +558,7 @@ game genre, each adding the events/actions the previous didn't need:
   are the things to judge), the doors open onto the wooden floor. Waiting 2 s in the cabin sends it to
   the next storey on its own, once. Taking the stairs to the first floor and stepping in front of the
   doors calls the cabin up. Also in a browser and on an Android phone (no number keys there: the
-  automatic departure is the only way; the lift is twice as fast on both) -- nobody has tried either.
+  automatic departure is the only way; since 2026-12-24 the lift should take the same time as on the desktop) -- nobody has tried either.
 - L [ ] M [ ] W [ ] **raycast_9** (open stairs) -- a free-standing step pyramid in the open middle of
   the room, with no walls anywhere near it; the thing to judge is that **every one of its four sides
   climbs exactly the same way** -- walk up the south face as the sample starts you, then walk around

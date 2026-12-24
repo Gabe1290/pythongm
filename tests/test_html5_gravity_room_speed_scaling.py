@@ -1,32 +1,16 @@
-"""HTML5's gravity/friction accumulation ran at the browser's real,
-uncapped frame rate (~60fps via requestAnimationFrame) regardless of the
-room's configured room_speed, while only the FINAL position delta was
-scaled by roomSpeedFactor (room_speed / 60). That correctly reproduces
-desktop's real-world speed for constant-velocity motion (walking), but
-is wrong for accelerating motion (gravity): a jump's arc is a fixed
-number of STEPS regardless of real fps, and running twice as many of
-those steps per real second (60 vs a configured room_speed of 30) means
-reaching peak velocity in half the real time, over half the accumulated
-distance — the position-delta scaling alone HALVES a jump's real-world
-peak height instead of preserving it.
+"""HTML5 gravity, friction and speed apply once per STEP, unscaled, as on the
+desktop -- and the game loop steps room_speed times a second.
 
-Found via the promo game's platform level, immediately after fixing
-GameRoom.roomSpeed's own missing-settings bug (previous session turn):
-desktop's real jump peak is ~115px (pure v²/(2*gravity) kinematics,
-unaffected by fps entirely — GameRunner applies vspeed once per real
-step with no extra scaling); HTML5's matched that BEFORE the
-roomSpeed-from-settings fix landed (accidentally, because roomSpeed was
-hardcoded to 60 = no scaling at all, same bug in a different guise) but
-dropped to ~55px real peak height once roomSpeed correctly read the
-project's actual 30 — the player could no longer reach platforms
-desktop's identical physics reaches fine.
+History: the loop used to step a fixed 60 times a second, so processMovement
+rescaled the position delta AND (after a jump-height bug in the promo game's
+platform level) gravity/friction accumulation by room_speed / 60. That fixed
+movement but nothing else counted in steps: alarms, Step-event counters and
+animation still ran 60/room_speed too fast (twice as fast in a 30-speed room).
 
-Fix: processMovement now scales gravity/friction's per-frame
-accumulation by the SAME roomSpeedFactor as the position delta (computed
-once, reused for both), so any real span of time accrues exactly as
-much velocity, over exactly as much distance, as that span would at the
-room's configured room_speed — matching desktop's jump height (and
-fall/friction curves), not just its constant-velocity walk speed.
+Since 2026-12-24 the loop runs room_speed steps a second
+(test_html5_fixed_step_loop.py), so each step is a desktop step and every
+quantity is applied raw. A jump's peak height is then v^2 / (2 * gravity) per
+step on both targets, and its duration in real time is the same too.
 """
 import re
 import sys
@@ -44,35 +28,37 @@ def _process_movement_body():
     return m.group(1)
 
 
-def test_room_speed_factor_computed_once_before_gravity():
+def test_movement_is_not_rescaled_by_room_speed():
     body = _process_movement_body()
-    factor_idx = body.index("const roomSpeedFactor")
-    gravity_idx = body.index("if (this._gravity !== 0)")
-    assert factor_idx < gravity_idx, "roomSpeedFactor must be computed before gravity accumulates"
+    assert "roomSpeed" not in body
+    assert "roomSpeedFactor" not in ENGINE
 
 
-def test_gravity_accumulation_is_scaled_by_room_speed_factor():
+def test_gravity_adds_its_full_amount_each_step():
     body = _process_movement_body()
     gravity_block = body[body.index("if (this._gravity !== 0)"):body.index("if (this._friction !== 0)")]
-    assert "* roomSpeedFactor" in gravity_block
-    assert gravity_block.count("* roomSpeedFactor") == 2  # hspeed AND vspeed components
+    assert "this._hspeed += this._gravity * Math.cos(gravRad);" in gravity_block
+    assert "this._vspeed += -this._gravity * Math.sin(gravRad);" in gravity_block
 
 
-def test_friction_accumulation_is_scaled_by_room_speed_factor():
+def test_friction_removes_its_full_amount_each_step():
     body = _process_movement_body()
     friction_block = body[body.index("if (this._friction !== 0)"):]
     friction_block = friction_block[:friction_block.index("// Handle grid-based movement")]
-    assert "const scaledFriction = this._friction * roomSpeedFactor;" in friction_block
+    assert "const friction = this._friction;" in friction_block
 
 
-def test_position_delta_still_uses_the_same_factor_variable():
+def test_position_moves_by_the_full_speed_each_step():
     body = _process_movement_body()
-    # The later position-application block must NOT redeclare its own
-    # roomSpeedFactor (that was the pre-fix duplication) — it reuses the
-    # one already computed at the top of the method.
-    assert body.count("const roomSpeedFactor") == 1
-    assert "this.x + this._hspeed * roomSpeedFactor" in body
-    assert "this.y + this._vspeed * roomSpeedFactor" in body
+    assert "const newX = this.x + this._hspeed;" in body
+    assert "const newY = this.y + this._vspeed;" in body
+
+
+def test_the_loop_steps_at_the_room_speed_instead():
+    loop = ENGINE[ENGINE.index("    gameLoop(frameTime) {"):]
+    loop = loop[:loop.index("this._logicStep();")]
+    assert "this.currentRoom.roomSpeed" in loop
+    assert "const STEP_MS = 1000 / rate;" in loop
 
 
 if __name__ == "__main__":

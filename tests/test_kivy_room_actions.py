@@ -397,6 +397,13 @@ class _StubScriptGameProxy:
     health = 100
 
 
+class _ClockEvent:
+    cancelled = False
+
+    def cancel(self):
+        self.cancelled = True
+
+
 class _ClockStub:
     """schedule_once runs its callback IMMEDIATELY (dt=0) so App-level room
     switches (deferred via Clock on real Kivy, to let the current frame
@@ -406,8 +413,12 @@ class _ClockStub:
         func(0)
         return object()
 
+    def __init__(self):
+        self.intervals = []   # (func, interval) of every schedule_interval
+
     def schedule_interval(self, func, interval):
-        return object()
+        self.intervals.append((func, interval))
+        return _ClockEvent()
 
     def unschedule(self, ev):
         pass
@@ -751,3 +762,79 @@ def test_generated_main_writes_its_crash_logs_into_tmp_path(exported, tmp_path):
     # Not vacuous: the logs really were written, just somewhere harmless.
     assert (tmp_path / "pygm_crash.log").exists()
     assert (tmp_path / "native_crash.log").exists()
+
+
+
+# ---------------------------------------------------------------------------
+# Step rate: the game steps settings.room_speed times a second, as on the
+# desktop (2026-12-24; it was a fixed 60, and room_speed always started at 60)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def exported_30():
+    from PIL import Image
+
+    src = Path(tempfile.mkdtemp(prefix="kivy_room_speed_src_"))
+    (src / "backgrounds").mkdir(parents=True)
+    Image.new("RGBA", (64, 64), (10, 20, 30, 255)).save(src / "backgrounds" / "bg_sky.png")
+    data = _room_actions_project_data()
+    data["settings"] = {"room_speed": 30}
+    out = Path(tempfile.mkdtemp(prefix="kivy_room_speed_export_")) / "export"
+    assert KivyExporter(data, src, out).export()
+    return out / "game"
+
+
+def test_the_project_room_speed_is_baked_into_main_and_scenes(exported_30):
+    main_src = (exported_30 / "main.py").read_text(encoding="utf-8")
+    assert "ROOM_SPEED = 30.0" in main_src
+    assert "1.0/60.0" not in main_src.replace("_fade_tick, 1.0 / 60.0", "")
+    assert "self.room_speed = 30.0" in _scene_file(exported_30, "rm_a").read_text(encoding="utf-8")
+
+
+def test_room_switch_schedules_the_update_at_the_room_speed(exported_30, tmp_path, monkeypatch):
+    with _stub_kivy_env(exported_30):
+        main = _load_main(exported_30, tmp_path, monkeypatch)
+        clock = sys.modules["kivy.clock"].Clock
+        app = main.GameApp()
+        main._game_app = app
+        app.root_layout = _Widget()
+        app.scene_container = None
+        app.dpad = None
+        app.current_room_index = 0
+        app.scene = main.ROOM_CLASSES["rm_a"]()
+        assert app.scene.room_speed == 30.0
+        app._visited_rooms = {0}
+        app._room_cache = {}
+        app.update_event = None
+
+        app._do_room_switch(1)
+        func, interval = clock.intervals[-1]
+        assert func == app.scene.update
+        assert interval == pytest.approx(1 / 30)
+
+
+def test_set_room_speed_holds_for_the_rest_of_the_game(exported_30, tmp_path, monkeypatch):
+    """Desktop's set_room_speed changes GameRunner.fps for every later room."""
+    with _stub_kivy_env(exported_30):
+        main = _load_main(exported_30, tmp_path, monkeypatch)
+        clock = sys.modules["kivy.clock"].Clock
+        app = main.GameApp()
+        main._game_app = app
+        app.root_layout = _Widget()
+        app.scene_container = None
+        app.dpad = None
+        app.current_room_index = 0
+        app.scene = main.ROOM_CLASSES["rm_a"]()
+        app._visited_rooms = {0}
+        app._room_cache = {}
+        old_event = clock.schedule_interval(app.scene.update, main._step_interval(app.scene))
+        app.update_event = old_event
+
+        app.scene.set_room_speed(45)
+        assert app.room_speed_override == 45
+        assert old_event.cancelled
+        assert clock.intervals[-1] == (app.scene.update, pytest.approx(1 / 45))
+
+        app._do_room_switch(1)   # a fresh, non-persistent room
+        assert app.scene.room_speed == 45
+        assert clock.intervals[-1][1] == pytest.approx(1 / 45)

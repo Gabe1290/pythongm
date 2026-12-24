@@ -95,9 +95,8 @@ The lift works on desktop, in the HTML5 export and in the Kivy (Android/iOS)
 export. On a phone there are no number keys: wait in the cabin and it leaves
 by itself.
 
-The exports run 60 game steps a second, the desktop runs this game at 30, so
-on a phone or in a browser the lift moves twice as fast (about a second per
-storey) and leaves after 1 second.
+The game runs 30 steps a second on every target, so the lift takes the same
+time everywhere: about 4 seconds per storey, leaving after 2 seconds of waiting.
 
 Nobody has ridden this lift in a browser or on a phone yet: if you do, tell
 us how it feels.

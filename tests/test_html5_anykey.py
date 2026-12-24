@@ -67,7 +67,14 @@ def test_pressing_any_key_advances_past_maze_4s_start_screen(browser):
         page.wait_for_function("window.game && window.game.currentRoom", timeout=20000)
         start_room = page.evaluate("window.game.currentRoom.name")
         assert start_room == "room_start"
-        page.keyboard.press("ArrowRight")
+        # keyboard.anykey is a HELD-key event: it fires on a step while a key
+        # is down, on the desktop too. Hold it like a person does (~150 ms);
+        # Playwright's press() releases at once, which can fall between two
+        # steps (maze_4 runs 30 a second, like the desktop) and then nothing
+        # is held at any step.
+        page.keyboard.down("ArrowRight")
+        page.wait_for_timeout(150)
+        page.keyboard.up("ArrowRight")
         page.wait_for_function(
             "window.game.currentRoom && window.game.currentRoom.name !== 'room_start'",
             timeout=15000)

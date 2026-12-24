@@ -69,7 +69,7 @@ replacement for the desktop IDE.
 The HTML5 engine is not the desktop engine. Pressing Play in a browser editor would show these
 (all documented in the sections above of CLAUDE.md, not new findings):
 
-- 60 steps/s regardless of `room_speed` (desktop runs `room_speed`).
+- ~~60 steps/s regardless of `room_speed` (desktop runs `room_speed`).~~ Fixed 2026-12-24: the HTML5 engine now steps `room_speed` times a second, like the desktop.
 - `direction_expr` is ignored (TODO.md).
 - LAN multiplayer: client only (a browser cannot accept connections).
 - Extension features exist on HTML5 only where an `export_html5.js` was written.

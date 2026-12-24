@@ -104,9 +104,9 @@ L'ascenseur fonctionne sur ordinateur, dans l'export HTML5 et dans l'export
 Kivy (Android/iOS). Sur un téléphone, il n'y a pas de touches numériques :
 attends dans la cabine et elle part toute seule.
 
-Les exports font 60 pas de jeu par seconde, l'ordinateur fait tourner ce jeu à
-30 : sur un téléphone ou dans un navigateur, l'ascenseur va donc deux fois plus
-vite (environ une seconde par étage) et part au bout d'une seconde.
+Le jeu fait 30 pas par seconde sur toutes les cibles : l'ascenseur met donc le
+même temps partout, environ 4 secondes par étage, et part après 2 secondes
+d'attente.
 
 Personne n'a encore pris cet ascenseur dans un navigateur ni sur un téléphone :
 si tu le fais, dis-nous comment ça se ressent.

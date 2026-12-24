@@ -48,10 +48,10 @@ def _method_body(name):
 def test_process_movement_no_longer_moves_unconditionally():
     body = _method_body("processMovement")
     assert "always move, collision events will handle response" not in body
-    # The roomSpeed-scaled delta is computed into newX/newY, not applied
-    # directly to this.x/this.y.
-    assert "const newX = this.x + this._hspeed * roomSpeedFactor;" in body
-    assert "const newY = this.y + this._vspeed * roomSpeedFactor;" in body
+    # The step's delta is computed into newX/newY, not applied directly
+    # to this.x/this.y.
+    assert "const newX = this.x + this._hspeed;" in body
+    assert "const newY = this.y + this._vspeed;" in body
 
 
 def test_process_movement_falls_back_to_unconditional_move_without_room():

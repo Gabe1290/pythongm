@@ -16,11 +16,10 @@ room/action — the work is entirely inside engine.js's `case` handlers,
 Two real behavioral differences from Kivy worth calling out (both explained
 in engine.js comments at the edit sites too):
  - HTML5's game loop is NOT dt-scaled (`this.x += this._hspeed`, no delta
-   time) — the opposite architecture from Kivy's frame-rate-independent
-   model. set_room_speed therefore scales hspeed/vspeed's final per-tick
-   delta by `roomSpeed / 60`, NOT the game loop's call rate (which stays
-   rAF-driven/uncapped) — a documented approximation, not a full
-   step-rate throttle like desktop's `clock.tick(fps)`.
+   time). Since 2026-12-24 it steps roomSpeed times a second, like
+   desktop's `clock.tick(fps)`, so set_room_speed changes the step rate
+   itself and nothing per step is rescaled (it used to scale only
+   movement by `roomSpeed / 60`, so alarms ran too fast).
  - HTML5 previously reused every room FOREVER (`this.currentRoom =
    this.rooms[roomName]`, a permanent dict populated once at startup) — the
    OPPOSITE default from Kivy (which always rebuilt) and the same bug shape
@@ -110,12 +109,14 @@ def test_draw_dynamic_background_tiling_matches_baked_math():
     assert "this._gameRef" in body  # resolves the sprite by name via the game ref
 
 
-def test_advance_dynamic_bg_scroll_scales_by_room_speed():
+def test_advance_dynamic_bg_scroll_moves_one_speed_per_step():
     m = re.search(r"    _advanceDynamicBgScroll\(\)\s*\{(.*?)\n    \}",
                   ENGINE, re.S)
     assert m, "_advanceDynamicBgScroll not found"
     body = m.group(1)
-    assert "this.roomSpeed / 60" in body
+    # pixels per STEP, as on the desktop; the step rate is the room speed
+    assert "/ 60" not in body
+    assert "this.dynamicBgScrollX + this.dynamicBgHspeed)" in body
     assert "% iw" in body and "% ih" in body  # wraps modulo texture size
     assert "this._advanceDynamicBgScroll();" in ENGINE  # wired into step()
 
@@ -124,18 +125,19 @@ def test_advance_dynamic_bg_scroll_scales_by_room_speed():
 # set_room_speed's movement scaling
 # ---------------------------------------------------------------------------
 
-def test_process_movement_scales_by_room_speed_factor():
+def test_process_movement_moves_one_speed_per_step():
     m = re.search(r"    processMovement\(game\)\s*\{(.*?)\n    \}",
                   ENGINE, re.S)
     assert m, "processMovement not found"
     body = m.group(1)
-    assert "game.currentRoom.roomSpeed / 60" in body
-    # Movement now resolves through _movementBlocker (see
+    # The game loop steps roomSpeed times a second (test_html5_fixed_step_loop),
+    # so a step moves hspeed/vspeed pixels, as on the desktop -- no rescaling.
+    assert "roomSpeed" not in body
+    # Movement resolves through _movementBlocker (see
     # test_html5_solid_movement_blocking.py) rather than an unconditional
-    # `this.x +=` — the roomSpeed-scaled delta still feeds the same
-    # newX/newY the blocking check is applied against.
-    assert "const newX = this.x + this._hspeed * roomSpeedFactor;" in body
-    assert "const newY = this.y + this._vspeed * roomSpeedFactor;" in body
+    # `this.x +=`.
+    assert "const newX = this.x + this._hspeed;" in body
+    assert "const newY = this.y + this._vspeed;" in body
 
 
 # ---------------------------------------------------------------------------

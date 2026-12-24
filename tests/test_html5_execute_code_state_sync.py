@@ -241,9 +241,9 @@ def test_the_engine_moves_what_python_set(page):
     """Python sets hspeed; the engine's own step then moves the instance by it."""
     page.evaluate(_SETUP, [{"x": 10, "y": 20}, None])
     page.evaluate(_RUN, "self.hspeed = 5")
-    # (the engine scales a step by roomSpeed / 60, as it does for every instance)
-    moved, factor = page.evaluate("""() => { const me = window.__me, game = window.game; const x0 = me.x; me.processMovement(game); return [me.x - x0, game.currentRoom.roomSpeed / 60]; }""")
-    assert moved == pytest.approx(5 * factor)
+    # one step moves hspeed pixels, as on the desktop
+    moved = page.evaluate("""() => { const me = window.__me, game = window.game; const x0 = me.x; me.processMovement(game); return me.x - x0; }""")
+    assert moved == pytest.approx(5)
 
 
 def test_python_reads_the_pages_motion_and_variables(page):

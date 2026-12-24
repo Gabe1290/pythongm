@@ -125,7 +125,8 @@ Destroy Instance. That is part of what the sample teaches.
   - **Steps per second differ by target, for every sample:** desktop runs the room's speed (30),
     HTML5 and Kivy run 60 logic steps a second (movement is scaled to match, step-counted logic is
     not). So on the exports the lift is twice as fast (about 1 s per storey) and leaves after 1 s.
-    Not changed (it is not lift-specific); stated in the sample's guide.
+    Not changed (it is not lift-specific); stated in the sample's guide. **Fixed 2026-12-24:** both
+    exports now step `room_speed` times a second, so the lift takes the same time on all three.
   - Whether HTML5's expression evaluator handles `not` was NOT checked (the "rides again every 2 s"
     symptom turned out to be the G2 gap above); the sample avoids `not` anyway, using an If with an
     empty THEN and an ELSE. On desktop, HTML5 (headless Chromium)
