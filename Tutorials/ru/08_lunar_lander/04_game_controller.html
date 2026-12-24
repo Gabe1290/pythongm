@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 3: Игровой контроллер</h1>
+
+    <p>Добавим объект игрового контроллера, который показывает название и подсказки и задаёт начальный счёт.</p>
+
+    <h2>Создайте объект контроллера</h2>
+    <div class="step">
+        <ol>
+            <li>Правая кнопка на <strong>Объекты</strong> &gt; <strong>Создать новый объект</strong></li>
+            <li>Назовите его <code>obj_game_controller</code></li>
+            <li><strong>Спрайт не нужен</strong> &mdash; это невидимый контроллер</li>
+        </ol>
+    </div>
+
+    <h2>Запрограммируйте контроллер (Blockly)</h2>
+    <p>Дважды щёлкните по <code>obj_game_controller</code> и откройте вкладку <strong>Blockly</strong>.</p>
+
+    <h2>1. Задайте счёт (Когда создан)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">When created</span><br>
+            <span class="block block-score block-indent">Задать счёт <span class="block-val">0</span></span>
+        </div>
+        <p>Найдите <strong>Когда создан</strong> в категории <em>События</em>.
+        Добавьте <strong>Задать счёт</strong> (из категории <em>Переменные</em>) со значением <strong>0</strong>.
+        Так счёт обнуляется каждый раз, когда запускается комната.</p>
+    </div>
+
+    <h2>2. Рисуйте текст на экране (При рисовании)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">При рисовании</span><br>
+            <span class="block block-draw block-indent">Задать цвет рисования Цвет: <span class="block-val">#ffffff</span></span><br>
+            <span class="block block-draw block-indent">Нарисовать текст <span class="block-val">"Lunar Lander"</span> в x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">Нарисовать текст <span class="block-val">"Сядьте на зелёную площадку!"</span> в x: <span class="block-val">10</span> y: <span class="block-val">30</span></span>
+        </div>
+        <p>Найдите <strong>При рисовании</strong> в категории <em>События</em>.
+        Сначала добавьте <strong>Задать цвет рисования</strong> (белый) &mdash; по умолчанию текст чёрный, а в чёрной комнате его не видно.
+        Затем добавьте два блока <strong>Нарисовать текст</strong> (из категории <em>Внешний вид</em>) &mdash;
+        один для названия игры в позиции (10, 10), другой для подсказки в позиции (10, 30).</p>
+    </div>
+
+    <h2>Проверьте свои блоки</h2>
+    <div class="step">
+        <ol>
+            <li>У вас должно быть <strong>2 блока событий</strong> (создание + рисование)</li>
+        </ol>
+    </div>
+
+    <h2>Поставьте контроллер в комнату</h2>
+    <div class="step">
+        <ol>
+            <li>Откройте <code>room_game</code></li>
+            <li>Поставьте один экземпляр <code>obj_game_controller</code> в любое место комнаты (у него нет спрайта, поэтому место не имеет значения)</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Испытайте игру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+        <ul>
+            <li>Название «Lunar Lander» появляется слева вверху</li>
+            <li>Под ним видна подсказка «Сядьте на зелёную площадку!»</li>
+            <li>Летайте модулем: сядьте на площадку, чтобы победить, после аварии всё начинается заново</li>
+            <li>Игра полностью готова!</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>Поздравляем! Вы создали игру Lunar Lander!</strong>
+        </p>
+        <p>В вашей игре есть лунная гравитация, управление тягой, посадочная площадка, обнаружение аварий и текст на экране. Отличная работа!</p>
+    </div>
+
+    <h2>Идеи для заданий</h2>
+    <div class="challenge">
+        <p>Хотите сделать игру ещё лучше? Попробуйте такие улучшения:</p>
+        <ul>
+            <li><strong>Топливо:</strong> добавьте переменную топлива, которое тратится во время тяги. Когда оно кончится, тяга перестанет работать!</li>
+            <li><strong>Авария в зависимости от скорости:</strong> проверяйте скорость посадки по <code>vspeed</code> модуля. Если модуль касается площадки слишком быстро, он разбивается, а не садится!</li>
+            <li><strong>Площадка поменьше:</strong> уменьшите площадку (меньше блоков), чтобы было сложнее</li>
+            <li><strong>Несколько уровней:</strong> создайте дополнительные комнаты с другим рельефом и более сложными местами посадки</li>
+            <li><strong>Очки за остаток топлива:</strong> давайте больше очков за посадку с большим запасом топлива &mdash; это поощряет экономный полёт!</li>
+        </ul>
+    </div>
+</body>
+</html>
