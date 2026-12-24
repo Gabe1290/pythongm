@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: Vrstica stanja</h1>
+    <p>Besedilo v kotih je v redu, a klasične streljanke imajo polno vrstico na dnu. Koraka sta dva: <strong>naredite prostor</strong>, nato <strong>narišite vrstico</strong>.</p>
+    <h2>Korak 1: Naredite prostor</h2>
+    <div class="step"><p>Naša soba je visoka 320 pikslov, želimo pa vrstico visoko 64 pikslov. Torej ima 3D-pogled <strong>320 &minus; 64 = 256</strong> pikslov.
+    V dogodku <strong>Ko je ustvarjen</strong> objekta <code>obj_player</code> nastavite <strong>Višina pogleda</strong> v <strong>Omogoči pogled Raycast</strong>:</p>
+        <div class="blockly-group"><span class="block block-event">Ko je ustvarjen</span><br>
+        <span class="block block-view block-indent">Omogoči pogled Raycast &mdash; &hellip; Višina pogleda <span class="block-num">256</span></span><br>
+        </div>
+        <p style="font-style: italic;">Če jo pustite na 0, 3D-pogled zapolni vse okno in vrstica bi prekrila njegov del.</p></div>
+    <h2>Korak 2: Dajte igralcu zdravje</h2>
+    <div class="step"><p>V <strong>Začetek igre</strong> dodajte <strong>Nastavi zdravje</strong> = 100 za točkami in življenji. Vrstica pokaže to število.</p></div>
+    <h2>Korak 3: Narišite vrstico</h2>
+    <div class="step"><p>V dogodku <strong>Pri risanju</strong> zamenjajte točke in življenja z enim samim dejanjem:</p>
+        <div class="blockly-group"><span class="block block-event">Pri risanju</span><br>
+        <span class="block block-view block-indent">Nariši HUD DOOM &mdash; X <span class="block-num">0</span> Y <span class="block-num">-1</span> Širina <span class="block-num">0</span> Višina <span class="block-num">64</span> Oznaka zdravja <span class="block-text">HEALTH</span> Oznaka točk <span class="block-text">SCORE </span></span><br>
+        <span class="block block-move block-indent">Nariši mini zemljevid &mdash; X <span class="block-num">230</span> Y <span class="block-num">10</span> Velikost <span class="block-num">80</span></span><br>
+        </div>
+        <ul><li><strong>Y = -1</strong> pomeni »postavi vrstico na dno okna«</li>
+        <li><strong>Širina = 0</strong> pomeni »po vsej širini«</li>
+        <li><strong>Višina</strong> se mora ujemati s pasom, ki ste ga rezervirali (64)</li></ul></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5!</strong></p>
+    <ul><li>3D-pogled je zdaj nad temno vrstico, ki kaže zeleno vrstico zdravja s številom, vaše točke in vaša življenja</li>
+        <li>Mini zemljevid je še vedno v kotu 3D-pogleda</li></ul></div>
+    <h2>Izzivi</h2>
+    <div class="step"><ul>
+        <li>Naj pošast vzame <strong>25 zdravja</strong> (<strong>Nastavi zdravje</strong> &minus;25 relativno) namesto življenja, zdravje pa se obnovi, ko izgubite življenje &mdash; kot <code>raycast_3</code></li>
+        <li>Narišite v vrstico <strong>obraz</strong>: trak spritov s štirimi obrazi, najbolj zdravim prvim, nastavljen kot <strong>Sprite obraza</strong> s <strong>Sličice obraza</strong> = 4. Obraz se spremeni, ko zdravje pada</li>
+        <li>Vrstica ima števec z imenom <strong>Oznaka cilja</strong> ("Keys: "): štejte svoje dragulje v spremenljivki instance in njeno ime vpišite v <strong>Vrednost cilja</strong></li></ul></div>
+    <h2>Končali ste serijo!</h2>
+    <ul><li>Dogodki Pri risanju postavijo HUD čez 3D-pogled</li><li><strong>Nariši mini zemljevid</strong> in <strong>Nariši HUD DOOM</strong> opravita težko delo</li>
+        <li><strong>Višina pogleda</strong> rezervira prostor za vrstico</li></ul>
+    <div class="highlight"><strong>Kaj zdaj?</strong> Na zavihku Dobrodošli odprite štiri primere od <code>raycast_1</code> do <code>raycast_4</code>: to so končane različice vsega iz teh vodičev. Isti projekt pa se izvozi tudi za splet in Android.</div>
+</body>
+</html>
