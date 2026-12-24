@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Этап 3: Выход</h1>
+    <h2>Цель, которая проверяет самоцветы</h2>
+    <div class="step"><ol>
+        <li>Нарисуйте синий спрайт двери или портала размером <strong>16&times;16</strong>, <code>spr_goal</code>, и создайте нетвёрдый <code>obj_goal</code></li>
+        <li>Добавьте событие <strong>При столкновении с obj_player</strong>. Нужны две проверки, по одной на каждый случай:</li></ol>
+        <div class="blockly-group"><span class="block block-event">При столкновении с obj_player</span><br>
+        <span class="block block-move block-indent">Проверить количество экземпляров Объект: <b>obj_gem</b> Число: <span class="block-num">0</span> Сравнение: <b>равно</b></span><br>
+        <span class="block block-move block-indent">Начало блока</span><br>
+        <span class="block block-move block-indent">Показать сообщение <span class="block-text">You win!</span></span><br>
+        <span class="block block-move block-indent">Перезапустить игру</span><br>
+        <span class="block block-move block-indent">Конец блока</span><br>
+        <span class="block block-move block-indent">Проверить количество экземпляров Объект: <b>obj_gem</b> Число: <span class="block-num">0</span> Сравнение: <b>больше</b></span><br>
+        <span class="block block-move block-indent">Начало блока</span><br>
+        <span class="block block-move block-indent">Показать сообщение <span class="block-text">Collect all the gems first!</span></span><br>
+        <span class="block block-move block-indent">Конец блока</span><br>
+        </div>
+        <p style="font-style: italic;">Действие <strong>Проверить количество экземпляров</strong> спрашивает: «сколько экземпляров <code>obj_gem</code> существует сейчас?». Каждый собранный самоцвет уничтожается, так что, когда счётчик доходит до 0, у вас все.
+        <br>Задайте его параметры: <strong>Объект</strong> = <code>obj_gem</code>, <strong>Число</strong> = 0, <strong>Сравнение</strong> = равно / больше.</p></div>
+    <div class="highlight"><strong>Берите текст сообщений в кавычки.</strong> Текст сообщения пишут в кавычках, чтобы дефис или знак плюс не приняли за вычисление.</div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Нажмите F5!</strong></p>
+    <ul><li>Войдите в цель, когда ещё остались самоцветы: появляется сообщение "Collect all the gems first!", и игра продолжается</li>
+        <li>Соберите все самоцветы, а потом войдите в цель: "You win!"</li></ul></div>
+    <h2>Задания</h2>
+    <div class="step"><ul>
+        <li>Добавьте второго, более быстрого монстра (скорость 4), который патрулирует другой коридор</li>
+        <li>Создайте вторую комнату и используйте на выходе <strong>Следующая комната</strong> вместо <strong>Перезапустить игру</strong>. Дайте второй комнате <em>собственный</em> объект камеры &mdash; например, с другими текстурами &mdash; и задайте его <strong>Объект-камера</strong> как <code>obj_player</code>. Именно так делает <code>raycast_2</code>.</li>
+        <li>Дайте одному самоцвету 50 очков вместо 10, чтобы сделать «сокровище»</li></ul></div>
+    <h2>Вы создали игру!</h2>
+    <ul><li>Нетвёрдые объекты со спрайтами &mdash; это билборды, спрятанные за стенами</li><li>Счёт и жизни живут в <strong>Начало игры</strong></li>
+        <li><strong>Проверить количество экземпляров</strong> открывает выход только со всеми самоцветами</li></ul>
+    <div class="highlight"><strong>Следующий урок:</strong> <em>HUD и миникарта</em> &mdash; покажите счёт, жизни, полосу здоровья и карту прямо на экране.</div>
+</body>
+</html>
