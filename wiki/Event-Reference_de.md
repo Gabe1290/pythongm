@@ -17,6 +17,21 @@ Diese Seite dokumentiert alle verfügbaren Ereignisse in PyGameMaker. Ereignisse
 
 ---
 
+## Netzwerk-Ereignisse
+
+Bereitgestellt von der eingebauten [Erweiterung](Extensions_de) **LAN-Multiplayer** — nicht Teil eines Presets (Multiplayer ist eine Funktion für fortgeschrittene Projekte) und erst sinnvoll, wenn ein Spiel **Spiel hosten** oder **Spiel beitreten** aufgerufen hat. Das Gesamtbild steht unter [Netzwerk](Network_de).
+
+| Ereignis | Wird ausgelöst, wenn |
+|---|---|
+| **Network Ready** | Ein Client die Verbindung zum Host abgeschlossen hat |
+| **Player Joined** | Ein neuer Spieler sich verbindet |
+| **Player Left** | Ein Spieler die Verbindung trennt |
+| **Network Message** | Eine mit **Netzwerknachricht senden** geschickte Nachricht ankommt |
+| **Network Game Started** | Der Host **Netzwerkspiel starten** aufruft |
+| **Connection Lost** | Die Verbindung eines Clients zum Host abbricht |
+
+---
+
 ## Ereignis-Ausführungsreihenfolge
 
 Das Verständnis, wann Ereignisse auslösen, hilft dabei, vorhersehbares Spielverhalten zu erstellen

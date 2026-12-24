@@ -17,6 +17,21 @@ Questa pagina documenta tutti gli eventi disponibili in PyGameMaker. Gli eventi 
 
 ---
 
+## Eventi di rete
+
+Forniti dall'[estensione](Extensions_it) integrata **Multigiocatore in LAN** — non fanno parte di alcun preset (il multigiocatore è una funzione per progetti avanzati) e hanno senso solo dopo che un gioco ha chiamato **Ospita una partita** o **Unisciti a una partita**. Vedi [Rete](Network_it) per il quadro completo.
+
+| Evento | Scatta quando |
+|---|---|
+| **Network Ready** | Un client termina la connessione all'host |
+| **Player Joined** | Si connette un nuovo giocatore |
+| **Player Left** | Un giocatore si disconnette |
+| **Network Message** | Arriva un messaggio inviato con **Invia messaggio di rete** |
+| **Network Game Started** | L'host chiama **Avvia la partita in rete** |
+| **Connection Lost** | La connessione di un client all'host cade |
+
+---
+
 ## Ordine di Esecuzione degli Eventi
 
 Capire quando gli eventi si attivano aiuta a creare un comportamento di

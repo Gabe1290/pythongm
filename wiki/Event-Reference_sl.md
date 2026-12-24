@@ -17,6 +17,21 @@ Ta stran dokumentira vse razpoložljive dogodke v PyGameMaker. Dogodki so sprož
 
 ---
 
+## Omrežni dogodki
+
+Doda jih vgrajena [razširitev](Extensions_sl) **Večigralska igra prek LAN** — niso del nobenega preseta (večigralstvo je funkcija za zahtevnejše projekte) in imajo smisel šele, ko igra pokliče **Gosti igro** ali **Pridruži se igri**. Celotna slika je na strani [Omrežje](Network_sl).
+
+| Dogodek | Sproži se, ko |
+|---|---|
+| **Network Ready** | Odjemalec konča povezovanje z gostiteljem |
+| **Player Joined** | Se poveže nov igralec |
+| **Player Left** | Igralec prekine povezavo |
+| **Network Message** | Prispe sporočilo, poslano z dejanjem **Pošlji omrežno sporočilo** |
+| **Network Game Started** | Gostitelj pokliče **Začni omrežno igro** |
+| **Connection Lost** | Povezava odjemalca z gostiteljem pade |
+
+---
+
 ## Vrstni Red Izvajanja Dogodkov
 
 Razumevanje, kdaj se dogodki sprožijo, pomaga ustvariti predvidljivo
