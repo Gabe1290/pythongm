@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Programma i pulsanti</h1>
+    <p>Apri <code>microbit_1</code>, clicca sulla scheda <strong>Blockly</strong> e aggiungi questi eventi.
+    Tutti i blocchi della micro:bit si trovano nella categoria di azioni <strong>micro:bit</strong>, e tutti i suoi eventi
+    si scelgono nello stesso elenco a discesa generale <em>"Evento dell'estensione"</em> &mdash; quel solo blocco copre tutti gli
+    eventi portati da qualsiasi estensione installata.</p>
+    <h2>Pulsante A: una faccia felice</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Evento dell'estensione: Pulsante A premuto</span><br>
+        <span class="block block-microbit block-indent">Mostra un'immagine &mdash; Immagine <span class="block-text">HAPPY</span> Durata (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <ol>
+        <li>Da <strong>Eventi</strong>, aggancia un <strong>Evento dell'estensione</strong></li>
+        <li>Nel suo elenco a discesa, scegli <strong>Pulsante A premuto</strong></li>
+        <li>Dalla categoria <strong>micro:bit</strong>, aggancia <strong>Mostra un'immagine</strong> e scrivi <code>HAPPY</code>
+        nel suo campo <em>Immagine</em></li></ol>
+    <div class="info" style="margin-top: 8px;"><strong>Qui niente virgolette.</strong> Il campo <em>Immagine</em> di Mostra un'immagine è un
+    semplice nome, non un'espressione &mdash; a differenza del testo che disegni con <em>Disegna testo</em> o <em>Scorri un testo</em>,
+    <strong>non</strong> metti le virgolette intorno a <code>HAPPY</code>.</div></div>
+    <h2>Pulsante B: una faccia triste</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Evento dell'estensione: Pulsante B premuto</span><br>
+        <span class="block block-microbit block-indent">Mostra un'immagine &mdash; Immagine <span class="block-text">SAD</span> Durata (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <p>Come per il pulsante A, ma scegli <strong>Pulsante B premuto</strong> e scrivi <code>SAD</code>.</p></div>
+    <h2>Comincia con un cuore</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Quando creato</span><br>
+        <span class="block block-microbit block-indent">Mostra un'immagine &mdash; Immagine <span class="block-text">HEART</span> Durata (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <p>Così la scheda mostra qualcosa appena comincia il gioco, invece di uno schermo vuoto.</p></div>
+    <div class="highlight"><strong>64 immagini incorporate.</strong> <code>HEART</code>, <code>HAPPY</code> e
+    <code>SAD</code> sono tre dei 64 nomi che Mostra un'immagine capisce (<code>YES</code>, <code>NO</code>,
+    <code>SKULL</code>, <code>ARROW_N</code>&hellip;) &mdash; passa il mouse sopra l'azione in Blockly per vedere l'elenco completo, oppure
+    accendi tu stesso i singoli LED con cinque righe di cifre di luminosità come
+    <code>09090:99999:99999:09990:00900</code>.</div>
+    <div class="info">Clicca su "Avanti" per provare la tua scheda.</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>micro:bit: programma una scheda virtuale</h1>
+    <div class="game-preview">
+        <p style="font-size: 40px; margin: 0;">&#129302;</p>
+        <p><strong>Una vera BBC micro:bit, simulata dentro il tuo gioco &mdash; senza bisogno di hardware.</strong></p>
+        <p>Uno schermo di LED 5&times;5, due pulsanti, un logo sensibile al tocco e altro ancora, tutto disegnato sullo schermo e programmato come qualsiasi altra cosa in PyGameMaker.</p>
+    </div>
+    <h2>Cosa costruiremo</h2>
+    <p>L'estensione <strong>micro:bit</strong> mette sullo schermo una BBC micro:bit simulata come un normale oggetto di gioco.
+    Non è un'immagine &mdash; è una scheda che funziona, su cui puoi cliccare e che programmi con eventi e azioni, esattamente
+    come qualsiasi altro oggetto del tuo gioco.</p>
+    <div class="info"><strong>Perché una micro:bit in un motore di gioco?</strong> Molte classi usano già delle vere micro:bit.
+    Così puoi creare e provare programmi per micro:bit &mdash; i pulsanti, lo schermo di LED, lo scuotimento, i sensori &mdash;
+    senza avere l'hardware, e poi condividere lo stesso progetto con gli studenti che hanno una scheda.</div>
+    <h2>Come funziona questo tutorial</h2>
+    <div class="phase"><strong>Fase 1 &mdash; Costruisci la scheda</strong><br>Crea un oggetto che diventa una micro:bit e mettilo in una stanza.</div>
+    <div class="phase"><strong>Fase 2 &mdash; Programma i pulsanti</strong><br>Fai mostrare al pulsante A una faccia felice e al pulsante B una faccia triste.</div>
+    <div class="phase"><strong>Fase 3 &mdash; Prova ed esplora</strong><br>Giocaci e scopri come andare avanti: scuoterla, il logo, il suono, i sensori e parlare con una seconda scheda.</div>
+    <h2>Cosa imparerai</h2>
+    <ul>
+        <li>Come qualsiasi oggetto diventa una micro:bit solo grazie al suo nome</li>
+        <li>Attivare l'<strong>estensione</strong> micro:bit in un progetto</li>
+        <li>L'azione <strong>Mostra un'immagine</strong> e le immagini già presenti nella scheda</li>
+        <li>Gli eventi propri della micro:bit, come <strong>Pulsante A premuto</strong></li>
+    </ul>
+    <div class="highlight"><strong>Tempo necessario:</strong> circa 15 minuti. Dovresti già saper creare oggetti
+    e stanze e aggiungere eventi nell'editor Blockly (vedi il tutorial 1).</div>
+    <div class="info"><strong>Pronto?</strong> Clicca su "Avanti" per costruire la tua scheda.</div>
+</body>
+</html>

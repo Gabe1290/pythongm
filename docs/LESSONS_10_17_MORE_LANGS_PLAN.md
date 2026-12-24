@@ -29,7 +29,7 @@ the resume state.
 | 14_raycast_hud_minimap | 4 | [x] | [x] | [ ] | [ ] | [ ] | — |
 | 15_fruit_fusion | 6 | [x] | [x] | [ ] | [ ] | [ ] | [ ] |
 | 16_fruit_basket | 6 | [x] | [x] | [ ] | [ ] | [ ] | [ ] |
-| 17_microbit_intro | 4 | [ ] | [x] | [ ] | [ ] | [ ] | [ ] |
+| 17_microbit_intro | 4 | [x] | [x] | [ ] | [ ] | [ ] | [ ] |
 
 Closing unit [ ]: `TODO.md` ("Lessons 10-17 exist in English, French, German and Spanish") and the release
 QA checklist item, then close this plan.

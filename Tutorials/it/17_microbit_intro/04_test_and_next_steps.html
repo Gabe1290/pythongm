@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Prova ed esplora</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova la tua scheda!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+    <ul>
+        <li>La scheda mostra un <strong>cuore</strong> appena comincia il gioco</li>
+        <li>Clicca sul pulsante <strong>A</strong> &mdash; lo schermo passa a una <strong>faccia felice</strong></li>
+        <li>Clicca sul pulsante <strong>B</strong> &mdash; lo schermo passa a una <strong>faccia triste</strong></li>
+    </ul></div>
+    <h2>Se qualcosa non sembra giusto</h2>
+    <table class="t"><tr><th>Cosa vedi</th><th>Causa probabile</th></tr>
+    <tr><td>Nella stanza non c'è nessuna scheda</td><td>Il nome dell'oggetto deve <strong>cominciare con <code>microbit</code></strong> (cerca un errore di battitura), oppure manca la sua istanza nella stanza</td></tr>
+    <tr><td>I blocchi micro:bit non compaiono in Blockly</td><td>L'estensione non è spuntata: <code>File &gt; Impostazioni progetto&hellip; &gt; Estensioni &gt; micro:bit</code></td></tr>
+    <tr><td>Cliccare su A o B non fa niente</td><td>Gli eventi devono stare nell'<strong>oggetto della scheda stesso</strong> &mdash; ogni azione micro:bit agisce sulla micro:bit che la esegue</td></tr>
+    <tr><td>Lo schermo resta vuoto</td><td>Controlla come hai scritto il nome dell'immagine (<code>HEART</code>, <code>HAPPY</code>, <code>SAD</code>) &mdash; un nome sconosciuto viene ignorato senza avviso</td></tr>
+    </table>
+    <h2>Prova dopo</h2>
+    <div class="step"><p>La scheda sa fare molto più di due pulsanti &mdash; sempre con lo stesso schema di un
+    <strong>Evento dell'estensione</strong> più un'azione micro:bit:</p>
+    <ul>
+        <li><strong>Scossa</strong> &mdash; scegli l'evento <em>Scossa</em> e poi fai mostrare a <em>Mostra un'immagine</em> qualcosa
+        di diverso, come <code>SKULL</code></li>
+        <li><strong>Toccare il logo</strong> &mdash; scegli <em>Logo toccato</em> e poi prova <em>Suona una melodia</em>
+        <code>POWER_UP</code></li>
+        <li><strong>Sensori</strong> &mdash; <em>Leggi un sensore</em> può salvare in una variabile il livello di luce, la temperatura, la direzione della bussola
+        o l'inclinazione dell'accelerometro</li>
+        <li><strong>Due schede che si parlano</strong> &mdash; copia l'oggetto come <code>microbit_2</code>, metti
+        entrambe nella stanza e usa <em>Imposta il gruppo radio</em> e <em>Invia un messaggio radio</em></li>
+    </ul></div>
+    <h2>Hai costruito una micro:bit virtuale!</h2>
+    <ul>
+        <li>Ogni oggetto chiamato <code>microbit&hellip;</code> diventa una scheda simulata che funziona</li>
+        <li>Gli eventi e le azioni propri della micro:bit la programmano esattamente come qualsiasi altro oggetto</li>
+        <li>Niente hardware, e nessuna preparazione oltre a spuntare l'estensione</li>
+    </ul>
+    <div class="highlight"><strong>E adesso?</strong> Apri dalla scheda Benvenuto l'esempio incluso <strong>micro:bit &mdash; Dado e umori</strong>
+    per un esempio completo (scuotimento, il logo, un'animazione del dado), oppure leggi la pagina <strong>micro:bit</strong>
+    del wiki dal menu Aiuto per l'elenco completo di azioni, eventi e sensori.</div>
+</body>
+</html>
