@@ -170,3 +170,21 @@ def test_pretend_blocks_are_not_english(lang, english_blocks):
             if name.casefold() in labels:
                 bad.append((page.name, name))
     assert not bad, bad[:15]
+
+
+# A drop-down value inside a translated block shows translated too: the German workspace reads
+# "Vergleich: gleich", never "Vergleich: equal". German lesson 9 and two French lessons kept the
+# English word, which the whole-line check above cannot see once the rest of the line is translated.
+ENGLISH_CHOICES = {"equal", "greater", "less", "smaller", "larger"}
+
+
+@pytest.mark.parametrize("lang", MOCK_LANGS)
+def test_pretend_blocks_do_not_keep_english_choices(lang):
+    bad = []
+    for page in sorted((ROOT / "Tutorials" / lang).glob("[0-9]*/*.html")):
+        for raw, _ in _mock_lines(page.read_text(encoding="utf-8")):
+            outside = re.sub(r"<[^>]+>", " ", VALUE.sub(" ", raw))
+            words = {w.casefold() for w in re.findall(r"[A-Za-z]+", outside)}
+            if words & ENGLISH_CHOICES:
+                bad.append((page.parent.name, page.name, " ".join(outside.split())))
+    assert not bad, bad[:15]
