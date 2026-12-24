@@ -136,7 +136,7 @@ vrata držite stran od mesta, kamor vas pripelje *druga* soba. Če soba ali ozna
 manjka, postane dejanje navadna zamenjava sobe.
 
 Primer **raycast_6** (*2.5 D — Stopnja 6*) uporablja oboje. Nizki stropi in neopazen
-prehod delujeta v izvozih za računalnik, HTML5 in Kivy (Android/iOS).
+prehod delujejo v izvozih za računalnik, HTML5 in Kivy (Android/iOS).
 
 ---
 
