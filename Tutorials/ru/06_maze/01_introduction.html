@@ -8,45 +8,76 @@
         h2 { color: #34495e; font-size: 14px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
-        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
     </style>
 </head>
 <body>
-    <h1>Лабиринт: Найди выход</h1>
+    <h1>Лабиринт: найдите выход</h1>
 
     <div class="game-preview">
         <img src="thumbnails/06_maze.png" width="280" height="210" style="border-radius: 5px;">
-        <p style="font-size: 24px;">&#128736;</p>
+        <p style="font-size: 24px;">&#128737;</p>
         <p><strong>ИГРА-ЛАБИРИНТ</strong></p>
-        <p>Найди путь через лабиринт и собери монеты!</p>
+        <p>Найдите путь через лабиринт и соберите монеты!</p>
     </div>
 
     <h2>Что мы создадим</h2>
-    <p>В этом уроке вы создадите игру-лабиринт:</p>
-    <ul>
-        <li>Игрок, который плавно двигается с помощью клавиш-стрелок</li>
-        <li>Стены, которые блокируют движение игрока</li>
-        <li>Монеты для сбора и получения очков</li>
-        <li>Выход для завершения уровня</li>
-        <li>Таймер для отслеживания времени прохождения</li>
-    </ul>
+    <p>В этом уроке вы шаг за шагом создадите игру, в которой нужно пройти лабиринт.
+    В игру <strong>можно играть в конце каждой фазы</strong>, так что вы проверяете её по ходу дела!</p>
+
+    <div class="phase">
+        <strong>Фаза 1 &mdash; Ходим по лабиринту</strong><br>
+        Создайте игрока, который двигается клавишами со стрелками, и стены, которые преграждают путь.
+        Постройте простой лабиринт и погуляйте по нему.
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 2 &mdash; Монеты и выход</strong><br>
+        Добавьте монеты, которые увеличивают счёт, и дверь выхода,
+        которая показывает сообщение о победе.
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 3 &mdash; Показ счёта</strong><br>
+        Добавьте игровой контроллер, который показывает счёт на экране,
+        чтобы игрок видел свои успехи.
+    </div>
 
     <h2>Чему вы научитесь</h2>
     <ul>
-        <li>Плавное движение с помощью клавиатуры</li>
-        <li>Обнаружение и обработка столкновений со стенами</li>
-        <li>Создание собираемых предметов</li>
-        <li>Отображение таймера и счёта</li>
-        <li>Дизайн уровней для игр-лабиринтов</li>
+        <li>Программировать поведение игры с помощью <strong>визуальных блоков Blockly</strong></li>
+        <li>Плавно двигаться блоками клавиатуры</li>
+        <li>Обнаруживать и обрабатывать столкновения со стенами</li>
+        <li>Создавать предметы, которые можно собрать</li>
+        <li>Показывать счёт с помощью объекта игрового контроллера</li>
+        <li>Проектировать уровни для игры-лабиринта</li>
     </ul>
 
     <div class="highlight">
-        <strong>Необходимое время:</strong> Около 25-30 минут
+        <strong>Необходимое время:</strong> около 20&ndash;25 минут
     </div>
 
     <div class="info">
-        <strong>Готовы?</strong> Нажмите "Далее", чтобы начать создание спрайтов!
+        <strong>Готовы?</strong> Нажмите «Далее», чтобы начать фазу 1: игрок и лабиринт!
     </div>
 </body>
 </html>
