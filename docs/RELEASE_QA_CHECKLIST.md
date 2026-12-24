@@ -911,9 +911,17 @@ each row names what used to be wrong so a regression is recognisable.
   robot…** and **Stop Thymio robot** are translated; Thymio's own Configure dialog shows its
   categories, blocks and events translated; in **fr / de / it / pl / uk** the **Thymio blocks in the
   Blockly workspace** show translated labels, tooltips and drop-down entries, and a project saved
-  before still loads with the same choices selected. (In es / ru / sl / pt / ja / zh the whole Blockly
-  workspace is still English -- known, see TODO.md.) In **ru / sl**, the action configure
+  before still loads with the same choices selected. (Since 2026-12-24 the whole Blockly
+  workspace is translated in every IDE language; see the next item.) In **ru / sl**, the action configure
   dialog, the If-condition editor and the multi-action editor show Russian / Slovenian, **not French**.
+- L [ ] M [ ] W [ ] **Blockly workspace and lessons in the newer languages** (2026-12-23/24,
+  `docs/OPEN_WORK_2026-11-22.md` U3-U13; checked by tests, never by eye): with the IDE in **es / ru / sl /
+  pt / ja / zh**, open an object's **Blockly** tab: toolbox categories, block text, drop-downs, tooltips and
+  Blockly's own right-click menu are in that language, nothing clipped (ja / zh for width), and a project
+  saved before still loads unchanged. Then open **Help → Tutorials** in **it / uk / ru / sl** (lessons 2, 3,
+  6, 7, 8 were rewritten from the current English) and in **es / pt**: build one lesson's first phase and
+  check that each pretend block on the page reads like the real block on screen. No native speaker has
+  read any of this text.
 - L [ ] M [ ] W [ ] **The Standard events panel is translated** (2026-11-22, `docs/CORE_NAMES_I18N_PLAN.md`;
   checked by tests in the running widgets, never by eye): with the editor in French, an object's events
   list (**Création**, **Étape**, **Appui sur une touche**…), the *Add Event* / *Add Action* menus and their

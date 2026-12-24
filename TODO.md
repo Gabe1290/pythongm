@@ -936,7 +936,7 @@ Other:
 
 ### ~~Breakout lesson names the wrong toolbox categories~~ (DONE 2026-12-18 for en, fr, de, es, pl, pt; found 2026-12-14, W12 of WEB_IDE_LITE_PLAN)
 
-Fixed in `Tutorials/<lang>/04_breakout/` pages 03, 05 and 07 (guard: `tests/test_breakout_lesson_categories.py`). The Italian, Russian, Slovenian and Ukrainian Breakout lessons are still the older 8-page version built on Execute Code and were not touched. Original note:
+Fixed in `Tutorials/<lang>/04_breakout/` pages 03, 05 and 07 (guard: `tests/test_breakout_lesson_categories.py`). (The Italian, Russian, Slovenian and Ukrainian Breakout lessons, once the older 8-page Execute Code version, are the seven-page Blockly lesson too and are guarded by the same test file; checked 2026-12-24.) Original note:
 
 `Tutorials/04_breakout/07_game_controller.html` (and its translations, at least `es/` and `pt/`) says
 *Show High-Score Table* and *End Game* are "from *Game*". The toolbox has them under *Score/Lives/Health*
@@ -976,7 +976,17 @@ plan for the rule and what was left on purpose). **The panel's parameter summary
 included (it showed raw keys, `alarm_number=0`), yes/no settings as ✓ / ✗, no empty values, and
 **Applies to** as on the block; `tests/test_action_summary_i18n.py`. No native speaker has read any of it.
 
-### In-app lessons 02-08: German and Spanish brought up to date; Italian, Russian, Slovenian, Ukrainian still the older curriculum (found 2026-11-22)
+### ~~In-app lessons 02-08: German and Spanish brought up to date; Italian, Russian, Slovenian, Ukrainian still the older curriculum~~ (found 2026-11-22, DONE 2026-12-24)
+
+**DONE 2026-12-24 for it / uk / ru / sl** (`docs/OPEN_WORK_2026-11-22.md` U9-U12): lessons 02_first_game,
+03_pong, 06_maze (with the 2.5D bonus page), 07_platformer and 08_lunar_lander re-translated from the
+current English lessons, one commit per lesson and language, page for page the English structure (same
+block groups, block lines, pictures and headings). Every pretend block is written as that language's
+Blockly workspace shows it, and `it`, `ru`, `sl`, `uk` are in `MOCK_LANGS`
+(`tests/test_tutorial_names_match_ide.py::test_pretend_blocks_are_not_english`). Lessons 04, 05 and 09
+had their remaining English block names translated the same day. No native speaker has read any of it.
+The note below is the original.
+
 
 **German and Spanish DONE 2026-11-22:** lessons 02_first_game .. 08_lunar_lander re-translated from the
 current English lessons (one commit per lesson and language). They were built segment by segment from
@@ -993,6 +1003,25 @@ longer exist). They also still name actions in English: the U8 conversion of
 four). Re-translating them from the current English is the real fix -- the same way, about 1,100
 segments per language; the Italian and Ukrainian workspaces are translated (mock blocks then follow
 their Blockly labels), the Russian and Slovenian ones are not. Portuguese and Polish are already current.
+
+
+### Lesson translations a step behind the English (found 2026-12-24)
+
+A page-by-page count of block groups, block lines, pictures and headings against the English lessons
+(lessons 01-09) found, besides the five lessons just redone:
+
+- **Portuguese maze** (`Tutorials/pt/06_maze`) is the older 4-page lesson: no step 3B (a picture per
+  direction with *Definir sprite para*), no `05_bonus_2_5d.html` and no challenge pointing to it. Every
+  other lesson language has them. Rebuild it from the current English like the it/uk/ru/sl lessons.
+- **Lesson 9 page 3** (`09_catch_the_coins/03_coins_and_enemy.html`) has one block group and two block
+  lines fewer than English in de, es, pt, it, uk, ru and sl.
+- **Portuguese** Pong page 4 and lunar lander pages 3 and 4 have one block line fewer than English each;
+  Polish lesson 9 page 5 two fewer.
+- Italian and Ukrainian lesson 1 pages 2-3 put their headings on a different page from English (likely
+  harmless).
+
+Lessons 10-17 exist only in English and French (Polish has 10-14); the other languages fall back to
+English.
 
 ### ~~Blockly generated blocks stay English where the workspace is translated~~ (DONE 2026-11-22)
 
