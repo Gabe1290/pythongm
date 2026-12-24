@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Этап 2: Создать игру / присоединиться</h1>
+    <p>Теперь соединим два компьютера через общую папку. Один
+    <strong>создаёт</strong> игру (судья), а другой <strong>присоединяется</strong>.
+    Всё ниже остаётся в <code>obj_game</code>, том же объекте,
+    что и на этапе 1.</p>
+    <div class="info">
+        <strong>Прежде чем начать:</strong> выберите папку, к которой оба компьютера имеют
+        доступ и в которую могут записывать, &mdash; общий сетевой диск или (чтобы сначала собрать и
+        проверить соединение самостоятельно) просто имя папки, созданной рядом
+        с тем местом, откуда запускается игра. В двух действиях ниже мы пишем её
+        как <code>tictactoe_files</code> &mdash; для настоящей игры на двух
+        компьютерах замените её путём, доступным с обеих машин (буквой
+        подключённого диска или UNC-путём вроде <code>\\server\share\tictactoe</code>).
+    </div>
+    <h2>Создать игру клавишей H, присоединиться клавишей J</h2>
+    <div class="step">
+        <p>Запустите точно тот же проект на обоих компьютерах и нажмите на каждом
+        свою клавишу. Каждая ветка также сразу задаёт отметку этой машины
+        в <code>my_mark</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Нажата клавиша: H</span><br>
+            <span class="block block-network block-indent">Создать игру (обмен файлами)
+            Общая папка:<span class="block-text">tictactoe_files</span>
+            Макс. игроков:<span class="block-num">2</span>
+            Имя игрока:<span class="block-text">Player 1</span></span><br>
+            <span class="block block-control block-indent">Задать переменную Переменная: my_mark Значение: <span class="block-text">"X"</span> Область: self Относительно: нет</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Нажата клавиша: J</span><br>
+            <span class="block block-network block-indent">Присоединиться к игре (обмен файлами)
+            Общая папка:<span class="block-text">tictactoe_files</span>
+            Имя игрока:<span class="block-text">Player 2</span></span><br>
+            <span class="block block-control block-indent">Задать переменную Переменная: my_mark Значение: <span class="block-text">"O"</span> Область: self Относительно: нет</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Почему клавиши, а не меню?</strong> Это самый простой способ
+            проверить обе роли из одного проекта &mdash; нажмите H на
+            одном компьютере и J на другом (или обе, в двух окнах «Тест игры»
+            на одном компьютере, как позволяет встроенный пример <code>fichier_1</code>
+            для быстрой проверки в одиночку). Настоящая игра для класса могла бы
+            спрашивать «Создать или присоединиться?» на титульном экране, но это шлифовка
+            интерфейса, а не то, чему должен научить этот урок.
+        </div>
+    </div>
+    <h2>Показать состояние соединения</h2>
+    <div class="step">
+        <ol>
+            <li>Добавьте в событие <strong>При рисовании</strong> объекта <code>obj_game</code>,
+            перед рисованием сетки из этапа 1:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">При рисовании</span><br>
+            <span class="block block-control block-indent">Если <span class="block-text">global.waiting_for_players == 1</span> тогда</span><br>
+            <span class="block block-draw block-indent2">Нарисовать текст <span class="block-text">Waiting for opponent...</span> в x:<span class="block-num">90</span> y:<span class="block-num">40</span></span><br>
+            <span class="block block-draw block-indent2">Выйти из события</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-draw">Нарисовать текст <span class="block-text">"You are " + my_mark</span> в x:<span class="block-num">90</span> y:<span class="block-num">40</span></span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Что это делает:</strong> <code>global.waiting_for_players</code>
+            равна <code>1</code>, пока в игре не будет столько игроков, сколько указано в вашем
+            параметре <strong>Макс. игроков</strong> (здесь 2), а затем <code>0</code>
+            &mdash; считать игроков самостоятельно не нужно.
+            <strong>Выйти из события</strong> не даёт рисовать сетку,
+            пока ещё идёт ожидание, так же как встроенный пример держит свой
+            экран «нажмите H / нажмите J», пока кто-нибудь не подключится.
+            <code>global.player_id</code> назначается автоматически: тот, кто
+            создаёт игру, всегда <code>0</code>, а каждый присоединившийся игрок считается
+            дальше от него &mdash; здесь он не используется напрямую, потому что
+            <code>my_mark</code> уже содержит ту же информацию.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте соединение!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5 на двух компьютерах!</strong></p>
+        <ul>
+            <li>Нажмите <strong>H</strong> на одном и <strong>J</strong> на другом</li>
+            <li>Оба должны перестать показывать «Waiting for opponent...» и
+            показать «You are X» / «You are O», а за ним поле</li>
+            <li>Если до того, кто создал игру, не удаётся достучаться, игра продолжается
+            для одного игрока &mdash; она никогда не зависает и не закрывается</li>
+        </ul>
+    </div>
+    <div class="info">
+        Нажмите «Далее», чтобы на поле действительно можно было играть с двух компьютеров.
+    </div>
+</body>
+</html>

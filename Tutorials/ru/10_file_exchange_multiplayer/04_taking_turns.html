@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Этап 3: Настоящие ходы</h1>
+    <p>Пока что щелчок по клетке меняет её только на <em>вашем</em> экране.
+    Этот этап передаёт щелчок через общую папку, чтобы
+    <strong>оба</strong> компьютера соглашались насчёт поля &mdash; и следит,
+    чтобы щёлкать мог только тот, чей сейчас ход.</p>
+    <h2>Знать, чей сейчас ход</h2>
+    <div class="step">
+        <ol>
+            <li>Добавьте в событие <strong>Когда создан</strong> объекта <code>obj_game</code>
+            (из этапа 1): задайте <code>last_round_acted</code>
+            <code>0</code> и <code>my_turn</code> <code>0</code></li>
+            <li>Добавьте событие <strong>Каждый шаг</strong>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">Если <span class="block-text">(global.round_number mod 2 == 1 and my_mark == "X") or (global.round_number mod 2 == 0 and my_mark == "O")</span> тогда</span><br>
+            <span class="block block-control block-indent">Задать переменную Переменная: my_turn Значение: <span class="block-text">1</span> Область: self Относительно: нет</span><br>
+            <span class="block block-control">Иначе</span><br>
+            <span class="block block-control block-indent">Задать переменную Переменная: my_turn Значение: <span class="block-text">0</span> Область: self Относительно: нет</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Первый опубликованный
+        раунд &mdash; это раунд <strong>1</strong>, а не 0 &mdash; поэтому X (тот, кто создал игру)
+        ходит в нечётных раундах, а O &mdash; в чётных.</p>
+        <p style="margin-top: 4px;">В том же событии <strong>Каждый шаг</strong>,
+        сразу дальше: игрок, чей сейчас <em>не</em> ход, тоже
+        должен что-то отправить, иначе раунд каждый раз ждал бы
+        всё отведённое время:</p>
+        <div class="blockly-group">
+            <span class="block block-control">Если <span class="block-text">my_turn == 0 and last_round_acted != global.round_number</span> тогда</span><br>
+            <span class="block block-network block-indent">Закончить ход (обмен файлами)</span><br>
+            <span class="block block-control block-indent">Задать переменную Переменная: last_round_acted Значение: <span class="block-text">global.round_number</span> Область: self Относительно: нет</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Что это делает:</strong> «пас» &mdash; отправляется без
+            какого-либо подготовленного хода, один раз за раунд (<code>last_round_acted</code>
+            не даёт ему срабатывать в каждом кадре). Активный игрок
+            отправляет настоящий ход из обработчика щелчка ниже.
+        </div>
+    </div>
+    <h2>Переписать обработку щелчка</h2>
+    <div class="step">
+        <p>Защитите каждую из девяти проверок щелчка из этапа 1 условием
+        <code>my_turn == 1</code> и замените локальный <strong>Задать переменную</strong>
+        настоящей сетевой записью и отправкой.
+        Клетка (0,0) полностью:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Когда мышь Нажата левая кнопка</span><br>
+            <span class="block block-control block-indent">Если <span class="block-text">cell_0_0 == "" and my_turn == 1 and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> тогда</span><br>
+            <span class="block block-network block-indent2">Задать общую переменную (обмен файлами)
+            Имя:<span class="block-text">cell_0_0</span>
+            Значение:<span class="block-text">my_mark</span></span><br>
+            <span class="block block-network block-indent2">Закончить ход (обмен файлами)</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Та же форма для
+        остальных восьми &mdash; те же прямоугольники из таблицы этапа 1, каждая
+        записывает буквальное имя своей клетки.</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Что это делает:</strong> активный игрок записывает свою
+            отметку в общую переменную этой клетки по буквальному имени
+            (здесь параметр <strong>Имя</strong> &mdash; всегда просто введённое имя,
+            никогда не вычисляемое выражение), а затем <strong>Закончить ход
+            (обмен файлами)</strong> отправляет её.
+        </div>
+    </div>
+    <h2>Рисовать по опубликованному полю, а не по локальной догадке</h2>
+    <div class="step">
+        <p>Измените проверку рисования из этапа 1 для каждой клетки &mdash; читайте
+        <em>общую</em> версию вместо локальной. Общая переменная,
+        которую ещё никто не задал, равна числу <code>0</code>, а не пустому
+        тексту. Клетка (0,0):</p>
+        <div class="blockly-group">
+            <span class="block block-event">При рисовании</span><br>
+            <span class="block block-control block-indent">Если <span class="block-text">global.cell_0_0 != 0</span> тогда</span><br>
+            <span class="block block-draw block-indent2">Нарисовать текст <span class="block-text">global.cell_0_0</span> в x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">Та же форма для остальных восьми, на тех же
+        местах, что и на этапе 1.</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Что это делает:</strong> переменную, заданную через <strong>Задать
+            общую переменную (обмен файлами)</strong>, можно читать
+            <em>где угодно</em>, на всех машинах, как
+            <code>global.&lt;имя&gt;</code> &mdash; чтобы получить её, не нужно никакого
+            дополнительного действия, если имя буквальное, как
+            <code>cell_0_0</code> здесь (имя, составленное во время игры, например
+            из позиции, потребовало бы <strong>Прочитать общую переменную
+            (обмен файлами)</strong>, потому что поле
+            <strong>Имя</strong> этого действия принимает выражение).
+            Это срабатывает только после того, как тот, кто создал игру, действительно опубликовал
+            раунд &mdash; а не в момент щелчка.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте настоящие ходы!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5 на обоих компьютерах; создайте игру и присоединитесь, как на этапе 2!</strong></p>
+        <ul>
+            <li>Щёлкнуть клетку может только тот, чей сейчас ход</li>
+            <li>Отметка появляется на <strong>обоих</strong> экранах, когда
+            раунд завершается, &mdash; даже на вашем экране она не появляется мгновенно</li>
+            <li>Ходы чередуются сами: X, потом O, потом X&hellip;</li>
+        </ul>
+    </div>
+    <div class="info">
+        Нажмите «Далее», чтобы проверять победителя и дать обоим игрокам сыграть снова.
+    </div>
+</body>
+</html>
