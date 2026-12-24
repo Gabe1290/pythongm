@@ -32,7 +32,7 @@ commit, so a stop part-way loses nothing. The checkboxes are the resume state.
 | 13_raycast_goals_monsters | 4 | [x] | [x] |
 | 14_raycast_hud_minimap | 4 | [x] | [x] |
 | 15_fruit_fusion | 6 | [x] | [x] |
-| 16_fruit_basket | 6 | [ ] | [ ] |
+| 16_fruit_basket | 6 | [x] | [ ] |
 | 17_microbit_intro | 4 | [ ] | [ ] |
 
 Closing unit: extend `tests/test_tutorial_translation_parity.py` to lessons 10–17 for de and es, update

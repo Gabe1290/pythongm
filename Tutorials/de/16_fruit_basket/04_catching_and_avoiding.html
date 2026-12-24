@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3: Fangen und ausweichen</h1>
+    <p>Zeit, dass die Früchte und Bomben wirklich etwas <em>tun</em>. Wir fügen drei Regeln hinzu:</p>
+    <ul>
+        <li>Eine Frucht berühren: <strong>+10 Punkte</strong>, die Frucht verschwindet</li>
+        <li>Eine Bombe berühren: <strong>Der Raum beginnt von vorn</strong> &mdash; nichts geht
+        für immer verloren, Sie versuchen es einfach noch einmal</li>
+        <li>Die Punkte werden auf dem Bildschirm angezeigt</li>
+    </ul>
+    <h2>Das Korb-Objekt öffnen</h2>
+    <div class="step">
+        <ol>
+            <li>Doppelklicken Sie auf <code>obj_player</code>, um den Objekt-Editor zu öffnen</li>
+            <li>Klicken Sie auf den Tab <strong>Blockly</strong></li>
+        </ol>
+    </div>
+    <h2>Die Punkte beim Spielstart zurücksetzen</h2>
+    <div class="step">
+        <p>Fügen Sie dieses Ereignis hinzu, damit die Punkte jedes Mal bei null beginnen:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn erstellt</span><br>
+            <span class="block block-score block-indent">Setze Punkte auf <span class="block-num">0</span></span>
+        </div>
+    </div>
+    <h2>Eine Frucht fangen (Punkte und zerstören)</h2>
+    <div class="step">
+        <p>Fügen Sie ein <strong>Kollisionsereignis</strong> mit <code>obj_fruit</code> hinzu:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Kollision mit obj_fruit</span><br>
+            <span class="block block-score block-indent">Zu Punkten hinzufügen <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">Zerstöre andere Instanz</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Zerstöre andere Instanz</strong> bedeutet „zerstöre die
+        Frucht, die wir gerade berührt haben“ &mdash; nicht den Korb.</p>
+    </div>
+    <h2>Eine Bombe berühren (von vorn beginnen)</h2>
+    <div class="step">
+        <p>Fügen Sie ein weiteres <strong>Kollisionsereignis</strong> hinzu, diesmal mit <code>obj_bomb</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Kollision mit obj_bomb</span><br>
+            <span class="block block-room block-indent">Raum neu starten</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Raum neu starten</strong> bringt
+        alles genau in den Anfangszustand zurück &mdash; den Korb, jede
+        Frucht und jede Bombe. Das ist keine Strafe, nur ein neuer Versuch.</p>
+    </div>
+    <h2>Die Punkte auf dem Bildschirm zeigen</h2>
+    <div class="step">
+        <p>Fügen Sie ein Ereignis <strong>Beim Zeichnen</strong> hinzu, damit die Punkte beim Spielen zu sehen sind:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Beim Zeichnen</span><br>
+            <span class="block block-score block-indent">Zeige Punkte bei x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+        </div>
+    </div>
+    <div class="step">
+        <p>Ihr <code>obj_player</code> hat jetzt:
+        <strong>Wenn erstellt</strong>, <strong>Beim Zeichnen</strong>, <strong>zwei Kollisionen</strong>
+        und die <strong>drei Tastaturereignisse</strong> aus Phase 1 &mdash; <strong>insgesamt sieben Ereignisblöcke</strong>.</p>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie Ihr Spiel!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5 zum Spielen!</strong></p>
+        <ul>
+            <li>Fangen Sie Früchte &rarr; <strong>die Punkte steigen</strong>, die Frucht verschwindet</li>
+            <li>Berühren Sie eine Bombe &rarr; <strong>der Raum beginnt von vorn</strong>, die Punkte sind wieder bei null</li>
+        </ul>
+    </div>
+    <div class="info">
+        Klicken Sie auf „Weiter“, um den Gewinnbildschirm hinzuzufügen.
+    </div>
+</body>
+</html>

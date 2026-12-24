@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2: Früchte und Bomben</h1>
+    <p>Jetzt fügen wir die Früchte zum Sammeln und die Bomben zum Ausweichen hinzu. Anders als
+    in manchen anderen Spielen fällt oder bewegt sich hier nichts von selbst &mdash; die
+    Früchte und die Bomben liegen einfach im Raum und warten, bis der Korb
+    sie erreicht.</p>
+    <h2>Das Frucht-Sprite erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Klicken Sie mit der rechten Maustaste auf <strong>Sprites</strong> &rarr; <strong>Neues Sprite erstellen</strong></li>
+            <li>Nennen Sie es <code>spr_fruit</code></li>
+            <li>Öffnen Sie den Sprite-Editor und zeichnen Sie einen grünen Kreis von 26&times;26. Speichern Sie mit <strong>Strg+S</strong>.</li>
+        </ol>
+    </div>
+    <h2>Das Bomben-Sprite erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Wiederholen Sie die Schritte oben für ein Sprite namens <code>spr_bomb</code></li>
+            <li>Zeichnen Sie einen dunklen Kreis von 26&times;26, damit die Bombe leicht zu erkennen ist</li>
+        </ol>
+    </div>
+    <h2>Das Frucht-Objekt erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Klicken Sie mit der rechten Maustaste auf <strong>Objekte</strong> &rarr; <strong>Neues Objekt erstellen</strong></li>
+            <li>Nennen Sie es <code>obj_fruit</code></li>
+            <li>Setzen Sie das Sprite auf <code>spr_fruit</code></li>
+        </ol>
+        <p>Das ist alles &mdash; noch keine Ereignisse. Eine Frucht, die nur daliegt,
+        braucht keine eigenen Blöcke; das ganze Verhalten kommt in der nächsten Phase
+        in den Korb.</p>
+    </div>
+    <h2>Das Bomben-Objekt erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein weiteres Objekt namens <code>obj_bomb</code></li>
+            <li>Setzen Sie sein Sprite auf <code>spr_bomb</code></li>
+        </ol>
+        <p>Wie bei der Frucht &mdash; auch hier sind keine Ereignisse nötig.</p>
+    </div>
+    <h2>Sie in den Raum setzen</h2>
+    <div class="step">
+        <ol>
+            <li>Öffnen Sie <code>room_main</code></li>
+            <li>Setzen Sie <strong>5 Früchte</strong> in einer Reihe unten in
+            den Raum, mit deutlichem Abstand zueinander &mdash; aber nicht
+            genau dorthin, wo der Korb startet</li>
+            <li>Setzen Sie <strong>2 Bomben</strong>, eine nahe am linken Rand und
+            eine nahe am rechten Rand, weit weg von allen Früchten</li>
+            <li>Achten Sie darauf, dass <code>obj_player</code> weiterhin unten in der
+            Mitte steht, mit etwas freiem Platz drumherum</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Tipp:</strong> Da nichts fällt oder neu erscheint, liegt alles
+            genau dort, wo Sie es hinsetzen, wenn Sie
+            F5 drücken &mdash; halten Sie die Bomben weit von den Früchten fern, damit Sie beim Einsammeln
+            nie riskieren müssen, eine zu berühren.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie Ihr Spiel!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5 zum Spielen!</strong></p>
+        <ul>
+            <li>Die Früchte und Bomben sollten still im Raum liegen</li>
+            <li>Der Korb kann sich zwischen ihnen nach links und rechts bewegen</li>
+            <li>Eine Berührung bewirkt noch nichts &mdash; das kommt in der nächsten Phase!</li>
+        </ul>
+    </div>
+    <div class="info">
+        Klicken Sie auf „Weiter“, um Sammeln und Ausweichen einzubauen.
+    </div>
+</body>
+</html>
