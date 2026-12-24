@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 2: Фрукти й бомби</h1>
+    <p>Тепер додамо фрукти, які треба збирати, і бомби, яких треба уникати. На відміну від
+    інших ігор, тут ніщо не падає й не рухається саме &mdash;
+    фрукти й бомби просто лежать у кімнаті й чекають, поки кошик
+    до них доїде.</p>
+    <h2>Створіть спрайт фрукта</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою на <strong>Спрайти</strong> &rarr; <strong>Створити новий спрайт</strong></li>
+            <li>Назвіть його <code>spr_fruit</code></li>
+            <li>Відкрийте Редактор спрайтів і намалюйте зелене коло 26&times;26. Збережіть за допомогою <strong>Ctrl+S</strong>.</li>
+        </ol>
+    </div>
+    <h2>Створіть спрайт бомби</h2>
+    <div class="step">
+        <ol>
+            <li>Повторіть кроки вище для спрайта <code>spr_bomb</code></li>
+            <li>Намалюйте темне коло 26&times;26, щоб бомбу було добре видно</li>
+        </ol>
+    </div>
+    <h2>Створіть об’єкт фрукта</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою на <strong>Об’єкти</strong> &rarr; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_fruit</code></li>
+            <li>Задайте його спрайт <code>spr_fruit</code></li>
+        </ol>
+        <p>Це все &mdash; поки жодних подій. Фруктові, який просто лежить,
+        власні блоки не потрібні; уся поведінка буде в
+        кошику, на наступному етапі.</p>
+    </div>
+    <h2>Створіть об’єкт бомби</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть ще один об’єкт <code>obj_bomb</code></li>
+            <li>Задайте його спрайт <code>spr_bomb</code></li>
+        </ol>
+        <p>Як і з фруктом &mdash; тут теж не потрібні події.</p>
+    </div>
+    <h2>Поставте їх у кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_main</code></li>
+            <li>Поставте <strong>5 фруктів</strong> у ряд у нижній частині
+            кімнати, залишаючи вільне місце між ними &mdash; але не
+            прямо над тим місцем, звідки стартує кошик</li>
+            <li>Поставте <strong>2 бомби</strong>, одну біля лівого краю й
+            одну біля правого, подалі від будь-якого фрукта</li>
+            <li>Переконайтеся, що <code>obj_player</code> досі внизу
+            посередині, з вільним місцем навколо</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Порада:</strong> оскільки ніщо не падає й не з’являється знову, усе буде
+            точно там, де ви це поставили, коли
+            натиснете F5 &mdash; тримайте бомби подалі від фруктів, щоб збирання
+            всього ніколи не змушувало вас ризикувати й торкатися бомби.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте свою гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Фрукти й бомби мають нерухомо стояти в кімнаті</li>
+            <li>Кошик може рухатися ліворуч і праворуч між ними</li>
+            <li>Дотик до них поки нічого не робить &mdash; це наступний етап!</li>
+        </ul>
+    </div>
+    <div class="info">
+        Натисніть «Далі», щоб запрограмувати ловлю й ухиляння.
+    </div>
+</body>
+</html>

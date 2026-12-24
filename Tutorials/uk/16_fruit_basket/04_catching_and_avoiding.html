@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 3: Ловити й ухилятися</h1>
+    <p>Час, щоб фрукти й бомби справді щось <em>робили</em>. Додамо три правила:</p>
+    <ul>
+        <li>Торкнутися фрукта: <strong>+10 очок</strong>, фрукт зникає</li>
+        <li>Торкнутися бомби: <strong>кімната починається спочатку</strong> &mdash; нічого не
+        втрачається назавжди, ви просто пробуєте знову</li>
+        <li>Рахунок з’являється на екрані</li>
+    </ul>
+    <h2>Відкрийте об’єкт кошика</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть <code>obj_player</code>, щоб відкрити Редактор об’єктів</li>
+            <li>Натисніть вкладку <strong>Blockly</strong></li>
+        </ol>
+    </div>
+    <h2>Обнуліть рахунок на початку</h2>
+    <div class="step">
+        <p>Додайте цю подію, щоб рахунок щоразу починався з нуля:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-score block-indent">Встановити рахунок на <span class="block-num">0</span></span>
+        </div>
+    </div>
+    <h2>Спіймати фрукт (додати очки й знищити його)</h2>
+    <div class="step">
+        <p>Додайте подію <strong>зіткнення</strong> з <code>obj_fruit</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_fruit</span><br>
+            <span class="block block-score block-indent">Додати до рахунку <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">Знищити інший екземпляр</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Знищити інший екземпляр</strong> означає «знищити
+        фрукт, якого ми щойно торкнулися» &mdash; а не кошик.</p>
+    </div>
+    <h2>Торкнутися бомби (почати знову)</h2>
+    <div class="step">
+        <p>Додайте ще одну подію <strong>зіткнення</strong>, цього разу з <code>obj_bomb</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_bomb</span><br>
+            <span class="block block-room block-indent">Перезапустити кімнату</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Перезапустити кімнату</strong> повертає
+        усе точно таким, яким воно було на початку &mdash; кошик, кожен
+        фрукт і кожну бомбу. Це не покарання, а просто нова спроба.</p>
+    </div>
+    <h2>Покажіть рахунок на екрані</h2>
+    <div class="step">
+        <p>Додайте подію <strong>Коли малювати</strong>, щоб рахунок було видно під час гри:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли малювати</span><br>
+            <span class="block block-score block-indent">Показати рахунок в x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+        </div>
+    </div>
+    <div class="step">
+        <p>Ваш <code>obj_player</code> тепер має:
+        <strong>Коли створено</strong>, <strong>Коли малювати</strong>, <strong>два зіткнення</strong>
+        і <strong>три події клавіатури</strong> з етапу 1 &mdash; <strong>сім блоків подій загалом</strong>.</p>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте свою гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Ловіть фрукти &rarr; <strong>рахунок зростає</strong>, а фрукт зникає</li>
+            <li>Торкніться бомби &rarr; <strong>кімната починається спочатку</strong>, а рахунок повертається до нуля</li>
+        </ul>
+    </div>
+    <div class="info">
+        Натисніть «Далі», щоб додати екран перемоги.
+    </div>
+</body>
+</html>

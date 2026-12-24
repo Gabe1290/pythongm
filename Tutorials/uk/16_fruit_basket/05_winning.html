@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Етап 4: Виграти гру</h1>
+    <p>Поки ви можете збирати фрукти й уникати бомб, але немає способу
+    <em>перемогти</em>. Виправимо це, перевіряючи на кожному кроці:
+    <strong>«Чи лишився ще якийсь фрукт?»</strong> &mdash; якщо не лишилося жодного, переходимо до
+    нової кімнати перемоги.</p>
+    <h2>Створіть спрайт перемоги (необов’язково)</h2>
+    <div class="step">
+        <p>Якщо хочете святковий вигляд, створіть спрайт <code>spr_win_text</code>.
+        Цей крок необов’язковий &mdash; текст, намальований на наступному кроці, працює без спрайта.</p>
+    </div>
+    <h2>Створіть об’єкт тексту перемоги</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою на <strong>Об’єкти</strong> &rarr; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_win_text</code></li>
+            <li>Відкрийте вкладку <strong>Blockly</strong> і додайте ці дві події:</li>
+        </ol>
+        <p style="margin-top: 8px;"><strong>Показати повідомлення про перемогу:</strong></p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли малювати</span><br>
+            <span class="block block-draw block-indent">Малювати текст <span class="block-text">YOU WIN!</span> в x:<span class="block-num">412</span> y:<span class="block-num">320</span></span><br>
+            <span class="block block-draw block-indent">Малювати текст <span class="block-text">Press SPACE to play again</span> в x:<span class="block-num">340</span> y:<span class="block-num">400</span></span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Почати знову пробілом:</strong></p>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіша натиснута: Пробіл</span><br>
+            <span class="block block-game block-indent">Перезапустити гру</span>
+        </div>
+    </div>
+    <h2>Створіть кімнату перемоги</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою на <strong>Кімнати</strong> &rarr; <strong>Створити нову кімнату</strong></li>
+            <li>Назвіть її <code>room_win</code></li>
+            <li>Дайте їй святковий колір тла (світло-зелений або золотий)</li>
+            <li>Поставте один екземпляр <code>obj_win_text</code> будь-де в кімнаті (його малювання використовує фіксовані координати)</li>
+        </ol>
+    </div>
+    <h2>Перевірка перемоги</h2>
+    <p>Тепер головне: на кожному кроці кошик перевіряє, чи лишився ще якийсь
+    фрукт. Коли лічильник доходить до нуля, переходимо до кімнати перемоги.</p>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>obj_player</code></li>
+            <li>Натисніть вкладку <strong>Blockly</strong></li>
+            <li>Додайте цю подію <strong>Кожен крок</strong>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Кожен крок</span><br>
+            <span class="block block-control block-indent">Перевірити кількість екземплярів Об'єкт: <span class="block-text">obj_fruit</span> Число: <span class="block-num">0</span> Порівняння: дорівнює</span><br>
+            <span class="block block-control block-indent">Початок блоку</span><br>
+            <span class="block block-room block-indent">Перейти до кімнати <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">Кінець блоку</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>Що це робить:</strong> блок <strong>Перевірити кількість екземплярів</strong> переглядає кімнату
+            і рахує, скільки екземплярів <code>obj_fruit</code> ще існує. Коли ви зібрали
+            їх усі, лічильник дорівнює нулю, порівняння <code>дорівнює</code> <code>0</code> істинне, і
+            виконується дія <strong>Перейти до кімнати</strong>.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте всю гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Зберіть усі фрукти &rarr; з’являється екран <strong>YOU WIN!</strong></li>
+            <li>Торкніться бомби &rarr; кімната починається спочатку, нічого не втрачається назавжди</li>
+            <li>Натисніть <strong>ПРОБІЛ</strong> на екрані перемоги, щоб зіграти знову</li>
+        </ul>
+    </div>
+    <h2>Ви створили повну гру!</h2>
+    <p>Вітаємо &mdash; це повний ігровий цикл, у якому є:</p>
+    <ul>
+        <li>Керування гравцем (рух клавіатурою)</li>
+        <li>Два види зіткнень (добре й погане)</li>
+        <li>Рахунок, який гравець бачить, як він зростає</li>
+        <li>Чіткий стан перемоги й лагідний спосіб спробувати знову</li>
+        <li>Жодних змінних &mdash; кожен блок був однією готовою дією</li>
+    </ul>
+    <div class="highlight">
+        <strong>Спробуйте пізніше:</strong> додайте більше фруктів, поставте бомби ближче
+        одна до одної, щоб було важче, або змініть кольори
+        в Редакторі спрайтів. Кожна зміна &mdash; це лише те, що ви малюєте чи
+        розставляєте &mdash; жодного коду змінювати не треба.
+    </div>
+</body>
+</html>
