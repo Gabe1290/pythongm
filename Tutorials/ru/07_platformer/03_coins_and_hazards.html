@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 2: Монеты и опасности</h1>
+
+    <p>Теперь добавим монеты, которые можно собрать, опасные шипы и флажок, до которого нужно добраться.
+    Всё программируем как новые события столкновения в <code>obj_player</code>.</p>
+
+    <h2>Создайте спрайты</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте спрайт <code>spr_coin</code>, размер <strong>32x32</strong> &mdash; нарисуйте жёлтый или золотой круг</li>
+            <li>Создайте спрайт <code>spr_spike</code>, размер <strong>32x32</strong> &mdash; нарисуйте треугольные шипы остриём вверх</li>
+            <li>Создайте спрайт <code>spr_flag</code>, размер <strong>32x32</strong> &mdash; нарисуйте флажок на древке</li>
+        </ol>
+    </div>
+
+    <h2>Создайте объекты</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте <code>obj_coin</code> со спрайтом <code>spr_coin</code></li>
+            <li>Создайте <code>obj_spike</code> со спрайтом <code>spr_spike</code></li>
+            <li>Создайте <code>obj_flag</code> со спрайтом <code>spr_flag</code></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Этим объектам Blockly не нужен!</strong> Все взаимодействия мы запрограммируем
+        как события столкновения в <code>obj_player</code>, ведь именно игрок
+        касается монет, шипов и флажка.
+    </div>
+
+    <h2>Запрограммируйте obj_player &mdash; добавьте события столкновения</h2>
+    <div class="step">
+        <p>Откройте редактор Blockly для <code>obj_player</code> (блоки из фазы 1 никуда не делись).
+        Добавьте такие новые блоки событий:</p>
+    </div>
+
+    <h2>Сбор монет</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_coin</span><br>
+            <span class="block block-score block-indent">Добавить к счёту <span class="block-val">10</span></span><br>
+            <span class="block block-instance block-indent">Уничтожить другой экземпляр</span>
+        </div>
+        <p>Найдите <strong>При столкновении с</strong> в категории <em>События</em> и введите <code>obj_coin</code>.
+        Вставьте <strong>Добавить к счёту</strong> (из категории <em>Переменные</em>) со значением <strong>10</strong>.
+        Затем вставьте <strong>Уничтожить другой экземпляр</strong> (из категории <em>Сенсоры</em>),
+        чтобы монета исчезала, когда её собрали.</p>
+    </div>
+
+    <h2>Касание шипа</h2>
+    <div class="danger">
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_spike</span><br>
+            <span class="block block-room block-indent">Перезапустить комнату</span>
+        </div>
+        <p>Найдите <strong>При столкновении с</strong> в категории <em>События</em> и введите <code>obj_spike</code>.
+        Вставьте внутрь <strong>Перезапустить комнату</strong> (из категории <em>Управление</em>).
+        Когда игрок касается шипа, уровень начинается заново!</p>
+    </div>
+
+    <h2>Доберитесь до флажка</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_flag</span><br>
+            <span class="block block-output block-indent">Показать сообщение <span class="block-val">"Вы победили!"</span></span>
+        </div>
+        <p>Найдите <strong>При столкновении с</strong> в категории <em>События</em> и введите <code>obj_flag</code>.
+        Вставьте <strong>Показать сообщение</strong> (из категории <em>Внешний вид</em>) и введите <strong>Вы победили!</strong>.
+        Когда игрок доберётся до флажка, появится окошко!</p>
+    </div>
+
+    <h2>Проверьте свои блоки</h2>
+    <div class="step">
+        <ol>
+            <li>Теперь в <code>obj_player</code> должно быть всего <strong>9 блоков событий</strong>
+            (6 из фазы 1 + 3 новых события столкновения)</li>
+        </ol>
+    </div>
+
+    <h2>Обновите комнату</h2>
+    <div class="step">
+        <ol>
+            <li>Откройте <code>room_level1</code></li>
+            <li>Поставьте <code>obj_coin</code> на платформы и в труднодоступные места</li>
+            <li>Поставьте <code>obj_spike</code> у ям или на опасные платформы</li>
+            <li>Поставьте <code>obj_flag</code> в конце уровня (справа)</li>
+        </ol>
+    </div>
+
+    <pre>
+                                        F
+                                      ====
+                  C           C
+                ====        ====
+    C                               C
+  ====  X     X         X     ====
+    P               C
+  ====  ====  ====  ====  ====  ====  ====
+  GGGGGG      GGGG  GGGG       GGGGGGGGGG
+
+G = земля    P = игрок    F = флажок    C = монета    X = шип</pre>
+
+    <div class="highlight">
+        <strong>Совет по уровню:</strong> ставьте шипы у провалов, чтобы создать напряжение.
+        Кладите монеты на высокие платформы, чтобы награждать за ловкие прыжки. Поставьте флажок
+        в самом конце, чтобы игроку пришлось пройти весь уровень!
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Испытайте игру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+        <ul>
+            <li>Собирайте монеты &mdash; каждая даёт 10 очков и исчезает</li>
+            <li>Коснитесь шипа &mdash; комната начинается заново!</li>
+            <li>Доберитесь до флажка &mdash; появляется сообщение «Вы победили!»</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Нажмите «Далее», чтобы добавить игровой контроллер, который показывает счёт и жизни!
+    </div>
+</body>
+</html>
