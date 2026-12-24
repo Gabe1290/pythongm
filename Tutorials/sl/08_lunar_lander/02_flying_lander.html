@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 1: Modul, ki leti</h1>
+
+    <p>V tej fazi bomo ustvarili sprite-e, objekte in krmiljenje, da boste z modulom leteli v lunini gravitaciji.
+    Na koncu boste imeli modul, s katerim lahko letite!</p>
+
+    <h2>Ustvarite sprite-e</h2>
+
+    <div class="step">
+        <p><strong>spr_lander</strong> (32x32) &mdash; vesoljsko plovilo</p>
+        <ol>
+            <li>Desni klik na <strong>Sprite-i</strong> &gt; <strong>Ustvari nov sprite</strong></li>
+            <li>Poimenujte ga <code>spr_lander</code> (32x32 slikovnih pik)</li>
+            <li>Narišite majhno vesoljsko plovilo (trikotnik ali klasično obliko pristajalnega modula)</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>spr_ground</strong> (32x32) &mdash; skalnata tla</p>
+        <ol>
+            <li>Ustvarite nov sprite z imenom <code>spr_ground</code> (32x32 slikovnih pik)</li>
+            <li>Narišite skalnata tla v sivih ali rjavih barvah ali jih uvozite iz mape assets</li>
+        </ol>
+    </div>
+
+    <h2>Ustvarite objekte</h2>
+
+    <div class="step">
+        <p><strong>obj_ground</strong></p>
+        <ol>
+            <li>Desni klik na <strong>Objekti</strong> &gt; <strong>Ustvari nov objekt</strong></li>
+            <li>Poimenujte ga <code>obj_ground</code> in mu dodelite <code>spr_ground</code></li>
+            <li>Označite polje <strong>Trdno</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>obj_lander</strong></p>
+        <ol>
+            <li>Ustvarite nov objekt z imenom <code>obj_lander</code></li>
+            <li>Dodelite mu <code>spr_lander</code></li>
+        </ol>
+    </div>
+
+    <h2>Sprogramirajte modul (Blockly)</h2>
+    <p>Dvokliknite <code>obj_lander</code> in odprite zavihek <strong>Blockly</strong>.</p>
+
+    <h2>1. Vklopite gravitacijo (Ko je ustvarjen)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-move block-indent">Nastavi smer gravitacije: <span class="block-val">270</span>, moč: <span class="block-val">0.05</span></span>
+        </div>
+        <p>Poiščite <strong>Ko je ustvarjen</strong> v kategoriji <em>Dogodki</em>.
+        Nato poiščite <strong>Nastavi smer gravitacije</strong> v kategoriji <em>Gibanje</em>.
+        Nastavite smer <strong>270</strong> (dol) in moč <strong>0.05</strong>.</p>
+    </div>
+
+    <div class="info">
+        <strong>Zakaj 0.05?</strong> Gravitacija na Luni je približno 6-krat šibkejša kot na Zemlji.
+        Zelo majhna vrednost, kot je 0.05, da modulu počasno, »lebdeče« gibanje &mdash; kot pravi pristanek na Luni!
+    </div>
+
+    <h2>2. Potisk navzgor (pridržana puščica gor)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica gor (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-val">-2</span></span>
+        </div>
+        <p>Poiščite <strong>Tipkovnica (pridržano)</strong> v kategoriji <em>Dogodki</em> in izberite <strong>Puščica gor</strong>.
+        Dodajte <strong>nastavi navpično hitrost na</strong> (iz kategorije <em>Gibanje</em>) z vrednostjo <strong>-2</strong>.
+        Negativna vspeed premika modul navzgor (potisk proti gravitaciji).</p>
+    </div>
+
+    <h2>3. Krmiljenje levo (pridržana puščica levo)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica levo (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-val">-2</span></span>
+        </div>
+        <p>Poiščite <strong>Tipkovnica (pridržano)</strong> v kategoriji <em>Dogodki</em> in izberite <strong>Puščica levo</strong>.
+        Dodajte <strong>nastavi vodoravno hitrost na</strong> (iz kategorije <em>Gibanje</em>) z vrednostjo <strong>-2</strong>.</p>
+    </div>
+
+    <h2>4. Krmiljenje desno (pridržana puščica desno)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica desno (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-val">2</span></span>
+        </div>
+        <p>Poiščite <strong>Tipkovnica (pridržano)</strong> v kategoriji <em>Dogodki</em> in izberite <strong>Puščica desno</strong>.
+        Dodajte <strong>nastavi vodoravno hitrost na</strong> (iz kategorije <em>Gibanje</em>) z vrednostjo <strong>2</strong>.</p>
+    </div>
+
+    <h2>5. Vodoravna ustavitev, ko ni pritisnjena nobena tipka</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: brez tipke</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-val">0</span></span>
+        </div>
+        <p>Poiščite <strong>Tipkovnica: brez tipke</strong> v kategoriji <em>Dogodki</em>.
+        Dodajte <strong>nastavi vodoravno hitrost na</strong> z vrednostjo <strong>0</strong>.
+        Tako se vodoravno gibanje ustavi, ko ni pritisnjena nobena puščica, gravitacija pa modul še naprej vleče navzdol!</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Pomembno:</strong> izničimo samo <code>hspeed</code>, ne <code>vspeed</code>.
+        Tako gravitacija še naprej deluje na modul, ko ni pritisnjena nobena tipka &mdash; modul še naprej pada!
+    </div>
+
+    <div class="step">
+        <p>Imeti morate <strong>5 blokov dogodkov</strong> (ustvarjanje + 3 dogodki tipkovnice + brez tipke).</p>
+    </div>
+
+    <h2>Ustvarite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Sobe</strong> &gt; <strong>Ustvari novo sobo</strong></li>
+            <li>Poimenujte jo <code>room_game</code></li>
+            <li>Nastavite velikost: <strong>640 x 480</strong></li>
+            <li>Izberite <strong>črno</strong> barvo ozadja (vesolje!)</li>
+            <li>Vklopite pripenjanje na mrežo (32x32)</li>
+            <li>Postavite bloke <code>obj_ground</code> vzdolž celotne spodnje vrste</li>
+            <li>Postavite <code>obj_lander</code> blizu vrha sobe</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Modul počasi pada proti tlom (lunina gravitacija!)</li>
+            <li><strong>Puščica gor:</strong> potisk navzgor proti gravitaciji</li>
+            <li><strong>Puščici levo/desno:</strong> vodoravno krmiljenje</li>
+            <li>Spustite vse tipke in opazujte, kako se modul počasi spušča</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da dodate pristanek in strmoglavljenje!
+    </div>
+</body>
+</html>

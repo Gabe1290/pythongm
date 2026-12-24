@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: Krmilnik igre</h1>
+
+    <p>Dodajmo objekt krmilnika igre, ki prikazuje ime in namige ter nastavi začetni rezultat.</p>
+
+    <h2>Ustvarite objekt krmilnika</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Objekti</strong> &gt; <strong>Ustvari nov objekt</strong></li>
+            <li>Poimenujte ga <code>obj_game_controller</code></li>
+            <li><strong>Sprite ni potreben</strong> &mdash; to je neviden krmilnik</li>
+        </ol>
+    </div>
+
+    <h2>Sprogramirajte krmilnik (Blockly)</h2>
+    <p>Dvokliknite <code>obj_game_controller</code> in odprite zavihek <strong>Blockly</strong>.</p>
+
+    <h2>1. Nastavite rezultat (Ko je ustvarjen)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-score block-indent">Nastavi rezultat na <span class="block-val">0</span></span>
+        </div>
+        <p>Poiščite <strong>Ko je ustvarjen</strong> v kategoriji <em>Dogodki</em>.
+        Dodajte <strong>Nastavi rezultat na</strong> (iz kategorije <em>Spremenljivke</em>) z vrednostjo <strong>0</strong>.
+        Tako se rezultat postavi na nič vsakič, ko se soba zažene.</p>
+    </div>
+
+    <h2>2. Rišite besedilo na zaslon (Pri risanju)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-draw block-indent">Nastavi barvo risanja Barva: <span class="block-val">#ffffff</span></span><br>
+            <span class="block block-draw block-indent">Nariši besedilo <span class="block-val">"Lunar Lander"</span> na x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">Nariši besedilo <span class="block-val">"Pristanite na zeleni ploščadi!"</span> na x: <span class="block-val">10</span> y: <span class="block-val">30</span></span>
+        </div>
+        <p>Poiščite <strong>Pri risanju</strong> v kategoriji <em>Dogodki</em>.
+        Najprej dodajte <strong>Nastavi barvo risanja</strong> (belo) &mdash; privzeto je besedilo črno, v črni sobi pa ga ni videti.
+        Nato dodajte dva bloka <strong>Nariši besedilo</strong> (iz kategorije <em>Videz</em>) &mdash;
+        enega za ime igre na položaju (10, 10), drugega za namig na položaju (10, 30).</p>
+    </div>
+
+    <h2>Preverite svoje bloke</h2>
+    <div class="step">
+        <ol>
+            <li>Imeti morate <strong>2 bloka dogodkov</strong> (ustvarjanje + risanje)</li>
+        </ol>
+    </div>
+
+    <h2>Postavite krmilnik v sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Odprite <code>room_game</code></li>
+            <li>Postavite eno instanco <code>obj_game_controller</code> kamorkoli v sobo (nima sprite-a, zato mesto ni pomembno)</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Ime »Lunar Lander« se prikaže levo zgoraj</li>
+            <li>Pod njim je viden namig »Pristanite na zeleni ploščadi!«</li>
+            <li>Letite z modulom: pristanite na ploščadi, da zmagate, po strmoglavljenju se vse začne znova</li>
+            <li>Igra je povsem končana!</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>Čestitamo! Naredili ste igro Lunar Lander!</strong>
+        </p>
+        <p>Vaša igra ima luninsko gravitacijo, krmiljenje potiska, pristajalno ploščad, zaznavanje strmoglavljenja in besedilo na zaslonu. Odlično delo!</p>
+    </div>
+
+    <h2>Ideje za izzive</h2>
+    <div class="challenge">
+        <p>Želite igro še izboljšati? Poskusite te izboljšave:</p>
+        <ul>
+            <li><strong>Gorivo:</strong> dodajte spremenljivko goriva, ki se porablja med potiskom. Ko ga zmanjka, potisk ne deluje več!</li>
+            <li><strong>Strmoglavljenje glede na hitrost:</strong> preverite hitrost pristanka z <code>vspeed</code> modula. Če se modul ploščadi dotakne prehitro, strmoglavi namesto da pristane!</li>
+            <li><strong>Manjša ploščad:</strong> zmanjšajte ploščad (manj blokov), da bo težje</li>
+            <li><strong>Več stopenj:</strong> ustvarite dodatne sobe z drugačnim terenom in težjimi mesti za pristanek</li>
+            <li><strong>Točke za preostalo gorivo:</strong> dajte več točk za pristanek z več preostalega goriva &mdash; to spodbuja varčno letenje!</li>
+        </ul>
+    </div>
+</body>
+</html>

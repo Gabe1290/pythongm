@@ -77,18 +77,14 @@
             "thumbnail": "thumbnails/07_platformer.png"
         },
         {
-            "title": "Lunar Lander: Pristani na Luni",
+            "title": "Lunar Lander: pristanite na Luni",
             "folder": "08_lunar_lander",
-            "description": "Nadziraj potisk za varno pristajanje, upravljaj gorivo",
+            "description": "Lunina gravitacija, potisk, pristajalna ploščad in strmoglavljenje",
             "pages": [
                 "01_introduction.html",
-                "02_create_sprites.html",
-                "03_create_objects.html",
-                "04_lander_physics.html",
-                "05_lander_controls.html",
-                "06_collisions.html",
-                "07_game_controller.html",
-                "08_room_setup.html"
+                "02_flying_lander.html",
+                "03_landing_and_crashing.html",
+                "04_game_controller.html"
             ],
             "thumbnail": "thumbnails/08_lunar_lander.png"
         },
