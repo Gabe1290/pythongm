@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 1: Igralec in labirint</h1>
+
+    <p>V tej fazi boste ustvarili sprite-a igralca in stene, naredili objekte,
+    sprogramirali premikanje v Blockly, naučili igralca gledati tja, kamor
+    gre, in oblikovali preprost labirint.
+    Na koncu se boste lahko sprehodili po svojem labirintu!</p>
+
+    <!-- ========== SPRITES ========== -->
+    <h2>Korak 1: Ustvarite sprite-e</h2>
+
+    <h2>spr_player (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>V drevesu virov kliknite z desno tipko na <strong>Sprite-i</strong> in izberite <strong>Ustvari nov sprite</strong></li>
+            <li>Poimenujte ga <code>spr_player</code></li>
+        </ol>
+
+        <h3>Možnost A &mdash; Narišite sami</h3>
+        <div class="option-box">
+            <ol>
+                <li>Dvokliknite <code>spr_player</code>, da odprete urejevalnik sprite-ov</li>
+                <li>Nastavite velikost <strong>32x32 slikovnih pik</strong></li>
+                <li>Narišite majhen lik (krog z očmi ali preprostega človečka)</li>
+                <li>Izberite živo barvo, na primer <strong>modro</strong></li>
+                <li>Shranite s <strong>Ctrl+S</strong></li>
+            </ol>
+        </div>
+
+        <h3>Možnost B &mdash; Naložite pripravljen sprite</h3>
+        <div class="option-box">
+            <ol>
+                <li>Kliknite z desno tipko na <code>spr_player</code> v drevesu virov</li>
+                <li>Izberite <strong>Uvozi sliko...</strong></li>
+                <li>Pojdite v mapo <code>Tutorials/06_maze/assets/</code></li>
+                <li>Izberite <code>spr_player.png</code> in kliknite »Odpri«</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>spr_wall (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov sprite z imenom <code>spr_wall</code></li>
+        </ol>
+
+        <h3>Možnost A &mdash; Narišite sami</h3>
+        <div class="option-box">
+            <ol>
+                <li>Odprite urejevalnik sprite-ov in nastavite velikost <strong>32x32 slikovnih pik</strong></li>
+                <li>Narišite vzorec opeke ali kamna</li>
+                <li>Izberite <strong>sive ali rjave</strong> barve</li>
+            </ol>
+        </div>
+
+        <h3>Možnost B &mdash; Naložite pripravljen sprite</h3>
+        <div class="option-box">
+            <ol>
+                <li>Desni klik na <code>spr_wall</code> &rarr; <strong>Uvozi sliko...</strong></li>
+                <li>Izberite <code>Tutorials/06_maze/assets/spr_wall.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ========== OBJECTS ========== -->
+    <h2>Korak 2: Ustvarite objekte</h2>
+
+    <h2>obj_wall (trden)</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknite z desno tipko na <strong>Objekti</strong> &rarr; <strong>Ustvari nov objekt</strong></li>
+            <li>Poimenujte ga <code>obj_wall</code></li>
+            <li>Izberite sprite <code>spr_wall</code></li>
+            <li><strong>Označite »Trdno«</strong> &mdash; to je nujno, da igralec ne more hoditi skozi stene</li>
+            <li>Stena ne potrebuje dogodkov</li>
+        </ol>
+    </div>
+
+    <h2>obj_player</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov objekt z imenom <code>obj_player</code></li>
+            <li>Izberite sprite <code>spr_player</code></li>
+            <li>»Trdno« pustite neoznačeno</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY PROGRAMMING ========== -->
+    <h2>Korak 3: Sprogramirajte igralca (Blockly)</h2>
+
+    <div class="info">
+        <strong>Kako deluje Blockly:</strong> bloke vlecite iz palete na levi v delovno območje.
+        Bloke dejanj vstavite v bloke dogodkov in tako povejte, kaj naj se zgodi.
+        Med delom se bloki samodejno shranjujejo v ploščo dogodkov.
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_player</code> v drevesu virov, da odprete urejevalnik objektov</li>
+            <li>Odprite zavihek <strong>Blockly</strong> na vrhu urejevalnika</li>
+        </ol>
+    </div>
+
+    <h2>Premikanje desno</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica desno (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-num">4</span></span>
+        </div>
+        <p>Poiščite <strong>Tipkovnica (pridržano)</strong> v kategoriji <em>Dogodki</em> in na seznamu izberite <strong>Puščica desno</strong>.
+        Nato poiščite <strong>nastavi vodoravno hitrost na</strong> v kategoriji <em>Gibanje</em> in ga vstavite vanj.
+        V številsko polje vpišite <strong>4</strong>.</p>
+    </div>
+
+    <h2>Premikanje levo</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica levo (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-num">-4</span></span>
+        </div>
+        <p>Enako, vendar izberite <strong>Puščica levo</strong> in vpišite <strong>-4</strong> (negativno = levo).</p>
+    </div>
+
+    <h2>Premikanje dol</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica dol (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">4</span></span>
+        </div>
+        <p>Vzemite <strong>nastavi navpično hitrost na</strong> iz kategorije <em>Gibanje</em>. Pozitivno = dol.</p>
+    </div>
+
+    <h2>Premikanje gor</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica gor (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">-4</span></span>
+        </div>
+        <p>Vpišite <strong>-4</strong> za premikanje gor.</p>
+    </div>
+
+    <h2>Ustavitev, ko ni pritisnjena nobena tipka</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: brez tipke</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+        <p>Poiščite <strong>Tipkovnica: brez tipke</strong> v kategoriji <em>Dogodki</em> in <strong>ustavi gibanje</strong> v kategoriji <em>Gibanje</em>.
+        Tako igralec ne drsi v nedogled!</p>
+    </div>
+
+    <h2>Ustavitev ob stenah</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_wall</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+        <p>Poiščite <strong>Ob trku z</strong> v kategoriji <em>Dogodki</em>. V besedilno polje vpišite <code>obj_wall</code>.
+        Vanj vstavite blok <strong>ustavi gibanje</strong>.</p>
+    </div>
+
+    <div class="step">
+        <p>V delovnem območju morate imeti <strong>6 blokov dogodkov</strong>.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Kako to deluje:</strong> vsaka puščica nastavi hitrost v svoji smeri.
+        Ko spustite vse tipke, se igralec ustavi. Če igralec zadene steno, se prav tako ustavi.
+    </div>
+
+    <!-- ========== FACING DIRECTION ========== -->
+    <h2>Korak 3B: Naj igralec gleda v pravo smer</h2>
+
+    <div class="info">
+        Zdaj je igralec videti enako, kamorkoli gre.
+        Mnoge igre imajo <strong>za vsako smer svojo sliko</strong> &mdash;
+        drug <em>sprite</em> glede na to, kam lik gleda.
+        Štiri dogodke puščic že imate; ta korak vsakemu doda
+        samo še en blok.
+    </div>
+
+    <h2>spr_player_up / _down / _left / _right (24x24)</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite <strong>4 nove sprite-e</strong>: <code>spr_player_up</code>,
+            <code>spr_player_down</code>, <code>spr_player_left</code>, <code>spr_player_right</code></li>
+        </ol>
+
+        <h3>Možnost A &mdash; Narišite sami</h3>
+        <div class="option-box">
+            <ol>
+                <li>Vsakemu nastavite enako velikost kot <code>spr_player</code></li>
+                <li>Narišite isti lik, vendar premaknite oči (ali
+                puščico), da se vidi, kam gleda: obe očesi za
+                <code>_down</code>, brez obraza za <code>_up</code> (zatilje),
+                eno oko na ustrezni strani za <code>_left</code> /
+                <code>_right</code></li>
+            </ol>
+        </div>
+
+        <h3>Možnost B &mdash; Naložite pripravljene sprite-e</h3>
+        <div class="option-box">
+            <ol>
+                <li>Desni klik na vsak nov sprite &rarr; <strong>Uvozi sliko...</strong></li>
+                <li>Pojdite v mapo <code>Tutorials/06_maze/assets/</code></li>
+                <li>Izberite ustrezno datoteko (<code>spr_player_up.png</code>,
+                <code>spr_player_down.png</code>, <code>spr_player_left.png</code>,
+                <code>spr_player_right.png</code>)</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>Vsaki puščici dodajte blok »Nastavi sprite na«</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_player</code>, da odprete urejevalnik objektov
+            (če še ni odprt), in odprite zavihek <strong>Blockly</strong></li>
+            <li>Poiščite vsakega od 4 dogodkov puščic iz koraka 3 in vanj vstavite še en
+            blok &mdash; <strong>Nastavi sprite na</strong> (iz kategorije
+            <em>Videz</em>)</li>
+        </ol>
+
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica desno (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Nastavi sprite na <span class="block-str">spr_player_right</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica levo (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Nastavi sprite na <span class="block-str">spr_player_left</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica gor (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Nastavi sprite na <span class="block-str">spr_player_up</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica dol (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Nastavi sprite na <span class="block-str">spr_player_down</span></span>
+        </div>
+
+        <p>Dogodka <strong>Tipkovnica: brez tipke</strong> in <strong>Ob trku z
+        obj_wall</strong> pustite, kot sta &mdash; igralec preprosto še naprej
+        kaže smer, v katero se je nazadnje premikal.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Kako to deluje:</strong> zdaj vsaka puščica naredi dve stvari: nastavi
+        hitrost <em>in</em> izbere ustrezno sliko. Sprite igralca
+        vedno kaže zadnjo pritisnjeno smer, tudi ko igralec stoji.
+    </div>
+
+    <!-- ========== ROOM ========== -->
+    <h2>Korak 4: Ustvarite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Sobe</strong> &rarr; <strong>Ustvari novo sobo</strong></li>
+            <li>Poimenujte jo <code>room_maze</code></li>
+            <li>Nastavite velikost <strong>640x480</strong></li>
+            <li>Vklopite <strong>pripenjanje na mrežo</strong>: 32x32</li>
+        </ol>
+    </div>
+
+    <h2>Zgradite preprost labirint</h2>
+    <div class="step">
+        <ol>
+            <li>Izberite <code>obj_wall</code> in s klikanjem postavite stene ob robu</li>
+            <li>Dodajte notranje stene, da nastanejo hodniki in prehodi</li>
+            <li>Postavite <code>obj_player</code> blizu zgornjega levega kota labirinta</li>
+            <li>Pustite nekaj praznega prostora, da lahko hodite</li>
+        </ol>
+    </div>
+
+    <h2>Primer labirinta</h2>
+    <pre>
+W W W W W W W W W W W W W W W W W W W W
+W P . . . . W . . . . . . . W . . . . W
+W . W W W . W . W W W W W . W . W W . W
+W . W . . . . . . . . . . . . . . W . W
+W . W . W W W W W . W W W W W W . W . W
+W . . . W . . . . . . . . . . W . . . W
+W W W . W . W W W W W W W . . W W W . W
+W . . . . . W . . . . . W . . . . . . W
+W . W W W W W . W W W . W W W W W W . W
+W . . . . . . . . . . . . . . . . . . W
+W . W W W W W W W W W . W W W W W W . W
+W . . . . . . . . . . . W . . . . . . W
+W W W W W W W W W W W . W . W W W W . W
+W . . . . . . . . . . . . . W . . . . W
+W W W W W W W W W W W W W W W W W W W W
+
+W = obj_wall   P = obj_player   . = prazen prostor</pre>
+
+    <div class="highlight">
+        <strong>Nasvet:</strong> držite gumb miške in vlecite, da hitro postavite veliko sten.
+        Vsak hodnik mora biti širok vsaj eno celico, da igralec lahko gre skozi.
+    </div>
+
+    <!-- ========== TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Premikajte igralca s <strong>puščicami</strong></li>
+            <li>Slika igralca se mora obrniti tja, kamor se premikate</li>
+            <li>Igralec se mora ustaviti, ko zadene steno</li>
+            <li>Igralec se mora ustaviti, ko spustite vse tipke</li>
+            <li>Poskusite se sprehoditi po hodnikih svojega labirinta</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Vaš labirint je že mogoče igrati! Kliknite »Naprej«, da dodate kovance in izhod.
+    </div>
+</body>
+</html>

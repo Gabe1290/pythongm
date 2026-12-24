@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Dodatek: preidite v 2.5D</h1>
+
+    <div class="info">
+        <strong>Ta stran ni obvezna.</strong> Vaša igra labirint je že končana
+        &mdash; to je dodatek za tiste, ki želijo poskusiti nekaj novega. Ne potrebujete
+        novega labirinta ne novih risb za sam labirint: videli boste <em>isti
+        labirint</em> od znotraj, v slogu Doom/Wolfenstein.
+    </div>
+
+    <p>Se spomnite faze 1, ko je igralec kazal svojo sliko za vsako
+    smer gibanja? To je bila <strong>smer pogleda</strong>. Kamera prvoosebnega
+    pogleda potrebuje isto zamisel &mdash; kam je obrnjena &mdash; le da
+    namesto izbire slike po tej smeri odloči, kaj bo narisala.
+    To zvijačo že poznate; zdaj jo boste uporabili znova.</p>
+
+    <h2>Vklopite pogled 2.5D</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-view block-indent">Omogoči pogled Raycast &mdash; Vidno polje <span class="block-num">66</span> Velikost celice <span class="block-num">32</span> Razdalja izrisa <span class="block-num">20</span></span>
+        </div>
+        <ol>
+            <li>Dvokliknite <code>obj_player</code>, da odprete urejevalnik objektov, in odprite zavihek <strong>Blockly</strong></li>
+            <li>Dodajte nov dogodek <strong>Ko je ustvarjen</strong> (iz kategorije <em>Dogodki</em>)</li>
+            <li>Poiščite <strong>Omogoči pogled Raycast</strong> v kategoriji <em>Pogled 3D</em> in ga vstavite vanj</li>
+            <li><strong>Velikost celice</strong> nastavite na <code>32</code> &mdash; ujemati se mora z mrežo, na kateri je zgrajen labirint</li>
+            <li>Polje <strong>Objekt kamere</strong> pustite prazno &mdash; to pomeni »tisti, ki izvede to dejanje«, torej igralec</li>
+        </ol>
+        <div class="info">
+            Ne vidite <em>Pogled 3D</em> v paleti blokov? Odprite <strong>Datoteka &rarr;
+            Nastavitve projekta... &rarr; Razširitve</strong> in označite <strong>2.5D
+            Raycast View</strong>.
+        </div>
+    </div>
+
+    <h2>Naj kamera gleda tja kot sprite</h2>
+    <div class="step">
+        <p>Vrnite se k istim 4 dogodkom puščic iz faze 1 in vsakemu dodajte <strong>še
+        en blok</strong> &mdash; <strong>Nastavi kot pogleda</strong>
+        (iz kategorije <em>Pogled 3D</em>), s koti kot na kompasu: 0 =
+        desno, 90 = gor, 180 = levo, 270 = dol.</p>
+
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica desno (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Nastavi sprite na <span class="block-str">spr_player_right</span></span><br>
+            <span class="block block-view block-indent">Nastavi kot pogleda <span class="block-num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica levo (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Nastavi sprite na <span class="block-str">spr_player_left</span></span><br>
+            <span class="block block-view block-indent">Nastavi kot pogleda <span class="block-num">180</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica gor (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Nastavi sprite na <span class="block-str">spr_player_up</span></span><br>
+            <span class="block block-view block-indent">Nastavi kot pogleda <span class="block-num">90</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica dol (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Nastavi sprite na <span class="block-str">spr_player_down</span></span><br>
+            <span class="block block-view block-indent">Nastavi kot pogleda <span class="block-num">270</span></span>
+        </div>
+
+        <div class="highlight">
+            <strong>Zakaj ne kar sprite?</strong> <strong>Nastavi sprite na</strong>
+            izbere sliko; <strong>Nastavi kot pogleda</strong> izbere število (kot).
+            Kamera potrebuje število, da izračuna, kaj bi zares videli
+            &mdash; stene, hodnike, vse &mdash; v tej smeri.
+        </div>
+    </div>
+
+    <h2>Stene igralca še vedno ustavijo</h2>
+    <div class="info">
+        Tu ni treba ničesar dodati! Vaš dogodek <strong>Ob trku z obj_wall &rarr; ustavi
+        gibanje</strong> iz faze 1 igralca že ustavi ob stenah
+        &mdash; deluje enako, ali je soba narisana od zgoraj ali
+        iz prvoosebnega pogleda.
+    </div>
+
+    <h2>Preizkusite svoj labirint 2.5D!</h2>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Sobo zdaj vidite <strong>iz prvoosebnega pogleda</strong>, ne od zgoraj</li>
+            <li>Stene so pokrite z vašo sliko <code>spr_wall</code> &mdash; teksture sten niste nikoli nastavili, vsaka stena preprosto uporabi svoj sprite</li>
+            <li>Takoj se obrnete v smer puščice, ki jo držite, natanko kot vaš sprite v fazi 1</li>
+            <li>Ob stene se zaletite, ne greste skozi njih</li>
+            <li>Kovanci in izhod še vedno delujejo &mdash; lebdijo v zraku, obrnjeni proti vam, brez kakršnih koli sprememb</li>
+        </ul>
+    </div>
+
+    <h2>Če je kaj videti narobe</h2>
+    <table class="t"><tr><th>Kaj vidite</th><th>Verjeten vzrok</th></tr>
+    <tr><td>Navadno sobo od zgoraj, brez sprememb</td><td>Ni dogodka <strong>Ko je ustvarjen</strong> z <strong>Omogoči pogled Raycast</strong>, ali <em>2.5D Raycast View</em> ni označen v Datoteka &rarr; Nastavitve projekta... &rarr; Razširitve</td></tr>
+    <tr><td>Hodite skozi stene</td><td><code>obj_wall</code> ni <strong>Trdno</strong>, ali pa je dogodek <strong>Ob trku z obj_wall</strong> iz faze 1 izbrisan</td></tr>
+    <tr><td>Stene so videti čudno ali imajo reže</td><td>Kakšna stena ni na 32-pikselni mreži, ali <strong>Velikost celice</strong> ni <code>32</code></td></tr>
+    <tr><td>Kamera se ne obrne, ko se premikate</td><td>V enem od 4 dogodkov puščic manjka blok <strong>Nastavi kot pogleda</strong>, ali ima napačno število</td></tr>
+    <tr><td>Obrati so kot narobe (levo vidite tisto, kar bi moralo biti desno)</td><td>Dve vrednosti <strong>Nastavi kot pogleda</strong> sta zamenjani &mdash; primerjajte 0/90/180/270 s preglednico zgoraj</td></tr>
+    </table>
+
+    <h2>Želite več?</h2>
+    <div class="highlight">
+        Obstajata še dve dejanji Pogleda 3D, če želite sami raziskovati naprej:
+        <strong>Nariši mini zemljevid</strong> (majhen zemljevid od zgoraj v kotu
+        zaslona) in <strong>Nariši HUD DOOM</strong> (klasična vrstica stanja z
+        zdravjem in rezultatom). Tukaj ju ne obravnavamo &mdash; poskusite enega vstaviti v dogodek
+        »Pri risanju« objekta <code>obj_game_controller</code> in poglejte, kaj se zgodi!
+    </div>
+
+    <div class="info">
+        Pravkar ste 2D-labirint s pogledom od zgoraj spremenili v igro prvoosebnega pogleda v 3D-slogu,
+        z isto sobo, istimi stenami in isto zamislijo smeri
+        pogleda iz faze 1 &mdash; le da je zdaj usmerjena na kamero namesto na
+        sprite.
+    </div>
+</body>
+</html>

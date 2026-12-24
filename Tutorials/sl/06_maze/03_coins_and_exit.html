@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 2: Kovanci in izhod</h1>
+
+    <p>Po labirintu že lahko hodite! Zdaj dodajmo cilj: poberite kovance za točke
+    in pridite do izhoda, da zmagate.</p>
+
+    <!-- ========== SPRITES ========== -->
+    <h2>Korak 1: Ustvarite sprite-e</h2>
+
+    <h2>spr_coin (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Sprite-i</strong> &rarr; <strong>Ustvari nov sprite</strong></li>
+            <li>Poimenujte ga <code>spr_coin</code></li>
+        </ol>
+
+        <h3>Možnost A &mdash; Narišite sami</h3>
+        <div class="option-box">
+            <ol>
+                <li>Odprite urejevalnik sprite-ov in nastavite velikost <strong>32x32 slikovnih pik</strong></li>
+                <li>Narišite majhen rumen ali zlat krog</li>
+            </ol>
+        </div>
+
+        <h3>Možnost B &mdash; Naložite pripravljen sprite</h3>
+        <div class="option-box">
+            <ol>
+                <li>Desni klik na <code>spr_coin</code> &rarr; <strong>Uvozi sliko...</strong></li>
+                <li>Pojdite v mapo <code>Tutorials/06_maze/assets/</code></li>
+                <li>Izberite <code>spr_coin.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>spr_exit (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov sprite z imenom <code>spr_exit</code></li>
+        </ol>
+
+        <h3>Možnost A &mdash; Narišite sami</h3>
+        <div class="option-box">
+            <ol>
+                <li>Nastavite velikost <strong>32x32 slikovnih pik</strong></li>
+                <li>Narišite vrata, zastavico ali svetleč znak</li>
+                <li>Izberite <strong>zelene ali zlate</strong> barve, da je izhod dobro viden</li>
+            </ol>
+        </div>
+
+        <h3>Možnost B &mdash; Naložite pripravljen sprite</h3>
+        <div class="option-box">
+            <ol>
+                <li>Desni klik na <code>spr_exit</code> &rarr; <strong>Uvozi sliko...</strong></li>
+                <li>Izberite <code>Tutorials/06_maze/assets/spr_exit.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ========== OBJECTS ========== -->
+    <h2>Korak 2: Ustvarite objekte</h2>
+
+    <h2>obj_coin</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Objekti</strong> &rarr; <strong>Ustvari nov objekt</strong></li>
+            <li>Poimenujte ga <code>obj_coin</code></li>
+            <li>Izberite sprite <code>spr_coin</code></li>
+            <li>»Trdno« pustite neoznačeno</li>
+        </ol>
+    </div>
+
+    <h2>obj_exit</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov objekt z imenom <code>obj_exit</code></li>
+            <li>Izberite sprite <code>spr_exit</code></li>
+            <li>»Trdno« pustite neoznačeno</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY: COIN ========== -->
+    <h2>Korak 3: Sprogramirajte kovanec (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_coin</code> v drevesu virov, da odprete urejevalnik objektov</li>
+            <li>Odprite zavihek <strong>Blockly</strong></li>
+            <li>Sestavite te bloke:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_player</span><br>
+            <span class="block block-score block-indent">Prištej k rezultatu <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">Uniči to instanco</span>
+        </div>
+        <p>Iz kategorije <em>Dogodki</em> povlecite blok <strong>Ob trku z</strong> in vpišite <code>obj_player</code>.
+        Iz kategorije <em>Spremenljivke</em> vanj vstavite <strong>Prištej k rezultatu</strong> in vpišite <strong>10</strong>.
+        Iz kategorije <em>Zaznavanje</em> pod njim vstavite <strong>Uniči to instanco</strong>.</p>
+        <ol start="4">
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Kako to deluje:</strong> ko se igralec dotakne kovanca, se rezultatu
+        prišteje 10 točk, kovanec pa izgine.
+    </div>
+
+    <!-- ========== BLOCKLY: EXIT ========== -->
+    <h2>Korak 4: Sprogramirajte izhod (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_exit</code> v drevesu virov, da odprete urejevalnik objektov</li>
+            <li>Odprite zavihek <strong>Blockly</strong></li>
+            <li>Sestavite te bloke:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_player</span><br>
+            <span class="block block-output block-indent">Prikaži sporočilo <span class="block-str">"Zmagali ste!"</span></span><br>
+            <span class="block block-room block-indent">Znova zaženi sobo</span>
+        </div>
+        <p>Iz kategorije <em>Dogodki</em> povlecite blok <strong>Ob trku z</strong> in vpišite <code>obj_player</code>.
+        Iz kategorije <em>Videz</em> vanj vstavite <strong>Prikaži sporočilo</strong> in vpišite <strong>Zmagali ste!</strong>.
+        Iz kategorije <em>Krmiljenje</em> pod njim vstavite <strong>Znova zaženi sobo</strong>.</p>
+        <ol start="4">
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Nasvet:</strong> če pozneje naredite več stopenj, namesto <strong>Znova zaženi sobo</strong>
+        vzemite <strong>Pojdi v naslednjo sobo</strong> (iz kategorije <em>Krmiljenje</em>),
+        da preidete na naslednji labirint!
+    </div>
+
+    <!-- ========== UPDATE ROOM ========== -->
+    <h2>Korak 5: Posodobite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Odprite <code>room_maze</code> z dvoklikom</li>
+            <li>Izberite <code>obj_coin</code> in razporedite nekaj kovancev po hodnikih labirinta</li>
+            <li>Izberite <code>obj_exit</code> in ga postavite na konec labirinta (daleč od igralčevega začetka)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Nasvet za oblikovanje:</strong> kovance razporedite po različnih poteh, da nagradite raziskovalce.
+        Izhod postavite v kot, ki je najdlje od igralčevega začetka,
+        da bo labirint zanimivejši.
+    </div>
+
+    <!-- ========== TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Hodite po labirintu in se dotikajte kovancev &mdash; morajo <strong>izginiti</strong></li>
+            <li>Vsak kovanec rezultatu prišteje <strong>10 točk</strong> (na zaslonu ga boste videli v fazi 3)</li>
+            <li>Pridite do izhoda &mdash; prikazati se mora sporočilo <strong>»Zmagali ste!«</strong></li>
+            <li>Po sporočilu se soba znova zažene in lahko igrate še enkrat</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kovanci in izhod delujejo! Kliknite »Naprej«, da prikažete rezultat.
+    </div>
+</body>
+</html>
