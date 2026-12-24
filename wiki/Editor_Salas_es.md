@@ -25,158 +25,226 @@ una vista previa en miniatura a la derecha](images/room-editor.png)
 
 ---
 
-## Propiedades de la Sala
+## Propiedades de la sala
+
+### Propiedades básicas
+
+Selecciona la sala (o haz clic en una parte vacía) para ver sus propiedades en el panel **Propiedades**:
 
 | Propiedad | Descripción |
 |-----------|-------------|
-| **Name** | Identificador único (ej. `room_nivel1`) |
-| **Width** | Ancho de la sala en píxeles |
-| **Height** | Alto de la sala en píxeles |
-| **Speed** | Velocidad del juego en fotogramas por segundo (predeterminado: 60) |
-| **Persistent** | Mantiene el estado de la sala al salir/volver a entrar |
+| **Nombre** | Identificador único (p. ej., `room_nivel1`); cámbialo en el árbol de recursos |
+| **Ancho** | Ancho de la sala en píxeles |
+| **Alto** | Alto de la sala en píxeles |
+| **Color de fondo** | El color que queda detrás de todo |
+| **Fondos** | **Configurar...** abre las capas de fondo (ver abajo) |
+| **Activar vistas** | Activa la cámara; **Configurar...** abre las vistas (ver abajo) |
+| **Instancias** | Cuántas instancias contiene la sala |
 
-### Convención de Nombres
+Dos ajustes no están en este panel: la **velocidad del juego** es la misma para todas las salas
+(60 pasos por segundo, salvo que el proyecto diga otra cosa) y se cambia durante el juego con la
+acción **Establecer velocidad de la sala**; para que una sala conserve su estado al salir de
+ella, usa la acción **Establecer persistencia de la sala**.
+
+### Convención de nombres
 
 Usa el prefijo `room_` para las salas:
 - `room_menu`
 - `room_nivel1`
-- `room_game_over`
+- `room_fin_juego`
+- `room_creditos`
 
 ---
 
-## Colocar Objetos
+## Interfaz del editor de salas
 
-### Agregar Instancias
+### Barra de herramientas
+- **Guardar** - Guardar la sala (Ctrl+S)
+- **Deshacer** / **Rehacer** - Deshacer o rehacer el último cambio (Ctrl+Z / Ctrl+Y)
+- **Copiar**, **Cortar**, **Pegar**, **Duplicar** - Actúan sobre las instancias seleccionadas (Ctrl+C / X / V / D)
+- **Cuadrícula** - Mostrar u ocultar la cuadrícula
+- **Ajuste** - Ajustar a la cuadrícula las instancias que colocas o mueves
+- **Desplazar todo** - Mover todas las instancias un desplazamiento X/Y
+- **Borrar todo** - Quitar todas las instancias de la sala
+- **Paleta de mosaicos...** - Pintar mosaicos a partir de un conjunto de mosaicos (**+** abre otra paleta)
+- **Separar** - Abrir el editor en su propia ventana
 
-1. Selecciona un objeto en el panel **Objects**
-2. Haz clic en la vista de la sala para colocar una instancia
-3. Haz clic y arrastra para colocar varias instancias
-
-### Seleccionar Instancias
-
-- Haz clic en una instancia para seleccionarla
-- Mantén presionado **Ctrl** y haz clic para seleccionar varias
-- Dibuja un rectángulo para seleccionar todas las instancias dentro
-
-### Mover Instancias
-
-- Arrastra las instancias seleccionadas con el ratón
-- Usa las teclas de flecha para un movimiento preciso
-
-### Eliminar Instancias
-
-- Selecciona las instancias y presiona **Supr**, o
-- Clic derecho y elige "Eliminar"
+### Paneles
+- **Objetos** (izquierda) - Los objetos que puedes colocar; haz clic en uno y luego en la sala
+- **Sala** (centro) - La propia sala, donde colocas, seleccionas y mueves instancias
+- **Propiedades** (derecha) - Las propiedades de la sala o de la instancia seleccionada
 
 ---
 
-## Configuración de Cuadrícula
+## Colocar objetos
 
-Activa la cuadrícula para una colocación precisa:
+### Añadir instancias
 
-1. Ve a **View > Show Grid**
-2. Establece el tamaño de la cuadrícula (ej. 32x32)
-3. Activa "Snap to Grid"
+1. Selecciona un objeto en el panel **Objetos**
+2. Haz clic en la sala para colocar una instancia
+3. Haz clic y arrastra para pintar varias instancias seguidas
 
-Tamaños de cuadrícula comunes:
-- **16x16** - Baldosas pequeñas
-- **32x32** - Baldosas estándar
-- **64x64** - Baldosas grandes
+### Seleccionar instancias
+
+- Haz clic en una instancia para seleccionarla (volver a hacer clic sobre un montón de instancias elige la siguiente de debajo)
+- Mantén **Mayús** y haz clic para añadir una instancia a la selección o quitarla
+- Arrastra un rectángulo sobre una parte vacía de la sala para seleccionar todas las instancias que contiene
+
+### Mover instancias
+
+- Arrastra con el ratón las instancias seleccionadas
+- Con **Ajuste** activado, quedan sobre la cuadrícula
+- **Desplazar todo** mueve de una vez todas las instancias de la sala
+
+### Eliminar instancias
+
+- Selecciona instancias y pulsa **Supr**, o
+- Haz clic derecho sobre una instancia para borrarla (arrastrar con el botón derecho borra todas las que recorres)
+- **Borrar todo** las quita todas
+
+---
+
+## Configuración de la cuadrícula
+
+La cuadrícula mide 32 x 32 píxeles:
+
+1. Haz clic en **Cuadrícula** en la barra de herramientas para mostrarla
+2. Haz clic en **Ajuste** para que las instancias que colocas o mueves se alineen con ella
 
 ---
 
 ## Fondos
 
-### Establecer un Fondo
+### Establecer un fondo
 
-1. Haz clic en la pestaña **Backgrounds**
-2. Selecciona un recurso de fondo
-3. Configura las opciones de visualización
+1. En las **Propiedades** de la sala, haz clic en **Configurar...** junto a **Fondos**
+2. Elige una capa (**Fondo 0** a **Fondo 7**) y una **Imagen**
+3. Ajusta las opciones de visualización
 
-### Opciones de Fondo
+### Opciones de fondo
 
 | Opción | Descripción |
 |--------|-------------|
-| **Visible** | Muestra/oculta el fondo |
-| **Foreground** | Dibuja delante de los objetos |
-| **Tile Horizontal** | Repite horizontalmente |
-| **Tile Vertical** | Repite verticalmente |
-| **Stretch** | Estira para llenar la sala |
-| **Velocidad horizontal** | Velocidad de desplazamiento (parallax) |
-| **Velocidad vertical** | Velocidad de desplazamiento (parallax) |
+| **Visible** | Mostrar u ocultar la capa |
+| **Primer plano** | Dibujar delante de los objetos |
+| **Imagen** | El recurso de fondo que se muestra |
+| **Estirar** | Estirar para llenar la sala |
+| **Mosaico H** | Repetir horizontalmente |
+| **Mosaico V** | Repetir verticalmente |
+| **Velocidad H** | Velocidad de desplazamiento horizontal (paralaje) |
+| **Velocidad V** | Velocidad de desplazamiento vertical (paralaje) |
 
-### Capas de Fondo
+### Capas de fondo
 
-Una sala admite hasta **8 capas de fondo**, cada una con su propia
-velocidad de desplazamiento para efectos parallax. Ejemplo de
-distribución:
-- Capa 0: Cielo (más al fondo)
-- Capa 1: Montañas (desplazamiento más lento)
-- Capa 2: Árboles (desplazamiento medio)
-- Capa 3: Suelo (sin desplazamiento)
+Una sala admite hasta **8 capas de fondo**, cada una con su propia velocidad de
+desplazamiento para efectos de paralaje. Ejemplo:
+- Capa 0: cielo (lo más lejano)
+- Capa 1: montañas (desplazamiento lento)
+- Capa 2: árboles (desplazamiento medio)
+- Capa 3: suelo (sin desplazamiento)
 
 ---
 
-## Views (Cámara)
+## Vistas (cámara)
 
-Las views controlan qué parte de la sala es visible en pantalla. Se
-pueden configurar hasta **8 views** (View 0 a View 7) por sala — View 0
-es visible por defecto; activa views adicionales para pantalla dividida
-o imagen en imagen.
+Las vistas deciden qué parte de la sala se ve en pantalla. Se pueden configurar hasta
+**8 vistas** (Vista 0 a Vista 7) por sala — la Vista 0 es visible por defecto; activa otras
+vistas para pantalla dividida o imagen dentro de imagen.
 
-### Activar las Views
+### Activar vistas
 
-1. Selecciona "Habilitar vistas" en las propiedades de la sala
-2. Configura View 0 (la view principal)
+1. Marca **Activar vistas** en las propiedades de la sala
+2. Haz clic en **Configurar...** justo debajo y configura la Vista 0 (la vista principal)
 
-### Propiedades de las Views
+### Propiedades de la vista
 
 | Propiedad | Descripción |
 |-----------|-------------|
-| **View X/Y** | Esquina superior izquierda de la view en la sala |
-| **View Width/Height** | Tamaño del área visible |
-| **Port X/Y** | Posición en pantalla |
-| **Port Width/Height** | Tamaño en pantalla (se puede estirar) |
-| **Object Following** | Objeto que sigue la view |
-| **Border H/V** | Zona muerta antes de que la cámara se mueva |
+| **Vista en la sala: X/Y** | Esquina superior izquierda de la vista en la sala |
+| **Vista en la sala: ancho/alto** | Tamaño de la zona visible |
+| **Puerto en pantalla: X/Y** | Posición en la pantalla |
+| **Puerto en pantalla: ancho/alto** | Tamaño en la pantalla (puede estirarse) |
+| **Seguir** | El objeto que sigue la vista |
+| **Borde H / Borde V** | Zona muerta antes de que la cámara se mueva |
+| **Velocidad H / Velocidad V** | Lo rápido que puede moverse la cámara (-1 = sin límite) |
 
-### Seguir a un Objeto
+### Seguir a un objeto
 
 Para que la cámara siga al jugador:
-1. Establece "Object Following" en `obj_player`
-2. Ajusta "Border H" y "Border V" para un desplazamiento suave
+1. Pon **Seguir** en `obj_jugador`
+2. Ajusta **Borde H** y **Borde V** para un desplazamiento suave
 
 ---
 
-## Orden de las Salas
+## Orden de las salas
 
 El orden de las salas en el árbol de recursos determina:
-1. Qué sala carga primero (sala superior = sala inicial)
-2. El orden para las acciones "Sala siguiente" y "Sala anterior"
+1. Qué sala se carga primero (la de arriba es la sala inicial)
+2. El orden de las acciones **Sala siguiente** y **Sala anterior**
 
-### Cambiar el Orden de las Salas
+### Cambiar el orden de las salas
 
-- Arrastra las salas en el árbol de recursos para reordenarlas
-- O clic derecho y usa "Subir" / "Bajar"
+- Arrastra las salas en el árbol de recursos
+- O haz clic derecho y elige **Mover arriba** / **Mover abajo**
 
 ---
 
-## Consejos y Buenas Prácticas
+## Propiedades de la instancia
+
+Al seleccionar una instancia puedes cambiar:
+
+| Propiedad | Descripción |
+|-----------|-------------|
+| **Posición (X, Y)** | Coordenadas exactas |
+| **Escala** | Factor de tamaño |
+| **Rotación** | Ángulo en grados |
+| **Visible** | Si la instancia se dibuja |
+
+---
+
+## Consejos y buenas prácticas
 
 ### Organización
-- Nombra las salas claramente según su propósito
-- Mantén el menú principal como primera sala
+- Pon a las salas nombres claros según su función
+- Deja el menú principal como primera sala
 - Usa tamaños de sala coherentes dentro de un juego
 
 ### Rendimiento
-- No coloques demasiadas instancias en una sala
-- Usa baldosas para la geometría estática de los niveles
-- Destruye las instancias fuera de pantalla cuando sea posible
+- No pongas demasiadas instancias en una sola sala
+- Usa mosaicos para la geometría fija del nivel
+- Destruye las instancias fuera de la pantalla cuando sea posible
+
+### Diseño de niveles
+- Empieza con un trazado aproximado
+- Prueba a menudo mientras construyes
+- Deja espacio para que el jugador se mueva
+- Piensa en la colocación de los enemigos y en la dificultad
 
 ---
 
-## Próximos Pasos
+## Ejemplo: trazado de un nivel de plataformas
 
-- [[Editor_Objetos_es]] - Crea objetos para colocar en las salas
-- [[Eventos_y_Acciones_es]] - Añade interactividad a tus niveles
-- [[Exportar_Juegos_es]] - Comparte tu juego terminado
+```
+room_nivel1 (640 x 480)
+
+Instancias:
+- obj_jugador en (64, 400)
+- obj_suelo en (0, 448), (32, 448), (64, 448)... (fila completa)
+- obj_plataforma en (200, 350)
+- obj_plataforma en (350, 250)
+- obj_moneda en (220, 320), (370, 220)
+- obj_enemigo en (400, 416)
+- obj_meta en (600, 400)
+
+Fondo:
+- bg_cielo (en mosaico, sin desplazamiento)
+- bg_nubes (en mosaico horizontal, velocidad = 1)
+```
+
+---
+
+## Próximos pasos
+
+- [[Editor_Objetos_es]] - Crear objetos para colocar en las salas
+- [[Eventos_y_Acciones_es]] - Dar interactividad a tus niveles
+- [[Exportar_Juegos_es]] - Compartir tu juego terminado

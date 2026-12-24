@@ -25,158 +25,226 @@ destra](images/room-editor.png)
 
 ---
 
-## Proprietà della Stanza
+## Proprietà della stanza
+
+### Proprietà di base
+
+Seleziona la stanza (o fai clic su una sua parte vuota) per vederne le proprietà nel pannello **Proprietà**:
 
 | Proprietà | Descrizione |
 |-----------|-------------|
-| **Name** | Identificatore univoco (es. `room_livello1`) |
-| **Width** | Larghezza della stanza in pixel |
-| **Height** | Altezza della stanza in pixel |
-| **Speed** | Velocità di gioco in fotogrammi al secondo (predefinito: 60) |
-| **Persistent** | Mantiene lo stato della stanza uscendo/rientrando |
+| **Nome** | Identificatore univoco (es. `room_livello1`); rinominala nell'albero delle risorse |
+| **Larghezza** | Larghezza della stanza in pixel |
+| **Altezza** | Altezza della stanza in pixel |
+| **Colore di sfondo** | Il colore dietro a tutto il resto |
+| **Sfondi** | **Configura...** apre i livelli di sfondo (vedi sotto) |
+| **Attiva viste** | Accende la telecamera; **Configura...** apre le viste (vedi sotto) |
+| **Istanze** | Quante istanze contiene la stanza |
 
-### Convenzione di Denominazione
+Due impostazioni non sono in questo pannello: la **velocità di gioco** è la stessa per tutte le
+stanze (60 passi al secondo, salvo diversa indicazione del progetto) e si cambia durante il gioco
+con l'azione **Imposta velocità stanza**; perché una stanza conservi il suo stato quando la si
+lascia, usa l'azione **Imposta persistenza stanza**.
+
+### Convenzione dei nomi
 
 Usa il prefisso `room_` per le stanze:
 - `room_menu`
 - `room_livello1`
 - `room_game_over`
+- `room_crediti`
 
 ---
 
-## Posizionare Oggetti
+## Interfaccia dell'editor di stanze
 
-### Aggiungere Istanze
+### Barra degli strumenti
+- **Salva** - Salva la stanza (Ctrl+S)
+- **Annulla** / **Ripeti** - Annulla o ripeti l'ultima modifica (Ctrl+Z / Ctrl+Y)
+- **Copia**, **Taglia**, **Incolla**, **Duplica** - Agiscono sulle istanze selezionate (Ctrl+C / X / V / D)
+- **Griglia** - Mostra o nasconde la griglia
+- **Aggancia** - Allinea alla griglia le istanze che posizioni o sposti
+- **Sposta tutto** - Sposta tutte le istanze di uno scostamento X/Y
+- **Cancella tutto** - Rimuove tutte le istanze dalla stanza
+- **Tavolozza piastrelle...** - Dipinge piastrelle da un set di piastrelle (**+** apre un'altra tavolozza)
+- **Stacca** - Apre l'editor in una finestra a sé
 
-1. Seleziona un oggetto dal pannello **Objects**
-2. Clicca nella vista della stanza per posizionare un'istanza
-3. Clicca e trascina per posizionare più istanze
+### Pannelli
+- **Oggetti** (a sinistra) - Gli oggetti che puoi posizionare; fai clic su uno, poi nella stanza
+- **Stanza** (al centro) - La stanza stessa, dove posizioni, selezioni e sposti le istanze
+- **Proprietà** (a destra) - Le proprietà della stanza o dell'istanza selezionata
 
-### Selezionare Istanze
+---
 
-- Clicca su un'istanza per selezionarla
-- Tieni premuto **Ctrl** e clicca per selezionarne più di una
-- Disegna un rettangolo per selezionare tutte le istanze al suo interno
+## Posizionare gli oggetti
 
-### Spostare Istanze
+### Aggiungere istanze
 
-- Trascina le istanze selezionate con il mouse
-- Usa i tasti freccia per un movimento preciso
+1. Seleziona un oggetto nel pannello **Oggetti**
+2. Fai clic nella stanza per posizionare un'istanza
+3. Fai clic e trascina per dipingere più istanze di seguito
 
-### Eliminare Istanze
+### Selezionare istanze
+
+- Fai clic su un'istanza per selezionarla (un altro clic su una pila di istanze sceglie quella sotto)
+- Tieni premuto **Maiusc** e fai clic per aggiungere un'istanza alla selezione o toglierla
+- Trascina un rettangolo su una parte vuota della stanza per selezionare tutte le istanze al suo interno
+
+### Spostare istanze
+
+- Trascina con il mouse le istanze selezionate
+- Con **Aggancia** attivo, si posano sulla griglia
+- **Sposta tutto** sposta in un colpo tutte le istanze della stanza
+
+### Eliminare istanze
 
 - Seleziona le istanze e premi **Canc**, oppure
-- Clic destro e scegli "Elimina"
+- Fai clic destro su un'istanza per cancellarla (trascinare con il tasto destro cancella tutte quelle su cui passi)
+- **Cancella tutto** le rimuove tutte
 
 ---
 
-## Impostazioni della Griglia
+## Impostazioni della griglia
 
-Attiva la griglia per un posizionamento preciso:
+La griglia è di 32 x 32 pixel:
 
-1. Vai su **View > Show Grid**
-2. Imposta la dimensione della griglia (es. 32x32)
-3. Attiva "Snap to Grid"
-
-Dimensioni di griglia comuni:
-- **16x16** - Mattonelle piccole
-- **32x32** - Mattonelle standard
-- **64x64** - Mattonelle grandi
+1. Fai clic su **Griglia** nella barra degli strumenti per mostrarla
+2. Fai clic su **Aggancia** perché le istanze posizionate o spostate si allineino a essa
 
 ---
 
 ## Sfondi
 
-### Impostare uno Sfondo
+### Impostare uno sfondo
 
-1. Clicca sulla scheda **Backgrounds**
-2. Seleziona una risorsa di sfondo
-3. Configura le opzioni di visualizzazione
+1. Nelle **Proprietà** della stanza, fai clic su **Configura...** accanto a **Sfondi**
+2. Scegli un livello (da **Sfondo 0** a **Sfondo 7**) e un'**Immagine**
+3. Regola le opzioni di visualizzazione
 
-### Opzioni di Sfondo
+### Opzioni dello sfondo
 
 | Opzione | Descrizione |
-|--------|-------------|
-| **Visible** | Mostra/nascondi lo sfondo |
-| **Foreground** | Disegna davanti agli oggetti |
-| **Tile Horizontal** | Ripeti orizzontalmente |
-| **Tile Vertical** | Ripeti verticalmente |
-| **Stretch** | Estendi per riempire la stanza |
-| **Velocità orizzontale** | Velocità di scorrimento (parallasse) |
-| **Velocità verticale** | Velocità di scorrimento (parallasse) |
+|---------|-------------|
+| **Visibile** | Mostra o nasconde il livello |
+| **Primo piano** | Disegna davanti agli oggetti |
+| **Immagine** | La risorsa di sfondo da mostrare |
+| **Adatta** | Estende l'immagine per riempire la stanza |
+| **Affianca H** | Ripete in orizzontale |
+| **Affianca V** | Ripete in verticale |
+| **Velocità H** | Velocità di scorrimento orizzontale (parallasse) |
+| **Velocità V** | Velocità di scorrimento verticale (parallasse) |
 
-### Layer di Sfondo
+### Livelli di sfondo
 
-Una stanza supporta fino a **8 layer di sfondo**, ciascuno con la
-propria velocità di scorrimento per effetti parallasse. Esempio di
-disposizione:
-- Layer 0: Cielo (più lontano)
-- Layer 1: Montagne (scorrimento più lento)
-- Layer 2: Alberi (scorrimento medio)
-- Layer 3: Terreno (nessuno scorrimento)
+Una stanza supporta fino a **8 livelli di sfondo**, ognuno con la propria velocità di
+scorrimento per effetti di parallasse. Esempio:
+- Livello 0: cielo (il più lontano)
+- Livello 1: montagne (scorrimento lento)
+- Livello 2: alberi (scorrimento medio)
+- Livello 3: terreno (nessuno scorrimento)
 
 ---
 
-## Views (Camera)
+## Viste (telecamera)
 
-Le view controllano quale porzione della stanza è visibile sullo
-schermo. Fino a **8 view** (View 0 - View 7) possono essere configurate
-per stanza — View 0 è visibile per impostazione predefinita; attiva
-altre view per split-screen o picture-in-picture.
+Le viste stabiliscono quale parte della stanza si vede sullo schermo. Si possono impostare fino a
+**8 viste** (da Vista 0 a Vista 7) per stanza — la Vista 0 è visibile per impostazione
+predefinita; attiva altre viste per lo schermo diviso o l'immagine nell'immagine.
 
-### Attivare le Views
+### Attivare le viste
 
-1. Seleziona "Abilita viste" nelle proprietà della stanza
-2. Configura View 0 (la view primaria)
+1. Spunta **Attiva viste** nelle proprietà della stanza
+2. Fai clic su **Configura...** subito sotto e imposta la Vista 0 (la vista principale)
 
-### Proprietà delle Views
+### Proprietà della vista
 
 | Proprietà | Descrizione |
 |-----------|-------------|
-| **View X/Y** | Angolo in alto a sinistra della view nella stanza |
-| **View Width/Height** | Dimensione dell'area visibile |
-| **Port X/Y** | Posizione sullo schermo |
-| **Port Width/Height** | Dimensione sullo schermo (può essere estesa) |
-| **Object Following** | Oggetto seguito dalla view |
-| **Border H/V** | Zona morta prima che la camera si muova |
+| **Vista nella stanza: X/Y** | Angolo in alto a sinistra della vista nella stanza |
+| **Vista nella stanza: larghezza/altezza** | Dimensione dell'area visibile |
+| **Porta sullo schermo: X/Y** | Posizione sullo schermo |
+| **Porta sullo schermo: larghezza/altezza** | Dimensione sullo schermo (può stirare) |
+| **Segui** | L'oggetto che la vista segue |
+| **Bordo H / Bordo V** | Zona morta prima che la telecamera si muova |
+| **Velocità H / Velocità V** | Quanto velocemente può muoversi la telecamera (-1 = senza limite) |
 
-### Seguire un Oggetto
+### Seguire un oggetto
 
-Per far seguire il giocatore dalla camera:
-1. Imposta "Object Following" su `obj_player`
-2. Regola "Border H" e "Border V" per uno scorrimento fluido
+Per far seguire il giocatore dalla telecamera:
+1. Imposta **Segui** su `obj_giocatore`
+2. Regola **Bordo H** e **Bordo V** per uno scorrimento morbido
 
 ---
 
-## Ordine delle Stanze
+## Ordine delle stanze
 
 L'ordine delle stanze nell'albero delle risorse determina:
-1. Quale stanza carica per prima (stanza in alto = stanza iniziale)
-2. L'ordine per le azioni "Stanza successiva" e "Stanza precedente"
+1. Quale stanza si carica per prima (quella in alto è la stanza iniziale)
+2. L'ordine delle azioni **Stanza successiva** e **Stanza precedente**
 
-### Cambiare l'Ordine delle Stanze
+### Cambiare l'ordine delle stanze
 
-- Trascina le stanze nell'albero delle risorse per riordinarle
-- Oppure clic destro e usa "Sposta su" / "Sposta giù"
+- Trascina le stanze nell'albero delle risorse
+- Oppure fai clic destro e scegli **Sposta su** / **Sposta giù**
 
 ---
 
-## Suggerimenti e Buone Pratiche
+## Proprietà dell'istanza
+
+Quando selezioni un'istanza puoi modificare:
+
+| Proprietà | Descrizione |
+|-----------|-------------|
+| **Posizione (X, Y)** | Coordinate esatte |
+| **Scala** | Fattore di dimensione |
+| **Rotazione** | Angolo in gradi |
+| **Visibile** | Se l'istanza viene disegnata |
+
+---
+
+## Consigli e buone pratiche
 
 ### Organizzazione
-- Nomina le stanze chiaramente in base al loro scopo
-- Mantieni il menu principale come prima stanza
+- Dai alle stanze nomi chiari secondo il loro scopo
+- Tieni il menu principale come prima stanza
 - Usa dimensioni di stanza coerenti all'interno di un gioco
 
 ### Prestazioni
-- Non posizionare troppe istanze in una stanza
-- Usa le mattonelle per la geometria statica dei livelli
-- Distruggi le istanze fuori schermo quando possibile
+- Non mettere troppe istanze in una sola stanza
+- Usa le piastrelle per la geometria fissa del livello
+- Distruggi le istanze fuori dallo schermo quando possibile
+
+### Progettazione dei livelli
+- Parti da una disposizione approssimativa
+- Prova spesso mentre costruisci
+- Lascia spazio ai movimenti del giocatore
+- Pensa al posizionamento dei nemici e alla difficoltà
 
 ---
 
-## Prossimi Passi
+## Esempio: disposizione di un livello a piattaforme
+
+```
+room_livello1 (640 x 480)
+
+Istanze:
+- obj_giocatore in (64, 400)
+- obj_terreno in (0, 448), (32, 448), (64, 448)... (riga intera)
+- obj_piattaforma in (200, 350)
+- obj_piattaforma in (350, 250)
+- obj_moneta in (220, 320), (370, 220)
+- obj_nemico in (400, 416)
+- obj_traguardo in (600, 400)
+
+Sfondo:
+- bg_cielo (affiancato, senza scorrimento)
+- bg_nuvole (affiancato in orizzontale, velocità = 1)
+```
+
+---
+
+## Prossimi passi
 
 - [[Editor_Oggetti_it]] - Crea oggetti da posizionare nelle stanze
-- [[Eventi_e_Azioni_it]] - Aggiungi interattività ai tuoi livelli
-- [[Esportare_Giochi_it]] - Condividi il tuo gioco completato
+- [[Eventi_e_Azioni_it]] - Rendi interattivi i tuoi livelli
+- [[Esportare_Giochi_it]] - Condividi il tuo gioco finito
