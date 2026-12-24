@@ -34,7 +34,7 @@ Dans ce tutoriel, nous allons créer un jeu simple « Attrape les étoiles » o�
 2. Sélectionnez **Créer un sprite**
 3. Nommez-le `spr_joueur`
 4. Cliquez sur **Éditer le sprite** pour l'ouvrir
-5. Dessinez un personnage simple
+5. Dessinez un personnage simple (ou un rectangle de couleur de 32x32)
 6. Cliquez sur **Sauvegarder**
 
 ---
@@ -43,7 +43,7 @@ Dans ce tutoriel, nous allons créer un jeu simple « Attrape les étoiles » o�
 
 1. Clic droit sur **Sprites** > **Créer un sprite**
 2. Nommez-le `spr_etoile`
-3. Dessinez une forme d'étoile
+3. Dessinez une forme d'étoile (ou un cercle jaune)
 4. Cliquez sur **Sauvegarder**
 
 ---
@@ -80,11 +80,20 @@ Dans ce tutoriel, nous allons créer un jeu simple « Attrape les étoiles » o�
 ### Ajouter l'événement Create
 1. Cliquez sur **Ajouter un événement** > **Création**
 2. Ajoutez l'action : **Définir la vitesse verticale** avec la valeur `3`
+3. Ajoutez l'action : **Sauter à une position** avec X `irandom(600)`, Y `20` — `irandom(n)`
+   choisit un nombre entier au hasard de 0 à `n` : l'étoile apparaît ainsi quelque part
+   en haut d'une salle de 640 de large chaque fois qu'elle (ré)apparaît
+
+### Ajouter l'événement Hors de la salle
+1. Cliquez sur **Ajouter un événement** > **Autre** > **Hors de la salle**
+2. Ajoutez l'action : **Sauter à la position de départ**
+3. Ajoutez l'action : **Définir le score** avec la valeur `1` et **Relatif** coché
 
 ### Ajouter la collision avec le joueur
 1. Cliquez sur **Ajouter un événement** > **Collision** > sélectionnez `obj_joueur`
-2. Ajoutez l'action : **Modifier le score** avec la valeur `10` et **Relatif** coché
-3. Ajoutez l'action : **Sauter à une position aléatoire**
+2. Ajoutez l'action : **Définir le score** avec la valeur `10` et **Relatif** coché
+3. Ajoutez l'action : **Jouer un son** (facultatif, si vous avez un son)
+4. Ajoutez l'action : **Sauter à une position aléatoire**
 
 ---
 
@@ -102,11 +111,50 @@ Dans ce tutoriel, nous allons créer un jeu simple « Attrape les étoiles » o�
 
 ---
 
-## Étape 7 : Testez votre jeu !
+## Étape 7 : Afficher le score
+
+1. Ouvrez `obj_joueur`
+2. Cliquez sur **Ajouter un événement** > **Dessin**
+3. Ajoutez l'action : **Dessiner le score** à la position (10, 10)
+
+---
+
+## Étape 8 : Testez votre jeu !
 
 1. Appuyez sur **F5** ou allez dans **Compiler > Tester le jeu**
 2. Utilisez les flèches gauche et droite pour vous déplacer
 3. Attrapez les étoiles pour augmenter votre score !
+
+---
+
+## Améliorations à essayer
+
+### Ajouter des vies
+1. Créez un objet « fin de partie » qui apparaît quand les vies tombent à 0
+2. Ajoutez un événement de collision avec un objet « méchant » qui enlève une vie
+
+### Ajouter des niveaux
+1. Créez plusieurs salles
+2. Utilisez l'action **Salle suivante** quand le score atteint un seuil
+
+### Ajouter du son
+1. Importez des fichiers son dans la ressource Sons
+2. Ajoutez des actions **Jouer un son** aux événements
+
+### Utiliser la programmation visuelle
+1. Ouvrez un objet
+2. Cliquez sur l'onglet **Blockly** pour programmer par glisser-déposer
+3. Construisez la même logique visuellement, avec des blocs
+
+---
+
+## Structure complète du projet
+
+À la fin de ce tutoriel, votre projet doit contenir :
+
+- **Sprites :** spr_joueur, spr_etoile
+- **Objets :** obj_joueur, obj_etoile
+- **Salles :** room_jeu
 
 ---
 
