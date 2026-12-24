@@ -115,7 +115,7 @@ Actions are operations that execute when events trigger.
 | **Jump To Position** | Teleport to coordinates | x, y, relative |
 | **Jump to Start Position** | Return to creation position | - |
 | **Jump to Random Position** | Move to a fully random position (both axes; grid-snappable) | snap_h, snap_v |
-| **Wrap Around Room** | Wrap at room edges | horizontal, vertical |
+| **Wrap Around Room** | Wrap at room edges | - |
 | **Reverse Horizontal** | Flip hspeed | - |
 | **Reverse Vertical** | Flip vspeed | - |
 | **Move to Contact** | Move until collision | direction, max_distance |
@@ -126,8 +126,8 @@ Actions are operations that execute when events trigger.
 | Action | Description | Parameters |
 |--------|-------------|------------|
 | **Create Instance** | Spawn new object | object, x, y, relative |
-| **Create Moving** | Spawn with velocity | object, x, y, speed, direction |
-| **Create Random** | Spawn one of several | objects[], x, y |
+| **Create Moving Instance** | Spawn with velocity | object, x, y, speed, direction |
+| **Create Random Instance** | Spawn one of several objects at random | x, y, object1-4 |
 | **Destroy Instance** | Remove instance | - |
 | **Destroy at Position** | Destroy instances at point | x, y, object |
 | **Change Instance** | Transform to another object | object, perform_events |
@@ -198,7 +198,7 @@ Actions are operations that execute when events trigger.
 | Action | Description | Parameters |
 |--------|-------------|------------|
 | **Test Expression** | Conditional check (a Python boolean expression) | expression |
-| **Else Action** | Alternative branch | - |
+| **Else** | Alternative branch | - |
 | **Start Block** | Begin action group | - |
 | **End Block** | End action group | - |
 | **Repeat** | Loop N times | count |

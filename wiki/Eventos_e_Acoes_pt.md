@@ -12,6 +12,8 @@ Esta é uma referência completa de todos os eventos e ações disponíveis no P
 
 ## Referência de Eventos
 
+Eventos são gatilhos que fazem a lógica do seu jogo ser executada.
+
 ### Evento Create
 **Quando:** Uma vez, quando uma instância é criada
 **Uso:** Inicialização, definir variáveis, iniciar temporizadores
@@ -90,9 +92,13 @@ As verificações de colisão ocorrem entre os eventos Step e Draw.
 | **Desenho** | Durante a fase de renderização |
 | **Desenho da interface** | Depois de desenhar a sala (espaço de tela) |
 
+Use os eventos de Desenho para mudar a aparência das instâncias ou para desenhar elementos da interface.
+
 ---
 
 ## Referência de Ações
+
+Ações são operações executadas quando um evento dispara.
 
 ### Ações de Movimento
 
@@ -104,11 +110,15 @@ As verificações de colisão ocorrem entre os eventos Step e Draw.
 | **Definir velocidade vertical** | Define vspeed | vspeed, relativo |
 | **Definir gravidade** | Define a gravidade | gravity, direction |
 | **Definir atrito** | Define o atrito | friction |
-| **Mover para um ponto** | Move em direção a coordenadas | x, y, velocidade |
+| **Mover em direção a um ponto** | Move em direção a coordenadas | x, y, velocidade |
 | **Começar a mover (direção)** | Move numa direção | direction, velocidade |
 | **Saltar para posição** | Teletransporta para coordenadas | x, y, relativo |
 | **Saltar para a posição inicial** | Retorna à posição de criação | - |
 | **Saltar para posição aleatória** | Teletransporte para uma posição completamente aleatória (ambos os eixos; ajustável à grade) | snap_h, snap_v |
+| **Envolver ao redor da sala** | Passar para o outro lado nas bordas da sala | - |
+| **Inverter horizontal** | Inverter hspeed | - |
+| **Inverter vertical** | Inverter vspeed | - |
+| **Mover até o contato** | Mover-se até tocar algo | direção, distância máx. |
 | **Quicar** | Ricocheteia em objetos sólidos | precise |
 
 ### Ações de Instância
@@ -117,7 +127,9 @@ As verificações de colisão ocorrem entre os eventos Step e Draw.
 |--------|-------------|------------|
 | **Criar instância** | Cria um novo objeto | object, x, y, relativo |
 | **Criar instância em movimento** | Cria com velocidade | object, x, y, speed, direction |
+| **Criar instância aleatória** | Gerar um de vários objetos ao acaso | x, y, objeto 1-4 |
 | **Destruir instância** | Remove a instância | - |
+| **Destruir na posição** | Destruir as instâncias num ponto | x, y, objeto |
 | **Mudar instância** | Transforma em outro objeto | object, perform_events |
 
 ### Ações de Temporização
@@ -147,6 +159,7 @@ As verificações de colisão ocorrem entre os eventos Step e Draw.
 | **Desenhar retângulo** | Desenha um retângulo | x1, y1, x2, y2, filled |
 | **Desenhar círculo** | Desenha um círculo | x, y, radius, filled |
 | **Desenhar linha** | Desenha uma linha | x1, y1, x2, y2 |
+| **Desenhar seta** | Desenhar uma seta | x1, y1, x2, y2 |
 | **Definir cor de desenho** | Define a cor para os Desenhar texto/Desenhar retângulo/etc. seguintes | color |
 | **Definir cor** | Define a matiz e a transparência de um sprite (não a cor de desenho acima) | color, alpha |
 | **Definir fonte de desenho** | Define fonte e alinhamento para o próximo desenho de texto | font, halign, valign |
@@ -196,6 +209,7 @@ As verificações de colisão ocorrem entre os eventos Step e Draw.
 | Ação | Descrição | Parâmetros |
 |--------|-------------|------------|
 | **Mostrar mensagem** | Mostra uma mensagem pop-up | message |
+| **Mostrar informações do jogo** | Mostrar a janela de informações do jogo | - |
 | **Reiniciar jogo** | Reinicia o jogo | - |
 | **Encerrar jogo** | Fecha o jogo | - |
 

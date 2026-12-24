@@ -12,6 +12,8 @@ Dies ist eine vollständige Referenz aller Events und Aktionen, die in PyGameMak
 
 ## Event-Referenz
 
+Ereignisse sind Auslöser, die die Logik Ihres Spiels ausführen.
+
 ### Create-Event
 **Wann:** Einmal, wenn eine Instanz erstellt wird
 **Verwendung:** Initialisierung, Variablen festlegen, Timer starten
@@ -90,9 +92,13 @@ Kollisionsprüfungen finden zwischen den Events Step und Draw statt.
 | **Zeichnen** | Während der Renderphase |
 | **GUI zeichnen** | Nach dem Zeichnen des Rooms (Bildschirmraum) |
 
+Verwenden Sie Zeichnen-Ereignisse, um das Aussehen von Instanzen anzupassen oder Oberflächenelemente zu zeichnen.
+
 ---
 
 ## Aktions-Referenz
+
+Aktionen sind Operationen, die ausgeführt werden, wenn ein Ereignis auslöst.
 
 ### Bewegungs-Aktionen
 
@@ -109,6 +115,10 @@ Kollisionsprüfungen finden zwischen den Events Step und Draw statt.
 | **Zu Position springen** | Zu Koordinaten teleportieren | x, y, relativ |
 | **Zur Startposition springen** | Zurück zur Erstellungsposition | - |
 | **Zu zufälliger Position springen** | Teleportation an eine vollständig zufällige Position (beide Achsen; am Gitter ausrichtbar) | snap_h, snap_v |
+| **Am Raumrand umbrechen** | An den Raumrändern auf die andere Seite wechseln | - |
+| **Horizontal umkehren** | hspeed umkehren | - |
+| **Vertikal umkehren** | vspeed umkehren | - |
+| **Bis zum Kontakt bewegen** | Bewegen, bis etwas berührt wird | richtung, max. entfernung |
 | **Abprallen** | Von soliden Objekten abprallen | precise |
 
 ### Instanz-Aktionen
@@ -117,7 +127,9 @@ Kollisionsprüfungen finden zwischen den Events Step und Draw statt.
 |--------|-------------|------------|
 | **Instanz erstellen** | Neues Objekt erzeugen | object, x, y, relativ |
 | **Bewegte Instanz erstellen** | Mit Geschwindigkeit erzeugen | object, x, y, speed, direction |
+| **Zufällige Instanz erstellen** | Eines von mehreren Objekten zufällig erzeugen | x, y, objekt 1-4 |
 | **Instanz zerstören** | Instanz entfernen | - |
+| **An Position zerstören** | Instanzen an einem Punkt zerstören | x, y, objekt |
 | **Instanz ändern** | In ein anderes Objekt verwandeln | object, perform_events |
 
 ### Zeitsteuerungs-Aktionen
@@ -147,6 +159,7 @@ Kollisionsprüfungen finden zwischen den Events Step und Draw statt.
 | **Rechteck zeichnen** | Rechteck zeichnen | x1, y1, x2, y2, filled |
 | **Kreis zeichnen** | Kreis zeichnen | x, y, radius, filled |
 | **Linie zeichnen** | Linie zeichnen | x1, y1, x2, y2 |
+| **Pfeil zeichnen** | Einen Pfeil zeichnen | x1, y1, x2, y2 |
 | **Zeichenfarbe festlegen** | Farbe für nachfolgende Text zeichnen/Rechteck zeichnen/etc. festlegen | color |
 | **Farbe setzen** | Farbton und Transparenz eines Sprites festlegen (nicht die Zeichenfarbe oben) | color, alpha |
 | **Zeichenschrift festlegen** | Schrift und Ausrichtung für den nächsten Textzeichenvorgang festlegen | font, halign, valign |
@@ -196,6 +209,7 @@ Kollisionsprüfungen finden zwischen den Events Step und Draw statt.
 | Aktion | Beschreibung | Parameter |
 |--------|-------------|------------|
 | **Nachricht anzeigen** | Popup-Nachricht anzeigen | message |
+| **Spielinfo anzeigen** | Das Spielinfo-Fenster anzeigen | - |
 | **Spiel neu starten** | Spiel neu starten | - |
 | **Spiel beenden** | Spiel schließen | - |
 

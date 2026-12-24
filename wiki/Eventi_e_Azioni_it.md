@@ -12,6 +12,8 @@ Questo è un riferimento completo di tutti gli eventi e le azioni disponibili in
 
 ## Riferimento Eventi
 
+Gli eventi sono inneschi che fanno eseguire la logica del tuo gioco.
+
 ### Evento Create
 **Quando:** Una volta, quando un'istanza viene creata
 **Uso:** Inizializzazione, impostazione variabili, avvio timer
@@ -90,9 +92,13 @@ I controlli di collisione avvengono tra gli eventi Step e Draw.
 | **Disegno** | Durante la fase di rendering |
 | **Disegno dell'interfaccia** | Dopo aver disegnato la stanza (spazio schermo) |
 
+Usa gli eventi Disegno per cambiare l'aspetto delle istanze o per disegnare elementi dell'interfaccia.
+
 ---
 
 ## Riferimento Azioni
+
+Le azioni sono operazioni eseguite quando un evento si attiva.
 
 ### Azioni di Movimento
 
@@ -109,6 +115,10 @@ I controlli di collisione avvengono tra gli eventi Step e Draw.
 | **Salta alla posizione** | Teletrasporta a coordinate | x, y, relativo |
 | **Salta alla posizione iniziale** | Torna alla posizione di creazione | - |
 | **Salta a posizione casuale** | Teletrasporto a una posizione completamente casuale (entrambi gli assi; allineabile alla griglia) | snap_h, snap_v |
+| **Avvolgi attorno alla stanza** | Passare dall'altra parte ai bordi della stanza | - |
+| **Inverti orizzontale** | Invertire hspeed | - |
+| **Inverti verticale** | Invertire vspeed | - |
+| **Muovi fino al contatto** | Muoversi fino a toccare qualcosa | direzione, distanza max |
 | **Rimbalza** | Rimbalza dagli oggetti solidi | precise |
 
 ### Azioni di Istanza
@@ -117,7 +127,9 @@ I controlli di collisione avvengono tra gli eventi Step e Draw.
 |--------|-------------|------------|
 | **Crea istanza** | Crea un nuovo oggetto | object, x, y, relativo |
 | **Crea istanza in movimento** | Crea con velocità | object, x, y, speed, direction |
+| **Crea istanza casuale** | Generare uno di più oggetti a caso | x, y, oggetto 1-4 |
 | **Distruggi istanza** | Rimuove l'istanza | - |
+| **Distruggi in posizione** | Distruggere le istanze in un punto | x, y, oggetto |
 | **Cambia istanza** | Trasforma in un altro oggetto | object, perform_events |
 
 ### Azioni di Temporizzazione
@@ -147,6 +159,7 @@ I controlli di collisione avvengono tra gli eventi Step e Draw.
 | **Disegna rettangolo** | Disegna un rettangolo | x1, y1, x2, y2, filled |
 | **Disegna cerchio** | Disegna un cerchio | x, y, radius, filled |
 | **Disegna linea** | Disegna una linea | x1, y1, x2, y2 |
+| **Disegna freccia** | Disegnare una freccia | x1, y1, x2, y2 |
 | **Imposta colore di disegno** | Imposta il colore per i successivi Disegna testo/Disegna rettangolo/ecc. | color |
 | **Imposta colore** | Imposta la tinta e la trasparenza di uno sprite (non il colore di disegno sopra) | color, alpha |
 | **Imposta font di disegno** | Imposta font e allineamento per il prossimo disegno di testo | font, halign, valign |
@@ -196,6 +209,7 @@ I controlli di collisione avvengono tra gli eventi Step e Draw.
 | Azione | Descrizione | Parametri |
 |--------|-------------|------------|
 | **Mostra messaggio** | Mostra un messaggio popup | message |
+| **Mostra info gioco** | Mostrare la finestra di informazioni del gioco | - |
 | **Riavvia gioco** | Riavvia il gioco | - |
 | **Termina gioco** | Chiude il gioco | - |
 

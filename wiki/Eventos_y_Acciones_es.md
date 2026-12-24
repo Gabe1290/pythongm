@@ -12,6 +12,8 @@ Esta es una referencia completa de todos los eventos y acciones disponibles en P
 
 ## Referencia de Eventos
 
+Los eventos son disparadores que hacen que se ejecute la lógica de tu juego.
+
 ### Evento Create
 **Cuándo:** Una vez, cuando se crea una instancia
 **Uso:** Inicialización, establecer variables, iniciar temporizadores
@@ -90,9 +92,13 @@ Las comprobaciones de colisión ocurren entre los eventos Step y Draw.
 | **Dibujo** | Durante la fase de renderizado |
 | **Dibujo de la interfaz** | Después de dibujar la sala (espacio de pantalla) |
 
+Usa los eventos de Dibujo para cambiar el aspecto de las instancias o para dibujar elementos de la interfaz.
+
 ---
 
 ## Referencia de Acciones
+
+Las acciones son operaciones que se ejecutan cuando se dispara un evento.
 
 ### Acciones de Movimiento
 
@@ -109,6 +115,10 @@ Las comprobaciones de colisión ocurren entre los eventos Step y Draw.
 | **Saltar a posición** | Teletransportar a coordenadas | x, y, relativo |
 | **Saltar a la posición inicial** | Volver a la posición de creación | - |
 | **Saltar a posición aleatoria** | Teletransporte a una posición completamente aleatoria (ambos ejes; ajustable a la cuadrícula) | snap_h, snap_v |
+| **Envolver alrededor de la sala** | Pasar al otro lado en los bordes de la sala | - |
+| **Invertir horizontal** | Invertir hspeed | - |
+| **Invertir vertical** | Invertir vspeed | - |
+| **Mover hasta el contacto** | Moverse hasta tocar algo | dirección, distancia máx. |
 | **Rebotar** | Rebota en objetos sólidos | precise |
 
 ### Acciones de Instancia
@@ -117,7 +127,9 @@ Las comprobaciones de colisión ocurren entre los eventos Step y Draw.
 |--------|-------------|------------|
 | **Crear instancia** | Crea un nuevo objeto | object, x, y, relativo |
 | **Crear instancia en movimiento** | Crea con velocidad | object, x, y, speed, direction |
+| **Crear instancia aleatoria** | Generar uno de varios objetos al azar | x, y, objeto 1-4 |
 | **Destruir instancia** | Elimina la instancia | - |
+| **Destruir en posición** | Destruir las instancias en un punto | x, y, objeto |
 | **Cambiar instancia** | Se transforma en otro objeto | object, perform_events |
 
 ### Acciones de Temporización
@@ -147,6 +159,7 @@ Las comprobaciones de colisión ocurren entre los eventos Step y Draw.
 | **Dibujar rectángulo** | Dibuja un rectángulo | x1, y1, x2, y2, filled |
 | **Dibujar círculo** | Dibuja un círculo | x, y, radius, filled |
 | **Dibujar línea** | Dibuja una línea | x1, y1, x2, y2 |
+| **Dibujar flecha** | Dibujar una flecha | x1, y1, x2, y2 |
 | **Establecer color de dibujo** | Establece el color para los siguientes Dibujar texto/Dibujar rectángulo/etc. | color |
 | **Establecer color** | Establece el tinte y la transparencia de un sprite (no el color de dibujo de arriba) | color, alpha |
 | **Establecer fuente de dibujo** | Establece la fuente y alineación para el siguiente dibujo de texto | font, halign, valign |
@@ -196,6 +209,7 @@ Las comprobaciones de colisión ocurren entre los eventos Step y Draw.
 | Acción | Descripción | Parámetros |
 |--------|-------------|------------|
 | **Mostrar mensaje** | Muestra un mensaje emergente | message |
+| **Mostrar información del juego** | Mostrar la ventana de información del juego | - |
 | **Reiniciar juego** | Reinicia el juego | - |
 | **Finalizar juego** | Cierra el juego | - |
 

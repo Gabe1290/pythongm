@@ -12,6 +12,8 @@ To je popolna referenca vseh dogodkov in akcij, ki so na voljo v PyGameMaker.
 
 ## Referenca Dogodkov
 
+Dogodki so sprožilci, ki zaženejo logiko vaše igre.
+
 ### Dogodek Create
 **Kdaj:** Enkrat, ko je instanca ustvarjena
 **Uporaba:** Inicializacija, nastavljanje spremenljivk, zagon časovnikov
@@ -90,9 +92,13 @@ Preverjanja trkov potekajo med dogodkoma Step in Draw.
 | **Risanje** | Med fazo izrisovanja |
 | **Risanje vmesnika** | Po izrisu sobe (v prostoru zaslona) |
 
+Z dogodki Risanje spremenite videz instanc ali narišete elemente vmesnika.
+
 ---
 
 ## Referenca Akcij
+
+Akcije so operacije, ki se izvedejo, ko se sproži dogodek.
 
 ### Akcije Gibanja
 
@@ -109,6 +115,10 @@ Preverjanja trkov potekajo med dogodkoma Step in Draw.
 | **Skoči na položaj** | Teleportiraj na koordinate | x, y, relativno |
 | **Skoči na začetni položaj** | Vrni se na položaj ustvarjanja | - |
 | **Skoči na naključni položaj** | Teleport na povsem naključen položaj (obe osi; možnost pripenjanja na mrežo) | snap_h, snap_v |
+| **Ovij okoli sobe** | Na robovih sobe preidi na drugo stran | - |
+| **Obrni vodoravno** | Obrni hspeed | - |
+| **Obrni navpično** | Obrni vspeed | - |
+| **Premakni do stika** | Premikaj se, dokler se česa ne dotakne | smer, najv. razdalja |
 | **Odbij se** | Odbij se od trdnih objektov | precise |
 
 ### Akcije Instance
@@ -117,7 +127,9 @@ Preverjanja trkov potekajo med dogodkoma Step in Draw.
 |--------|-------------|------------|
 | **Ustvari instanco** | Ustvari nov objekt | object, x, y, relativno |
 | **Ustvari premikajočo se instanco** | Ustvari s hitrostjo | object, x, y, speed, direction |
+| **Ustvari naključno instanco** | Ustvari enega od več objektov naključno | x, y, objekt 1-4 |
 | **Uniči instanco** | Odstrani instanco | - |
+| **Uniči na položaju** | Uniči instance na točki | x, y, objekt |
 | **Spremeni instanco** | Preobrazi v drug objekt | object, perform_events |
 
 ### Akcije Časovnika
@@ -147,6 +159,7 @@ Preverjanja trkov potekajo med dogodkoma Step in Draw.
 | **Nariši pravokotnik** | Nariši pravokotnik | x1, y1, x2, y2, filled |
 | **Nariši krog** | Nariši krog | x, y, radius, filled |
 | **Nariši črto** | Nariši črto | x1, y1, x2, y2 |
+| **Nariši puščico** | Nariši puščico | x1, y1, x2, y2 |
 | **Nastavi barvo risanja** | Nastavi barvo za naslednje Nariši besedilo/Nariši pravokotnik/itd. | color |
 | **Nastavi barvo** | Nastavi ton in prosojnost spritea (ne barve risanja zgoraj) | color, alpha |
 | **Nastavi pisavo risanja** | Nastavi pisavo in poravnavo za naslednje risanje besedila | font, halign, valign |
@@ -196,6 +209,7 @@ Preverjanja trkov potekajo med dogodkoma Step in Draw.
 | Akcija | Opis | Parametri |
 |--------|-------------|------------|
 | **Prikaži sporočilo** | Prikaži pojavno sporočilo | message |
+| **Prikaži informacije o igri** | Prikaži okno z informacijami o igri | - |
 | **Znova zaženi igro** | Ponovno zaženi igro | - |
 | **Končaj igro** | Zapri igro | - |
 

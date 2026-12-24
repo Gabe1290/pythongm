@@ -50,7 +50,10 @@ technical identifiers stay English; never hand-edit generated pages
   and every page described export settings that do not exist (game name, icon, gzip, full
   screen...). All nine now show the real Export Options and the real HTML5 steps; 41 sections each.
   The dead Include Assets check box is filed in TODO.md.
-- [ ] B4 Events-and-Actions: same sections, 251 vs 265 lines -- find what English added.
+- [x] B4 Events-and-Actions (done 2026-12-24): English had three intro lines and eight action
+  rows the translations lacked; added with the IDE's names. Three English rows had wrong names
+  (Create Moving / Create Random / Else Action), and a few translated rows used old names; all
+  match `config/ui_names` now.
 
 ## Part C -- pages that exist only in English and French
 

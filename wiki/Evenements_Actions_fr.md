@@ -12,6 +12,8 @@ Ceci est une référence complète de tous les événements et actions disponibl
 
 ## Référence des événements
 
+Les événements sont des déclencheurs qui font s'exécuter la logique de votre jeu.
+
 ### Événement Create
 **Quand :** Une fois quand une instance est créée
 **Utilisation :** Initialisation, définition de variables, démarrage de minuteurs
@@ -90,9 +92,13 @@ Les vérifications de collision ont lieu entre les événements Step et Draw.
 | **Dessin** | Pendant la phase de rendu |
 | **Dessin de l'interface** | Après le dessin de la salle (espace écran) |
 
+Utilisez les événements Dessin pour changer l'apparence des instances ou pour dessiner des éléments d'interface.
+
 ---
 
 ## Référence des actions
+
+Les actions sont des opérations qui s'exécutent quand un événement se déclenche.
 
 ### Actions de mouvement
 
@@ -109,6 +115,10 @@ Les vérifications de collision ont lieu entre les événements Step et Draw.
 | **Sauter à une position** | Téléportation aux coordonnées | x, y, relatif |
 | **Sauter à la position de départ** | Retour à la position de création | - |
 | **Sauter à une position aléatoire** | Téléportation à une position entièrement aléatoire (les deux axes ; alignable sur la grille) | snap_h, snap_v |
+| **Boucler autour de la salle** | Revenir de l'autre côté aux bords de la salle | - |
+| **Inverser horizontalement** | Inverser hspeed | - |
+| **Inverser verticalement** | Inverser vspeed | - |
+| **Déplacer jusqu'au contact** | Avancer jusqu'à toucher quelque chose | direction, distance max |
 | **Rebondir** | Rebondir sur les objets solides | précis |
 
 ### Actions d'instance
@@ -116,8 +126,10 @@ Les vérifications de collision ont lieu entre les événements Step et Draw.
 | Action | Description | Paramètres |
 |--------|-------------|------------|
 | **Créer une instance** | Faire apparaître un nouvel objet | objet, x, y, relatif |
-| **Créer en mouvement** | Faire apparaître avec une vélocité | objet, x, y, vitesse, direction |
-| **Détruire l'instance** | Supprimer l'instance | - |
+| **Créer une instance en mouvement** | Faire apparaître avec une vélocité | objet, x, y, vitesse, direction |
+| **Créer une instance aléatoire** | Faire apparaître un objet choisi au hasard parmi plusieurs | x, y, objet 1-4 |
+| **Détruire une instance** | Supprimer l'instance | - |
+| **Détruire à une position** | Détruire les instances à un point | x, y, objet |
 | **Changer d'instance** | Transformer en un autre objet | objet, exécuter_événements |
 
 ### Actions de timing
@@ -125,7 +137,7 @@ Les vérifications de collision ont lieu entre les événements Step et Draw.
 | Action | Description | Paramètres |
 |--------|-------------|------------|
 | **Régler une alarme** | Démarrer un compte à rebours | alarm_id (0-11), steps |
-| **Pause** | Mettre en pause l'exécution | millisecondes |
+| **Attendre** | Mettre en pause l'exécution | millisecondes |
 
 ### Actions Score/Vies/Santé
 
@@ -147,6 +159,7 @@ Les vérifications de collision ont lieu entre les événements Step et Draw.
 | **Dessiner un rectangle** | Dessiner un rectangle | x1, y1, x2, y2, rempli |
 | **Dessiner un cercle** | Dessiner un cercle | x, y, rayon, rempli |
 | **Dessiner une ligne** | Dessiner une ligne | x1, y1, x2, y2 |
+| **Dessiner une flèche** | Dessiner une flèche | x1, y1, x2, y2 |
 | **Définir la couleur de dessin** | Définir la couleur utilisée par Dessiner du texte/Dessiner un rectangle/etc. | couleur |
 | **Définir la couleur** | Définir la teinte et la transparence d'un sprite (pas la couleur de dessin ci-dessus) | couleur, alpha |
 | **Définir la police de dessin** | Définir la police et l'alignement pour le prochain dessin de texte | police, alignement_h, alignement_v |
@@ -168,7 +181,7 @@ Les vérifications de collision ont lieu entre les événements Step et Draw.
 |--------|-------------|------------|
 | **Jouer un son** | Jouer un effet sonore | son, boucle |
 | **Arrêter un son** | Arrêter un son | son |
-| **Vérifier si un son est en cours** | Vérifier si un son est en cours de lecture | son |
+| **Vérifier si un son joue** | Vérifier si un son est en cours de lecture | son |
 | **Jouer une musique** | Jouer une musique de fond | son, boucle |
 | **Arrêter la musique** | Arrêter toute musique | - |
 
@@ -196,6 +209,7 @@ Les vérifications de collision ont lieu entre les événements Step et Draw.
 | Action | Description | Paramètres |
 |--------|-------------|------------|
 | **Afficher un message** | Afficher un message popup | message |
+| **Afficher les infos du jeu** | Afficher la fenêtre d'informations du jeu | - |
 | **Redémarrer le jeu** | Redémarrer le jeu | - |
 | **Terminer le jeu** | Fermer le jeu | - |
 

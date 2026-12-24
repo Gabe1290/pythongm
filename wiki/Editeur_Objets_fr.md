@@ -221,7 +221,7 @@ Voir [[Programmation_Visuelle_fr]] pour plus de détails.
 
 Collision avec obj_joueur :
   - Définir les vies, relatif = -1
-  - Détruire l'instance
+  - Détruire une instance
 ```
 
 ---
