@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Stelle che cadono</h1>
+
+    <p>Ora facciamo apparire delle stelle in cima allo schermo e facciamole cadere!</p>
+
+    <h2>Crea lo sprite della stella</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo sprite chiamato <code>spr_star</code></li>
+            <li>Disegna una stella o una moneta (32&times;32 pixel) e salva</li>
+        </ol>
+    </div>
+
+    <h2>Crea l'oggetto della stella</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo oggetto chiamato <code>obj_star</code></li>
+            <li>Imposta lo sprite su <code>spr_star</code></li>
+        </ol>
+    </div>
+
+    <h2>Fai cadere le stelle</h2>
+    <div class="step">
+        <ol>
+            <li>Doppio clic su <code>obj_star</code> &rarr; scheda <strong>Blockly</strong></li>
+            <li>Aggiungi questo blocco:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-num">3</span></span>
+        </div>
+        <p>Ogni stella cade verso il basso a velocità 3 appena compare.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Crea un generatore</h2>
+    <p>Ci serve un oggetto invisibile che crea stelle in posizioni casuali.</p>
+
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo oggetto chiamato <code>obj_spawner</code></li>
+            <li><strong>Non serve nessuno sprite</strong> (sarà invisibile)</li>
+        </ol>
+    </div>
+
+    <h2>Programma il generatore</h2>
+    <div class="step">
+        <ol>
+            <li>Doppio clic su <code>obj_spawner</code> &rarr; scheda <strong>Blockly</strong></li>
+            <li>Aggiungi questi blocchi:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-move block-indent">Imposta allarme 0 a <span class="block-num">60</span> passi</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Quando allarme 0 scatta</span><br>
+            <span class="block block-instance block-indent">Crea obj_star a x: casuale y: <span class="block-num">0</span></span><br>
+            <span class="block block-move block-indent">Imposta allarme 0 a <span class="block-num">60</span> passi</span>
+        </div>
+        <p>L'evento Quando creato avvia un timer. Quando l'allarme scatta (ogni secondo),
+        crea una stella in una posizione x casuale in cima allo schermo, poi fa ripartire il timer.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Metti il generatore nella stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>room_game</code></li>
+            <li>Metti <code>obj_spawner</code> dove vuoi (è invisibile, la posizione non conta)</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Le stelle dovrebbero cadere da posizioni casuali in alto</li>
+            <li>Muovi il giocatore per schivarle o raggiungerle</li>
+            <li>Per ora le stelle attraversano il giocatore &mdash; tra poco aggiungeremo la presa!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clicca su "Avanti" per aggiungere la collisione e il punteggio.
+    </div>
+</body>
+</html>
