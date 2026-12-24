@@ -35,7 +35,8 @@
     <h1>Fase 1: Jogador e labirinto</h1>
 
     <p>Nesta fase você vai criar os sprites do jogador e da parede, construir objetos,
-    programar o movimento com Blockly, e projetar um labirinto simples.
+    programar o movimento com Blockly, fazer o jogador olhar na direção em que
+    caminha e projetar um labirinto simples.
     Ao final, você poderá caminhar dentro do seu labirinto!</p>
 
     <!-- ========== SPRITES ========== -->
@@ -200,6 +201,90 @@
         Quando você solta todas as teclas, o jogador para. Se o jogador atinge uma parede, também para.
     </div>
 
+    <!-- ========== FACING DIRECTION ========== -->
+    <h2>Passo 3B: Faça o jogador olhar na direção certa</h2>
+
+    <div class="info">
+        Por enquanto, o jogador tem sempre a mesma aparência, para onde quer que se mova.
+        Muitos jogos mostram uma <strong>imagem diferente para cada direção</strong> &mdash;
+        um <em>sprite</em> diferente conforme o lado para onde o personagem olha.
+        Você já construiu os 4 eventos das teclas de seta; este passo só acrescenta
+        mais um bloco a cada um deles.
+    </div>
+
+    <h2>spr_player_up / _down / _left / _right (24x24)</h2>
+    <div class="step">
+        <ol>
+            <li>Crie <strong>4 novos sprites</strong>: <code>spr_player_up</code>,
+            <code>spr_player_down</code>, <code>spr_player_left</code>, <code>spr_player_right</code></li>
+        </ol>
+
+        <h3>Opção A &mdash; Desenhe você mesmo</h3>
+        <div class="option-box">
+            <ol>
+                <li>Para cada um, use o mesmo tamanho de <code>spr_player</code></li>
+                <li>Desenhe o mesmo pequeno personagem, mas mude os olhos (ou uma
+                seta) de lugar para mostrar para onde ele olha: os dois olhos para
+                <code>_down</code>, nenhum rosto para <code>_up</code> (a nuca),
+                um olho do lado certo para <code>_left</code> /
+                <code>_right</code></li>
+            </ol>
+        </div>
+
+        <h3>Opção B &mdash; Carregue os sprites de exemplo</h3>
+        <div class="option-box">
+            <ol>
+                <li>Clique com o botão direito em cada novo sprite &rarr; <strong>Importar Imagem...</strong></li>
+                <li>Navegue até <code>Tutorials/06_maze/assets/</code></li>
+                <li>Selecione o arquivo correspondente (<code>spr_player_up.png</code>,
+                <code>spr_player_down.png</code>, <code>spr_player_left.png</code>,
+                <code>spr_player_right.png</code>)</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>Acrescente um bloco Definir sprite para a cada tecla de seta</h2>
+    <div class="step">
+        <ol>
+            <li>Dê um duplo clique em <code>obj_player</code> para abrir o Editor de Objetos
+            (se ainda não estiver aberto) e clique na aba <strong>Blockly</strong></li>
+            <li>Encontre cada um dos 4 eventos das teclas de seta do Passo 3 e encaixe mais um
+            bloco dentro &mdash; <strong>Definir sprite para</strong> (da
+            categoria <em>Aparência</em>)</li>
+        </ol>
+
+        <div class="blockly-group">
+            <span class="block block-event">Teclado: Seta para a direita (mantida)</span><br>
+            <span class="block block-move block-indent">definir velocidade horizontal para <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Definir sprite para <span class="block-str">spr_player_right</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Teclado: Seta para a esquerda (mantida)</span><br>
+            <span class="block block-move block-indent">definir velocidade horizontal para <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Definir sprite para <span class="block-str">spr_player_left</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Teclado: Seta para cima (mantida)</span><br>
+            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Definir sprite para <span class="block-str">spr_player_up</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Teclado: Seta para baixo (mantida)</span><br>
+            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Definir sprite para <span class="block-str">spr_player_down</span></span>
+        </div>
+
+        <p>Deixe <strong>Teclado: nenhuma tecla</strong> e <strong>Ao colidir com
+        obj_wall</strong> exatamente como estavam &mdash; o jogador simplesmente continua
+        mostrando a última direção em que se moveu.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Como funciona:</strong> Agora cada tecla de seta faz duas coisas: define
+        a velocidade <em>e</em> escolhe a imagem correspondente. O sprite do jogador
+        mostra sempre a última direção que você pressionou, mesmo depois de parar.
+    </div>
+
     <!-- ========== ROOM ========== -->
     <h2>Passo 4: Crie a sala</h2>
     <div class="step">
@@ -253,6 +338,7 @@ W = obj_wall   P = obj_player   . = Espaço vazio</pre>
         <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
         <ul>
             <li>Use as <strong>teclas de seta</strong> para mover o jogador</li>
+            <li>A imagem do jogador deve mudar para olhar na direção em que você se move</li>
             <li>O jogador deve parar ao atingir paredes</li>
             <li>O jogador deve parar quando você soltar todas as teclas</li>
             <li>Tente navegar pelos corredores do seu labirinto</li>
