@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Segunda fusión</h1>
+
+    <div class="highlight">
+        <strong>Fíjate en algo:</strong> toda esta fase son <em>exactamente los mismos
+        cuatro pasos</em> que la fase 2, solo que con «fresa» en lugar de «cereza»
+        y los números 2/3 en lugar de 1/2. Cuando has construido un nivel de
+        fruta, ya sabes construir el siguiente.
+    </div>
+
+    <h2>Crea el sprite y el objeto de la fresa</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un sprite <code>spr_fruit_strawberry</code>, de 26&times;26, un círculo
+            rojo rosado</li>
+            <li>Crea un objeto <code>obj_fruit_strawberry</code> con ese sprite</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Al crearse</span><br>
+            <span class="block block-move block-indent">Fijar velocidad vertical en <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Otro evento: Fuera de la sala</span><br>
+            <span class="block block-instance block-indent">Destruir esta instancia</span>
+        </div>
+        <div class="info">
+            Otra vez el bloque <strong>Otro evento:</strong> (categoría Eventos)
+            &mdash; elige «Fuera de la sala» en su lista desplegable.
+        </div>
+    </div>
+
+    <h2>Crea el generador de fresas</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un objeto <code>obj_spawn_strawberry</code> (sin sprite)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Al crearse</span><br>
+            <span class="block block-control block-indent">Fijar alarma <span class="block-num">0</span> en <span class="block-num">120</span> pasos</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Cuando la alarma 0 suena</span><br>
+            <span class="block block-instance block-indent">Crear <span class="block-num">obj_fruit_strawberry</span> en x: <span class="block-num">entero aleatorio de 0 a 614</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Fijar alarma <span class="block-num">0</span> en <span class="block-num">120</span> pasos</span>
+        </div>
+        <p>Una espera algo más larga (<strong>120</strong> pasos, 2 segundos) que el
+        generador de cerezas &mdash; dos tipos de fruta cayendo al mismo ritmo serían mucho
+        que vigilar a la vez. El <strong>614</strong> (en vez de 620) se debe a que la
+        fresa mide <strong>26</strong> de ancho en vez de 20: 640&minus;26 = 614.</p>
+        <ol>
+            <li>Abre <code>room_main</code> y coloca un <code>obj_spawn_strawberry</code> en cualquier sitio</li>
+        </ol>
+    </div>
+
+    <h2>La cesta lleva una fresa</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un sprite nuevo <code>spr_basket_orange</code></li>
+            <li>Pon el tamaño a <strong>56&times;40</strong>, dibuja el mismo cuenco que
+            antes y añade dentro un círculo naranja</li>
+        </ol>
+    </div>
+
+    <h2>Atrapar una fresa</h2>
+    <div class="step">
+        <ol>
+            <li>Abre la pestaña Blockly de <code>obj_player</code> y añade otro evento de colisión:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Al chocar con obj_fruit_strawberry</span><br>
+            <span class="block block-control block-indent">Si la variable <span class="block-num">held_level</span> == <span class="block-num">2</span> entonces</span><br>
+            <span class="block block-instance block-indent2">Establecer variable Variable: held_level Valor: <span class="block-num">3</span> Ámbito: self Relativo: no</span><br>
+            <span class="block block-score block-indent2">Sumar a la puntuación <span class="block-num">20</span></span><br>
+            <span class="block block-instance block-indent2">Fijar sprite en <span class="block-num">spr_basket_orange</span></span><br>
+            <span class="block block-control block-indent">si no</span><br>
+            <span class="block block-score block-indent2">Sumar a la puntuación <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Destruir la otra instancia</span>
+        </div>
+        <p>Es el mismo patrón que en la fase anterior: una captura que coincide (llevas una
+        fresa, nivel 2, y atrapas una fresa) se fusiona en una naranja
+        (nivel 3) y vale más puntos, porque hicieron falta más pasos para llegar
+        hasta ahí.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">¡Prueba tu juego!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>¡Pulsa F5 para jugar!</strong></p>
+        <ul>
+            <li>Atrapa una cereza y luego una fresa &rarr; la cesta acaba siendo una
+            <strong>naranja</strong>, y has sumado <strong>10 + 20 = 30</strong> puntos</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Haz clic en «Siguiente» para la última fusión &mdash; con esta ganas el juego.
+    </div>
+</body>
+</html>
