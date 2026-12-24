@@ -920,8 +920,9 @@ each row names what used to be wrong so a regression is recognisable.
   Blockly's own right-click menu are in that language, nothing clipped (ja / zh for width), and a project
   saved before still loads unchanged. Then open **Help → Tutorials** in **it / uk / ru / sl** (lessons 2, 3,
   6, 7, 8 were rewritten from the current English) and in **es / pt**: build one lesson's first phase and
-  check that each pretend block on the page reads like the real block on screen. No native speaker has
-  read any of this text.
+  check that each pretend block on the page reads like the real block on screen. In **de / es**, lessons
+  10-17 are new (2026-12-24, `docs/LESSONS_10_17_DE_ES_PLAN.md`): open lessons 10, 12, 15 and 17 and do
+  the same. No native speaker has read any of this text.
 - L [ ] M [ ] W [ ] **The Standard events panel is translated** (2026-11-22, `docs/CORE_NAMES_I18N_PLAN.md`;
   checked by tests in the running widgets, never by eye): with the editor in French, an object's events
   list (**Création**, **Étape**, **Appui sur une touche**…), the *Add Event* / *Add Action* menus and their

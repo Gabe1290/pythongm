@@ -35,8 +35,10 @@ commit, so a stop part-way loses nothing. The checkboxes are the resume state.
 | 16_fruit_basket | 6 | [x] | [x] |
 | 17_microbit_intro | 4 | [x] | [x] |
 
-Closing unit: extend `tests/test_tutorial_translation_parity.py` to lessons 10–17 for de and es, update
+Closing unit [x] (2026-12-24): extend `tests/test_tutorial_translation_parity.py` to lessons 10–17 for de and es, update
 `TODO.md` ("Lessons 10-17 exist only in English and French") and the release QA checklist item that asks a
-person to read the translated lessons.
+person to read the translated lessons. Done: the parity test now checks every lesson in every language
+that has it (de, es and fr 10-17, pl 10-14 all matched the English already), mutation-checked by dropping
+a block line from German lesson 15 and a page from the Spanish lesson 17 list.
 
-No native speaker will have read the new text when this plan closes.
+**Plan closed 2026-12-24.** No native speaker has read the new text.

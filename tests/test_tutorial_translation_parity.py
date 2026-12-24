@@ -1,15 +1,14 @@
 """Translated lessons keep up with the English ones (TODO.md "Lesson translations a step behind").
 
 The Portuguese maze lesson stayed the older 4-page version for months after the English gained a step
-and a bonus page, and nothing noticed. Lessons 01-09 exist in every lesson language; each must list the
-same pages as the English lesson."""
+and a bonus page, and nothing noticed. Every lesson a language has (01-09 exist in every lesson language,
+10-17 in de, es and fr, 10-14 in pl) must list the same pages as the English lesson and keep its shape."""
 import json
 from pathlib import Path
 
 import pytest
 
 TUTORIALS = Path(__file__).resolve().parent.parent / "Tutorials"
-CORE = [f"{n:02d}" for n in range(1, 10)]
 
 
 def _pages(index_file):
@@ -21,10 +20,10 @@ LANGS = sorted(d.name for d in TUTORIALS.iterdir() if (d / "index.json").is_file
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_core_lessons_list_the_english_pages(lang):
+def test_lessons_list_the_english_pages(lang):
     theirs = _pages(TUTORIALS / lang / "index.json")
     for folder, pages in ENGLISH.items():
-        if folder[:2] in CORE and folder in theirs:
+        if folder in theirs:
             assert theirs[folder] == pages, f"{lang}/{folder}"
             for page in pages:
                 assert (TUTORIALS / lang / folder / page).is_file(), f"{lang}/{folder}/{page}"
@@ -38,12 +37,10 @@ SHAPE = {"block groups": r'<div class="blockly-group">', "block lines": r'<span 
 
 
 @pytest.mark.parametrize("lang", LANGS)
-def test_core_lesson_pages_have_the_english_shape(lang):
+def test_lesson_pages_have_the_english_shape(lang):
     import re
     wrong = []
     for folder, pages in ENGLISH.items():
-        if folder[:2] not in CORE:
-            continue
         for page in pages:
             theirs = TUTORIALS / lang / folder / page
             if not theirs.is_file():
