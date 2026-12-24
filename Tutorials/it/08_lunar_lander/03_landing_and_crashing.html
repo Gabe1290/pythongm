@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Atterraggio e schianto</h1>
+
+    <p>Ora aggiungiamo una piazzola di atterraggio e il rilevamento delle collisioni.
+    Atterra sulla piazzola per vincere &mdash; schiantati al suolo e si ricomincia!</p>
+
+    <h2>Crea lo sprite della piazzola</h2>
+    <div class="step">
+        <p><strong>spr_pad</strong> (32x32) &mdash; Una piazzola di atterraggio piatta e verde</p>
+        <ol>
+            <li>Tasto destro su <strong>Sprite</strong> &gt; <strong>Crea nuovo sprite</strong></li>
+            <li>Chiamalo <code>spr_pad</code> (32x32 pixel)</li>
+            <li>Disegna una piattaforma piatta e verde (un rettangolo verde acceso), oppure importala dalla cartella assets</li>
+        </ol>
+    </div>
+
+    <h2>Crea l'oggetto piazzola</h2>
+    <div class="step">
+        <ol>
+            <li>Tasto destro su <strong>Oggetti</strong> &gt; <strong>Crea nuovo oggetto</strong></li>
+            <li>Chiamalo <code>obj_pad</code> e assegnagli <code>spr_pad</code></li>
+            <li>Spunta la casella <strong>Solido</strong></li>
+        </ol>
+    </div>
+
+    <h2>Programma le collisioni del modulo (Blockly)</h2>
+    <p>Apri l'editor Blockly di <code>obj_lander</code> e aggiungi due nuovi eventi di collisione.</p>
+
+    <h2>1. Atterrare sulla piazzola (vittoria!)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_pad</span><br>
+            <span class="block block-move block-indent">ferma movimento</span><br>
+            <span class="block block-move block-indent">Imposta direzione gravità: 270, forza: <span class="block-val">0</span></span><br>
+            <span class="block block-game block-indent">Mostra messaggio <span class="block-val">"Atterraggio riuscito!"</span></span>
+        </div>
+        <p>Trova <strong>Quando collisione con</strong> in <em>Eventi</em> e scrivi <code>obj_pad</code>.
+        Aggiungi <strong>ferma movimento</strong> (da <em>Movimento</em>) per fermare il modulo.
+        Aggiungi <strong>Imposta direzione gravità</strong> (da <em>Movimento</em>) con direzione <strong>270</strong> e forza <strong>0</strong>,
+        poi aggiungi <strong>Mostra messaggio</strong> (da <em>Aspetto</em>) con il tuo testo di vittoria.</p>
+        <div class="highlight"><strong>Perché spegnere la gravità?</strong> La gravità continua a spingere il modulo fermo contro la piazzola a ogni fotogramma,
+        e ogni spinta fa scattare di nuovo la collisione &mdash; così il messaggio comparirebbe all'infinito. Spegnendo la gravità dopo l'atterraggio,
+        compare una volta sola.</div>
+    </div>
+
+    <h2>2. Schiantarsi al suolo (sconfitta!)</h2>
+    <div class="danger">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_ground</span><br>
+            <span class="block block-game block-indent">Mostra messaggio <span class="block-val">"Ti sei schiantato!"</span></span><br>
+            <span class="block block-game block-indent">Riavvia stanza</span>
+        </div>
+        <p>Trova <strong>Quando collisione con</strong> in <em>Eventi</em> e scrivi <code>obj_ground</code>.
+        Aggiungi <strong>Mostra messaggio</strong> (da <em>Aspetto</em>) con un testo per lo schianto,
+        poi <strong>Riavvia stanza</strong> (da <em>Controllo</em>).
+        Se urti il terreno roccioso, il livello ricomincia!</p>
+    </div>
+
+    <h2>Controlla i tuoi blocchi</h2>
+    <div class="step">
+        <ol>
+            <li>Ora dovresti avere in tutto <strong>7 blocchi evento</strong> (creazione + 3 della tastiera + nessun tasto + 2 collisioni)</li>
+        </ol>
+    </div>
+
+    <h2>Aggiorna la stanza</h2>
+    <div class="step">
+        <p>Apri <code>room_game</code> e modifica il terreno:</p>
+        <ol>
+            <li>Rendi il terreno <strong>irregolare</strong> &mdash; impila qua e là qualche blocco <code>obj_ground</code> più in alto per fare delle colline</li>
+            <li>Togli uno o due blocchi di terreno dall'ultima fila per creare un buco</li>
+            <li>Metti <code>obj_pad</code> nel buco (la zona di atterraggio!)</li>
+        </ol>
+    </div>
+
+    <h2>Esempio di livello</h2>
+    <pre>
+        L                          &lt;- il modulo parte da qui
+
+
+
+GG       GG
+GGG     GGGG    PP     GGGGG     GGG
+GGGGGGGGGGGG    PP     GGGGGGGGGGGGG
+
+G = terreno (schianto!)    L = modulo    P = piazzola (al sicuro!)</pre>
+
+    <div class="highlight">
+        <strong>Suggerimento:</strong> fai una zona di atterraggio abbastanza piccola da essere una sfida, ma non impossibile!
+        Uno o due blocchi di piazzola uno accanto all'altro vanno benissimo.
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Vola verso la <strong>piazzola verde</strong></li>
+            <li>Atterra sulla piazzola &rarr; compare il messaggio "Atterraggio riuscito!"</li>
+            <li>Schiantati al suolo &rarr; messaggio "Ti sei schiantato!", poi la stanza ricomincia</li>
+            <li>Usa brevi colpi di spinta (tocca la freccia su) per controllare la discesa</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clicca su "Avanti" per aggiungere il controllore di gioco con i testi a schermo!
+    </div>
+</body>
+</html>

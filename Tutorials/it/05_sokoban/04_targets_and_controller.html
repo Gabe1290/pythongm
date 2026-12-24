@@ -74,14 +74,14 @@
         </ol>
         <div class="blockly-group">
             <span class="block block-event">Ogni passo</span><br>
-            <span class="block block-control block-indent">If Collision X Offset: 0 Y Offset: 0 Against: <span class="block-val">obj_target</span> Negate: &#9744;</span><br>
+            <span class="block block-control block-indent">Se collisione Scostamento X: 0 Scostamento Y: 0 Contro: <span class="block-val">obj_target</span> Nega: &#9744;</span><br>
             <span class="block block-instance block-indent2">Imposta sprite a <span class="block-val">spr_crate_ok</span></span><br>
             <span class="block block-control block-indent">Altrimenti</span><br>
             <span class="block block-instance block-indent2">Imposta sprite a <span class="block-val">spr_crate</span></span>
         </div>
         <p>Trova <strong>Ogni passo</strong> nella categoria <em>Eventi</em>.
-        Poi trova <strong>If Collision</strong> nella categoria <em>Controllo</em> (il nome resta in inglese), lascia gli offset X/Y a <code>0</code>,
-        imposta <strong>Against</strong> su <code>obj_target</code> e lascia <strong>Negate</strong> senza spunta.
+        Poi trova <strong>Se collisione</strong> nella categoria <em>Controllo</em>, lascia gli offset X/Y a <code>0</code>,
+        imposta <strong>Contro</strong> su <code>obj_target</code> e lascia <strong>Nega</strong> senza spunta.
         Incastra dentro un blocco <strong>Imposta sprite a</strong> (da <em>Aspetto</em>) per il caso "allora" con <code>spr_crate_ok</code>.
         Aggiungi un blocco <strong>Altrimenti</strong> (da <em>Controllo</em>) con un altro blocco <strong>Imposta sprite a</strong> per <code>spr_crate</code>.</p>
     </div>

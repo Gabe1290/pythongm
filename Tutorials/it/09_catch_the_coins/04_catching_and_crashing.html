@@ -54,10 +54,10 @@
 
     <h2>Prendi una moneta (punteggio e distruzione)</h2>
     <div class="step">
-        <p>Aggiungi un evento <strong>Collisione</strong> con <code>obj_coin</code>:</p>
+        <p>Aggiungi un evento <strong>Quando collisione con</strong> con <code>obj_coin</code>:</p>
         <div class="blockly-group">
             <span class="block block-event">Quando collisione con obj_coin</span><br>
-            <span class="block block-score block-indent">Aggiungi <span class="block-num">1</span> al punteggio</span><br>
+            <span class="block block-score block-indent">Aggiungi al punteggio <span class="block-num">1</span></span><br>
             <span class="block block-instance block-indent">Distruggi altra istanza</span>
         </div>
         <p style="margin-top: 8px;"><strong>Distruggi altra istanza</strong> significa "distruggi la moneta che abbiamo appena toccato" &mdash;
@@ -66,7 +66,7 @@
 
     <h2>Scontrati con il nemico (game over)</h2>
     <div class="step">
-        <p>Aggiungi un altro evento <strong>Collisione</strong>, questa volta con <code>obj_enemy</code>:</p>
+        <p>Aggiungi un altro evento <strong>Quando collisione con</strong>, questa volta con <code>obj_enemy</code>:</p>
         <div class="blockly-group">
             <span class="block block-event">Quando collisione con obj_enemy</span><br>
             <span class="block block-room block-indent">Vai alla stanza <span class="block-text">room_gameover</span></span>
@@ -78,7 +78,7 @@
 
     <h2>Mostra il punteggio a schermo</h2>
     <div class="step">
-        <p>Aggiungi un evento <strong>Disegna</strong> così il punteggio è visibile mentre giochi:</p>
+        <p>Aggiungi un evento <strong>Quando disegnare</strong> così il punteggio è visibile mentre giochi:</p>
         <div class="blockly-group">
             <span class="block block-event">Quando disegnare</span><br>
             <span class="block block-score block-indent">Mostra punteggio a x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
