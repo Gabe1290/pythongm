@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 1: Модуль, що літає</h1>
+
+    <p>У цій фазі ми створимо спрайти, об’єкти й керування, щоб літати модулем під дією місячної гравітації.
+    Наприкінці у вас буде модуль, яким можна літати!</p>
+
+    <h2>Створіть спрайти</h2>
+
+    <div class="step">
+        <p><strong>spr_lander</strong> (32x32) &mdash; космічний апарат</p>
+        <ol>
+            <li>Права кнопка на <strong>Спрайти</strong> &gt; <strong>Створити новий спрайт</strong></li>
+            <li>Назвіть його <code>spr_lander</code> (32x32 пікселі)</li>
+            <li>Намалюйте маленький космічний апарат (трикутник або класичну форму посадкового модуля)</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>spr_ground</strong> (32x32) &mdash; кам’янистий ґрунт</p>
+        <ol>
+            <li>Створіть новий спрайт з назвою <code>spr_ground</code> (32x32 пікселі)</li>
+            <li>Намалюйте кам’янистий ґрунт сірими або коричневими кольорами, або імпортуйте його з теки assets</li>
+        </ol>
+    </div>
+
+    <h2>Створіть об’єкти</h2>
+
+    <div class="step">
+        <p><strong>obj_ground</strong></p>
+        <ol>
+            <li>Права кнопка на <strong>Об’єкти</strong> &gt; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_ground</code> і призначте <code>spr_ground</code></li>
+            <li>Позначте прапорець <strong>Твердий</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>obj_lander</strong></p>
+        <ol>
+            <li>Створіть новий об’єкт з назвою <code>obj_lander</code></li>
+            <li>Призначте йому <code>spr_lander</code></li>
+        </ol>
+    </div>
+
+    <h2>Запрограмуйте модуль (Blockly)</h2>
+    <p>Двічі клацніть на <code>obj_lander</code> і відкрийте вкладку <strong>Blockly</strong>.</p>
+
+    <h2>1. Увімкніть гравітацію (Коли створено)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-move block-indent">Встановити напрямок гравітації: <span class="block-val">270</span>, сила: <span class="block-val">0.05</span></span>
+        </div>
+        <p>Знайдіть <strong>Коли створено</strong> у категорії <em>Події</em>.
+        Потім знайдіть <strong>Встановити напрямок гравітації</strong> у категорії <em>Рух</em>.
+        Задайте напрямок <strong>270</strong> (униз) і силу <strong>0.05</strong>.</p>
+    </div>
+
+    <div class="info">
+        <strong>Чому 0.05?</strong> Гравітація на Місяці приблизно в 6 разів слабша, ніж на Землі.
+        Дуже мале значення, як-от 0.05, дає модулю повільний, «плавучий» рух &mdash; як справжня посадка на Місяць!
+    </div>
+
+    <h2>2. Тяга вгору (утримується стрілка вгору)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вгору (утримується)</span><br>
+            <span class="block block-move block-indent">встановити вертикальну швидкість на <span class="block-val">-2</span></span>
+        </div>
+        <p>Знайдіть <strong>Клавіатура (утримується)</strong> у категорії <em>Події</em> і виберіть <strong>Стрілка вгору</strong>.
+        Додайте <strong>встановити вертикальну швидкість на</strong> (з категорії <em>Рух</em>) зі значенням <strong>-2</strong>.
+        Від’ємна vspeed рухає модуль угору (тяга проти гравітації).</p>
+    </div>
+
+    <h2>3. Кермо ліворуч (утримується стрілка вліво)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вліво (утримується)</span><br>
+            <span class="block block-move block-indent">встановити горизонтальну швидкість на <span class="block-val">-2</span></span>
+        </div>
+        <p>Знайдіть <strong>Клавіатура (утримується)</strong> у категорії <em>Події</em> і виберіть <strong>Стрілка вліво</strong>.
+        Додайте <strong>встановити горизонтальну швидкість на</strong> (з категорії <em>Рух</em>) зі значенням <strong>-2</strong>.</p>
+    </div>
+
+    <h2>4. Кермо праворуч (утримується стрілка вправо)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вправо (утримується)</span><br>
+            <span class="block block-move block-indent">встановити горизонтальну швидкість на <span class="block-val">2</span></span>
+        </div>
+        <p>Знайдіть <strong>Клавіатура (утримується)</strong> у категорії <em>Події</em> і виберіть <strong>Стрілка вправо</strong>.
+        Додайте <strong>встановити горизонтальну швидкість на</strong> (з категорії <em>Рух</em>) зі значенням <strong>2</strong>.</p>
+    </div>
+
+    <h2>5. Зупинка по горизонталі, коли не натиснуто жодної клавіші</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Жодної клавіші</span><br>
+            <span class="block block-move block-indent">встановити горизонтальну швидкість на <span class="block-val">0</span></span>
+        </div>
+        <p>Знайдіть <strong>Клавіатура: Жодної клавіші</strong> у категорії <em>Події</em>.
+        Додайте <strong>встановити горизонтальну швидкість на</strong> зі значенням <strong>0</strong>.
+        Так горизонтальний рух зупиняється, коли жодну стрілку не натиснуто, а гравітація й далі тягне модуль униз!</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Важливо:</strong> ми обнуляємо лише <code>hspeed</code>, а не <code>vspeed</code>.
+        Так гравітація й далі діє на модуль, коли жодну клавішу не натиснуто &mdash; модуль продовжує падати!
+    </div>
+
+    <div class="step">
+        <p>У вас має бути <strong>5 блоків подій</strong> (створення + 3 події клавіатури + жодної клавіші).</p>
+    </div>
+
+    <h2>Створіть кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Права кнопка на <strong>Кімнати</strong> &gt; <strong>Створити нову кімнату</strong></li>
+            <li>Назвіть її <code>room_game</code></li>
+            <li>Задайте розмір: <strong>640 x 480</strong></li>
+            <li>Виберіть <strong>чорний</strong> колір тла (космос!)</li>
+            <li>Увімкніть прив’язку до сітки (32x32)</li>
+            <li>Розставте блоки <code>obj_ground</code> уздовж усього нижнього ряду</li>
+            <li>Поставте <code>obj_lander</code> біля верху кімнати</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Випробуйте гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Модуль повільно падає до землі (місячна гравітація!)</li>
+            <li><strong>Стрілка вгору:</strong> тяга вгору проти гравітації</li>
+            <li><strong>Стрілки вліво/вправо:</strong> кермування по горизонталі</li>
+            <li>Відпустіть усі клавіші й подивіться, як модуль поволі опускається</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати посадку й аварію!
+    </div>
+</body>
+</html>

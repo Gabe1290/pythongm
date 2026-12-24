@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 2: Посадка й аварія</h1>
+
+    <p>Тепер додамо посадковий майданчик і виявлення зіткнень.
+    Сядьте на майданчик, щоб перемогти &mdash; при аварії об землю все починається знову!</p>
+
+    <h2>Створіть спрайт майданчика</h2>
+    <div class="step">
+        <p><strong>spr_pad</strong> (32x32) &mdash; плаский зелений посадковий майданчик</p>
+        <ol>
+            <li>Права кнопка на <strong>Спрайти</strong> &gt; <strong>Створити новий спрайт</strong></li>
+            <li>Назвіть його <code>spr_pad</code> (32x32 пікселі)</li>
+            <li>Намалюйте пласку зелену платформу (яскраво-зелений прямокутник) або імпортуйте її з теки assets</li>
+        </ol>
+    </div>
+
+    <h2>Створіть об’єкт майданчика</h2>
+    <div class="step">
+        <ol>
+            <li>Права кнопка на <strong>Об’єкти</strong> &gt; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_pad</code> і призначте <code>spr_pad</code></li>
+            <li>Позначте прапорець <strong>Твердий</strong></li>
+        </ol>
+    </div>
+
+    <h2>Запрограмуйте зіткнення модуля (Blockly)</h2>
+    <p>Відкрийте редактор Blockly для <code>obj_lander</code> і додайте дві нові події зіткнення.</p>
+
+    <h2>1. Посадка на майданчик (успіх!)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_pad</span><br>
+            <span class="block block-move block-indent">зупинити рух</span><br>
+            <span class="block block-move block-indent">Встановити напрямок гравітації: 270, сила: <span class="block-val">0</span></span><br>
+            <span class="block block-game block-indent">Показати повідомлення <span class="block-val">"Посадка вдалася!"</span></span>
+        </div>
+        <p>Знайдіть <strong>Коли зіткнення з</strong> у категорії <em>Події</em> і введіть <code>obj_pad</code>.
+        Додайте <strong>зупинити рух</strong> (з категорії <em>Рух</em>), щоб зупинити модуль.
+        Додайте <strong>Встановити напрямок гравітації</strong> (з категорії <em>Рух</em>) з напрямком <strong>270</strong> і силою <strong>0</strong>,
+        а потім <strong>Показати повідомлення</strong> (з категорії <em>Вигляд</em>) із текстом перемоги.</p>
+        <div class="highlight"><strong>Навіщо вимикати гравітацію?</strong> Гравітація щокадру притискає нерухомий модуль до майданчика,
+        і кожен такий поштовх знову запускає зіткнення &mdash; тож повідомлення вискакувало б знову й знову. Якщо вимкнути гравітацію після посадки,
+        воно з’явиться лише один раз.</div>
+    </div>
+
+    <h2>2. Аварія об землю (поразка!)</h2>
+    <div class="danger">
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_ground</span><br>
+            <span class="block block-game block-indent">Показати повідомлення <span class="block-val">"Аварія!"</span></span><br>
+            <span class="block block-game block-indent">Перезапустити кімнату</span>
+        </div>
+        <p>Знайдіть <strong>Коли зіткнення з</strong> у категорії <em>Події</em> і введіть <code>obj_ground</code>.
+        Додайте <strong>Показати повідомлення</strong> (з категорії <em>Вигляд</em>) з текстом про аварію,
+        а потім <strong>Перезапустити кімнату</strong> (з категорії <em>Керування</em>).
+        Удар об кам’янистий ґрунт починає рівень знову!</p>
+    </div>
+
+    <h2>Перевірте свої блоки</h2>
+    <div class="step">
+        <ol>
+            <li>Тепер у вас має бути загалом <strong>7 блоків подій</strong> (створення + 3 події клавіатури + жодної клавіші + 2 зіткнення)</li>
+        </ol>
+    </div>
+
+    <h2>Оновіть кімнату</h2>
+    <div class="step">
+        <p>Відкрийте <code>room_game</code> і змініть рельєф:</p>
+        <ol>
+            <li>Зробіть землю <strong>нерівною</strong> &mdash; подекуди поставте блоки <code>obj_ground</code> вище, щоб утворити пагорби</li>
+            <li>Приберіть один-два блоки землі з нижнього ряду, щоб утворити проміжок</li>
+            <li>Поставте <code>obj_pad</code> у проміжок (зона посадки!)</li>
+        </ol>
+    </div>
+
+    <h2>Приклад рівня</h2>
+    <pre>
+        L                          &lt;- модуль стартує тут
+
+
+
+GG       GG
+GGG     GGGG    PP     GGGGG     GGG
+GGGGGGGGGGGG    PP     GGGGGGGGGGGGG
+
+G = земля (аварія!)    L = модуль    P = посадковий майданчик (безпечно!)</pre>
+
+    <div class="highlight">
+        <strong>Порада:</strong> зробіть зону посадки досить малою, щоб це було випробуванням, але не неможливо крихітною!
+        Один-два блоки майданчика поруч &mdash; саме те.
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Випробуйте гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Летіть до <strong>зеленого посадкового майданчика</strong></li>
+            <li>Сядьте на майданчик &rarr; з’являється повідомлення «Посадка вдалася!»</li>
+            <li>Розбийтеся об землю &rarr; повідомлення «Аварія!», потім кімната починається знову</li>
+            <li>Давайте тягу короткими поштовхами (торкайтеся стрілки вгору), щоб керувати спуском</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати ігровий контролер із текстом на екрані!
+    </div>
+</body>
+</html>
