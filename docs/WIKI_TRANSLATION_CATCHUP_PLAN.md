@@ -26,20 +26,23 @@ technical identifiers stay English; never hand-edit generated pages
 
 ## Part A -- French is the furthest behind (do first: the students are French-speaking)
 
-- [ ] A1 `Demarrage_fr` (Getting-Started): 10 of 17 sections; lacks Creating Your First
+- [x] A1 (`e74e98c1`; also: every Getting-Started page now lists all twelve IDE languages) `Demarrage_fr` (Getting-Started): 10 of 17 sections; lacks Creating Your First
   Project, Project Structure, Troubleshooting (3 subsections), Getting Help.
-- [ ] A2 `Premier_Jeu_fr` (Creating-Your-First-Game): 13 of 21; lacks Outside Room Event,
+- [x] A2 (`512c8f12`) `Premier_Jeu_fr` (Creating-Your-First-Game): 13 of 21; lacks Outside Room Event,
   Display the Score, Enhancements to Try (4), Complete Project Structure.
-- [ ] A3 `Editeur_Objets_fr` (Object-Editor): 14 of 26; lacks Basic Properties, Naming
+- [x] A3 (`f21c8420`) `Editeur_Objets_fr` (Object-Editor): 14 of 26; lacks Basic Properties, Naming
   Convention, Other Events, Timing / Drawing / Sound / Variable Actions, Tips (3), Example.
-- [ ] A4 `Editeur_Salles_fr` (Room-Editor): 17 of 30; lacks Basic Properties, Naming
+- [x] A4 (`3b5d8f3d`) `Editeur_Salles_fr` (Room-Editor): 17 of 30; lacks Basic Properties, Naming
   Convention, Room Editor Interface (2), Background Layers, Views (3), Instance Properties,
   Level Design, Example.
 
 ## Part B -- the other seven languages (de, es, it, pt, ru, uk, sl)
 
-- [ ] B1 Room-Editor: all seven have 23 of 30; lack Basic Properties, Room Editor Interface
-  (Toolbar, Panels), Instance Properties, Level Design, Example: Platform Level Layout.
+- [ ] B1 Room-Editor: all seven have 23 of 30. **The English page was corrected in `3b5d8f3d`**
+  (it described an older editor: Ctrl-click, arrow-key nudging, a Speed field, a Delete menu...),
+  so each translation must be rewritten from the new English, not just topped up. Use
+  `Editeur_Salles_fr.md` as the model and each language's `.ts` labels. One commit per language
+  is fine.
 - [ ] B2 Object-Editor: de 24, the others 25 of 26 (check which).
 - [ ] B3 Exporting-Games: every translation has 44 sections, English 43 -- find the extra
   one (a section English dropped?) and decide.
@@ -59,6 +62,13 @@ Each is one unit per page, all seven languages in one commit if it fits, else pe
 Part C is about 1,400 English lines into seven languages: several sessions. The Junior
 pages describe the Junior IDE, which has its own translated interface; check its words
 in each language before writing.
+
+## Not checked yet
+
+The English Getting-Started, Creating-Your-First-Game and Object-Editor pages were translated
+as they stand; only the Room-Editor page was checked against the code (and was wrong in many
+places). The others may have stale menu paths too (e.g. *Right-click Sprites > Create Sprite*,
+*Edit Sprite*): worth the same check before Part B rewrites them.
 
 ## Close
 
