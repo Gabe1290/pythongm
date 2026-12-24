@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Етап 1: Ігрове поле</h1>
+    <p>Перш ніж братися за мережу, створімо поле для хрестиків-нуликів, на якому можна клацати
+    &mdash; повністю локальне, щоб одразу перевірити його самостійно. Усе
+    в цій грі розміщено в <strong>одному об’єкті</strong>, <code>obj_game</code>
+    &mdash; він малює все поле і (з етапу 2) також створює гру або приєднується до неї,
+    тож більше ніщо не мусить знати стан поля.</p>
+    <h2>Створіть новий проєкт</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>Файл &gt; Новий проект</code></li>
+            <li>Назвіть його <strong>TicTacToeFiles</strong></li>
+            <li>У полі <strong>Шаблон</strong> виберіть <strong>«Порожній проект»</strong></li>
+        </ol>
+    </div>
+    <h2>Створіть об’єкт гри й підготуйте кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою на <strong>Об’єкти</strong> &rarr; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_game</code>, без спрайта (залиште його невидимим)</li>
+            <li>Клацніть правою кнопкою на <strong>Кімнати</strong> &rarr; <strong>Створити нову кімнату</strong> й назвіть її <code>room_board</code></li>
+            <li>Виберіть <code>room_board</code> і на панелі <strong>Властивості</strong> задайте
+            <strong>Ширину</strong> й <strong>Висоту</strong> <code>480</code> (кімната 480&times;480)</li>
+            <li>Розмістіть <strong>один екземпляр</strong> <code>obj_game</code>
+            будь-де в <code>room_board</code></li>
+        </ol>
+    </div>
+    <h2>Зберігати дев’ять клітинок</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть <code>obj_game</code>, щоб відкрити Редактор об’єктів</li>
+            <li>Натисніть вкладку <strong>Blockly</strong></li>
+            <li>Додайте подію <strong>Коли створено</strong>, яка робить порожніми дев’ять
+            змінних &mdash; <code>cell_0_0</code>,
+            <code>cell_1_0</code>, <code>cell_2_0</code>,
+            <code>cell_0_1</code>, <code>cell_1_1</code>,
+            <code>cell_2_1</code>, <code>cell_0_2</code>,
+            <code>cell_1_2</code>, <code>cell_2_2</code> (стовпець, потім
+            рядок) &mdash; по одному блоку <strong>Задати змінну</strong> на кожну:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-control block-indent">Задати змінну Змінна: cell_0_0 Значення: <span class="block-text">""</span> Область: self Відносно: ні</span><br>
+            <span class="block block-control block-indent">Задати змінну Змінна: cell_1_0 Значення: <span class="block-text">""</span> Область: self Відносно: ні</span><br>
+            <span class="block block-control block-indent">... (усі дев’ять)</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Чому дев’ять простих змінних, а не дев’ять об’єктів?</strong>
+            У цьому рушії два різні екземпляри не можуть передати
+            один одному обчислене ім’я, щоб прочитати чи записати його &mdash; є лише
+            <code>self</code>, <code>global</code> і (під час зіткнення)
+            <code>other</code>. Дев’ять змінних в одному об’єкті, кожна зі своїм
+            незмінним ім’ям, повністю обходять цю проблему: кожна дія нижче
+            називає саме ту клітинку, про яку йдеться.
+        </div>
+    </div>
+    <h2>Намалювати сітку</h2>
+    <div class="step">
+        <p>Поле 300&times;300, що починається в точці (90, 90) &mdash; три
+        стовпці по 100 пікселів і три рядки по 100 пікселів:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли малювати</span><br>
+            <span class="block block-draw block-indent">Задати колір малювання Колір: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-draw block-indent">Намалювати лінію X1: <span class="block-num">190</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">190</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Намалювати лінію X1: <span class="block-num">290</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">290</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Намалювати лінію X1: <span class="block-num">90</span> Y1: <span class="block-num">190</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">190</span></span><br>
+            <span class="block block-draw block-indent">Намалювати лінію X1: <span class="block-num">90</span> Y1: <span class="block-num">290</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">290</span></span>
+        </div>
+        <p><strong>Спершу Задати колір малювання!</strong> Лінії й текст малюються чорним, якщо не вказати інше, а нова кімната теж чорна &mdash;
+        без білого блоку <strong>Задати колір малювання</strong> на початку події Коли малювати ви побачили б порожній екран.
+        Колір лишається заданим для всіх наступних блоків малювання, зокрема для позначок і повідомлень наступних етапів.</p>
+    </div>
+    <h2>Позначити клітинку клацанням</h2>
+    <div class="step">
+        <p>По одному <strong>Якщо</strong> на клітинку, що порівнює положення миші
+        з прямокутником цієї клітинки в пікселях. Клітинка (0,0)
+        повністю:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли миша Ліву кнопку натиснуто</span><br>
+            <span class="block block-control block-indent">Якщо <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> тоді</span><br>
+            <span class="block block-control block-indent2">Задати змінну Змінна: cell_0_0 Значення: <span class="block-text">"X"</span> Область: self Відносно: ні</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Повторіть точно
+        таку саму форму для інших восьми, кожна зі своєю змінною і
+        своїм прямокутником:</p>
+        <table class="cells">
+            <tr><th>Клітинка</th><th>Діапазон x</th><th>Діапазон y</th></tr>
+            <tr><td>cell_1_0</td><td>190&ndash;290</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_2_0</td><td>290&ndash;390</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_0_1</td><td>90&ndash;190</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_1_1</td><td>190&ndash;290</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_2_1</td><td>290&ndash;390</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_0_2</td><td>90&ndash;190</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_2</td><td>190&ndash;290</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_2_2</td><td>290&ndash;390</td><td>290&ndash;390</td></tr>
+        </table>
+        <p style="font-style: italic;">Поки лише X &mdash; чергування
+        X і O для двох справжніх гравців додасть етап 3.</p>
+    </div>
+    <h2>Намалювати кожну позначку</h2>
+    <div class="step">
+        <p>Знову клітинка (0,0) повністю &mdash; текст приблизно
+        посередині клітинки:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли малювати</span><br>
+            <span class="block block-control block-indent">Якщо <span class="block-text">cell_0_0 != ""</span> тоді</span><br>
+            <span class="block block-draw block-indent2">Малювати текст <span class="block-text">cell_0_0</span> в x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">Така сама форма для інших восьми (додавайте
+        100 до x на кожен стовпець і 100 до y на кожен рядок, як у таблиці вище).</p>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте поле!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Клацніть будь-яку клітинку &rarr; з’являється <strong>X</strong></li>
+            <li>Клацніть її ще раз &rarr; нічого не відбувається (вона вже позначена)</li>
+            <li>Поки ні ходів, ні суперника &mdash; це буде далі</li>
+        </ul>
+    </div>
+    <div class="info">
+        Натисніть «Далі», щоб з’єднати два комп’ютери.
+    </div>
+</body>
+</html>

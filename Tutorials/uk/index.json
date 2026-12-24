@@ -41,14 +41,27 @@
             "title": "Breakout: Розбивач Цегли",
             "folder": "04_breakout",
             "description": "Створіть класичну аркадну гру з розбиванням цегли",
-            "pages": ["01_introduction.html", "02_sprites_basic.html", "03_paddle_and_ball.html", "04_first_room.html", "05_first_bricks.html", "06_more_bricks.html", "07_game_controller.html"],
+            "pages": [
+                "01_introduction.html",
+                "02_sprites_basic.html",
+                "03_paddle_and_ball.html",
+                "04_first_room.html",
+                "05_first_bricks.html",
+                "06_more_bricks.html",
+                "07_game_controller.html"
+            ],
             "thumbnail": "thumbnails/04_breakout.png"
         },
         {
             "title": "Sokoban: Головоломка з Ящиками",
             "folder": "05_sokoban",
             "description": "Створіть класичну головоломку з пересуванням ящиків",
-            "pages": ["01_introduction.html", "02_player_and_walls.html", "03_pushing_crates.html", "04_targets_and_controller.html"],
+            "pages": [
+                "01_introduction.html",
+                "02_player_and_walls.html",
+                "03_pushing_crates.html",
+                "04_targets_and_controller.html"
+            ],
             "thumbnail": "thumbnails/05_sokoban.png"
         },
         {
@@ -100,6 +113,19 @@
                 "05_winning.html"
             ],
             "thumbnail": "thumbnails/09_catch_the_coins.png"
+        },
+        {
+            "title": "Покрокова гра на двох: хрестики-нулики через обмін файлами",
+            "folder": "10_file_exchange_multiplayer",
+            "description": "Грайте в хрестики-нулики з іншим комп’ютером через спільну теку, без прямого з’єднання",
+            "thumbnail": "thumbnails/10_file_exchange_multiplayer.png",
+            "pages": [
+                "01_introduction.html",
+                "02_the_board.html",
+                "03_host_and_join.html",
+                "04_taking_turns.html",
+                "05_winning_and_playing_again.html"
+            ]
         }
     ]
 }
