@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Faza 2: Kovanci in nevarnosti</h1>
+
+    <p>Zdaj dodajmo kovance za pobiranje, nevarne bodice in zastavico, do katere morate priti.
+    Vse sprogramiramo kot nove dogodke trka v <code>obj_player</code>.</p>
+
+    <h2>Ustvarite sprite-e</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite sprite <code>spr_coin</code>, velikost <strong>32x32</strong> &mdash; narišite rumen ali zlat krog</li>
+            <li>Ustvarite sprite <code>spr_spike</code>, velikost <strong>32x32</strong> &mdash; narišite trikotne bodice s konico navzgor</li>
+            <li>Ustvarite sprite <code>spr_flag</code>, velikost <strong>32x32</strong> &mdash; narišite zastavico na drogu</li>
+        </ol>
+    </div>
+
+    <h2>Ustvarite objekte</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite <code>obj_coin</code> s sprite-om <code>spr_coin</code></li>
+            <li>Ustvarite <code>obj_spike</code> s sprite-om <code>spr_spike</code></li>
+            <li>Ustvarite <code>obj_flag</code> s sprite-om <code>spr_flag</code></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Ti objekti ne potrebujejo Blockly!</strong> Vse interakcije bomo sprogramirali
+        kot dogodke trka v <code>obj_player</code>, saj se prav igralec
+        dotika kovancev, bodic in zastavice.
+    </div>
+
+    <h2>Sprogramirajte obj_player &mdash; dodajte dogodke trka</h2>
+    <div class="step">
+        <p>Odprite urejevalnik Blockly za <code>obj_player</code> (bloki iz faze 1 so še vedno tam).
+        Dodajte te nove bloke dogodkov:</p>
+    </div>
+
+    <h2>Pobiranje kovancev</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_coin</span><br>
+            <span class="block block-score block-indent">Prištej k rezultatu <span class="block-val">10</span></span><br>
+            <span class="block block-instance block-indent">Uniči drugo instanco</span>
+        </div>
+        <p>Poiščite <strong>Ob trku z</strong> v kategoriji <em>Dogodki</em> in vpišite <code>obj_coin</code>.
+        Vstavite <strong>Prištej k rezultatu</strong> (iz kategorije <em>Spremenljivke</em>) z vrednostjo <strong>10</strong>.
+        Nato vstavite <strong>Uniči drugo instanco</strong> (iz kategorije <em>Zaznavanje</em>),
+        da kovanec izgine, ko ga poberete.</p>
+    </div>
+
+    <h2>Dotik bodice</h2>
+    <div class="danger">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_spike</span><br>
+            <span class="block block-room block-indent">Znova zaženi sobo</span>
+        </div>
+        <p>Poiščite <strong>Ob trku z</strong> v kategoriji <em>Dogodki</em> in vpišite <code>obj_spike</code>.
+        Vanj vstavite <strong>Znova zaženi sobo</strong> (iz kategorije <em>Krmiljenje</em>).
+        Ko se igralec dotakne bodice, se stopnja začne znova!</p>
+    </div>
+
+    <h2>Pridite do zastavice</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_flag</span><br>
+            <span class="block block-output block-indent">Prikaži sporočilo <span class="block-val">"Zmagali ste!"</span></span>
+        </div>
+        <p>Poiščite <strong>Ob trku z</strong> v kategoriji <em>Dogodki</em> in vpišite <code>obj_flag</code>.
+        Vstavite <strong>Prikaži sporočilo</strong> (iz kategorije <em>Videz</em>) in vpišite <strong>Zmagali ste!</strong>.
+        Ko igralec pride do zastavice, se prikaže okence!</p>
+    </div>
+
+    <h2>Preverite svoje bloke</h2>
+    <div class="step">
+        <ol>
+            <li>Zdaj mora imeti <code>obj_player</code> skupaj <strong>9 blokov dogodkov</strong>
+            (6 iz faze 1 + 3 novi dogodki trka)</li>
+        </ol>
+    </div>
+
+    <h2>Posodobite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Odprite <code>room_level1</code></li>
+            <li>Postavite <code>obj_coin</code> na ploščadi in na težko dostopna mesta</li>
+            <li>Postavite <code>obj_spike</code> ob jame ali na nevarne ploščadi</li>
+            <li>Postavite <code>obj_flag</code> na konec stopnje (desno)</li>
+        </ol>
+    </div>
+
+    <pre>
+                                        F
+                                      ====
+                  C           C
+                ====        ====
+    C                               C
+  ====  X     X         X     ====
+    P               C
+  ====  ====  ====  ====  ====  ====  ====
+  GGGGGG      GGGG  GGGG       GGGGGGGGGG
+
+G = tla    P = igralec    F = zastavica    C = kovanec    X = bodica</pre>
+
+    <div class="highlight">
+        <strong>Nasvet za stopnjo:</strong> bodice postavite ob prepade, da ustvarite napetost.
+        Kovance položite na visoke ploščadi, da nagradite spretne skoke. Zastavico postavite
+        na sam konec, da mora igralec prečkati celo stopnjo!
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Pobirajte kovance &mdash; vsak prinese 10 točk in izgine</li>
+            <li>Dotaknite se bodice &mdash; soba se začne znova!</li>
+            <li>Pridite do zastavice &mdash; prikaže se sporočilo »Zmagali ste!«</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da dodate krmilnik igre, ki prikazuje rezultat in življenja!
+    </div>
+</body>
+</html>

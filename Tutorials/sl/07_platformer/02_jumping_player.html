@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 1: Igralec, ki skače</h1>
+
+    <p>V tej fazi bomo ustvarili igralca in tla, nastavili gravitacijo in gibanje
+    ter zgradili sobo s ploščadmi. Na koncu boste lahko tekli in skakali!</p>
+
+    <h2>Ustvarite sprite-e</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Sprite-i</strong> &gt; <strong>Ustvari nov sprite</strong></li>
+            <li>Poimenujte ga <code>spr_player</code>, velikost <strong>32x32</strong></li>
+            <li>Narišite lik</li>
+            <li>Ustvarite še en sprite: <code>spr_ground</code>, velikost <strong>32x32</strong></li>
+            <li>Narišite ploščico tal (zgoraj zelena, spodaj rjava) ali jo uvozite</li>
+        </ol>
+    </div>
+
+    <h2>Ustvarite objekte</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Objekti</strong> &gt; <strong>Ustvari nov objekt</strong></li>
+            <li>Ustvarite <code>obj_ground</code> s sprite-om <code>spr_ground</code></li>
+            <li>Pri <code>obj_ground</code> označite polje <strong>Trdno</strong></li>
+            <li>Ustvarite <code>obj_player</code> s sprite-om <code>spr_player</code></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Zakaj »Trdno«?</strong> Oznaka »Trdno« pri <code>obj_ground</code> pove pogonu,
+        da drugi objekti ne smejo iti skozenj. Za ploščadi je to nujno!
+    </div>
+
+    <h2>Sprogramirajte obj_player v Blockly</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_player</code>, da odprete urejevalnik objektov</li>
+            <li>Odprite zavihek <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Vklopite gravitacijo (Ko je ustvarjen)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-move block-indent">Nastavi smer gravitacije: <span class="block-val">270</span>, moč: <span class="block-val">0.5</span></span>
+        </div>
+        <p>Poiščite <strong>Ko je ustvarjen</strong> v kategoriji <em>Dogodki</em>.
+        Nato poiščite <strong>Nastavi smer gravitacije</strong> v kategoriji <em>Gibanje</em>.
+        Nastavite smer <strong>270</strong> (dol) in moč <strong>0.5</strong>.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Smer 270 = dol.</strong> Koti se začnejo pri 0 (desno) in gredo v nasprotni smeri urinega kazalca:
+        90 = gor, 180 = levo, 270 = dol.
+    </div>
+
+    <h2>Premikanje levo</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica levo (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-val">-4</span></span>
+        </div>
+        <p>Poiščite <strong>Tipkovnica (pridržano)</strong> v kategoriji <em>Dogodki</em> in izberite <strong>Puščica levo</strong>.
+        Nato vanj vstavite <strong>nastavi vodoravno hitrost na</strong> iz kategorije <em>Gibanje</em> z vrednostjo <strong>-4</strong>
+        (negativno = levo).</p>
+    </div>
+
+    <h2>Premikanje desno</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica desno (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-val">4</span></span>
+        </div>
+    </div>
+
+    <h2>Ustavitev, ko ni pritisnjena nobena tipka</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: brez tipke</span><br>
+            <span class="block block-move block-indent">nastavi vodoravno hitrost na <span class="block-val">0</span></span>
+        </div>
+        <p>To ustavi vodoravno gibanje, ko ni pritisnjena nobena tipka.
+        Uporabimo <strong>nastavi vodoravno hitrost na 0</strong> (NE »ustavi gibanje«), da gravitacija še naprej deluje!</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Pomembno:</strong> če bi tu uporabili »ustavi gibanje«, bi ta izničil tudi navpično hitrost,
+        in gravitacija bi se ustavila. Če izničite samo vodoravno hitrost, igralec še naprej pada kot običajno.
+    </div>
+
+    <h2>Skok</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: Puščica gor</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-val">-10</span></span>
+        </div>
+        <p>Poiščite <strong>Pritisk tipke</strong> v kategoriji <em>Dogodki</em> in izberite <strong>Puščica gor</strong>.
+        Nastavite navpično hitrost <strong>-10</strong> (negativno = gor).
+        Dogodek <em>Pritisk tipke</em> se sproži samo enkrat in da en sunek za skok.</p>
+    </div>
+
+    <h2>Trk s tlemi</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_ground</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+        <p>Poiščite <strong>Ob trku z</strong> v kategoriji <em>Dogodki</em> in vpišite <code>obj_ground</code>.
+        Vanj vstavite <strong>ustavi gibanje</strong>. Tako igralec ne pade skozi
+        tla in se ustavi, ko zadene steno.</p>
+    </div>
+
+    <div class="step">
+        <p>V delovnem območju morate imeti <strong>6 blokov dogodkov</strong>
+        (ustvarjanje + levo + desno + brez tipke + pritisk puščice gor + trk).</p>
+    </div>
+
+    <h2>Ustvarite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Sobe</strong> &gt; <strong>Ustvari novo sobo</strong></li>
+            <li>Poimenujte jo <code>room_level1</code></li>
+            <li>Nastavite velikost: <strong>800 x 480</strong></li>
+            <li>Izberite svetlo modro barvo ozadja (nebo)</li>
+            <li>Vklopite pripenjanje na mrežo in nastavite mrežo <strong>32x32</strong></li>
+            <li>Postavite <code>obj_ground</code> vzdolž spodnje vrste</li>
+            <li>Ustvarite ploščadi na različnih višinah, tako da bloke <code>obj_ground</code> postavite v zrak</li>
+            <li>Postavite en <code>obj_player</code> na levo, na tla</li>
+        </ol>
+    </div>
+
+    <pre>
+                        ====
+            ====                  ====
+    P                 ====
+  ====  ====  ====          ====  ====  ====
+  GGGGGGGGGGGGGGGG    GGGGGGGGGGGGGGGGGGGGGG
+
+G = tla (obj_ground)     P = igralec (obj_player)
+==== = ploščadi na različnih višinah</pre>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Igralec pada zaradi gravitacije</li>
+            <li>Puščici levo in desno premikata igralca</li>
+            <li>Puščica gor naredi, da igralec skoči</li>
+            <li>Igralec pristane na ploščadih in tleh</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da dodate kovance, bodice in zastavico!
+    </div>
+</body>
+</html>

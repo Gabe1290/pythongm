@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-draw { background-color: #5BA58B; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: Krmilnik igre</h1>
+
+    <p>Krmilnik igre je neviden objekt, ki prikazuje rezultat in življenja.
+    Spremenili bomo tudi trk z bodicami, da bo uporabljal sistem življenj.</p>
+
+    <h2>Ustvarite objekt krmilnika</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Objekti</strong> &gt; <strong>Ustvari nov objekt</strong></li>
+            <li>Poimenujte ga <code>obj_game_controller</code></li>
+            <li>NE dodelite mu sprite-a &mdash; ostane neviden</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Kaj je krmilnik igre?</strong> To je neviden objekt, ki dela v ozadju
+        in skrbi za stvari, kot je prikaz rezultata in življenj. Nima sprite-a, zato ga v igri
+        ni videti &mdash; samo riše podatke na zaslon.
+    </div>
+
+    <h2>Sprogramirajte obj_game_controller v Blockly</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_game_controller</code>, da odprete urejevalnik objektov</li>
+            <li>Odprite zavihek <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Nastavite rezultat in življenja (Drug dogodek: Začetek igre)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Drug dogodek: Začetek igre</span><br>
+            <span class="block block-score block-indent">Nastavi rezultat na <span class="block-val">0</span></span><br>
+            <span class="block block-score block-indent">Nastavi življenja na <span class="block-val">3</span></span>
+        </div>
+        <p>Poiščite <strong>Drug dogodek</strong> v kategoriji <em>Dogodki</em> in izberite <strong>Začetek igre</strong>.
+        Iz kategorije <em>Spremenljivke</em> vstavite <strong>Nastavi rezultat na</strong> z vrednostjo <strong>0</strong>
+        in <strong>Nastavi življenja na</strong> z vrednostjo <strong>3</strong>.</p>
+        <div class="highlight"><strong>Zakaj »Začetek igre« in ne »Ko je ustvarjen«?</strong> Dogodek »Ko je ustvarjen« se izvede znova vsakič, ko se soba
+        znova zažene &mdash; bodica pa prav to naredi. Če bi življenja nastavili na 3 v »Ko je ustvarjen«, bi vam vsaka bodica
+        vrnila vsa življenja in nikoli ne bi pošla. <strong>Začetek igre</strong> se izvede samo enkrat, ko se igra začne.</div>
+    </div>
+
+    <h2>Rišite rezultat in življenja (Pri risanju)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-draw block-indent">Prikaži rezultat na x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">Prikaži življenja na x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
+        </div>
+        <p>Poiščite <strong>Pri risanju</strong> v kategoriji <em>Dogodki</em>.
+        Iz kategorije <em>Spremenljivke</em> vstavite <strong>Prikaži rezultat na</strong> na položaju (10, 10)
+        in <strong>Prikaži življenja na</strong> na položaju (200, 10).
+        Rezultat in življenja se prikažeta v zgornjem levem delu zaslona.</p>
+    </div>
+
+    <h2>Preverite svoje bloke</h2>
+    <div class="step">
+        <ol>
+            <li>Imeti morate <strong>2 bloka dogodkov</strong> (začetek igre + risanje)</li>
+        </ol>
+    </div>
+
+    <h2>Posodobite obj_player &mdash; trk z bodico in življenja</h2>
+    <div class="step">
+        <p>Zdaj odprite urejevalnik Blockly za <code>obj_player</code> in spremenite trk z bodico.
+        Poiščite obstoječi blok trka z <code>obj_spike</code> in pred ponovni zagon dodajte blok:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_spike</span><br>
+            <span class="block block-score block-indent">Prištej k življenjem <span class="block-val">-1</span></span><br>
+            <span class="block block-room block-indent">Znova zaženi sobo</span>
+        </div>
+        <p>Pred blok »Znova zaženi sobo« dodajte <strong>Prištej k življenjem</strong> (iz kategorije <em>Spremenljivke</em>) z vrednostjo <strong>-1</strong>.
+        Zdaj vsaka bodica stane eno življenje!</p>
+        <ol>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Kako to deluje:</strong> ko se igralec dotakne bodice, izgubi eno življenje in soba se začne znova.
+        Krmilnik igre vsako sličico prikaže trenutni rezultat in število preostalih življenj.
+    </div>
+
+    <h2>Postavite krmilnik v sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Odprite <code>room_level1</code></li>
+            <li>Postavite en <code>obj_game_controller</code> kamorkoli v sobo</li>
+            <li>Nima sprite-a, zato bo neviden &mdash; mesto ni pomembno</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Rezultat in življenja se prikažeta v zgornjem levem kotu</li>
+            <li>Pobiranje kovancev poveča rezultat</li>
+            <li>Dotik bodice stane eno življenje in znova zažene sobo</li>
+            <li>Ko pridete do zastavice, se prikaže »Zmagali ste!«</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>Čestitamo!</strong> Naredili ste celoten platformer
+            z gravitacijo, skakanjem, kovanci, nevarnostmi, rezultatom in življenji!
+        </p>
+    </div>
+
+    <h2>Ideje za izzive</h2>
+    <div class="challenge">
+        <p>Želite iti dlje? Poskusite tole:</p>
+        <ul>
+            <li><strong>Premične ploščadi:</strong> ustvarite objekt, ki se sam premika levo in desno</li>
+            <li><strong>Sovražniki:</strong> dodajte objekte, ki patruljirajo po ploščadih in škodijo igralcu</li>
+            <li><strong>Dvojni skok:</strong> s spremenljivko dovolite še en skok v zraku</li>
+            <li><strong>Več stopenj:</strong> ustvarite dodatne sobe in pri zastavici uporabite »Pojdi v naslednjo sobo«</li>
+            <li><strong>Konec igre:</strong> preverite, ali so življenja padla na 0, in prikažite sporočilo »Game Over«</li>
+        </ul>
+    </div>
+</body>
+</html>
