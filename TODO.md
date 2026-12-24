@@ -1005,7 +1005,16 @@ segments per language; the Italian and Ukrainian workspaces are translated (mock
 their Blockly labels), the Russian and Slovenian ones are not. Portuguese and Polish are already current.
 
 
-### Lesson translations a step behind the English (found 2026-12-24)
+### ~~Lesson translations a step behind the English~~ (found 2026-12-24, DONE 2026-12-24)
+
+**Done:** the Portuguese maze was rebuilt (step 3B + bonus page); lesson 9 page 3's "bring missed coins
+back" section was added in de/es/pt/it/uk/ru/sl; Portuguese Pong page 4 and lander pages 3-4 got the
+September fixes (white draw colour, gravity off after landing); Polish lesson 9 page 5 uses the real
+Test Instance Count + Start/End Block; Italian and Ukrainian lesson 1 pages 2-3 were rewritten from the
+current English (they also lacked the New Project step and Key Menus); French lessons 5-8 page 2 lost the
+"Appliquer vos blocs" heading English dropped. `tests/test_tutorial_translation_parity.py` now fails when
+a lesson 01-09 page in any language lists different pages or has a different number of block groups,
+block lines, pictures or headings from the English. Original note:
 
 A page-by-page count of block groups, block lines, pictures and headings against the English lessons
 (lessons 01-09) found, besides the five lessons just redone:
