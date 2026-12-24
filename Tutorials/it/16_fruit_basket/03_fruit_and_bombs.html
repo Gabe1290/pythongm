@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Frutta e bombe</h1>
+    <p>Ora aggiungiamo la frutta da raccogliere e le bombe da schivare. A differenza di
+    altri giochi, qui niente cade né si muove da solo &mdash; la
+    frutta e le bombe stanno semplicemente nella stanza, aspettando che il cesto
+    arrivi fino a loro.</p>
+    <h2>Crea lo sprite della frutta</h2>
+    <div class="step">
+        <ol>
+            <li>Clicca con il tasto destro su <strong>Sprite</strong> &rarr; <strong>Crea nuovo sprite</strong></li>
+            <li>Chiamalo <code>spr_fruit</code></li>
+            <li>Apri l'Editor sprite e disegna un cerchio verde di 26&times;26. Salva con <strong>Ctrl+S</strong>.</li>
+        </ol>
+    </div>
+    <h2>Crea lo sprite della bomba</h2>
+    <div class="step">
+        <ol>
+            <li>Ripeti i passi sopra per uno sprite chiamato <code>spr_bomb</code></li>
+            <li>Disegna un cerchio scuro di 26&times;26 perché la bomba si veda bene</li>
+        </ol>
+    </div>
+    <h2>Crea l'oggetto della frutta</h2>
+    <div class="step">
+        <ol>
+            <li>Clicca con il tasto destro su <strong>Oggetti</strong> &rarr; <strong>Crea nuovo oggetto</strong></li>
+            <li>Chiamalo <code>obj_fruit</code></li>
+            <li>Imposta il suo sprite a <code>spr_fruit</code></li>
+        </ol>
+        <p>Tutto qui &mdash; ancora nessun evento. Un frutto che sta solo lì
+        non ha bisogno di blocchi propri; tutto il comportamento andrà nel
+        cesto, nella fase successiva.</p>
+    </div>
+    <h2>Crea l'oggetto della bomba</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un altro oggetto chiamato <code>obj_bomb</code></li>
+            <li>Imposta il suo sprite a <code>spr_bomb</code></li>
+        </ol>
+        <p>Come per la frutta &mdash; anche qui non servono eventi.</p>
+    </div>
+    <h2>Mettili nella stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>room_main</code></li>
+            <li>Metti <strong>5 frutti</strong> in fila nella parte bassa
+            della stanza, lasciando uno spazio libero tra l'uno e l'altro &mdash; ma non
+            proprio sopra il punto in cui parte il cesto</li>
+            <li>Metti <strong>2 bombe</strong>, una vicino al bordo sinistro e
+            una vicino al bordo destro, ben lontane da qualsiasi frutto</li>
+            <li>Controlla che <code>obj_player</code> sia ancora in basso al
+            centro, con un po' di spazio libero intorno</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Consiglio:</strong> visto che niente cade né ricompare, tutto sarà
+            esattamente dove l'hai messo quando
+            premi F5 &mdash; tieni le bombe lontane dalla frutta così che raccogliere
+            tutto non ti costringa mai a rischiare di toccarne una.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>La frutta e le bombe devono restare ferme nella stanza</li>
+            <li>Il cesto può muoversi a sinistra e a destra tra di loro</li>
+            <li>Toccarle per ora non fa niente &mdash; è la prossima fase!</li>
+        </ul>
+    </div>
+    <div class="info">
+        Clicca su "Avanti" per programmare il prendere e lo schivare.
+    </div>
+</body>
+</html>

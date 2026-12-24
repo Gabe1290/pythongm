@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Prendere e schivare</h1>
+    <p>È ora che la frutta e le bombe <em>facciano</em> davvero qualcosa. Aggiungiamo tre regole:</p>
+    <ul>
+        <li>Toccare un frutto: <strong>+10 punti</strong>, il frutto scompare</li>
+        <li>Toccare una bomba: <strong>la stanza ricomincia</strong> &mdash; non si perde
+        niente per sempre, riprovi e basta</li>
+        <li>Il punteggio compare sullo schermo</li>
+    </ul>
+    <h2>Apri l'oggetto del cesto</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_player</code> per aprire l'Editor oggetti</li>
+            <li>Clicca sulla scheda <strong>Blockly</strong></li>
+        </ol>
+    </div>
+    <h2>Azzera il punteggio all'inizio</h2>
+    <div class="step">
+        <p>Aggiungi questo evento perché il punteggio parta da zero ogni volta:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-score block-indent">Imposta punteggio a <span class="block-num">0</span></span>
+        </div>
+    </div>
+    <h2>Prendere un frutto (aggiungere punti e distruggerlo)</h2>
+    <div class="step">
+        <p>Aggiungi un evento di <strong>collisione</strong> con <code>obj_fruit</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_fruit</span><br>
+            <span class="block block-score block-indent">Aggiungi al punteggio <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">Distruggi altra istanza</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Distruggi altra istanza</strong> significa "distruggi il
+        frutto che abbiamo appena toccato" &mdash; non il cesto.</p>
+    </div>
+    <h2>Toccare una bomba (ricominciare)</h2>
+    <div class="step">
+        <p>Aggiungi un altro evento di <strong>collisione</strong>, questa volta con <code>obj_bomb</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_bomb</span><br>
+            <span class="block block-room block-indent">Riavvia stanza</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Riavvia stanza</strong> rimette
+        tutto esattamente com'era all'inizio &mdash; il cesto, ogni
+        frutto e ogni bomba. Non è una punizione, solo un nuovo tentativo.</p>
+    </div>
+    <h2>Mostra il punteggio sullo schermo</h2>
+    <div class="step">
+        <p>Aggiungi un evento <strong>Quando disegnare</strong> perché il punteggio si veda mentre giochi:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando disegnare</span><br>
+            <span class="block block-score block-indent">Mostra punteggio a x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+        </div>
+    </div>
+    <div class="step">
+        <p>Il tuo <code>obj_player</code> ora ha:
+        <strong>Quando creato</strong>, <strong>Quando disegnare</strong>, <strong>due collisioni</strong>
+        e i <strong>tre eventi della tastiera</strong> della fase 1 &mdash; <strong>sette blocchi evento in tutto</strong>.</p>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Prendi la frutta &rarr; <strong>il punteggio sale</strong> e il frutto scompare</li>
+            <li>Tocca una bomba &rarr; <strong>la stanza ricomincia</strong> e il punteggio torna a zero</li>
+        </ul>
+    </div>
+    <div class="info">
+        Clicca su "Avanti" per aggiungere la schermata di vittoria.
+    </div>
+</body>
+</html>
