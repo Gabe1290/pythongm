@@ -85,7 +85,7 @@
    "text_join": "create text with ? ?"
   },
   "Sensing": {
-   "custom_change_instance": "🔄 Change Instance Change Into: (none) Perform Events: true",
+   "custom_change_instance": "🔄 Change Instance Change Into: (none) Perform Events: true Applies to: Self (none)",
    "custom_destroy_at_position": "💣 Destroy at Position Object: all X: self.x Y: self.y Relative: false Radius: ?",
    "custom_test_instance_count": "❓🔢 Test Instance Count Object: (none) Number: ? Comparison: equal",
    "if_can_push": "If can push (none) in direction facing then push and move else stop movement",
@@ -155,7 +155,7 @@
    "test_variable": "Si la variable score == ? alors ? sinon ?"
   },
   "Détection": {
-   "custom_change_instance": "🔄 Changer d'instance Changer en: (aucun) Exécuter les événements: true",
+   "custom_change_instance": "🔄 Changer d'instance Changer en: (aucun) Exécuter les événements: true S'applique à: Soi-même (aucun)",
    "custom_destroy_at_position": "💣 Détruire à une position Objet: tous X: self.x Y: self.y Relatif: false Rayon: ?",
    "custom_test_instance_count": "❓🔢 Tester le nombre d'instances Objet: (aucun) Nombre: ? Comparaison: égal",
    "if_can_push": "Si peut pousser (aucun) en direction devant soi alors pousser et avancer sinon arrêter le mouvement",
@@ -192,10 +192,10 @@
    "logic_operation": "? et ?",
    "math_arithmetic": "? + ?",
    "math_number": "0",
-   "math_random_int": "entier aléatoire entre ? et ?",
+   "math_random_int": "entier aléatoire de ? à ?",
    "math_single": "racine carrée ?",
    "text": "“ ”",
-   "text_join": "créer un texte avec ? ?"
+   "text_join": "créer texte avec ? ?"
   },
   "Son": {
    "custom_check_sound": "❓🔊 Vérifier si un son joue Son: (aucun) Négation: false",
