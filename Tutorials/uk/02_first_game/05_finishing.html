@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 4: Останні штрихи</h1>
+
+    <p>Додамо трохи шліфування, щоб гра здавалася завершеною!</p>
+
+    <h2>Не випускайте гравця за екран</h2>
+    <div class="step">
+        <p>Відкрийте <code>obj_player</code> у редакторі Blockly і додайте подію <strong>Кожен крок</strong>
+        з перевірками країв:</p>
+        <ul>
+            <li><strong>Якщо</strong> <em>моя позиція</em>: <em>позиція x</em> &lt; 0 <em>тоді</em> <strong>Встановити змінну</strong> x у 0</li>
+            <li><strong>Якщо</strong> <em>моя позиція</em>: <em>позиція x</em> &gt; 608 <em>тоді</em> <strong>Встановити змінну</strong> x у 608 (608 = ширина кімнати 640 &minus; ширина спрайта 32)</li>
+        </ul>
+        <p>Так гравець не зможе вийти за межі екрана.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Виберіть колір тла</h2>
+    <div class="step">
+        <p>Відкрийте <code>room_game</code> у редакторі кімнат і виберіть колір тла
+        &mdash; гарний небесно-блакитний або темний космічний.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Вітаємо!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Ваша перша гра готова!</strong></p>
+        <p>Натисніть <strong>F5</strong>, щоб зіграти в готову гру. Спіймайте якомога більше зірок!</p>
+    </div>
+
+    <h2>Ідеї для завдань</h2>
+    <div class="challenge">
+        <strong>Хочете піти далі? Спробуйте ось що:</strong>
+        <ul>
+            <li>Додайте життя &mdash; гравець втрачає життя, коли зірка долітає до низу</li>
+            <li>Нехай зірки падають швидше, коли рахунок зростає</li>
+            <li>Додайте зірки різних кольорів, що дають різну кількість очок</li>
+            <li>Додайте «поганий» об’єкт (бомбу), який завершує гру, якщо його спіймати</li>
+            <li>Додайте звукові ефекти, коли гравець ловить зірку</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Що далі?</strong><br>
+        Перегляньте інші уроки, щоб дізнатися про м’ячі, що відскакують, головоломки та платформери!
+    </div>
+</body>
+</html>

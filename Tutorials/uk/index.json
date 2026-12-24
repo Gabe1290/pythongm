@@ -13,17 +13,15 @@
             "thumbnail": "thumbnails/01_getting_started.png"
         },
         {
-            "title": "Твоя перша гра",
+            "title": "Ваша перша гра",
             "folder": "02_first_game",
-            "description": "Створіть просту гру, де ви ловите падаючі зірки",
+            "description": "Створіть просту гру, у якій ви ловите зірки, що падають",
             "pages": [
                 "01_introduction.html",
-                "02_create_sprites.html",
-                "03_create_objects.html",
-                "04_add_movement.html",
-                "05_add_star.html",
-                "06_scoring.html",
-                "07_finishing.html"
+                "02_moving_player.html",
+                "03_falling_stars.html",
+                "04_scoring.html",
+                "05_finishing.html"
             ],
             "thumbnail": "thumbnails/02_first_game.png"
         },

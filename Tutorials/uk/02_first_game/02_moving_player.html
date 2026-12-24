@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 1: Гравець, який рухається</h1>
+
+    <p>Створімо гравця, поставимо його в кімнату й одразу змусимо рухатися!</p>
+
+    <h2>Створіть новий проект</h2>
+    <div class="step">
+        <p>Відкрийте <code>Файл &gt; Новий проект</code> і назвіть його <strong>CatchTheStar</strong>.</p>
+    </div>
+
+    <h2>Створіть спрайт гравця</h2>
+    <div class="step">
+        <ol>
+            <li>У дереві ресурсів клацніть правою кнопкою на <strong>Спрайти</strong> &rarr; <strong>Створити новий спрайт</strong></li>
+            <li>Назвіть його <code>spr_player</code></li>
+            <li>Двічі клацніть на ньому, щоб відкрити редактор спрайтів, і намалюйте простого персонажа 32&times;32
+            (космічний корабель, людину чи кошик). Натисніть <strong>Ctrl+S</strong>, щоб зберегти.</li>
+        </ol>
+    </div>
+
+    <h2>Створіть об’єкт гравця</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою на <strong>Об’єкти</strong> &rarr; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_player</code></li>
+            <li>Виберіть спрайт <code>spr_player</code></li>
+        </ol>
+    </div>
+
+    <h2>Створіть кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Клацніть правою кнопкою на <strong>Кімнати</strong> &rarr; <strong>Створити нову кімнату</strong></li>
+            <li>Назвіть її <code>room_game</code></li>
+            <li>Відкрийте кімнату й поставте <code>obj_player</code> біля <strong>нижнього краю посередині</strong></li>
+        </ol>
+    </div>
+
+    <h2>Додайте рух гравця</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть на <code>obj_player</code>, щоб відкрити редактор об’єктів</li>
+            <li>Відкрийте вкладку <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Рух ліворуч</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вліво (утримується)</span><br>
+            <span class="block block-move block-indent">встановити горизонтальну швидкість на <span class="block-num">-5</span></span>
+        </div>
+    </div>
+
+    <h2>Рух праворуч</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вправо (утримується)</span><br>
+            <span class="block block-move block-indent">встановити горизонтальну швидкість на <span class="block-num">5</span></span>
+        </div>
+    </div>
+
+    <h2>Зупинка, коли не натиснуто жодної клавіші</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Жодної клавіші</span><br>
+            <span class="block block-move block-indent">зупинити рух</span>
+        </div>
+    </div>
+
+    <div class="step">
+        <p>У вас має бути <strong>3 блоки подій</strong>.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Випробуйте гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Керуйте гравцем клавішами зі стрілками <strong>вліво</strong> і <strong>вправо</strong></li>
+            <li>Гравець може вийти за межі екрана &mdash; це ми виправимо пізніше!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати зірки, що падають.
+    </div>
+</body>
+</html>
