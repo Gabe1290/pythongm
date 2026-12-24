@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Probar y ajustar</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">¡Prueba tu juego!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>¡Pulsa F5 para jugar!</strong></p>
+    <ul>
+        <li>La sala aparece en <strong>primera persona</strong> &mdash; paredes grises, un techo azul cielo y un suelo oscuro</li>
+        <li>Las flechas <strong>izquierda</strong> y <strong>derecha</strong> te hacen girar; <strong>arriba</strong> y <strong>abajo</strong> te hacen caminar</li>
+        <li>Chocas con las paredes del borde y con los tres bloques del centro en lugar de atravesarlos</li></ul></div>
+    <h2>Si algo se ve mal</h2>
+    <table class="t"><tr><th>Lo que ves</th><th>Causa probable</th></tr>
+    <tr><td>La sala normal vista desde arriba</td><td>Falta el evento Al crearse con <strong>Habilitar vista Raycast</strong>, o está en un objeto que no está en la sala</td></tr>
+    <tr><td>Atraviesas las paredes</td><td>Falta el evento <strong>Al chocar con obj_wall</strong>, o <code>obj_wall</code> no es <strong>Sólido</strong></td></tr>
+    <tr><td>Las paredes se ven mal o aparecen huecos</td><td>Un bloque de pared está fuera de la cuadrícula de 32 píxeles, o <strong>Tamaño de casilla</strong> no es 32</td></tr>
+    <tr><td>Giras hacia el lado equivocado</td><td>Intercambia el <code>3</code> y el <code>-3</code> de los dos eventos de giro</td></tr></table>
+    <h2>Experimenta</h2>
+    <div class="step"><p>Cambia una sola cosa cada vez en <strong>Habilitar vista Raycast</strong> y vuelve a pulsar F5:</p><ul>
+        <li><strong>Campo de visión</strong> &mdash; prueba 40 (como un telescopio) y 100 (muy amplio, un poco de ojo de pez)</li>
+        <li><strong>Distancia de dibujo</strong> &mdash; prueba 3: las paredes lejanas simplemente desaparecen en el fondo</li>
+        <li><strong>Color de los muros</strong>, <strong>Color del suelo</strong>, <strong>Color del techo</strong> &mdash; crea una mazmorra o una base en Marte</li>
+        <li><strong>Columnas</strong> &mdash; con menos columnas se dibuja más rápido, pero se ve más tosco</li></ul></div>
+    <h2>¡Has creado tu primer mundo 2.5D!</h2>
+    <ul><li>Los bloques sólidos en una cuadrícula de 32 píxeles se convierten en paredes</li><li>El objeto jugador es la cámara</li>
+        <li>Un solo ángulo de mirada decide a la vez lo que ves y hacia dónde caminas</li></ul>
+    <div class="highlight"><strong>Próxima lección:</strong> las paredes son de un gris liso. En <em>Texturas, cielo y suelo</em> las pintarás con ladrillos y añadirás un cielo que se desplaza y un suelo de piedra.</div>
+</body>
+</html>

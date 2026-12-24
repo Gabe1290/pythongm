@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: La sala y las paredes</h1>
+    <p>Todo en una sala 2.5D está sobre una <strong>cuadrícula</strong> de casillas de 32&times;32 píxeles. Vamos a construir una sala de 10 casillas de ancho y 10 de alto
+    (320&times;320 píxeles) y a poner un bloque de pared en cada casilla del borde.</p>
+    <h2>Crea un proyecto nuevo</h2>
+    <div class="step"><ol>
+        <li>Ve a <code>Archivo &gt; Nuevo proyecto</code></li>
+        <li>Llámalo <strong>FirstPerson</strong> y elige la plantilla <strong>«Proyecto vacío»</strong></li></ol></div>
+    <h2>Crea los sprites</h2>
+    <div class="step"><ol>
+        <li>Crea un sprite llamado <code>spr_wall</code>. Dibuja un cuadrado de <strong>32&times;32</strong> relleno de gris claro o con un dibujo de ladrillos.</li>
+        <li>Crea un sprite llamado <code>spr_player</code>. Dibuja un cuadrado de <strong>16&times;16</strong> (de cualquier color) &mdash; nunca lo verás de verdad,
+        porque el jugador <em>es</em> la cámara, pero todo objeto necesita un sprite.</li></ol>
+        <p style="font-style: italic;">El sprite de la pared debe tener exactamente el tamaño de una casilla (32&times;32). Un sprite de pared más o menos cuadrado bloquea los cuatro lados de su casilla.</p></div>
+    <h2>Crea el objeto pared</h2>
+    <div class="step"><ol>
+        <li>Crea un objeto llamado <code>obj_wall</code> y dale el sprite <code>spr_wall</code></li>
+        <li>Marca la propiedad <strong>Sólido</strong> &mdash; es lo que le dice a la vista 2.5D «esto es una pared»</li></ol></div>
+    <h2>Crea el objeto jugador</h2>
+    <div class="step"><ol>
+        <li>Crea un objeto llamado <code>obj_player</code> con el sprite <code>spr_player</code>. Déjalo sin marcar como sólido. Su comportamiento lo añadimos en la fase 2.</li></ol></div>
+    <h2>Construye la sala</h2>
+    <div class="step"><ol>
+        <li>Crea una sala llamada <code>room_main</code>. En sus propiedades pon el <strong>ancho y el alto a 320</strong>.</li>
+        <li>Haz clic en el botón <strong>Cuadrícula</strong> de la barra de herramientas del Editor de salas para mostrar la cuadrícula. Por defecto es de <strong>32</strong> píxeles, así que los bloques se ajustan exactamente a las casillas correctas.</li>
+        <li>Coloca <code>obj_wall</code> en estas posiciones:
+        <table class="t"><tr><th>Posición (x, y)</th><th>Bloques</th></tr><tr><td><code>(0, 0) &hellip; (288, 0)</code></td><td>la fila de arriba: 10 bloques, uno cada 32 píxeles</td></tr><tr><td><code>(0, 288) &hellip; (288, 288)</code></td><td>la fila de abajo: 10 bloques</td></tr><tr><td><code>(0, 32) &hellip; (0, 256)</code></td><td>la columna izquierda, entre las esquinas: 8 bloques</td></tr><tr><td><code>(288, 32) &hellip; (288, 256)</code></td><td>la columna derecha: 8 bloques</td></tr><tr><td><code>(128, 128), (160, 128), (128, 160)</code></td><td>tres bloques en el interior, para que haya algo que mirar</td></tr></table></li>
+        <li>Coloca <strong>un</strong> <code>obj_player</code> en <code>(48, 48)</code> &mdash; dentro de la sala, lejos de las paredes.</li></ol></div>
+    <div class="info"><strong>Por qué la sala es pequeña:</strong> la ventana del juego toma el tamaño de la sala, así que una sala de 320&times;320 da una vista de 320&times;320.
+    Más adelante puedes construir salas más grandes &mdash; solo mantén cada pared en la cuadrícula de 32 píxeles.</div>
+    <div class="info">Haz clic en «Siguiente» para darle vida a la sala.</div>
+</body>
+</html>
