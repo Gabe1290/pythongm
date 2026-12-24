@@ -36,6 +36,8 @@ Ou téléchargez le fichier ZIP depuis la [page des releases](https://github.com
 
 ### Étape 3 : Créer un environnement virtuel
 
+Un environnement virtuel garde les dépendances de PyGameMaker à part du reste du système :
+
 ```bash
 python -m venv venv
 ```
@@ -79,6 +81,33 @@ Au premier lancement de PyGameMaker, vous verrez :
 
 ---
 
+## Créer votre premier projet
+
+1. Allez dans **Fichier > Nouveau projet**
+2. Choisissez un emplacement et un nom pour votre projet
+3. Un nouveau dossier de projet est créé avec la structure standard
+
+---
+
+## Structure d'un projet
+
+Chaque projet PyGameMaker contient :
+
+```
+mon_projet/
+├── project.json      # Paramètres du projet
+├── sprites/          # Images des sprites
+├── sounds/           # Fichiers audio
+├── backgrounds/      # Images d'arrière-plan
+├── objects/          # Définitions des objets du jeu
+├── rooms/            # Disposition des niveaux
+├── fonts/            # Polices
+├── scripts/          # Scripts personnalisés
+└── data/             # Fichiers de données personnalisés
+```
+
+---
+
 ## Changer de langue
 
 PyGameMaker prend en charge plusieurs langues :
@@ -87,7 +116,7 @@ PyGameMaker prend en charge plusieurs langues :
 2. Sélectionnez votre langue préférée dans le menu
 3. Redémarrez PyGameMaker pour appliquer le changement
 
-Langues disponibles : anglais, français, allemand, italien, espagnol, portugais, slovène, ukrainien, russe
+Langues disponibles : anglais, français, allemand, italien, espagnol, portugais, slovène, ukrainien, russe, polonais, japonais, chinois
 
 ---
 
@@ -98,3 +127,31 @@ Langues disponibles : anglais, français, allemand, italien, espagnol, portugais
 - [[Editeur_Salles_fr]] - Concevez vos niveaux
 - [[Evenements_Actions_fr]] - Comprenez la logique du jeu
 - [[FAQ_fr]] - Questions fréquemment posées
+
+---
+
+## Dépannage
+
+### Python introuvable
+Vérifiez que Python est installé et ajouté au PATH. Lancez `python --version` pour le vérifier.
+
+### Dépendances manquantes
+Si vous obtenez des erreurs d'importation, réinstallez les dépendances :
+```bash
+pip install -r requirements.txt --force-reinstall
+```
+
+### Problèmes d'affichage
+Sous Linux, Qt (la bibliothèque graphique sur laquelle repose PyGameMaker) a besoin de
+quelques bibliothèques système que `pip` n'installe pas :
+```bash
+sudo apt-get install -y libegl1 libxkbcommon0 libxcb-cursor0 \
+    libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libasound2-dev libgl1-mesa-dev
+```
+
+---
+
+## Obtenir de l'aide
+
+- [GitHub Issues](https://github.com/Gabe1290/pythongm/issues) - Signaler un bug ou demander une fonctionnalité
+- [[FAQ_fr]] - Questions fréquentes et réponses

@@ -116,7 +116,7 @@ O PyGameMaker suporta vários idiomas:
 2. Selecione o seu idioma preferido no menu
 3. Reinicie o PyGameMaker para aplicar a alteração
 
-Idiomas disponíveis: Inglês, Francês, Alemão, Italiano, Espanhol, Português, Esloveno, Ucraniano, Russo
+Idiomas disponíveis: Inglês, Francês, Alemão, Italiano, Espanhol, Português, Esloveno, Ucraniano, Russo, Polonês, Japonês, Chinês
 
 ---
 
