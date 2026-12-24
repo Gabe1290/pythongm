@@ -162,6 +162,18 @@
                 "03_monster_and_lives.html",
                 "04_the_exit.html"
             ]
+        },
+        {
+            "title": "2.5D: HUD e minimappa",
+            "folder": "14_raycast_hud_minimap",
+            "description": "Mostra punteggio, vite, una minimappa e una barra di stato in stile DOOM sopra la tua vista in prima persona",
+            "thumbnail": "thumbnails/14_raycast_hud_minimap.png",
+            "pages": [
+                "01_introduction.html",
+                "02_score_and_lives.html",
+                "03_minimap.html",
+                "04_status_bar.html"
+            ]
         }
     ]
 }

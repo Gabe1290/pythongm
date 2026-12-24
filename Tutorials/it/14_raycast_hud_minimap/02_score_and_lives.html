@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: Punteggio e vite</h1>
+    <p>Nella Lezione 13 il punteggio cambiava, ma non lo vedevi. La vista 3D disegna solo il mondo; tutto ciò che sta sopra viene da un evento <strong>Quando disegnare</strong>.</p>
+    <h2>Aggiungi un evento Quando disegnare</h2>
+    <div class="step"><ol>
+        <li>Apri <code>obj_player</code> e aggiungi un evento <strong>Quando disegnare</strong></li>
+        <li>Aggiungi queste azioni:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Quando disegnare</span><br>
+        <span class="block block-move block-indent">Imposta colore di disegno Colore: <span class="block-text">#ffffff</span></span><br>
+        <span class="block block-move block-indent">Mostra punteggio a x: <span class="block-num">8</span> y: <span class="block-num">8</span> titolo <span class="block-text">Score: </span></span><br>
+        <span class="block block-move block-indent">Mostra vite a x: <span class="block-num">230</span> y: <span class="block-num">6</span> sprite: <span class="block-text">spr_player</span></span><br>
+        </div>
+        <div class="highlight"><strong>Imposta prima il colore.</strong> <strong>Disegna testo</strong> è nero se non dici altrimenti &mdash; invisibile contro un muro scuro &mdash; mentre <strong>Mostra punteggio</strong> è bianco. Impostare il colore una volta in cima all'evento Quando disegnare rende tutto prevedibile.</div></div>
+    <div class="info"><strong>L'oggetto dell'HUD deve essere visibile.</strong> Il suo evento Quando disegnare viene eseguito solo mentre l'oggetto è visibile. Il tuo giocatore è la telecamera, e una telecamera non viene mai disegnata nella vista 3D &mdash; ma l'oggetto in sé è ancora <em>visibile</em>, quindi il suo evento Quando disegnare funziona. Se metti l'HUD in un oggetto separato, lascia spuntato <strong>Visibile</strong>, altrimenti non comparirà niente.</div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Provalo!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Premi F5!</strong></p>
+    <ul><li>Il punteggio compare in alto a sinistra, e una piccola icona per ogni vita in alto a destra</li>
+        <li>Prendi una gemma: il punteggio sale. Tocca il mostro: un'icona scompare</li></ul></div>
+    <div class="info">Clicca su "Avanti" per aggiungere una mappa.</div>
+</body>
+</html>

@@ -26,7 +26,7 @@ the resume state.
 | 11_raycast_first_steps | 4 | [x] | [x] | [ ] | [ ] | [ ] | — |
 | 12_raycast_textures | 4 | [x] | [x] | [ ] | [ ] | [ ] | — |
 | 13_raycast_goals_monsters | 4 | [x] | [x] | [ ] | [ ] | [ ] | — |
-| 14_raycast_hud_minimap | 4 | [ ] | [x] | [ ] | [ ] | [ ] | — |
+| 14_raycast_hud_minimap | 4 | [x] | [x] | [ ] | [ ] | [ ] | — |
 | 15_fruit_fusion | 6 | [ ] | [x] | [ ] | [ ] | [ ] | [ ] |
 | 16_fruit_basket | 6 | [ ] | [x] | [ ] | [ ] | [ ] | [ ] |
 | 17_microbit_intro | 4 | [ ] | [x] | [ ] | [ ] | [ ] | [ ] |
