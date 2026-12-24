@@ -57,6 +57,18 @@ Ker je razširitev mogoče izklopiti, vam PyGameMaker pomaga preprečiti presene
 
 ---
 
+## Katera dejanja razširitev so vidna v orodjarni
+
+Ali je razširitev omogočena (glejte zgoraj), odloča, ali njena dejanja sploh obstajajo. **Druga** nastavitev, za vsak projekt posebej, odloča, ali so vidna v Blockly orodjarni *tega* projekta in v menijih »Dodaj dejanje« / »Dodaj dogodek«: **Datoteka → Nastavitve projekta → Razširitve**, eno potrditveno polje za vsako omogočeno razširitev.
+
+- Projekt, ki dejanja razširitve **že uporablja**, prikaže njeno polje označeno in zaklenjeno — projekt je od nje odvisen, zato izklop ni na voljo. Namig (ali oznaka) pove, koliko dejanj je od nje odvisnih.
+- Če označite razširitev, ki je še niste uporabili, so njena dejanja takoj na voljo za vlečenje, ne da bi morali prej enega uporabiti ročno.
+- To velja poleg prednastavitve blokov projekta (za začetnike, srednja, …) — dejanja aktivne razširitve so vidna v **vsaki** prednastavitvi, tudi za začetnike, ker prednastavitev te razširitve ne pozna in o njej nima mnenja.
+
+Sprememba velja takoj v že odprtih urejevalnikih — ponovni zagon ni potreben (za razliko od splošnega stikala zgoraj, ki potrebuje ponovni zagon, ker se dejanja registrirajo ob zagonu).
+
+---
+
 ## Razširitve in vtičniki
 
 Oboje dodaja dejanja; razlikujeta se le v pakiranju:

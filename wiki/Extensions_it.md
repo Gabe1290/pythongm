@@ -57,6 +57,18 @@ Poiché un'estensione può essere disattivata, PyGameMaker ti aiuta a evitare so
 
 ---
 
+## Quali azioni delle estensioni compaiono nella casella degli strumenti
+
+Che un'estensione sia attivata (vedi sopra) decide se le sue azioni esistono. Una **seconda** impostazione, per progetto, decide se compaiono nella casella degli strumenti Blockly di *questo* progetto e nei menu «Aggiungi azione» / «Aggiungi evento»: **File → Impostazioni progetto → Estensioni**, una casella di controllo per ogni estensione attivata.
+
+- Un progetto che **usa già** le azioni di un'estensione mostra la sua casella spuntata e bloccata — il progetto ne dipende, quindi non viene proposto di disattivarla. Passando il mouse (o nell'etichetta) si vede quante azioni ne dipendono.
+- Spuntare un'estensione non ancora usata rende subito disponibili le sue azioni da trascinare, senza doverne usare prima una a mano.
+- Questo si aggiunge al preset di blocchi (Principiante, Intermedio, …) del progetto — le azioni di un'estensione attiva compaiono in **ogni** preset, anche in Principiante, perché il preset non conosce quell'estensione e non ha un'opinione su di essa.
+
+La modifica vale subito negli editor già aperti — senza riavvio (a differenza dell'interruttore globale qui sopra, che richiede un riavvio perché le azioni vengono registrate all'avvio).
+
+---
+
 ## Estensioni e plugin
 
 Entrambi aggiungono azioni; differiscono solo nel confezionamento:

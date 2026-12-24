@@ -62,6 +62,18 @@ Da eine Erweiterung abgeschaltet werden kann, hilft Ihnen PyGameMaker, böse
 
 ---
 
+## Welche Erweiterungsaktionen in der Werkzeugleiste erscheinen
+
+Ob eine Erweiterung aktiviert ist (siehe oben), entscheidet, ob ihre Aktionen überhaupt existieren. Eine **zweite**, projektbezogene Einstellung entscheidet, ob sie in der Blockly-Werkzeugleiste *dieses* Projekts und in den Menüs „Aktion hinzufügen“ / „Ereignis hinzufügen“ erscheinen: **Datei → Projekteinstellungen → Erweiterungen**, ein Kontrollkästchen pro aktivierter Erweiterung.
+
+- Ein Projekt, das die Aktionen einer Erweiterung **bereits verwendet**, zeigt deren Kontrollkästchen angekreuzt und gesperrt — das Projekt hängt davon ab, also wird Ausschalten nicht angeboten. Der Tooltip (oder die Beschriftung) zeigt, wie viele Aktionen davon abhängen.
+- Wer eine noch nicht verwendete Erweiterung ankreuzt, kann ihre Aktionen sofort hineinziehen, ohne erst eine von Hand zu verwenden.
+- Das gilt zusätzlich zum Block-Preset (Anfänger, Fortgeschrittene, …) des Projekts — die Aktionen einer aktiven Erweiterung erscheinen in **jedem** Preset, auch im Anfänger-Preset, denn das Preset selbst kennt die Erweiterung nicht und hat daher keine Meinung dazu.
+
+Das Umschalten wirkt sofort in bereits geöffneten Editoren — kein Neustart nötig (anders als der globale Ein/Aus-Schalter oben, der einen Neustart braucht, weil Aktionen beim Start registriert werden).
+
+---
+
 ## Erweiterungen und Plugins
 
 Beide fügen Aktionen hinzu; sie unterscheiden sich nur in der Verpackung:

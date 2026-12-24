@@ -58,6 +58,18 @@ Como una extensión puede desactivarse, PyGameMaker te ayuda a evitar sorpresas:
 
 ---
 
+## Qué acciones de extensión aparecen en la caja de herramientas
+
+Que una extensión esté activada (ver arriba) decide si sus acciones existen. Un **segundo** ajuste, por proyecto, decide si aparecen en la caja de herramientas de Blockly de *este* proyecto y en los menús «Añadir acción» / «Agregar evento»: **Archivo → Configuración del proyecto → Extensiones**, una casilla por cada extensión activada.
+
+- Un proyecto que **ya usa** las acciones de una extensión muestra su casilla marcada y bloqueada — el proyecto depende de ella, así que no se ofrece desactivarla. Al pasar el ratón (o en la etiqueta) se ve cuántas acciones dependen de ella.
+- Marcar una extensión que aún no has usado pone sus acciones a tu disposición para arrastrarlas, sin tener que usar una a mano primero.
+- Esto se suma al preset de bloques (Principiante, Intermedio, …) del proyecto — las acciones de una extensión activa aparecen en **todos** los presets, también en Principiante, porque el preset no conoce esa extensión y no tiene opinión sobre ella.
+
+El cambio se aplica al instante en los editores ya abiertos — sin reiniciar (a diferencia del interruptor global de arriba, que necesita un reinicio porque las acciones se registran al arrancar).
+
+---
+
 ## Extensiones y complementos (plugins)
 
 Ambos añaden acciones; solo difieren en el empaquetado:
