@@ -14,155 +14,173 @@ Objekte sind die Grundbausteine Ihres Spiels. Sie stehen für alles vom Spieler
 ## Den Objekt-Editor öffnen
 
 1. Doppelklicken Sie auf ein vorhandenes Objekt im Ressourcenbaum, oder
-2. Rechtsklick auf **Objekte** > **Objekt erstellen**
+2. Rechtsklick auf **Objekte** > **➕ Neues … erstellen...** (der erste Menüeintrag)
 
-![Der Objekt-Editor: eine Ereignisliste links (Create, Step, mehrere
-Collision-Ereignisse, Keyboard, Keine Leben mehr, Spielstart),
-Objekteigenschaften (Sprite, Parent, Visible/Persistent/Solid) rechts,
-und die Tabs Event List / Blockly / Code-Editor, mit denen Sie festlegen,
-wie Sie die Aktionen jedes Ereignisses bearbeiten](images/object-editor.png)
+![Der Objekt-Editor: links eine Ereignisliste (Erstellen, Schritt, mehrere
+Kollisions-Ereignisse, Tastatur, Keine Leben mehr, Spielstart), rechts die
+Objekteigenschaften (Sprite, Übergeordnet, Sichtbar/Persistent/Fest) und die
+Tabs Ereignisliste / Blockly / Code-Editor, mit denen Sie wählen, wie Sie die
+Aktionen jedes Ereignisses schreiben](images/object-editor.png)
 
 ---
 
 ## Objekt-Eigenschaften
 
+### Grundeigenschaften
+
 | Eigenschaft | Beschreibung |
 |-------------|--------------|
-| **Name** | Eindeutiger Bezeichner für das Objekt (z. B. `obj_spieler`) |
-| **Sprite** | Die visuelle Darstellung des Objekts |
-| **Sichtbar** | Ob das Objekt gezeichnet wird (Standard: ja) |
-| **Solid** | Wird für die Kollisionserkennung mit soliden Objekten verwendet |
-| **Tiefe** | Zeichenreihenfolge (niedriger = wird oben gezeichnet) |
-| **Persistent** | Das Objekt überlebt Raumwechsel |
-| **Eltern-Objekt** | Vererbung gemeinsamer Eigenschaften/Events von einem anderen Objekt |
+| **Sprite** | Das Bild, das das Objekt zeigt |
+| **Übergeordnet** | Ein Objekt, von dem dieses erbt (Ereignisse, auch Kollisionen) |
+| **Tiefe** | Zeichenreihenfolge: eine niedrigere Tiefe wird weiter vorn gezeichnet |
+| **Sichtbar** | Ob das Objekt gezeichnet wird (Standard: an) |
+| **Persistent** | Das Objekt übersteht einen Raumwechsel |
+| **Zerstört bleiben** | Einmal zerstört, kommt es nicht zurück, wenn der Raum neu startet |
+| **Fest** | Feste Objekte blockieren die Bewegung |
+
+Der **Name** des Objekts (z. B. `obj_player`) ist sein Name im Ressourcenbaum; benennen Sie
+es dort um.
 
 ### Namenskonvention
 
 Verwenden Sie das Präfix `obj_` für Objekte:
-- `obj_spieler`
-- `obj_gegner`
-- `obj_muenze`
-- `obj_wand`
+- `obj_player`
+- `obj_enemy`
+- `obj_coin`
+- `obj_wall`
 
 ---
 
-## Events
+## Ereignisse
 
-Events sind Auslöser, die die Ausführung von Aktionen bewirken. Klicken Sie
-auf „Event hinzufügen", um eines hinzuzufügen.
+Ereignisse sind Auslöser, die Aktionen ausführen. Klicken Sie auf **+ Ereignis hinzufügen**, um eines hinzuzufügen.
 
-### Häufige Events
+### Häufige Ereignisse
 
-| Event | Wann es auslöst |
-|-------|------------------|
+| Ereignis | Wann es ausgelöst wird |
+|----------|------------------------|
 | **Erstellen** | Einmal, wenn eine Instanz erstellt wird |
 | **Zerstören** | Wenn die Instanz zerstört wird |
-| **Schritt** | Bei jedem Spielframe (60-mal pro Sekunde) |
+| **Schritt** | In jedem Spielschritt (standardmäßig 60-mal pro Sekunde) |
+| **Schrittbeginn** / **Schrittende** | Am Anfang / Ende jedes Schritts |
 | **Zeichnen** | Während der Zeichenphase |
-| **Alarm [0-11]** | Wenn ein Alarm-Timer null erreicht |
+| **GUI zeichnen** | Über allem, ohne sich mit der Ansicht zu bewegen (für Punkte oder ein HUD) |
+| **Wecker [0-11]** | Wenn ein Wecker null erreicht |
 
-### Tastatur-Events
+### Tastatur-Ereignisse
 
-| Event | Wann es auslöst |
-|-------|------------------|
-| **Key Press** | Einmal, wenn eine Taste gedrückt wird |
-| **Key Release** | Einmal, wenn eine Taste losgelassen wird |
-| **Keyboard** | Bei jedem Frame, solange eine Taste gehalten wird |
-| **No Key** | Wenn keine Taste gedrückt ist |
+| Ereignis | Wann es ausgelöst wird |
+|----------|------------------------|
+| **Taste gedrückt** | Einmal, wenn eine Taste gedrückt wird |
+| **Taste losgelassen** | Einmal, wenn eine Taste losgelassen wird |
+| **Tastatur (gehalten)** | In jedem Schritt, solange eine Taste gehalten wird |
+| **Tastatur <keine Taste>** | In jedem Schritt, solange keine Taste gedrückt ist |
 
-### Maus-Events
+### Maus-Ereignisse
 
-| Event | Wann es auslöst |
-|-------|------------------|
-| **Mouse Button** | Bei einem Klick auf die Instanz |
-| **Global Mouse** | Bei einem Klick irgendwo |
-| **Mouse Enter** | Wenn der Cursor die Instanz betritt |
-| **Mouse Leave** | Wenn der Cursor die Instanz verlässt |
+Die Liste der Maus-Ereignisse ist auf Englisch:
 
-### Kollisions-Events
+| Ereignis | Wann es ausgelöst wird |
+|----------|------------------------|
+| **Mouse <Left Button>** (Right, Middle) | Wenn diese Taste gedrückt wird -- irgendwo im Fenster |
+| **Mouse <Left Released>** (Right, Middle) | Wenn diese Taste losgelassen wird |
+| **Mouse <Move>** | Wenn sich die Maus bewegt |
 
-| Event | Wann es auslöst |
-|-------|------------------|
-| **Collision with [Objekt]** | Bei Berührung mit einem anderen Objekttyp |
+Die Liste bietet weitere Ereignisse an (Mausrad, Betreten/Verlassen, Ziehen, Doppelklick...),
+aber das Spiel führt sie noch nicht aus.
 
-### Sonstige Events
+### Kollisions-Ereignisse
 
-| Event | Wann es auslöst |
-|-------|------------------|
-| **Außerhalb des Raums** | Wenn die Instanz den Room verlässt |
-| **Raumgrenze berührt** | Wenn die Instanz den Rand des Rooms berührt |
+| Ereignis | Wann es ausgelöst wird |
+|----------|------------------------|
+| **Kollision mit …** [Objekt] | Wenn die Instanz beginnt, eine Instanz dieses Objekts zu berühren |
+
+### Weitere Ereignisse
+
+| Ereignis | Wann es ausgelöst wird |
+|----------|------------------------|
+| **Außerhalb des Raums** | Wenn die Instanz ganz außerhalb des Raums ist |
+| **Raumgrenze berührt** | Wenn die Instanz den Rand des Raums überlappt |
 | **Spielstart** | Einmal, wenn das Spiel beginnt |
-| **Spielende** | Einmal, wenn das Spiel beendet wird |
-| **Raumstart** | Beim Betreten eines Rooms |
-| **Raumende** | Beim Verlassen eines Rooms |
+| **Spielende** | Einmal, wenn das Spiel geschlossen wird |
+| **Raumstart** | Beim Betreten eines Raums |
+| **Raumende** | Beim Verlassen eines Raums |
+| **Animationsende** | Wenn die Animation des Sprites ihr letztes Bild erreicht |
+| **Keine Leben mehr** / **Keine Gesundheit mehr** | Wenn Leben / Gesundheit auf 0 fallen |
 
 ---
 
 ## Aktionen
 
-Aktionen sind Operationen, die ausgeführt werden, wenn ein Event auslöst.
-Jedes Event kann mehrere Aktionen haben, die der Reihe nach ausgeführt werden.
+Aktionen sind Operationen, die ausgeführt werden, wenn Ereignisse auslösen. Jedes Ereignis kann mehrere Aktionen haben, die nacheinander ablaufen.
 
 ### Bewegungs-Aktionen
-- **Geschwindigkeit setzen** — Bewegungsgeschwindigkeit festlegen
-- **Richtung setzen** — Bewegungsrichtung festlegen (0-360 Grad)
-- **Horizontale Geschwindigkeit setzen** — hspeed festlegen
-- **Vertikale Geschwindigkeit setzen** — vspeed festlegen
-- **Zu Punkt bewegen** — Zu Koordinaten bewegen
-- **Jump to Position** — Sofort zu Koordinaten teleportieren
-- **Zur Startposition springen** — Zurück zur Erstellungsposition
-- **Zu zufälliger Position springen** — An eine zufällige Position teleportieren
+
+- **Geschwindigkeit setzen** - Bewegungsgeschwindigkeit festlegen
+- **Richtung setzen** - Bewegungsrichtung festlegen (0-360 Grad)
+- **Horizontale Geschwindigkeit setzen** - Geschwindigkeit nach links/rechts festlegen
+- **Vertikale Geschwindigkeit setzen** - Geschwindigkeit nach oben/unten festlegen
+- **Zu Punkt bewegen** - Auf Koordinaten zubewegen
+- **Zu Position springen** - Sofort an Koordinaten versetzen
+- **Zur Startposition springen** - Zur Startposition zurückkehren
+- **Zu zufälliger Position springen** - An eine zufällige Stelle versetzen
 
 ### Instanz-Aktionen
-- **Instanz erstellen** — Ein neues Objekt erzeugen
-- **Instanz zerstören** — Die aktuelle Instanz entfernen
-- **Instanz ändern** — In einen anderen Objekttyp verwandeln
 
-### Zeitsteuerungs-Aktionen
-- **Wecker stellen** — Einen Countdown-Timer starten
-- **Warten** — Ausführung kurz pausieren
+- **Instanz erstellen** - Ein neues Objekt erzeugen
+- **Instanz zerstören** - Die aktuelle Instanz entfernen
+- **Instanz ändern** - In einen anderen Objekttyp verwandeln
+
+### Zeit-Aktionen
+
+- **Wecker stellen** - Einen Countdown starten
+- **Warten** - Die Ausführung kurz anhalten
 
 ### Zeichen-Aktionen
-- **Sprite zeichnen** — Ein Sprite zeichnen
-- **Text zeichnen** — Text auf dem Bildschirm anzeigen
-- **Rechteck zeichnen** — Ein gefülltes oder umrandetes Rechteck zeichnen
-- **Punkte zeichnen** — Den aktuellen Punktestand anzeigen
-- **Leben zeichnen** — Verbleibende Leben anzeigen
-- **Gesundheitsbalken zeichnen** — Gesundheitsbalken anzeigen
 
-### Score/Leben/Gesundheit
-- **Punkte setzen** — Punktestand ändern
-- **Leben setzen** — Lebenszahl ändern
-- **Gesundheit setzen** — Gesundheitswert ändern
-- **Punkte testen** — Punktestand-Bedingung prüfen
-- **Leben testen** — Lebenszahl-Bedingung prüfen
-- **Gesundheit testen** — Gesundheits-Bedingung prüfen
+- **Sprite zeichnen** - Ein Sprite-Bild zeichnen
+- **Text zeichnen** - Text auf dem Bildschirm anzeigen
+- **Rechteck zeichnen** - Ein gefülltes oder umrandetes Rechteck zeichnen
+- **Punkte zeichnen** - Die aktuellen Punkte anzeigen
+- **Leben zeichnen** - Die verbleibenden Leben anzeigen
+- **Gesundheitsbalken zeichnen** - Einen Gesundheitsbalken anzeigen
 
-### Room-Aktionen
-- **Nächster Raum** — Zum nächsten Room gehen
-- **Vorheriger Raum** — Zum vorherigen Room gehen
-- **Raum neu starten** — Den aktuellen Room zurücksetzen
-- **Zu Raum gehen** — Zu einem bestimmten Room springen
+### Punkte, Leben und Gesundheit
 
-### Sound-Aktionen
-- **Klang abspielen** — Einen Soundeffekt abspielen
-- **Klang stoppen** — Einen abgespielten Sound stoppen
-- **Musik abspielen** — Hintergrundmusik abspielen
-- **Musik stoppen** — Hintergrundmusik stoppen
+- **Punkte setzen** - Den Punktestand ändern
+- **Leben setzen** - Die Anzahl der Leben ändern
+- **Gesundheit setzen** - Den Gesundheitswert ändern
+- **Punkte testen** - Eine Bedingung zu den Punkten prüfen
+- **Leben testen** - Eine Bedingung zu den Leben prüfen
+- **Gesundheit testen** - Eine Bedingung zur Gesundheit prüfen
+
+### Raum-Aktionen
+
+- **Nächster Raum** - Zum nächsten Raum gehen
+- **Vorheriger Raum** - Zum vorherigen Raum gehen
+- **Raum neu starten** - Den aktuellen Raum zurücksetzen
+- **Zu Raum gehen** - Zu einem bestimmten Raum springen
+
+### Klang-Aktionen
+
+- **Klang abspielen** - Einen Soundeffekt abspielen
+- **Klang stoppen** - Einen laufenden Klang stoppen
+- **Musik abspielen** - Hintergrundmusik abspielen
+- **Musik stoppen** - Die Hintergrundmusik stoppen
 
 ### Variablen-Aktionen
-- **Variable setzen** — Einer Variable einen Wert zuweisen
-- **Variable testen** — Eine Variablen-Bedingung prüfen
+
+- **Variable setzen** - Einer Variablen einen Wert zuweisen
+- **Variable testen** - Eine Bedingung zu einer Variablen prüfen
 
 ---
 
 ## Visuelle Programmierung mit Blockly
 
-Anstatt die Aktionsliste zu verwenden, können Sie zum **Blockly**-Tab
-wechseln, um visuell zu programmieren:
+Statt der Aktionsliste können Sie für visuelle Programmierung zum Tab **Blockly** wechseln:
 
 1. Öffnen Sie ein Objekt
-2. Klicken Sie auf den **Blockly**-Tab
+2. Klicken Sie auf den Tab **Blockly**
 3. Ziehen Sie Blöcke aus der Werkzeugleiste, um Logik zu erstellen
 4. Blöcke rasten ineinander ein und bilden vollständige Programme
 
@@ -170,27 +188,46 @@ Siehe [[Visuelle_Programmierung_de]] für weitere Details.
 
 ---
 
-## Tipps und bewährte Praktiken
+## Tipps und bewährte Vorgehensweisen
 
 ### Organisation
-- Geben Sie Objekten beschreibende Namen
-- Gruppieren Sie verwandte Objekte mit ähnlichen Präfixen
-- Verwenden Sie das Create-Event nur zur Initialisierung
+- Geben Sie Objekten aussagekräftige Namen
+- Fassen Sie zusammengehörige Objekte mit ähnlichen Präfixen zusammen
+- Verwenden Sie das Erstellen-Ereignis nur zur Initialisierung
 
 ### Leistung
-- Vermeiden Sie aufwendige Berechnungen im Step-Event
-- Verwenden Sie Alarme statt manuell Frames zu zählen
-- Zerstören Sie Instanzen, die den Room verlassen
+- Vermeiden Sie aufwendige Berechnungen im Schritt-Ereignis
+- Verwenden Sie Wecker, statt Schritte von Hand zu zählen
+- Zerstören Sie Instanzen, die den Raum verlassen
 
 ### Fehlersuche
 - Verwenden Sie die Aktion **Nachricht anzeigen**, um Werte anzuzeigen
 - Prüfen Sie die Konsolenausgabe auf Fehler
-- Testen Sie häufig während der Entwicklung
+- Testen Sie oft, während Sie bauen
+
+---
+
+## Beispiel: einfache Gegner-KI
+
+```
+Ereignis Erstellen:
+  - Wecker[0] stellen = 60 (1 Sekunde bei 60 FPS)
+  - Richtung setzen = random(360)
+  - Geschwindigkeit setzen = 2
+
+Ereignis Wecker[0]:
+  - Richtung setzen = random(360)
+  - Wecker[0] stellen = 60
+
+Kollision mit obj_player:
+  - Leben setzen relativ = -1
+  - Instanz zerstören
+```
 
 ---
 
 ## Nächste Schritte
 
-- [[Raum_Editor_de]] - Platzieren Sie Objekte in Ihren Spiel-Räumen
-- [[Events_und_Aktionen_de]] - Vollständige Referenz aller Events und Aktionen
+- [[Raum_Editor_de]] - Platzieren Sie Objekte in Ihren Spielräumen
+- [[Events_und_Aktionen_de]] - Vollständige Referenz aller Ereignisse und Aktionen
 - [[Visuelle_Programmierung_de]] - Lernen Sie die Blockly-Blockprogrammierung

@@ -12,204 +12,221 @@ elementos de interface.
 
 ---
 
-## Abrir o Editor de Objetos
+## Abrir o editor de objetos
 
-1. Clique duas vezes num objeto existente na árvore de recursos, ou
-2. Clique com o botão direito em **Objects** > **Create Object**
+1. Dê um clique duplo num objeto existente na árvore de recursos, ou
+2. Clique com o botão direito em **Objetos** > **➕ Criar Novo(a)...** (o primeiro item do menu)
 
-![O Editor de Objetos: uma lista de eventos à esquerda (Create, Step,
-vários eventos Collision, Keyboard, Sem vidas, Início do jogo),
-propriedades do objeto (sprite, parent, Visible/Persistent/Solid) à
-direita, e os separadores Event List / Blockly / Editor de Código que
-mudam a forma de editar as ações de cada evento](images/object-editor.png)
+![O editor de objetos: à esquerda uma lista de eventos (Criação, Passo, vários
+eventos de colisão, Teclado, Sem vidas, Início do jogo), à direita as
+propriedades do objeto (Sprite, Pai, Visível/Persistente/Sólido) e as abas
+Lista de Eventos / Blockly / Editor de Código, que escolhem como você escreve
+as ações de cada evento](images/object-editor.png)
 
 ---
 
-## Propriedades do Objeto
+## Propriedades do objeto
+
+### Propriedades básicas
 
 | Propriedade | Descrição |
-|-----------|-------------|
-| **Name** | Identificador único para o objeto (ex. `obj_jogador`) |
-| **Sprite** | A representação visual do objeto |
-| **Visible** | Se o objeto é desenhado (padrão: sim) |
-| **Solid** | Usado para deteção de colisão com objetos sólidos |
-| **Depth** | Ordem de desenho (menor = desenhado por cima) |
-| **Persistent** | O objeto sobrevive a mudanças de sala |
-| **Parent Object** | Herda propriedades/eventos comuns de outro objeto |
+|-------------|-----------|
+| **Sprite** | A imagem que o objeto mostra |
+| **Pai** | Um objeto do qual este herda (eventos, colisões incluídas) |
+| **Profundidade** | Ordem de desenho: uma profundidade menor é desenhada na frente |
+| **Visível** | Se o objeto é desenhado (padrão: sim) |
+| **Persistente** | O objeto sobrevive às mudanças de sala |
+| **Permanece destruído** | Uma vez destruído, não volta quando a sala reinicia |
+| **Sólido** | Objetos sólidos bloqueiam o movimento |
 
-### Convenção de Nomes
+O **nome** do objeto (ex.: `obj_player`) é o seu nome na árvore de recursos; renomeie-o lá.
+
+### Convenção de nomes
 
 Use o prefixo `obj_` para os objetos:
-- `obj_jogador`
-- `obj_inimigo`
-- `obj_moeda`
-- `obj_parede`
+- `obj_player`
+- `obj_enemy`
+- `obj_coin`
+- `obj_wall`
 
 ---
 
 ## Eventos
 
-Eventos são gatilhos que causam a execução de ações. Clique em "Add
-Event" para adicionar um.
+Eventos são gatilhos que fazem as ações serem executadas. Clique em **+ Adicionar Evento** para adicionar um.
 
-### Eventos Comuns
+### Eventos comuns
 
-| Evento | Quando Dispara |
-|-------|------------------|
+| Evento | Quando dispara |
+|--------|----------------|
 | **Criação** | Uma vez, quando uma instância é criada |
 | **Destruição** | Quando a instância é destruída |
-| **Passo** | A cada quadro do jogo (60 vezes por segundo) |
+| **Passo** | A cada passo do jogo (60 vezes por segundo por padrão) |
+| **Início do passo** / **Fim do passo** | No início / no fim de cada passo |
 | **Desenho** | Durante a fase de desenho |
-| **Alarm [0-11]** | Quando um temporizador de alarme chega a zero |
+| **Desenho da interface** | Por cima de tudo, sem se mover com a visualização (para um placar ou um HUD) |
+| **Alarme [0-11]** | Quando um alarme chega a zero |
 
-### Eventos de Teclado
+### Eventos de teclado
 
-| Evento | Quando Dispara |
-|-------|------------------|
-| **Key Press** | Uma vez, quando uma tecla é pressionada |
-| **Key Release** | Uma vez, quando uma tecla é solta |
-| **Keyboard** | A cada quadro enquanto uma tecla está pressionada |
-| **No Key** | Quando nenhuma tecla está pressionada |
+| Evento | Quando dispara |
+|--------|----------------|
+| **Tecla pressionada** | Uma vez, quando uma tecla é pressionada |
+| **Tecla solta** | Uma vez, quando uma tecla é solta |
+| **Teclado (mantido)** | A cada passo enquanto uma tecla é mantida |
+| **Teclado <nenhuma tecla>** | A cada passo enquanto nenhuma tecla é pressionada |
 
-### Eventos de Rato
+### Eventos de mouse
 
-| Evento | Quando Dispara |
-|-------|------------------|
-| **Mouse Button** | Ao clicar na instância |
-| **Global Mouse** | Ao clicar em qualquer lugar |
-| **Mouse Enter** | Quando o cursor entra na instância |
-| **Mouse Leave** | Quando o cursor sai da instância |
+A lista de eventos de mouse está em inglês:
 
-### Eventos de Colisão
+| Evento | Quando dispara |
+|--------|----------------|
+| **Mouse <Left Button>** (Right, Middle) | Quando esse botão é pressionado -- em qualquer lugar da janela |
+| **Mouse <Left Released>** (Right, Middle) | Quando esse botão é solto |
+| **Mouse <Move>** | Quando o mouse se move |
 
-| Evento | Quando Dispara |
-|-------|------------------|
-| **Collision with [objeto]** | Ao tocar noutro tipo de objeto |
+A lista oferece mais eventos (roda, entrar/sair, arrastar, clique duplo...), mas o jogo ainda
+não os executa.
 
-### Outros Eventos
+### Eventos de colisão
 
-| Evento | Quando Dispara |
-|-------|------------------|
-| **Fora da sala** | Quando a instância sai da sala |
-| **Toca a borda da sala** | Quando a instância toca a borda da sala |
-| **Início do jogo** | Uma vez, ao iniciar o jogo |
-| **Fim do jogo** | Uma vez, ao fechar o jogo |
+| Evento | Quando dispara |
+|--------|----------------|
+| **Colisão com…** [objeto] | Quando a instância começa a tocar uma instância desse objeto |
+
+### Outros eventos
+
+| Evento | Quando dispara |
+|--------|----------------|
+| **Fora da sala** | Quando a instância está completamente fora da sala |
+| **Toca a borda da sala** | Quando a instância se sobrepõe à borda da sala |
+| **Início do jogo** | Uma vez, quando o jogo começa |
+| **Fim do jogo** | Uma vez, quando o jogo é fechado |
 | **Início da sala** | Ao entrar numa sala |
 | **Fim da sala** | Ao sair de uma sala |
+| **Fim da animação** | Quando a animação do sprite chega ao último quadro |
+| **Sem vidas** / **Sem saúde** | Quando as vidas / a saúde caem para 0 |
 
 ---
 
 ## Ações
 
-Ações são operações executadas quando um evento dispara. Cada evento
-pode ter várias ações, executadas em ordem.
+Ações são operações realizadas quando os eventos disparam. Cada evento pode ter várias ações, executadas em ordem.
 
-### Ações de Movimento
-- **Definir velocidade** — Define a velocidade de movimento
-- **Definir direção** — Define a direção de movimento (0-360 graus)
-- **Definir velocidade horizontal** — Define hspeed
-- **Definir velocidade vertical** — Define vspeed
-- **Mover para um ponto** — Move em direção a coordenadas
-- **Jump to Position** — Teletransporta instantaneamente para coordenadas
-- **Saltar para a posição inicial** — Retorna à posição de criação
-- **Saltar para posição aleatória** — Teletransporta para uma posição aleatória
+### Ações de movimento
 
-### Ações de Instância
-- **Criar instância** — Cria um novo objeto
-- **Destruir instância** — Remove a instância atual
-- **Mudar instância** — Transforma-se noutro tipo de objeto
+- **Definir velocidade** - Definir a velocidade de movimento
+- **Definir direção** - Definir a direção de movimento (0-360 graus)
+- **Definir velocidade horizontal** - Definir a velocidade esquerda/direita
+- **Definir velocidade vertical** - Definir a velocidade cima/baixo
+- **Mover em direção a um ponto** - Mover-se em direção a coordenadas
+- **Saltar para posição** - Ir na hora para coordenadas
+- **Saltar para a posição inicial** - Voltar à posição inicial
+- **Saltar para posição aleatória** - Ir para um lugar ao acaso
 
-### Ações de Temporização
-- **Definir alarme** — Inicia um temporizador de contagem regressiva
-- **Pausa** — Pausa a execução por um breve momento
+### Ações de instância
 
-### Ações de Desenho
-- **Desenhar sprite** — Desenha um sprite
-- **Desenhar texto** — Mostra texto no ecrã
-- **Desenhar retângulo** — Desenha um retângulo preenchido ou contornado
-- **Desenhar pontuação** — Mostra a pontuação atual
-- **Desenhar vidas** — Mostra as vidas restantes
-- **Desenhar barra de saúde** — Mostra a barra de saúde
+- **Criar instância** - Gerar um novo objeto
+- **Destruir instância** - Remover a instância atual
+- **Mudar instância** - Transformar-se em outro tipo de objeto
 
-### Score/Lives/Health
-- **Definir pontuação** — Altera o valor da pontuação
-- **Definir vidas** — Altera o número de vidas
-- **Definir saúde** — Altera o valor da saúde
-- **Testar pontuação** — Verifica uma condição de pontuação
-- **Testar vidas** — Verifica uma condição de vidas
-- **Testar saúde** — Verifica uma condição de saúde
+### Ações de tempo
 
-### Ações de Sala
-- **Sala seguinte** — Vai para a próxima sala
-- **Sala anterior** — Vai para a sala anterior
-- **Reiniciar sala** — Reinicia a sala atual
-- **Ir para a sala** — Salta para uma sala específica
+- **Definir alarme** - Iniciar uma contagem regressiva
+- **Pausa** - Parar a execução por um instante
 
-### Ações Sound
-- **Reproduzir som** — Reproduz um efeito sonoro
-- **Parar som** — Para um som em reprodução
-- **Reproduzir música** — Reproduz música de fundo
-- **Parar música** — Para a música de fundo
+### Ações de desenho
 
-### Ações de Variáveis
-- **Definir variável** — Atribui um valor a uma variável
-- **Testar variável** — Verifica uma condição de variável
+- **Desenhar sprite** - Desenhar uma imagem de sprite
+- **Desenhar texto** - Mostrar texto na tela
+- **Desenhar retângulo** - Desenhar um retângulo preenchido ou só com contorno
+- **Desenhar pontuação** - Mostrar a pontuação atual
+- **Desenhar vidas** - Mostrar as vidas restantes
+- **Desenhar barra de saúde** - Mostrar uma barra de saúde
+
+### Pontuação, vidas e saúde
+
+- **Definir pontuação** - Mudar a pontuação
+- **Definir vidas** - Mudar o número de vidas
+- **Definir saúde** - Mudar o valor da saúde
+- **Testar pontuação** - Verificar uma condição sobre a pontuação
+- **Testar vidas** - Verificar uma condição sobre as vidas
+- **Testar saúde** - Verificar uma condição sobre a saúde
+
+### Ações de sala
+
+- **Sala seguinte** - Ir para a sala seguinte
+- **Sala anterior** - Ir para a sala anterior
+- **Reiniciar sala** - Reiniciar a sala atual
+- **Ir para a sala** - Ir para uma sala específica
+
+### Ações de som
+
+- **Reproduzir som** - Tocar um efeito sonoro
+- **Parar som** - Parar um som que está tocando
+- **Reproduzir música** - Tocar música de fundo
+- **Parar música** - Parar a música de fundo
+
+### Ações de variáveis
+
+- **Definir variável** - Atribuir um valor a uma variável
+- **Testar variável** - Verificar uma condição sobre uma variável
 
 ---
 
-## Programação Visual com Blockly
+## Programação visual com Blockly
 
-Em vez de usar a lista de ações, pode mudar para a aba **Blockly** para
-programação visual:
+Em vez da lista de ações, você pode passar para a aba **Blockly** para programar visualmente:
 
 1. Abra um objeto
 2. Clique na aba **Blockly**
-3. Arraste blocos da barra de ferramentas para criar a lógica
-4. Os blocos encaixam-se para formar programas completos
+3. Arraste blocos da caixa de ferramentas para criar a lógica
+4. Os blocos se encaixam e formam programas completos
 
 Veja [[Programacao_Visual_pt]] para mais detalhes.
 
 ---
 
-## Dicas e Boas Práticas
+## Dicas e boas práticas
 
 ### Organização
 - Dê nomes descritivos aos objetos
-- Agrupe objetos relacionados com prefixos semelhantes
-- Use o evento Create apenas para inicialização
+- Agrupe objetos relacionados com prefixos parecidos
+- Use o evento Criação só para inicializar
 
 ### Desempenho
-- Evite cálculos pesados no evento Step
-- Use alarmes em vez de contar quadros manualmente
+- Evite cálculos pesados no evento Passo
+- Use alarmes em vez de contar passos à mão
 - Destrua as instâncias que saem da sala
 
 ### Depuração
-- Use a ação **Mostrar mensagem** para mostrar valores
-- Verifique a saída da consola para erros
-- Teste frequentemente enquanto desenvolve
+- Use a ação **Mostrar mensagem** para ver valores
+- Verifique a saída do console em busca de erros
+- Teste com frequência enquanto constrói
 
 ---
 
-## Exemplo: IA Simples para Inimigo
+## Exemplo: IA de inimigo simples
 
 ```
-Create Event:
-  - Set Alarm[0] = 60 (1 segundo a 60 FPS)
-  - Set direction = random(360)
-  - Set speed = 2
+Evento Criação:
+  - Definir alarme[0] = 60 (1 segundo a 60 FPS)
+  - Definir direção = random(360)
+  - Definir velocidade = 2
 
-Alarm[0] Event:
-  - Set direction = random(360)
-  - Set Alarm[0] = 60
+Evento Alarme[0]:
+  - Definir direção = random(360)
+  - Definir alarme[0] = 60
 
-Collision with obj_player:
-  - Set Lives relative = -1
-  - Destroy Instance
+Colisão com obj_player:
+  - Definir vidas relativo = -1
+  - Destruir instância
 ```
 
 ---
 
-## Próximos Passos
+## Próximos passos
 
 - [[Editor_Salas_pt]] - Coloque objetos nos seus níveis de jogo
 - [[Eventos_e_Acoes_pt]] - Referência completa de todos os eventos e ações

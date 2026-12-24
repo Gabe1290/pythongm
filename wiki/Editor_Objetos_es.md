@@ -12,204 +12,222 @@ elementos de interfaz.
 
 ---
 
-## Abrir el Editor de Objetos
+## Abrir el editor de objetos
 
 1. Haz doble clic en un objeto existente en el árbol de recursos, o
-2. Clic derecho en **Objects** > **Create Object**
+2. Clic derecho en **Objetos** > **➕ Crear nuevo...** (la primera entrada del menú)
 
-![El Editor de Objetos: una lista de eventos a la izquierda (Create,
-Step, varios eventos Collision, Keyboard, Sin vidas, Inicio del juego),
-propiedades del objeto (sprite, parent, Visible/Persistent/Solid) a la
-derecha, y las pestañas Event List / Blockly / Editor de Código que
-cambian cómo editas las acciones de cada evento](images/object-editor.png)
+![El editor de objetos: a la izquierda una lista de eventos (Creación, Paso,
+varios eventos de colisión, Teclado, Sin vidas, Inicio del juego), a la
+derecha las propiedades del objeto (Sprite, Padre, Visible/Persistente/Sólido)
+y las pestañas Lista de eventos / Blockly / Editor de código, que eligen cómo
+escribes las acciones de cada evento](images/object-editor.png)
 
 ---
 
-## Propiedades del Objeto
+## Propiedades del objeto
+
+### Propiedades básicas
 
 | Propiedad | Descripción |
 |-----------|-------------|
-| **Name** | Identificador único para el objeto (ej. `obj_jugador`) |
-| **Sprite** | La representación visual del objeto |
-| **Visible** | Si el objeto se dibuja (predeterminado: sí) |
-| **Solid** | Se usa para la detección de colisiones con objetos sólidos |
-| **Depth** | Orden de dibujo (menor = se dibuja encima) |
-| **Persistent** | El objeto sobrevive a los cambios de sala |
-| **Parent Object** | Hereda propiedades/eventos comunes de otro objeto |
+| **Sprite** | La imagen que muestra el objeto |
+| **Padre** | Un objeto del que este hereda (eventos, colisiones incluidas) |
+| **Profundidad** | Orden de dibujo: una profundidad menor se dibuja delante |
+| **Visible** | Si el objeto se dibuja (por defecto: sí) |
+| **Persistente** | El objeto sobrevive a los cambios de sala |
+| **Permanece destruido** | Una vez destruido, no vuelve cuando la sala se reinicia |
+| **Sólido** | Los objetos sólidos bloquean el movimiento |
 
-### Convención de Nombres
+El **nombre** del objeto (p. ej. `obj_player`) es su nombre en el árbol de recursos;
+cámbialo allí.
+
+### Convención de nombres
 
 Usa el prefijo `obj_` para los objetos:
-- `obj_jugador`
-- `obj_enemigo`
-- `obj_moneda`
-- `obj_pared`
+- `obj_player`
+- `obj_enemy`
+- `obj_coin`
+- `obj_wall`
 
 ---
 
 ## Eventos
 
-Los eventos son disparadores que provocan la ejecución de acciones. Haz
-clic en "Add Event" para agregar uno.
+Los eventos son disparadores que hacen que se ejecuten acciones. Haz clic en **+ Añadir evento** para añadir uno.
 
-### Eventos Comunes
+### Eventos comunes
 
-| Evento | Cuándo se Dispara |
-|-------|------------------|
+| Evento | Cuándo se dispara |
+|--------|-------------------|
 | **Creación** | Una vez, cuando se crea una instancia |
-| **Destrucción** | Cuando la instancia es destruida |
-| **Paso** | En cada fotograma del juego (60 veces por segundo) |
+| **Destrucción** | Cuando la instancia se destruye |
+| **Paso** | En cada paso del juego (60 veces por segundo por defecto) |
+| **Inicio del paso** / **Fin del paso** | Al principio / al final de cada paso |
 | **Dibujo** | Durante la fase de dibujo |
-| **Alarm [0-11]** | Cuando un temporizador de alarma llega a cero |
+| **Dibujo de la interfaz** | Por encima de todo, sin moverse con la vista (para un marcador o un HUD) |
+| **Alarma [0-11]** | Cuando una alarma llega a cero |
 
-### Eventos de Teclado
+### Eventos de teclado
 
-| Evento | Cuándo se Dispara |
-|-------|------------------|
-| **Key Press** | Una vez, cuando se presiona una tecla |
-| **Key Release** | Una vez, cuando se suelta una tecla |
-| **Keyboard** | En cada fotograma mientras una tecla está presionada |
-| **No Key** | Cuando no hay ninguna tecla presionada |
+| Evento | Cuándo se dispara |
+|--------|-------------------|
+| **Tecla pulsada** | Una vez, cuando se pulsa una tecla |
+| **Tecla soltada** | Una vez, cuando se suelta una tecla |
+| **Teclado (mantenido)** | En cada paso mientras se mantiene una tecla |
+| **Teclado <ninguna tecla>** | En cada paso mientras no se pulsa ninguna tecla |
 
-### Eventos de Ratón
+### Eventos de ratón
 
-| Evento | Cuándo se Dispara |
-|-------|------------------|
-| **Mouse Button** | Al hacer clic en la instancia |
-| **Global Mouse** | Al hacer clic en cualquier lugar |
-| **Mouse Enter** | Cuando el cursor entra en la instancia |
-| **Mouse Leave** | Cuando el cursor sale de la instancia |
+La lista de eventos de ratón está en inglés:
 
-### Eventos de Colisión
+| Evento | Cuándo se dispara |
+|--------|-------------------|
+| **Mouse <Left Button>** (Right, Middle) | Cuando se pulsa ese botón -- en cualquier lugar de la ventana |
+| **Mouse <Left Released>** (Right, Middle) | Cuando se suelta ese botón |
+| **Mouse <Move>** | Cuando el ratón se mueve |
 
-| Evento | Cuándo se Dispara |
-|-------|------------------|
-| **Collision with [objeto]** | Al tocar otro tipo de objeto |
+La lista ofrece más eventos (rueda, entrar/salir, arrastrar, doble clic...), pero el juego
+todavía no los ejecuta.
 
-### Otros Eventos
+### Eventos de colisión
 
-| Evento | Cuándo se Dispara |
-|-------|------------------|
-| **Fuera de la sala** | Cuando la instancia sale de la sala |
-| **Toca el borde de la sala** | Cuando la instancia toca el borde de la sala |
-| **Inicio del juego** | Una vez, al iniciar el juego |
-| **Fin del juego** | Una vez, al cerrar el juego |
+| Evento | Cuándo se dispara |
+|--------|-------------------|
+| **Colisión con…** [objeto] | Cuando la instancia empieza a tocar una instancia de ese objeto |
+
+### Otros eventos
+
+| Evento | Cuándo se dispara |
+|--------|-------------------|
+| **Fuera de la sala** | Cuando la instancia está completamente fuera de la sala |
+| **Toca el borde de la sala** | Cuando la instancia se superpone al borde de la sala |
+| **Inicio del juego** | Una vez, cuando empieza el juego |
+| **Fin del juego** | Una vez, cuando se cierra el juego |
 | **Inicio de la sala** | Al entrar en una sala |
 | **Fin de la sala** | Al salir de una sala |
+| **Fin de la animación** | Cuando la animación del sprite llega a su último fotograma |
+| **Sin vidas** / **Sin salud** | Cuando las vidas / la salud bajan a 0 |
 
 ---
 
 ## Acciones
 
-Las acciones son operaciones que se ejecutan cuando se dispara un
-evento. Cada evento puede tener varias acciones, ejecutadas en orden.
+Las acciones son operaciones que se realizan cuando se disparan los eventos. Cada evento puede tener varias acciones que se ejecutan en orden.
 
-### Acciones de Movimiento
-- **Establecer velocidad** — Establece la velocidad de movimiento
-- **Establecer dirección** — Establece la dirección de movimiento (0-360 grados)
-- **Establecer velocidad horizontal** — Establece hspeed
-- **Establecer velocidad vertical** — Establece vspeed
-- **Mover hacia un punto** — Mueve hacia coordenadas
-- **Jump to Position** — Teletransporta instantáneamente a coordenadas
-- **Saltar a la posición inicial** — Vuelve a la posición de creación
-- **Saltar a posición aleatoria** — Teletransporta a una posición aleatoria
+### Acciones de movimiento
 
-### Acciones de Instancia
-- **Crear instancia** — Crea un nuevo objeto
-- **Destruir instancia** — Elimina la instancia actual
-- **Cambiar instancia** — Se transforma en otro tipo de objeto
+- **Establecer velocidad** - Fijar la velocidad de movimiento
+- **Establecer dirección** - Fijar la dirección de movimiento (0-360 grados)
+- **Establecer velocidad horizontal** - Fijar la velocidad izquierda/derecha
+- **Establecer velocidad vertical** - Fijar la velocidad arriba/abajo
+- **Mover hacia un punto** - Moverse hacia unas coordenadas
+- **Saltar a posición** - Ir al instante a unas coordenadas
+- **Saltar a la posición inicial** - Volver a la posición inicial
+- **Saltar a posición aleatoria** - Ir a un lugar al azar
 
-### Acciones de Temporización
-- **Establecer alarma** — Inicia un temporizador de cuenta regresiva
-- **Pausa** — Pausa la ejecución por un breve momento
+### Acciones de instancia
 
-### Acciones de Dibujo
-- **Dibujar sprite** — Dibuja un sprite
-- **Dibujar texto** — Muestra texto en pantalla
-- **Dibujar rectángulo** — Dibuja un rectángulo relleno o contorneado
-- **Dibujar puntuación** — Muestra la puntuación actual
-- **Dibujar vidas** — Muestra las vidas restantes
-- **Dibujar barra de salud** — Muestra la barra de salud
+- **Crear instancia** - Generar un objeto nuevo
+- **Destruir instancia** - Eliminar la instancia actual
+- **Cambiar instancia** - Transformarse en otro tipo de objeto
 
-### Score/Lives/Health
-- **Establecer puntuación** — Cambia el valor de la puntuación
-- **Establecer vidas** — Cambia el número de vidas
-- **Establecer salud** — Cambia el valor de la salud
-- **Comprobar puntuación** — Verifica una condición de puntuación
-- **Comprobar vidas** — Verifica una condición de vidas
-- **Comprobar salud** — Verifica una condición de salud
+### Acciones de tiempo
 
-### Acciones de Sala
-- **Sala siguiente** — Va a la siguiente sala
-- **Sala anterior** — Va a la sala anterior
-- **Reiniciar sala** — Reinicia la sala actual
-- **Ir a la sala** — Salta a una sala específica
+- **Establecer alarma** - Iniciar una cuenta atrás
+- **Pausa** - Detener la ejecución un momento
 
-### Acciones Sound
-- **Reproducir sonido** — Reproduce un efecto de sonido
-- **Detener sonido** — Detiene un sonido en reproducción
-- **Reproducir música** — Reproduce música de fondo
-- **Detener música** — Detiene la música de fondo
+### Acciones de dibujo
 
-### Acciones de Variables
-- **Establecer variable** — Asigna un valor a una variable
-- **Comprobar variable** — Verifica una condición de variable
+- **Dibujar sprite** - Dibujar una imagen de sprite
+- **Dibujar texto** - Mostrar texto en pantalla
+- **Dibujar rectángulo** - Dibujar un rectángulo relleno o con borde
+- **Dibujar puntuación** - Mostrar la puntuación actual
+- **Dibujar vidas** - Mostrar las vidas restantes
+- **Dibujar barra de salud** - Mostrar una barra de salud
+
+### Puntuación, vidas y salud
+
+- **Establecer puntuación** - Cambiar la puntuación
+- **Establecer vidas** - Cambiar el número de vidas
+- **Establecer salud** - Cambiar el valor de salud
+- **Comprobar puntuación** - Comprobar una condición sobre la puntuación
+- **Comprobar vidas** - Comprobar una condición sobre las vidas
+- **Comprobar salud** - Comprobar una condición sobre la salud
+
+### Acciones de sala
+
+- **Sala siguiente** - Ir a la sala siguiente
+- **Sala anterior** - Ir a la sala anterior
+- **Reiniciar sala** - Reiniciar la sala actual
+- **Ir a la sala** - Ir a una sala concreta
+
+### Acciones de sonido
+
+- **Reproducir sonido** - Reproducir un efecto de sonido
+- **Detener sonido** - Detener un sonido que suena
+- **Reproducir música** - Reproducir música de fondo
+- **Detener música** - Detener la música de fondo
+
+### Acciones de variables
+
+- **Establecer variable** - Asignar un valor a una variable
+- **Comprobar variable** - Comprobar una condición sobre una variable
 
 ---
 
-## Programación Visual con Blockly
+## Programación visual con Blockly
 
-En lugar de usar la lista de acciones, puedes cambiar a la pestaña
-**Blockly** para la programación visual:
+En lugar de la lista de acciones, puedes pasar a la pestaña **Blockly** para programar visualmente:
 
 1. Abre un objeto
 2. Haz clic en la pestaña **Blockly**
-3. Arrastra bloques desde la barra de herramientas para crear la lógica
-4. Los bloques encajan entre sí para formar programas completos
+3. Arrastra bloques desde la caja de herramientas para crear la lógica
+4. Los bloques encajan entre sí y forman programas completos
 
 Consulta [[Programacion_Visual_es]] para más detalles.
 
 ---
 
-## Consejos y Buenas Prácticas
+## Consejos y buenas prácticas
 
 ### Organización
 - Da a los objetos nombres descriptivos
-- Agrupa objetos relacionados con prefijos similares
-- Usa el evento Create solo para inicialización
+- Agrupa los objetos relacionados con prefijos parecidos
+- Usa el evento Creación solo para inicializar
 
 ### Rendimiento
-- Evita cálculos pesados en el evento Step
-- Usa alarmas en lugar de contar fotogramas manualmente
+- Evita cálculos pesados en el evento Paso
+- Usa alarmas en lugar de contar pasos a mano
 - Destruye las instancias que salen de la sala
 
 ### Depuración
-- Usa la acción **Mostrar mensaje** para mostrar valores
-- Revisa la salida de la consola para errores
-- Prueba frecuentemente mientras desarrollas
+- Usa la acción **Mostrar mensaje** para ver valores
+- Revisa la salida de la consola en busca de errores
+- Prueba a menudo mientras construyes
 
 ---
 
-## Ejemplo: IA Simple para Enemigo
+## Ejemplo: IA de enemigo sencilla
 
 ```
-Create Event:
-  - Set Alarm[0] = 60 (1 segundo a 60 FPS)
-  - Set direction = random(360)
-  - Set speed = 2
+Evento Creación:
+  - Establecer alarma[0] = 60 (1 segundo a 60 FPS)
+  - Establecer dirección = random(360)
+  - Establecer velocidad = 2
 
-Alarm[0] Event:
-  - Set direction = random(360)
-  - Set Alarm[0] = 60
+Evento Alarma[0]:
+  - Establecer dirección = random(360)
+  - Establecer alarma[0] = 60
 
-Collision with obj_player:
-  - Set Lives relative = -1
-  - Destroy Instance
+Colisión con obj_player:
+  - Establecer vidas relativo = -1
+  - Destruir instancia
 ```
 
 ---
 
-## Próximos Pasos
+## Próximos pasos
 
 - [[Editor_Salas_es]] - Coloca objetos en tus niveles de juego
 - [[Eventos_y_Acciones_es]] - Referencia completa de todos los eventos y acciones

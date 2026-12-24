@@ -12,204 +12,222 @@ elementi dell'interfaccia.
 
 ---
 
-## Aprire l'Editor Oggetti
-
-![L'Editor Oggetti: una lista eventi a sinistra (Create, Step, diversi
-eventi Collision, Keyboard, Vite esaurite, Inizio del gioco), le proprietà
-dell'oggetto (sprite, parent, Visible/Persistent/Solid) a destra, e le
-schede Event List / Blockly / Editor Codice che cambiano il modo di
-scrivere le azioni di ogni evento](images/object-editor.png)
+## Aprire l'editor oggetti
 
 1. Fai doppio clic su un oggetto esistente nell'albero delle risorse, oppure
-2. Clic destro su **Objects** > **Create Object**
+2. Clic destro su **Oggetti** > **➕ Crea nuovo...** (la prima voce del menu)
+
+![L'editor oggetti: a sinistra un elenco di eventi (Creazione, Step, diversi
+eventi di collisione, Tastiera, Vite esaurite, Inizio del gioco), a destra le
+proprietà dell'oggetto (Sprite, Genitore, Visibile/Persistente/Solido) e le
+schede Lista eventi / Blockly / Editor di codice, che scelgono come scrivi le
+azioni di ogni evento](images/object-editor.png)
 
 ---
 
-## Proprietà dell'Oggetto
+## Proprietà dell'oggetto
+
+### Proprietà di base
 
 | Proprietà | Descrizione |
 |-----------|-------------|
-| **Name** | Identificatore univoco per l'oggetto (es. `obj_giocatore`) |
-| **Sprite** | La rappresentazione visiva dell'oggetto |
-| **Visible** | Se l'oggetto viene disegnato (predefinito: sì) |
-| **Solid** | Usato per il rilevamento delle collisioni con oggetti solidi |
-| **Depth** | Ordine di disegno (più basso = disegnato sopra) |
-| **Persistent** | L'oggetto sopravvive ai cambi di stanza |
-| **Parent Object** | Eredita proprietà/eventi comuni da un altro oggetto |
+| **Sprite** | L'immagine che l'oggetto mostra |
+| **Genitore** | Un oggetto da cui questo eredita (eventi, collisioni comprese) |
+| **Profondità** | Ordine di disegno: una profondità più bassa è disegnata davanti |
+| **Visibile** | Se l'oggetto viene disegnato (predefinito: sì) |
+| **Persistente** | L'oggetto sopravvive ai cambi di stanza |
+| **Resta distrutto** | Una volta distrutto, non ritorna quando la stanza riparte |
+| **Solido** | Gli oggetti solidi bloccano il movimento |
 
-### Convenzione di Denominazione
+Il **nome** dell'oggetto (es. `obj_player`) è il suo nome nell'albero delle risorse;
+rinominalo lì.
+
+### Convenzione dei nomi
 
 Usa il prefisso `obj_` per gli oggetti:
-- `obj_giocatore`
-- `obj_nemico`
-- `obj_moneta`
-- `obj_muro`
+- `obj_player`
+- `obj_enemy`
+- `obj_coin`
+- `obj_wall`
 
 ---
 
 ## Eventi
 
-Gli eventi sono trigger che causano l'esecuzione di azioni. Clicca su
-"Add Event" per aggiungerne uno.
+Gli eventi sono inneschi che fanno eseguire le azioni. Fai clic su **+ Aggiungi evento** per aggiungerne uno.
 
-### Eventi Comuni
+### Eventi comuni
 
-| Evento | Quando si Attiva |
-|-------|------------------|
+| Evento | Quando si attiva |
+|--------|------------------|
 | **Creazione** | Una volta, quando un'istanza viene creata |
 | **Distruzione** | Quando l'istanza viene distrutta |
-| **Step** | Ad ogni frame di gioco (60 volte al secondo) |
+| **Step** | A ogni step del gioco (60 volte al secondo per impostazione predefinita) |
+| **Inizio dello step** / **Fine dello step** | All'inizio / alla fine di ogni step |
 | **Disegno** | Durante la fase di disegno |
-| **Alarm [0-11]** | Quando un timer di allarme raggiunge lo zero |
+| **Disegno dell'interfaccia** | Sopra a tutto, senza muoversi con la vista (per un punteggio o un HUD) |
+| **Allarme [0-11]** | Quando un allarme arriva a zero |
 
-### Eventi Tastiera
+### Eventi della tastiera
 
-| Evento | Quando si Attiva |
-|-------|------------------|
-| **Key Press** | Una volta, quando un tasto viene premuto |
-| **Key Release** | Una volta, quando un tasto viene rilasciato |
-| **Keyboard** | Ad ogni frame finché un tasto è tenuto premuto |
-| **No Key** | Quando nessun tasto è premuto |
+| Evento | Quando si attiva |
+|--------|------------------|
+| **Tasto premuto** | Una volta, quando si preme un tasto |
+| **Tasto rilasciato** | Una volta, quando si rilascia un tasto |
+| **Tastiera (tenuto premuto)** | A ogni step finché un tasto è tenuto premuto |
+| **Tastiera <nessun tasto>** | A ogni step finché nessun tasto è premuto |
 
-### Eventi Mouse
+### Eventi del mouse
 
-| Evento | Quando si Attiva |
-|-------|------------------|
-| **Mouse Button** | Al clic sull'istanza |
-| **Global Mouse** | Al clic ovunque |
-| **Mouse Enter** | Quando il cursore entra nell'istanza |
-| **Mouse Leave** | Quando il cursore esce dall'istanza |
+L'elenco degli eventi del mouse è in inglese:
 
-### Eventi di Collisione
+| Evento | Quando si attiva |
+|--------|------------------|
+| **Mouse <Left Button>** (Right, Middle) | Quando si preme quel pulsante -- ovunque nella finestra |
+| **Mouse <Left Released>** (Right, Middle) | Quando si rilascia quel pulsante |
+| **Mouse <Move>** | Quando il mouse si muove |
 
-| Evento | Quando si Attiva |
-|-------|------------------|
-| **Collision with [oggetto]** | Al contatto con un altro tipo di oggetto |
+L'elenco offre altri eventi (rotellina, entrata/uscita, trascinamento, doppio clic...), ma il
+gioco non li esegue ancora.
 
-### Altri Eventi
+### Eventi di collisione
 
-| Evento | Quando si Attiva |
-|-------|------------------|
-| **Fuori dalla stanza** | Quando l'istanza lascia i confini della stanza |
-| **Tocca il bordo della stanza** | Quando l'istanza tocca il bordo della stanza |
-| **Inizio del gioco** | Una volta, all'avvio del gioco |
-| **Fine del gioco** | Una volta, alla chiusura del gioco |
+| Evento | Quando si attiva |
+|--------|------------------|
+| **Collisione con…** [oggetto] | Quando l'istanza comincia a toccare un'istanza di quell'oggetto |
+
+### Altri eventi
+
+| Evento | Quando si attiva |
+|--------|------------------|
+| **Fuori dalla stanza** | Quando l'istanza è completamente fuori dalla stanza |
+| **Tocca il bordo della stanza** | Quando l'istanza si sovrappone al bordo della stanza |
+| **Inizio del gioco** | Una volta, quando il gioco comincia |
+| **Fine del gioco** | Una volta, quando il gioco si chiude |
 | **Inizio della stanza** | Entrando in una stanza |
 | **Fine della stanza** | Uscendo da una stanza |
+| **Fine dell'animazione** | Quando l'animazione dello sprite raggiunge l'ultimo fotogramma |
+| **Vite esaurite** / **Salute esaurita** | Quando le vite / la salute scendono a 0 |
 
 ---
 
 ## Azioni
 
-Le azioni sono operazioni eseguite quando un evento si attiva. Ogni
-evento può avere più azioni, eseguite in ordine.
+Le azioni sono operazioni eseguite quando gli eventi si attivano. Ogni evento può avere più azioni, eseguite in ordine.
 
-### Azioni di Movimento
-- **Imposta velocità** — Imposta la velocità di movimento
-- **Imposta direzione** — Imposta la direzione di movimento (0-360 gradi)
-- **Imposta velocità orizzontale** — Imposta hspeed
-- **Imposta velocità verticale** — Imposta vspeed
-- **Muovi verso un punto** — Muovi verso coordinate
-- **Jump to Position** — Teletrasporta istantaneamente a coordinate
-- **Salta alla posizione iniziale** — Torna alla posizione di creazione
-- **Salta a posizione casuale** — Teletrasporta a una posizione casuale
+### Azioni di movimento
 
-### Azioni di Istanza
-- **Crea istanza** — Crea un nuovo oggetto
-- **Distruggi istanza** — Rimuove l'istanza attuale
-- **Cambia istanza** — Si trasforma in un altro tipo di oggetto
+- **Imposta velocità** - Impostare la velocità di movimento
+- **Imposta direzione** - Impostare la direzione di movimento (0-360 gradi)
+- **Imposta velocità orizzontale** - Impostare la velocità sinistra/destra
+- **Imposta velocità verticale** - Impostare la velocità su/giù
+- **Muovi verso un punto** - Muoversi verso delle coordinate
+- **Salta alla posizione** - Spostarsi subito a delle coordinate
+- **Salta alla posizione iniziale** - Tornare alla posizione iniziale
+- **Salta a posizione casuale** - Spostarsi in un punto a caso
 
-### Azioni di Temporizzazione
-- **Imposta allarme** — Avvia un timer a conto alla rovescia
-- **Pausa** — Mette in pausa l'esecuzione per un breve momento
+### Azioni di istanza
 
-### Azioni di Disegno
-- **Disegna sprite** — Disegna uno sprite
-- **Disegna testo** — Mostra testo sullo schermo
-- **Disegna rettangolo** — Disegna un rettangolo pieno o contornato
-- **Disegna punteggio** — Mostra il punteggio attuale
-- **Disegna vite** — Mostra le vite rimanenti
-- **Disegna barra della salute** — Mostra la barra della salute
+- **Crea istanza** - Generare un nuovo oggetto
+- **Distruggi istanza** - Rimuovere l'istanza corrente
+- **Cambia istanza** - Trasformarsi in un altro tipo di oggetto
 
-### Score/Lives/Health
-- **Imposta punteggio** — Cambia il valore del punteggio
-- **Imposta vite** — Cambia il numero di vite
-- **Imposta salute** — Cambia il valore della salute
-- **Verifica punteggio** — Controlla una condizione sul punteggio
-- **Verifica vite** — Controlla una condizione sulle vite
-- **Verifica salute** — Controlla una condizione sulla salute
+### Azioni di tempo
 
-### Azioni di Stanza
-- **Stanza successiva** — Vai alla stanza successiva
-- **Stanza precedente** — Vai alla stanza precedente
-- **Riavvia stanza** — Ripristina la stanza attuale
-- **Vai alla stanza** — Salta a una stanza specifica
+- **Imposta allarme** - Avviare un conto alla rovescia
+- **Pausa** - Fermare brevemente l'esecuzione
 
-### Azioni Sound
-- **Riproduci suono** — Riproduci un effetto sonoro
-- **Ferma suono** — Ferma un suono in riproduzione
-- **Riproduci musica** — Riproduci musica di sottofondo
-- **Ferma musica** — Ferma la musica di sottofondo
+### Azioni di disegno
 
-### Azioni Variabili
-- **Imposta variabile** — Assegna un valore a una variabile
-- **Verifica variabile** — Controlla una condizione su una variabile
+- **Disegna sprite** - Disegnare un'immagine sprite
+- **Disegna testo** - Mostrare del testo sullo schermo
+- **Disegna rettangolo** - Disegnare un rettangolo pieno o solo bordato
+- **Disegna punteggio** - Mostrare il punteggio attuale
+- **Disegna vite** - Mostrare le vite rimaste
+- **Disegna barra della salute** - Mostrare una barra della salute
+
+### Punteggio, vite e salute
+
+- **Imposta punteggio** - Cambiare il punteggio
+- **Imposta vite** - Cambiare il numero di vite
+- **Imposta salute** - Cambiare il valore della salute
+- **Verifica punteggio** - Verificare una condizione sul punteggio
+- **Verifica vite** - Verificare una condizione sulle vite
+- **Verifica salute** - Verificare una condizione sulla salute
+
+### Azioni di stanza
+
+- **Stanza successiva** - Andare alla stanza successiva
+- **Stanza precedente** - Andare alla stanza precedente
+- **Riavvia stanza** - Riavviare la stanza corrente
+- **Vai alla stanza** - Andare a una stanza precisa
+
+### Azioni audio
+
+- **Riproduci suono** - Riprodurre un effetto sonoro
+- **Ferma suono** - Fermare un suono in riproduzione
+- **Riproduci musica** - Riprodurre la musica di sottofondo
+- **Ferma musica** - Fermare la musica di sottofondo
+
+### Azioni sulle variabili
+
+- **Imposta variabile** - Assegnare un valore a una variabile
+- **Verifica variabile** - Verificare una condizione su una variabile
 
 ---
 
-## Programmazione Visuale con Blockly
+## Programmazione visuale con Blockly
 
-Invece di usare la lista di azioni, puoi passare alla scheda **Blockly**
-per la programmazione visuale:
+Invece dell'elenco delle azioni puoi passare alla scheda **Blockly** per programmare visivamente:
 
 1. Apri un oggetto
 2. Fai clic sulla scheda **Blockly**
-3. Trascina i blocchi dalla barra strumenti per creare la logica
-4. I blocchi si agganciano per formare programmi completi
+3. Trascina i blocchi dalla casella degli strumenti per creare la logica
+4. I blocchi si incastrano tra loro e formano programmi completi
 
 Vedi [[Programmazione_Visuale_it]] per maggiori dettagli.
 
 ---
 
-## Suggerimenti e Buone Pratiche
+## Suggerimenti e buone pratiche
 
 ### Organizzazione
 - Dai agli oggetti nomi descrittivi
 - Raggruppa gli oggetti correlati con prefissi simili
-- Usa l'evento Create solo per l'inizializzazione
+- Usa l'evento Creazione solo per l'inizializzazione
 
 ### Prestazioni
 - Evita calcoli pesanti nell'evento Step
-- Usa gli allarmi invece di contare i frame manualmente
-- Distruggi le istanze che lasciano la stanza
+- Usa gli allarmi invece di contare gli step a mano
+- Distruggi le istanze che escono dalla stanza
 
 ### Debug
-- Usa l'azione **Mostra messaggio** per visualizzare i valori
+- Usa l'azione **Mostra messaggio** per vedere i valori
 - Controlla l'output della console per gli errori
-- Testa frequentemente durante lo sviluppo
+- Prova spesso mentre costruisci
 
 ---
 
-## Esempio: IA Semplice per Nemico
+## Esempio: IA nemica semplice
 
 ```
-Create Event:
-  - Set Alarm[0] = 60 (1 secondo a 60 FPS)
-  - Set direction = random(360)
-  - Set speed = 2
+Evento Creazione:
+  - Imposta allarme[0] = 60 (1 secondo a 60 FPS)
+  - Imposta direzione = random(360)
+  - Imposta velocità = 2
 
-Alarm[0] Event:
-  - Set direction = random(360)
-  - Set Alarm[0] = 60
+Evento Allarme[0]:
+  - Imposta direzione = random(360)
+  - Imposta allarme[0] = 60
 
-Collision with obj_player:
-  - Set Lives relative = -1
-  - Destroy Instance
+Collisione con obj_player:
+  - Imposta vite relativo = -1
+  - Distruggi istanza
 ```
 
 ---
 
-## Prossimi Passi
+## Prossimi passi
 
 - [[Editor_Stanze_it]] - Posiziona gli oggetti nei tuoi livelli di gioco
 - [[Eventi_e_Azioni_it]] - Riferimento completo di tutti gli eventi e azioni
