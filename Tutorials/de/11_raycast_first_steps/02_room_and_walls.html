@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1: Der Raum und die Wände</h1>
+    <p>Alles in einem 2.5D-Raum liegt auf einem <strong>Raster</strong> aus Zellen von 32&times;32 Pixeln. Wir bauen einen Raum, der 10 Zellen breit und 10 Zellen hoch ist
+    (320&times;320 Pixel), und setzen in jede Randzelle einen Wandblock.</p>
+    <h2>Neues Projekt erstellen</h2>
+    <div class="step"><ol>
+        <li>Gehen Sie zu <code>Datei &gt; Neues Projekt</code></li>
+        <li>Nennen Sie es <strong>FirstPerson</strong> und wählen Sie die Vorlage <strong>„Leeres Projekt“</strong></li></ol></div>
+    <h2>Die Sprites erstellen</h2>
+    <div class="step"><ol>
+        <li>Erstellen Sie ein Sprite namens <code>spr_wall</code>. Zeichnen Sie ein Quadrat von <strong>32&times;32</strong>, gefüllt mit Hellgrau oder einem Ziegelmuster.</li>
+        <li>Erstellen Sie ein Sprite namens <code>spr_player</code>. Zeichnen Sie ein Quadrat von <strong>16&times;16</strong> (beliebige Farbe) &mdash; Sie werden es nie wirklich sehen,
+        weil der Spieler die Kamera <em>ist</em>, aber jedes Objekt braucht ein Sprite.</li></ol>
+        <p style="font-style: italic;">Das Wand-Sprite muss genau so groß wie eine Zelle sein (32&times;32). Ein ungefähr quadratisches Wand-Sprite sperrt alle vier Seiten seiner Zelle.</p></div>
+    <h2>Das Wandobjekt erstellen</h2>
+    <div class="step"><ol>
+        <li>Erstellen Sie ein Objekt namens <code>obj_wall</code> und geben Sie ihm das Sprite <code>spr_wall</code></li>
+        <li>Haken Sie die Eigenschaft <strong>Fest</strong> an &mdash; genau das sagt der 2.5D-Ansicht „das ist eine Wand“</li></ol></div>
+    <h2>Das Spielerobjekt erstellen</h2>
+    <div class="step"><ol>
+        <li>Erstellen Sie ein Objekt namens <code>obj_player</code> mit dem Sprite <code>spr_player</code>. Lassen Sie es nicht fest. Sein Verhalten fügen wir in Phase 2 hinzu.</li></ol></div>
+    <h2>Den Raum bauen</h2>
+    <div class="step"><ol>
+        <li>Erstellen Sie einen Raum namens <code>room_main</code>. Setzen Sie in seinen Eigenschaften <strong>Breite und Höhe auf 320</strong>.</li>
+        <li>Klicken Sie in der Werkzeugleiste des Raum-Editors auf die Schaltfläche <strong>Raster</strong>, um das Raster anzuzeigen. Es ist standardmäßig <strong>32</strong> Pixel groß, die Blöcke rasten also genau in den richtigen Zellen ein.</li>
+        <li>Setzen Sie <code>obj_wall</code> an diese Positionen:
+        <table class="t"><tr><th>Position (x, y)</th><th>Blöcke</th></tr><tr><td><code>(0, 0) &hellip; (288, 0)</code></td><td>die obere Reihe: 10 Blöcke, alle 32 Pixel einer</td></tr><tr><td><code>(0, 288) &hellip; (288, 288)</code></td><td>die untere Reihe: 10 Blöcke</td></tr><tr><td><code>(0, 32) &hellip; (0, 256)</code></td><td>die linke Spalte zwischen den Ecken: 8 Blöcke</td></tr><tr><td><code>(288, 32) &hellip; (288, 256)</code></td><td>die rechte Spalte: 8 Blöcke</td></tr><tr><td><code>(128, 128), (160, 128), (128, 160)</code></td><td>drei Blöcke im Inneren, damit es etwas zu sehen gibt</td></tr></table></li>
+        <li>Setzen Sie <strong>ein</strong> <code>obj_player</code> auf <code>(48, 48)</code> &mdash; in den Raum, weg von den Wänden.</li></ol></div>
+    <div class="info"><strong>Warum der Raum klein ist:</strong> Das Spielfenster übernimmt die Größe des Raums, ein Raum von 320&times;320 ergibt also eine Ansicht von 320&times;320.
+    Später können Sie größere Räume bauen &mdash; halten Sie nur jede Wand auf dem 32-Pixel-Raster.</div>
+    <div class="info">Klicken Sie auf „Weiter“, um den Raum zum Leben zu erwecken.</div>
+</body>
+</html>

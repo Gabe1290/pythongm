@@ -27,7 +27,7 @@ commit, so a stop part-way loses nothing. The checkboxes are the resume state.
 | Lesson | Pages | de | es |
 |---|---|---|---|
 | 10_file_exchange_multiplayer | 5 | [x] | [x] |
-| 11_raycast_first_steps | 4 | [ ] | [ ] |
+| 11_raycast_first_steps | 4 | [x] | [ ] |
 | 12_raycast_textures | 4 | [ ] | [ ] |
 | 13_raycast_goals_monsters | 4 | [ ] | [ ] |
 | 14_raycast_hud_minimap | 4 | [ ] | [ ] |

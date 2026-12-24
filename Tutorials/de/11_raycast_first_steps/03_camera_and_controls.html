@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2: Die Kamera und die Steuerung</h1>
+    <p>In einem 2.5D-Spiel ist das <strong>Spielerobjekt die Kamera</strong>: Die Ansicht wird von dort gezeichnet, wo es steht, in die Richtung, in die es blickt.
+    Öffnen Sie <code>obj_player</code>, klicken Sie auf den Tab <strong>Blockly</strong> und fügen Sie diese Ereignisse hinzu.</p>
+    <h2>Die 2.5D-Ansicht einschalten</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Wenn erstellt</span><br>
+        <span class="block block-view block-indent">Raycast-Ansicht aktivieren &mdash; Sichtfeld <span class="block-num">66</span> Zellgröße <span class="block-num">32</span> Sichtweite <span class="block-num">20</span></span><br>
+    </div>
+    <div class="info" style="margin-top: 8px;"><strong>Was das bewirkt:</strong> Ab jetzt wird dieser Raum in der Ich-Perspektive gezeichnet.
+    <em>Zellgröße</em> muss zu Ihrem Wandraster passen (32). <em>Sichtweite</em> gibt an, wie viele Zellen weit die Kamera sehen kann.
+    Lassen Sie <em>Kameraobjekt</em> leer &mdash; das bedeutet „das Objekt, das diese Aktion ausführt“, also der Spieler.</div></div>
+    <h2>Nach links und rechts drehen</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Tastatur: Pfeil links (gehalten)</span><br>
+        <span class="block block-view block-indent">Blickwinkel setzen <span class="block-num">3</span> &nbsp;Relativ: an</span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">Tastatur: Pfeil rechts (gehalten)</span><br>
+        <span class="block block-view block-indent">Blickwinkel setzen <span class="block-num">-3</span> &nbsp;Relativ: an</span><br>
+    </div>
+    <p style="font-style: italic;">Der <strong>Blickwinkel</strong> ist die Richtung, in die Sie schauen, in Grad (0 = rechts, 90 = oben, 180 = links, 270 = unten).
+    <em>Relativ</em> bedeutet „zum aktuellen Winkel addieren“ &mdash; solange Sie die Taste halten, drehen Sie sich also weiter, jeweils um 3 Grad.</p></div>
+    <h2>Vorwärts und rückwärts gehen</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Tastatur: Pfeil oben (gehalten)</span><br>
+        <span class="block block-move block-indent">Richtung und Geschwindigkeit setzen &mdash; Richtung <span class="block-text">facing_angle</span> Geschwindigkeit <span class="block-num">3</span></span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">Tastatur: Pfeil unten (gehalten)</span><br>
+        <span class="block block-move block-indent">Richtung und Geschwindigkeit setzen &mdash; Richtung <span class="block-text">facing_angle+180</span> Geschwindigkeit <span class="block-num">3</span></span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">Tastatur: Keine Taste</span><br>
+        <span class="block block-move block-indent">Richtung und Geschwindigkeit setzen &mdash; Richtung <span class="block-num">0</span> Geschwindigkeit <span class="block-num">0</span></span><br>
+    </div>
+    <p style="font-style: italic;">Das Gehen benutzt <em>denselben</em> Blickwinkel wie die Kamera, „vorwärts“ ist also immer die Richtung, in die Sie schauen.</p></div>
+    <h2>Die Wände für den Spieler fest machen</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Wenn Kollision mit obj_wall</span><br>
+        <span class="block block-move block-indent">(keine Aktionen &mdash; lassen Sie es leer)</span><br>
+    </div>
+    <div class="highlight"><strong>Nicht überspringen!</strong> Ein leeres Kollisionsereignis wirkt sinnlos, aber ohne es läuft der Spieler geradewegs
+    durch jede Wand. Ein festes Objekt hält nur ein anderes Objekt auf, das ein Kollisionsereignis für es hat &mdash; das Ereignis darf leer sein.</div></div>
+    <div class="info">Klicken Sie auf „Weiter“, um Ihren Raum zu spielen.</div>
+</body>
+</html>
