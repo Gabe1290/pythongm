@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-draw { background-color: #5BA58B; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Il controllore di gioco</h1>
+
+    <p>Il controllore di gioco è un oggetto invisibile che gestisce la visualizzazione del punteggio e delle vite.
+    Aggiorniamo anche la collisione con gli spuntoni perché usi un sistema di vite.</p>
+
+    <h2>Crea l'oggetto controllore</h2>
+    <div class="step">
+        <ol>
+            <li>Tasto destro su <strong>Oggetti</strong> &gt; <strong>Crea nuovo oggetto</strong></li>
+            <li>Chiamalo <code>obj_game_controller</code></li>
+            <li>NON assegnargli uno sprite &mdash; resta invisibile</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Che cos'è un controllore di gioco?</strong> È un oggetto invisibile che lavora dietro le quinte
+        per gestire cose come il punteggio e le vite. Siccome non ha sprite, non compare
+        nel gioco &mdash; disegna solo delle informazioni sullo schermo.
+    </div>
+
+    <h2>Programma obj_game_controller con Blockly</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_game_controller</code> per aprire l'editor degli oggetti</li>
+            <li>Clicca sulla scheda <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Prepara punteggio e vite (Altro evento: Inizio partita)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Altro evento: Inizio partita</span><br>
+            <span class="block block-score block-indent">Imposta punteggio a <span class="block-val">0</span></span><br>
+            <span class="block block-score block-indent">Imposta vite a <span class="block-val">3</span></span>
+        </div>
+        <p>Trova <strong>Altro evento</strong> in <em>Eventi</em> e scegli <strong>Inizio partita</strong>.
+        Da <em>Variabili</em>, aggancia <strong>Imposta punteggio a</strong> con il valore <strong>0</strong>
+        e <strong>Imposta vite a</strong> con il valore <strong>3</strong>.</p>
+        <div class="highlight"><strong>Perché Inizio partita e non Quando creato?</strong> Un evento Quando creato viene eseguito di nuovo ogni volta che la stanza
+        ricomincia &mdash; e uno spuntone fa ricominciare la stanza. Se le vite venissero messe a 3 in Quando creato, ogni spuntone
+        ti restituirebbe tutte le vite e non finiresti mai. <strong>Inizio partita</strong> viene eseguito una volta sola, quando inizia il gioco.</div>
+    </div>
+
+    <h2>Disegna punteggio e vite (Quando disegnare)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando disegnare</span><br>
+            <span class="block block-draw block-indent">Mostra punteggio a x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">Mostra vite a x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
+        </div>
+        <p>Trova <strong>Quando disegnare</strong> in <em>Eventi</em>.
+        Da <em>Variabili</em>, aggancia <strong>Mostra punteggio a</strong> nella posizione (10, 10)
+        e <strong>Mostra vite a</strong> nella posizione (200, 10).
+        Il punteggio e le vite compariranno in alto a sinistra sullo schermo.</p>
+    </div>
+
+    <h2>Controlla i tuoi blocchi</h2>
+    <div class="step">
+        <ol>
+            <li>Dovresti avere <strong>2 blocchi evento</strong> (inizio partita + disegno)</li>
+        </ol>
+    </div>
+
+    <h2>Aggiorna obj_player &mdash; collisione con gli spuntoni e vite</h2>
+    <div class="step">
+        <p>Ora apri l'editor Blockly di <code>obj_player</code> e aggiorna la collisione con gli spuntoni.
+        Trova il blocco di collisione con <code>obj_spike</code> che hai già e aggiungi un blocco prima del riavvio:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_spike</span><br>
+            <span class="block block-score block-indent">Aggiungi alle vite <span class="block-val">-1</span></span><br>
+            <span class="block block-room block-indent">Riavvia stanza</span>
+        </div>
+        <p>Aggiungi <strong>Aggiungi alle vite</strong> (da <em>Variabili</em>) con il valore <strong>-1</strong>
+        prima del blocco Riavvia stanza. Ora ogni spuntone toccato costa una vita!</p>
+        <ol>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Come funziona:</strong> quando il giocatore tocca uno spuntone, perde una vita e la stanza ricomincia.
+        Il controllore di gioco mostra a ogni fotogramma il punteggio attuale e le vite rimaste.
+    </div>
+
+    <h2>Metti il controllore nella stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>room_level1</code></li>
+            <li>Metti un <code>obj_game_controller</code> in un punto qualsiasi della stanza</li>
+            <li>Siccome non ha sprite sarà invisibile &mdash; la posizione non conta</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Il punteggio e le vite compaiono nell'angolo in alto a sinistra</li>
+            <li>Raccogliere le monete fa salire il punteggio</li>
+            <li>Toccare uno spuntone costa una vita e fa ricominciare la stanza</li>
+            <li>Raggiungere la bandiera mostra "Hai vinto!"</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>Complimenti!</strong> Hai costruito un gioco di piattaforme completo
+            con gravità, salti, monete, pericoli, punteggio e vite!
+        </p>
+    </div>
+
+    <h2>Idee per delle sfide</h2>
+    <div class="challenge">
+        <p>Vuoi andare oltre? Prova queste idee:</p>
+        <ul>
+            <li><strong>Piattaforme mobili:</strong> crea un oggetto che si muove da solo a sinistra e a destra</li>
+            <li><strong>Nemici:</strong> aggiungi oggetti che fanno la ronda sulle piattaforme e feriscono il giocatore</li>
+            <li><strong>Doppio salto:</strong> usa una variabile per permettere un altro salto in aria</li>
+            <li><strong>Più livelli:</strong> crea altre stanze e usa "Vai alla stanza successiva" sulla bandiera</li>
+            <li><strong>Game over:</strong> controlla se le vite arrivano a 0 e mostra un messaggio "Game Over"</li>
+        </ul>
+    </div>
+</body>
+</html>

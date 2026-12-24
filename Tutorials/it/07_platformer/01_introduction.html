@@ -8,46 +8,70 @@
         h2 { color: #34495e; font-size: 14px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
-        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
     </style>
 </head>
 <body>
-    <h1>Platformer: Corri, Salta e Raccogli</h1>
+    <h1>Platform: corri, salta, raccogli</h1>
 
     <div class="game-preview">
         <img src="thumbnails/07_platformer.png" width="280" height="210" style="border-radius: 5px;">
         <p style="font-size: 24px;">&#127939;</p>
-        <p><strong>GIOCO PLATFORMER</strong></p>
-        <p>Salta tra le piattaforme, evita i pericoli, raccogli le monete!</p>
+        <p><strong>GIOCO DI PIATTAFORME</strong></p>
+        <p>Salta da una piattaforma all'altra, evita i pericoli, raccogli le monete!</p>
     </div>
 
-    <h2>Cosa Creeremo</h2>
-    <p>In questo tutorial, costruirai un classico gioco platformer:</p>
-    <ul>
-        <li>Un giocatore soggetto alla gravità che cade</li>
-        <li>Meccaniche di salto con rilevamento del terreno</li>
-        <li>Piattaforme su cui stare e tra cui saltare</li>
-        <li>Monete da raccogliere per punti</li>
-        <li>Punte che feriscono il giocatore</li>
-        <li>Una bandiera per completare il livello</li>
-    </ul>
+    <h2>Che cosa creeremo</h2>
+    <p>In questo tutorial costruirai passo dopo passo un classico gioco di piattaforme.
+    Il gioco è <strong>giocabile alla fine di ogni fase</strong>, così puoi provarlo strada facendo!</p>
 
-    <h2>Cosa Imparerai</h2>
+    <div class="phase">
+        <strong>Fase 1 &mdash; Un giocatore che salta</strong><br>
+        Crea un giocatore con la gravità che salta sulle piattaforme. Potrai già correre e saltare!
+    </div>
+
+    <div class="phase">
+        <strong>Fase 2 &mdash; Monete e pericoli</strong><br>
+        Aggiungi monete da raccogliere, spuntoni da evitare e una bandiera da raggiungere. Il livello diventa una vera sfida!
+    </div>
+
+    <div class="phase">
+        <strong>Fase 3 &mdash; Il controllore di gioco</strong><br>
+        Mostra il punteggio e le vite sullo schermo e aggiungi un sistema di vite per gli spuntoni.
+    </div>
+
+    <h2>Che cosa imparerai</h2>
     <ul>
-        <li>Gravità e fisica della caduta</li>
-        <li>Meccaniche di salto con rilevamento del terreno</li>
-        <li>Collisione con le piattaforme (atterraggio sopra)</li>
-        <li>Controlli di movimento sinistra/destra</li>
-        <li>Collezionabili e pericoli</li>
+        <li>La gravità e la fisica della caduta</li>
+        <li>Il salto con la collisione sulle piattaforme</li>
+        <li>I comandi per muoversi a sinistra e a destra</li>
+        <li>Oggetti da raccogliere, pericoli e un traguardo</li>
+        <li>Mostrare punteggio e vite con un controllore di gioco</li>
     </ul>
 
     <div class="highlight">
-        <strong>Tempo Richiesto:</strong> Circa 30-40 minuti
+        <strong>Tempo necessario:</strong> circa 25-30 minuti
     </div>
 
     <div class="info">
-        <strong>Pronto?</strong> Clicca "Avanti" per iniziare a creare i tuoi sprite!
+        <strong>Pronto?</strong> Clicca su "Avanti" per costruire il tuo giocatore che salta!
     </div>
 </body>
 </html>

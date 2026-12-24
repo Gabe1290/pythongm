@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: Un giocatore che salta</h1>
+
+    <p>In questa fase creiamo il giocatore e il terreno, impostiamo la gravità e il movimento
+    e costruiamo una stanza con delle piattaforme. Alla fine potrai correre e saltare!</p>
+
+    <h2>Crea gli sprite</h2>
+    <div class="step">
+        <ol>
+            <li>Tasto destro su <strong>Sprite</strong> &gt; <strong>Crea nuovo sprite</strong></li>
+            <li>Chiamalo <code>spr_player</code>, dimensione <strong>32x32</strong></li>
+            <li>Disegna un personaggio</li>
+            <li>Crea un altro sprite: <code>spr_ground</code>, dimensione <strong>32x32</strong></li>
+            <li>Disegna una mattonella di terreno (verde sopra, marrone sotto) oppure importala</li>
+        </ol>
+    </div>
+
+    <h2>Crea gli oggetti</h2>
+    <div class="step">
+        <ol>
+            <li>Tasto destro su <strong>Oggetti</strong> &gt; <strong>Crea nuovo oggetto</strong></li>
+            <li>Crea <code>obj_ground</code> e assegnagli lo sprite <code>spr_ground</code></li>
+            <li>Spunta la casella <strong>Solido</strong> di <code>obj_ground</code></li>
+            <li>Crea <code>obj_player</code> e assegnagli lo sprite <code>spr_player</code></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Perché Solido?</strong> Segnare <code>obj_ground</code> come solido dice al motore del gioco
+        che gli altri oggetti non devono attraversarlo. È indispensabile per le piattaforme!
+    </div>
+
+    <h2>Programma obj_player con Blockly</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_player</code> per aprire l'editor degli oggetti</li>
+            <li>Clicca sulla scheda <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Attiva la gravità (Quando creato)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-move block-indent">Imposta direzione gravità: <span class="block-val">270</span>, forza: <span class="block-val">0.5</span></span>
+        </div>
+        <p>Trova <strong>Quando creato</strong> nella categoria <em>Eventi</em>.
+        Poi trova <strong>Imposta direzione gravità</strong> nella categoria <em>Movimento</em>.
+        Imposta la direzione a <strong>270</strong> (in basso) e la forza a <strong>0.5</strong>.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Direzione 270 = in basso.</strong> Gli angoli partono da 0 (destra) e girano in senso antiorario:
+        90 = su, 180 = sinistra, 270 = giù.
+    </div>
+
+    <h2>Muoversi a sinistra</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia sinistra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-val">-4</span></span>
+        </div>
+        <p>Trova <strong>Tastiera (tenuto)</strong> in <em>Eventi</em> e scegli <strong>Freccia sinistra</strong>.
+        Poi aggancia <strong>imposta velocità orizzontale a</strong> da <em>Movimento</em> con il valore <strong>-4</strong>
+        (negativo = verso sinistra).</p>
+    </div>
+
+    <h2>Muoversi a destra</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia destra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-val">4</span></span>
+        </div>
+    </div>
+
+    <h2>Fermarsi quando nessun tasto è premuto</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Nessun tasto</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-val">0</span></span>
+        </div>
+        <p>Questo ferma il movimento orizzontale quando nessun tasto è premuto.
+        Usiamo <strong>imposta velocità orizzontale a 0</strong> (NON "ferma movimento") così la gravità continua a funzionare!</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Importante:</strong> se qui usassi "ferma movimento", annulleresti anche la velocità verticale
+        e la gravità si fermerebbe. Mettendo a 0 solo la velocità orizzontale, il giocatore continua a cadere normalmente.
+    </div>
+
+    <h2>Saltare</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tasto premuto: Freccia su</span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-val">-10</span></span>
+        </div>
+        <p>Trova <strong>Tasto premuto</strong> in <em>Eventi</em> e scegli <strong>Freccia su</strong>.
+        Imposta la velocità verticale a <strong>-10</strong> (negativo = verso l'alto).
+        L'evento <em>Tasto premuto</em> scatta una volta sola e dà un'unica spinta per il salto.</p>
+    </div>
+
+    <h2>Collisione con il terreno</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_ground</span><br>
+            <span class="block block-move block-indent">ferma movimento</span>
+        </div>
+        <p>Trova <strong>Quando collisione con</strong> in <em>Eventi</em> e scrivi <code>obj_ground</code>.
+        Aggancia dentro <strong>ferma movimento</strong>. Così il giocatore non cade attraverso
+        il terreno e si ferma quando urta un muro.</p>
+    </div>
+
+    <div class="step">
+        <p>Dovresti avere <strong>6 blocchi evento</strong> nell'area di lavoro
+        (creazione + sinistra + destra + nessun tasto + freccia su premuta + collisione).</p>
+    </div>
+
+    <h2>Crea la stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Tasto destro su <strong>Stanze</strong> &gt; <strong>Crea nuova stanza</strong></li>
+            <li>Chiamala <code>room_level1</code></li>
+            <li>Imposta la dimensione: <strong>800 x 480</strong></li>
+            <li>Imposta come colore di sfondo un azzurro chiaro (il cielo)</li>
+            <li>Attiva l'aggancio alla griglia e imposta la griglia a <strong>32x32</strong></li>
+            <li>Metti <code>obj_ground</code> lungo l'ultima fila in basso</li>
+            <li>Crea piattaforme a diverse altezze mettendo altri blocchi <code>obj_ground</code> in aria</li>
+            <li>Metti un <code>obj_player</code> sul lato sinistro, sopra il terreno</li>
+        </ol>
+    </div>
+
+    <pre>
+                        ====
+            ====                  ====
+    P                 ====
+  ====  ====  ====          ====  ====  ====
+  GGGGGGGGGGGGGGGG    GGGGGGGGGGGGGGGGGGGGGG
+
+G = terreno (obj_ground)     P = giocatore (obj_player)
+==== = piattaforme a diverse altezze</pre>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Il giocatore cade per la gravità</li>
+            <li>Le frecce sinistra e destra muovono il giocatore</li>
+            <li>La freccia su fa saltare il giocatore</li>
+            <li>Il giocatore atterra sulle piattaforme e sul terreno</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clicca su "Avanti" per aggiungere monete, spuntoni e una bandiera!
+    </div>
+</body>
+</html>
