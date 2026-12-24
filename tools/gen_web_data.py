@@ -489,6 +489,15 @@ def write_tutorials():
     for n, image in images.items():
         (TUTORIALS_DIR / n).parent.mkdir(parents=True, exist_ok=True)
         image.save(TUTORIALS_DIR / n)
+    # A page dropped from a lesson leaves its old copy behind, which --check (and CI) then reports as stale:
+    # remove every file this run did not produce, then the folders that leaves empty.
+    wanted = {**text, **images}
+    for f in sorted(TUTORIALS_DIR.rglob("*"), reverse=True):
+        rel = f.relative_to(TUTORIALS_DIR).as_posix()
+        if f.is_file() and rel not in wanted:
+            f.unlink()
+        elif f.is_dir() and not any(f.iterdir()):
+            f.rmdir()
 
 
 def build_blank_project():

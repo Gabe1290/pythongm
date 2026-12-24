@@ -22,6 +22,23 @@ def test_committed_lessons_are_current():
     assert stale_tutorials() == []
 
 
+def test_writing_the_lessons_removes_pages_no_lesson_has(tmp_path, monkeypatch):
+    """A page dropped from a lesson must not stay behind in web/data/tutorials/ (CI failed on that)."""
+    sys.path.insert(0, str(ROOT))
+    import tools.gen_web_data as gen
+    monkeypatch.setattr(gen, "TUTORIALS_DIR", tmp_path)
+    orphan = tmp_path / "it" / "02_first_game" / "99_gone.html"
+    orphan.parent.mkdir(parents=True)
+    orphan.write_text("old", encoding="utf-8")
+    (tmp_path / "xx" / "empty").mkdir(parents=True)
+    gen.write_tutorials()
+    assert not orphan.exists()
+    assert not (tmp_path / "xx").exists()
+    assert (tmp_path / "index.json").is_file()
+    assert (tmp_path / "it" / "02_first_game").is_dir()   # the lesson's real pages are still there
+    assert gen.stale_tutorials() == []
+
+
 def test_every_lesson_picture_and_link_resolves():
     index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
     assert {"en", "fr", "de", "es", "it", "pt", "ru", "sl", "uk", "pl"} <= set(index["languages"])
