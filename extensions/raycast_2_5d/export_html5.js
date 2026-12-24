@@ -1383,7 +1383,10 @@ registerRoomRenderer(function(room, ctx) {
     const gm = room._gameRef;
     const pend = gm && gm._raycastArrival;
     if (pend && pend.snapshot && room !== pend.fromRoom) {
-        ctx.drawImage(pend.snapshot, 0, 0);
+        // Stretched to the canvas: it already has the new room's size, and a
+        // snapshot of another size drawn at its own size would leave part of
+        // the screen unpainted for these frames (a flash at the junction).
+        ctx.drawImage(pend.snapshot, 0, 0, ctx.canvas.width, ctx.canvas.height);
         return true;
     }
     if (room.raycastCamera && room.raycastCamera.enabled) {

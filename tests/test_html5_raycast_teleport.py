@@ -109,3 +109,40 @@ def test_a_missing_target_room_does_nothing(tmp_path):
         pg.wait_for_timeout(500)
         room = pg.evaluate("() => window.game.currentRoom.name")
     assert room == "room0"
+
+
+WIDE_RECORDER = """() => {
+    window.__pending = [];
+    const tick = () => {
+        const g = window.game, c = g.canvas.getContext('2d');
+        if (g._raycastArrival && g.currentRoom !== g._raycastArrival.fromRoom) {
+            const d = c.getImageData(g.canvas.width - 10, 2, 1, 1).data;
+            window.__pending.push([g.canvas.width, d[0], d[1], d[2], d[3]]);
+        }
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+}"""
+
+
+@needs_browser
+def test_a_wider_new_room_shows_the_old_frame_across_the_whole_canvas(tmp_path):
+    # The canvas takes the new room's size at the change, but the frames before the
+    # arrival show the snapshot taken at the OLD size: drawn at its own size it
+    # left the new canvas's extra width unpainted (a flash at the junction).
+    import json
+    proj = _make(tmp_path)
+    data = json.loads((proj / "project.json").read_text())
+    data["assets"]["rooms"]["room1"]["width"] = 640
+    (proj / "project.json").write_text(json.dumps(data))
+    with _page(proj, tmp_path) as pg:
+        pg.evaluate(WIDE_RECORDER)
+        pg.evaluate(GO)
+        pg.wait_for_timeout(800)
+        res = pg.evaluate("() => ({room: window.game.currentRoom.name, w: window.game.canvas.width, "
+                          "pending: window.__pending})")
+    assert res["room"] == "room1" and res["w"] == 640
+    assert res["pending"], "no frame was drawn while the arrival was pending"
+    for width, r, g, b, a in res["pending"]:
+        assert width == 640
+        assert (r, g, b, a) == (0, 0, 255, 255), (r, g, b, a)      # the old room's blue ceiling

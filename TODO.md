@@ -1327,7 +1327,7 @@ human playing `raycast_6` (does the jump feel seamless? on a phone too -- QA che
 `3D-View` page has the new section in English and French only (the other seven languages lack the stairs section
 as well); the new action text has had no native-speaker read; Kivy: a PERSISTENT room reused from the cache
 now draws its first frame at once (fixed 2026-12-24, `test_reused_persistent_room_draws_its_overlay_frame_at_once`); HTML5: the pre-change snapshot
-is drawn at the OLD canvas size, so two rooms of different sizes flash briefly. The held arrow keys are carried
+is now stretched to the new canvas, so rooms of different sizes no longer flash (fixed 2026-12-24, `test_a_wider_new_room_shows_the_old_frame_across_the_whole_canvas`). The held arrow keys are carried
 across the jump on every target (without that a player holding Up stops at the junction).
 
 ### Thymio — send straight to the robot (2026-11-02)
