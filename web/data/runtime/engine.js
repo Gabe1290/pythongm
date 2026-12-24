@@ -5135,12 +5135,15 @@ class Game {
         // runtime (game_runner.handle_mouse_press): the event fires on EVERY
         // instance that defines it (no hit-test), with mouse_x/mouse_y set
         // in room coordinates. Canvas CSS scaling is inverted.
-        const PRESS_KEYS = ['mouse_left_press', 'mouse_left_button', 'mouse_left_down'];
-        const RELEASE_KEYS = ['mouse_left_release'];
-        const RIGHT_PRESS_KEYS = ['mouse_right_press', 'mouse_right_button', 'mouse_right_down'];
-        const RIGHT_RELEASE_KEYS = ['mouse_right_release'];
-        const MIDDLE_PRESS_KEYS = ['mouse_middle_press', 'mouse_middle_button', 'mouse_middle_down'];
-        const MIDDLE_RELEASE_KEYS = ['mouse_middle_release'];
+        const PRESS_KEYS = ['mouse_left_press', 'mouse_left_button', 'mouse_left_down',
+            'mouse_left_global_press', 'mouse_global_left_press', 'mouse_global_left_button'];
+        const RELEASE_KEYS = ['mouse_left_release', 'mouse_left_global_release', 'mouse_global_left_release'];
+        const RIGHT_PRESS_KEYS = ['mouse_right_press', 'mouse_right_button', 'mouse_right_down',
+            'mouse_right_global_press', 'mouse_global_right_press', 'mouse_global_right_button'];
+        const RIGHT_RELEASE_KEYS = ['mouse_right_release', 'mouse_right_global_release', 'mouse_global_right_release'];
+        const MIDDLE_PRESS_KEYS = ['mouse_middle_press', 'mouse_middle_button', 'mouse_middle_down',
+            'mouse_middle_global_press', 'mouse_global_middle_press', 'mouse_global_middle_button'];
+        const MIDDLE_RELEASE_KEYS = ['mouse_middle_release', 'mouse_middle_global_release', 'mouse_global_middle_release'];
 
         // Canvas-space point for a client position (extension input hooks work
         // in screen space, like the desktop's), or null when it can't be mapped.

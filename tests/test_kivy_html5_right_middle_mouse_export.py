@@ -298,10 +298,22 @@ def test_kivy_stub_env_restores_repo_utils(exported):
 # ---------------------------------------------------------------------------
 
 def test_html5_defines_right_and_middle_key_arrays():
-    assert "RIGHT_PRESS_KEYS = ['mouse_right_press', 'mouse_right_button', 'mouse_right_down']" in ENGINE_JS
-    assert "RIGHT_RELEASE_KEYS = ['mouse_right_release']" in ENGINE_JS
-    assert "MIDDLE_PRESS_KEYS = ['mouse_middle_press', 'mouse_middle_button', 'mouse_middle_down']" in ENGINE_JS
-    assert "MIDDLE_RELEASE_KEYS = ['mouse_middle_release']" in ENGINE_JS
+    assert "RIGHT_PRESS_KEYS = ['mouse_right_press', 'mouse_right_button', 'mouse_right_down'," in ENGINE_JS
+    assert "RIGHT_RELEASE_KEYS = ['mouse_right_release'," in ENGINE_JS
+    assert "MIDDLE_PRESS_KEYS = ['mouse_middle_press', 'mouse_middle_button', 'mouse_middle_down'," in ENGINE_JS
+    assert "MIDDLE_RELEASE_KEYS = ['mouse_middle_release'," in ENGINE_JS
+
+
+def test_global_mouse_keys_are_dispatched_on_both_exports():
+    """The Global Mouse events (click anywhere) the picker and the GMK
+    importer write must reach a handler on HTML5 and Kivy too."""
+    from export.Kivy.kivy_exporter import KivyExporter
+    for b in ("left", "right", "middle"):
+        for key in (f"mouse_{b}_global_press", f"mouse_global_{b}_press",
+                    f"mouse_{b}_global_release", f"mouse_global_{b}_release"):
+            assert f"'{key}'" in ENGINE_JS, key
+            method = KivyExporter._get_event_method_name(None, {"event_type": key})
+            assert method == f"on_mouse_{b}_{'press' if 'press' in key else 'release'}", (key, method)
 
 
 def test_html5_mousedown_mouseup_dispatch_by_button_code():
