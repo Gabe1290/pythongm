@@ -1,51 +1,94 @@
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
     <meta charset="UTF-8">
     <style>
-        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
-        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
-        h2 { color: #34495e; font-size: 14px; }
-        .panel { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
-        .panel-title { font-weight: bold; color: #2c3e50; }
-        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
-        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
-        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 18px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        h2 {
+            color: #34495e;
+            font-size: 14px;
+        }
+        .panel {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .panel-title {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
     </style>
-</head>
-<body>
-    <h1>Інтерфейс PyGameMaker</h1>
-
-    <p>Давайте дослідимо основні частини вікна PyGameMaker:</p>
-
+  </head>
+  <body>
+    <h2>Інтерфейс PyGameMaker</h2>
+    <p>Вікно PyGameMaker поділене на три основні частини:</p>
     <div class="panel">
-        <span class="panel-title">Дерево ресурсів (ліворуч)</span>
-        <p>Це центр управління вашого проекту. Тут ви знайдете всі свої ігрові ресурси, організовані у папки:</p>
-        <ul>
-            <li><strong>Спрайти</strong> - Зображення для ваших ігрових об'єктів</li>
-            <li><strong>Звуки</strong> - Звукові ефекти та музика</li>
-            <li><strong>Фони</strong> - Фонові зображення для кімнат</li>
-            <li><strong>Об'єкти</strong> - "Актори" вашої гри з поведінкою</li>
-            <li><strong>Кімнати</strong> - Рівні або сцени вашої гри</li>
-        </ul>
+      <div class="panel-title">1. Дерево ресурсів (ліва панель)</div>
+      <p>Ця панель показує всі ресурси вашого проекту, упорядковані за
+        типом:</p>
+      <ul>
+        <li><strong>Спрайти</strong> - Зображення та анімації для вашої
+          гри</li>
+        <li><strong>Звуки</strong> - Звукові ефекти та музика</li>
+        <li><strong>Об’єкти</strong> - Елементи гри з їхньою поведінкою</li>
+        <li><strong>Кімнати</strong> - Рівні та екрани гри</li>
+      </ul>
+      <p>Клацніть правою кнопкою на будь-якій категорії, щоб створити нові ресурси.</p>
     </div>
-
     <div class="panel">
-        <span class="panel-title">Робоча область (центр)</span>
-        <p>Тут ви будете редагувати свої ресурси. Коли ви відкриєте спрайт, об'єкт або кімнату, вона з'явиться тут для редагування.</p>
+      <div class="panel-title">2. Область редакторів (у центрі)</div>
+      <p>Тут ви редагуєте свої ресурси. Різні редактори відкриваються на
+        вкладках:</p>
+      <ul>
+        <li><strong>Редактор спрайтів</strong> - Переглядати й налаштовувати спрайти</li>
+        <li><strong>Редактор об’єктів</strong> - Задавати поведінку об’єктів
+          за допомогою подій</li>
+        <li><strong>Редактор кімнат</strong> - Створювати рівні гри</li>
+      </ul>
+      <p>Двічі клацніть ресурс у дереві, щоб відкрити його редактор.</p>
     </div>
-
     <div class="panel">
-        <span class="panel-title">Панель властивостей (праворуч)</span>
-        <p>Показує властивості поточно вибраного ресурсу. Ви можете змінювати налаштування, такі як розміри спрайтів, властивості об'єктів та інше.</p>
+      <div class="panel-title">3. Панель властивостей (права панель)</div>
+      <p>Показує властивості вибраного ресурсу чи об’єкта. Тут можна
+        змінювати налаштування, коли ви редагуєте кімнати чи об’єкти.</p>
     </div>
-
-    <div class="highlight">
-        <strong>Підказка:</strong> Клацніть правою кнопкою миші на папках у дереві ресурсів, щоб створити нові ресурси!
-    </div>
-
-    <div class="info">
-        <strong>Далі!</strong> Натисніть "Далі", щоб створити свій перший проект.
-    </div>
-</body>
+    <h2>Основні меню</h2>
+    <ul>
+      <li><code>Файл</code> - Створювати, відкривати й зберігати проекти</li>
+      <li><code>Ресурси</code> - Створювати й імпортувати ресурси гри</li>
+      <li><code>Збірка</code> - Тестувати й експортувати гру</li>
+      <li><code>Довідка</code> - Відкривати уроки та документацію</li>
+    </ul>
+    <div class="highlight"> <strong>Швидка клавіша:</strong> натисніть <code>F5</code>,
+      щоб одразу протестувати гру! </div>
+  </body>
 </html>

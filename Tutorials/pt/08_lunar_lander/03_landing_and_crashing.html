@@ -61,11 +61,16 @@
         <div class="blockly-group">
             <span class="block block-event">Ao colidir com obj_pad</span><br>
             <span class="block block-move block-indent">parar o movimento</span><br>
+            <span class="block block-move block-indent">Definir direção da gravidade: <span class="block-val">270</span> força: <span class="block-val">0</span></span><br>
             <span class="block block-game block-indent">Mostrar mensagem <span class="block-val">"Pouso bem-sucedido!"</span></span>
         </div>
         <p>Encontre <strong>Ao colidir com</strong> em <em>Eventos</em>, digite <code>obj_pad</code>.
         Adicione <strong>parar o movimento</strong> (de <em>Movimento</em>) para parar o módulo.
-        Depois adicione <strong>Mostrar mensagem</strong> (de <em>Aparência</em>) com seu texto de vitória.</p>
+        Adicione <strong>Definir direção da gravidade</strong> (de <em>Movimento</em>) com a direção <strong>270</strong> e a força <strong>0</strong>,
+        depois adicione <strong>Mostrar mensagem</strong> (de <em>Aparência</em>) com seu texto de vitória.</p>
+        <div class="highlight"><strong>Por que desligar a gravidade?</strong> A gravidade continua empurrando o módulo pousado contra a plataforma a cada quadro,
+        e cada empurrão dispara a colisão de novo &mdash; então a mensagem apareceria sem parar. Desligar a gravidade depois do pouso
+        faz com que ela apareça só uma vez.</div>
     </div>
 
     <h2>2. Colidindo com o solo (Falha!)</h2>

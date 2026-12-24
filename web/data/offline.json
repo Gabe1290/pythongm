@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "a30a6b5455a5f5d4",
- "bytes": 5372601,
+ "version": "9d362663ac59dd4b",
+ "bytes": 5375870,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -705,13 +705,13 @@
   },
   {
    "path": "data/tutorials/it/01_getting_started/02_interface.html",
-   "size": 2493,
-   "sha256": "c9b44d3f52e80dcdb4b17c37554cb15875f8888ed9a1f4eab331315b519d57a0"
+   "size": 3362,
+   "sha256": "81386e016ea5b0dcfb6a99fb0658bba4ba9401d1fd8b9ba793c425ea50dde215"
   },
   {
    "path": "data/tutorials/it/01_getting_started/03_first_project.html",
-   "size": 3549,
-   "sha256": "f0150b421ece086c52793da4e4d32c957b0769c807522d66132caa97863b8b00"
+   "size": 4092,
+   "sha256": "e6d882d837ebc555707913d9718238c18dc79342074da10814ec55f1f272508d"
   },
   {
    "path": "data/tutorials/it/01_getting_started/04_next_steps.html",
@@ -1035,8 +1035,8 @@
   },
   {
    "path": "data/tutorials/pt/03_pong/04_score_display.html",
-   "size": 4861,
-   "sha256": "0e42effd3f0f501dafd3a711ad8ce8ce33856f65b162529276c45b9883e7feb2"
+   "size": 5013,
+   "sha256": "8845cc0a5eede91b8aa1774d7962659840ae3d0f47ea72b1a8a1e7efac81f838"
   },
   {
    "path": "data/tutorials/pt/04_breakout/01_introduction.html",
@@ -1300,13 +1300,13 @@
   },
   {
    "path": "data/tutorials/uk/01_getting_started/02_interface.html",
-   "size": 3080,
-   "sha256": "14399d0d026495245e11d1b70f3925cf3653cc67f5286cee156a7376eab1bbf1"
+   "size": 4183,
+   "sha256": "3587eed8c02bff38d487c026e45254cad35e5765ae1664b5ebd8b19a2a69c1ed"
   },
   {
    "path": "data/tutorials/uk/01_getting_started/03_first_project.html",
-   "size": 4441,
-   "sha256": "ed9bf557aed91053ecc277e64a35d1b8cb00b845e7bb30de3ae567a0240d8092"
+   "size": 5043,
+   "sha256": "a0d1b3e7b6fa431102fb0cdd928f41cdf856246db09a2d4df7107e7986328496"
   },
   {
    "path": "data/tutorials/uk/01_getting_started/04_next_steps.html",
