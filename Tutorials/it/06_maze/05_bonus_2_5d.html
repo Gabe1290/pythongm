@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Bonus: passa al 2.5D</h1>
+
+    <div class="info">
+        <strong>Questa pagina è facoltativa.</strong> Il tuo gioco del labirinto è già finito
+        &mdash; questo è un extra per chi vuole provare qualcosa di nuovo. Nessun nuovo
+        labirinto, nessun nuovo disegno per il labirinto stesso: guarderai lo <em>stesso identico
+        labirinto</em> dall'interno, in stile Doom/Wolfenstein.
+    </div>
+
+    <p>Ti ricordi la fase 1, quando il giocatore mostrava un'immagine diversa per ogni
+    direzione in cui si muoveva? Quella era la <strong>direzione dello sguardo</strong>. Una telecamera
+    in prima persona ha bisogno della stessa identica idea &mdash; da che parte è rivolta &mdash; ma
+    invece di scegliere un'immagine usa quella direzione per decidere che cosa disegnare.
+    Conosci già questo schema; stai per riutilizzarlo.</p>
+
+    <h2>Attiva la vista 2.5D</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-view block-indent">Abilita vista Raycast &mdash; Campo visivo <span class="block-num">66</span> Dimensione cella <span class="block-num">32</span> Distanza di visualizzazione <span class="block-num">20</span></span>
+        </div>
+        <ol>
+            <li>Fai doppio clic su <code>obj_player</code> per aprire l'editor degli oggetti e clicca sulla scheda <strong>Blockly</strong></li>
+            <li>Aggiungi un nuovo evento <strong>Quando creato</strong> (da <em>Eventi</em>)</li>
+            <li>Trova <strong>Abilita vista Raycast</strong> nella categoria <em>Vista 3D</em> e agganciala dentro</li>
+            <li>Imposta <strong>Dimensione cella</strong> a <code>32</code> &mdash; deve corrispondere alla griglia su cui è costruito il labirinto</li>
+            <li>Lascia vuoto <strong>Oggetto telecamera</strong> &mdash; vuol dire "chi esegue questa azione", cioè il giocatore</li>
+        </ol>
+        <div class="info">
+            Non vedi <em>Vista 3D</em> nella barra dei blocchi? Apri <strong>File &rarr;
+            Impostazioni progetto... &rarr; Estensioni</strong> e spunta <strong>2.5D
+            Raycast View</strong>.
+        </div>
+    </div>
+
+    <h2>Fai guardare la telecamera dalla stessa parte dello sprite</h2>
+    <div class="step">
+        <p>Torna agli stessi 4 eventi delle frecce della fase 1 e aggiungi <strong>un
+        blocco in più</strong> a ciascuno &mdash; <strong>Imposta angolo di sguardo</strong>
+        (da <em>Vista 3D</em>), con gli angoli di una bussola: 0 =
+        destra, 90 = su, 180 = sinistra, 270 = giù.</p>
+
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia destra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Imposta sprite a <span class="block-str">spr_player_right</span></span><br>
+            <span class="block block-view block-indent">Imposta angolo di sguardo <span class="block-num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia sinistra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Imposta sprite a <span class="block-str">spr_player_left</span></span><br>
+            <span class="block block-view block-indent">Imposta angolo di sguardo <span class="block-num">180</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia su (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Imposta sprite a <span class="block-str">spr_player_up</span></span><br>
+            <span class="block block-view block-indent">Imposta angolo di sguardo <span class="block-num">90</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia giù (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Imposta sprite a <span class="block-str">spr_player_down</span></span><br>
+            <span class="block block-view block-indent">Imposta angolo di sguardo <span class="block-num">270</span></span>
+        </div>
+
+        <div class="highlight">
+            <strong>Perché non riutilizzare lo sprite?</strong> <strong>Imposta sprite a</strong>
+            sceglie un'immagine; <strong>Imposta angolo di sguardo</strong> sceglie un numero (l'angolo).
+            La telecamera ha bisogno del numero per calcolare che cosa vedresti davvero
+            &mdash; muri, corridoi, tutto &mdash; da quella direzione.
+        </div>
+    </div>
+
+    <h2>I muri bloccano già il giocatore</h2>
+    <div class="info">
+        Qui non c'è niente da aggiungere! Il tuo evento <strong>Quando collisione con obj_wall &rarr; ferma
+        movimento</strong> della fase 1 fa già fermare il giocatore contro i muri
+        &mdash; funziona allo stesso modo sia che la stanza sia disegnata dall'alto sia
+        in prima persona.
+    </div>
+
+    <h2>Prova il tuo labirinto 2.5D!</h2>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Ora la stanza compare in <strong>prima persona</strong> invece che vista dall'alto</li>
+            <li>I muri hanno come trama la tua immagine <code>spr_wall</code> &mdash; non hai mai scelto una trama per i muri, ogni muro usa semplicemente il proprio sprite</li>
+            <li>Girando, guardi subito verso la freccia che tieni premuta, proprio come faceva lo sprite nella fase 1</li>
+            <li>Sbatti contro i muri invece di attraversarli</li>
+            <li>Le monete e l'uscita funzionano ancora &mdash; fluttuano nell'aria, rivolte verso di te, senza nessuna modifica</li>
+        </ul>
+    </div>
+
+    <h2>Se qualcosa non va</h2>
+    <table class="t"><tr><th>Che cosa vedi</th><th>Causa probabile</th></tr>
+    <tr><td>La solita stanza vista dall'alto, senza cambiamenti</td><td>Manca l'evento <strong>Quando creato</strong> con <strong>Abilita vista Raycast</strong>, oppure <em>2.5D Raycast View</em> non è spuntata in File &rarr; Impostazioni progetto... &rarr; Estensioni</td></tr>
+    <tr><td>Attraversi i muri</td><td><code>obj_wall</code> non è <strong>Solido</strong>, oppure l'evento <strong>Quando collisione con obj_wall</strong> della fase 1 è stato cancellato</td></tr>
+    <tr><td>I muri hanno un aspetto strano o ci sono dei buchi</td><td>Un muro è fuori dalla griglia di 32 pixel, oppure <strong>Dimensione cella</strong> non è <code>32</code></td></tr>
+    <tr><td>La telecamera non gira quando ti muovi</td><td>Manca un blocco <strong>Imposta angolo di sguardo</strong> in uno dei 4 eventi delle frecce, oppure ha il numero sbagliato</td></tr>
+    <tr><td>La rotazione sembra al contrario (a sinistra vedi quello che dovrebbe stare a destra)</td><td>Due valori di <strong>Imposta angolo di sguardo</strong> sono stati scambiati &mdash; controlla 0/90/180/270 con la tabella qui sopra</td></tr>
+    </table>
+
+    <h2>Vuoi di più?</h2>
+    <div class="highlight">
+        Esistono altre due azioni di Vista 3D se vuoi continuare a esplorare da solo:
+        <strong>Disegna minimappa</strong> (una piccola mappa vista dall'alto nell'angolo dello
+        schermo) e <strong>Disegna HUD DOOM</strong> (una classica barra di stato con
+        salute e punteggio). Qui non le spieghiamo &mdash; prova ad agganciarne una nell'evento
+        Quando disegnare di <code>obj_game_controller</code> e guarda che cosa succede!
+    </div>
+
+    <div class="info">
+        Hai appena trasformato un labirinto 2D visto dall'alto in un gioco in prima persona in stile 3D,
+        con la stessa identica stanza, gli stessi identici muri e la stessa idea della direzione
+        dello sguardo della fase 1 &mdash; solo puntata su una telecamera invece che su uno
+        sprite.
+    </div>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: Giocatore e labirinto</h1>
+
+    <p>In questa fase creerai gli sprite del giocatore e del muro, costruirai gli oggetti,
+    programmerai il movimento con Blockly, farai guardare il giocatore nella direzione
+    in cui cammina e disegnerai un labirinto semplice.
+    Alla fine potrai camminare dentro il tuo labirinto!</p>
+
+    <!-- ========== SPRITES ========== -->
+    <h2>Passo 1: Crea gli sprite</h2>
+
+    <h2>spr_player (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>Nell'albero delle risorse, clicca con il tasto destro su <strong>Sprite</strong> e scegli <strong>Crea nuovo sprite</strong></li>
+            <li>Chiamalo <code>spr_player</code></li>
+        </ol>
+
+        <h3>Opzione A &mdash; Disegnalo tu</h3>
+        <div class="option-box">
+            <ol>
+                <li>Fai doppio clic su <code>spr_player</code> per aprire l'editor degli sprite</li>
+                <li>Imposta la dimensione a <strong>32x32 pixel</strong></li>
+                <li>Disegna un piccolo personaggio (un cerchio con gli occhi o un omino semplice)</li>
+                <li>Usa un colore vivace, per esempio il <strong>blu</strong></li>
+                <li>Salva con <strong>Ctrl+S</strong></li>
+            </ol>
+        </div>
+
+        <h3>Opzione B &mdash; Carica lo sprite di esempio</h3>
+        <div class="option-box">
+            <ol>
+                <li>Clicca con il tasto destro su <code>spr_player</code> nell'albero delle risorse</li>
+                <li>Scegli <strong>Importa immagine...</strong></li>
+                <li>Vai nella cartella <code>Tutorials/06_maze/assets/</code></li>
+                <li>Scegli <code>spr_player.png</code> e clicca su Apri</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>spr_wall (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo sprite chiamato <code>spr_wall</code></li>
+        </ol>
+
+        <h3>Opzione A &mdash; Disegnalo tu</h3>
+        <div class="option-box">
+            <ol>
+                <li>Apri l'editor degli sprite e imposta la dimensione a <strong>32x32 pixel</strong></li>
+                <li>Disegna un motivo a mattoni o a pietre</li>
+                <li>Usa colori <strong>grigi o marroni</strong></li>
+            </ol>
+        </div>
+
+        <h3>Opzione B &mdash; Carica lo sprite di esempio</h3>
+        <div class="option-box">
+            <ol>
+                <li>Tasto destro su <code>spr_wall</code> &rarr; <strong>Importa immagine...</strong></li>
+                <li>Scegli <code>Tutorials/06_maze/assets/spr_wall.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ========== OBJECTS ========== -->
+    <h2>Passo 2: Crea gli oggetti</h2>
+
+    <h2>obj_wall (solido)</h2>
+    <div class="step">
+        <ol>
+            <li>Clicca con il tasto destro su <strong>Oggetti</strong> &rarr; <strong>Crea nuovo oggetto</strong></li>
+            <li>Chiamalo <code>obj_wall</code></li>
+            <li>Imposta lo sprite su <code>spr_wall</code></li>
+            <li><strong>Spunta "Solido"</strong> &mdash; è indispensabile perché il giocatore non possa attraversare i muri</li>
+            <li>Il muro non ha bisogno di eventi</li>
+        </ol>
+    </div>
+
+    <h2>obj_player</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo oggetto chiamato <code>obj_player</code></li>
+            <li>Imposta lo sprite su <code>spr_player</code></li>
+            <li>Lascia "Solido" senza spunta</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY PROGRAMMING ========== -->
+    <h2>Passo 3: Programma il giocatore (Blockly)</h2>
+
+    <div class="info">
+        <strong>Come funziona Blockly:</strong> trascina i blocchi dalla barra a sinistra nell'area di lavoro.
+        Aggancia i blocchi azione dentro i blocchi evento per dire che cosa succede.
+        Mentre lavori, i tuoi blocchi vengono salvati automaticamente nel pannello degli eventi.
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_player</code> nell'albero delle risorse per aprire l'editor degli oggetti</li>
+            <li>Clicca sulla scheda <strong>Blockly</strong> in alto nell'editor</li>
+        </ol>
+    </div>
+
+    <h2>Muoversi a destra</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia destra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-num">4</span></span>
+        </div>
+        <p>Trova <strong>Tastiera (tenuto)</strong> nella categoria <em>Eventi</em> e scegli <strong>Freccia destra</strong> nel menu a tendina.
+        Poi trova <strong>imposta velocità orizzontale a</strong> nella categoria <em>Movimento</em> e agganciala dentro.
+        Scrivi <strong>4</strong> nel campo numerico.</p>
+    </div>
+
+    <h2>Muoversi a sinistra</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia sinistra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-num">-4</span></span>
+        </div>
+        <p>Come sopra, ma scegli <strong>Freccia sinistra</strong> e scrivi <strong>-4</strong> (negativo = verso sinistra).</p>
+    </div>
+
+    <h2>Muoversi in basso</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia giù (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-num">4</span></span>
+        </div>
+        <p>Usa <strong>imposta velocità verticale a</strong> da <em>Movimento</em>. Positivo = verso il basso.</p>
+    </div>
+
+    <h2>Muoversi in alto</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia su (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-num">-4</span></span>
+        </div>
+        <p>Scrivi <strong>-4</strong> per salire.</p>
+    </div>
+
+    <h2>Fermarsi quando nessun tasto è premuto</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Nessun tasto</span><br>
+            <span class="block block-move block-indent">ferma movimento</span>
+        </div>
+        <p>Trova <strong>Tastiera: Nessun tasto</strong> in <em>Eventi</em> e <strong>ferma movimento</strong> in <em>Movimento</em>.
+        Così il giocatore non scivola all'infinito!</p>
+    </div>
+
+    <h2>Fermarsi contro i muri</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_wall</span><br>
+            <span class="block block-move block-indent">ferma movimento</span>
+        </div>
+        <p>Trova <strong>Quando collisione con</strong> in <em>Eventi</em>. Scrivi <code>obj_wall</code> nel campo di testo.
+        Aggancia dentro un blocco <strong>ferma movimento</strong>.</p>
+    </div>
+
+    <div class="step">
+        <p>Dovresti avere <strong>6 blocchi evento</strong> nell'area di lavoro.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Come funziona:</strong> ogni freccia imposta la velocità in quella direzione.
+        Quando lasci tutti i tasti, il giocatore si ferma. Se urta un muro, si ferma anche.
+    </div>
+
+    <!-- ========== FACING DIRECTION ========== -->
+    <h2>Passo 3B: Fai guardare il giocatore dalla parte giusta</h2>
+
+    <div class="info">
+        Per ora il giocatore ha sempre lo stesso aspetto, da qualunque parte si muova.
+        Molti giochi mostrano un'<strong>immagine diversa per ogni direzione</strong> &mdash;
+        uno <em>sprite</em> diverso a seconda di dove guarda il personaggio.
+        Hai già costruito i 4 eventi delle frecce; questo passo aggiunge solo un
+        blocco in più a ciascuno.
+    </div>
+
+    <h2>spr_player_up / _down / _left / _right (24x24)</h2>
+    <div class="step">
+        <ol>
+            <li>Crea <strong>4 nuovi sprite</strong>: <code>spr_player_up</code>,
+            <code>spr_player_down</code>, <code>spr_player_left</code>, <code>spr_player_right</code></li>
+        </ol>
+
+        <h3>Opzione A &mdash; Disegnali tu</h3>
+        <div class="option-box">
+            <ol>
+                <li>Per ognuno, imposta la stessa dimensione di <code>spr_player</code></li>
+                <li>Disegna lo stesso personaggio, ma sposta gli occhi (o una
+                freccia) per mostrare dove guarda: due occhi per
+                <code>_down</code>, nessun volto per <code>_up</code> (la nuca),
+                un occhio da quel lato per <code>_left</code> /
+                <code>_right</code></li>
+            </ol>
+        </div>
+
+        <h3>Opzione B &mdash; Carica gli sprite di esempio</h3>
+        <div class="option-box">
+            <ol>
+                <li>Tasto destro su ogni nuovo sprite &rarr; <strong>Importa immagine...</strong></li>
+                <li>Vai nella cartella <code>Tutorials/06_maze/assets/</code></li>
+                <li>Scegli il file corrispondente (<code>spr_player_up.png</code>,
+                <code>spr_player_down.png</code>, <code>spr_player_left.png</code>,
+                <code>spr_player_right.png</code>)</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>Aggiungi un blocco Imposta sprite a ogni freccia</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_player</code> per aprire l'editor degli oggetti
+            (se non è già aperto) e clicca sulla scheda <strong>Blockly</strong></li>
+            <li>Trova ognuno dei 4 eventi delle frecce del passo 3 e aggancia dentro un
+            blocco in più &mdash; <strong>Imposta sprite a</strong> (dalla
+            categoria <em>Aspetto</em>)</li>
+        </ol>
+
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia destra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Imposta sprite a <span class="block-str">spr_player_right</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia sinistra (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità orizzontale a <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Imposta sprite a <span class="block-str">spr_player_left</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia su (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Imposta sprite a <span class="block-str">spr_player_up</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tastiera: Freccia giù (tenuto)</span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Imposta sprite a <span class="block-str">spr_player_down</span></span>
+        </div>
+
+        <p>Lascia <strong>Tastiera: Nessun tasto</strong> e <strong>Quando collisione con
+        obj_wall</strong> esattamente come erano &mdash; il giocatore continua semplicemente
+        a mostrare l'ultima direzione in cui si è mosso.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Come funziona:</strong> ora ogni freccia fa due cose: imposta
+        la velocità <em>e</em> sceglie l'immagine corrispondente. Lo sprite del giocatore
+        mostra sempre l'ultima direzione che hai premuto, anche dopo che ti sei fermato.
+    </div>
+
+    <!-- ========== ROOM ========== -->
+    <h2>Passo 4: Crea la stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Tasto destro su <strong>Stanze</strong> &rarr; <strong>Crea nuova stanza</strong></li>
+            <li>Chiamala <code>room_maze</code></li>
+            <li>Imposta la dimensione a <strong>640x480</strong></li>
+            <li>Attiva l'<strong>aggancio alla griglia</strong>: 32x32</li>
+        </ol>
+    </div>
+
+    <h2>Costruisci un labirinto semplice</h2>
+    <div class="step">
+        <ol>
+            <li>Scegli <code>obj_wall</code> e clicca per mettere i muri lungo il bordo</li>
+            <li>Aggiungi muri interni per creare corridoi e passaggi</li>
+            <li>Metti <code>obj_player</code> vicino all'angolo in alto a sinistra del labirinto</li>
+            <li>Lascia un po' di spazio libero per poter camminare</li>
+        </ol>
+    </div>
+
+    <h2>Esempio di labirinto</h2>
+    <pre>
+W W W W W W W W W W W W W W W W W W W W
+W P . . . . W . . . . . . . W . . . . W
+W . W W W . W . W W W W W . W . W W . W
+W . W . . . . . . . . . . . . . . W . W
+W . W . W W W W W . W W W W W W . W . W
+W . . . W . . . . . . . . . . W . . . W
+W W W . W . W W W W W W W . . W W W . W
+W . . . . . W . . . . . W . . . . . . W
+W . W W W W W . W W W . W W W W W W . W
+W . . . . . . . . . . . . . . . . . . W
+W . W W W W W W W W W . W W W W W W . W
+W . . . . . . . . . . . W . . . . . . W
+W W W W W W W W W W W . W . W W W W . W
+W . . . . . . . . . . . . . W . . . . W
+W W W W W W W W W W W W W W W W W W W W
+
+W = obj_wall   P = obj_player   . = spazio vuoto</pre>
+
+    <div class="highlight">
+        <strong>Suggerimento:</strong> tieni premuto il tasto del mouse e trascina per mettere tanti muri in fretta.
+        Ogni corridoio deve essere largo almeno una casella, perché il giocatore ci possa passare.
+    </div>
+
+    <!-- ========== TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Usa le <strong>frecce</strong> per muovere il giocatore</li>
+            <li>L'immagine del giocatore dovrebbe girarsi verso la direzione in cui ti muovi</li>
+            <li>Il giocatore dovrebbe fermarsi quando urta un muro</li>
+            <li>Il giocatore dovrebbe fermarsi quando lasci tutti i tasti</li>
+            <li>Prova a percorrere i corridoi del tuo labirinto</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Il tuo labirinto è già giocabile! Clicca su "Avanti" per aggiungere le monete e un'uscita.
+    </div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Il controllore di gioco</h1>
+
+    <p>Il gioco funziona, ma il punteggio non si vede ancora sullo schermo!
+    In quest'ultima fase creerai un oggetto controllore di gioco invisibile
+    che mostra il punteggio e lo azzera all'inizio della partita.</p>
+
+    <div class="info">
+        <strong>Che cos'è un controllore di gioco?</strong> È un oggetto senza sprite che gestisce
+        cose come la visualizzazione del punteggio. Siccome è invisibile, non disturba
+        il gioco &mdash; lavora semplicemente dietro le quinte.
+    </div>
+
+    <!-- ========== CREATE OBJECT ========== -->
+    <h2>Passo 1: Crea l'oggetto</h2>
+    <div class="step">
+        <ol>
+            <li>Tasto destro su <strong>Oggetti</strong> &rarr; <strong>Crea nuovo oggetto</strong></li>
+            <li>Chiamalo <code>obj_game_controller</code></li>
+            <li><strong>Non serve nessuno sprite</strong> &mdash; lascia vuoto il campo dello sprite</li>
+            <li>Lascia "Solido" senza spunta</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY PROGRAMMING ========== -->
+    <h2>Passo 2: Programma il controllore di gioco (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>Fai doppio clic su <code>obj_game_controller</code> per aprire l'editor degli oggetti</li>
+            <li>Clicca sulla scheda <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Azzera il punteggio all'inizio</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-score block-indent">Imposta punteggio a <span class="block-num">0</span></span>
+        </div>
+        <p>Da <em>Eventi</em>, trascina un blocco <strong>Quando creato</strong>.
+        Da <em>Variabili</em>, aggancia dentro <strong>Imposta punteggio a</strong> e scrivi <strong>0</strong>.</p>
+        <p>Così il punteggio parte da zero ogni volta che la stanza viene caricata.</p>
+    </div>
+
+    <h2>Mostra il punteggio sullo schermo</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando disegnare</span><br>
+            <span class="block block-score block-indent">Mostra punteggio a x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+        <p>Da <em>Eventi</em>, trascina un blocco <strong>Quando disegnare</strong>.
+        Da <em>Variabili</em>, aggancia dentro <strong>Mostra punteggio a</strong>.
+        Imposta x a <strong>10</strong> e y a <strong>10</strong> (angolo in alto a sinistra).</p>
+    </div>
+
+    <h2>Controlla i tuoi blocchi</h2>
+    <div class="step">
+        <ol>
+            <li>Dovresti avere <strong>2 blocchi evento</strong> nell'area di lavoro (creazione e disegno)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Come funziona:</strong> l'evento <strong>Quando creato</strong> viene eseguito una volta quando l'oggetto compare nella stanza
+        e mette il punteggio a 0. L'evento <strong>Quando disegnare</strong> viene eseguito a ogni fotogramma e mostra
+        "Score: X" nell'angolo in alto a sinistra. Mentre il giocatore raccoglie le monete,
+        il punteggio si aggiorna da solo!
+    </div>
+
+    <!-- ========== PLACE IN ROOM ========== -->
+    <h2>Passo 3: Mettilo nella stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>room_maze</code></li>
+            <li>Scegli <code>obj_game_controller</code> e mettilo in un punto qualsiasi della stanza</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Non dimenticarlo!</strong> Il controllore di gioco deve essere messo nella stanza
+        perché il punteggio venga mostrato. Siccome non ha sprite, non lo vedrai durante il gioco,
+        ma sarà comunque al lavoro.
+    </div>
+
+    <!-- ========== FINAL TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Il punteggio dovrebbe comparire come <strong>"Score: 0"</strong> nell'angolo in alto a sinistra</li>
+            <li>Raccogli le monete &mdash; il punteggio dovrebbe salire di <strong>10</strong> per ogni moneta</li>
+            <li>Raggiungi l'uscita &mdash; compare il messaggio <strong>"Hai vinto!"</strong></li>
+            <li>Dopo il messaggio la stanza riparte e il punteggio torna a 0</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>Complimenti!</strong> Hai costruito un gioco del labirinto completo!
+        </p>
+        <p>Il tuo gioco ha un giocatore che percorre i corridoi, monete da raccogliere,
+        un punteggio sullo schermo e un'uscita per vincere. Bravo!</p>
+    </div>
+
+    <!-- ========== CHALLENGES ========== -->
+    <h2>Idee per delle sfide</h2>
+    <div class="challenge">
+        <p>Vuoi migliorare ancora il tuo labirinto? Prova queste sfide:</p>
+        <ul>
+            <li><strong>Più livelli:</strong> crea altre stanze (<code>room_maze2</code>, <code>room_maze3</code>)
+            con labirinti più difficili. Nell'uscita, sostituisci il blocco <strong>Riavvia stanza</strong> con <strong>Vai alla stanza successiva</strong>.</li>
+            <li><strong>Cronometro:</strong> aggiungi un conto alla rovescia con una variabile. Se il tempo finisce, riavvia la stanza!</li>
+            <li><strong>Nemici:</strong> crea un nemico che fa la ronda avanti e indietro.
+            Se il giocatore lo tocca, riavvia la stanza.</li>
+            <li><strong>Chiavi e porte:</strong> aggiungi una chiave da raccogliere prima che l'uscita si apra.</li>
+            <li><strong>Passa al 2.5D:</strong> vuoi vedere il labirinto dall'interno? La
+            pagina seguente è un bonus facoltativo che lo trasforma in un gioco in prima
+            persona in stile Doom &mdash; senza bisogno di un nuovo labirinto.</li>
+        </ul>
+    </div>
+</body>
+</html>
