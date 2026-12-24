@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Zlivanje sadja!</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/15_fruit_fusion.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#127815;&#127829;&#127828;&#127817;</p>
+        <p><strong>Lovite enako sadje, da raste &mdash; vzgojite lubenico in zmagajte!</strong></p>
+        <p>Premikajte košaro levo in desno. Ujemite sadež, enak tistemu,
+        ki ga že imate, in zlije se v nekaj večjega. Ujemite napačnega
+        in dobite le majhno točko &mdash; nikoli ne izgubite ničesar!</p>
+    </div>
+
+    <h2>Kaj bomo ustvarili</h2>
+    <p>Košaro, v kateri je vedno sadež, na začetku češnja. Češnje,
+    jagode in pomaranče padajo z neba. Ujemite enak sadež in ta se
+    zlije v naslednjega, večjega. Zlivajte naprej vse do <strong>lubenice</strong>
+    &mdash; in zmagali ste! Igro lahko igrate na koncu
+    vsake faze, zato se lahko kadar koli ustavite in jo preizkusite.</p>
+
+    <h2>Kako poteka ta vodič</h2>
+
+    <div class="phase">
+        <strong>Faza 1 &mdash; Premikajoča se košara</strong><br>
+        Ustvarite košaro in jo premikajte levo in desno. Takoj preizkusite!
+    </div>
+
+    <div class="phase">
+        <strong>Faza 2 &mdash; Prvo zlivanje</strong><br>
+        Dodajte padajoče češnje. Ujemite enako in vaša košara postane jagoda.
+    </div>
+
+    <div class="phase">
+        <strong>Faza 3 &mdash; Drugo zlivanje</strong><br>
+        Dodajte padajoče jagode po popolnoma enakem receptu, da pridete do pomaranče.
+    </div>
+
+    <div class="phase">
+        <strong>Faza 4 &mdash; Zmaga</strong><br>
+        Dodajte padajoče pomaranče. Eno zlijte v lubenico &mdash; in prikaže se zaslon YOU WIN!
+    </div>
+
+    <div class="info">
+        <strong>Dodatno (neobvezno):</strong> ko igra deluje, zadnja stran
+        razloži, kako svoje risbe zamenjate z vnaprej pripravljeno pikselno grafiko, ki
+        je priložena temu vodiču.
+    </div>
+
+    <h2>Česa se boste naučili</h2>
+    <ul>
+        <li>Ustvarjati sprite, objekte in sobe</li>
+        <li>Uporabljati dogodke tipkovnice za upravljanje igralca</li>
+        <li>Zaznavati trke med objekti</li>
+        <li>Uporabiti spremenljivko, da si zapomnite, kaj nosite</li>
+        <li>Blok <strong>Če / Sicer</strong>, ki naredi eno, ko se nekaj
+        ujema, in drugo, ko se ne</li>
+        <li>Spreminjati sprite objekta med igro</li>
+        <li>Šteti točke in končati igro z zaslonom zmage</li>
+    </ul>
+
+    <div class="info">
+        <strong>Preden začnete:</strong> ta vodič ne potrebuje ničesar iz
+        prejšnjih &mdash; je dober prvi projekt. Ta vodič imejte odprt na
+        eni strani zaslona, okno PyGameMaker pa na drugi.
+    </div>
+</body>
+</html>

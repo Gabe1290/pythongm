@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Faza 4: Zmaga</h1>
+
+    <p>Še en sadež, še eno zlivanje &mdash; in tokrat pot
+    do vrha prinese zmago v igri.</p>
+
+    <h2>Ustvarite sprite in objekt pomaranče</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite sprite <code>spr_fruit_orange</code>, velik 32&times;32, oranžen krog</li>
+            <li>Ustvarite objekt <code>obj_fruit_orange</code> s tem spritom</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Drug dogodek: Zunaj sobe</span><br>
+            <span class="block block-instance block-indent">Uniči to instanco</span>
+        </div>
+        <div class="info">
+            Spet blok <strong>Drug dogodek:</strong> (kategorija Dogodki)
+            &mdash; v njegovem spustnem seznamu izberite »Zunaj sobe«.
+        </div>
+    </div>
+
+    <h2>Ustvarite generator pomaranč</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite objekt <code>obj_spawn_orange</code> (brez sprita)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-control block-indent">Nastavi budilko <span class="block-num">0</span> na <span class="block-num">150</span> korakov</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Ko budilka 0 zazvoni</span><br>
+            <span class="block block-instance block-indent">Ustvari <span class="block-num">obj_fruit_orange</span> na x: <span class="block-num">naključno celo število od 0 do 608</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Nastavi budilko <span class="block-num">0</span> na <span class="block-num">150</span> korakov</span>
+        </div>
+        <p><strong>608</strong>, ker je pomaranča široka <strong>32</strong>:
+        640&minus;32 = 608 &mdash; isti račun kot pri češnji in jagodi,
+        le z velikostjo tega sadeža.</p>
+        <ol>
+            <li>Odprite <code>room_main</code> in postavite en <code>obj_spawn_orange</code> kamor koli</li>
+        </ol>
+        <p><strong>»Padajoče lubenice« ni</strong>, ne sprita ne generatorja &mdash; lubenica
+        je samo nekaj, v kar se spremeni vaša košara, nikoli nekaj,
+        kar pade z neba. Je cilj, ne sestavina.</p>
+    </div>
+
+    <h2>Zgradite sobo zmage</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite objekt <code>obj_win_text</code> &mdash; sprita ne potrebuje</li>
+            <li>Odprite njegov zavihek Blockly in dodajte ta dva dogodka:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-draw block-indent">Nariši besedilo <span class="block-text">YOU WIN! You made a watermelon!</span> na x: <span class="block-num">120</span> y: <span class="block-num">220</span></span><br>
+            <span class="block block-draw block-indent">Nariši besedilo <span class="block-text">Press SPACE to play again</span> na x: <span class="block-num">190</span> y: <span class="block-num">260</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: Preslednica</span><br>
+            <span class="block block-game block-indent">Znova zaženi igro</span>
+        </div>
+        <ol>
+            <li>Ustvarite novo sobo z imenom <code>room_win</code></li>
+            <li>Dajte ji živo, praznično barvo ozadja (svetlo zeleno ali zlato)</li>
+            <li>Vanjo kamor koli postavite eno instanco <code>obj_win_text</code></li>
+        </ol>
+    </div>
+
+    <h2>Košara nosi lubenico</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov sprite <code>spr_basket_watermelon</code></li>
+            <li>Nastavite velikost na <strong>56&times;40</strong>, narišite isto skledo kot
+            prej in vanjo dodajte zelen krog s progami lubenice</li>
+        </ol>
+    </div>
+
+    <h2>Ujemite pomarančo</h2>
+    <div class="step">
+        <ol>
+            <li>Odprite zavihek Blockly objekta <code>obj_player</code> in dodajte zadnji dogodek trka:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_fruit_orange</span><br>
+            <span class="block block-control block-indent">Če spremenljivka <span class="block-num">held_level</span> == <span class="block-num">3</span> potem</span><br>
+            <span class="block block-instance block-indent2">Nastavi spremenljivko Spremenljivka: held_level Vrednost: <span class="block-num">4</span> Obseg: self Relativno: ne</span><br>
+            <span class="block block-score block-indent2">Prištej k rezultatu <span class="block-num">50</span></span><br>
+            <span class="block block-instance block-indent2">Nastavi sprite na <span class="block-num">spr_basket_watermelon</span></span><br>
+            <span class="block block-room block-indent2">Pojdi v sobo <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">sicer</span><br>
+            <span class="block block-score block-indent2">Prištej k rezultatu <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Uniči drugo instanco</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>Kaj to naredi:</strong> isti vzorec kot pri prvih dveh zlivanjih,
+            z eno novo vrstico: v trenutku, ko zlivanje uspe (pomaranča ujame
+            pomarančo), se <strong>Pojdi v sobo room_win</strong> izvede prav tam, znotraj
+            veje <em>Če</em>. Nikjer drugje ni ločenega koraka »sem zmagal?«
+            &mdash; zmagate natanko takrat, ko se zgodi četrto zlivanje.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite celotno igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Ujemite češnjo &rarr; jagoda (+10)</li>
+            <li>Ujemite jagodo &rarr; pomaranča (+20)</li>
+            <li>Ujemite pomarančo &rarr; <strong>lubenica &mdash; YOU WIN!</strong> (+50)</li>
+            <li>Na zaslonu zmage pritisnite <strong>PRESLEDNICO</strong>, da igrate znova</li>
+        </ul>
+    </div>
+
+    <h2>Zgradili ste celotno igro!</h2>
+    <p>Čestitke &mdash; to je celotna igra zlivanja z:</p>
+    <ul>
+        <li>Upravljanjem igralca (premikanje s tipkovnico)</li>
+        <li>Tremi vrstami trkov, vsi obravnavani na enak način</li>
+        <li>Spremenljivko, ki si zapomni, kaj nosite</li>
+        <li>Blokom Če / Sicer, ki izbere med dvema izidoma</li>
+        <li>Spritom objekta, ki se med igro spreminja</li>
+        <li>Točkami, ki rastejo, in jasnim zaslonom zmage</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Poskusite potem:</strong> naj sadje pada hitreje (zmanjšajte
+        številke budilk generatorjev), dajte košari četrti generator za še eno vrsto
+        sadja pred lubenico ali dodajte življenja, ki se zmanjšajo, ko
+        prevečkrat zapored zgrešite &mdash; vsaka sprememba je le številka ali
+        blok, ki ga lahko spremenite in preizkusite.
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej« za dodatno, neobvezno stran o tem, kako svoje risbe zamenjate
+        z vnaprej pripravljeno grafiko.
+    </div>
+</body>
+</html>
