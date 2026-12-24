@@ -46,9 +46,9 @@ prve pomoči ter prikaz vrstice stanja v slogu DOOM).
 | **Nastavi kot pogleda** (`set_facing_angle`) | Obrne kamero. Kot v stopinjah GameMakerja (0 = desno, 90 = gor); `relative` ga prišteje trenutnemu kotu. |
 | **Nariši mini zemljevid** (`draw_minimap`) | Nariše mini zemljevid sten sobe s severom zgoraj in oznako »tukaj ste«. Je dejanje HUD — postavite ga v dogodek **Risanje**. |
 | **Nastavi višino tal** (`set_floor_height`) | To instanco spremeni v **stopnico**: celice mreže pod njenim spritom postanejo dvignjena tla te višine (v pikslih). Postavite ga v dogodek **Ustvarjanje** netrdnega objekta. Izbirne teksture za vrh in stranice. Glejte *Stopnice in ploščadi* spodaj. |
-| **Nastavi višino stropa** (`set_ceiling_height`) | Spusti **strop** nad celicami pod spritom te instance (višina v pikslih nad tlemi). Postavite ga v dogodek **Ustvarjanje** netrdnega objekta. Izbirna tekstura. Glejte *Nizki stropi in prehodi brez prehoda* spodaj. |
+| **Nastavi višino stropa** (`set_ceiling_height`) | Spusti **strop** nad celicami pod spritom te instance (višina v pikslih nad tlemi). Postavite ga v dogodek **Ustvarjanje** netrdnega objekta. Izbirna tekstura. Glejte *Nizki stropi in neopazni prehodi* spodaj. |
 | **Nastavi teksturo tal** (`set_floor_texture`) | **Tlem** pod spritom te instance da lastno teksturo, v višini tal (preproga, luža, dvorana s ploščicami). Postavite ga v dogodek **Ustvarjanje** netrdnega objekta. Glejte *Teksture tal po območjih* spodaj. |
-| **Pojdi v sobo brez prehoda** (`go_to_room_seamlessly`) | Zamenja sobo brez pojemanja in brez vidnega skoka: kamera pristane na enaki razdalji od objekta-oznake, ki stoji v obeh sobah, in obdrži smer pogleda, hitrost, pridržane tipke in višino pogleda. Glejte *Nizki stropi in prehodi brez prehoda* spodaj. |
+| **Pojdi v sobo brez prehoda** (`go_to_room_seamlessly`) | Zamenja sobo brez pojemanja in brez vidnega skoka: kamera pristane na enaki razdalji od objekta-oznake, ki stoji v obeh sobah, in obdrži smer pogleda, hitrost, pridržane tipke in višino pogleda. Glejte *Nizki stropi in neopazni prehodi* spodaj. |
 | **Nastavi vrtenje sprite-a** (`set_billboard_rotation`) | Panoju da več sličic glede na kot pogleda, da pokaže svoje stranice, ko ga obhodite. |
 | **Nariši HUD DOOM** (`draw_doom_hud`) | Nariše spodnjo vrstico stanja v slogu DOOM: vrstica zdravja + število, obraz, ki se odziva na zdravje, točke, življenja in števec cilja. Gre skupaj z `viewport_height` dejanja `enable_raycast_view`. |
 
@@ -112,7 +112,7 @@ sobe), ne pa območja pod njo. Deluje v izvozih za računalnik, HTML5 in Kivy
 
 ---
 
-## Nizki stropi in prehodi brez prehoda
+## Nizki stropi in neopazni prehodi
 
 Pogled 2.5D ne more postaviti tal nad druga tla, zato to omejitev skrijeta dva trika
 iz iger obdobja Dooma.
@@ -125,7 +125,7 @@ nikoli ni nižji od tal celice plus oko plus 4 px, zato lahko stojite v vsaki ce
 pogled se spusti, ko vstopite v nizek predor. Vsaka premikajoča se instanca bere
 `raycast_ceiling_z` (strop nad njo) poleg `raycast_floor_z`.
 
-**Prehod brez prehoda.** **Pojdi v sobo brez prehoda** sprejme `room` in objekt
+**Neopazen prehod.** **Pojdi v sobo brez prehoda** sprejme `room` in objekt
 `marker`. V **vsako** sobo postavite eno instanco oznake, na isto mesto geometrije, ki
 si jo sobi delita. Kamera prispe v drugo sobo na enaki razdalji od oznake, gleda v isto
 smer, z enako hitrostjo, enakimi pridržanimi tipkami in enako višino pogleda; v lastni
@@ -135,8 +135,8 @@ ploščadjo« je lahko druga soba. Dejanje sprožite s trkom z nevidnim objektom
 vrata držite stran od mesta, kamor vas pripelje *druga* soba. Če soba ali oznaka
 manjka, postane dejanje navadna zamenjava sobe.
 
-Primer **raycast_6** (*2.5 D — Stopnja 6*) uporablja oboje. Nizki stropi in prehod brez
-prehoda delujejo v izvozih za računalnik, HTML5 in Kivy (Android/iOS).
+Primer **raycast_6** (*2.5 D — Stopnja 6*) uporablja oboje. Nizki stropi in neopazen
+prehod delujeta v izvozih za računalnik, HTML5 in Kivy (Android/iOS).
 
 ---
 
