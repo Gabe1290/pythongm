@@ -138,6 +138,18 @@
                 "03_camera_and_controls.html",
                 "04_test_and_tune.html"
             ]
+        },
+        {
+            "title": "2.5D: teksture, nebo in tla",
+            "folder": "12_raycast_textures",
+            "description": "Obložite stene z opeko, dodajte vrtljivo nebo in kamnita tla",
+            "thumbnail": "thumbnails/12_raycast_textures.png",
+            "pages": [
+                "01_introduction.html",
+                "02_textured_walls.html",
+                "03_sky_and_floor.html",
+                "04_tune_the_look.html"
+            ]
         }
     ]
 }

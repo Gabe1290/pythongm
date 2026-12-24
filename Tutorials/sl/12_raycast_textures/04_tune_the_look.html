@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: Nastavite videz</h1>
+    <h2>Vsaka tekstura ima nadomestno preprosto barvo</h2>
+    <table class="t"><tr><th>Tekstura</th><th>Barva, ko je prazna</th></tr>
+    <tr><td>Tekstura sten</td><td>Barva sten (privzeto temno rdeča)</td></tr>
+    <tr><td>Tekstura tal</td><td>Barva tal (privzeto temno olivna)</td></tr>
+    <tr><td>Tekstura neba / Tekstura stropa</td><td>Barva stropa (privzeto svetlo modra)</td></tr></table>
+    <div class="step"><p>Poskusite: izpraznite <strong>Tekstura neba</strong> in pritisnite F5 &mdash; vrne se enobarvni svetlo modri strop in nič drugega se ne spremeni.
+    Izklopite <strong>Teksturirane stene</strong>, da vidite enobarvne stene, <em>čeprav</em> je Tekstura sten še nastavljena &mdash; priročno za primerjavo.</p></div>
+    <h2>Podrobnost proti hitrosti</h2>
+    <p>Pogled 2.5D se riše stolpec za stolpcem, tla pa so najdražji del. Ta kompromis urejata dve nastavitvi:</p>
+    <table class="t"><tr><th>Nastavitev</th><th>Nižje pomeni</th><th>Višje pomeni</th></tr>
+    <tr><td><strong>Stolpci</strong> (privzeto 320)</td><td>Bolj grobe stene, hitreje</td><td>Bolj gladke stene, počasneje</td></tr>
+    <tr><td><strong>Podrobnost tal</strong> (privzeto 4)</td><td>Ostrejša tla, počasneje</td><td>Bolj groba tla, hitreje</td></tr></table>
+    <div class="highlight"><strong>Pravilo za vsak dan:</strong> če se igra zdi počasna, najprej dvignite Podrobnost tal na 6 ali 8 &mdash; razlike skoraj ne boste opazili &mdash;
+    nato znižajte Stolpci. Če je slika preveč groba, naredite obratno.</div>
+    <h2>Izzivi</h2>
+    <div class="step"><ul>
+        <li>Ustvarite drug videz sten (kamen z mahom) &mdash; nato zamenjajte teksture tako, da spremenite eno samo ime</li>
+        <li>Načrtujte notranjo sobo: pustite nebo prazno in ji dajte <strong>Tekstura stropa</strong> iz lesenih desk</li>
+        <li>Ustvarite temno jamo s skoraj črno <strong>Barva stropa</strong> in zelo kratko <strong>Razdalja izrisa</strong> (5)</li></ul></div>
+    <h2>Okrasili ste svoj svet 2.5D!</h2>
+    <ul><li>Tekstura je samo sprite, izbran v <strong>Omogoči pogled Raycast</strong></li><li>Nebo se premakne, ko se obrnete; tla imajo eno ploščico na celico</li>
+        <li>Vsaka tekstura se lahko vrne k preprosti barvi</li></ul>
+    <div class="highlight"><strong>Naslednji vodič:</strong> <em>Cilji, dragulji in pošasti</em> &mdash; v svet postavite stvari, ki jih je treba pobrati, in stvari, pred katerimi je treba bežati.</div>
+</body>
+</html>
