@@ -1325,8 +1325,8 @@ lowered ceilings with lintels, billboards clipped by lintels, `raycast_ceiling_z
 Room Seamlessly with the arrival applied before the first drawn frame; sample `raycast_6`. **Still open:** a
 human playing `raycast_6` (does the jump feel seamless? on a phone too -- QA checklist, raycast_6); the wiki
 `3D-View` page has the new section in English and French only (the other seven languages lack the stairs section
-as well); the new action text has had no native-speaker read; Kivy: a PERSISTENT room reused from the cache is not
-rebuilt, so a seamless arrival into it shows its last frame until its first update; HTML5: the pre-change snapshot
+as well); the new action text has had no native-speaker read; Kivy: a PERSISTENT room reused from the cache
+now draws its first frame at once (fixed 2026-12-24, `test_reused_persistent_room_draws_its_overlay_frame_at_once`); HTML5: the pre-change snapshot
 is drawn at the OLD canvas size, so two rooms of different sizes flash briefly. The held arrow keys are carried
 across the jump on every target (without that a player holding Up stops at the junction).
 

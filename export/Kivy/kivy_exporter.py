@@ -1794,6 +1794,18 @@ class GameApp(App):
                 Window.bind(on_keyboard=new_scene.on_keyboard)
                 Window.bind(on_key_up=new_scene.on_keyboard_up)
                 Window.bind(mouse_pos=new_scene._on_mouse_pos)
+                # A reused scene still shows the canvas it last drew when it
+                # was left. Draw its first frame now, as the constructor does
+                # for a fresh scene: otherwise an extension overlay (the
+                # raycast view after go_to_room_seamlessly, whose arrival is
+                # applied here) shows that old frame until the next update.
+                try:
+                    if getattr(new_scene, 'views_enabled', False):
+                        new_scene.update_views()
+                        new_scene._render_views()
+                    new_scene._render_extension_overlay()
+                except Exception as e:
+                    _log("_do_room_switch: first frame of a reused room failed: " + repr(e))
             else:
                 _log(f"_do_room_switch: creating {{room_class.__name__}}")
                 new_scene = room_class()

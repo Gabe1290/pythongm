@@ -701,3 +701,29 @@ def test_restart_game_clears_the_whole_cache(exported, tmp_path, monkeypatch):
         assert app.current_room_index == 0
         assert app._room_cache == {}
         assert app._visited_rooms == {0}  # re-seeded by the switch to room 0
+
+
+def test_reused_persistent_room_draws_its_overlay_frame_at_once(exported, tmp_path, monkeypatch):
+    # A cached (persistent) scene keeps the canvas it last drew. Reusing it
+    # must draw a fresh first frame straight away, as a freshly built scene
+    # does in its constructor -- otherwise a raycast view entered through
+    # go_to_room_seamlessly shows the room's old frame until its next update.
+    with _stub_kivy_env(exported):
+        main = _load_main(exported, tmp_path, monkeypatch)
+        app = main.GameApp()
+        app.root_layout = _Widget()
+        app.scene_container = None
+        app.dpad = None
+        app.current_room_index = 0
+        app.scene = main.ROOM_CLASSES["rm_a"]()
+        app._visited_rooms = {0}
+        app._room_cache = {}
+        app.update_event = None
+        rm_a = app.scene
+
+        app._do_room_switch(1)
+        calls = []
+        rm_a._render_extension_overlay = lambda: calls.append("overlay") or False
+        app._do_room_switch(0)
+        assert app.scene is rm_a
+        assert calls == ["overlay"]
