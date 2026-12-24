@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: Construye la placa</h1>
+    <p>Una micro:bit es solo un <strong>objeto</strong> &mdash; el motor la reconoce por su nombre y dibuja la placa
+    encima. No hace falta ningún sprite: el propio dibujo de la placa <em>es</em> su aspecto.</p>
+    <h2>Crea un proyecto nuevo</h2>
+    <div class="step"><ol>
+        <li>Ve a <code>Archivo &gt; Nuevo proyecto</code></li>
+        <li>Llámalo <strong>MyMicrobit</strong> y elige la plantilla <strong>«Proyecto vacío»</strong></li></ol></div>
+    <h2>Crea el objeto micro:bit</h2>
+    <div class="step"><ol>
+        <li>Crea un objeto nuevo y llámalo <code>microbit_1</code></li>
+        <li>Deja su <strong>sprite vacío</strong> &mdash; la placa se dibuja sola</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>La regla del nombre:</strong> todo objeto cuyo nombre
+        <strong>empieza por <code>microbit</code></strong> se convierte automáticamente en una micro:bit. (Si quieres otro
+        nombre, puedes marcar en su lugar la propiedad <code>is_microbit</code> de la instancia en la sala &mdash; pero empezar el nombre
+        por <code>microbit</code> es lo más fácil, y es lo que usa este tutorial.)</div></div>
+    <h2>Activa la extensión</h2>
+    <div class="step"><ol>
+        <li>Ve a <code>Archivo &gt; Configuración del proyecto&hellip; &gt; Extensiones</code></li>
+        <li>Marca <strong>micro:bit</strong></li></ol>
+        <div class="info" style="margin-top: 8px;">Esto es lo que hace aparecer en Blockly los eventos y las acciones de la micro:bit.
+        Un proyecto que nunca usa una acción de micro:bit los mantiene ocultos &mdash; y la primera vez que añades una, la
+        extensión se activa sola.</div></div>
+    <h2>Colócala en una sala</h2>
+    <div class="step"><ol>
+        <li>Crea una sala llamada <code>room_main</code></li>
+        <li>Coloca <strong>una</strong> instancia de <code>microbit_1</code> en cualquier sitio de la sala</li></ol></div>
+    <div class="highlight"><strong>Pruébalo ahora mismo:</strong> pulsa F5. Deberías ver la placa, con su pantalla de LED de 5&times;5
+    apagada, en la sala &mdash; antes incluso de añadir un solo evento. Pulsa sus botones y mueve sus
+    deslizadores de sensores; todavía no pasa nada, pero la placa ya está viva. La programamos en la página siguiente.</div>
+    <div class="info">Haz clic en «Siguiente» para que los botones hagan algo.</div>
+</body>
+</html>
