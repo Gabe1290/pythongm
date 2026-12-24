@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 1: Zgradite ploščico</h1>
+    <p>micro:bit je samo <strong>objekt</strong> &mdash; pogon jo prepozna po imenu in nanjo nariše
+    ploščico. Sprite ni potreben: sama risba ploščice <em>je</em> njen videz.</p>
+    <h2>Ustvarite nov projekt</h2>
+    <div class="step"><ol>
+        <li>Odprite <code>Datoteka &gt; Nov projekt</code></li>
+        <li>Poimenujte ga <strong>MyMicrobit</strong> in izberite predlogo <strong>»Prazen projekt«</strong></li></ol></div>
+    <h2>Ustvarite objekt micro:bit</h2>
+    <div class="step"><ol>
+        <li>Ustvarite nov objekt in ga poimenujte <code>microbit_1</code></li>
+        <li>Njegov <strong>sprite pustite prazen</strong> &mdash; ploščica se nariše sama</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>Pravilo imena:</strong> vsak objekt, katerega ime se
+        <strong>začne z <code>microbit</code></strong>, samodejno postane micro:bit. (Če želite drugo
+        ime, lahko namesto tega označite lastnost <code>is_microbit</code> instance v sobi &mdash; a da se ime začne
+        z <code>microbit</code>, je najpreprosteje, in to uporablja ta vodič.)</div></div>
+    <h2>Vklopite razširitev</h2>
+    <div class="step"><ol>
+        <li>Odprite <code>Datoteka &gt; Nastavitve projekta&hellip; &gt; Razširitve</code></li>
+        <li>Označite <strong>micro:bit</strong></li></ol>
+        <div class="info" style="margin-top: 8px;">Prav to v Blocklyju prikaže dogodke in dejanja micro:bit.
+        Projekt, ki nikoli ne uporabi dejanja micro:bit, jih ima skrite &mdash; in ko prvič dodate eno,
+        se razširitev vklopi sama.</div></div>
+    <h2>Postavite jo v sobo</h2>
+    <div class="step"><ol>
+        <li>Ustvarite sobo z imenom <code>room_main</code></li>
+        <li>Kamor koli v sobo postavite <strong>eno</strong> instanco <code>microbit_1</code></li></ol></div>
+    <div class="highlight"><strong>Takoj jo preizkusite:</strong> pritisnite F5. V sobi bi morali videti ploščico z
+    ugasnjenim zaslonom LED 5&times;5 &mdash; še preden dodate en sam dogodek. Kliknite njene tipke in premikajte njene
+    drsnike tipal; zaenkrat se ne zgodi nič, a ploščica je že živa. Sprogramiramo jo na naslednji strani.</div>
+    <div class="info">Kliknite »Naprej«, da tipki nekaj naredita.</div>
+</body>
+</html>

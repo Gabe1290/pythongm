@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: Preizkusite in raziščite</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite svojo ploščico!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+    <ul>
+        <li>Ploščica pokaže <strong>srce</strong> takoj, ko se igra začne</li>
+        <li>Kliknite tipko <strong>A</strong> &mdash; zaslon pokaže <strong>vesel obraz</strong></li>
+        <li>Kliknite tipko <strong>B</strong> &mdash; zaslon pokaže <strong>žalosten obraz</strong></li>
+    </ul></div>
+    <h2>Če kaj ni videti prav</h2>
+    <table class="t"><tr><th>Kaj vidite</th><th>Verjeten vzrok</th></tr>
+    <tr><td>V sobi ni ploščice</td><td>Ime objekta se mora <strong>začeti z <code>microbit</code></strong> (poiščite tipkarsko napako) ali pa v sobi manjka njegova instanca</td></tr>
+    <tr><td>Bloki micro:bit se v Blocklyju ne prikažejo</td><td>Razširitev ni označena: <code>Datoteka &gt; Nastavitve projekta&hellip; &gt; Razširitve &gt; micro:bit</code></td></tr>
+    <tr><td>Klik na A ali B ne naredi ničesar</td><td>Dogodki morajo biti v <strong>samem objektu ploščice</strong> &mdash; vsako dejanje micro:bit deluje na micro:bit, ki ga izvede</td></tr>
+    <tr><td>Zaslon ostane prazen</td><td>Preverite, kako ste napisali ime slike (<code>HEART</code>, <code>HAPPY</code>, <code>SAD</code>) &mdash; neznano ime je brez opozorila prezrto</td></tr>
+    </table>
+    <h2>Poskusite potem</h2>
+    <div class="step"><p>Ploščica zna veliko več kot dve tipki &mdash; vedno po istem vzorcu
+    <strong>Dogodek razširitve</strong> in dejanje micro:bit:</p>
+    <ul>
+        <li><strong>Stresanje</strong> &mdash; izberite dogodek <em>Stresanje</em> in naj <em>Prikaži sliko</em> pokaže nekaj
+        drugega, na primer <code>SKULL</code></li>
+        <li><strong>Dotik logotipa</strong> &mdash; izberite <em>Logotip dotaknjen</em> in poskusite <em>Zaigraj melodijo</em>
+        <code>POWER_UP</code></li>
+        <li><strong>Tipala</strong> &mdash; <em>Preberi tipalo</em> lahko v spremenljivko shrani raven svetlobe, temperaturo, smer kompasa
+        ali nagib pospeškometra</li>
+        <li><strong>Dve ploščici, ki se pogovarjata</strong> &mdash; kopirajte objekt kot <code>microbit_2</code>, postavite
+        obe v sobo in uporabite <em>Nastavi radijsko skupino</em> in <em>Pošlji radijsko sporočilo</em></li>
+    </ul></div>
+    <h2>Zgradili ste navidezno micro:bit!</h2>
+    <ul>
+        <li>Vsak objekt z imenom <code>microbit&hellip;</code> postane delujoča simulirana ploščica</li>
+        <li>Dogodki in dejanja, lastni micro:bit, jo programirajo natanko kot vsak drug objekt</li>
+        <li>Brez strojne opreme in brez priprave razen označitve razširitve</li>
+    </ul>
+    <div class="highlight"><strong>Kaj zdaj?</strong> Na zavihku Dobrodošli odprite priloženi primer <strong>micro:bit &mdash; Kocka in razpoloženja</strong>
+    za celoten primer (stresanje, logotip, animacija kocke) ali pa iz menija Pomoč preberite stran <strong>micro:bit</strong>
+    na wikiju za celoten seznam dejanj, dogodkov in tipal.</div>
+</body>
+</html>
