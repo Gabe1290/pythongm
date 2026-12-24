@@ -47,29 +47,29 @@
     <div class="step">
         <p>Добавь это событие, чтобы счёт каждый раз начинался с нуля:</p>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">Когда создан</span><br>
+            <span class="block block-score block-indent">Задать счёт <span class="block-num">0</span></span>
         </div>
     </div>
 
     <h2>Собери монету (начисли очки и уничтожь её)</h2>
     <div class="step">
-        <p>Добавь событие <strong>Collision</strong> с <code>obj_coin</code>:</p>
+        <p>Добавь событие <strong>При столкновении с</strong> с <code>obj_coin</code>:</p>
         <div class="blockly-group">
-            <span class="block block-event">Collision with obj_coin</span><br>
-            <span class="block block-score block-indent">Add to score <span class="block-num">1</span></span><br>
-            <span class="block block-instance block-indent">Destroy other instance</span>
+            <span class="block block-event">При столкновении с obj_coin</span><br>
+            <span class="block block-score block-indent">Добавить к счёту <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Уничтожить другой экземпляр</span>
         </div>
-        <p style="margin-top: 8px;"><strong>Destroy other instance</strong> означает «уничтожить монету, которую мы только что коснулись» &mdash;
+        <p style="margin-top: 8px;"><strong>Уничтожить другой экземпляр</strong> означает «уничтожить монету, которую мы только что коснулись» &mdash;
         а не игрока.</p>
     </div>
 
     <h2>Столкновение с врагом (игра окончена)</h2>
     <div class="step">
-        <p>Добавь ещё одно событие <strong>Collision</strong>, на этот раз с <code>obj_enemy</code>:</p>
+        <p>Добавь ещё одно событие <strong>При столкновении с</strong>, на этот раз с <code>obj_enemy</code>:</p>
         <div class="blockly-group">
-            <span class="block block-event">Collision with obj_enemy</span><br>
-            <span class="block block-room block-indent">Go to room <span class="block-text">room_gameover</span></span>
+            <span class="block block-event">При столкновении с obj_enemy</span><br>
+            <span class="block block-room block-indent">Перейти в комнату <span class="block-text">room_gameover</span></span>
         </div>
         <p style="margin-top: 8px;">Комната <code>room_gameover</code> взята из
         шаблона <strong>«С экраном проигрыша»</strong> &mdash; она уже показывает
@@ -78,16 +78,16 @@
 
     <h2>Покажи счёт на экране</h2>
     <div class="step">
-        <p>Добавь событие <strong>Draw</strong>, чтобы счёт был виден во время игры:</p>
+        <p>Добавь событие <strong>При рисовании</strong>, чтобы счёт был виден во время игры:</p>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Draw Score at x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+            <span class="block block-event">При рисовании</span><br>
+            <span class="block block-score block-indent">Показать счёт в x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
         </div>
     </div>
 
     <div class="step">
         <p>Теперь у твоего <code>obj_player</code> есть:
-        <strong>When created</strong>, <strong>When drawing</strong>, <strong>два столкновения</strong>,
+        <strong>Когда создан</strong>, <strong>При рисовании</strong>, <strong>два столкновения</strong>,
         и <strong>три события клавиатуры</strong> из Фазы 1 &mdash; <strong>всего семь блоков событий</strong>.</p>
     </div>
 

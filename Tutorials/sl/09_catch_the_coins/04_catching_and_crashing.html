@@ -47,29 +47,29 @@
     <div class="step">
         <p>Dodajte ta dogodek, da se točke vsakič začnejo pri nič:</p>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-score block-indent">Nastavi rezultat na <span class="block-num">0</span></span>
         </div>
     </div>
 
     <h2>Poberite kovanec (dodajte točke in ga uničite)</h2>
     <div class="step">
-        <p>Dodajte dogodek <strong>Collision</strong> z <code>obj_coin</code>:</p>
+        <p>Dodajte dogodek <strong>Ob trku z</strong> z <code>obj_coin</code>:</p>
         <div class="blockly-group">
-            <span class="block block-event">Collision with obj_coin</span><br>
-            <span class="block block-score block-indent">Add to score <span class="block-num">1</span></span><br>
-            <span class="block block-instance block-indent">Destroy other instance</span>
+            <span class="block block-event">Ob trku z obj_coin</span><br>
+            <span class="block block-score block-indent">Prištej k rezultatu <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Uniči drugo instanco</span>
         </div>
-        <p style="margin-top: 8px;"><strong>Destroy other instance</strong> pomeni "uniči kovanec, ki smo se ga ravnokar dotaknili" &mdash;
+        <p style="margin-top: 8px;"><strong>Uniči drugo instanco</strong> pomeni "uniči kovanec, ki smo se ga ravnokar dotaknili" &mdash;
         ne igralca.</p>
     </div>
 
     <h2>Trčite v sovražnika (konec igre)</h2>
     <div class="step">
-        <p>Dodajte še en dogodek <strong>Collision</strong>, tokrat z <code>obj_enemy</code>:</p>
+        <p>Dodajte še en dogodek <strong>Ob trku z</strong>, tokrat z <code>obj_enemy</code>:</p>
         <div class="blockly-group">
-            <span class="block block-event">Collision with obj_enemy</span><br>
-            <span class="block block-room block-indent">Go to room <span class="block-text">room_gameover</span></span>
+            <span class="block block-event">Ob trku z obj_enemy</span><br>
+            <span class="block block-room block-indent">Pojdi v sobo <span class="block-text">room_gameover</span></span>
         </div>
         <p style="margin-top: 8px;">Soba <code>room_gameover</code> izhaja iz
         predloge <strong>"Z zaslonom konca igre"</strong> &mdash; ta že prikazuje
@@ -78,16 +78,16 @@
 
     <h2>Prikažite točke na zaslonu</h2>
     <div class="step">
-        <p>Dodajte dogodek <strong>Draw</strong>, da so točke vidne med igranjem:</p>
+        <p>Dodajte dogodek <strong>Pri risanju</strong>, da so točke vidne med igranjem:</p>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Draw Score at x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-score block-indent">Prikaži rezultat na x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
         </div>
     </div>
 
     <div class="step">
         <p>Vaš <code>obj_player</code> ima zdaj:
-        <strong>When created</strong>, <strong>When drawing</strong>, <strong>dva trka</strong>,
+        <strong>Ko je ustvarjen</strong>, <strong>Pri risanju</strong>, <strong>dva trka</strong>,
         in <strong>tri dogodke tipkovnice</strong> iz Faze 1 &mdash; <strong>skupno sedem dogodkovnih blokov</strong>.</p>
     </div>
 

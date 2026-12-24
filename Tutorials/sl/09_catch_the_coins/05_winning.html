@@ -51,15 +51,15 @@
 
         <p style="margin-top: 8px;"><strong>Prikažite sporočilo o zmagi:</strong></p>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-draw block-indent">Draw text <span class="block-text">ZMAGALI STE!</span> at x:<span class="block-num">412</span> y:<span class="block-num">320</span></span><br>
-            <span class="block block-draw block-indent">Draw text <span class="block-text">Pritisnite PRESLEDNICO za ponovno igro</span> at x:<span class="block-num">340</span> y:<span class="block-num">400</span></span>
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-draw block-indent">Nariši besedilo <span class="block-text">ZMAGALI STE!</span> na x:<span class="block-num">412</span> y:<span class="block-num">320</span></span><br>
+            <span class="block block-draw block-indent">Nariši besedilo <span class="block-text">Pritisnite PRESLEDNICO za ponovno igro</span> na x:<span class="block-num">340</span> y:<span class="block-num">400</span></span>
         </div>
 
         <p style="margin-top: 8px;"><strong>Ponoven zagon s preslednico:</strong></p>
         <div class="blockly-group">
-            <span class="block block-event">Key press: space</span><br>
-            <span class="block block-game block-indent">Restart Game</span>
+            <span class="block block-event">Pritisk tipke: Preslednica</span><br>
+            <span class="block block-game block-indent">Znova zaženi igro</span>
         </div>
     </div>
 
@@ -81,21 +81,21 @@
         <ol>
             <li>Odprite <code>obj_player</code></li>
             <li>Kliknite zavihek <strong>Blockly</strong></li>
-            <li>Dodajte ta dogodek <strong>Step</strong>:</li>
+            <li>Dodajte ta dogodek <strong>Vsak korak</strong>:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Every step</span><br>
-            <span class="block block-control block-indent">Test Instance Count Object: <span class="block-text">obj_coin</span> Number: <span class="block-num">0</span> Comparison: equal</span><br>
-            <span class="block block-control block-indent">Start Block</span><br>
-            <span class="block block-room block-indent">Go to room <span class="block-text">room_win</span></span><br>
-            <span class="block block-control block-indent">End Block</span>
+            <span class="block block-event">Vsak korak</span><br>
+            <span class="block block-control block-indent">Preveri število instanc Objekt: <span class="block-text">obj_coin</span> Število: <span class="block-num">0</span> Primerjava: enako</span><br>
+            <span class="block block-control block-indent">Začetek bloka</span><br>
+            <span class="block block-room block-indent">Pojdi v sobo <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">Konec bloka</span>
         </div>
 
         <div class="info" style="margin-top: 10px;">
-            <strong>Kaj to naredi:</strong> Blok <strong>Test Instance Count</strong> pogleda sobo
+            <strong>Kaj to naredi:</strong> Blok <strong>Preveri število instanc</strong> pogleda sobo
             in prešteje, koliko instanc <code>obj_coin</code> je še živih. Ko ste jih
             pobrali vse, je števec nič, primerjava <code>== 0</code> je resnična, in dejanje
-            <strong>Go to room</strong> se izvede.
+            <strong>Pojdi v sobo</strong> se izvede.
         </div>
     </div>
 
@@ -121,7 +121,7 @@
 
     <div class="highlight">
         <strong>Naslednjič poskusite:</strong> dodajte več kovancev, postavite drugega sovražnika, ali spremenite
-        hitrosti kovanca in sovražnika v njunih dogodkih <strong>When created</strong>.
+        hitrosti kovanca in sovražnika v njunih dogodkih <strong>Ko je ustvarjen</strong>.
         Vsaka sprememba je samo številka, ki jo lahko uredite in preizkusite.
     </div>
 </body>
