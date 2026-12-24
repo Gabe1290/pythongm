@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+        th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; font-size: 11px; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Дополнительно: импортируйте готовую графику</h1>
+
+    <p>Ваша игра уже работает с фигурами, которые вы нарисовали сами, &mdash; эта
+    страница полностью необязательна. PyGameMaker также содержит набор
+    готовых изображений для этого урока, если вы захотите использовать их
+    вместо своих рисунков (или вместе с ними).</p>
+
+    <h2>Спрайты, которые можно заменить</h2>
+    <div class="step">
+        <table>
+            <tr><th>Спрайт</th><th>Для чего он</th></tr>
+            <tr><td><code>spr_basket</code></td><td>Корзина</td></tr>
+            <tr><td><code>spr_fruit</code></td><td>Фрукт, который нужно собрать</td></tr>
+            <tr><td><code>spr_bomb</code></td><td>Бомба, которой нужно избегать</td></tr>
+        </table>
+    </div>
+
+    <h2>Как импортировать один из них</h2>
+    <div class="step">
+        <ol>
+            <li>В дереве ресурсов щёлкните правой кнопкой по спрайту, который хотите заменить (например <code>spr_fruit</code>)</li>
+            <li>Выберите <strong>Импортировать изображение...</strong></li>
+            <li>Перейдите в <code>Tutorials/16_fruit_basket/assets/</code> и выберите
+            соответствующий файл &mdash; у него точно такое же имя, как у спрайта
+            (например <code>spr_fruit.png</code>)</li>
+        </ol>
+        <p>Сделайте это со всеми тремя спрайтами, с какими захотите. Игре
+        всё равно, нарисован спрайт или импортирован, &mdash; она работает
+        одинаково в обоих случаях.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Если не удаётся найти папку assets:</strong> на некоторых школьных
+        компьютерах PyGameMaker работает как одна готовая программа, а не
+        из своей папки с файлами, и эта программа может не оставлять
+        изображения этого урока там, где их можно просмотреть. Если
+        <code>Импортировать изображение...</code> не находит папку, причина в этом &mdash;
+        спросите учителя или оставьте фигуры, которые вы сделали. В фрукте,
+        нарисованном от руки, нет ничего плохого!
+    </div>
+</body>
+</html>

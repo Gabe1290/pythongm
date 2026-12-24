@@ -28,7 +28,7 @@ the resume state.
 | 13_raycast_goals_monsters | 4 | [x] | [x] | [x] | [x] | [ ] | — |
 | 14_raycast_hud_minimap | 4 | [x] | [x] | [x] | [x] | [ ] | — |
 | 15_fruit_fusion | 6 | [x] | [x] | [x] | [x] | [ ] | [ ] |
-| 16_fruit_basket | 6 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
+| 16_fruit_basket | 6 | [x] | [x] | [x] | [x] | [ ] | [ ] |
 | 17_microbit_intro | 4 | [x] | [x] | [x] | [ ] | [ ] | [ ] |
 
 Closing unit [ ]: `TODO.md` ("Lessons 10-17 exist in English, French, German and Spanish") and the release

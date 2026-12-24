@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Этап 2: Фрукты и бомбы</h1>
+    <p>Теперь добавим фрукты, которые нужно собирать, и бомбы, которых нужно избегать. В отличие от
+    других игр, здесь ничто не падает и не двигается само &mdash;
+    фрукты и бомбы просто лежат в комнате и ждут, пока корзина
+    до них доедет.</p>
+    <h2>Создайте спрайт фрукта</h2>
+    <div class="step">
+        <ol>
+            <li>Щёлкните правой кнопкой по <strong>Спрайты</strong> &rarr; <strong>Создать новый спрайт</strong></li>
+            <li>Назовите его <code>spr_fruit</code></li>
+            <li>Откройте Редактор спрайтов и нарисуйте зелёный круг 26&times;26. Сохраните с помощью <strong>Ctrl+S</strong>.</li>
+        </ol>
+    </div>
+    <h2>Создайте спрайт бомбы</h2>
+    <div class="step">
+        <ol>
+            <li>Повторите шаги выше для спрайта <code>spr_bomb</code></li>
+            <li>Нарисуйте тёмный круг 26&times;26, чтобы бомбу было хорошо видно</li>
+        </ol>
+    </div>
+    <h2>Создайте объект фрукта</h2>
+    <div class="step">
+        <ol>
+            <li>Щёлкните правой кнопкой по <strong>Объекты</strong> &rarr; <strong>Создать новый объект</strong></li>
+            <li>Назовите его <code>obj_fruit</code></li>
+            <li>Задайте его спрайт <code>spr_fruit</code></li>
+        </ol>
+        <p>Это всё &mdash; пока никаких событий. Фрукту, который просто лежит,
+        собственные блоки не нужны; всё поведение будет в
+        корзине, на следующем этапе.</p>
+    </div>
+    <h2>Создайте объект бомбы</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте ещё один объект <code>obj_bomb</code></li>
+            <li>Задайте его спрайт <code>spr_bomb</code></li>
+        </ol>
+        <p>Как и с фруктом, &mdash; здесь тоже не нужны события.</p>
+    </div>
+    <h2>Поставьте их в комнату</h2>
+    <div class="step">
+        <ol>
+            <li>Откройте <code>room_main</code></li>
+            <li>Поставьте <strong>5 фруктов</strong> в ряд в нижней части
+            комнаты, оставляя свободное место между ними, &mdash; но не
+            прямо над тем местом, откуда стартует корзина</li>
+            <li>Поставьте <strong>2 бомбы</strong>, одну у левого края и
+            одну у правого, подальше от любого фрукта</li>
+            <li>Убедитесь, что <code>obj_player</code> всё ещё внизу
+            посередине, со свободным местом вокруг</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Совет:</strong> поскольку ничто не падает и не появляется снова, всё будет
+            точно там, где вы это поставили, когда
+            нажмёте F5, &mdash; держите бомбы подальше от фруктов, чтобы сбор
+            всего никогда не заставлял вас рисковать и касаться бомбы.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте свою игру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+        <ul>
+            <li>Фрукты и бомбы должны неподвижно стоять в комнате</li>
+            <li>Корзина может двигаться влево и вправо между ними</li>
+            <li>Касание их пока ничего не делает &mdash; это следующий этап!</li>
+        </ul>
+    </div>
+    <div class="info">
+        Нажмите «Далее», чтобы запрограммировать ловлю и уклонение.
+    </div>
+</body>
+</html>
