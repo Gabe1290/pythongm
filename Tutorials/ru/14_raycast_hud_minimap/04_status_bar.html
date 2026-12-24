@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Этап 3: Полоса состояния</h1>
+    <p>Текст в углах &mdash; это хорошо, но классические шутеры держат сплошную полосу внизу. Шагов два: <strong>освободить место</strong>, а затем <strong>нарисовать полосу</strong>.</p>
+    <h2>Шаг 1: Освободить место</h2>
+    <div class="step"><p>Наша комната высотой 320 пикселей, а нам нужна полоса в 64 пикселя. Значит, у 3D-вида <strong>320 &minus; 64 = 256</strong> пикселей.
+    В событии <strong>Когда создан</strong> объекта <code>obj_player</code> задайте <strong>Высота вида</strong> в <strong>Включить вид Raycast</strong>:</p>
+        <div class="blockly-group"><span class="block block-event">Когда создан</span><br>
+        <span class="block block-view block-indent">Включить вид Raycast &mdash; &hellip; Высота вида <span class="block-num">256</span></span><br>
+        </div>
+        <p style="font-style: italic;">Если оставить 0, 3D-вид заполняет всё окно, и полоса закрыла бы его часть.</p></div>
+    <h2>Шаг 2: Дать игроку здоровье</h2>
+    <div class="step"><p>В <strong>Начало игры</strong> добавьте <strong>Задать здоровье</strong> = 100 после счёта и жизней. Полоса показывает это число.</p></div>
+    <h2>Шаг 3: Нарисовать полосу</h2>
+    <div class="step"><p>В событии <strong>При рисовании</strong> замените счёт и жизни одним действием:</p>
+        <div class="blockly-group"><span class="block block-event">При рисовании</span><br>
+        <span class="block block-view block-indent">Нарисовать HUD DOOM &mdash; X <span class="block-num">0</span> Y <span class="block-num">-1</span> Ширина <span class="block-num">0</span> Высота <span class="block-num">64</span> Подпись здоровья <span class="block-text">HEALTH</span> Подпись счёта <span class="block-text">SCORE </span></span><br>
+        <span class="block block-move block-indent">Нарисовать миникарту &mdash; X <span class="block-num">230</span> Y <span class="block-num">10</span> Размер <span class="block-num">80</span></span><br>
+        </div>
+        <ul><li><strong>Y = -1</strong> означает «поставить полосу внизу окна»</li>
+        <li><strong>Ширина = 0</strong> означает «на всю ширину»</li>
+        <li><strong>Высота</strong> должна совпадать с полосой, которую вы зарезервировали (64)</li></ul></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Нажмите F5!</strong></p>
+    <ul><li>3D-вид теперь стоит над тёмной полосой, которая показывает зелёную полосу здоровья с числом, ваш счёт и ваши жизни</li>
+        <li>Миникарта по-прежнему в углу 3D-вида</li></ul></div>
+    <h2>Задания</h2>
+    <div class="step"><ul>
+        <li>Пусть монстр отнимает <strong>25 здоровья</strong> (<strong>Задать здоровье</strong> &minus;25 относительно) вместо жизни, а здоровье восстанавливается, когда потеряна жизнь, &mdash; как в <code>raycast_3</code></li>
+        <li>Нарисуйте на полосе <strong>лицо</strong>: полоску спрайтов с четырьмя лицами, самое здоровое первым, заданную как <strong>Спрайт лица</strong> с <strong>Кадры лица</strong> = 4. Лицо меняется, когда здоровье падает</li>
+        <li>У полосы есть счётчик под названием <strong>Подпись цели</strong> ("Keys: "): считайте свои самоцветы в переменной экземпляра и дайте её имя в <strong>Значение цели</strong></li></ul></div>
+    <h2>Вы завершили серию!</h2>
+    <ul><li>События При рисовании ставят HUD поверх 3D-вида</li><li><strong>Нарисовать миникарту</strong> и <strong>Нарисовать HUD DOOM</strong> делают основную работу</li>
+        <li><strong>Высота вида</strong> резервирует место для полосы</li></ul>
+    <div class="highlight"><strong>Что дальше?</strong> Откройте на вкладке «Добро пожаловать» четыре примера от <code>raycast_1</code> до <code>raycast_4</code>: это готовые версии всего, что есть в этих уроках. И тот же проект экспортируется для веба и Android.</div>
+</body>
+</html>

@@ -162,6 +162,18 @@
                 "03_monster_and_lives.html",
                 "04_the_exit.html"
             ]
+        },
+        {
+            "title": "2.5D: HUD и миникарта",
+            "folder": "14_raycast_hud_minimap",
+            "description": "Счёт, жизни, миникарта и полоса состояния в стиле DOOM на экране",
+            "thumbnail": "thumbnails/14_raycast_hud_minimap.png",
+            "pages": [
+                "01_introduction.html",
+                "02_score_and_lives.html",
+                "03_minimap.html",
+                "04_status_bar.html"
+            ]
         }
     ]
 }
