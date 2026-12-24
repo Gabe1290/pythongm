@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>2.5D: texturas, cielo y suelo</h1>
+    <div class="game-preview">
+        <img src="thumbnails/12_raycast_textures.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#129521;</p>
+        <p><strong>¡De cajas grises y planas a una auténtica mazmorra de ladrillo!</strong></p>
+        <p>Pinta las paredes, añade un cielo que gira cuando giras y coloca un suelo de baldosas de piedra.</p>
+    </div>
+    <h2>Qué vamos a crear</h2>
+    <p>Tomamos la sala de <em>2.5D: primeros pasos</em> y la decoramos. No cambia nada de cómo se juega &mdash;
+    solo su aspecto. Si ya no tienes ese proyecto, termina primero la lección 11 (unos 20 minutos).</p>
+    <h2>Cómo funciona este tutorial</h2>
+    <div class="phase"><strong>Fase 1 &mdash; Paredes con textura</strong><br>Dibuja una imagen de ladrillos y envuelve con ella cada pared.</div>
+    <div class="phase"><strong>Fase 2 &mdash; Cielo y suelo</strong><br>Añade un cielo panorámico y un suelo de baldosas.</div>
+    <div class="phase"><strong>Fase 3 &mdash; Ajusta el aspecto</strong><br>Activa y desactiva texturas, y cambia detalle por velocidad.</div>
+    <h2>Qué aprenderás</h2>
+    <ul>
+        <li>Que una <strong>textura</strong> es solo un sprite elegido en <strong>Habilitar vista Raycast</strong></li>
+        <li>Qué hace el cielo cuando giras (y por qué nunca se acerca)</li>
+        <li>Cómo se dibuja el suelo y qué sacrifica <strong>Detalle del suelo</strong></li>
+        <li>Cómo volver a colores lisos</li>
+    </ul>
+    <div class="highlight"><strong>Tiempo necesario:</strong> unos 20&ndash;25 minutos.</div>
+    <div class="info"><strong>¿Listo?</strong> Haz clic en «Siguiente» para empezar.</div>
+</body>
+</html>

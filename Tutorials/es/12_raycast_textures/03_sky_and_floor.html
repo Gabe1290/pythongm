@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Cielo y suelo</h1>
+    <h2>Dibuja el cielo</h2>
+    <div class="step"><ol>
+        <li>Crea un sprite llamado <code>spr_sky</code>, de <strong>256&times;64</strong> píxeles &mdash; ancho y bajo, como una franja recortada de un panorama</li>
+        <li>Rellénalo de azul cielo y añade unas nubes blancas, un sol o montañas a lo largo del borde de abajo. Guárdalo.</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>Cómo se comporta el cielo:</strong> <em>se desplaza hacia los lados cuando giras</em> &mdash; un giro completo de 360&deg; hace pasar toda la franja una vez &mdash;,
+        pero no se hace más grande ni más pequeño cuando caminas. Es justo lo que hace un horizonte lejano, y así lo simulaban los juegos clásicos.</div></div>
+    <h2>Dibuja la baldosa del suelo</h2>
+    <div class="step"><ol>
+        <li>Crea un sprite llamado <code>spr_floor</code>, de <strong>32&times;32</strong> píxeles &mdash; el tamaño de una casilla de la cuadrícula</li>
+        <li>Haz un tablero de ajedrez, losas o tablones. Guárdalo.</li></ol>
+        <p style="font-style: italic;">La baldosa del suelo se repite una vez por casilla de la cuadrícula y queda alineada con la base de las paredes, así que el suelo nunca parece deslizarse.</p></div>
+    <h2>Activa los dos</h2>
+    <div class="step"><div class="blockly-group"><span class="block block-event">Al crearse</span><br>
+        <span class="block block-view block-indent">Habilitar vista Raycast &mdash; &hellip; Textura de los muros <span class="block-text">spr_wall_texture</span> Textura del cielo <span class="block-text">spr_sky</span> Textura del suelo <span class="block-text">spr_floor</span></span><br>
+        </div></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">¡Pruébalo!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>¡Pulsa F5!</strong></p>
+    <ul><li>Gira sin moverte: el cielo se desliza mientras las paredes se quedan quietas</li>
+        <li>Mira el suelo: las baldosas se hacen más pequeñas hacia el horizonte y se juntan limpiamente con las paredes</li></ul></div>
+    <div class="highlight"><strong>¿Sin cielo? Usa un techo.</strong> Si dejas vacía <strong>Textura del cielo</strong>, puedes poner <strong>Textura del techo</strong> en su lugar:
+    se proyecta en el techo igual que el suelo se proyecta en el piso &mdash; ideal para salas interiores. Si hay un cielo puesto, siempre gana el cielo.</div>
+    <div class="info">Haz clic en «Siguiente» para ajustar el aspecto.</div>
+</body>
+</html>

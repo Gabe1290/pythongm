@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Ajusta el aspecto</h1>
+    <h2>Todo tiene un color liso de reserva</h2>
+    <table class="t"><tr><th>Textura</th><th>Color que se usa cuando está vacía</th></tr>
+    <tr><td>Textura de los muros</td><td>Color de los muros (por defecto rojo oscuro)</td></tr>
+    <tr><td>Textura del suelo</td><td>Color del suelo (por defecto verde oliva oscuro)</td></tr>
+    <tr><td>Textura del cielo / Textura del techo</td><td>Color del techo (por defecto azul cielo)</td></tr></table>
+    <div class="step"><p>Pruébalo: vacía <strong>Textura del cielo</strong> y pulsa F5 &mdash; vuelve el techo azul liso, y no cambia nada más.
+    Desactiva <strong>Muros con textura</strong> para ver colores lisos en las paredes <em>aunque</em> siga puesta una textura de muros &mdash; útil para comparar.</p></div>
+    <h2>Detalle frente a velocidad</h2>
+    <p>Una vista 2.5D se dibuja columna a columna, y el suelo es la parte más costosa. Dos ajustes controlan el equilibrio:</p>
+    <table class="t"><tr><th>Ajuste</th><th>Más bajo significa</th><th>Más alto significa</th></tr>
+    <tr><td><strong>Columnas</strong> (por defecto 320)</td><td>Paredes más toscas, más rápido</td><td>Paredes más suaves, más lento</td></tr>
+    <tr><td><strong>Detalle del suelo</strong> (por defecto 4)</td><td>Suelo más nítido, más lento</td><td>Suelo más pixelado, más rápido</td></tr></table>
+    <div class="highlight"><strong>Regla práctica:</strong> si tu juego va lento, sube primero Detalle del suelo a 6 u 8 &mdash; apenas notarás la diferencia &mdash;
+    y luego baja Columnas. Si se ve demasiado pixelado, haz lo contrario.</div>
+    <h2>Retos</h2>
+    <div class="step"><ul>
+        <li>Crea un segundo aspecto de pared (piedra con musgo) &mdash; y luego cambia de textura cambiando un solo nombre</li>
+        <li>Diseña una sala interior: deja el cielo vacío y dale una <strong>Textura del techo</strong> de tablones de madera</li>
+        <li>Crea una cueva oscura con un <strong>Color del techo</strong> casi negro y una <strong>Distancia de dibujo</strong> muy corta (5)</li></ul></div>
+    <h2>¡Has decorado tu mundo 2.5D!</h2>
+    <ul><li>Una textura es solo un sprite elegido en <strong>Habilitar vista Raycast</strong></li><li>El cielo se desplaza cuando giras; el suelo se repite en cada casilla</li>
+        <li>Cada textura puede volver a un color liso</li></ul>
+    <div class="highlight"><strong>Próxima lección:</strong> <em>Objetivos, gemas y monstruos</em> &mdash; pon cosas en el mundo para recoger y de las que huir.</div>
+</body>
+</html>
