@@ -12,204 +12,221 @@ vmesnika.
 
 ---
 
-## Odpiranje Urejevalnika Objektov
+## Odpiranje urejevalnika objektov
 
-1. Dvokliknite na obstoječi objekt v drevesu virov, ali
-2. Desno kliknite na **Objects** > **Create Object**
+1. Dvokliknite obstoječi objekt v drevesu virov, ali
+2. Z desno tipko kliknite **Objekti** > **➕ Ustvari nov...** (prvi element menija)
 
-![Urejevalnik Objektov: seznam dogodkov na levi (Create, Step, več
-dogodkov Collision, Keyboard, Ni več življenj, Začetek igre), lastnosti
-objekta (sprite, parent, Visible/Persistent/Solid) na desni, ter zavihki
-Event List / Blockly / Urejevalnik Kode, ki spremenijo način urejanja
-akcij posameznega dogodka](images/object-editor.png)
+![Urejevalnik objektov: levo seznam dogodkov (Ustvarjanje, Korak, več dogodkov
+trka, Tipkovnica, Ni več življenj, Začetek igre), desno lastnosti objekta
+(Animacija, Starš, Vidno/Obstojen/Trdno) in zavihki Seznam dogodkov / Blockly
+/ Urejevalnik kode, s katerimi izberete, kako pišete akcije vsakega
+dogodka](images/object-editor.png)
 
 ---
 
-## Lastnosti Objekta
+## Lastnosti objekta
+
+### Osnovne lastnosti
 
 | Lastnost | Opis |
-|-----------|-------------|
-| **Name** | Edinstven identifikator objekta (npr. `obj_igralec`) |
-| **Sprite** | Vizualna predstavitev objekta |
-| **Visible** | Ali se objekt izrisuje (privzeto: da) |
-| **Solid** | Uporablja se za zaznavanje trkov s trdnimi objekti |
-| **Depth** | Vrstni red risanja (nižje = izriše se zgoraj) |
-| **Persistent** | Objekt preživi menjave sob |
-| **Parent Object** | Deduje skupne lastnosti/dogodke od drugega objekta |
+|----------|------|
+| **Animacija** | Slika (sprite), ki jo objekt prikazuje |
+| **Starš** | Objekt, od katerega ta deduje (dogodke, tudi trke) |
+| **Globina** | Vrstni red risanja: manjša globina se nariše spredaj |
+| **Vidno** | Ali se objekt riše (privzeto: da) |
+| **Obstojen** | Objekt preživi menjavo sobe |
+| **Ostane uničen** | Ko je enkrat uničen, se ne vrne, ko se soba znova zažene |
+| **Trdno** | Trdni objekti ovirajo gibanje |
 
-### Konvencija Poimenovanja
+**Ime** objekta (npr. `obj_player`) je njegovo ime v drevesu virov; preimenujte ga tam.
 
-Uporabite predpono `obj_` za objekte:
-- `obj_igralec`
-- `obj_sovraznik`
-- `obj_kovanec`
-- `obj_stena`
+### Pravila poimenovanja
+
+Za objekte uporabljajte predpono `obj_`:
+- `obj_player`
+- `obj_enemy`
+- `obj_coin`
+- `obj_wall`
 
 ---
 
 ## Dogodki
 
-Dogodki so sprožilci, ki povzročijo izvajanje akcij. Kliknite "Add
-Event", da ga dodate.
+Dogodki so sprožilci, ki zaženejo akcije. Kliknite **+ Dodaj dogodek**, da dodate dogodek.
 
-### Pogosti Dogodki
+### Pogosti dogodki
 
-| Dogodek | Kdaj se Sproži |
-|-------|------------------|
+| Dogodek | Kdaj se sproži |
+|---------|----------------|
 | **Ustvarjanje** | Enkrat, ko je instanca ustvarjena |
 | **Uničenje** | Ko je instanca uničena |
-| **Korak** | Vsako sličico igre (60-krat na sekundo) |
+| **Korak** | V vsakem koraku igre (privzeto 60-krat na sekundo) |
+| **Začetek koraka** / **Konec koraka** | Na začetku / koncu vsakega koraka |
 | **Risanje** | Med fazo risanja |
-| **Alarm [0-11]** | Ko časovnik alarma doseže nič |
+| **Risanje vmesnika** | Čez vse, ne da bi se premikalo s pogledom (za rezultat ali HUD) |
+| **Budilka [0-11]** | Ko budilka doseže nič |
 
-### Dogodki Tipkovnice
+### Dogodki tipkovnice
 
-| Dogodek | Kdaj se Sproži |
-|-------|------------------|
-| **Key Press** | Enkrat, ko je tipka pritisnjena |
-| **Key Release** | Enkrat, ko je tipka spuščena |
-| **Keyboard** | Vsako sličico, dokler je tipka pritisnjena |
-| **No Key** | Ko ni pritisnjena nobena tipka |
+| Dogodek | Kdaj se sproži |
+|---------|----------------|
+| **Pritisk tipke** | Enkrat, ko je tipka pritisnjena |
+| **Spust tipke** | Enkrat, ko je tipka spuščena |
+| **Tipkovnica (pridržano)** | V vsakem koraku, dokler je tipka pridržana |
+| **Tipkovnica <brez tipke>** | V vsakem koraku, dokler ni pritisnjena nobena tipka |
 
-### Dogodki Miške
+### Dogodki miške
 
-| Dogodek | Kdaj se Sproži |
-|-------|------------------|
-| **Mouse Button** | Ob kliku na instanco |
-| **Global Mouse** | Ob kliku kjerkoli |
-| **Mouse Enter** | Ko kazalec vstopi v instanco |
-| **Mouse Leave** | Ko kazalec zapusti instanco |
+Seznam dogodkov miške je v angleščini:
 
-### Dogodki Trkov
+| Dogodek | Kdaj se sproži |
+|---------|----------------|
+| **Mouse <Left Button>** (Right, Middle) | Ko je ta gumb pritisnjen -- kjer koli v oknu |
+| **Mouse <Left Released>** (Right, Middle) | Ko je ta gumb spuščen |
+| **Mouse <Move>** | Ko se miška premakne |
 
-| Dogodek | Kdaj se Sproži |
-|-------|------------------|
-| **Collision with [objekt]** | Ob dotiku z drugo vrsto objekta |
+Seznam ponuja še druge dogodke (kolešček, vstop/izstop, vlečenje, dvoklik...), vendar jih
+igra še ne izvaja.
 
-### Ostali Dogodki
+### Dogodki trkov
 
-| Dogodek | Kdaj se Sproži |
-|-------|------------------|
-| **Zunaj sobe** | Ko instanca zapusti sobo |
-| **Dotik roba sobe** | Ko se instanca dotakne roba sobe |
-| **Začetek igre** | Enkrat, ob zagonu igre |
-| **Konec igre** | Enkrat, ob zaprtju igre |
+| Dogodek | Kdaj se sproži |
+|---------|----------------|
+| **Trk z …** [objekt] | Ko se instanca začne dotikati instance tega objekta |
+
+### Drugi dogodki
+
+| Dogodek | Kdaj se sproži |
+|---------|----------------|
+| **Zunaj sobe** | Ko je instanca povsem zunaj sobe |
+| **Dotik roba sobe** | Ko instanca prekriva rob sobe |
+| **Začetek igre** | Enkrat, ko se igra začne |
+| **Konec igre** | Enkrat, ko se igra zapre |
 | **Začetek sobe** | Ob vstopu v sobo |
 | **Konec sobe** | Ob izstopu iz sobe |
+| **Konec animacije** | Ko animacija spritea doseže zadnjo sličico |
+| **Ni več življenj** / **Ni več zdravja** | Ko življenja / zdravje padejo na 0 |
 
 ---
 
 ## Akcije
 
-Akcije so operacije, ki se izvedejo, ko se sproži dogodek. Vsak
-dogodek ima lahko več akcij, ki se izvedejo po vrsti.
+Akcije so operacije, ki se izvedejo, ko se sprožijo dogodki. Vsak dogodek ima lahko več akcij, ki se izvedejo po vrsti.
 
-### Akcije Gibanja
-- **Nastavi hitrost** — Nastavi hitrost gibanja
-- **Nastavi smer** — Nastavi smer gibanja (0-360 stopinj)
-- **Nastavi vodoravno hitrost** — Nastavi hspeed
-- **Nastavi navpično hitrost** — Nastavi vspeed
-- **Premakni proti točki** — Premik proti koordinatam
-- **Jump to Position** — Trenutna teleportacija na koordinate
-- **Skoči na začetni položaj** — Vrni se na položaj ustvarjanja
-- **Skoči na naključni položaj** — Teleportiraj na naključni položaj
+### Akcije gibanja
 
-### Akcije Instance
-- **Ustvari instanco** — Ustvari nov objekt
-- **Uniči instanco** — Odstrani trenutno instanco
-- **Spremeni instanco** — Preobrazi v drugo vrsto objekta
+- **Nastavi hitrost** - Nastavi hitrost gibanja
+- **Nastavi smer** - Nastavi smer gibanja (0-360 stopinj)
+- **Nastavi vodoravno hitrost** - Nastavi hitrost levo/desno
+- **Nastavi navpično hitrost** - Nastavi hitrost gor/dol
+- **Premakni proti točki** - Premikaj se proti koordinatam
+- **Skoči na položaj** - Takoj se premakni na koordinate
+- **Skoči na začetni položaj** - Vrni se na začetni položaj
+- **Skoči na naključni položaj** - Premakni se na naključno mesto
 
-### Akcije Časovnika
-- **Nastavi budilko** — Zaženi odštevalni časovnik
-- **Premor** — Ustavi izvajanje za kratek trenutek
+### Akcije instanc
 
-### Akcije Risanja
-- **Nariši sprite** — Nariši sprite
-- **Nariši besedilo** — Prikaži besedilo na zaslonu
-- **Nariši pravokotnik** — Nariši zapolnjen ali obrobljen pravokotnik
-- **Nariši rezultat** — Prikaži trenutni rezultat
-- **Nariši življenja** — Prikaži preostala življenja
-- **Nariši vrstico zdravja** — Prikaži vrstico zdravja
+- **Ustvari instanco** - Ustvari nov objekt
+- **Uniči instanco** - Odstrani trenutno instanco
+- **Spremeni instanco** - Spremeni se v drug tip objekta
 
-### Score/Lives/Health
-- **Nastavi rezultat** — Spremeni vrednost rezultata
-- **Nastavi življenja** — Spremeni število življenj
-- **Nastavi zdravje** — Spremeni vrednost zdravja
-- **Preveri rezultat** — Preveri pogoj rezultata
-- **Preveri življenja** — Preveri pogoj življenj
-- **Preveri zdravje** — Preveri pogoj zdravja
+### Akcije časa
 
-### Akcije Sobe
-- **Naslednja soba** — Pojdi na naslednjo sobo
-- **Prejšnja soba** — Pojdi na prejšnjo sobo
-- **Znova zaženi sobo** — Ponastavi trenutno sobo
-- **Pojdi v sobo** — Skoči na določeno sobo
+- **Nastavi budilko** - Zaženi odštevanje
+- **Premor** - Za kratek čas ustavi izvajanje
 
-### Akcije Zvoka
-- **Predvajaj zvok** — Predvajaj zvočni učinek
-- **Ustavi zvok** — Ustavi predvajani zvok
-- **Predvajaj glasbo** — Predvajaj glasbo v ozadju
-- **Ustavi glasbo** — Ustavi glasbo v ozadju
+### Akcije risanja
 
-### Akcije Spremenljivk
-- **Nastavi spremenljivko** — Dodeli vrednost spremenljivki
-- **Preveri spremenljivko** — Preveri pogoj spremenljivke
+- **Nariši sprite** - Nariši sliko spritea
+- **Nariši besedilo** - Prikaži besedilo na zaslonu
+- **Nariši pravokotnik** - Nariši zapolnjen ali obrobljen pravokotnik
+- **Nariši rezultat** - Prikaži trenutni rezultat
+- **Nariši življenja** - Prikaži preostala življenja
+- **Nariši vrstico zdravja** - Prikaži vrstico zdravja
+
+### Rezultat, življenja in zdravje
+
+- **Nastavi rezultat** - Spremeni rezultat
+- **Nastavi življenja** - Spremeni število življenj
+- **Nastavi zdravje** - Spremeni vrednost zdravja
+- **Preveri rezultat** - Preveri pogoj glede rezultata
+- **Preveri življenja** - Preveri pogoj glede življenj
+- **Preveri zdravje** - Preveri pogoj glede zdravja
+
+### Akcije sob
+
+- **Naslednja soba** - Pojdi v naslednjo sobo
+- **Prejšnja soba** - Pojdi v prejšnjo sobo
+- **Znova zaženi sobo** - Znova zaženi trenutno sobo
+- **Pojdi v sobo** - Pojdi v določeno sobo
+
+### Akcije zvoka
+
+- **Predvajaj zvok** - Predvajaj zvočni učinek
+- **Ustavi zvok** - Ustavi zvok, ki se predvaja
+- **Predvajaj glasbo** - Predvajaj glasbo v ozadju
+- **Ustavi glasbo** - Ustavi glasbo v ozadju
+
+### Akcije spremenljivk
+
+- **Nastavi spremenljivko** - Spremenljivki dodeli vrednost
+- **Preveri spremenljivko** - Preveri pogoj glede spremenljivke
 
 ---
 
-## Vizualno Programiranje z Blockly
+## Vizualno programiranje z Blockly
 
-Namesto uporabe seznama akcij lahko preklopite na zavihek **Blockly**
-za vizualno programiranje:
+Namesto seznama akcij lahko za vizualno programiranje preklopite na zavihek **Blockly**:
 
 1. Odprite objekt
-2. Kliknite na zavihek **Blockly**
-3. Povlecite bloke iz orodne vrstice, da ustvarite logiko
+2. Kliknite zavihek **Blockly**
+3. Povlecite bloke iz orodjarne, da sestavite logiko
 4. Bloki se zaskočijo skupaj in tvorijo celotne programe
 
 Za več podrobnosti glejte [[Vizualno_Programiranje_sl]].
 
 ---
 
-## Nasveti in Dobre Prakse
+## Nasveti in dobre prakse
 
 ### Organizacija
-- Dajte objektom opisna imena
-- Skupine povezanih objektov združite s podobnimi predponami
-- Uporabite dogodek Create samo za inicializacijo
+- Objektom dajte opisna imena
+- Povezane objekte združite s podobnimi predponami
+- Dogodek Ustvarjanje uporabljajte le za začetne nastavitve
 
 ### Zmogljivost
-- Izogibajte se zahtevnim izračunom v dogodku Step
-- Uporabite alarme namesto ročnega štetja sličic
+- V dogodku Korak se izogibajte zahtevnim izračunom
+- Namesto ročnega štetja korakov uporabljajte budilke
 - Uničite instance, ki zapustijo sobo
 
-### Odpravljanje Napak
-- Za prikaz vrednosti uporabite akcijo **Prikaži sporočilo**
-- Preverite izpis konzole za napake
-- Med razvojem pogosto testirajte
+### Iskanje napak
+- Z akcijo **Prikaži sporočilo** prikažite vrednosti
+- V izpisu konzole preverite napake
+- Med gradnjo pogosto preizkušajte
 
 ---
 
-## Primer: Preprosta Umetna Inteligenca za Sovražnika
+## Primer: preprosta umetna inteligenca sovražnika
 
 ```
-Create Event:
-  - Set Alarm[0] = 60 (1 sekunda pri 60 FPS)
-  - Set direction = random(360)
-  - Set speed = 2
+Dogodek Ustvarjanje:
+  - Nastavi budilko[0] = 60 (1 sekunda pri 60 FPS)
+  - Nastavi smer = random(360)
+  - Nastavi hitrost = 2
 
-Alarm[0] Event:
-  - Set direction = random(360)
-  - Set Alarm[0] = 60
+Dogodek Budilka[0]:
+  - Nastavi smer = random(360)
+  - Nastavi budilko[0] = 60
 
-Collision with obj_player:
-  - Set Lives relative = -1
-  - Destroy Instance
+Trk z obj_player:
+  - Nastavi življenja relativno = -1
+  - Uniči instanco
 ```
 
 ---
 
-## Naslednji Koraki
+## Naslednji koraki
 
 - [[Urejevalnik_Sob_sl]] - Postavite objekte v svoje igralne nivoje
 - [[Dogodki_in_Akcije_sl]] - Popolna referenca vseh dogodkov in akcij
