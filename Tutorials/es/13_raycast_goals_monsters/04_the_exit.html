@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: La salida</h1>
+    <h2>Un objetivo que comprueba las gemas</h2>
+    <div class="step"><ol>
+        <li>Dibuja un sprite de una puerta o un portal azul de <strong>16&times;16</strong>, <code>spr_goal</code>, y crea un <code>obj_goal</code> no sólido</li>
+        <li>Añade un evento <strong>Al chocar con obj_player</strong>. Necesita dos comprobaciones, una para cada caso:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Al chocar con obj_player</span><br>
+        <span class="block block-move block-indent">Comprobar número de instancias Objeto: <b>obj_gem</b> Número: <span class="block-num">0</span> Comparación: <b>igual</b></span><br>
+        <span class="block block-move block-indent">Inicio de bloque</span><br>
+        <span class="block block-move block-indent">Mostrar mensaje <span class="block-text">You win!</span></span><br>
+        <span class="block block-move block-indent">Reiniciar juego</span><br>
+        <span class="block block-move block-indent">Fin de bloque</span><br>
+        <span class="block block-move block-indent">Comprobar número de instancias Objeto: <b>obj_gem</b> Número: <span class="block-num">0</span> Comparación: <b>mayor</b></span><br>
+        <span class="block block-move block-indent">Inicio de bloque</span><br>
+        <span class="block block-move block-indent">Mostrar mensaje <span class="block-text">Collect all the gems first!</span></span><br>
+        <span class="block block-move block-indent">Fin de bloque</span><br>
+        </div>
+        <p style="font-style: italic;">La acción <strong>Comprobar número de instancias</strong> pregunta «¿cuántas instancias de <code>obj_gem</code> existen ahora mismo?». Cada gema recogida se destruye, así que cuando la cuenta llega a 0 las tienes todas.
+        <br>Ajusta sus opciones: <strong>Objeto</strong> = <code>obj_gem</code>, <strong>Número</strong> = 0, <strong>Comparación</strong> = igual / mayor.</p></div>
+    <div class="highlight"><strong>Pon el texto de los mensajes entre comillas.</strong> El texto de un mensaje va entre comillas para que un guion o un signo más no se confunda con una operación.</div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">¡Pruébalo!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>¡Pulsa F5!</strong></p>
+    <ul><li>Entra en el objetivo con gemas pendientes: aparece el mensaje «Collect all the gems first!» y el juego continúa</li>
+        <li>Recoge todas las gemas y luego entra en el objetivo: «You win!»</li></ul></div>
+    <h2>Retos</h2>
+    <div class="step"><ul>
+        <li>Añade un segundo monstruo, más rápido (velocidad 4), que patrulle otro pasillo</li>
+        <li>Crea una segunda sala y usa <strong>Ir a la sala siguiente</strong> en vez de <strong>Reiniciar juego</strong> en la salida. Dale a la segunda sala su <em>propio</em> objeto de cámara &mdash; por ejemplo uno con otras texturas &mdash; y pon su <strong>Objeto cámara</strong> a <code>obj_player</code>. Es lo que hace <code>raycast_2</code>.</li>
+        <li>Dale a una gema 50 puntos en vez de 10 para convertirla en un «tesoro»</li></ul></div>
+    <h2>¡Has hecho un juego!</h2>
+    <ul><li>Los objetos no sólidos con sprite son billboards, ocultos detrás de las paredes</li><li>La puntuación y las vidas van en <strong>Inicio del juego</strong></li>
+        <li><strong>Comprobar número de instancias</strong> abre la salida solo con todas las gemas</li></ul>
+    <div class="highlight"><strong>Próxima lección:</strong> <em>HUD y minimapa</em> &mdash; muestra la puntuación, las vidas, una barra de salud y un mapa directamente en la pantalla.</div>
+</body>
+</html>

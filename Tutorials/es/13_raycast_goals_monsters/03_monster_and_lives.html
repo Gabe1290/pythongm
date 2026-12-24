@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: El monstruo y las vidas</h1>
+    <h2>Un monstruo que patrulla</h2>
+    <div class="step"><ol>
+        <li>Dibuja un sprite de un monstruo rojo de <strong>16&times;16</strong>, <code>spr_monster</code>, y crea un <code>obj_monster</code> no sólido</li>
+        <li>Haz que patrulle a izquierda y derecha:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Al crearse</span><br>
+        <span class="block block-move block-indent">Empezar a moverse (dirección): izquierda, derecha &mdash; Velocidad <span class="block-num">2</span></span><br>
+        </div>
+        <ol start="3"><li>Haz que se dé la vuelta cuando llegue a una pared:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Al chocar con obj_wall</span><br>
+        <span class="block block-move block-indent">Invertir movimiento horizontal</span><br>
+        </div>
+        <p style="font-style: italic;">Coloca el monstruo en una fila larga y recta (por ejemplo, en el pasillo de abajo) para que tenga sitio para patrullar.
+        Los bloques sólidos lo detienen igual que al jugador.</p></div>
+    <h2>Perder una vida</h2>
+    <div class="step"><p>De vuelta en <code>obj_player</code>, añade dos eventos:</p>
+        <div class="blockly-group"><span class="block block-event">Al chocar con obj_monster</span><br>
+        <span class="block block-move block-indent">Sumar a las vidas <span class="block-num">-1</span></span><br>
+        <span class="block block-move block-indent">Reiniciar la sala</span><br>
+        </div>
+        <div class="blockly-group"><span class="block block-event">Otro evento: Sin vidas</span><br>
+        <span class="block block-move block-indent">Reiniciar juego</span><br>
+        </div></div>
+    <p>Reiniciar la sala te devuelve al principio y vuelve a poner las gemas &mdash; pero las vidas que te quedan y tu puntuación se conservan,
+    porque se fijaron en el evento <strong>Otro evento: Inicio del juego</strong> de la página anterior.</p>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">¡Pruébalo!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>¡Pulsa F5!</strong></p>
+    <ul><li>El monstruo se desliza por su pasillo y se da la vuelta en cada extremo</li>
+        <li>Lo ves acercarse; se esconde detrás de las paredes igual que las gemas</li>
+        <li>Tocarlo cuesta una vida; tras la tercera, el juego vuelve a empezar</li></ul></div>
+    <div class="highlight"><strong>Conviene saberlo:</strong> un evento de colisión se dispara cuando dos objetos <em>empiezan</em> a tocarse. Si te quedas quieto sobre el monstruo pierdes una vida, no una por fotograma.</div>
+    <div class="info">Haz clic en «Siguiente» para construir la salida.</div>
+</body>
+</html>

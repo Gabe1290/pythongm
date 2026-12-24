@@ -150,6 +150,18 @@
                 "03_sky_and_floor.html",
                 "04_tune_the_look.html"
             ]
+        },
+        {
+            "title": "2.5D: objetivos, gemas y monstruos",
+            "folder": "13_raycast_goals_monsters",
+            "description": "Llena tu laberinto en primera persona de gemas, un monstruo que patrulla, vidas y una salida que solo se abre con todas las gemas",
+            "thumbnail": "thumbnails/13_raycast_goals_monsters.png",
+            "pages": [
+                "01_introduction.html",
+                "02_gems_and_score.html",
+                "03_monster_and_lives.html",
+                "04_the_exit.html"
+            ]
         }
     ]
 }
