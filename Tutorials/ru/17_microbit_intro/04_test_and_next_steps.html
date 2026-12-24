@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Этап 3: Проверьте и исследуйте</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте свою плату!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+    <ul>
+        <li>Плата показывает <strong>сердце</strong>, как только начинается игра</li>
+        <li>Щёлкните кнопку <strong>A</strong> &mdash; на экране появляется <strong>весёлое лицо</strong></li>
+        <li>Щёлкните кнопку <strong>B</strong> &mdash; на экране появляется <strong>грустное лицо</strong></li>
+    </ul></div>
+    <h2>Если что-то выглядит не так</h2>
+    <table class="t"><tr><th>Что вы видите</th><th>Вероятная причина</th></tr>
+    <tr><td>В комнате нет платы</td><td>Имя объекта должно <strong>начинаться с <code>microbit</code></strong> (поищите опечатку), или в комнате нет его экземпляра</td></tr>
+    <tr><td>Блоки micro:bit не появляются в Blockly</td><td>Расширение не отмечено: <code>Файл &gt; Настройки проекта&hellip; &gt; Расширения &gt; micro:bit</code></td></tr>
+    <tr><td>Щелчок по A или B ничего не делает</td><td>События должны быть в <strong>самом объекте платы</strong> &mdash; каждое действие micro:bit действует на ту micro:bit, которая его выполняет</td></tr>
+    <tr><td>Экран остаётся пустым</td><td>Проверьте, как написано имя картинки (<code>HEART</code>, <code>HAPPY</code>, <code>SAD</code>), &mdash; неизвестное имя молча игнорируется</td></tr>
+    </table>
+    <h2>Попробуйте потом</h2>
+    <div class="step"><p>Плата умеет гораздо больше, чем две кнопки, &mdash; всегда по тому же шаблону
+    <strong>Событие расширения</strong> плюс действие micro:bit:</p>
+    <ul>
+        <li><strong>Встряхивание</strong> &mdash; выберите событие <em>Встряхивание</em>, а затем пусть <em>Показать картинку</em> покажет что-то
+        другое, например <code>SKULL</code></li>
+        <li><strong>Касание логотипа</strong> &mdash; выберите <em>Логотип тронут</em>, а затем попробуйте <em>Сыграть мелодию</em>
+        <code>POWER_UP</code></li>
+        <li><strong>Датчики</strong> &mdash; <em>Считать датчик</em> может сохранить в переменную уровень освещённости, температуру, направление компаса
+        или наклон акселерометра</li>
+        <li><strong>Две платы, которые разговаривают</strong> &mdash; скопируйте объект как <code>microbit_2</code>, поставьте
+        обе в комнату и используйте <em>Задать радиогруппу</em> и <em>Отправить радиосообщение</em></li>
+    </ul></div>
+    <h2>Вы создали виртуальную micro:bit!</h2>
+    <ul>
+        <li>Каждый объект с именем <code>microbit&hellip;</code> становится работающей смоделированной платой</li>
+        <li>Собственные события и действия micro:bit программируют её точно так же, как любой другой объект</li>
+        <li>Никакого оборудования и никакой подготовки, кроме отметки расширения</li>
+    </ul>
+    <div class="highlight"><strong>Что дальше?</strong> Откройте на вкладке «Добро пожаловать» встроенный пример <strong>micro:bit &mdash; Кубик и настроения</strong>
+    &mdash; полный пример (встряхивание, логотип, анимация кубика), или прочитайте страницу <strong>micro:bit</strong>
+    в вики из меню «Справка», чтобы увидеть полный список действий, событий и датчиков.</div>
+</body>
+</html>
