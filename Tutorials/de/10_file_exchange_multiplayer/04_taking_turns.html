@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3: Echte Züge</h1>
+
+    <p>Im Moment ändert ein Klick auf ein Feld es nur auf <em>Ihrem</em> Bildschirm.
+    In dieser Phase reist ein Klick durch den gemeinsamen Ordner, damit sich
+    <strong>beide</strong> Computer über das Spielfeld einig sind &mdash; und nur der
+    Spieler, der am Zug ist, überhaupt klicken kann.</p>
+
+    <h2>Festhalten, wer am Zug ist</h2>
+    <div class="step">
+        <ol>
+            <li>Ergänzen Sie das Ereignis <strong>Wenn erstellt</strong> von <code>obj_game</code>
+            (aus Phase 1): Setzen Sie <code>last_round_acted</code> auf
+            <code>0</code> und <code>my_turn</code> auf <code>0</code></li>
+            <li>Fügen Sie ein Ereignis <strong>Jeden Schritt</strong> hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">Wenn <span class="block-text">(global.round_number mod 2 == 1 and my_mark == "X") or (global.round_number mod 2 == 0 and my_mark == "O")</span> dann</span><br>
+            <span class="block block-control block-indent">Variable setzen Variable: my_turn Wert: <span class="block-text">1</span> Gültigkeitsbereich: self Relativ: aus</span><br>
+            <span class="block block-control">Sonst</span><br>
+            <span class="block block-control block-indent">Variable setzen Variable: my_turn Wert: <span class="block-text">0</span> Gültigkeitsbereich: self Relativ: aus</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Die erste veröffentlichte
+        Runde ist Runde <strong>1</strong>, nicht 0 &mdash; X (der Host) spielt also
+        in den ungeraden Runden, O in den geraden.</p>
+        <p style="margin-top: 4px;">Weiter im selben Ereignis <strong>Jeden Schritt</strong>,
+        gleich danach: Auch der Spieler, der <em>nicht</em> am Zug ist, muss etwas
+        abschicken, sonst würde die Runde jedes Mal bis zur vollen Frist warten:</p>
+        <div class="blockly-group">
+            <span class="block block-control">Wenn <span class="block-text">my_turn == 0 and last_round_acted != global.round_number</span> dann</span><br>
+            <span class="block block-network block-indent">Zug beenden (Dateiaustausch)</span><br>
+            <span class="block block-control block-indent">Variable setzen Variable: last_round_acted Wert: <span class="block-text">global.round_number</span> Gültigkeitsbereich: self Relativ: aus</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Was das bewirkt:</strong> ein „Passen“ &mdash; abgeschickt, ohne
+            dass etwas vorgemerkt ist, einmal pro Runde (<code>last_round_acted</code>
+            verhindert, dass es in jedem einzelnen Frame ausgelöst wird). Der aktive
+            Spieler schickt stattdessen etwas Echtes ab, aus der Klickbehandlung unten.
+        </div>
+    </div>
+
+    <h2>Die Klickbehandlung umschreiben</h2>
+    <div class="step">
+        <p>Sichern Sie jede der neun Klickprüfungen aus Phase 1 mit
+        <code>my_turn == 1</code> ab und ersetzen Sie das lokale
+        <strong>Variable setzen</strong> durch ein echtes Schreiben ins Netzwerk und
+        Abschicken. Feld (0,0), vollständig ausgearbeitet:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Maus Linke Taste gedrückt</span><br>
+            <span class="block block-control block-indent">Wenn <span class="block-text">cell_0_0 == "" and my_turn == 1 and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> dann</span><br>
+            <span class="block block-network block-indent2">Gemeinsame Variable setzen (Dateiaustausch)
+            Name:<span class="block-text">cell_0_0</span>
+            Wert:<span class="block-text">my_mark</span></span><br>
+            <span class="block block-network block-indent2">Zug beenden (Dateiaustausch)</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Dieselbe Form für die
+        anderen acht &mdash; dieselben Rechtecke wie in der Tabelle aus Phase 1, jedes
+        schreibt seinen eigenen, fest eingetippten Feldnamen.</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Was das bewirkt:</strong> Der aktive Spieler schreibt sein eigenes
+            Zeichen über dessen festen Namen in die gemeinsame Variable dieses Felds
+            (der Parameter <strong>Name</strong> ist hier immer ein einfach eingetippter
+            Name, nie ein berechneter Ausdruck), dann schickt <strong>Zug beenden
+            (Dateiaustausch)</strong> ihn ab.
+        </div>
+    </div>
+
+    <h2>Aus dem veröffentlichten Spielfeld zeichnen, nicht aus der lokalen Vermutung</h2>
+    <div class="step">
+        <p>Ersetzen Sie die Zeichenprüfung aus Phase 1 für jedes Feld &mdash; lesen Sie
+        die <em>gemeinsame</em> Fassung statt der lokalen. Eine gemeinsame Variable, die
+        noch niemand gesetzt hat, liest sich als die Zahl <code>0</code>, nicht als leere
+        Zeichenkette. Feld (0,0):</p>
+        <div class="blockly-group">
+            <span class="block block-event">Beim Zeichnen</span><br>
+            <span class="block block-control block-indent">Wenn <span class="block-text">global.cell_0_0 != 0</span> dann</span><br>
+            <span class="block block-draw block-indent2">Zeichne Text <span class="block-text">global.cell_0_0</span> bei x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">Dieselbe Form für die anderen acht, dieselben
+        Positionen wie in Phase 1.</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Was das bewirkt:</strong> Eine mit <strong>Gemeinsame Variable
+            setzen (Dateiaustausch)</strong> gesetzte Variable ist <em>überall</em>, an
+            jedem Rechner, als <code>global.&lt;name&gt;</code> lesbar &mdash; ohne
+            zusätzliche Aktion zum Abholen, solange der Name fest eingetippt ist wie
+            <code>cell_0_0</code> hier (ein zur Laufzeit gebildeter Name, etwa aus einer
+            Position, bräuchte stattdessen <strong>Gemeinsame Variable lesen
+            (Dateiaustausch)</strong>, da das Feld <strong>Name</strong> dieser Aktion
+            einen Ausdruck annimmt). Das wirkt allerdings erst, wenn der Host tatsächlich
+            eine Runde veröffentlicht hat &mdash; nicht im Moment des Klicks.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie echte Züge!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Drücken Sie an beiden Computern F5 und hosten bzw. treten Sie bei wie in Phase 2!</strong></p>
+        <ul>
+            <li>Nur der Spieler, der am Zug ist, kann auf ein Feld klicken</li>
+            <li>Das Zeichen erscheint auf <strong>beiden</strong> Bildschirmen, sobald die
+            Runde abgeschlossen ist &mdash; auch auf Ihrem eigenen nicht sofort</li>
+            <li>Die Züge wechseln automatisch: X, dann O, dann X&hellip;</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Klicken Sie auf „Weiter“, um auf einen Gewinner zu prüfen und beide Spieler neu spielen zu lassen.
+    </div>
+</body>
+</html>

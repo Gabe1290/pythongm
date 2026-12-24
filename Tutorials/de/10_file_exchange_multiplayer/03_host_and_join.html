@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2: Spiel hosten / Spiel beitreten</h1>
+
+    <p>Jetzt verbinden wir zwei Computer über einen gemeinsamen Ordner. Einer ist
+    <strong>Host</strong> (der Schiedsrichter), der andere <strong>tritt bei</strong>.
+    Alles Folgende kommt weiterhin in <code>obj_game</code>, dasselbe Objekt
+    wie in Phase 1.</p>
+
+    <div class="info">
+        <strong>Bevor Sie beginnen:</strong> Wählen Sie einen Ordner, den beide Computer
+        erreichen und beschreiben können &mdash; ein gemeinsames Netzlaufwerk oder (um die
+        Verbindung zuerst allein zu bauen und zu testen) einfach einen Ordnernamen, der
+        neben dem Ort angelegt wird, von dem aus das Spiel läuft. Unten tragen wir ihn in
+        beide Aktionen als <code>tictactoe_files</code> ein &mdash; für echtes Spiel an zwei
+        Computern ändern Sie ihn in einen Pfad, den beide Rechner erreichen (einen
+        verbundenen Laufwerksbuchstaben oder einen UNC-Pfad wie <code>\\server\share\tictactoe</code>).
+    </div>
+
+    <h2>Hosten mit Taste H, Beitreten mit Taste J</h2>
+    <div class="step">
+        <p>Starten Sie auf beiden Computern genau dasselbe Projekt und drücken Sie auf
+        jedem eine andere Taste. Jeder Zweig legt außerdem einmal das Zeichen dieses
+        Rechners in <code>my_mark</code> fest:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Taste gedrückt: H</span><br>
+            <span class="block block-network block-indent">Spiel hosten (Dateiaustausch)
+            Gemeinsamer Ordner:<span class="block-text">tictactoe_files</span>
+            Max. Spieler:<span class="block-num">2</span>
+            Spielername:<span class="block-text">Player 1</span></span><br>
+            <span class="block block-control block-indent">Variable setzen Variable: my_mark Wert: <span class="block-text">"X"</span> Gültigkeitsbereich: self Relativ: aus</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Taste gedrückt: J</span><br>
+            <span class="block block-network block-indent">Spiel beitreten (Dateiaustausch)
+            Gemeinsamer Ordner:<span class="block-text">tictactoe_files</span>
+            Spielername:<span class="block-text">Player 2</span></span><br>
+            <span class="block block-control block-indent">Variable setzen Variable: my_mark Wert: <span class="block-text">"O"</span> Gültigkeitsbereich: self Relativ: aus</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Warum Tasten und kein Menü?</strong> So lassen sich am einfachsten
+            beide Rollen aus genau demselben Projekt testen &mdash; drücken Sie H an einem
+            Computer und J am anderen (oder beides, in zwei Test-Game-Fenstern an einem
+            Computer, so wie das mitgelieferte Beispiel <code>fichier_1</code>
+            einen schnellen Test allein erlaubt). Ein echtes Klassenspiel würde
+            vielleicht auf einem Titelbildschirm „Hosten oder beitreten?“ fragen, aber das
+            ist Feinschliff der Oberfläche, nichts, was dieses Tutorial lehren muss.
+        </div>
+    </div>
+
+    <h2>Verbindungsstatus anzeigen</h2>
+    <div class="step">
+        <ol>
+            <li>Fügen Sie dem Ereignis <strong>Beim Zeichnen</strong> von <code>obj_game</code>
+            vor dem Zeichnen des Rasters aus Phase 1 hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Beim Zeichnen</span><br>
+            <span class="block block-control block-indent">Wenn <span class="block-text">global.waiting_for_players == 1</span> dann</span><br>
+            <span class="block block-draw block-indent2">Zeichne Text <span class="block-text">Waiting for opponent...</span> bei x:<span class="block-num">90</span> y:<span class="block-num">40</span></span><br>
+            <span class="block block-draw block-indent2">Ereignis verlassen</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-draw">Zeichne Text <span class="block-text">"You are " + my_mark</span> bei x:<span class="block-num">90</span> y:<span class="block-num">40</span></span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Was das bewirkt:</strong> <code>global.waiting_for_players</code>
+            ist <code>1</code>, bis das Spiel so viele Spieler hat, wie seine Einstellung
+            <strong>Max. Spieler</strong> vorgibt (hier 2), danach <code>0</code>
+            &mdash; Sie müssen die Spieler nicht selbst zählen.
+            <strong>Ereignis verlassen</strong> verhindert, dass das Raster überhaupt
+            gezeichnet wird, solange noch gewartet wird &mdash; so wie das mitgelieferte
+            Beispiel seinen Bildschirm „H drücken / J drücken“ zeigt, bis sich jemand verbindet.
+            <code>global.player_id</code> wird automatisch vergeben: Der
+            Host ist immer <code>0</code>, und jeder beitretende Spieler zählt von dort
+            aufwärts &mdash; hier nicht direkt benutzt, da
+            <code>my_mark</code> dieselbe Information schon enthält.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie die Verbindung!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5 an zwei Computern!</strong></p>
+        <ul>
+            <li>Drücken Sie <strong>H</strong> am einen und <strong>J</strong> am anderen</li>
+            <li>Beide sollten nicht mehr „Waiting for opponent...“ anzeigen, sondern
+            „You are X“ / „You are O“ und darunter das Spielfeld</li>
+            <li>Ist der Host nicht erreichbar, läuft das Spiel im Einzelspielermodus
+            weiter &mdash; es friert nie ein und stürzt nie ab</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Klicken Sie auf „Weiter“, damit das Spielfeld an beiden Computern wirklich spielbar wird.
+    </div>
+</body>
+</html>

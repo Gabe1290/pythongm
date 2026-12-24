@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.lines { border-collapse: collapse; margin: 8px 0; }
+        table.lines td, table.lines th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 4: Gewinnen und neu spielen</h1>
+
+    <p>Letzter Teil: auf drei gleiche Zeichen in einer Reihe prüfen, den Gewinner auf
+    beiden Bildschirmen verkünden und beide Spieler neu beginnen lassen.</p>
+
+    <h2>Eine Linie prüfen</h2>
+    <div class="step">
+        <ol>
+            <li>Fügen Sie <code>obj_game</code> ein Ereignis <strong>Runde abgeschlossen</strong>
+            hinzu und setzen Sie Folgendes hinein, das die obere Zeile prüft
+            (<code>cell_0_0</code>, <code>cell_1_0</code>, <code>cell_2_0</code>):</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Runde abgeschlossen</span><br>
+            <span class="block block-control block-indent">Wenn <span class="block-text">global.cell_0_0 == global.cell_1_0 and global.cell_1_0 == global.cell_2_0 and global.cell_0_0 != 0</span> dann</span><br>
+            <span class="block block-control block-indent2">Variable setzen Variable: winner Wert: <span class="block-text">global.cell_0_0</span> Gültigkeitsbereich: self Relativ: aus</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Was das bewirkt:</strong> Wenn alle drei Felder der Linie
+            <em>dasselbe</em> Zeichen enthalten und diese gemeinsame Variable tatsächlich
+            gesetzt wurde (eine unberührte liest sich, wie gesagt, als die Zahl
+            <code>0</code>, nicht als leer), hat gerade jemand auf dieser Linie gewonnen
+            &mdash; <code>winner</code> wird zu dem Zeichen, das es war.
+        </div>
+    </div>
+
+    <h2>Die anderen sieben Linien prüfen</h2>
+    <div class="step">
+        <p>Wiederholen Sie genau dasselbe Muster für jede dieser Linien &mdash;
+        drei Feldnamen, alle gleich, nicht <code>0</code>:</p>
+        <table class="lines">
+            <tr><th>Linie</th><th>Feld A</th><th>Feld B</th><th>Feld C</th></tr>
+            <tr><td>Mittlere Zeile</td><td>cell_0_1</td><td>cell_1_1</td><td>cell_2_1</td></tr>
+            <tr><td>Untere Zeile</td><td>cell_0_2</td><td>cell_1_2</td><td>cell_2_2</td></tr>
+            <tr><td>Linke Spalte</td><td>cell_0_0</td><td>cell_0_1</td><td>cell_0_2</td></tr>
+            <tr><td>Mittlere Spalte</td><td>cell_1_0</td><td>cell_1_1</td><td>cell_1_2</td></tr>
+            <tr><td>Rechte Spalte</td><td>cell_2_0</td><td>cell_2_1</td><td>cell_2_2</td></tr>
+            <tr><td>Diagonale &#8598;&#8600;</td><td>cell_0_0</td><td>cell_1_1</td><td>cell_2_2</td></tr>
+            <tr><td>Diagonale &#8599;&#8601;</td><td>cell_2_0</td><td>cell_1_1</td><td>cell_0_2</td></tr>
+        </table>
+        <p style="font-style: italic;">Insgesamt acht <strong>Wenn</strong>-Blöcke
+        im Ereignis <strong>Runde abgeschlossen</strong> &mdash; mühsam zu tippen, aber
+        jeder hat genau dieselbe Form wie der erste (und entspricht genau der Anordnung
+        des Spielfelds im mitgelieferten Beispiel <code>fichier_1</code>, falls Sie
+        vergleichen möchten).</p>
+    </div>
+
+    <h2>Den Gewinner anzeigen</h2>
+    <div class="step">
+        <ol>
+            <li>Ergänzen Sie das Ereignis <strong>Wenn erstellt</strong> von <code>obj_game</code>:
+            Setzen Sie <code>winner</code> auf <code>""</code> (damit kein Gewinner
+            aus einer früheren Partie übrig bleibt)</li>
+            <li>Ergänzen Sie das Ereignis <strong>Beim Zeichnen</strong> nach allem
+            aus den Phasen 1&ndash;3:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">Wenn <span class="block-text">winner != ""</span> dann</span><br>
+            <span class="block block-draw block-indent">Zeichne Text <span class="block-text">winner + " wins! Press SPACE to play again."</span> bei x:<span class="block-num">20</span> y:<span class="block-num">430</span></span>
+        </div>
+    </div>
+
+    <h2>Neu spielen</h2>
+    <div class="step">
+        <p>Jeder der beiden Spieler kann neu starten, sobald es einen Gewinner gibt:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Taste gedrückt: Leertaste</span><br>
+            <span class="block block-control block-indent">Wenn <span class="block-text">winner != ""</span> dann</span><br>
+            <span class="block block-network block-indent2">Spiel verlassen (Dateiaustausch)</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Was das bewirkt:</strong> <strong>Spiel verlassen
+            (Dateiaustausch)</strong> beendet diese Sitzung sauber, ohne die Dateien des
+            anderen Spielers anzurühren. Drücken Sie an beiden Computern wieder
+            <strong>H</strong> oder <strong>J</strong> (aus Phase 2), um eine neue Partie
+            zu beginnen &mdash; die neun Variablen <code>cell_*</code> und
+            <code>winner</code> müssen ebenfalls zurückgesetzt werden, wenn Sie eine
+            wirklich saubere Revanche ohne Neustart des ganzen Projekts wollen (siehe
+            „Probieren Sie als Nächstes“ unten).
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie das ganze Spiel!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5 an beiden Computern!</strong></p>
+        <ul>
+            <li>Hosten bzw. beitreten wie in Phase 2</li>
+            <li>Abwechselnd ziehen wie in Phase 3, erst X, dann O</li>
+            <li>Drei in einer Reihe &rarr; beide Bildschirme verkünden den Gewinner</li>
+            <li>Drücken Sie die <strong>LEERTASTE</strong>, dann wieder H/J, um eine neue Partie zu spielen</li>
+        </ul>
+    </div>
+
+    <h2>Sie haben ein Mehrspieler-Spiel per Dateiaustausch gebaut!</h2>
+    <p>Das ist eine vollständige rundenbasierte Mehrspieler-Schleife, nach derselben Idee,
+    die Spiele wie <strong>VGA Planets</strong> schon vor Jahrzehnten nutzten &mdash; keine
+    direkte Verbindung, kein Firewall-Problem, nur Dateien in einem gemeinsamen Ordner:</p>
+    <ul>
+        <li>Hosten und Beitreten über einen gemeinsamen Ordner statt über eine direkte Verbindung</li>
+        <li>Einen Zug vormerken und mit <strong>Zug beenden (Dateiaustausch)</strong> abschicken</li>
+        <li>Festlegen, wer am Zug ist, und passen, wenn man es nicht ist</li>
+        <li>Auf <strong>Runde abgeschlossen</strong> reagieren, um über die Rechner hinweg im Gleichschritt zu bleiben</li>
+        <li>Eine vollständige Gewinnprüfung und eine Möglichkeit, neu zu spielen</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Probieren Sie als Nächstes:</strong> Setzen Sie die neun Variablen
+        <code>cell_*</code> und <code>winner</code> bei <strong>Spiel verlassen
+        (Dateiaustausch)</strong> zurück, für eine echte Revanche ohne Neustart; fügen Sie
+        eine Meldung für das Ereignis „Spieler hat die Runde ausgelassen“ hinzu, wenn jemand
+        zu lange braucht; oder führen Sie mit einer weiteren gemeinsamen Variable einen
+        Punktestand über mehrere Partien.
+    </div>
+</body>
+</html>

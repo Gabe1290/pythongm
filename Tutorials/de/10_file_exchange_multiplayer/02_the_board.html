@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1: Das Spielfeld</h1>
+
+    <p>Bevor es ans Netzwerk geht, bauen wir ein Tic-Tac-Toe-Spielfeld, auf das Sie
+    klicken können &mdash; ganz lokal, sofort allein testbar. Alles in diesem Spiel
+    steckt in <strong>einem Objekt</strong>, <code>obj_game</code>
+    &mdash; es zeichnet das ganze Spielfeld und hostet (ab Phase 2) auch das Spiel oder
+    tritt ihm bei; kein anderes Objekt muss also den Zustand des Spielfelds kennen.</p>
+
+    <h2>Neues Projekt erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Gehen Sie zu <code>Datei &gt; Neues Projekt</code></li>
+            <li>Nennen Sie es <strong>TicTacToeFiles</strong></li>
+            <li>Wählen Sie als <strong>Vorlage</strong> <strong>„Leeres Projekt“</strong></li>
+        </ol>
+    </div>
+
+    <h2>Spielobjekt erstellen und Raum einrichten</h2>
+    <div class="step">
+        <ol>
+            <li>Rechtsklick auf <strong>Objekte</strong> &rarr; <strong>Neues Objekt erstellen</strong></li>
+            <li>Nennen Sie es <code>obj_game</code>, kein Sprite nötig (es bleibt unsichtbar)</li>
+            <li>Rechtsklick auf <strong>Räume</strong> &rarr; <strong>Neuen Raum erstellen</strong> und nennen Sie ihn <code>room_board</code></li>
+            <li>Wählen Sie <code>room_board</code> aus und setzen Sie im Bereich <strong>Eigenschaften</strong>
+            <strong>Breite</strong> und <strong>Höhe</strong> auf <code>480</code> (ein Raum von 480&times;480)</li>
+            <li>Setzen Sie <strong>eine Instanz</strong> von <code>obj_game</code>
+            an eine beliebige Stelle in <code>room_board</code></li>
+        </ol>
+    </div>
+
+    <h2>Neun Felder speichern</h2>
+    <div class="step">
+        <ol>
+            <li>Doppelklicken Sie auf <code>obj_game</code>, um den Objekt-Editor zu öffnen</li>
+            <li>Klicken Sie auf den Tab <strong>Blockly</strong></li>
+            <li>Fügen Sie ein Ereignis <strong>Wenn erstellt</strong> hinzu, das neun
+            Variablen leer setzt &mdash; <code>cell_0_0</code>,
+            <code>cell_1_0</code>, <code>cell_2_0</code>,
+            <code>cell_0_1</code>, <code>cell_1_1</code>,
+            <code>cell_2_1</code>, <code>cell_0_2</code>,
+            <code>cell_1_2</code>, <code>cell_2_2</code> (erst die Spalte, dann
+            die Zeile) &mdash; mit je einem Block <strong>Variable setzen</strong>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn erstellt</span><br>
+            <span class="block block-control block-indent">Variable setzen Variable: cell_0_0 Wert: <span class="block-text">""</span> Gültigkeitsbereich: self Relativ: aus</span><br>
+            <span class="block block-control block-indent">Variable setzen Variable: cell_1_0 Wert: <span class="block-text">""</span> Gültigkeitsbereich: self Relativ: aus</span><br>
+            <span class="block block-control block-indent">... (alle neun)</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Warum neun einfache Variablen statt neun Objekte?</strong>
+            In dieser Engine können sich zwei verschiedene Instanzen keinen
+            berechneten Namen zum Lesen oder Schreiben übergeben &mdash; es gibt nur
+            <code>self</code>, <code>global</code> und (bei einer Kollision)
+            <code>other</code>. Neun Variablen in einem Objekt, jede mit ihrem
+            eigenen festen Namen, umgehen das vollständig: Jede Aktion unten
+            nennt einfach genau das Feld, das sie meint.
+        </div>
+    </div>
+
+    <h2>Das Raster zeichnen</h2>
+    <div class="step">
+        <p>Ein Spielfeld von 300&times;300 ab (90, 90) &mdash; drei
+        Spalten und drei Zeilen zu je 100 Pixeln:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Beim Zeichnen</span><br>
+            <span class="block block-draw block-indent">Zeichenfarbe festlegen Farbe: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-draw block-indent">Linie zeichnen X1: <span class="block-num">190</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">190</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Linie zeichnen X1: <span class="block-num">290</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">290</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Linie zeichnen X1: <span class="block-num">90</span> Y1: <span class="block-num">190</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">190</span></span><br>
+            <span class="block block-draw block-indent">Linie zeichnen X1: <span class="block-num">90</span> Y1: <span class="block-num">290</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">290</span></span>
+        </div>
+        <p><strong>Zuerst die Zeichenfarbe festlegen!</strong> Linien und Text werden schwarz gezeichnet, wenn Sie nichts anderes angeben, und ein neuer Raum ist ebenfalls schwarz &mdash;
+        ohne den weißen Block <strong>Zeichenfarbe festlegen</strong> am Anfang des Ereignisses Beim Zeichnen sähen Sie einen leeren Bildschirm.
+        Die Farbe bleibt für alle folgenden Zeichenblöcke gesetzt, auch für die Zeichen und Meldungen der späteren Phasen.</p>
+    </div>
+
+    <h2>Ein Feld per Klick markieren</h2>
+    <div class="step">
+        <p>Ein <strong>Wenn</strong> pro Feld, das die Mausposition mit dem
+        Pixelrechteck dieses Felds vergleicht. Feld (0,0), vollständig
+        ausgearbeitet:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Maus Linke Taste gedrückt</span><br>
+            <span class="block block-control block-indent">Wenn <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> dann</span><br>
+            <span class="block block-control block-indent2">Variable setzen Variable: cell_0_0 Wert: <span class="block-text">"X"</span> Gültigkeitsbereich: self Relativ: aus</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Wiederholen Sie genau
+        dieselbe Form für die anderen acht, jedes mit seiner eigenen Variable und
+        seinem eigenen Rechteck:</p>
+        <table class="cells">
+            <tr><th>Feld</th><th>x-Bereich</th><th>y-Bereich</th></tr>
+            <tr><td>cell_1_0</td><td>190&ndash;290</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_2_0</td><td>290&ndash;390</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_0_1</td><td>90&ndash;190</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_1_1</td><td>190&ndash;290</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_2_1</td><td>290&ndash;390</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_0_2</td><td>90&ndash;190</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_2</td><td>190&ndash;290</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_2_2</td><td>290&ndash;390</td><td>290&ndash;390</td></tr>
+        </table>
+        <p style="font-style: italic;">Vorerst nur X &mdash; der Wechsel
+        zwischen X und O für zwei echte Spieler kommt in Phase 3.</p>
+    </div>
+
+    <h2>Jedes Zeichen zeichnen</h2>
+    <div class="step">
+        <p>Noch einmal Feld (0,0), vollständig ausgearbeitet &mdash; der Text ungefähr
+        in der Mitte seines Felds:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Beim Zeichnen</span><br>
+            <span class="block block-control block-indent">Wenn <span class="block-text">cell_0_0 != ""</span> dann</span><br>
+            <span class="block block-draw block-indent2">Zeichne Text <span class="block-text">cell_0_0</span> bei x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">Dieselbe Form für die anderen acht (pro Spalte
+        100 zu x addieren, pro Zeile 100 zu y, passend zur Tabelle oben).</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie das Spielfeld!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5 zum Spielen!</strong></p>
+        <ul>
+            <li>Klicken Sie auf ein Feld &rarr; ein <strong>X</strong> erscheint</li>
+            <li>Klicken Sie noch einmal darauf &rarr; nichts passiert (es ist schon markiert)</li>
+            <li>Noch keine Züge, noch kein Gegner &mdash; das kommt als Nächstes</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Klicken Sie auf „Weiter“, um zwei Computer zu verbinden.
+    </div>
+</body>
+</html>

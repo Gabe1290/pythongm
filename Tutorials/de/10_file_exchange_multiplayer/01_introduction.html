@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .history { background-color: #eef2fb; padding: 10px; border-left: 4px solid #5b67a5; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Rundenbasiertes Mehrspieler-Spiel: Tic-Tac-Toe per Dateiaustausch</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/10_file_exchange_multiplayer.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128196;</p>
+        <p><strong>Zwei Spieler, ein gemeinsamer Ordner, keine direkte Verbindung.</strong></p>
+        <p>Spielen Sie Tic-Tac-Toe gegen einen Freund an einem anderen Computer &mdash; Ihre
+        Züge reisen als kleine Dateien über ein gemeinsames Laufwerk statt über eine direkte
+        Netzwerkverbindung.</p>
+    </div>
+
+    <h2>Was wir bauen</h2>
+    <p>Ein Tic-Tac-Toe für zwei Spieler. Ein Computer ist Host, der andere tritt bei, und
+    jeder Zug wird in einen gemeinsamen Ordner geschrieben (und daraus gelesen), den beide
+    Computer erreichen &mdash; ganz ohne direkte Verbindung zwischen den beiden Rechnern.
+    Das Spiel ist am Ende jeder Phase spielbar, Sie können also jederzeit anhalten und
+    es ausprobieren.</p>
+
+    <div class="history">
+        <strong>Diese Idee ist nicht neu.</strong> Bevor alle eine ständige
+        Internetverbindung hatten, funktionierten ganze Gattungen von
+        Mehrspieler-Spielen genau so: Der Zug eines Spielers wurde in eine Datei
+        geschrieben, dem nächsten Spieler übergeben (oder mit ihm geteilt), und das
+        Spiel las die jeweils aktuelle Datei. Klassische Strategiespiele wie
+        <strong>VGA Planets</strong> (1992) und <strong>Stars!</strong>
+        (1995) funktionierten so, und die Idee selbst ist noch älter
+        &mdash; sie stammt von Briefspielen, bei denen ein menschlicher
+        „Spielleiter“ die per Post geschickten Züge aller Spieler sammelte und das
+        Ergebnis zurückschickte. Wir bauen eine kleine, moderne Version derselben Idee.
+    </div>
+
+    <h2>Wie dieses Tutorial aufgebaut ist</h2>
+
+    <div class="phase">
+        <strong>Phase 1 &mdash; Das Spielfeld</strong><br>
+        Bauen Sie ein 3&times;3-Raster, auf das Sie klicken, um ein X zu setzen. Noch kein
+        Netzwerk &mdash; testen Sie zuerst alles allein.
+    </div>
+
+    <div class="phase">
+        <strong>Phase 2 &mdash; Spiel hosten / Spiel beitreten</strong><br>
+        Verbinden Sie zwei Computer über einen gemeinsamen Ordner und finden Sie heraus,
+        ob Sie X oder O spielen.
+    </div>
+
+    <div class="phase">
+        <strong>Phase 3 &mdash; Echte Züge</strong><br>
+        Nur der Spieler, der am Zug ist, darf klicken; der Zug wird abgeschickt, und das
+        Spielfeld wird neu gezeichnet, sobald sich beide Computer einig sind.
+    </div>
+
+    <div class="phase">
+        <strong>Phase 4 &mdash; Gewinnen und neu spielen</strong><br>
+        Prüfen Sie auf drei in einer Reihe, verkünden Sie den Gewinner und lassen Sie
+        beide Spieler eine neue Partie beginnen.
+    </div>
+
+    <h2>Was Sie lernen</h2>
+    <ul>
+        <li>Die Aktionen <strong>Spiel hosten (Dateiaustausch)</strong> /
+        <strong>Spiel beitreten (Dateiaustausch)</strong>, und warum diese
+        Erweiterung einen gemeinsamen Ordner statt einer direkten Verbindung benutzt</li>
+        <li>Globale Kennungen wie <code>global.player_id</code> und
+        <code>global.round_number</code> lesen</li>
+        <li>Einen Zug mit <strong>Gemeinsame Variable setzen (Dateiaustausch)</strong>
+        vormerken und mit <strong>Zug beenden (Dateiaustausch)</strong> abschicken</li>
+        <li>Auf das Ereignis <strong>Runde abgeschlossen</strong> reagieren, um das
+        Spielfeld neu zu zeichnen, sobald ein Zug bestätigt ist</li>
+        <li>Mit einer <strong>Wenn</strong>-Aktion festlegen, wer am Zug ist</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Bevor Sie beginnen:</strong> Dieses Tutorial benutzt die Erweiterung
+        <em>File Exchange Multiplayer</em>, die ausgeschaltet ist, bis Sie sie einschalten.
+        Öffnen Sie <strong>Werkzeuge</strong> &rarr; <strong>Einstellungen</strong> &rarr;
+        <strong>Erweiterungen</strong>, aktivieren Sie sie und starten Sie die IDE neu. Öffnen
+        Sie dann in Ihrem Projekt <strong>Datei</strong> &rarr; <strong>Projekteinstellungen</strong>
+        und haken Sie sie unter <strong>Erweiterungen</strong> an. Sonst erscheinen die Blöcke
+        zum Hosten, Beitreten und Zug beenden nicht. Sobald sie eingeschaltet ist, finden Sie das
+        fertige Spiel im Willkommen-Tab als <strong>Dateiaustausch &mdash; Tic-Tac-Toe</strong>
+        (das Beispiel <code>fichier_1</code>).
+    </div>
+
+    <div class="highlight">
+        <strong>Benötigte Zeit:</strong> Etwa 25&ndash;30 Minuten.
+        <strong>Hinweis:</strong> Phase 1 und der Großteil von Phase 2 lassen sich allein
+        bauen und testen; um die Phasen 2&ndash;4 ganz zu testen, brauchen Sie einen zweiten
+        Computer (oder einen Freund) und einen gemeinsamen Ordner, den beide Computer
+        erreichen. Sie können auch beide Rollen an EINEM Computer ausprobieren, indem Sie in
+        zwei Läufen selbst beide Tasten drücken &mdash; so, wie das mitgelieferte Beispiel
+        <code>fichier_1</code> (die fertige Fassung dieses Spiels) einen Test allein erlaubt.
+    </div>
+
+    <div class="info">
+        <strong>Bereit?</strong> Klicken Sie auf „Weiter“, um loszulegen.
+    </div>
+</body>
+</html>
