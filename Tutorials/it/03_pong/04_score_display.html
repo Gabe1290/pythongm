@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Mostrare il punteggio</h1>
+
+    <p>Aggiungiamo un controllore di gioco che prepara i punteggi e li mostra sullo schermo.</p>
+
+    <!-- ============= SCORE CONTROLLER ============= -->
+    <h2>Crea il controllore del punteggio</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo oggetto chiamato <code>obj_score</code></li>
+            <li><strong>Non serve nessuno sprite</strong></li>
+        </ol>
+    </div>
+
+    <h2>Prepara i punteggi</h2>
+    <div class="step">
+        <p>Doppio clic su <code>obj_score</code> &rarr; scheda <strong>Blockly</strong>.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-score block-indent">Imposta variabile Variabile: p1score Valore: <span class="block-num">0</span> Ambito: globale Relativo: no</span><br>
+            <span class="block block-score block-indent">Imposta variabile Variabile: p2score Valore: <span class="block-num">0</span> Ambito: globale Relativo: no</span>
+        </div>
+    </div>
+
+    <h2>Disegna i punteggi sullo schermo</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Quando disegnare</span><br>
+            <span class="block block-score block-indent">Imposta colore di disegno Colore: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-score block-indent">Disegna testo "Giocatore 1:" a x: <span class="block-num">10</span> y: <span class="block-num">40</span></span><br>
+            <span class="block block-score block-indent">Disegna variabile X: <span class="block-num">100</span> Y: <span class="block-num">40</span> Variabile: global.p1score</span><br>
+            <span class="block block-score block-indent">Disegna testo "Giocatore 2:" a x: <span class="block-num">10</span> y: <span class="block-num">60</span></span><br>
+            <span class="block block-score block-indent">Disegna variabile X: <span class="block-num">100</span> Y: <span class="block-num">60</span> Variabile: global.p2score</span>
+        </div>
+    </div>
+
+    <!-- ============= PLACE IN ROOM ============= -->
+    <h2>Mettilo nella stanza</h2>
+    <div class="step">
+        <p>Apri <code>room_pong</code> e metti <code>obj_score</code> dove vuoi
+        (non ha sprite, disegna solo del testo).</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Complimenti! Prova il gioco finito!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li><strong>Giocatore 1:</strong> W (su) e S (giù)</li>
+            <li><strong>Giocatore 2:</strong> Freccia su e Freccia giù</li>
+            <li>I punteggi compaiono nell'angolo in alto a sinistra</li>
+            <li>Chi manca la pallina regala un punto all'altro giocatore!</li>
+        </ul>
+    </div>
+
+    <div class="challenge">
+        <strong>Idee per delle sfide:</strong>
+        <ul>
+            <li>Fai accelerare la pallina dopo ogni scambio</li>
+            <li>Fai finire la partita quando un giocatore arriva a 10 punti</li>
+            <li>Aggiungi una linea centrale per bellezza</li>
+            <li>Fai cambiare l'angolo della pallina a seconda di dove colpisce la racchetta</li>
+        </ul>
+    </div>
+</body>
+</html>
