@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .history { background-color: #eef2fb; padding: 10px; border-left: 4px solid #5b67a5; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Multijugador por turnos: tres en raya por intercambio de archivos</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/10_file_exchange_multiplayer.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128196;</p>
+        <p><strong>Dos jugadores, una carpeta compartida, ninguna conexión directa.</strong></p>
+        <p>Juega al tres en raya contra un amigo en otro ordenador &mdash; tus
+        jugadas viajan como pequeños archivos en una unidad compartida en lugar de por una
+        conexión de red directa.</p>
+    </div>
+
+    <h2>Qué vamos a crear</h2>
+    <p>Un tres en raya para dos jugadores. Un ordenador aloja la partida, el otro se une, y
+    cada jugada se escribe en (y se lee de) una carpeta compartida a la que llegan los dos
+    ordenadores &mdash; sin ninguna conexión directa entre las dos máquinas.
+    El juego se puede jugar al final de cada fase, así que puedes parar y probarlo
+    cuando quieras.</p>
+
+    <div class="history">
+        <strong>No es una idea nueva.</strong> Antes de que todo el mundo tuviera una
+        conexión a internet permanente, géneros enteros de juegos multijugador
+        funcionaban exactamente así: el turno de un jugador se escribía en un archivo,
+        se entregaba al (o se compartía con el) jugador siguiente, y el juego leía
+        el archivo vigente. Juegos de estrategia clásicos como
+        <strong>VGA Planets</strong> (1992) y <strong>Stars!</strong>
+        (1995) funcionaban así, y la idea en sí es todavía más antigua
+        &mdash; viene de los juegos por correo, en los que un «árbitro» humano reunía la
+        jugada que cada jugador enviaba por correo y devolvía el resultado. Vamos a crear
+        una versión pequeña y moderna de la misma idea.
+    </div>
+
+    <h2>Cómo funciona este tutorial</h2>
+
+    <div class="phase">
+        <strong>Fase 1 &mdash; El tablero</strong><br>
+        Construye una cuadrícula de 3&times;3 en la que haces clic para poner una X. Todavía
+        sin red &mdash; pruébalo primero tú solo.
+    </div>
+
+    <div class="phase">
+        <strong>Fase 2 &mdash; Alojar una partida / Unirse a una partida</strong><br>
+        Conecta dos ordenadores mediante una carpeta compartida y descubre si
+        juegas con X o con O.
+    </div>
+
+    <div class="phase">
+        <strong>Fase 3 &mdash; Turnos de verdad</strong><br>
+        Solo puede hacer clic el jugador al que le toca; la jugada se envía y el tablero
+        se vuelve a dibujar en cuanto los dos ordenadores están de acuerdo.
+    </div>
+
+    <div class="phase">
+        <strong>Fase 4 &mdash; Ganar y volver a jugar</strong><br>
+        Comprueba si hay tres en raya, anuncia al ganador y deja que los dos jugadores
+        empiecen una partida nueva.
+    </div>
+
+    <h2>Qué aprenderás</h2>
+    <ul>
+        <li>Las acciones <strong>Alojar una partida (intercambio de archivos)</strong> /
+        <strong>Unirse a una partida (intercambio de archivos)</strong>, y por qué esta
+        extensión usa una carpeta compartida en lugar de una conexión directa</li>
+        <li>Leer variables globales de identidad como <code>global.player_id</code> y
+        <code>global.round_number</code></li>
+        <li>Preparar una jugada con <strong>Definir variable compartida (intercambio de
+        archivos)</strong> y enviarla con <strong>Terminar el turno (intercambio de
+        archivos)</strong></li>
+        <li>Reaccionar al evento <strong>Ronda terminada</strong> para volver a dibujar
+        el tablero en cuanto se confirma un turno</li>
+        <li>Usar una acción <strong>Si</strong> para decidir a quién le toca</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Antes de empezar:</strong> este tutorial usa la extensión <em>File Exchange
+        Multiplayer</em>, que está desactivada hasta que la actives.
+        Abre <strong>Herramientas</strong> &rarr; <strong>Preferencias</strong> &rarr;
+        <strong>Extensiones</strong>, actívala y reinicia el IDE. Después, en tu
+        proyecto, abre <strong>Archivo</strong> &rarr; <strong>Configuración del proyecto</strong> y
+        márcala en <strong>Extensiones</strong>. Sin esto no aparecen los bloques para alojar,
+        unirse y terminar el turno. Una vez activada, el juego terminado está en la pestaña
+        Bienvenido como <strong>Intercambio de archivos &mdash; Tres en raya</strong> (el ejemplo
+        <code>fichier_1</code>).
+    </div>
+
+    <div class="highlight">
+        <strong>Tiempo necesario:</strong> unos 25&ndash;30 minutos.
+        <strong>Nota:</strong> la fase 1 y la mayor parte de la fase 2 se pueden construir y
+        probar a solas; para probar del todo las fases 2&ndash;4 necesitas un segundo
+        ordenador (o un amigo) y una carpeta compartida a la que lleguen los dos ordenadores.
+        También puedes probar los dos papeles en UN solo ordenador pulsando tú mismo las dos
+        teclas en dos ejecuciones, igual que permite probar a solas el ejemplo incluido
+        <code>fichier_1</code> (su propia versión terminada de este juego).
+    </div>
+
+    <div class="info">
+        <strong>¿Listo?</strong> Haz clic en «Siguiente» para empezar a construir.
+    </div>
+</body>
+</html>
