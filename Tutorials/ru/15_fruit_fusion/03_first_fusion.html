@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Этап 2: Первое слияние</h1>
+
+    <p>Теперь пусть с неба падают вишни, и научим корзину, что
+    делать, когда одна из них падает в неё.</p>
+
+    <h2>Создайте спрайт вишни</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте новый спрайт <code>spr_fruit_cherry</code></li>
+            <li>Задайте размер <strong>20&times;20</strong> и нарисуйте маленький красный круг</li>
+        </ol>
+    </div>
+
+    <h2>Создайте объект вишни</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте новый объект <code>obj_fruit_cherry</code></li>
+            <li>Задайте его спрайт <code>spr_fruit_cherry</code></li>
+            <li>Нажмите вкладку <strong>Blockly</strong> и добавьте эти два события:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Когда создан</span><br>
+            <span class="block block-move block-indent">задать вертикальную скорость <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Другое событие: Вне комнаты</span><br>
+            <span class="block block-instance block-indent">Уничтожить этот экземпляр</span>
+        </div>
+        <p>Первое событие заставляет её падать. Второе тихо убирает её, если
+        она долетает до низа комнаты, так и не пойманная, &mdash; ничего
+        не накапливается, и всегда летит следующая.</p>
+        <div class="info">
+            <strong>Как найти «Вне комнаты»:</strong> это не отдельный блок
+            &mdash; в категории <strong>События</strong> панели блоков Blockly
+            найдите блок <strong>Другое событие:</strong>, перетащите его, а затем
+            выберите «Вне комнаты» в его выпадающем списке.
+        </div>
+    </div>
+
+    <h2>Создайте генератор вишен</h2>
+    <div class="step">
+        <ol>
+            <li>Создайте новый объект <code>obj_spawn_cherry</code> &mdash; ему
+            <strong>не нужен спрайт</strong>: он невидим и только создаёт вишни</li>
+            <li>Нажмите вкладку <strong>Blockly</strong> и добавьте эти два события:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Когда создан</span><br>
+            <span class="block block-control block-indent">Завести будильник <span class="block-num">0</span> на <span class="block-num">90</span> шагов</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Когда будильник 0 срабатывает</span><br>
+            <span class="block block-instance block-indent">Создать <span class="block-num">obj_fruit_cherry</span> в x: <span class="block-num">случайное целое от 0 до 620</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Завести будильник <span class="block-num">0</span> на <span class="block-num">90</span> шагов</span>
+        </div>
+        <p>Будильник заводится снова каждый раз, когда срабатывает, так что новая вишня
+        появляется примерно каждые <strong>1,5 секунды</strong>. Для <strong>x</strong>
+        перетащите блок <strong>случайное целое от ... до ...</strong> (категория
+        Math) в место для x, с <strong>0</strong> и
+        <strong>620</strong> &mdash; комната шириной <strong>640</strong>, а
+        вишня &mdash; <strong>20</strong>, так что 620 (640&minus;20) &mdash; самая правая
+        точка, где она может появиться, всё ещё целиком внутри
+        комнаты.</p>
+        <ol>
+            <li>Откройте <code>room_main</code> и поставьте один <code>obj_spawn_cherry</code>
+            в любое место &mdash; во время игры его не видно.</li>
+        </ol>
+    </div>
+
+    <h2>Корзина начинает с вишней</h2>
+    <div class="step">
+        <ol>
+            <li>Откройте <code>obj_player</code>, дважды щёлкните его поле спрайта и замените
+            <code>spr_basket_empty</code> новым спрайтом <code>spr_basket_cherry</code></li>
+            <li>Задайте размер <strong>56&times;40</strong>, нарисуйте ту же миску, что и
+            раньше, и добавьте внутрь маленький красный круг &mdash; вишню</li>
+        </ol>
+        <p>С этого момента изображение корзины всегда показывает, что она
+        несёт. Она начинает с вишней, так что о «пустой корзине»
+        беспокоиться не нужно.</p>
+    </div>
+
+    <h2>Помнить счёт и то, что несёте</h2>
+    <div class="step">
+        <ol>
+            <li>Всё ещё на вкладке Blockly объекта <code>obj_player</code> добавьте это событие:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Когда создан</span><br>
+            <span class="block block-score block-indent">Задать счёт <span class="block-num">0</span></span><br>
+            <span class="block block-instance block-indent">Задать переменную Переменная: held_level Значение: <span class="block-num">1</span> Область: self Относительно: нет</span>
+        </div>
+        <p><code>held_level</code> &mdash; это число, которое мы придумываем сами: <strong>1</strong>
+        означает «несёт вишню», <strong>2</strong> будет означать «несёт клубнику»
+        и так далее. Так корзина помнит, что она несёт.</p>
+        <div class="blockly-group">
+            <span class="block block-event">При рисовании</span><br>
+            <span class="block block-score block-indent">Показать счёт в x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <h2>Поймать вишню</h2>
+    <div class="step">
+        <ol>
+            <li>Добавьте событие <strong>столкновения</strong> с <code>obj_fruit_cherry</code>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">При столкновении с obj_fruit_cherry</span><br>
+            <span class="block block-control block-indent">Если переменная <span class="block-num">held_level</span> == <span class="block-num">1</span> тогда</span><br>
+            <span class="block block-instance block-indent2">Задать переменную Переменная: held_level Значение: <span class="block-num">2</span> Область: self Относительно: нет</span><br>
+            <span class="block block-score block-indent2">Добавить к счёту <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent2">Задать спрайт <span class="block-num">spr_basket_strawberry</span></span><br>
+            <span class="block block-control block-indent">иначе</span><br>
+            <span class="block block-score block-indent2">Добавить к счёту <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Уничтожить другой экземпляр</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>Что это делает:</strong> <code>held_level</code> начинается с <strong>1</strong>
+            (вишня), и падающая вишня тоже «уровня 1» &mdash;
+            они <strong>совпадают</strong>, так что выполняется ветка <em>Если</em>: корзина переходит на
+            уровень 2 (клубника), вы получаете <strong>10</strong> очков, а изображение корзины
+            меняется. Если однажды вы поймаете вишню, когда уже несёте
+            что-то побольше, они не совпадают, так что выполняется ветка <em>Иначе</em>:
+            всего <strong>1</strong> очко, и больше ничего не меняется. В обоих случаях
+            пойманная вишня (<em>другой</em> экземпляр столкновения &mdash; не
+            корзина) исчезает.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте свою игру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+        <ul>
+            <li>Поймайте падающую вишню &rarr; корзина становится <strong>клубникой</strong>,
+            а счёт растёт на <strong>10</strong></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Нажмите «Далее», чтобы добавить клубнику и дойти до апельсина, &mdash; это
+        снова точно тот же рецепт.
+    </div>
+</body>
+</html>

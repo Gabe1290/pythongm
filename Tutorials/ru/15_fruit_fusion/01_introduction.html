@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Фруктовое слияние!</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/15_fruit_fusion.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#127815;&#127829;&#127828;&#127817;</p>
+        <p><strong>Ловите одинаковые фрукты, чтобы они росли, &mdash; вырастите арбуз и победите!</strong></p>
+        <p>Двигайте корзину влево и вправо. Поймайте фрукт, такой же, как тот,
+        что у вас уже есть, и он сольётся во что-то побольше. Поймаете не тот
+        &mdash; получите лишь крошечное очко; вы никогда ничего не теряете!</p>
+    </div>
+
+    <h2>Что мы создадим</h2>
+    <p>Корзину, в которой всегда лежит фрукт, сначала вишня. Вишни,
+    клубника и апельсины падают с неба. Поймайте одинаковый фрукт, и он
+    сольётся в следующий, побольше. Сливайте дальше вплоть до <strong>арбуза</strong>
+    &mdash; и вы победили! В игру можно играть в конце
+    каждого этапа, так что останавливайтесь и проверяйте её в любой момент.</p>
+
+    <h2>Как устроен этот урок</h2>
+
+    <div class="phase">
+        <strong>Этап 1 &mdash; Движущаяся корзина</strong><br>
+        Создайте корзину и двигайте её влево и вправо. Проверьте сразу!
+    </div>
+
+    <div class="phase">
+        <strong>Этап 2 &mdash; Первое слияние</strong><br>
+        Добавьте падающие вишни. Поймайте такую же, и ваша корзина станет клубникой.
+    </div>
+
+    <div class="phase">
+        <strong>Этап 3 &mdash; Второе слияние</strong><br>
+        Добавьте падающую клубнику по точно такому же рецепту, чтобы дойти до апельсина.
+    </div>
+
+    <div class="phase">
+        <strong>Этап 4 &mdash; Победа</strong><br>
+        Добавьте падающие апельсины. Слейте один в арбуз &mdash; и появится экран YOU WIN!
+    </div>
+
+    <div class="info">
+        <strong>Дополнительно (необязательно):</strong> когда игра заработает, последняя страница
+        объясняет, как заменить ваши рисунки готовой пиксельной графикой, которая
+        поставляется с этим уроком.
+    </div>
+
+    <h2>Чему вы научитесь</h2>
+    <ul>
+        <li>Создавать спрайты, объекты и комнаты</li>
+        <li>Использовать события клавиатуры, чтобы управлять игроком</li>
+        <li>Обнаруживать столкновения между объектами</li>
+        <li>Использовать переменную, чтобы помнить, что вы несёте</li>
+        <li>Блок <strong>Если / Иначе</strong>, который делает одно, когда что-то
+        совпадает, и другое, когда не совпадает</li>
+        <li>Менять спрайт объекта во время игры</li>
+        <li>Вести счёт и заканчивать игру экраном победы</li>
+    </ul>
+
+    <div class="info">
+        <strong>Прежде чем начать:</strong> этому уроку ничего не нужно из
+        предыдущих &mdash; это хороший первый проект. Держите урок открытым с
+        одной стороны экрана, а окно PyGameMaker &mdash; с другой.
+    </div>
+</body>
+</html>
