@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .history { background-color: #eef2fb; padding: 10px; border-left: 4px solid #5b67a5; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Multigiocatore a turni: tris con lo scambio di file</h1>
+    <div class="game-preview">
+        <img src="thumbnails/10_file_exchange_multiplayer.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128196;</p>
+        <p><strong>Due giocatori, una cartella condivisa, nessuna connessione in diretta.</strong></p>
+        <p>Gioca a tris contro un amico su un altro computer &mdash; le vostre
+        mosse viaggiano come piccoli file in un'unità condivisa, invece che
+        attraverso una connessione di rete diretta.</p>
+    </div>
+    <h2>Cosa costruiremo</h2>
+    <p>Un tris per due giocatori. Un computer ospita la partita, l'altro si unisce, e
+    ogni mossa viene scritta in una cartella condivisa (e letta da lì) che entrambi i computer
+    raggiungono &mdash; senza alcuna connessione diretta tra le due macchine.
+    Il gioco si può giocare alla fine di ogni fase, quindi puoi fermarti e provarlo
+    quando vuoi.</p>
+    <div class="history">
+        <strong>Non è un'idea nuova.</strong> Prima che tutti avessero una
+        connessione a internet sempre attiva, interi generi di giochi multigiocatore
+        funzionavano proprio così: il turno di un giocatore veniva scritto in un file,
+        consegnato al giocatore successivo (o condiviso con lui), e il gioco leggeva
+        il file più recente. Classici giochi di strategia come
+        <strong>VGA Planets</strong> (1992) e <strong>Stars!</strong>
+        (1995) funzionavano così, e l'idea è ancora più vecchia
+        &mdash; viene dai giochi per corrispondenza, in cui un "arbitro" umano raccoglieva la mossa
+        spedita per posta da ogni giocatore e rimandava il risultato. Ne costruiremo una
+        versione piccola e moderna.
+    </div>
+    <h2>Come funziona questo tutorial</h2>
+    <div class="phase">
+        <strong>Fase 1 &mdash; Il tabellone</strong><br>
+        Costruisci una griglia 3&times;3 su cui puoi cliccare per mettere una X. Ancora niente rete
+        &mdash; prova prima tutto da solo.
+    </div>
+    <div class="phase">
+        <strong>Fase 2 &mdash; Ospitare / unirsi</strong><br>
+        Collega due computer attraverso una cartella condivisa e scopri se
+        giochi con la X o con la O.
+    </div>
+    <div class="phase">
+        <strong>Fase 3 &mdash; Turni veri</strong><br>
+        Lascia cliccare solo il giocatore di turno, invia la mossa e
+        ridisegna il tabellone quando i due computer sono d'accordo su ciò che è successo.
+    </div>
+    <div class="phase">
+        <strong>Fase 4 &mdash; Vincere e rigiocare</strong><br>
+        Cerca tre in fila, annuncia il vincitore e lascia che i due giocatori
+        comincino una nuova partita.
+    </div>
+    <h2>Cosa imparerai</h2>
+    <ul>
+        <li>Le azioni <strong>Ospita una partita (scambio di file)</strong> /
+        <strong>Unisciti a una partita (scambio di file)</strong>, e perché questa
+        estensione usa una cartella condivisa invece di una connessione in diretta</li>
+        <li>Leggere variabili globali di identità come <code>global.player_id</code> e
+        <code>global.round_number</code></li>
+        <li>Preparare una mossa con <strong>Imposta variabile condivisa (scambio di
+        file)</strong> e inviarla con <strong>Termina il turno (scambio di
+        file)</strong></li>
+        <li>Reagire all'evento <strong>Turno concluso</strong> per ridisegnare
+        il tabellone quando un turno è confermato</li>
+        <li>Usare un'azione <strong>Se</strong> per controllare di chi è il turno</li>
+    </ul>
+    <div class="highlight">
+        <strong>Prima di iniziare:</strong> questo tutorial usa l'estensione <em>Multigiocatore
+        con scambio di file</em>, che resta spenta finché non la attivi.
+        Apri <strong>Strumenti</strong> &rarr; <strong>Preferenze</strong> &rarr;
+        <strong>Estensioni</strong>, attivala e riavvia l'IDE. Poi, nel tuo
+        progetto, apri <strong>File</strong> &rarr; <strong>Impostazioni progetto</strong> e
+        spuntala in <strong>Estensioni</strong>. Senza questo, i blocchi Ospita/Unisciti/Termina il turno
+        non compaiono. Quando è attiva, il gioco finito si trova nella scheda Benvenuto come
+        <strong>Scambio di file &mdash; Tris</strong> (l'esempio <code>fichier_1</code>).
+    </div>
+    <div class="highlight">
+        <strong>Tempo necessario:</strong> circa 25&ndash;30 minuti.
+        <strong>Nota:</strong> la Fase 1 e quasi tutta la Fase 2 si possono costruire e
+        provare da soli; per provare fino in fondo le Fasi 2&ndash;4 servono un secondo computer
+        (o un amico) e una cartella condivisa che entrambi i computer raggiungano. Puoi anche
+        provare i due ruoli su UN SOLO computer, premendo tu stesso i due tasti
+        in due esecuzioni, proprio come permette l'esempio incluso <code>fichier_1</code>
+        (la tua versione finita di questo gioco) per una prova da soli.
+    </div>
+    <div class="info">
+        <strong>Pronto?</strong> Clicca su "Avanti" per iniziare a costruire.
+    </div>
+</body>
+</html>

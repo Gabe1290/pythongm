@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Turni veri</h1>
+    <p>Per ora, cliccare su una casella la cambia solo sul <em>tuo</em> schermo.
+    Questa fase fa viaggiare il clic attraverso la cartella condivisa, così che
+    <strong>entrambi</strong> i computer siano d'accordo sul tabellone &mdash; e fa in modo
+    che possa cliccare solo il giocatore di turno.</p>
+    <h2>Sapere di chi è il turno</h2>
+    <div class="step">
+        <ol>
+            <li>Aggiungi all'evento <strong>Quando creato</strong> di <code>obj_game</code>
+            (della Fase 1): imposta <code>last_round_acted</code> a
+            <code>0</code> e <code>my_turn</code> a <code>0</code></li>
+            <li>Aggiungi un evento <strong>Ogni passo</strong>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">Se <span class="block-text">(global.round_number mod 2 == 1 and my_mark == "X") or (global.round_number mod 2 == 0 and my_mark == "O")</span> allora</span><br>
+            <span class="block block-control block-indent">Imposta variabile Variabile: my_turn Valore: <span class="block-text">1</span> Ambito: self Relativo: no</span><br>
+            <span class="block block-control">Altrimenti</span><br>
+            <span class="block block-control block-indent">Imposta variabile Variabile: my_turn Valore: <span class="block-text">0</span> Ambito: self Relativo: no</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Il primo turno
+        pubblicato è il turno <strong>1</strong>, non lo 0 &mdash; quindi X (chi ospita)
+        gioca nei turni dispari e O in quelli pari.</p>
+        <p style="margin-top: 4px;">Sempre nello stesso evento <strong>Ogni passo</strong>,
+        subito dopo: anche il giocatore che <em>non</em> è di turno
+        deve inviare qualcosa, altrimenti il turno aspetterebbe ogni volta
+        l'intera scadenza:</p>
+        <div class="blockly-group">
+            <span class="block block-control">Se <span class="block-text">my_turn == 0 and last_round_acted != global.round_number</span> allora</span><br>
+            <span class="block block-network block-indent">Termina il turno (scambio di file)</span><br>
+            <span class="block block-control block-indent">Imposta variabile Variabile: last_round_acted Valore: <span class="block-text">global.round_number</span> Ambito: self Relativo: no</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Cosa fa:</strong> un "passo" &mdash; inviato senza
+            niente di preparato, una volta per turno (<code>last_round_acted</code>
+            evita che scatti a ogni fotogramma). Il giocatore attivo
+            invia qualcosa di vero, dalla gestione del clic qui sotto.
+        </div>
+    </div>
+    <h2>Riscrivere la gestione del clic</h2>
+    <div class="step">
+        <p>Proteggi ognuna delle nove verifiche di clic della Fase 1 con
+        <code>my_turn == 1</code> e sostituisci l'<strong>Imposta variabile</strong>
+        locale con una vera scrittura di rete + invio.
+        La casella (0,0), per intero:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando mouse Pulsante sinistro premuto</span><br>
+            <span class="block block-control block-indent">Se <span class="block-text">cell_0_0 == "" and my_turn == 1 and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> allora</span><br>
+            <span class="block block-network block-indent2">Imposta variabile condivisa (scambio di file)
+            Nome:<span class="block-text">cell_0_0</span>
+            Valore:<span class="block-text">my_mark</span></span><br>
+            <span class="block block-network block-indent2">Termina il turno (scambio di file)</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">La stessa forma per le
+        altre otto &mdash; gli stessi rettangoli della tabella della Fase 1, ognuna
+        che scrive il nome letterale della propria casella.</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Cosa fa:</strong> il giocatore attivo scrive il suo
+            segno nella variabile condivisa di quella casella, con il nome letterale
+            (qui il parametro <strong>Nome</strong> è sempre un semplice nome
+            digitato, mai un'espressione calcolata), e poi <strong>Termina il turno
+            (scambio di file)</strong> lo invia.
+        </div>
+    </div>
+    <h2>Disegnare dal tabellone pubblicato, non dall'ipotesi locale</h2>
+    <div class="step">
+        <p>Cambia la verifica di disegno della Fase 1 per ogni casella &mdash; leggi la versione
+        <em>condivisa</em> invece di quella locale. Una variabile condivisa
+        che nessuno ha ancora impostato vale il numero <code>0</code>, non un testo
+        vuoto. La casella (0,0):</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando disegnare</span><br>
+            <span class="block block-control block-indent">Se <span class="block-text">global.cell_0_0 != 0</span> allora</span><br>
+            <span class="block block-draw block-indent2">Disegna testo <span class="block-text">global.cell_0_0</span> a x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">La stessa forma per le altre otto, nelle stesse
+        posizioni della Fase 1.</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Cosa fa:</strong> una variabile impostata con <strong>Imposta
+            variabile condivisa (scambio di file)</strong> si può leggere
+            <em>ovunque</em>, su tutte le macchine, come
+            <code>global.&lt;nome&gt;</code> &mdash; non serve nessuna azione in più
+            per recuperarla, purché il nome sia letterale, come
+            <code>cell_0_0</code> qui (un nome costruito durante il gioco, per esempio a
+            partire da una posizione, richiederebbe <strong>Leggi variabile
+            condivisa (scambio di file)</strong>, perché il campo
+            <strong>Nome</strong> di quell'azione accetta un'espressione).
+            Questo vale solo dopo che chi ospita ha davvero pubblicato un
+            turno &mdash; non nell'istante del clic.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova i turni veri!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 sui due computer; ospita e unisciti come nella Fase 2!</strong></p>
+        <ul>
+            <li>Solo il giocatore di turno può cliccare su una casella</li>
+            <li>Il segno compare su <strong>entrambi</strong> gli schermi quando il
+            turno finisce &mdash; nemmeno sul tuo schermo compare subito</li>
+            <li>I turni si alternano da soli: X, poi O, poi X&hellip;</li>
+        </ul>
+    </div>
+    <div class="info">
+        Clicca su "Avanti" per cercare un vincitore e far giocare di nuovo i due giocatori.
+    </div>
+</body>
+</html>
