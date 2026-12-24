@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: L'uscita</h1>
+    <h2>Un obiettivo che controlla le gemme</h2>
+    <div class="step"><ol>
+        <li>Disegna uno sprite di porta o portale blu di <strong>16&times;16</strong>, <code>spr_goal</code>, e crea un <code>obj_goal</code> non solido</li>
+        <li>Aggiungi un evento <strong>Quando collisione con obj_player</strong>. Servono due verifiche, una per ogni caso:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Quando collisione con obj_player</span><br>
+        <span class="block block-move block-indent">Verifica numero di istanze Oggetto: <b>obj_gem</b> Numero: <span class="block-num">0</span> Confronto: <b>uguale</b></span><br>
+        <span class="block block-move block-indent">Inizio blocco</span><br>
+        <span class="block block-move block-indent">Mostra messaggio <span class="block-text">You win!</span></span><br>
+        <span class="block block-move block-indent">Riavvia gioco</span><br>
+        <span class="block block-move block-indent">Fine blocco</span><br>
+        <span class="block block-move block-indent">Verifica numero di istanze Oggetto: <b>obj_gem</b> Numero: <span class="block-num">0</span> Confronto: <b>maggiore</b></span><br>
+        <span class="block block-move block-indent">Inizio blocco</span><br>
+        <span class="block block-move block-indent">Mostra messaggio <span class="block-text">Collect all the gems first!</span></span><br>
+        <span class="block block-move block-indent">Fine blocco</span><br>
+        </div>
+        <p style="font-style: italic;">L'azione <strong>Verifica numero di istanze</strong> chiede &laquo;quante istanze di <code>obj_gem</code> esistono adesso?&raquo;. Ogni gemma raccolta viene distrutta, quindi quando il conteggio arriva a 0 le hai tutte.
+        <br>Imposta le sue opzioni: <strong>Oggetto</strong> = <code>obj_gem</code>, <strong>Numero</strong> = 0, <strong>Confronto</strong> = uguale / maggiore.</p></div>
+    <div class="highlight"><strong>Metti tra virgolette il testo dei messaggi.</strong> Il testo di un messaggio va tra virgolette perché un trattino o un segno più non venga scambiato per un calcolo.</div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Provalo!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Premi F5!</strong></p>
+    <ul><li>Entra nell'obiettivo con delle gemme ancora in giro: compare il messaggio "Collect all the gems first!" e il gioco continua</li>
+        <li>Raccogli tutte le gemme, poi entra nell'obiettivo: "You win!"</li></ul></div>
+    <h2>Sfide</h2>
+    <div class="step"><ul>
+        <li>Aggiungi un secondo mostro, più veloce (velocità 4), che pattuglia un altro corridoio</li>
+        <li>Crea una seconda stanza e usa <strong>Stanza successiva</strong> invece di <strong>Riavvia gioco</strong> all'uscita. Dai alla seconda stanza il <em>suo</em> oggetto telecamera &mdash; per esempio uno con altre texture &mdash; e imposta il suo <strong>Oggetto telecamera</strong> a <code>obj_player</code>. È quello che fa <code>raycast_2</code>.</li>
+        <li>Dai a una gemma 50 punti invece di 10 per creare un "tesoro"</li></ul></div>
+    <h2>Hai creato un gioco!</h2>
+    <ul><li>Gli oggetti non solidi con sprite sono billboard, nascosti dietro i muri</li><li>Punteggio e vite stanno in <strong>Inizio partita</strong></li>
+        <li><strong>Verifica numero di istanze</strong> apre l'uscita solo con tutte le gemme</li></ul>
+    <div class="highlight"><strong>Prossima lezione:</strong> <em>HUD e minimappa</em> &mdash; mostra il punteggio, le vite, una barra della salute e una mappa direttamente sullo schermo.</div>
+</body>
+</html>
