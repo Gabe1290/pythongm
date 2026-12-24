@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .history { background-color: #eef2fb; padding: 10px; border-left: 4px solid #5b67a5; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Multijogador por turnos: jogo da velha por troca de arquivos</h1>
+    <div class="game-preview">
+        <img src="thumbnails/10_file_exchange_multiplayer.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128196;</p>
+        <p><strong>Dois jogadores, uma pasta compartilhada, nenhuma conexão ao vivo.</strong></p>
+        <p>Jogue jogo da velha contra um amigo em outro computador &mdash; suas
+        jogadas viajam como pequenos arquivos em uma unidade compartilhada, em vez de
+        por uma conexão de rede direta.</p>
+    </div>
+    <h2>O que vamos construir</h2>
+    <p>Um jogo da velha para dois jogadores. Um computador aloja o jogo, o outro entra, e
+    cada jogada é escrita em uma pasta compartilhada (e lida dela) que os dois computadores
+    alcançam &mdash; sem nenhuma conexão direta entre as duas máquinas.
+    O jogo pode ser jogado no fim de cada fase, então você pode parar e testá-lo
+    sempre que quiser.</p>
+    <div class="history">
+        <strong>Não é uma ideia nova.</strong> Antes de todos terem uma
+        conexão com a internet sempre ativa, gêneros inteiros de jogos multijogador
+        funcionavam exatamente assim: a vez de um jogador era escrita em um arquivo,
+        entregue ao próximo jogador (ou compartilhada com ele), e o jogo lia
+        o arquivo mais recente. Jogos de estratégia clássicos como
+        <strong>VGA Planets</strong> (1992) e <strong>Stars!</strong>
+        (1995) funcionavam assim, e a ideia é ainda mais antiga
+        &mdash; vem dos jogos por correspondência, em que um "juiz" humano recolhia a jogada
+        enviada pelo correio por cada jogador e devolvia o resultado. Vamos construir uma
+        versão pequena e moderna da mesma ideia.
+    </div>
+    <h2>Como este tutorial funciona</h2>
+    <div class="phase">
+        <strong>Fase 1 &mdash; O tabuleiro</strong><br>
+        Construa uma grade 3&times;3 em que você pode clicar para pôr um X. Ainda sem rede
+        &mdash; teste tudo sozinho primeiro.
+    </div>
+    <div class="phase">
+        <strong>Fase 2 &mdash; Alojar um jogo / Entrar num jogo</strong><br>
+        Conecte dois computadores por uma pasta compartilhada e descubra se
+        você joga com X ou com O.
+    </div>
+    <div class="phase">
+        <strong>Fase 3 &mdash; Turnos de verdade</strong><br>
+        Deixe clicar só o jogador da vez, envie a jogada e
+        redesenhe o tabuleiro quando os dois computadores concordarem sobre o que aconteceu.
+    </div>
+    <div class="phase">
+        <strong>Fase 4 &mdash; Ganhar e jogar de novo</strong><br>
+        Procure três em linha, anuncie o vencedor e deixe os dois jogadores
+        começar uma nova partida.
+    </div>
+    <h2>O que você vai aprender</h2>
+    <ul>
+        <li>As ações <strong>Alojar um jogo (troca de ficheiros)</strong> /
+        <strong>Entrar num jogo (troca de ficheiros)</strong>, e por que esta
+        extensão usa uma pasta compartilhada em vez de uma conexão ao vivo</li>
+        <li>Ler variáveis globais de identidade como <code>global.player_id</code> e
+        <code>global.round_number</code></li>
+        <li>Preparar uma jogada com <strong>Definir variável partilhada (troca de
+        ficheiros)</strong> e enviá-la com <strong>Terminar a vez (troca de
+        ficheiros)</strong></li>
+        <li>Reagir ao evento <strong>Rodada encerrada</strong> para redesenhar
+        o tabuleiro quando uma vez é confirmada</li>
+        <li>Usar uma ação <strong>Se</strong> para controlar de quem é a vez</li>
+    </ul>
+    <div class="highlight">
+        <strong>Antes de começar:</strong> este tutorial usa a extensão <em>Multijogador
+        por troca de ficheiros</em>, que fica desligada até você ligá-la.
+        Abra <strong>Ferramentas</strong> &rarr; <strong>Preferências</strong> &rarr;
+        <strong>Extensões</strong>, ative-a e reinicie o IDE. Depois, no seu
+        projeto, abra <strong>Arquivo</strong> &rarr; <strong>Configurações do Projeto</strong> e
+        marque-a em <strong>Extensões</strong>. Sem isto, os blocos Alojar/Entrar/Terminar a vez
+        não aparecem. Quando estiver ligada, o jogo terminado está na aba Bem-vindo como
+        <strong>Troca de ficheiros &mdash; Jogo do Galo</strong> (o exemplo <code>fichier_1</code>).
+    </div>
+    <div class="highlight">
+        <strong>Tempo necessário:</strong> cerca de 25&ndash;30 minutos.
+        <strong>Nota:</strong> a Fase 1 e a maior parte da Fase 2 podem ser construídas e
+        testadas sozinho; testar por completo as Fases 2&ndash;4 exige um segundo computador
+        (ou um amigo) e uma pasta compartilhada que os dois computadores alcancem. Você também
+        pode experimentar os dois papéis em UM SÓ computador, pressionando as duas teclas você mesmo
+        em duas execuções, do mesmo modo que o exemplo incluído <code>fichier_1</code>
+        (sua própria versão terminada deste jogo) permite testar sozinho.
+    </div>
+    <div class="info">
+        <strong>Pronto?</strong> Clique em "Próximo" para começar a construir.
+    </div>
+</body>
+</html>

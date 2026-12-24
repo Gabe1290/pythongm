@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Alojar um jogo / Entrar num jogo</h1>
+    <p>Agora vamos conectar dois computadores por uma pasta compartilhada. Um vai
+    <strong>alojar</strong> o jogo (o árbitro) e o outro vai <strong>entrar</strong>.
+    Tudo o que vem abaixo continua em <code>obj_game</code>, o mesmo objeto
+    da Fase 1.</p>
+    <div class="info">
+        <strong>Antes de começar:</strong> escolha uma pasta que os dois computadores possam
+        alcançar e em que possam escrever &mdash; uma unidade de rede compartilhada, ou (para montar e
+        testar as ligações sozinho primeiro) só um nome de pasta simples, criada ao lado
+        de onde o jogo é executado. Vamos escrevê-la nas duas ações
+        abaixo como <code>tictactoe_files</code> &mdash; para jogar de verdade em dois
+        computadores, troque-a por um caminho que as duas máquinas alcancem (uma letra de
+        unidade mapeada, ou um caminho UNC como <code>\\server\share\tictactoe</code>).
+    </div>
+    <h2>Alojar com a tecla H, entrar com a tecla J</h2>
+    <div class="step">
+        <p>Execute exatamente o mesmo projeto nos dois computadores e pressione uma
+        tecla diferente em cada um. Cada ramo também fixa de uma vez a marca desta máquina,
+        em <code>my_mark</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Tecla pressionada: H</span><br>
+            <span class="block block-network block-indent">Alojar um jogo (troca de ficheiros)
+            Pasta partilhada:<span class="block-text">tictactoe_files</span>
+            Jogadores máx.:<span class="block-num">2</span>
+            Nome do jogador:<span class="block-text">Player 1</span></span><br>
+            <span class="block block-control block-indent">Definir variável Variável: my_mark Valor: <span class="block-text">"X"</span> Âmbito: self Relativo: não</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tecla pressionada: J</span><br>
+            <span class="block block-network block-indent">Entrar num jogo (troca de ficheiros)
+            Pasta partilhada:<span class="block-text">tictactoe_files</span>
+            Nome do jogador:<span class="block-text">Player 2</span></span><br>
+            <span class="block block-control block-indent">Definir variável Variável: my_mark Valor: <span class="block-text">"O"</span> Âmbito: self Relativo: não</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Por que teclas e não um menu?</strong> É a maneira mais simples de
+            testar os dois papéis a partir do mesmo projeto &mdash; pressione H em
+            um computador e J no outro (ou as duas, em duas janelas de Testar Jogo
+            no mesmo computador, como o exemplo incluído <code>fichier_1</code>
+            permite para uma verificação rápida sozinho). Um jogo de sala de aula de verdade poderia
+            perguntar "Alojar ou entrar?" numa tela de título, mas isso é acabamento
+            da interface, não algo que este tutorial precise ensinar.
+        </div>
+    </div>
+    <h2>Mostrar o estado da conexão</h2>
+    <div class="step">
+        <ol>
+            <li>Adicione ao evento <strong>Ao desenhar</strong> de <code>obj_game</code>,
+            antes do desenho da grade da Fase 1:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-control block-indent">Se <span class="block-text">global.waiting_for_players == 1</span> então</span><br>
+            <span class="block block-draw block-indent2">Desenhar texto <span class="block-text">Waiting for opponent...</span> em x:<span class="block-num">90</span> y:<span class="block-num">40</span></span><br>
+            <span class="block block-draw block-indent2">Sair do evento</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-draw">Desenhar texto <span class="block-text">"You are " + my_mark</span> em x:<span class="block-num">90</span> y:<span class="block-num">40</span></span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>O que isto faz:</strong> <code>global.waiting_for_players</code>
+            vale <code>1</code> até o jogo ter tantos jogadores quanto a sua
+            configuração <strong>Jogadores máx.</strong> (aqui, 2), e depois <code>0</code>
+            &mdash; não é preciso contar os jogadores você mesmo.
+            <strong>Sair do evento</strong> impede que a grade seja desenhada
+            enquanto ainda se espera, do mesmo modo que o exemplo incluído mantém a sua
+            tela "pressione H / pressione J" até alguém se conectar.
+            <code>global.player_id</code> é atribuído automaticamente: quem
+            aloja é sempre <code>0</code>, e cada jogador que entra conta
+            a partir daí &mdash; aqui não é usado diretamente, porque
+            <code>my_mark</code> já guarda a mesma informação.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste a conexão!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 em dois computadores!</strong></p>
+        <ul>
+            <li>Pressione <strong>H</strong> em um e <strong>J</strong> no outro</li>
+            <li>Os dois devem deixar de mostrar "Waiting for opponent..." e
+            mostrar "You are X" / "You are O", seguido do tabuleiro</li>
+            <li>Se não for possível alcançar quem aloja, o jogo continua
+            com um só jogador &mdash; nunca trava nem fecha</li>
+        </ul>
+    </div>
+    <div class="info">
+        Clique em "Próximo" para que o tabuleiro possa ser jogado de verdade nos dois computadores.
+    </div>
+</body>
+</html>

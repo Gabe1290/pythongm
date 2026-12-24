@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: O tabuleiro</h1>
+    <p>Antes de qualquer rede, vamos construir um tabuleiro de Jogo do Galo em que você pode clicar
+    &mdash; totalmente local, que você pode testar sozinho logo. Tudo
+    neste jogo fica em um <strong>único objeto</strong>, <code>obj_game</code>
+    &mdash; ele desenha o tabuleiro inteiro e (a partir da Fase 2) também aloja ou entra,
+    por isso não há mais nada que precise de saber o estado do tabuleiro.</p>
+    <h2>Criar um novo projeto</h2>
+    <div class="step">
+        <ol>
+            <li>Vá a <code>Arquivo &gt; Novo Projeto</code></li>
+            <li>Nomeie-o <strong>TicTacToeFiles</strong></li>
+            <li>Em <strong>Modelo</strong>, escolha <strong>"Projeto Vazio"</strong></li>
+        </ol>
+    </div>
+    <h2>Criar o objeto do jogo e preparar a sala</h2>
+    <div class="step">
+        <ol>
+            <li>Clique com o botão direito em <strong>Objetos</strong> &rarr; <strong>Criar Novo Objeto</strong></li>
+            <li>Nomeie-o <code>obj_game</code>, sem sprite (deixe-o invisível)</li>
+            <li>Clique com o botão direito em <strong>Salas</strong> &rarr; <strong>Criar Nova Sala</strong> e nomeie-a <code>room_board</code></li>
+            <li>Selecione <code>room_board</code> e, no painel <strong>Propriedades</strong>, defina a
+            <strong>Largura</strong> e a <strong>Altura</strong> em <code>480</code> (uma sala de 480&times;480)</li>
+            <li>Coloque <strong>uma instância</strong> de <code>obj_game</code>
+            em qualquer lugar de <code>room_board</code></li>
+        </ol>
+    </div>
+    <h2>Guardar nove casas</h2>
+    <div class="step">
+        <ol>
+            <li>Dê um duplo clique em <code>obj_game</code> para abrir o Editor de Objetos</li>
+            <li>Clique na aba <strong>Blockly</strong></li>
+            <li>Adicione um evento <strong>Ao ser criado</strong> que deixa nove
+            variáveis vazias &mdash; <code>cell_0_0</code>,
+            <code>cell_1_0</code>, <code>cell_2_0</code>,
+            <code>cell_0_1</code>, <code>cell_1_1</code>,
+            <code>cell_2_1</code>, <code>cell_0_2</code>,
+            <code>cell_1_2</code>, <code>cell_2_2</code> (coluna, depois
+            linha) &mdash; um bloco <strong>Definir variável</strong> para cada uma:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ao ser criado</span><br>
+            <span class="block block-control block-indent">Definir variável Variável: cell_0_0 Valor: <span class="block-text">""</span> Âmbito: self Relativo: não</span><br>
+            <span class="block block-control block-indent">Definir variável Variável: cell_1_0 Valor: <span class="block-text">""</span> Âmbito: self Relativo: não</span><br>
+            <span class="block block-control block-indent">... (todas as nove)</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Por que nove variáveis simples em vez de nove objetos?</strong>
+            Neste motor, duas instâncias diferentes não têm como passar
+            uma à outra um nome calculado para ler ou escrever &mdash; só existem
+            <code>self</code>, <code>global</code> e (numa colisão)
+            <code>other</code>. Nove variáveis em um só objeto, cada uma com o seu
+            próprio nome fixo, evitam o problema por completo: cada ação abaixo
+            nomeia exatamente a casa de que fala.
+        </div>
+    </div>
+    <h2>Desenhar a grade</h2>
+    <div class="step">
+        <p>Um tabuleiro de 300&times;300 que começa em (90, 90) &mdash; três
+        colunas de 100 pixels e três linhas de 100 pixels:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-draw block-indent">Definir cor de desenho Cor: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-draw block-indent">Desenhar linha X1: <span class="block-num">190</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">190</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Desenhar linha X1: <span class="block-num">290</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">290</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">Desenhar linha X1: <span class="block-num">90</span> Y1: <span class="block-num">190</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">190</span></span><br>
+            <span class="block block-draw block-indent">Desenhar linha X1: <span class="block-num">90</span> Y1: <span class="block-num">290</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">290</span></span>
+        </div>
+        <p><strong>Primeiro Definir cor de desenho!</strong> Linhas e textos são desenhados em preto, a não ser que você diga outra coisa, e uma sala nova também é preta &mdash;
+        sem o bloco branco <strong>Definir cor de desenho</strong> no início do evento Ao desenhar, você veria uma tela vazia.
+        A cor fica definida para todos os blocos de desenho seguintes, incluindo as marcas e mensagens das fases seguintes.</p>
+    </div>
+    <h2>Marcar uma casa com um clique</h2>
+    <div class="step">
+        <p>Um <strong>Se</strong> por casa, que compara a posição do mouse
+        com o retângulo em pixels dessa casa. A casa (0,0), por
+        completo:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ao usar o mouse Botão esquerdo pressionado</span><br>
+            <span class="block block-control block-indent">Se <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> então</span><br>
+            <span class="block block-control block-indent2">Definir variável Variável: cell_0_0 Valor: <span class="block-text">"X"</span> Âmbito: self Relativo: não</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Repita exatamente
+        a mesma forma para as outras oito, cada uma com a sua variável e
+        o seu retângulo:</p>
+        <table class="cells">
+            <tr><th>Casa</th><th>Intervalo de x</th><th>Intervalo de y</th></tr>
+            <tr><td>cell_1_0</td><td>190&ndash;290</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_2_0</td><td>290&ndash;390</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_0_1</td><td>90&ndash;190</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_1_1</td><td>190&ndash;290</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_2_1</td><td>290&ndash;390</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_0_2</td><td>90&ndash;190</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_2</td><td>190&ndash;290</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_2_2</td><td>290&ndash;390</td><td>290&ndash;390</td></tr>
+        </table>
+        <p style="font-style: italic;">Por enquanto só X &mdash; alternar
+        entre X e O para dois jogadores de verdade é o que a Fase 3 acrescenta.</p>
+    </div>
+    <h2>Desenhar cada marca</h2>
+    <div class="step">
+        <p>De novo a casa (0,0), por completo &mdash; o texto mais ou menos
+        centrado na casa:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-control block-indent">Se <span class="block-text">cell_0_0 != ""</span> então</span><br>
+            <span class="block block-draw block-indent2">Desenhar texto <span class="block-text">cell_0_0</span> em x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">A mesma forma para as outras oito (some
+        100 a x por coluna e 100 a y por linha, como na tabela acima).</p>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste o tabuleiro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
+        <ul>
+            <li>Clique em qualquer casa &rarr; aparece um <strong>X</strong></li>
+            <li>Clique de novo nela &rarr; nada acontece (já está marcada)</li>
+            <li>Ainda sem turnos nem adversário &mdash; isso vem a seguir</li>
+        </ul>
+    </div>
+    <div class="info">
+        Clique em "Próximo" para ligar dois computadores.
+    </div>
+</body>
+</html>

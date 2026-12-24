@@ -22,7 +22,7 @@ the resume state.
 
 | Lesson | Pages | it | pt | uk | ru | sl | pl |
 |---|---|---|---|---|---|---|---|
-| 10_file_exchange_multiplayer | 5 | [ ] | [ ] | [ ] | [ ] | [ ] | — |
+| 10_file_exchange_multiplayer | 5 | [ ] | [x] | [ ] | [ ] | [ ] | — |
 | 11_raycast_first_steps | 4 | [ ] | [ ] | [ ] | [ ] | [ ] | — |
 | 12_raycast_textures | 4 | [ ] | [ ] | [ ] | [ ] | [ ] | — |
 | 13_raycast_goals_monsters | 4 | [ ] | [ ] | [ ] | [ ] | [ ] | — |
