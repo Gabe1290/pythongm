@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1: Edelsteine und Punkte</h1>
+    <div class="info"><strong>Die gute Nachricht:</strong> Sie müssen nichts Besonderes tun, damit Objekte in 2.5D erscheinen.
+    Jedes <em>sichtbare, nicht feste</em> Objekt mit einem Sprite wird automatisch als Billboard gezeichnet.
+    (Wände sind fest und werden daher zu Wänden; Ihr Spieler ist die Kamera und wird daher nie gezeichnet.)</div>
+    <h2>Den Edelstein erstellen</h2>
+    <div class="step"><ol>
+        <li>Zeichnen Sie ein gelbes Rauten-Sprite von <strong>16&times;16</strong> namens <code>spr_gem</code></li>
+        <li>Erstellen Sie ein Objekt <code>obj_gem</code> mit diesem Sprite. Lassen Sie <strong>Fest</strong> ohne Haken.</li>
+        <li>Fügen Sie ein Ereignis <strong>Wenn Kollision mit obj_player</strong> hinzu:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Wenn Kollision mit obj_player</span><br>
+        <span class="block block-move block-indent">Zerstöre diese Instanz</span><br>
+        </div>
+        <ol start="4"><li>Fügen Sie <code>obj_gem</code> ein Ereignis <strong>Wenn zerstört</strong> hinzu. Es läuft jedes Mal, wenn der Edelstein verschwindet:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Wenn zerstört</span><br>
+        <span class="block block-move block-indent">Zu Punkten hinzufügen <span class="block-num">10</span></span><br>
+        </div></div>
+    <h2>Punkte und Leben einrichten</h2>
+    <div class="step"><ol>
+        <li>Öffnen Sie <code>obj_player</code> und fügen Sie ein Ereignis <strong>Anderes Ereignis: Spielstart</strong> hinzu:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Anderes Ereignis: Spielstart</span><br>
+        <span class="block block-move block-indent">Setze Punkte auf <span class="block-num">0</span></span><br>
+        <span class="block block-move block-indent">Setze Leben auf <span class="block-num">3</span></span><br>
+        </div>
+        <div class="highlight"><strong>Warum Spielstart und nicht Wenn erstellt?</strong> Wenn erstellt läuft jedes Mal erneut, wenn ein Raum neu startet &mdash; und wir starten den Raum neu, sobald Sie ein Leben verlieren.
+        Würden die Leben in Wenn erstellt auf 3 gesetzt, bekämen Sie bei jedem Tod alle drei Leben zurück. <strong>Spielstart</strong> läuft nur einmal, wenn das Spiel beginnt.</div></div>
+    <h2>Die Edelsteine platzieren</h2>
+    <div class="step"><p>Öffnen Sie den Raum und setzen Sie ein paar Edelsteine in die freien Gänge. Halten Sie sie von den Wandblöcken fern.
+    In dieser Lektion startet der Spieler oben links und blickt nach rechts; setzen Sie den ersten Edelstein also in gerader Linie vor ihn.</p></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie es!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5!</strong></p>
+    <ul><li>Die Edelsteine schweben vor Ihnen und werden größer, wenn Sie sich nähern</li>
+        <li>Laufen Sie in einen hinein: Er verschwindet, und Sie bekommen 10 Punkte</li>
+        <li>Drehen Sie sich so, dass eine Wand zwischen Ihnen und einem Edelstein steht: Der Edelstein ist <strong>verborgen</strong>, bis die Wand ihn nicht mehr verdeckt</li></ul></div>
+    <div class="info"><strong>Wo sind meine Punkte?</strong> Die 3D-Ansicht zeichnet sie nicht von selbst &mdash; das kommt in der nächsten Lektion.</div>
+    <div class="info">Klicken Sie auf „Weiter“, um Gefahr hinzuzufügen.</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2: Das Monster und die Leben</h1>
+    <h2>Ein patrouillierendes Monster</h2>
+    <div class="step"><ol>
+        <li>Zeichnen Sie ein rotes Monster-Sprite von <strong>16&times;16</strong>, <code>spr_monster</code>, und erstellen Sie ein nicht festes <code>obj_monster</code></li>
+        <li>Lassen Sie es nach links und rechts patrouillieren:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Wenn erstellt</span><br>
+        <span class="block block-move block-indent">Losbewegen (Richtung): links, rechts &mdash; Geschwindigkeit <span class="block-num">2</span></span><br>
+        </div>
+        <ol start="3"><li>Lassen Sie es umkehren, wenn es eine Wand erreicht:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Wenn Kollision mit obj_wall</span><br>
+        <span class="block block-move block-indent">Horizontale Bewegung umkehren</span><br>
+        </div>
+        <p style="font-style: italic;">Setzen Sie das Monster in eine lange gerade Reihe (zum Beispiel in den unteren Gang), damit es Platz zum Patrouillieren hat.
+        Feste Blöcke halten es genauso auf wie den Spieler.</p></div>
+    <h2>Ein Leben verlieren</h2>
+    <div class="step"><p>Fügen Sie zurück in <code>obj_player</code> zwei Ereignisse hinzu:</p>
+        <div class="blockly-group"><span class="block block-event">Wenn Kollision mit obj_monster</span><br>
+        <span class="block block-move block-indent">Zu Leben hinzufügen <span class="block-num">-1</span></span><br>
+        <span class="block block-move block-indent">Raum neu starten</span><br>
+        </div>
+        <div class="blockly-group"><span class="block block-event">Anderes Ereignis: Keine Leben mehr</span><br>
+        <span class="block block-move block-indent">Spiel neu starten</span><br>
+        </div></div>
+    <p>Der Neustart des Raums bringt Sie zurück zum Start und legt die Edelsteine wieder hin &mdash; aber Ihre restlichen Leben und Ihre Punkte bleiben erhalten,
+    weil sie im Ereignis <strong>Anderes Ereignis: Spielstart</strong> von der vorigen Seite gesetzt wurden.</p>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie es!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5!</strong></p>
+    <ul><li>Das Monster gleitet durch seinen Gang und kehrt an jedem Ende um</li>
+        <li>Sie sehen es kommen; es versteckt sich hinter Wänden wie die Edelsteine</li>
+        <li>Eine Berührung kostet ein Leben; nach dem dritten beginnt das Spiel von vorn</li></ul></div>
+    <div class="highlight"><strong>Gut zu wissen:</strong> Ein Kollisionsereignis wird ausgelöst, wenn sich zwei Objekte zu berühren <em>beginnen</em>. Bleiben Sie auf dem Monster stehen, verlieren Sie ein Leben, nicht eines pro Bild.</div>
+    <div class="info">Klicken Sie auf „Weiter“, um den Ausgang zu bauen.</div>
+</body>
+</html>
