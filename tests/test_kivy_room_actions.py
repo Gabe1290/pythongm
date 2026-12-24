@@ -87,6 +87,16 @@ def _room_actions_project_data():
     }
 
 
+@pytest.fixture(autouse=True)
+def _logs_in_tmp(tmp_path, monkeypatch):
+    # Importing a generated scene imports the generated main.py, which opens
+    # native_crash.log (in ANDROID_APP_PATH) and pygm_crash.log (in the CWD)
+    # at import time. Point both at tmp_path so no test leaves them in the
+    # directory pytest was started from (the repo root).
+    monkeypatch.setenv("ANDROID_APP_PATH", str(tmp_path))
+    monkeypatch.chdir(tmp_path)
+
+
 @pytest.fixture(scope="module")
 def exported():
     from PIL import Image
@@ -727,3 +737,17 @@ def test_reused_persistent_room_draws_its_overlay_frame_at_once(exported, tmp_pa
         app._do_room_switch(0)
         assert app.scene is rm_a
         assert calls == ["overlay"]
+
+
+def test_generated_main_writes_its_crash_logs_into_tmp_path(exported, tmp_path):
+    """Importing a scene imports the generated main.py, which opens two crash
+    logs. They must land in tmp_path (the autouse fixture), never in the
+    repo root pytest runs from."""
+    repo_root = Path(__file__).resolve().parents[1]
+    with _stub_kivy_env(exported):
+        _load_scene(exported, "rm_a")
+    assert not (repo_root / "pygm_crash.log").exists()
+    assert not (repo_root / "native_crash.log").exists()
+    # Not vacuous: the logs really were written, just somewhere harmless.
+    assert (tmp_path / "pygm_crash.log").exists()
+    assert (tmp_path / "native_crash.log").exists()
