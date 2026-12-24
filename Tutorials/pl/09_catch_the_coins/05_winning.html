@@ -85,14 +85,16 @@
         </ol>
         <div class="blockly-group">
             <span class="block block-event">Przy każdym kroku</span><br>
-            <span class="block block-control block-indent">Jeśli liczba <span class="block-text">obj_coin</span> <span class="block-num">==</span> <span class="block-num">0</span> wtedy</span><br>
-            <span class="block block-room block-indent2">Przejdź do poziomu <span class="block-text">room_win</span></span>
+            <span class="block block-control block-indent">Sprawdź liczbę instancji Obiekt: <span class="block-text">obj_coin</span> Liczba: <span class="block-num">0</span> Porównanie: równe</span><br>
+            <span class="block block-control block-indent">Początek bloku</span><br>
+            <span class="block block-room block-indent">Przejdź do poziomu <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">Koniec bloku</span>
         </div>
 
         <div class="info" style="margin-top: 10px;">
-            <strong>Co to robi:</strong> Blok <strong>Jeśli liczba</strong> patrzy na salę
+            <strong>Co to robi:</strong> Blok <strong>Sprawdź liczbę instancji</strong> patrzy na salę
             i liczy, ile instancji <code>obj_coin</code> wciąż żyje. Gdy złapiesz
-            je wszystkie, liczba wynosi zero, porównanie <code>== 0</code> jest prawdziwe, i
+            je wszystkie, liczba wynosi zero, porównanie <code>równe</code> <code>0</code> jest prawdziwe, i
             akcja <strong>Przejdź do poziomu</strong> się wykonuje.
         </div>
     </div>
