@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2: Erste Fusion</h1>
+
+    <p>Jetzt lassen wir Kirschen vom Himmel fallen und bringen dem Korb bei, was er
+    tun soll, wenn eine darin landet.</p>
+
+    <h2>Das Kirsch-Sprite erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein neues Sprite namens <code>spr_fruit_cherry</code></li>
+            <li>Stellen Sie die Größe auf <strong>20&times;20</strong> und zeichnen Sie einen kleinen roten Kreis</li>
+        </ol>
+    </div>
+
+    <h2>Das Kirsch-Objekt erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein neues Objekt namens <code>obj_fruit_cherry</code></li>
+            <li>Setzen Sie das Sprite auf <code>spr_fruit_cherry</code></li>
+            <li>Klicken Sie auf den Tab <strong>Blockly</strong> und fügen Sie diese zwei Ereignisse hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn erstellt</span><br>
+            <span class="block block-move block-indent">Setze vertikale Geschwindigkeit auf <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Anderes Ereignis: Außerhalb des Raums</span><br>
+            <span class="block block-instance block-indent">Zerstöre diese Instanz</span>
+        </div>
+        <p>Das erste Ereignis lässt sie fallen. Das zweite entfernt sie still, falls sie
+        je den unteren Rand des Raums erreicht, ohne gefangen zu werden &mdash; nichts
+        stapelt sich, und eine neue ist immer schon unterwegs.</p>
+        <div class="info">
+            <strong>„Außerhalb des Raums“ finden:</strong> Es ist kein eigener Block
+            &mdash; suchen Sie in der Kategorie <strong>Ereignisse</strong> der Blockly-Werkzeugleiste
+            den Block <strong>Anderes Ereignis:</strong>, ziehen Sie ihn hinein und
+            wählen Sie dann „Außerhalb des Raums“ in seiner Auswahlliste.
+        </div>
+    </div>
+
+    <h2>Den Kirschen-Erzeuger erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein neues Objekt namens <code>obj_spawn_cherry</code> &mdash; es braucht
+            <strong>kein Sprite</strong>, es ist unsichtbar und lässt nur Kirschen erscheinen</li>
+            <li>Klicken Sie auf den Tab <strong>Blockly</strong> und fügen Sie diese zwei Ereignisse hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn erstellt</span><br>
+            <span class="block block-control block-indent">Setze Alarm <span class="block-num">0</span> auf <span class="block-num">90</span> Schritte</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Alarm 0 auslöst</span><br>
+            <span class="block block-instance block-indent">Erstelle <span class="block-num">obj_fruit_cherry</span> bei x: <span class="block-num">Zufallszahl von 0 bis 620</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Setze Alarm <span class="block-num">0</span> auf <span class="block-num">90</span> Schritte</span>
+        </div>
+        <p>Der Alarm stellt sich bei jedem Auslösen selbst neu, also kommt etwa alle
+        <strong>1,5 Sekunden</strong> eine neue Kirsche. Ziehen Sie für das <strong>x</strong>
+        einen Block <strong>Zufallszahl von ... bis ...</strong> (Kategorie
+        Math) in das x-Feld, mit <strong>0</strong> und
+        <strong>620</strong> &mdash; der Raum ist <strong>640</strong> breit und
+        die Kirsche <strong>20</strong>, also ist 620 (640&minus;20) die Stelle
+        ganz rechts, an der sie erscheinen kann und trotzdem ganz in den
+        Raum passt.</p>
+        <ol>
+            <li>Öffnen Sie <code>room_main</code> und setzen Sie irgendwo ein <code>obj_spawn_cherry</code>
+            &mdash; beim Spielen ist es nicht zu sehen.</li>
+        </ol>
+    </div>
+
+    <h2>Der Korb hält zu Beginn eine Kirsche</h2>
+    <div class="step">
+        <ol>
+            <li>Öffnen Sie <code>obj_player</code>, doppelklicken Sie auf sein Sprite-Feld und ändern Sie es
+            von <code>spr_basket_empty</code> in ein neues Sprite <code>spr_basket_cherry</code></li>
+            <li>Stellen Sie die Größe auf <strong>56&times;40</strong>, zeichnen Sie dieselbe Schüssel wie
+            vorher und fügen Sie darin einen kleinen roten Kreis für die Kirsche hinzu</li>
+        </ol>
+        <p>Von jetzt an zeigt das Bild des Korbs immer, was er gerade
+        hält. Zu Beginn hält er eine Kirsche; deshalb müssen Sie sich um einen
+        „leeren Korb“ keine Gedanken machen.</p>
+    </div>
+
+    <h2>Punkte und das Gehaltene merken</h2>
+    <div class="step">
+        <ol>
+            <li>Fügen Sie, immer noch im Blockly-Tab von <code>obj_player</code>, dieses Ereignis hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn erstellt</span><br>
+            <span class="block block-score block-indent">Setze Punkte auf <span class="block-num">0</span></span><br>
+            <span class="block block-instance block-indent">Variable setzen Variable: held_level Wert: <span class="block-num">1</span> Gültigkeitsbereich: self Relativ: aus</span>
+        </div>
+        <p><code>held_level</code> ist eine Zahl, die wir selbst erfinden: <strong>1</strong>
+        bedeutet „hält eine Kirsche“, <strong>2</strong> wird „hält eine Erdbeere“ bedeuten,
+        und so weiter. So merkt sich der Korb, was er hält.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Beim Zeichnen</span><br>
+            <span class="block block-score block-indent">Zeige Punkte bei x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <h2>Eine Kirsche fangen</h2>
+    <div class="step">
+        <ol>
+            <li>Fügen Sie ein <strong>Kollisionsereignis</strong> mit <code>obj_fruit_cherry</code> hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Kollision mit obj_fruit_cherry</span><br>
+            <span class="block block-control block-indent">Wenn Variable <span class="block-num">held_level</span> == <span class="block-num">1</span> dann</span><br>
+            <span class="block block-instance block-indent2">Variable setzen Variable: held_level Wert: <span class="block-num">2</span> Gültigkeitsbereich: self Relativ: aus</span><br>
+            <span class="block block-score block-indent2">Zu Punkten hinzufügen <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent2">Setze Sprite auf <span class="block-num">spr_basket_strawberry</span></span><br>
+            <span class="block block-control block-indent">sonst</span><br>
+            <span class="block block-score block-indent2">Zu Punkten hinzufügen <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Zerstöre andere Instanz</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>Was das bewirkt:</strong> <code>held_level</code> beginnt bei <strong>1</strong>
+            (eine Kirsche), und eine fallende Kirsche ist ebenfalls „Stufe 1“ &mdash; sie
+            <strong>passen zusammen</strong>, also läuft der <em>Wenn</em>-Zweig: Der Korb wird
+            Stufe 2 (eine Erdbeere), Sie bekommen <strong>10</strong> Punkte, und das Bild
+            des Korbs ändert sich. Fangen Sie eine Kirsche, während Sie schon etwas Größeres
+            halten, passt es nicht, also läuft stattdessen der <em>Sonst</em>-Zweig:
+            nur <strong>1</strong> Punkt, sonst ändert sich nichts. So oder so verschwindet die
+            gefangene Kirsche (die <em>andere</em> Instanz der Kollision &mdash; nicht der
+            Korb selbst).
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie Ihr Spiel!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5 zum Spielen!</strong></p>
+        <ul>
+            <li>Fangen Sie eine fallende Kirsche &rarr; der Korb wird zur <strong>Erdbeere</strong>,
+            und die Punkte steigen um <strong>10</strong></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Klicken Sie auf „Weiter“, um Erdbeeren hinzuzufügen und bis zur Orange zu verschmelzen &mdash; es ist
+        wieder genau dasselbe Rezept.
+    </div>
+</body>
+</html>

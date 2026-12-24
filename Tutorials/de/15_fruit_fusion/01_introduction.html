@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Fruchtfusion!</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/15_fruit_fusion.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#127815;&#127829;&#127828;&#127817;</p>
+        <p><strong>Fangen Sie passende Früchte, damit sie größer werden &mdash; lassen Sie eine Wassermelone wachsen und gewinnen Sie!</strong></p>
+        <p>Bewegen Sie Ihren Korb nach links und rechts. Fangen Sie eine Frucht, die zu dem passt,
+        was Sie schon halten, verschmilzt sie zu etwas Größerem. Fangen Sie die falsche,
+        bekommen Sie nur einen kleinen Punkt &mdash; verloren geht nie etwas!</p>
+    </div>
+
+    <h2>Was wir bauen</h2>
+    <p>Einen Korb, der immer eine Frucht hält, zu Beginn eine Kirsche. Kirschen,
+    Erdbeeren und Orangen fallen vom Himmel. Fangen Sie eine passende Frucht, verschmilzt sie
+    zur nächsten, größeren Frucht. Verschmelzen Sie bis zu einer
+    <strong>Wassermelone</strong>, und Sie haben gewonnen! Das Spiel ist am Ende jeder
+    Phase spielbar; halten Sie also an und probieren Sie es aus, wann immer Sie möchten.</p>
+
+    <h2>Wie dieses Tutorial funktioniert</h2>
+
+    <div class="phase">
+        <strong>Phase 1 &mdash; Beweglicher Korb</strong><br>
+        Erstellen Sie den Korb und bewegen Sie ihn nach links und rechts. Testen Sie es sofort!
+    </div>
+
+    <div class="phase">
+        <strong>Phase 2 &mdash; Erste Fusion</strong><br>
+        Fügen Sie fallende Kirschen hinzu. Fangen Sie eine passende, und Ihr Korb wird zur Erdbeere.
+    </div>
+
+    <div class="phase">
+        <strong>Phase 3 &mdash; Zweite Fusion</strong><br>
+        Fügen Sie fallende Erdbeeren hinzu, mit genau demselben Rezept, um bis zur Orange zu verschmelzen.
+    </div>
+
+    <div class="phase">
+        <strong>Phase 4 &mdash; Gewinnen</strong><br>
+        Fügen Sie fallende Orangen hinzu. Verschmelzen Sie eine zur Wassermelone, und der Bildschirm YOU WIN! erscheint.
+    </div>
+
+    <div class="info">
+        <strong>Bonus (freiwillig):</strong> Sobald Ihr Spiel funktioniert, zeigt die letzte Seite,
+        wie Sie Ihre eigenen Zeichnungen gegen fertige Pixelgrafiken austauschen, die
+        mit diesem Tutorial geliefert werden.
+    </div>
+
+    <h2>Was Sie lernen</h2>
+    <ul>
+        <li>Sprites, Objekte und Räume erstellen</li>
+        <li>Tastaturereignisse zur Steuerung des Spielers benutzen</li>
+        <li>Kollisionen zwischen Objekten erkennen</li>
+        <li>Mit einer Variable festhalten, was Sie gerade halten</li>
+        <li>Einen <strong>Wenn / Sonst</strong>-Block, der das eine tut, wenn etwas
+        passt, und etwas anderes, wenn nicht</li>
+        <li>Das Sprite eines Objekts während des Spiels ändern</li>
+        <li>Punkte zählen und das Spiel mit einem Gewinnbildschirm beenden</li>
+    </ul>
+
+    <div class="info">
+        <strong>Bevor Sie anfangen:</strong> Dieses Tutorial braucht nichts aus einem
+        früheren &mdash; es ist ein gutes erstes Projekt. Lassen Sie dieses Tutorial auf
+        einer Seite Ihres Bildschirms offen und das PyGameMaker-Fenster auf der anderen.
+    </div>
+</body>
+</html>

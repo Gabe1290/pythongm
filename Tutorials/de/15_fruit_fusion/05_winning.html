@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 4: Gewinnen</h1>
+
+    <p>Noch eine Frucht, noch eine Fusion &mdash; und dieses Mal gewinnen Sie das Spiel,
+    wenn Sie bis ganz nach oben verschmelzen.</p>
+
+    <h2>Das Orangen-Sprite und -Objekt erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein Sprite <code>spr_fruit_orange</code>, 32&times;32, einen orangefarbenen Kreis</li>
+            <li>Erstellen Sie ein Objekt <code>obj_fruit_orange</code> mit diesem Sprite</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn erstellt</span><br>
+            <span class="block block-move block-indent">Setze vertikale Geschwindigkeit auf <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Anderes Ereignis: Außerhalb des Raums</span><br>
+            <span class="block block-instance block-indent">Zerstöre diese Instanz</span>
+        </div>
+        <div class="info">
+            Wieder der Block <strong>Anderes Ereignis:</strong> (Kategorie Ereignisse)
+            &mdash; wählen Sie „Außerhalb des Raums“ in seiner Auswahlliste.
+        </div>
+    </div>
+
+    <h2>Den Orangen-Erzeuger erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein Objekt <code>obj_spawn_orange</code> (ohne Sprite)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn erstellt</span><br>
+            <span class="block block-control block-indent">Setze Alarm <span class="block-num">0</span> auf <span class="block-num">150</span> Schritte</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Alarm 0 auslöst</span><br>
+            <span class="block block-instance block-indent">Erstelle <span class="block-num">obj_fruit_orange</span> bei x: <span class="block-num">Zufallszahl von 0 bis 608</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Setze Alarm <span class="block-num">0</span> auf <span class="block-num">150</span> Schritte</span>
+        </div>
+        <p><strong>608</strong>, weil die Orange <strong>32</strong> breit ist:
+        640&minus;32 = 608 &mdash; dieselbe Rechnung wie bei Kirsche und Erdbeere,
+        nur mit der Größe dieser Frucht.</p>
+        <ol>
+            <li>Öffnen Sie <code>room_main</code> und setzen Sie irgendwo ein <code>obj_spawn_orange</code></li>
+        </ol>
+        <p>Es gibt <strong>keine „fallende Wassermelone“</strong>, weder Sprite noch Erzeuger &mdash; eine
+        Wassermelone ist immer nur etwas, zu dem Ihr Korb wird, nie etwas,
+        das vom Himmel fällt. Sie ist das Ziel, keine Zutat.</p>
+    </div>
+
+    <h2>Den Gewinnraum bauen</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein Objekt <code>obj_win_text</code> &mdash; ein Sprite ist nicht nötig</li>
+            <li>Öffnen Sie seinen Blockly-Tab und fügen Sie diese zwei Ereignisse hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Beim Zeichnen</span><br>
+            <span class="block block-draw block-indent">Zeichne Text <span class="block-text">YOU WIN! You made a watermelon!</span> bei x: <span class="block-num">120</span> y: <span class="block-num">220</span></span><br>
+            <span class="block block-draw block-indent">Zeichne Text <span class="block-text">Press SPACE to play again</span> bei x: <span class="block-num">190</span> y: <span class="block-num">260</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Taste gedrückt: Leertaste</span><br>
+            <span class="block block-game block-indent">Spiel neu starten</span>
+        </div>
+        <ol>
+            <li>Erstellen Sie einen neuen Raum namens <code>room_win</code></li>
+            <li>Geben Sie ihm eine helle, festliche Hintergrundfarbe (Hellgrün oder Gold)</li>
+            <li>Setzen Sie irgendwo eine Instanz von <code>obj_win_text</code> hinein</li>
+        </ol>
+    </div>
+
+    <h2>Der Korb hält eine Wassermelone</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein neues Sprite <code>spr_basket_watermelon</code></li>
+            <li>Stellen Sie die Größe auf <strong>56&times;40</strong>, zeichnen Sie dieselbe Schüssel wie
+            vorher und fügen Sie darin einen grünen Kreis mit Wassermelonenstreifen hinzu</li>
+        </ol>
+    </div>
+
+    <h2>Eine Orange fangen</h2>
+    <div class="step">
+        <ol>
+            <li>Öffnen Sie den Blockly-Tab von <code>obj_player</code> und fügen Sie das letzte Kollisionsereignis hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Kollision mit obj_fruit_orange</span><br>
+            <span class="block block-control block-indent">Wenn Variable <span class="block-num">held_level</span> == <span class="block-num">3</span> dann</span><br>
+            <span class="block block-instance block-indent2">Variable setzen Variable: held_level Wert: <span class="block-num">4</span> Gültigkeitsbereich: self Relativ: aus</span><br>
+            <span class="block block-score block-indent2">Zu Punkten hinzufügen <span class="block-num">50</span></span><br>
+            <span class="block block-instance block-indent2">Setze Sprite auf <span class="block-num">spr_basket_watermelon</span></span><br>
+            <span class="block block-room block-indent2">Gehe zu Raum <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">sonst</span><br>
+            <span class="block block-score block-indent2">Zu Punkten hinzufügen <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Zerstöre andere Instanz</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>Was das bewirkt:</strong> dasselbe Muster wie bei den ersten beiden Fusionen,
+            mit einer neuen Zeile: In dem Moment, in dem die Fusion gelingt (eine Orange fängt
+            eine Orange), läuft <strong>Gehe zu Raum room_win</strong> genau dort, im
+            <em>Wenn</em>-Zweig. Nirgendwo sonst gibt es einen eigenen Schritt „Habe ich gewonnen?“
+            &mdash; Sie gewinnen genau dann, wenn die vierte Fusion passiert.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie Ihr ganzes Spiel!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5 zum Spielen!</strong></p>
+        <ul>
+            <li>Fangen Sie eine Kirsche &rarr; Erdbeere (+10)</li>
+            <li>Fangen Sie eine Erdbeere &rarr; Orange (+20)</li>
+            <li>Fangen Sie eine Orange &rarr; <strong>Wassermelone &mdash; YOU WIN!</strong> (+50)</li>
+            <li>Drücken Sie auf dem Gewinnbildschirm die <strong>LEERTASTE</strong>, um noch einmal zu spielen</li>
+        </ul>
+    </div>
+
+    <h2>Sie haben ein vollständiges Spiel gebaut!</h2>
+    <p>Herzlichen Glückwunsch &mdash; das ist ein vollständiges Verschmelzungsspiel mit:</p>
+    <ul>
+        <li>Spielereingabe (Bewegung per Tastatur)</li>
+        <li>Drei Arten von Kollision, jede auf dieselbe Weise behandelt</li>
+        <li>Einer Variable, die sich merkt, was gehalten wird</li>
+        <li>Einem Wenn / Sonst-Block, der zwischen zwei Ausgängen entscheidet</li>
+        <li>Einem Objekt-Sprite, das sich während des Spiels ändert</li>
+        <li>Punkten, die wachsen, und einem klaren Gewinnbildschirm</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Probieren Sie als Nächstes:</strong> Lassen Sie die Früchte schneller fallen (kleinere
+        Alarmzahlen bei den Erzeugern), geben Sie dem Korb einen vierten Erzeuger für eine zusätzliche
+        Fruchtsorte vor der Wassermelone, oder fügen Sie Leben hinzu, die weniger werden, wenn Sie
+        zu oft hintereinander danebengreifen &mdash; jede Änderung ist nur eine Zahl oder
+        ein Block, den Sie bearbeiten und testen können.
+    </div>
+
+    <div class="info">
+        Klicken Sie auf „Weiter“ für eine freiwillige Bonusseite darüber, wie Sie Ihre Zeichnungen
+        gegen fertige Grafiken austauschen.
+    </div>
+</body>
+</html>

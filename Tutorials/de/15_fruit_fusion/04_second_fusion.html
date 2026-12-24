@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3: Zweite Fusion</h1>
+
+    <div class="highlight">
+        <strong>Fällt Ihnen etwas auf?</strong> Diese ganze Phase besteht aus <em>genau denselben
+        vier Schritten</em> wie Phase 2, nur mit „Erdbeere“ statt „Kirsche“
+        und den Zahlen 2/3 statt 1/2. Wenn Sie eine Fruchtstufe gebaut haben,
+        wissen Sie schon, wie die nächste geht.
+    </div>
+
+    <h2>Das Erdbeer-Sprite und -Objekt erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein Sprite <code>spr_fruit_strawberry</code>, 26&times;26, einen rosaroten
+            Kreis</li>
+            <li>Erstellen Sie ein Objekt <code>obj_fruit_strawberry</code> mit diesem Sprite</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn erstellt</span><br>
+            <span class="block block-move block-indent">Setze vertikale Geschwindigkeit auf <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Anderes Ereignis: Außerhalb des Raums</span><br>
+            <span class="block block-instance block-indent">Zerstöre diese Instanz</span>
+        </div>
+        <div class="info">
+            Wieder der Block <strong>Anderes Ereignis:</strong> (Kategorie Ereignisse)
+            &mdash; wählen Sie „Außerhalb des Raums“ in seiner Auswahlliste.
+        </div>
+    </div>
+
+    <h2>Den Erdbeeren-Erzeuger erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein Objekt <code>obj_spawn_strawberry</code> (ohne Sprite)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn erstellt</span><br>
+            <span class="block block-control block-indent">Setze Alarm <span class="block-num">0</span> auf <span class="block-num">120</span> Schritte</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Alarm 0 auslöst</span><br>
+            <span class="block block-instance block-indent">Erstelle <span class="block-num">obj_fruit_strawberry</span> bei x: <span class="block-num">Zufallszahl von 0 bis 614</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Setze Alarm <span class="block-num">0</span> auf <span class="block-num">120</span> Schritte</span>
+        </div>
+        <p>Eine etwas längere Pause (<strong>120</strong> Schritte, 2 Sekunden) als beim
+        Kirschen-Erzeuger &mdash; zwei Fruchtsorten im selben Takt wären auf einmal
+        viel zu beobachten. Die <strong>614</strong> (statt 620) kommt daher, dass die
+        Erdbeere <strong>26</strong> statt 20 breit ist: 640&minus;26 = 614.</p>
+        <ol>
+            <li>Öffnen Sie <code>room_main</code> und setzen Sie irgendwo ein <code>obj_spawn_strawberry</code></li>
+        </ol>
+    </div>
+
+    <h2>Der Korb hält eine Erdbeere</h2>
+    <div class="step">
+        <ol>
+            <li>Erstellen Sie ein neues Sprite <code>spr_basket_orange</code></li>
+            <li>Stellen Sie die Größe auf <strong>56&times;40</strong>, zeichnen Sie dieselbe Schüssel wie
+            vorher und fügen Sie darin einen orangefarbenen Kreis hinzu</li>
+        </ol>
+    </div>
+
+    <h2>Eine Erdbeere fangen</h2>
+    <div class="step">
+        <ol>
+            <li>Öffnen Sie den Blockly-Tab von <code>obj_player</code> und fügen Sie ein weiteres Kollisionsereignis hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Wenn Kollision mit obj_fruit_strawberry</span><br>
+            <span class="block block-control block-indent">Wenn Variable <span class="block-num">held_level</span> == <span class="block-num">2</span> dann</span><br>
+            <span class="block block-instance block-indent2">Variable setzen Variable: held_level Wert: <span class="block-num">3</span> Gültigkeitsbereich: self Relativ: aus</span><br>
+            <span class="block block-score block-indent2">Zu Punkten hinzufügen <span class="block-num">20</span></span><br>
+            <span class="block block-instance block-indent2">Setze Sprite auf <span class="block-num">spr_basket_orange</span></span><br>
+            <span class="block block-control block-indent">sonst</span><br>
+            <span class="block block-score block-indent2">Zu Punkten hinzufügen <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Zerstöre andere Instanz</span>
+        </div>
+        <p>Das ist dasselbe Muster wie in der letzten Phase: Ein passender Fang (Sie halten eine
+        Erdbeere, Stufe 2, und fangen eine Erdbeere) verschmilzt zu einer Orange
+        (Stufe 3) und bringt mehr Punkte, weil mehr Schritte nötig waren, um
+        dorthin zu kommen.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie Ihr Spiel!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5 zum Spielen!</strong></p>
+        <ul>
+            <li>Fangen Sie eine Kirsche, dann eine Erdbeere &rarr; am Ende ist der Korb eine
+            <strong>Orange</strong>, und Sie haben <strong>10 + 20 = 30</strong> Punkte</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Klicken Sie auf „Weiter“ für die letzte Fusion &mdash; mit ihr gewinnen Sie das Spiel.
+    </div>
+</body>
+</html>
