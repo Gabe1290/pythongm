@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Етап 3: Смуга стану</h1>
+    <p>Текст у кутах &mdash; це добре, але класичні шутери мають суцільну смугу внизу. Кроків два: <strong>звільнити місце</strong>, а потім <strong>намалювати смугу</strong>.</p>
+    <h2>Крок 1: Звільнити місце</h2>
+    <div class="step"><p>Наша кімната заввишки 320 пікселів, а нам потрібна смуга на 64 пікселі. Отже, 3D-вигляд має <strong>320 &minus; 64 = 256</strong> пікселів.
+    У події <strong>Коли створено</strong> об’єкта <code>obj_player</code> задайте <strong>Висота вигляду</strong> в <strong>Увімкнути вигляд Raycast</strong>:</p>
+        <div class="blockly-group"><span class="block block-event">Коли створено</span><br>
+        <span class="block block-view block-indent">Увімкнути вигляд Raycast &mdash; &hellip; Висота вигляду <span class="block-num">256</span></span><br>
+        </div>
+        <p style="font-style: italic;">Якщо залишити 0, 3D-вигляд заповнює все вікно, і смуга закрила б його частину.</p></div>
+    <h2>Крок 2: Дати гравцеві здоров’я</h2>
+    <div class="step"><p>У <strong>Початок гри</strong> додайте <strong>Задати здоров'я</strong> = 100 після рахунку й життів. Смуга показує це число.</p></div>
+    <h2>Крок 3: Намалювати смугу</h2>
+    <div class="step"><p>У події <strong>Коли малювати</strong> замініть рахунок і життя однією дією:</p>
+        <div class="blockly-group"><span class="block block-event">Коли малювати</span><br>
+        <span class="block block-view block-indent">Намалювати HUD DOOM &mdash; X <span class="block-num">0</span> Y <span class="block-num">-1</span> Ширина <span class="block-num">0</span> Висота <span class="block-num">64</span> Підпис здоров'я <span class="block-text">HEALTH</span> Підпис рахунку <span class="block-text">SCORE </span></span><br>
+        <span class="block block-move block-indent">Намалювати мінікарту &mdash; X <span class="block-num">230</span> Y <span class="block-num">10</span> Розмір <span class="block-num">80</span></span><br>
+        </div>
+        <ul><li><strong>Y = -1</strong> означає «поставити смугу внизу вікна»</li>
+        <li><strong>Ширина = 0</strong> означає «на всю ширину»</li>
+        <li><strong>Висота</strong> має збігатися зі смугою, яку ви зарезервували (64)</li></ul></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Натисніть F5!</strong></p>
+    <ul><li>3D-вигляд тепер стоїть над темною смугою, що показує зелену смугу здоров’я з числом, ваш рахунок і ваші життя</li>
+        <li>Мінікарта й далі в куті 3D-вигляду</li></ul></div>
+    <h2>Завдання</h2>
+    <div class="step"><ul>
+        <li>Нехай монстр забирає <strong>25 здоров’я</strong> (<strong>Задати здоров'я</strong> &minus;25 відносно) замість життя, а здоров’я відновлюється, коли втрачено життя &mdash; як у <code>raycast_3</code></li>
+        <li>Намалюйте на смузі <strong>обличчя</strong>: смужку спрайтів із чотирма обличчями, найздоровіше першим, задану як <strong>Спрайт обличчя</strong> з <strong>Кадри обличчя</strong> = 4. Обличчя змінюється, коли здоров’я падає</li>
+        <li>Смуга має лічильник під назвою <strong>Підпис мети</strong> ("Keys: "): рахуйте свої самоцвіти в змінній екземпляра й дайте її назву в <strong>Значення мети</strong></li></ul></div>
+    <h2>Ви завершили серію!</h2>
+    <ul><li>Події Коли малювати ставлять HUD поверх 3D-вигляду</li><li><strong>Намалювати мінікарту</strong> і <strong>Намалювати HUD DOOM</strong> роблять основну роботу</li>
+        <li><strong>Висота вигляду</strong> резервує місце для смуги</li></ul>
+    <div class="highlight"><strong>Що далі?</strong> Відкрийте на вкладці «Ласкаво просимо» чотири приклади від <code>raycast_1</code> до <code>raycast_4</code>: це готові версії всього, що є в цих уроках. І той самий проєкт експортується для вебу й Android.</div>
+</body>
+</html>

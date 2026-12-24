@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>2.5D: HUD і мінікарта</h1>
+    <div class="game-preview">
+        <img src="thumbnails/14_raycast_hud_minimap.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128506;</p>
+        <p><strong>Дайте гравцеві приладову панель!</strong></p>
+        <p>Рахунок і життя на екрані, карта в куті й смуга стану в стилі DOOM з індикатором здоров’я.</p>
+    </div>
+    <h2>Що ми створимо</h2>
+    <p>Додаємо <strong>HUD</strong> (інформацію поверх екрана) до гри з уроку <em>2.5D: цілі, самоцвіти й монстри</em> (урок 13). Сама гра не змінюється.</p>
+    <div class="phase"><strong>Етап 1 &mdash; Рахунок і життя</strong><br>Текст, намальований поверх 3D-вигляду.</div>
+    <div class="phase"><strong>Етап 2 &mdash; Мінікарта</strong><br>Карта стін згори зі стрілкою, що показує, куди ви дивитеся.</div>
+    <div class="phase"><strong>Етап 3 &mdash; Смуга стану</strong><br>Зменште 3D-вигляд і поставте під ним повну смугу в стилі DOOM.</div>
+    <h2>Чого ви навчитеся</h2>
+    <ul>
+        <li>Подія <strong>Коли малювати</strong> виводить речі на екран <em>поверх</em> 3D-вигляду</li>
+        <li>Чому об’єкт, що малює HUD, має бути <strong>видимим</strong></li>
+        <li>Як <strong>Намалювати мінікарту</strong> і <strong>Намалювати HUD DOOM</strong> звільняють вас від малювання кожної лінії вручну</li>
+        <li>Як <strong>Висота вигляду</strong> звільняє місце для смуги</li>
+    </ul>
+    <div class="highlight"><strong>Потрібний час:</strong> близько 25 хвилин.</div>
+    <div class="info"><strong>Готові?</strong> Натисніть «Далі», щоб почати.</div>
+</body>
+</html>
