@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Prima fusione</h1>
+
+    <p>Ora facciamo cadere ciliegie dal cielo e insegniamo al cesto che cosa
+    fare quando una ci cade dentro.</p>
+
+    <h2>Crea lo sprite della ciliegia</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo sprite chiamato <code>spr_fruit_cherry</code></li>
+            <li>Imposta la dimensione a <strong>20&times;20</strong> e disegna un piccolo cerchio rosso</li>
+        </ol>
+    </div>
+
+    <h2>Crea l'oggetto della ciliegia</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo oggetto chiamato <code>obj_fruit_cherry</code></li>
+            <li>Imposta il suo sprite a <code>spr_fruit_cherry</code></li>
+            <li>Clicca sulla scheda <strong>Blockly</strong> e aggiungi questi due eventi:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-move block-indent">imposta velocità verticale a <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Altro evento: Fuori dalla stanza</span><br>
+            <span class="block block-instance block-indent">Distruggi questa istanza</span>
+        </div>
+        <p>Il primo evento la fa cadere. Il secondo la toglie senza far rumore se
+        arriva in fondo alla stanza senza essere presa &mdash; niente
+        si accumula, e ce n'è sempre un'altra in arrivo.</p>
+        <div class="info">
+            <strong>Come trovare "Fuori dalla stanza":</strong> non è un blocco a sé
+            &mdash; nella categoria <strong>Eventi</strong> della cassetta degli attrezzi di Blockly,
+            cerca il blocco <strong>Altro evento:</strong>, trascinalo e poi
+            scegli "Fuori dalla stanza" nel suo elenco a discesa.
+        </div>
+    </div>
+
+    <h2>Crea il generatore di ciliegie</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo oggetto chiamato <code>obj_spawn_cherry</code> &mdash; non gli serve
+            <strong>nessuno sprite</strong>: è invisibile e fa solo comparire ciliegie</li>
+            <li>Clicca sulla scheda <strong>Blockly</strong> e aggiungi questi due eventi:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-control block-indent">Imposta allarme <span class="block-num">0</span> a <span class="block-num">90</span> passi</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Quando allarme 0 scatta</span><br>
+            <span class="block block-instance block-indent">Crea <span class="block-num">obj_fruit_cherry</span> a x: <span class="block-num">intero casuale da 0 a 620</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Imposta allarme <span class="block-num">0</span> a <span class="block-num">90</span> passi</span>
+        </div>
+        <p>L'allarme viene reimpostato ogni volta che scatta, quindi arriva una ciliegia
+        nuova più o meno ogni <strong>1,5 secondi</strong>. Per la <strong>x</strong>,
+        trascina un blocco <strong>intero casuale da ... a ...</strong> (categoria
+        Math) nello spazio della x, con <strong>0</strong> e
+        <strong>620</strong> &mdash; la stanza è larga <strong>640</strong> e
+        la ciliegia <strong>20</strong>, quindi 620 (640&minus;20) è il punto più
+        a destra in cui può comparire restando ancora tutta dentro la
+        stanza.</p>
+        <ol>
+            <li>Apri <code>room_main</code> e metti un <code>obj_spawn_cherry</code>
+            in un punto qualsiasi &mdash; non si vedrà quando giochi.</li>
+        </ol>
+    </div>
+
+    <h2>Il cesto parte con una ciliegia</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>obj_player</code>, fai doppio clic sul suo campo sprite e cambialo
+            da <code>spr_basket_empty</code> a un nuovo sprite <code>spr_basket_cherry</code></li>
+            <li>Imposta la dimensione a <strong>56&times;40</strong>, disegna la stessa ciotola di
+            prima e aggiungi dentro un piccolo cerchio rosso per la ciliegia</li>
+        </ol>
+        <p>Da adesso in poi, l'immagine del cesto mostra sempre quello che
+        porta. Parte portando una ciliegia, per questo non devi preoccuparti
+        di un "cesto vuoto".</p>
+    </div>
+
+    <h2>Ricordare il punteggio e cosa porti</h2>
+    <div class="step">
+        <ol>
+            <li>Sempre nella scheda Blockly di <code>obj_player</code>, aggiungi questo evento:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando creato</span><br>
+            <span class="block block-score block-indent">Imposta punteggio a <span class="block-num">0</span></span><br>
+            <span class="block block-instance block-indent">Imposta variabile Variabile: held_level Valore: <span class="block-num">1</span> Ambito: self Relativo: no</span>
+        </div>
+        <p><code>held_level</code> è un numero che ci inventiamo noi: <strong>1</strong>
+        significa "porta una ciliegia", <strong>2</strong> significherà "porta una fragola",
+        e così via. È così che il cesto ricorda cosa porta.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Quando disegnare</span><br>
+            <span class="block block-score block-indent">Mostra punteggio a x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <h2>Prendere una ciliegia</h2>
+    <div class="step">
+        <ol>
+            <li>Aggiungi un evento di <strong>collisione</strong> con <code>obj_fruit_cherry</code>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_fruit_cherry</span><br>
+            <span class="block block-control block-indent">Se la variabile <span class="block-num">held_level</span> == <span class="block-num">1</span> allora</span><br>
+            <span class="block block-instance block-indent2">Imposta variabile Variabile: held_level Valore: <span class="block-num">2</span> Ambito: self Relativo: no</span><br>
+            <span class="block block-score block-indent2">Aggiungi al punteggio <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent2">Imposta sprite a <span class="block-num">spr_basket_strawberry</span></span><br>
+            <span class="block block-control block-indent">altrimenti</span><br>
+            <span class="block block-score block-indent2">Aggiungi al punteggio <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Distruggi altra istanza</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>Cosa fa:</strong> <code>held_level</code> parte da <strong>1</strong>
+            (una ciliegia), e anche una ciliegia che cade è di "livello 1" &mdash;
+            <strong>corrispondono</strong>, quindi viene eseguito il ramo <em>Se</em>: il cesto passa al
+            livello 2 (una fragola), guadagni <strong>10</strong> punti e l'immagine del cesto
+            cambia. Se un giorno prendi una ciliegia mentre porti già
+            qualcosa di più grande, non corrispondono, quindi viene eseguito il ramo <em>Altrimenti</em>:
+            solo <strong>1</strong> punto, e non cambia nient'altro. In entrambi i casi, la
+            ciliegia presa (l'<em>altra</em> istanza della collisione &mdash; non il
+            cesto) scompare.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Prendi una ciliegia che cade &rarr; il cesto diventa una <strong>fragola</strong>
+            e il punteggio sale di <strong>10</strong></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clicca su "Avanti" per aggiungere le fragole e arrivare a un'arancia &mdash; è
+        di nuovo esattamente la stessa ricetta.
+    </div>
+</body>
+</html>

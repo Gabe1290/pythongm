@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Fusione di frutta!</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/15_fruit_fusion.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#127815;&#127829;&#127828;&#127817;</p>
+        <p><strong>Prendi frutti uguali per farli crescere &mdash; fai crescere un'anguria e vinci!</strong></p>
+        <p>Sposta il tuo cesto a sinistra e a destra. Prendi un frutto uguale a quello che
+        hai già e si fonde in qualcosa di più grande. Prendi quello sbagliato
+        e guadagni solo un puntino &mdash; non perdi mai niente!</p>
+    </div>
+
+    <h2>Cosa costruiremo</h2>
+    <p>Un cesto che porta sempre un frutto, all'inizio una ciliegia. Ciliegie,
+    fragole e arance cadono dal cielo. Prendi un frutto uguale e si
+    fonde nel frutto successivo, più grande. Continua a fondere fino a un'<strong>anguria</strong>
+    e vinci! Il gioco si può giocare alla fine di
+    ogni fase, quindi fermati e provalo quando vuoi.</p>
+
+    <h2>Come funziona questo tutorial</h2>
+
+    <div class="phase">
+        <strong>Fase 1 &mdash; Il cesto che si muove</strong><br>
+        Crea il cesto e spostalo a sinistra e a destra. Provalo subito!
+    </div>
+
+    <div class="phase">
+        <strong>Fase 2 &mdash; Prima fusione</strong><br>
+        Aggiungi ciliegie che cadono. Prendine una uguale e il tuo cesto diventa una fragola.
+    </div>
+
+    <div class="phase">
+        <strong>Fase 3 &mdash; Seconda fusione</strong><br>
+        Aggiungi fragole che cadono, con esattamente la stessa ricetta, per arrivare a un'arancia.
+    </div>
+
+    <div class="phase">
+        <strong>Fase 4 &mdash; Vincere</strong><br>
+        Aggiungi arance che cadono. Fondine una in un'anguria e compare la schermata YOU WIN!
+    </div>
+
+    <div class="info">
+        <strong>Extra (facoltativo):</strong> quando il tuo gioco funziona, l'ultima pagina
+        spiega come sostituire i tuoi disegni con pixel art già pronta che
+        viene fornita con questo tutorial.
+    </div>
+
+    <h2>Cosa imparerai</h2>
+    <ul>
+        <li>Creare sprite, oggetti e stanze</li>
+        <li>Usare eventi della tastiera per controllare il giocatore</li>
+        <li>Rilevare le collisioni tra oggetti</li>
+        <li>Usare una variabile per ricordare cosa porti</li>
+        <li>Un blocco <strong>Se / Altrimenti</strong> che fa una cosa quando qualcosa
+        corrisponde e un'altra quando non corrisponde</li>
+        <li>Cambiare lo sprite di un oggetto mentre il gioco è in corso</li>
+        <li>Tenere il punteggio e finire il gioco con una schermata di vittoria</li>
+    </ul>
+
+    <div class="info">
+        <strong>Prima di iniziare:</strong> questo tutorial non ha bisogno di niente di
+        uno precedente &mdash; è un buon primo progetto. Tieni questo tutorial aperto su
+        un lato dello schermo e la finestra di PyGameMaker sull'altro.
+    </div>
+</body>
+</html>
