@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 3: Druga fuzja</h1>
+
+    <div class="highlight">
+        <strong>Zauważ coś:</strong> cały ten etap to <em>dokładnie te same
+        cztery kroki</em> co etap 2, tylko z „truskawką” zamiast „wiśni”
+        i liczbami 2/3 zamiast 1/2. Gdy zbudujesz jeden poziom
+        owoców, wiesz już, jak zbudować następny.
+    </div>
+
+    <h2>Utwórz sprite i obiekt truskawki</h2>
+    <div class="step">
+        <ol>
+            <li>Utwórz sprite <code>spr_fruit_strawberry</code>, 26&times;26, różowoczerwone
+            kółko</li>
+            <li>Utwórz obiekt <code>obj_fruit_strawberry</code> z tym sprite'em</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy utworzony</span><br>
+            <span class="block block-move block-indent">Ustaw prędkość wertykalną na <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Inne zdarzenie: Poza poziomem</span><br>
+            <span class="block block-instance block-indent">Zniszcz tę instancję</span>
+        </div>
+        <div class="info">
+            Znowu blok <strong>Inne zdarzenie:</strong> (kategoria Zdarzenia)
+            &mdash; wybierz „Poza poziomem” z jego listy rozwijanej.
+        </div>
+    </div>
+
+    <h2>Utwórz generator truskawek</h2>
+    <div class="step">
+        <ol>
+            <li>Utwórz obiekt <code>obj_spawn_strawberry</code> (bez sprite'a)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy utworzony</span><br>
+            <span class="block block-control block-indent">Ustaw alarm <span class="block-num">0</span> na <span class="block-num">120</span> kroków</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy alarm 0 uruchomi się</span><br>
+            <span class="block block-instance block-indent">Utwórz <span class="block-num">obj_fruit_strawberry</span> na x: <span class="block-num">losowa liczba całkowita od 0 do 614</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Ustaw alarm <span class="block-num">0</span> na <span class="block-num">120</span> kroków</span>
+        </div>
+        <p>Trochę dłuższe czekanie (<strong>120</strong> kroków, 2 sekundy) niż w
+        generatorze wiśni &mdash; dwa rodzaje owoców spadające w tym samym rytmie to byłoby za dużo,
+        żeby śledzić je naraz. <strong>614</strong> (zamiast 620) dlatego, że
+        truskawka ma <strong>26</strong> szerokości zamiast 20: 640&minus;26 = 614.</p>
+        <ol>
+            <li>Otwórz <code>room_main</code> i umieść jeden <code>obj_spawn_strawberry</code> gdziekolwiek</li>
+        </ol>
+    </div>
+
+    <h2>Koszyk niesie truskawkę</h2>
+    <div class="step">
+        <ol>
+            <li>Utwórz nowy sprite <code>spr_basket_orange</code></li>
+            <li>Ustaw rozmiar na <strong>56&times;40</strong>, narysuj tę samą miskę co
+            wcześniej i dodaj w niej pomarańczowe kółko</li>
+        </ol>
+    </div>
+
+    <h2>Złap truskawkę</h2>
+    <div class="step">
+        <ol>
+            <li>Otwórz zakładkę Blockly obiektu <code>obj_player</code> i dodaj kolejne zdarzenie kolizji:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy kolizja z obj_fruit_strawberry</span><br>
+            <span class="block block-control block-indent">Jeśli zmienna <span class="block-num">held_level</span> == <span class="block-num">2</span> to</span><br>
+            <span class="block block-instance block-indent2">Ustaw zmienną Zmienna: held_level Wartość: <span class="block-num">3</span> Zakres: self Względnie: nie</span><br>
+            <span class="block block-score block-indent2">Dodaj <span class="block-num">20</span> do wyniku</span><br>
+            <span class="block block-instance block-indent2">Ustaw sprite na <span class="block-num">spr_basket_orange</span></span><br>
+            <span class="block block-control block-indent">w przeciwnym razie</span><br>
+            <span class="block block-score block-indent2">Dodaj <span class="block-num">1</span> do wyniku</span><br>
+            <span class="block block-instance block-indent">Zniszcz inną instancję</span>
+        </div>
+        <p>To ten sam wzór co w poprzednim etapie: pasujący chwyt (niesiesz
+        truskawkę, poziom 2, i łapiesz truskawkę) łączy się w pomarańczę
+        (poziom 3) i jest wart więcej punktów, bo dojście tam wymagało
+        więcej kroków.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Przetestuj swoją grę!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Naciśnij F5, aby zagrać!</strong></p>
+        <ul>
+            <li>Złap wiśnię, a potem truskawkę &rarr; koszyk w końcu staje się
+            <strong>pomarańczą</strong>, a ty masz <strong>10 + 20 = 30</strong> punktów</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknij „Dalej”, aby przejść do ostatniej fuzji &mdash; dzięki niej wygrywasz grę.
+    </div>
+</body>
+</html>

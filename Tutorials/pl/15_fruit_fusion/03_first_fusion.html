@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 2: Pierwsza fuzja</h1>
+
+    <p>Teraz niech z nieba spadają wiśnie, a koszyk nauczymy, co
+    ma zrobić, gdy jedna do niego wpadnie.</p>
+
+    <h2>Utwórz sprite wiśni</h2>
+    <div class="step">
+        <ol>
+            <li>Utwórz nowy sprite <code>spr_fruit_cherry</code></li>
+            <li>Ustaw rozmiar na <strong>20&times;20</strong> i narysuj małe czerwone kółko</li>
+        </ol>
+    </div>
+
+    <h2>Utwórz obiekt wiśni</h2>
+    <div class="step">
+        <ol>
+            <li>Utwórz nowy obiekt <code>obj_fruit_cherry</code></li>
+            <li>Ustaw jego sprite na <code>spr_fruit_cherry</code></li>
+            <li>Kliknij zakładkę <strong>Blockly</strong> i dodaj te dwa zdarzenia:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy utworzony</span><br>
+            <span class="block block-move block-indent">Ustaw prędkość wertykalną na <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Inne zdarzenie: Poza poziomem</span><br>
+            <span class="block block-instance block-indent">Zniszcz tę instancję</span>
+        </div>
+        <p>Pierwsze zdarzenie sprawia, że wiśnia spada. Drugie po cichu ją usuwa, jeśli
+        dotrze do dołu sali, zanim ją złapiesz &mdash; nic
+        się nie gromadzi, a nowa zawsze nadlatuje.</p>
+        <div class="info">
+            <strong>Jak znaleźć „Poza poziomem”:</strong> to nie jest osobny blok
+            &mdash; w kategorii <strong>Zdarzenia</strong> przybornika Blockly
+            znajdź blok <strong>Inne zdarzenie:</strong>, przeciągnij go, a potem
+            wybierz „Poza poziomem” z jego listy rozwijanej.
+        </div>
+    </div>
+
+    <h2>Utwórz generator wiśni</h2>
+    <div class="step">
+        <ol>
+            <li>Utwórz nowy obiekt <code>obj_spawn_cherry</code> &mdash; nie potrzebuje
+            <strong>żadnego sprite'a</strong>: jest niewidoczny i tylko tworzy wiśnie</li>
+            <li>Kliknij zakładkę <strong>Blockly</strong> i dodaj te dwa zdarzenia:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy utworzony</span><br>
+            <span class="block block-control block-indent">Ustaw alarm <span class="block-num">0</span> na <span class="block-num">90</span> kroków</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy alarm 0 uruchomi się</span><br>
+            <span class="block block-instance block-indent">Utwórz <span class="block-num">obj_fruit_cherry</span> na x: <span class="block-num">losowa liczba całkowita od 0 do 620</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Ustaw alarm <span class="block-num">0</span> na <span class="block-num">90</span> kroków</span>
+        </div>
+        <p>Alarm ustawia się na nowo za każdym razem, gdy się uruchomi, więc nowa wiśnia
+        pojawia się mniej więcej co <strong>1,5 sekundy</strong>. Dla <strong>x</strong>
+        przeciągnij blok <strong>losowa liczba całkowita od ... do ...</strong> (kategoria
+        Math) w miejsce x, z <strong>0</strong> i
+        <strong>620</strong> &mdash; sala ma <strong>640</strong> szerokości,
+        a wiśnia <strong>20</strong>, więc 620 (640&minus;20) to skrajnie prawy
+        punkt, w którym może się pojawić i nadal być w całości w
+        sali.</p>
+        <ol>
+            <li>Otwórz <code>room_main</code> i umieść jeden <code>obj_spawn_cherry</code>
+            gdziekolwiek &mdash; w trakcie gry nie jest widoczny.</li>
+        </ol>
+    </div>
+
+    <h2>Koszyk zaczyna z wiśnią</h2>
+    <div class="step">
+        <ol>
+            <li>Otwórz <code>obj_player</code>, kliknij dwukrotnie jego pole sprite'a i zmień je
+            z <code>spr_basket_empty</code> na nowy sprite <code>spr_basket_cherry</code></li>
+            <li>Ustaw rozmiar na <strong>56&times;40</strong>, narysuj tę samą miskę co
+            wcześniej i dodaj w niej małe czerwone kółko jako wiśnię</li>
+        </ol>
+        <p>Od teraz obrazek koszyka zawsze pokazuje, co
+        niesie. Zaczyna z wiśnią, więc nie musisz się martwić
+        o „pusty koszyk”.</p>
+    </div>
+
+    <h2>Zapamiętaj punkty i to, co niesiesz</h2>
+    <div class="step">
+        <ol>
+            <li>Wciąż w zakładce Blockly obiektu <code>obj_player</code> dodaj to zdarzenie:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy utworzony</span><br>
+            <span class="block block-score block-indent">Ustaw wynik na <span class="block-num">0</span></span><br>
+            <span class="block block-instance block-indent">Ustaw zmienną Zmienna: held_level Wartość: <span class="block-num">1</span> Zakres: self Względnie: nie</span>
+        </div>
+        <p><code>held_level</code> to liczba, którą wymyślamy sami: <strong>1</strong>
+        oznacza „niesie wiśnię”, <strong>2</strong> będzie oznaczać „niesie truskawkę”
+        i tak dalej. W ten sposób koszyk pamięta, co niesie.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy rysowanie</span><br>
+            <span class="block block-score block-indent">Wyświetl wynik na x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <h2>Złap wiśnię</h2>
+    <div class="step">
+        <ol>
+            <li>Dodaj zdarzenie <strong>kolizji</strong> z <code>obj_fruit_cherry</code>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy kolizja z obj_fruit_cherry</span><br>
+            <span class="block block-control block-indent">Jeśli zmienna <span class="block-num">held_level</span> == <span class="block-num">1</span> to</span><br>
+            <span class="block block-instance block-indent2">Ustaw zmienną Zmienna: held_level Wartość: <span class="block-num">2</span> Zakres: self Względnie: nie</span><br>
+            <span class="block block-score block-indent2">Dodaj <span class="block-num">10</span> do wyniku</span><br>
+            <span class="block block-instance block-indent2">Ustaw sprite na <span class="block-num">spr_basket_strawberry</span></span><br>
+            <span class="block block-control block-indent">w przeciwnym razie</span><br>
+            <span class="block block-score block-indent2">Dodaj <span class="block-num">1</span> do wyniku</span><br>
+            <span class="block block-instance block-indent">Zniszcz inną instancję</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>Co to robi:</strong> <code>held_level</code> zaczyna od <strong>1</strong>
+            (wiśnia), a spadająca wiśnia też jest „poziomu 1” &mdash;
+            <strong>zgadzają się</strong>, więc wykonuje się gałąź <em>Jeśli</em>: koszyk wchodzi na
+            poziom 2 (truskawka), dostajesz <strong>10</strong> punktów, a obrazek koszyka
+            się zmienia. Jeśli kiedyś złapiesz wiśnię, gdy już niesiesz
+            coś większego, nie zgadzają się, więc wykonuje się gałąź <em>w przeciwnym razie</em>:
+            tylko <strong>1</strong> punkt i nic więcej się nie zmienia. W obu przypadkach
+            złapana wiśnia (<em>inna</em> instancja w kolizji &mdash; nie
+            koszyk) znika.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Przetestuj swoją grę!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Naciśnij F5, aby zagrać!</strong></p>
+        <ul>
+            <li>Złap spadającą wiśnię &rarr; koszyk staje się <strong>truskawką</strong>,
+            a wynik rośnie o <strong>10</strong></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknij „Dalej”, aby dodać truskawki i dojść do pomarańczy &mdash; znowu
+        to dokładnie ten sam przepis.
+    </div>
+</body>
+</html>
