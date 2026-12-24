@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3: Die Statusleiste</h1>
+    <p>Text in den Ecken ist in Ordnung, aber klassische Shooter haben unten eine feste Leiste. Dafür gibt es zwei Schritte: <strong>Platz schaffen</strong> und dann <strong>die Leiste zeichnen</strong>.</p>
+    <h2>Schritt 1: Platz schaffen</h2>
+    <div class="step"><p>Unser Raum ist 320 Pixel hoch, und wir wollen eine Leiste von 64 Pixeln. Die 3D-Ansicht bekommt also <strong>320 &minus; 64 = 256</strong> Pixel.
+    Setzen Sie im Ereignis <strong>Wenn erstellt</strong> von <code>obj_player</code> bei <strong>Raycast-Ansicht aktivieren</strong> die <strong>Ansichtshöhe</strong>:</p>
+        <div class="blockly-group"><span class="block block-event">Wenn erstellt</span><br>
+        <span class="block block-view block-indent">Raycast-Ansicht aktivieren &mdash; &hellip; Ansichtshöhe <span class="block-num">256</span></span><br>
+        </div>
+        <p style="font-style: italic;">Bleibt sie auf 0, füllt die 3D-Ansicht das ganze Fenster, und die Leiste würde einen Teil davon verdecken.</p></div>
+    <h2>Schritt 2: Dem Spieler Gesundheit geben</h2>
+    <div class="step"><p>Fügen Sie in <strong>Spielstart</strong> nach den Punkten und Leben <strong>Gesundheit setzen</strong> = 100 hinzu. Die Leiste zeigt diese Zahl.</p></div>
+    <h2>Schritt 3: Die Leiste zeichnen</h2>
+    <div class="step"><p>Ersetzen Sie im Ereignis <strong>Beim Zeichnen</strong> die Punkte und Leben durch eine einzige Aktion:</p>
+        <div class="blockly-group"><span class="block block-event">Beim Zeichnen</span><br>
+        <span class="block block-view block-indent">DOOM-HUD zeichnen &mdash; X <span class="block-num">0</span> Y <span class="block-num">-1</span> Breite <span class="block-num">0</span> Höhe <span class="block-num">64</span> Gesundheitsbeschriftung <span class="block-text">HEALTH</span> Punktebeschriftung <span class="block-text">SCORE </span></span><br>
+        <span class="block block-move block-indent">Minikarte zeichnen &mdash; X <span class="block-num">230</span> Y <span class="block-num">10</span> Größe <span class="block-num">80</span></span><br>
+        </div>
+        <ul><li><strong>Y = -1</strong> bedeutet „die Leiste unten ans Fenster setzen“</li>
+        <li><strong>Breite = 0</strong> bedeutet „volle Breite“</li>
+        <li><strong>Höhe</strong> muss zum reservierten Streifen passen (64)</li></ul></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie es!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5!</strong></p>
+    <ul><li>Die 3D-Ansicht liegt jetzt über einer dunklen Leiste mit einem grünen Gesundheitsbalken samt Zahl, Ihren Punkten und Ihren Leben</li>
+        <li>Die Minikarte ist weiterhin in der Ecke der 3D-Ansicht</li></ul></div>
+    <h2>Herausforderungen</h2>
+    <div class="step"><ul>
+        <li>Lassen Sie das Monster statt eines Lebens <strong>25 Gesundheit</strong> abziehen (<strong>Gesundheit setzen</strong> &minus;25, relativ), und füllen Sie die Gesundheit auf, wenn ein Leben verloren geht &mdash; wie in <code>raycast_3</code></li>
+        <li>Zeichnen Sie ein <strong>Gesicht</strong> in die Leiste: einen Sprite-Streifen mit vier Gesichtern, das gesündeste zuerst, als <strong>Gesichts-Sprite</strong> mit <strong>Gesichtsbilder</strong> = 4. Das Gesicht ändert sich, wenn die Gesundheit sinkt</li>
+        <li>Die Leiste hat einen Zähler mit der <strong>Zielbeschriftung</strong> („Keys: “): Zählen Sie Ihre Edelsteine in einer Instanzvariable und geben Sie ihren Namen bei <strong>Zielwert</strong> an</li></ul></div>
+    <h2>Sie haben die Reihe abgeschlossen!</h2>
+    <ul><li>Ereignisse Beim Zeichnen legen das HUD über die 3D-Ansicht</li><li><strong>Minikarte zeichnen</strong> und <strong>DOOM-HUD zeichnen</strong> erledigen die schwere Arbeit</li>
+        <li><strong>Ansichtshöhe</strong> reserviert Platz für eine Leiste</li></ul>
+    <div class="highlight"><strong>Wie geht es weiter?</strong> Öffnen Sie im Tab Willkommen die vier Beispiele <code>raycast_1</code> bis <code>raycast_4</code>: Sie sind fertige Versionen von allem aus diesen Lektionen. Und dasselbe Projekt lässt sich fürs Web und für Android exportieren.</div>
+</body>
+</html>
