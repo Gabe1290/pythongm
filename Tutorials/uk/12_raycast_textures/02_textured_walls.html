@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Етап 1: Текстуровані стіни</h1>
+    <p><strong>Текстура</strong> не має в собі нічого особливого: це звичайний спрайт. Вигляд 2.5D розрізає її на тонкі вертикальні смужки й
+    розтягує кожну смужку на стіні перед собою &mdash; вищою, коли стіна близько, нижчою, коли вона далеко.</p>
+    <h2>Намалюйте спрайт цегли</h2>
+    <div class="step"><ol>
+        <li>Створіть спрайт <code>spr_wall_texture</code></li>
+        <li>У Редакторі спрайтів зробіть його розміром <strong>64&times;64</strong> пікселі. Залийте його цегляно-червоним, а потім намалюйте світлі лінії розчину:
+        горизонтальну лінію через кожні 16 пікселів і короткі вертикальні лінії між цеглинами, зсунуті на пів цеглини в кожному другому ряду.</li>
+        <li>Збережіть за допомогою <strong>Ctrl+S</strong></li></ol>
+        <p style="font-style: italic;">Хочете фото чи зображення з інтернету? Тоді скористайтеся <strong>Імпортувати зображення...</strong>. Підійде будь-яке зображення &mdash;
+        квадратні (як 64&times;64) виглядають найкраще, бо текстура однаково повторюється на кожній стіні.</p></div>
+    <h2>Призначте її стінам</h2>
+    <div class="step"><ol>
+        <li>Відкрийте <code>obj_player</code> &rarr; вкладку Blockly &rarr; його подію <strong>Коли створено</strong></li>
+        <li>В <strong>Увімкнути вигляд Raycast</strong> задайте <strong>Текстура стін</strong> як <code>spr_wall_texture</code></li></ol>
+        <div class="blockly-group"><span class="block block-event">Коли створено</span><br>
+        <span class="block block-view block-indent">Увімкнути вигляд Raycast &mdash; Поле зору <span class="block-num">66</span> Розмір клітинки <span class="block-num">32</span> Дальність промальовування <span class="block-num">20</span> Текстура стін <span class="block-text">spr_wall_texture</span></span><br>
+        </div></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Натисніть F5!</strong></p>
+    <ul><li>Тепер кожна стіна вкрита цеглою</li>
+        <li>Стіни, повернуті від світла, виглядають <strong>темнішими</strong> &mdash; гра по-різному затінює два напрямки, дешевий трюк, завдяки якому кути здаються об’ємними</li>
+        <li>Підійдіть ближче: цеглини більшають; відійдіть: меншають</li></ul></div>
+    <div class="info">Натисніть «Далі», щоб додати небо й підлогу.</div>
+</body>
+</html>
