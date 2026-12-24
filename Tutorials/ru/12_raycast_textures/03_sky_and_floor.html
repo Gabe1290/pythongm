@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Этап 2: Небо и пол</h1>
+    <h2>Нарисуйте небо</h2>
+    <div class="step"><ol>
+        <li>Создайте спрайт <code>spr_sky</code> размером <strong>256&times;64</strong> пикселя &mdash; широкий и низкий, как полоска, вырезанная из панорамы</li>
+        <li>Залейте его голубым и добавьте несколько белых облаков, солнце или горы вдоль нижнего края. Сохраните его.</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>Как ведёт себя небо:</strong> <em>оно сдвигается вбок, когда вы поворачиваетесь</em> &mdash; полный оборот на 360&deg; прокручивает всю полоску один раз, &mdash;
+        но оно не становится больше или меньше, когда вы идёте. Именно так ведёт себя далёкий горизонт, и именно так его изображали классические игры.</div></div>
+    <h2>Нарисуйте плитку пола</h2>
+    <div class="step"><ol>
+        <li>Создайте спрайт <code>spr_floor</code> размером <strong>32&times;32</strong> пикселя &mdash; размером с клетку сетки</li>
+        <li>Сделайте шахматную доску, плиты или доски. Сохраните его.</li></ol>
+        <p style="font-style: italic;">Плитка пола повторяется один раз на клетку сетки и выравнивается с основанием стен, так что пол никогда не кажется скользящим.</p></div>
+    <h2>Включите оба</h2>
+    <div class="step"><div class="blockly-group"><span class="block block-event">Когда создан</span><br>
+        <span class="block block-view block-indent">Включить вид Raycast &mdash; &hellip; Текстура стен <span class="block-text">spr_wall_texture</span> Текстура неба <span class="block-text">spr_sky</span> Текстура пола <span class="block-text">spr_floor</span></span><br>
+        </div></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Нажмите F5!</strong></p>
+    <ul><li>Повернитесь на месте: небо сдвигается, а стены стоят на месте</li>
+        <li>Посмотрите на пол: плитки уменьшаются к горизонту и чисто сходятся со стенами</li></ul></div>
+    <div class="highlight"><strong>Без неба? Используйте потолок.</strong> Если оставить <strong>Текстура неба</strong> пустой, можно вместо неё задать <strong>Текстура потолка</strong>:
+    она проецируется на потолок так же, как пол на землю, &mdash; хорошо для комнат в помещении. Если небо задано, оно всегда имеет приоритет.</div>
+    <div class="info">Нажмите «Далее», чтобы настроить вид.</div>
+</body>
+</html>
