@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 3: Zbieranie i unikanie</h1>
+    <p>Czas, żeby owoce i bomby naprawdę coś <em>robiły</em>. Dodamy trzy zasady:</p>
+    <ul>
+        <li>Dotknięcie owocu: <strong>+10 punktów</strong>, owoc znika</li>
+        <li>Dotknięcie bomby: <strong>sala zaczyna się od nowa</strong> &mdash; nic nie przepada
+        na zawsze, po prostu próbujesz jeszcze raz</li>
+        <li>Wynik jest widoczny na ekranie</li>
+    </ul>
+    <h2>Otwórz obiekt koszyka</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij dwukrotnie <code>obj_player</code>, aby otworzyć Edytor obiektów</li>
+            <li>Kliknij zakładkę <strong>Blockly</strong></li>
+        </ol>
+    </div>
+    <h2>Wyzeruj wynik na początku</h2>
+    <div class="step">
+        <p>Dodaj to zdarzenie, żeby wynik za każdym razem zaczynał od zera:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy utworzony</span><br>
+            <span class="block block-score block-indent">Ustaw wynik na <span class="block-num">0</span></span>
+        </div>
+    </div>
+    <h2>Zbieranie owocu (dodaj punkty i go zniszcz)</h2>
+    <div class="step">
+        <p>Dodaj zdarzenie <strong>kolizji</strong> z <code>obj_fruit</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy kolizja z obj_fruit</span><br>
+            <span class="block block-score block-indent">Dodaj <span class="block-num">10</span> do wyniku</span><br>
+            <span class="block block-instance block-indent">Zniszcz inną instancję</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Zniszcz inną instancję</strong> oznacza „zniszcz
+        owoc, którego właśnie dotknęliśmy” &mdash; nie koszyk.</p>
+    </div>
+    <h2>Dotknięcie bomby (zacznij od nowa)</h2>
+    <div class="step">
+        <p>Dodaj kolejne zdarzenie <strong>kolizji</strong>, tym razem z <code>obj_bomb</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy kolizja z obj_bomb</span><br>
+            <span class="block block-room block-indent">Uruchom poziom ponownie</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Uruchom poziom ponownie</strong> ustawia
+        wszystko dokładnie tak, jak było na początku &mdash; koszyk, każdy
+        owoc i każdą bombę. To nie kara, tylko nowa próba.</p>
+    </div>
+    <h2>Pokaż wynik na ekranie</h2>
+    <div class="step">
+        <p>Dodaj zdarzenie <strong>Gdy rysowanie</strong>, żeby wynik był widoczny podczas gry:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Gdy rysowanie</span><br>
+            <span class="block block-score block-indent">Wyświetl wynik na x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+        </div>
+    </div>
+    <div class="step">
+        <p>Twój <code>obj_player</code> ma teraz:
+        <strong>Gdy utworzony</strong>, <strong>Gdy rysowanie</strong>, <strong>dwie kolizje</strong>
+        i <strong>trzy zdarzenia klawiatury</strong> z etapu 1 &mdash; <strong>razem siedem bloków zdarzeń</strong>.</p>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Przetestuj swoją grę!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Naciśnij F5, aby zagrać!</strong></p>
+        <ul>
+            <li>Zbierz owoce &rarr; <strong>wynik rośnie</strong>, a owoc znika</li>
+            <li>Dotknij bomby &rarr; <strong>sala zaczyna się od nowa</strong>, a wynik wraca do zera</li>
+        </ul>
+    </div>
+    <div class="info">
+        Kliknij „Dalej”, aby dodać ekran zwycięstwa.
+    </div>
+</body>
+</html>

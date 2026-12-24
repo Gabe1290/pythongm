@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+        th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; font-size: 11px; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Dodatek: zaimportuj gotową grafikę</h1>
+
+    <p>Twoja gra działa już z kształtami, które narysowałeś sam &mdash; ta
+    strona jest całkowicie opcjonalna. PyGameMaker zawiera też zestaw
+    gotowych obrazków do tego samouczka, gdybyś wolał ich użyć
+    zamiast swoich rysunków (albo razem z nimi).</p>
+
+    <h2>Sprite'y, które możesz zamienić</h2>
+    <div class="step">
+        <table>
+            <tr><th>Sprite</th><th>Do czego służy</th></tr>
+            <tr><td><code>spr_basket</code></td><td>Koszyk</td></tr>
+            <tr><td><code>spr_fruit</code></td><td>Owoc do zebrania</td></tr>
+            <tr><td><code>spr_bomb</code></td><td>Bomba, której trzeba unikać</td></tr>
+        </table>
+    </div>
+
+    <h2>Jak zaimportować jeden</h2>
+    <div class="step">
+        <ol>
+            <li>W drzewie zasobów kliknij prawym przyciskiem sprite, który chcesz zamienić (na przykład <code>spr_fruit</code>)</li>
+            <li>Wybierz <strong>Importuj obraz...</strong></li>
+            <li>Przejdź do <code>Tutorials/16_fruit_basket/assets/</code> i wybierz
+            pasujący plik &mdash; ma dokładnie taką samą nazwę jak sprite
+            (na przykład <code>spr_fruit.png</code>)</li>
+        </ol>
+        <p>Zrób tak z tyloma z trzech sprite'ów, z iloma chcesz. Dla gry
+        nie ma znaczenia, czy sprite został narysowany, czy zaimportowany &mdash; w obu przypadkach działa
+        dokładnie tak samo.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Jeśli nie możesz znaleźć folderu assets:</strong> na niektórych szkolnych
+        komputerach PyGameMaker działa jako jeden gotowy program, a nie
+        z własnego folderu z plikami, i taki program może nie zostawić obrazków
+        tego samouczka w miejscu, które możesz przeglądać. Jeśli
+        <code>Importuj obraz...</code> nie znajduje folderu, to właśnie dlatego &mdash;
+        zapytaj nauczyciela albo zostaw kształty, które zrobiłeś. Ręcznie narysowany
+        owoc jest w porządku!
+    </div>
+</body>
+</html>

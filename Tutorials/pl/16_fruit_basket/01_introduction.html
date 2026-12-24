@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Koszyk owoców!</h1>
+    <div class="game-preview">
+        <img src="thumbnails/16_fruit_basket.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#127815;</p>
+        <p><strong>Zbierz wszystkie owoce &mdash; uważaj na bomby!</strong></p>
+        <p>Przesuwaj koszyk w lewo i w prawo, zbierz wszystkie owoce, żeby wygrać, i
+        trzymaj się z dala od bomb, bo inaczej będziesz musiał zacząć salę od nowa.</p>
+    </div>
+    <h2>Co zbudujemy</h2>
+    <p>Małą, ale kompletną grę: ruch, zbieranie, unikanie i wygrana. W grę
+    da się zagrać na końcu każdego etapu, więc możesz w każdej chwili przerwać i ją
+    przetestować.</p>
+    <h2>Jak działa ten samouczek</h2>
+    <div class="phase">
+        <strong>Etap 1 &mdash; Poruszający się koszyk</strong><br>
+        Utwórz koszyk, który przesuwa się w lewo i w prawo. Przetestuj go od razu!
+    </div>
+    <div class="phase">
+        <strong>Etap 2 &mdash; Owoce i bomby</strong><br>
+        Dodaj owoce do zebrania i bomby do unikania. Umieść je w sali.
+    </div>
+    <div class="phase">
+        <strong>Etap 3 &mdash; Zbieranie i unikanie</strong><br>
+        Zbieraj owoce, żeby zdobywać punkty; jeśli dotkniesz bomby, sala zaczyna się od nowa.
+    </div>
+    <div class="phase">
+        <strong>Etap 4 &mdash; Wygranie gry</strong><br>
+        Dodaj ekran zwycięstwa, który pojawia się, gdy zbierzesz wszystkie owoce.
+    </div>
+    <h2>Czego się nauczysz</h2>
+    <ul>
+        <li>Tworzenia sprite'ów, obiektów i sal</li>
+        <li>Używania zdarzeń klawiatury do sterowania graczem</li>
+        <li>Wykrywania kolizji między obiektami</li>
+        <li>Liczenia i wyświetlania wyniku</li>
+        <li>Uruchamiania sali ponownie i zmiany sali, żeby pokazać ekran zwycięstwa</li>
+        <li>Używania bloku <strong>Sprawdź liczbę instancji</strong>, żeby zobaczyć, ile obiektów zostało</li>
+    </ul>
+    <div class="highlight">
+        <strong>Bez zmiennych!</strong> Każdy blok w tej grze to
+        prosta akcja w jednym kroku &mdash; ruch, zbieranie, unikanie, wygrana. Nie musisz
+        nigdy tworzyć, nazywać ani pamiętać zmiennej, żeby ją zbudować.
+    </div>
+    <div class="highlight">
+        <strong>Potrzebny czas:</strong> około 10&ndash;15 minut
+    </div>
+    <div class="info">
+        <strong>Gotowy?</strong> Kliknij „Dalej”, aby zacząć budowę.
+    </div>
+</body>
+</html>

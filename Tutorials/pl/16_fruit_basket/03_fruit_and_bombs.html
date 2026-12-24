@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 2: Owoce i bomby</h1>
+    <p>Teraz dodamy owoce do zebrania i bomby do unikania. W przeciwieństwie do
+    innych gier tutaj nic nie spada ani nie porusza się samo &mdash;
+    owoce i bomby po prostu stoją w sali i czekają, aż koszyk
+    do nich dotrze.</p>
+    <h2>Utwórz sprite owocu</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij prawym przyciskiem na <strong>Sprite'y</strong> &rarr; <strong>Utwórz nowy sprite</strong></li>
+            <li>Nazwij go <code>spr_fruit</code></li>
+            <li>Otwórz Edytor sprite'ów i narysuj zielone kółko 26&times;26. Zapisz skrótem <strong>Ctrl+S</strong>.</li>
+        </ol>
+    </div>
+    <h2>Utwórz sprite bomby</h2>
+    <div class="step">
+        <ol>
+            <li>Powtórz powyższe kroki dla sprite'a o nazwie <code>spr_bomb</code></li>
+            <li>Narysuj ciemne kółko 26&times;26, żeby bomba była dobrze widoczna</li>
+        </ol>
+    </div>
+    <h2>Utwórz obiekt owocu</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij prawym przyciskiem na <strong>Obiekty</strong> &rarr; <strong>Utwórz nowy obiekt</strong></li>
+            <li>Nazwij go <code>obj_fruit</code></li>
+            <li>Ustaw jego sprite na <code>spr_fruit</code></li>
+        </ol>
+        <p>To wszystko &mdash; na razie bez zdarzeń. Owoc, który tylko stoi,
+        nie potrzebuje własnych bloków; całe zachowanie trafi do
+        koszyka, w następnym etapie.</p>
+    </div>
+    <h2>Utwórz obiekt bomby</h2>
+    <div class="step">
+        <ol>
+            <li>Utwórz kolejny obiekt o nazwie <code>obj_bomb</code></li>
+            <li>Ustaw jego sprite na <code>spr_bomb</code></li>
+        </ol>
+        <p>Tak samo jak owoc &mdash; tu też nie trzeba zdarzeń.</p>
+    </div>
+    <h2>Umieść je w sali</h2>
+    <div class="step">
+        <ol>
+            <li>Otwórz <code>room_main</code></li>
+            <li>Umieść <strong>5 owoców</strong> w rzędzie w dolnej części
+            sali, z odstępem między nimi &mdash; ale nie
+            dokładnie nad miejscem, w którym startuje koszyk</li>
+            <li>Umieść <strong>2 bomby</strong>, jedną blisko lewej krawędzi i
+            jedną blisko prawej, z dala od wszystkich owoców</li>
+            <li>Sprawdź, czy <code>obj_player</code> nadal jest na dole
+            pośrodku, z odrobiną wolnego miejsca wokół</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Wskazówka:</strong> ponieważ nic nie spada ani nie pojawia się na nowo, wszystko będzie
+            dokładnie tam, gdzie to postawiłeś, gdy
+            naciśniesz F5 &mdash; trzymaj bomby z dala od owoców, żeby zebranie
+            wszystkiego nigdy nie zmuszało cię do ryzyka, że którejś dotkniesz.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Przetestuj swoją grę!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Naciśnij F5, aby zagrać!</strong></p>
+        <ul>
+            <li>Owoce i bomby powinny stać nieruchomo w sali</li>
+            <li>Koszyk może poruszać się w lewo i w prawo między nimi</li>
+            <li>Dotknięcie ich na razie nic nie robi &mdash; to następny etap!</li>
+        </ul>
+    </div>
+    <div class="info">
+        Kliknij „Dalej”, aby zaprogramować zbieranie i unikanie.
+    </div>
+</body>
+</html>
