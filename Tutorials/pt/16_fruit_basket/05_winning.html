@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 4: Vencer o jogo</h1>
+    <p>Por enquanto você pode pegar frutas e desviar das bombas, mas não há como
+    <em>vencer</em>. Vamos resolver isso verificando a cada passo:
+    <strong>"Ainda sobra alguma fruta?"</strong> &mdash; se não sobrar nenhuma, vamos para uma
+    nova sala de vitória.</p>
+    <h2>Crie o sprite de vitória (opcional)</h2>
+    <div class="step">
+        <p>Se quiser um visual festivo, crie um sprite chamado <code>spr_win_text</code>.
+        Este passo é opcional &mdash; o texto desenhado no próximo passo funciona sem sprite.</p>
+    </div>
+    <h2>Crie o objeto do texto de vitória</h2>
+    <div class="step">
+        <ol>
+            <li>Clique com o botão direito em <strong>Objetos</strong> &rarr; <strong>Criar Novo Objeto</strong></li>
+            <li>Nomeie-o <code>obj_win_text</code></li>
+            <li>Abra a aba <strong>Blockly</strong> e adicione estes dois eventos:</li>
+        </ol>
+        <p style="margin-top: 8px;"><strong>Mostrar a mensagem de vitória:</strong></p>
+        <div class="blockly-group">
+            <span class="block block-event">Ao desenhar</span><br>
+            <span class="block block-draw block-indent">Desenhar texto <span class="block-text">YOU WIN!</span> em x:<span class="block-num">412</span> y:<span class="block-num">320</span></span><br>
+            <span class="block block-draw block-indent">Desenhar texto <span class="block-text">Press SPACE to play again</span> em x:<span class="block-num">340</span> y:<span class="block-num">400</span></span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Recomeçar com a barra de espaço:</strong></p>
+        <div class="blockly-group">
+            <span class="block block-event">Tecla pressionada: Espaço</span><br>
+            <span class="block block-game block-indent">Reiniciar jogo</span>
+        </div>
+    </div>
+    <h2>Crie a sala de vitória</h2>
+    <div class="step">
+        <ol>
+            <li>Clique com o botão direito em <strong>Salas</strong> &rarr; <strong>Criar Nova Sala</strong></li>
+            <li>Nomeie-a <code>room_win</code></li>
+            <li>Dê a ela uma cor de fundo festiva (verde-claro ou dourado)</li>
+            <li>Coloque uma instância de <code>obj_win_text</code> em qualquer lugar da sala (o desenho dela usa coordenadas fixas)</li>
+        </ol>
+    </div>
+    <h2>A verificação de vitória</h2>
+    <p>Agora a parte importante: a cada passo, a cesta verifica se ainda sobra alguma
+    fruta. Quando a contagem chega a zero, vamos para a sala de vitória.</p>
+    <div class="step">
+        <ol>
+            <li>Abra <code>obj_player</code></li>
+            <li>Clique na aba <strong>Blockly</strong></li>
+            <li>Adicione este evento <strong>A cada passo</strong>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">A cada passo</span><br>
+            <span class="block block-control block-indent">Testar número de instâncias Objeto: <span class="block-text">obj_fruit</span> Número: <span class="block-num">0</span> Comparação: igual</span><br>
+            <span class="block block-control block-indent">Início de bloco</span><br>
+            <span class="block block-room block-indent">Ir para a sala <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">Fim de bloco</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>O que isto faz:</strong> o bloco <strong>Testar número de instâncias</strong> olha a sala
+            e conta quantas instâncias de <code>obj_fruit</code> ainda existem. Quando você pegou
+            todas, a contagem é zero, a comparação <code>igual</code> a <code>0</code> é verdadeira e
+            a ação <strong>Ir para a sala</strong> é executada.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste o jogo completo!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
+        <ul>
+            <li>Pegue todas as frutas &rarr; aparece a tela <strong>YOU WIN!</strong></li>
+            <li>Encoste numa bomba &rarr; a sala começa de novo, nada se perde para sempre</li>
+            <li>Pressione <strong>ESPAÇO</strong> na tela de vitória para jogar de novo</li>
+        </ul>
+    </div>
+    <h2>Você construiu um jogo completo!</h2>
+    <p>Parabéns &mdash; é um ciclo de jogo completo com:</p>
+    <ul>
+        <li>Entrada do jogador (movimento pelo teclado)</li>
+        <li>Dois tipos de colisão (boa e ruim)</li>
+        <li>Uma pontuação que o jogador vê crescer</li>
+        <li>Um estado de vitória claro e um jeito gentil de tentar de novo</li>
+        <li>Nenhuma variável &mdash; cada bloco era uma única ação pronta</li>
+    </ul>
+    <div class="highlight">
+        <strong>Experimente depois:</strong> acrescente mais frutas, aproxime as bombas
+        umas das outras para deixar mais difícil, ou mude as cores no
+        Editor de Sprites. Cada mudança é só algo que você desenha ou
+        coloca &mdash; não há código para editar.
+    </div>
+</body>
+</html>
