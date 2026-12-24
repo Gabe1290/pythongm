@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: A barra de status</h1>
+    <p>Texto nos cantos serve, mas os jogos de tiro clássicos mantêm uma barra sólida ao longo da parte de baixo. São dois passos: <strong>abrir espaço</strong> e depois <strong>desenhar a barra</strong>.</p>
+    <h2>Passo 1: Abrir espaço</h2>
+    <div class="step"><p>A nossa sala tem 320 pixels de altura e queremos uma barra de 64 pixels. Então a vista 3D fica com <strong>320 &minus; 64 = 256</strong> pixels.
+    No evento <strong>Ao ser criado</strong> de <code>obj_player</code>, defina <strong>Altura da vista</strong> em <strong>Ativar vista Raycast</strong>:</p>
+        <div class="blockly-group"><span class="block block-event">Ao ser criado</span><br>
+        <span class="block block-view block-indent">Ativar vista Raycast &mdash; &hellip; Altura da vista <span class="block-num">256</span></span><br>
+        </div>
+        <p style="font-style: italic;">Deixada em 0, a vista 3D ocupa a janela inteira e a barra cobriria parte dela.</p></div>
+    <h2>Passo 2: Dar saúde ao jogador</h2>
+    <div class="step"><p>Em <strong>Início do jogo</strong>, adicione <strong>Definir saúde</strong> = 100 depois da pontuação e das vidas. A barra mostra esse número.</p></div>
+    <h2>Passo 3: Desenhar a barra</h2>
+    <div class="step"><p>No evento <strong>Ao desenhar</strong>, troque a pontuação e as vidas por uma só ação:</p>
+        <div class="blockly-group"><span class="block block-event">Ao desenhar</span><br>
+        <span class="block block-view block-indent">Desenhar HUD DOOM &mdash; X <span class="block-num">0</span> Y <span class="block-num">-1</span> Largura <span class="block-num">0</span> Altura <span class="block-num">64</span> Rótulo da saúde <span class="block-text">HEALTH</span> Rótulo da pontuação <span class="block-text">SCORE </span></span><br>
+        <span class="block block-move block-indent">Desenhar minimapa &mdash; X <span class="block-num">230</span> Y <span class="block-num">10</span> Tamanho <span class="block-num">80</span></span><br>
+        </div>
+        <ul><li><strong>Y = -1</strong> quer dizer "pôr a barra na parte de baixo da janela"</li>
+        <li><strong>Largura = 0</strong> quer dizer "largura total"</li>
+        <li><strong>Altura</strong> precisa ser igual à faixa que você reservou (64)</li></ul></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Pressione F5!</strong></p>
+    <ul><li>A vista 3D agora fica acima de uma barra escura que mostra uma barra de saúde verde com o seu número, a sua pontuação e as suas vidas</li>
+        <li>O minimapa continua no canto da vista 3D</li></ul></div>
+    <h2>Desafios</h2>
+    <div class="step"><ul>
+        <li>Faça o monstro tirar <strong>25 de saúde</strong> (<strong>Definir saúde</strong> &minus;25 relativo) em vez de uma vida, e encha a saúde de novo quando uma vida for perdida &mdash; como <code>raycast_3</code></li>
+        <li>Desenhe um <strong>rosto</strong> na barra: uma tira de sprite com quatro rostos, o mais saudável primeiro, definida como <strong>Sprite do rosto</strong> com <strong>Imagens do rosto</strong> = 4. O rosto muda quando a saúde cai</li>
+        <li>A barra tem um contador chamado <strong>Rótulo do objetivo</strong> ("Keys: "): conte as suas gemas numa variável de instância e dê o nome dela a <strong>Valor do objetivo</strong></li></ul></div>
+    <h2>Você terminou a série!</h2>
+    <ul><li>Os eventos Ao desenhar põem o HUD por cima da vista 3D</li><li><strong>Desenhar minimapa</strong> e <strong>Desenhar HUD DOOM</strong> fazem o trabalho pesado</li>
+        <li><strong>Altura da vista</strong> reserva espaço para uma barra</li></ul>
+    <div class="highlight"><strong>E agora?</strong> Abra os quatro exemplos <code>raycast_1</code> a <code>raycast_4</code> pela aba Bem-vindo: são versões prontas de tudo o que está nestas lições. E o mesmo projeto pode ser exportado para a web e para Android.</div>
+</body>
+</html>
