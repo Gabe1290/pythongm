@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Етап 3: Перевірка і налаштування</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте свою гру!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+    <ul>
+        <li>Кімната з’являється від <strong>першої особи</strong> &mdash; сірі стіни, блакитна стеля й темна підлога</li>
+        <li>Стрілки <strong>Вліво</strong> і <strong>Вправо</strong> повертають вас; <strong>Вгору</strong> і <strong>Вниз</strong> &mdash; ведуть уперед і назад</li>
+        <li>Ви натикаєтеся на стіни по краях і на три блоки посередині, а не проходите крізь них</li></ul></div>
+    <h2>Якщо щось виглядає не так</h2>
+    <table class="t"><tr><th>Що ви бачите</th><th>Імовірна причина</th></tr>
+    <tr><td>Звичайну кімнату згори</td><td>Немає події Коли створено з <strong>Увімкнути вигляд Raycast</strong>, або вона в об’єкті, якого немає в кімнаті</td></tr>
+    <tr><td>Ви проходите крізь стіни</td><td>Немає події <strong>Коли зіткнення з obj_wall</strong>, або <code>obj_wall</code> не позначено як <strong>Твердий</strong></td></tr>
+    <tr><td>Стіни виглядають неправильно або з’являються щілини</td><td>Блок стіни стоїть поза 32-піксельною сіткою, або <strong>Розмір клітинки</strong> не 32</td></tr>
+    <tr><td>Ви повертаєтеся не в той бік</td><td>Поміняйте місцями <code>3</code> і <code>-3</code> у двох подіях повороту</td></tr></table>
+    <h2>Експериментуйте</h2>
+    <div class="step"><p>Змінюйте по одній речі в <strong>Увімкнути вигляд Raycast</strong> і знову натискайте F5:</p><ul>
+        <li><strong>Поле зору</strong> &mdash; спробуйте 40 (як у телескопі) і 100 (дуже широко, трохи «риб’яче око»)</li>
+        <li><strong>Дальність промальовування</strong> &mdash; спробуйте 3: далекі стіни просто зникають у тлі</li>
+        <li><strong>Колір стін</strong>, <strong>Колір підлоги</strong>, <strong>Колір стелі</strong> &mdash; зробіть підземелля або базу на Марсі</li>
+        <li><strong>Стовпці</strong> &mdash; менше стовпців малюється швидше, але виглядає грубіше</li></ul></div>
+    <h2>Ви створили свій перший світ 2.5D!</h2>
+    <ul><li>Тверді блоки на 32-піксельній сітці стають стінами</li><li>Об’єкт гравця &mdash; це камера</li>
+        <li>Один кут погляду визначає і те, що ви бачите, і те, куди ви йдете</li></ul>
+    <div class="highlight"><strong>Наступний урок:</strong> стіни поки однотонно-сірі. В уроці <em>Текстури, небо й підлога</em> ви обкладете їх цеглою, додасте небо, що зсувається, і кам’яну підлогу.</div>
+</body>
+</html>
