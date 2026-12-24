@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Фруктове злиття!</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/15_fruit_fusion.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#127815;&#127829;&#127828;&#127817;</p>
+        <p><strong>Ловіть однакові фрукти, щоб вони росли &mdash; виростіть кавун і переможіть!</strong></p>
+        <p>Рухайте кошик ліворуч і праворуч. Спіймайте фрукт, такий самий, як той,
+        що вже маєте, і він зіллється в щось більше. Спіймайте не той
+        &mdash; і отримаєте лише крихітне очко; ви ніколи нічого не втрачаєте!</p>
+    </div>
+
+    <h2>Що ми створимо</h2>
+    <p>Кошик, у якому завжди лежить фрукт, спочатку вишня. Вишні,
+    полуниці й апельсини падають з неба. Спіймайте однаковий фрукт, і він
+    зіллється в наступний, більший. Зливайте далі аж до <strong>кавуна</strong>
+    &mdash; і ви перемогли! У гру можна грати наприкінці
+    кожного етапу, тож зупиняйтеся й перевіряйте її будь-коли.</p>
+
+    <h2>Як влаштований цей урок</h2>
+
+    <div class="phase">
+        <strong>Етап 1 &mdash; Кошик, що рухається</strong><br>
+        Створіть кошик і рухайте його ліворуч і праворуч. Перевірте одразу!
+    </div>
+
+    <div class="phase">
+        <strong>Етап 2 &mdash; Перше злиття</strong><br>
+        Додайте вишні, що падають. Спіймайте однакову, і ваш кошик стане полуницею.
+    </div>
+
+    <div class="phase">
+        <strong>Етап 3 &mdash; Друге злиття</strong><br>
+        Додайте полуниці, що падають, за точно тим самим рецептом, щоб дійти до апельсина.
+    </div>
+
+    <div class="phase">
+        <strong>Етап 4 &mdash; Перемога</strong><br>
+        Додайте апельсини, що падають. Злийте один у кавун &mdash; і з’явиться екран YOU WIN!
+    </div>
+
+    <div class="info">
+        <strong>Додатково (необов’язково):</strong> коли гра запрацює, остання сторінка
+        пояснює, як замінити ваші малюнки готовою піксельною графікою, що
+        постачається з цим уроком.
+    </div>
+
+    <h2>Чого ви навчитеся</h2>
+    <ul>
+        <li>Створювати спрайти, об’єкти й кімнати</li>
+        <li>Використовувати події клавіатури, щоб керувати гравцем</li>
+        <li>Виявляти зіткнення між об’єктами</li>
+        <li>Використовувати змінну, щоб пам’ятати, що ви несете</li>
+        <li>Блок <strong>Якщо / Інакше</strong>, який робить одне, коли щось
+        збігається, і інше, коли не збігається</li>
+        <li>Змінювати спрайт об’єкта під час гри</li>
+        <li>Вести рахунок і завершувати гру екраном перемоги</li>
+    </ul>
+
+    <div class="info">
+        <strong>Перш ніж почати:</strong> цьому урокові нічого не потрібно з
+        попередніх &mdash; це добрий перший проєкт. Тримайте урок відкритим з
+        одного боку екрана, а вікно PyGameMaker &mdash; з іншого.
+    </div>
+</body>
+</html>

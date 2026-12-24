@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Етап 4: Перемога</h1>
+
+    <p>Ще один фрукт, ще одне злиття &mdash; і цього разу, дійшовши
+    до самої верхівки, ви виграєте гру.</p>
+
+    <h2>Створіть спрайт і об’єкт апельсина</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть спрайт <code>spr_fruit_orange</code>, 32&times;32, помаранчеве коло</li>
+            <li>Створіть об’єкт <code>obj_fruit_orange</code> із цим спрайтом</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-move block-indent">встановити вертикальну швидкість на <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Інша подія: За межами кімнати</span><br>
+            <span class="block block-instance block-indent">Знищити цей екземпляр</span>
+        </div>
+        <div class="info">
+            Знову блок <strong>Інша подія:</strong> (категорія Події)
+            &mdash; виберіть «За межами кімнати» в його випадному списку.
+        </div>
+    </div>
+
+    <h2>Створіть генератор апельсинів</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть об’єкт <code>obj_spawn_orange</code> (без спрайта)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-control block-indent">Встановити будильник <span class="block-num">0</span> на <span class="block-num">150</span> кроків</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Коли будильник 0 спрацьовує</span><br>
+            <span class="block block-instance block-indent">Створити <span class="block-num">obj_fruit_orange</span> в x: <span class="block-num">випадкове ціле від 0 до 608</span>, y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">Встановити будильник <span class="block-num">0</span> на <span class="block-num">150</span> кроків</span>
+        </div>
+        <p><strong>608</strong>, бо апельсин завширшки <strong>32</strong>:
+        640&minus;32 = 608 &mdash; той самий розрахунок, що для вишні й полуниці,
+        лише з розміром цього фрукта.</p>
+        <ol>
+            <li>Відкрийте <code>room_main</code> і поставте один <code>obj_spawn_orange</code> будь-де</li>
+        </ol>
+        <p><strong>«Кавуна, що падає», немає</strong> &mdash; ні спрайта, ні генератора: кавун
+        &mdash; це лише те, на що перетворюється ваш кошик, а не те,
+        що падає з неба. Це фініш, а не інгредієнт.</p>
+    </div>
+
+    <h2>Збудуйте кімнату перемоги</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть об’єкт <code>obj_win_text</code> &mdash; спрайт йому не потрібен</li>
+            <li>Відкрийте його вкладку Blockly і додайте ці дві події:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли малювати</span><br>
+            <span class="block block-draw block-indent">Малювати текст <span class="block-text">YOU WIN! You made a watermelon!</span> в x: <span class="block-num">120</span> y: <span class="block-num">220</span></span><br>
+            <span class="block block-draw block-indent">Малювати текст <span class="block-text">Press SPACE to play again</span> в x: <span class="block-num">190</span> y: <span class="block-num">260</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіша натиснута: Пробіл</span><br>
+            <span class="block block-game block-indent">Перезапустити гру</span>
+        </div>
+        <ol>
+            <li>Створіть нову кімнату <code>room_win</code></li>
+            <li>Дайте їй яскравий святковий колір тла (світло-зелений або золотий)</li>
+            <li>Поставте в неї один екземпляр <code>obj_win_text</code> будь-де</li>
+        </ol>
+    </div>
+
+    <h2>Кошик несе кавун</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт <code>spr_basket_watermelon</code></li>
+            <li>Задайте розмір <strong>56&times;40</strong>, намалюйте ту саму миску, що й
+            раніше, і додайте всередину зелене коло зі смужками кавуна</li>
+        </ol>
+    </div>
+
+    <h2>Спіймати апельсин</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте вкладку Blockly об’єкта <code>obj_player</code> і додайте останню подію зіткнення:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_fruit_orange</span><br>
+            <span class="block block-control block-indent">Якщо змінна <span class="block-num">held_level</span> == <span class="block-num">3</span> тоді</span><br>
+            <span class="block block-instance block-indent2">Задати змінну Змінна: held_level Значення: <span class="block-num">4</span> Область: self Відносно: ні</span><br>
+            <span class="block block-score block-indent2">Додати до рахунку <span class="block-num">50</span></span><br>
+            <span class="block block-instance block-indent2">Встановити спрайт на <span class="block-num">spr_basket_watermelon</span></span><br>
+            <span class="block block-room block-indent2">Перейти до кімнати <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">інакше</span><br>
+            <span class="block block-score block-indent2">Додати до рахунку <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">Знищити інший екземпляр</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>Що це робить:</strong> той самий шаблон, що й у перших двох злиттях,
+            з одним новим рядком: щойно злиття вдається (апельсин ловить
+            апельсин), <strong>Перейти до кімнати room_win</strong> виконується саме там, усередині
+            гілки <em>Якщо</em>. Ніде немає окремого кроку «чи я переміг?»
+            &mdash; ви перемагаєте точно тоді, коли відбувається четверте злиття.
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте всю гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Спіймайте вишню &rarr; полуниця (+10)</li>
+            <li>Спіймайте полуницю &rarr; апельсин (+20)</li>
+            <li>Спіймайте апельсин &rarr; <strong>кавун &mdash; YOU WIN!</strong> (+50)</li>
+            <li>Натисніть <strong>ПРОБІЛ</strong> на екрані перемоги, щоб зіграти знову</li>
+        </ul>
+    </div>
+
+    <h2>Ви створили повну гру!</h2>
+    <p>Вітаємо &mdash; це повна гра зі злиттям, у якій є:</p>
+    <ul>
+        <li>Керування гравцем (рух клавіатурою)</li>
+        <li>Три види зіткнень, усі оброблені однаково</li>
+        <li>Змінна, що пам’ятає, що ви несете</li>
+        <li>Блок Якщо / Інакше, що вибирає між двома результатами</li>
+        <li>Спрайт об’єкта, що змінюється під час гри</li>
+        <li>Рахунок, що зростає, і чіткий екран перемоги</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Спробуйте пізніше:</strong> нехай фрукти падають швидше (зменште
+        числа будильників у генераторах), дайте кошику четвертий генератор для ще одного
+        виду фруктів перед кавуном або додайте життя, що зменшуються, коли ви
+        пропускаєте надто багато поспіль &mdash; кожна зміна &mdash; це лише число чи
+        блок, які можна змінити й перевірити.
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб перейти до необов’язкової додаткової сторінки про те, як замінити ваші малюнки
+        готовою графікою.
+    </div>
+</body>
+</html>
