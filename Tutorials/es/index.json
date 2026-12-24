@@ -188,6 +188,20 @@
                 "05_winning.html",
                 "06_import_sprites.html"
             ]
+        },
+        {
+            "title": "Cesta de frutas: ¡atrapa y esquiva!",
+            "folder": "16_fruit_basket",
+            "description": "Recoge todas las frutas y esquiva las bombas para ganar -- un juego completo hecho sin ninguna variable.",
+            "thumbnail": "thumbnails/16_fruit_basket.png",
+            "pages": [
+                "01_introduction.html",
+                "02_moving_basket.html",
+                "03_fruit_and_bombs.html",
+                "04_catching_and_avoiding.html",
+                "05_winning.html",
+                "06_import_sprites.html"
+            ]
         }
     ]
 }
