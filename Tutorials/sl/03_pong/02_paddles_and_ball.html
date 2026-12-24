@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 1: Loparja in žoga, ki se odbija</h1>
+
+    <p>Ustvarimo vse, kar potrebujemo za Pong, ki ga lahko igramo!</p>
+
+    <!-- ============= SPRITES ============= -->
+    <h2>Ustvarite sprite-e</h2>
+    <div class="step">
+        <p>Ustvarite te 3 sprite-e (narišite jih ali uvozite slike):</p>
+        <table>
+            <tr><th>Sprite</th><th>Velikost</th><th>Opis</th></tr>
+            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Majhen bel krog</td></tr>
+            <tr><td><code>spr_paddle</code></td><td>16&times;64</td><td>Visok ozek pravokotnik</td></tr>
+            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Siv blok</td></tr>
+        </table>
+    </div>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>Ustvarite objekte</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite <code>obj_wall</code> &mdash; sprite: <code>spr_wall</code>, označite <strong>Trdno</strong></li>
+            <li>Ustvarite <code>obj_paddle_left</code> &mdash; sprite: <code>spr_paddle</code>, označite <strong>Trdno</strong></li>
+            <li>Ustvarite <code>obj_paddle_right</code> &mdash; sprite: <code>spr_paddle</code>, označite <strong>Trdno</strong></li>
+            <li>Ustvarite <code>obj_ball</code> &mdash; sprite: <code>spr_ball</code>, »Trdno« pustite <strong>neoznačeno</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= LEFT PADDLE ============= -->
+    <h2>Sprogramirajte levi lopar (igralec 1: W/S)</h2>
+    <div class="step">
+        <p>Dvokliknite <code>obj_paddle_left</code> &rarr; zavihek <strong>Blockly</strong>.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: W (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: S (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: brez tipke</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_wall</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+    </div>
+
+    <!-- ============= RIGHT PADDLE ============= -->
+    <h2>Sprogramirajte desni lopar (igralec 2: puščici)</h2>
+    <div class="step">
+        <p>Dvokliknite <code>obj_paddle_right</code> &rarr; zavihek <strong>Blockly</strong>. Enaka zgradba, druge tipke:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica gor (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: Puščica dol (pridržano)</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Tipkovnica: brez tipke</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_wall</span><br>
+            <span class="block block-move block-indent">ustavi gibanje</span>
+        </div>
+    </div>
+
+    <!-- ============= BALL ============= -->
+    <h2>Sprogramirajte žogo</h2>
+    <div class="step">
+        <p>Dvokliknite <code>obj_ball</code> &rarr; zavihek <strong>Blockly</strong>.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-move block-indent">Premikaj se ali kot <span class="block-num">45</span> s hitrostjo <span class="block-num">6</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_wall</span><br>
+            <span class="block block-move block-indent">Odbij se</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_paddle_left</span><br>
+            <span class="block block-move block-indent">Odbij se</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_paddle_right</span><br>
+            <span class="block block-move block-indent">Odbij se</span>
+        </div>
+    </div>
+
+    <!-- ============= ROOM ============= -->
+    <h2>Ustvarite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite novo sobo z imenom <code>room_pong</code> (640&times;480)</li>
+            <li>Postavite <code>obj_wall</code> vzdolž <strong>zgornjega in spodnjega</strong> roba</li>
+            <li>Postavite <code>obj_paddle_left</code> ob levi rob, navpično na sredino</li>
+            <li>Postavite <code>obj_paddle_right</code> ob desni rob, navpično na sredino</li>
+            <li>Postavite <code>obj_ball</code> na sredino sobe</li>
+        </ol>
+    </div>
+
+    <pre>
++--[STENA STENA STENA STENA STENA]--+
+|                                     |
+|  [I1]                        [I2]  |
+|  [  ]         (o)            [  ]  |
+|  [  ]                        [  ]  |
+|                                     |
++--[STENA STENA STENA STENA STENA]--+</pre>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li><strong>Igralec 1:</strong> W (gor) in S (dol)</li>
+            <li><strong>Igralec 2:</strong> puščica gor in puščica dol</li>
+            <li>Žoga se odbija od sten in loparjev</li>
+            <li>Žoga odleti čez stranska robova &mdash; gola dodamo v naslednjem koraku!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da dodate gola in točke.
+    </div>
+</body>
+</html>
