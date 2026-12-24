@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Етап 1: Самоцвіти й рахунок</h1>
+    <div class="info"><strong>Добра новина:</strong> щоб об’єкти з’явилися у 2.5D, нічого особливого робити не треба.
+    Кожен <em>видимий нетвердий</em> об’єкт зі спрайтом автоматично малюється як білборд.
+    (Стіни тверді, тож вони стають стінами; ваш гравець &mdash; камера, тож його ніколи не видно.)</div>
+    <h2>Створіть самоцвіт</h2>
+    <div class="step"><ol>
+        <li>Намалюйте жовтий спрайт у формі діаманта розміром <strong>16&times;16</strong> з назвою <code>spr_gem</code></li>
+        <li>Створіть об’єкт <code>obj_gem</code> із цим спрайтом. Не позначайте <strong>Твердий</strong>.</li>
+        <li>Додайте подію <strong>Коли зіткнення з obj_player</strong>:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Коли зіткнення з obj_player</span><br>
+        <span class="block block-move block-indent">Знищити цей екземпляр</span><br>
+        </div>
+        <ol start="4"><li>Додайте до <code>obj_gem</code> подію <strong>Коли знищено</strong>. Вона виконується щоразу, коли самоцвіт зникає:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Коли знищено</span><br>
+        <span class="block block-move block-indent">Додати до рахунку <span class="block-num">10</span></span><br>
+        </div></div>
+    <h2>Підготуйте рахунок і життя</h2>
+    <div class="step"><ol>
+        <li>Відкрийте <code>obj_player</code> і додайте подію <strong>Інша подія: Початок гри</strong>:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Інша подія: Початок гри</span><br>
+        <span class="block block-move block-indent">Встановити рахунок на <span class="block-num">0</span></span><br>
+        <span class="block block-move block-indent">Встановити життя на <span class="block-num">3</span></span><br>
+        </div>
+        <div class="highlight"><strong>Чому Початок гри, а не Коли створено?</strong> Коли створено виконується знову щоразу, коли кімната починається спочатку &mdash; а ми перезапускатимемо кімнату щоразу, коли ви втрачаєте життя.
+        Якби життя задавалися як 3 у Коли створено, ви отримували б усі три життя знову після кожної смерті. <strong>Початок гри</strong> виконується лише раз, коли гра починається.</div></div>
+    <h2>Розставте самоцвіти</h2>
+    <div class="step"><p>Відкрийте кімнату й поставте кілька самоцвітів у вільних коридорах. Тримайте їх подалі від блоків стіни.
+    У цьому уроці гравець починає вгорі ліворуч, дивлячись праворуч, тож поставте перший самоцвіт прямо перед ним.</p></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Перевірте!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Натисніть F5!</strong></p>
+    <ul><li>Самоцвіти ширяють перед вами й більшають, коли ви наближаєтеся</li>
+        <li>Пройдіть крізь один: він зникає, а ви отримуєте 10 очок</li>
+        <li>Поверніться так, щоб між вами й самоцвітом була стіна: самоцвіт <strong>схований</strong>, доки стіна його закриває</li></ul></div>
+    <div class="info"><strong>Де мій рахунок?</strong> 3D-вигляд сам його не малює &mdash; це тема наступного уроку.</div>
+    <div class="info">Натисніть «Далі», щоб додати небезпеку.</div>
+</body>
+</html>
