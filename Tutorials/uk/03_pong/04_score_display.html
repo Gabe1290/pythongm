@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 3: Показ рахунку</h1>
+
+    <p>Додамо ігровий контролер, який задає початковий рахунок і показує його на екрані.</p>
+
+    <!-- ============= SCORE CONTROLLER ============= -->
+    <h2>Створіть контролер рахунку</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий об’єкт з назвою <code>obj_score</code></li>
+            <li><strong>Спрайт не потрібен</strong></li>
+        </ol>
+    </div>
+
+    <h2>Задайте початковий рахунок</h2>
+    <div class="step">
+        <p>Двічі клацніть на <code>obj_score</code> &rarr; вкладка <strong>Blockly</strong>.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-score block-indent">Задати змінну Змінна: p1score Значення: <span class="block-num">0</span> Область: глобальна Відносно: ні</span><br>
+            <span class="block block-score block-indent">Задати змінну Змінна: p2score Значення: <span class="block-num">0</span> Область: глобальна Відносно: ні</span>
+        </div>
+    </div>
+
+    <h2>Малюйте рахунок на екрані</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли малювати</span><br>
+            <span class="block block-score block-indent">Задати колір малювання Колір: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-score block-indent">Малювати текст "Гравець 1:" в x: <span class="block-num">10</span> y: <span class="block-num">40</span></span><br>
+            <span class="block block-score block-indent">Намалювати змінну X: <span class="block-num">100</span> Y: <span class="block-num">40</span> Змінна: global.p1score</span><br>
+            <span class="block block-score block-indent">Малювати текст "Гравець 2:" в x: <span class="block-num">10</span> y: <span class="block-num">60</span></span><br>
+            <span class="block block-score block-indent">Намалювати змінну X: <span class="block-num">100</span> Y: <span class="block-num">60</span> Змінна: global.p2score</span>
+        </div>
+    </div>
+
+    <!-- ============= PLACE IN ROOM ============= -->
+    <h2>Поставте в кімнату</h2>
+    <div class="step">
+        <p>Відкрийте <code>room_pong</code> і поставте <code>obj_score</code> будь-де
+        (у нього немає спрайта, він лише малює текст).</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Вітаємо! Випробуйте готову гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li><strong>Гравець 1:</strong> W (угору) і S (униз)</li>
+            <li><strong>Гравець 2:</strong> стрілка вгору і стрілка вниз</li>
+            <li>Рахунок показано в лівому верхньому куті</li>
+            <li>Хто пропустить м’яч, той дає суперникові очко!</li>
+        </ul>
+    </div>
+
+    <div class="challenge">
+        <strong>Ідеї для завдань:</strong>
+        <ul>
+            <li>Нехай м’яч прискорюється після кожного розіграшу</li>
+            <li>Завершуйте гру, коли один із гравців набере 10 очок</li>
+            <li>Додайте для краси центральну лінію</li>
+            <li>Нехай кут польоту м’яча залежить від того, куди він влучив у ракетку</li>
+        </ul>
+    </div>
+</body>
+</html>

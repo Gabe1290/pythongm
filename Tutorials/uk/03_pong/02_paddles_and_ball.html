@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 1: Ракетки й м’яч, що відскакує</h1>
+
+    <p>Створімо все, що потрібно для Pong, у який можна грати!</p>
+
+    <!-- ============= SPRITES ============= -->
+    <h2>Створіть спрайти</h2>
+    <div class="step">
+        <p>Створіть ці 3 спрайти (намалюйте їх або імпортуйте зображення):</p>
+        <table>
+            <tr><th>Спрайт</th><th>Розмір</th><th>Опис</th></tr>
+            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Маленьке біле коло</td></tr>
+            <tr><td><code>spr_paddle</code></td><td>16&times;64</td><td>Високий вузький прямокутник</td></tr>
+            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Сірий блок</td></tr>
+        </table>
+    </div>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>Створіть об’єкти</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть <code>obj_wall</code> &mdash; спрайт: <code>spr_wall</code>, позначте <strong>Твердий</strong></li>
+            <li>Створіть <code>obj_paddle_left</code> &mdash; спрайт: <code>spr_paddle</code>, позначте <strong>Твердий</strong></li>
+            <li>Створіть <code>obj_paddle_right</code> &mdash; спрайт: <code>spr_paddle</code>, позначте <strong>Твердий</strong></li>
+            <li>Створіть <code>obj_ball</code> &mdash; спрайт: <code>spr_ball</code>, «Твердий» залиште <strong>без позначки</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= LEFT PADDLE ============= -->
+    <h2>Запрограмуйте ліву ракетку (гравець 1: W/S)</h2>
+    <div class="step">
+        <p>Двічі клацніть на <code>obj_paddle_left</code> &rarr; вкладка <strong>Blockly</strong>.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: W (утримується)</span><br>
+            <span class="block block-move block-indent">встановити вертикальну швидкість на <span class="block-num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: S (утримується)</span><br>
+            <span class="block block-move block-indent">встановити вертикальну швидкість на <span class="block-num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Жодної клавіші</span><br>
+            <span class="block block-move block-indent">зупинити рух</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_wall</span><br>
+            <span class="block block-move block-indent">зупинити рух</span>
+        </div>
+    </div>
+
+    <!-- ============= RIGHT PADDLE ============= -->
+    <h2>Запрограмуйте праву ракетку (гравець 2: стрілки)</h2>
+    <div class="step">
+        <p>Двічі клацніть на <code>obj_paddle_right</code> &rarr; вкладка <strong>Blockly</strong>. Та сама будова, але інші клавіші:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вгору (утримується)</span><br>
+            <span class="block block-move block-indent">встановити вертикальну швидкість на <span class="block-num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вниз (утримується)</span><br>
+            <span class="block block-move block-indent">встановити вертикальну швидкість на <span class="block-num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Жодної клавіші</span><br>
+            <span class="block block-move block-indent">зупинити рух</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_wall</span><br>
+            <span class="block block-move block-indent">зупинити рух</span>
+        </div>
+    </div>
+
+    <!-- ============= BALL ============= -->
+    <h2>Запрограмуйте м’яч</h2>
+    <div class="step">
+        <p>Двічі клацніть на <code>obj_ball</code> &rarr; вкладка <strong>Blockly</strong>.</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-move block-indent">Рухатись або кут <span class="block-num">45</span> зі швидкістю <span class="block-num">6</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_wall</span><br>
+            <span class="block block-move block-indent">Відскок</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_paddle_left</span><br>
+            <span class="block block-move block-indent">Відскок</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_paddle_right</span><br>
+            <span class="block block-move block-indent">Відскок</span>
+        </div>
+    </div>
+
+    <!-- ============= ROOM ============= -->
+    <h2>Створіть кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть нову кімнату з назвою <code>room_pong</code> (640&times;480)</li>
+            <li>Розставте <code>obj_wall</code> уздовж <strong>верхнього й нижнього</strong> країв</li>
+            <li>Поставте <code>obj_paddle_left</code> біля лівого краю, посередині по вертикалі</li>
+            <li>Поставте <code>obj_paddle_right</code> біля правого краю, посередині по вертикалі</li>
+            <li>Поставте <code>obj_ball</code> у центр кімнати</li>
+        </ol>
+    </div>
+
+    <pre>
++--[СТІНА СТІНА СТІНА СТІНА СТІНА]--+
+|                                     |
+|  [Г1]                        [Г2]  |
+|  [  ]         (o)            [  ]  |
+|  [  ]                        [  ]  |
+|                                     |
++--[СТІНА СТІНА СТІНА СТІНА СТІНА]--+</pre>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Випробуйте гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li><strong>Гравець 1:</strong> W (угору) і S (униз)</li>
+            <li><strong>Гравець 2:</strong> стрілка вгору і стрілка вниз</li>
+            <li>М’яч відскакує від стін і ракеток</li>
+            <li>М’яч вилітає за бокові краї &mdash; ворота ми додамо далі!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати ворота й рахунок.
+    </div>
+</body>
+</html>
