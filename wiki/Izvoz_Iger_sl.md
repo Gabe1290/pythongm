@@ -99,10 +99,10 @@ Ustvarite eno samo datoteko HTML, ki deluje v spletnih brskalnikih.
 
 ### Kako izvoziti
 
-1. Pojdite na **Datoteka → Izvozi kot HTML5…**
-2. Izberite izhodno mesto
-3. Izberite možnosti (kompresija itd.)
-4. Kliknite Izvozi
+1. Pojdite na **Datoteka → Izvozi kot HTML5...**
+2. Če igra uporablja kodo Python, izberite, ali naj datoteka vsebuje okolje Python
+   (okoli 14 MB več, a igra potem deluje brez povezave)
+3. Izberite, kam shranite datoteko `.html`
 
 ### Kaj se ustvari
 
@@ -222,39 +222,21 @@ toolchain create MojaIgra ~/ios_projekt
 
 ## Izvoz projekta (.zip)
 
-Delite sam **projekt, ki ga je mogoče urejati** (ne prevedene igre): uporabite
-**Datoteka → Izvozi projekt…** (Ctrl+E), da ustvarite arhiv `.zip`, ki ga lahko nekdo
-drug znova odpre v PyGameMakerju. Idealno za sodelovanje, varnostne kopije ali oddajo
-šolskih nalog.
+Če želite deliti sam **urejljivi projekt** (ne izdelane igre), uporabite **Datoteka → Izvozi kot Zip...**
+ali izberite `.zip` projekta v **Datoteka → Izvozi projekt...** (Ctrl+E). Nekdo drug lahko arhiv odpre
+v PyGameMakerju. Odlično za skupinsko delo, varnostne kopije ali oddajo šolske naloge.
 
 ---
 
-## Nastavitve izvoza
+## Možnosti izvoza
 
-### Splošne nastavitve
+Okno **Datoteka → Izvozi projekt...** ima pod **Možnosti izvoza** tri potrditvena polja:
 
-| Nastavitev | Opis |
-|------------|------|
-| **Ime igre** | Ime, prikazano v naslovni vrstici/aplikaciji |
-| **Ikona** | Ikona aplikacije (Windows/mobilno) |
-| **Različica** | Številka različice (1.0.0) |
-| **Avtor** | Ime razvijalca |
-
-### Nastavitve Windows
-
-| Nastavitev | Opis |
-|------------|------|
-| **Konzola** | Prikaži okno konzole (za razhroščevanje) |
-| **Ena datoteka** | En sam .exe proti mapi z _internal |
-| **UPX** | Stisni z UPX (manjša velikost) |
-
-### Nastavitve HTML5
-
-| Nastavitev | Opis |
-|------------|------|
-| **Kompresija** | Omogoči kompresijo gzip |
-| **Celozaslonski način** | Zaženi v celozaslonskem načinu |
-| **Dotikovni kontrolniki** | Prikaži zaslonske kontrolnike |
+| Možnost | Učinek |
+|---------|--------|
+| **Vključi vire** | Trenutno brez učinka: viri so vedno vključeni |
+| **Optimiziraj za izdajo** | Namizne različice (Windows, Linux, macOS): stisni program z UPX, če je nameščen |
+| **Vključi podatke za razhroščevanje** | Namizne različice: obdrži okno konzole, da so sporočila o napakah vidna. Android: obdrži mapo za gradnjo |
 
 ---
 

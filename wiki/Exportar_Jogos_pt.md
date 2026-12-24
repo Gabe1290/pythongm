@@ -100,10 +100,10 @@ Crie um único ficheiro HTML que funciona nos navegadores web.
 
 ### Como exportar
 
-1. Vá a **Ficheiro → Exportar como HTML5…**
-2. Escolha uma localização de saída
-3. Selecione as opções (compressão, etc.)
-4. Clique em Exportar
+1. Vá em **Arquivo → Exportar como HTML5...**
+2. Se o jogo usa código Python, escolha se quer incluir o ambiente Python no arquivo
+   (cerca de 14 MB a mais, mas o jogo funciona sem internet)
+3. Escolha onde salvar o arquivo `.html`
 
 ### O que é criado
 
@@ -223,39 +223,21 @@ toolchain create MeuJogo ~/projeto_ios
 
 ## Exportação do projeto (.zip)
 
-Partilhe o próprio **projeto editável** (não um jogo compilado): utilize
-**Ficheiro → Exportar projeto…** (Ctrl+E) para criar um arquivo `.zip` que outra
-pessoa pode reabrir no PyGameMaker. Ideal para a colaboração, cópias de segurança ou
-a entrega de trabalhos escolares.
+Para compartilhar o **projeto editável** em si (não um jogo compilado), use **Arquivo → Exportar como Zip...**,
+ou escolha o `.zip` do projeto em **Arquivo → Exportar Projeto...** (Ctrl+E). Outra pessoa pode abrir o
+arquivo no PyGameMaker. Ótimo para trabalhar em grupo, fazer backups ou entregar um trabalho escolar.
 
 ---
 
 ## Opções de exportação
 
-### Definições gerais
+A janela **Arquivo → Exportar Projeto...** tem três caixas de seleção em **Opções de exportação**:
 
-| Definição | Descrição |
-|-----------|-----------|
-| **Nome do jogo** | Nome apresentado na barra de título/app |
-| **Ícone** | Ícone da aplicação (Windows/móvel) |
-| **Versão** | Número de versão (1.0.0) |
-| **Autor** | Nome do programador |
-
-### Definições do Windows
-
-| Definição | Descrição |
-|-----------|-----------|
-| **Consola** | Mostrar a janela da consola (para depuração) |
-| **Ficheiro único** | Um só .exe vs. pasta com _internal |
-| **UPX** | Comprimir com UPX (tamanho reduzido) |
-
-### Definições do HTML5
-
-| Definição | Descrição |
-|-----------|-----------|
-| **Compressão** | Ativar a compressão gzip |
-| **Ecrã inteiro** | Iniciar em modo de ecrã inteiro |
-| **Controlos táteis** | Mostrar os controlos no ecrã |
+| Opção | Efeito |
+|-------|--------|
+| **Incluir recursos** | Sem efeito por enquanto: os recursos são sempre incluídos |
+| **Otimizar para lançamento** | Versões para desktop (Windows, Linux, macOS): comprimir o programa com UPX, se estiver instalado |
+| **Incluir informações de depuração** | Versões para desktop: manter uma janela de console, para ver as mensagens de erro. Android: manter a pasta de compilação |
 
 ---
 

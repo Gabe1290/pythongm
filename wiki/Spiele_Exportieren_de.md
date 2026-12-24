@@ -101,10 +101,10 @@ Erstellen Sie eine einzelne HTML-Datei, die in Webbrowsern läuft.
 
 ### So exportieren Sie
 
-1. Gehen Sie zu **Datei → Als HTML5 exportieren…**
-2. Wählen Sie einen Speicherort
-3. Wählen Sie Optionen (Komprimierung usw.)
-4. Klicken Sie auf Exportieren
+1. Gehen Sie zu **Datei → Als HTML5 exportieren...**
+2. Wenn das Spiel Python-Code verwendet, wählen Sie, ob die Python-Laufzeit in die Datei kommt
+   (etwa 14 MB mehr, dafür läuft das Spiel dann offline)
+3. Wählen Sie, wo die `.html`-Datei gespeichert wird
 
 ### Was erstellt wird
 
@@ -224,39 +224,21 @@ toolchain create MeinSpiel ~/ios_projekt
 
 ## Projekt-Export (.zip)
 
-Teilen Sie das **bearbeitbare Projekt** selbst (kein kompiliertes Spiel):
-Verwenden Sie **Datei → Projekt exportieren…** (Strg+E), um ein `.zip`-Archiv zu
-erstellen, das jemand anderes wieder in PyGameMaker öffnen kann. Ideal für
-Zusammenarbeit, Backups oder die Abgabe von Schularbeiten.
+Um das **bearbeitbare Projekt** selbst (kein fertiges Spiel) weiterzugeben, verwenden Sie **Datei → Als Zip exportieren...**
+oder wählen Sie das Projekt-`.zip` in **Datei → Projekt exportieren...** (Strg+E). Jemand anderes kann das Archiv
+in PyGameMaker öffnen. Gut für Zusammenarbeit, Sicherungen oder die Abgabe von Schularbeiten.
 
 ---
 
-## Export-Einstellungen
+## Exportoptionen
 
-### Allgemeine Einstellungen
+Das Fenster **Datei → Projekt exportieren...** hat unter **Exportoptionen** drei Kontrollkästchen:
 
-| Einstellung | Beschreibung |
-|-------------|--------------|
-| **Spielname** | In Titelleiste/App angezeigter Name |
-| **Symbol** | Anwendungssymbol (Windows/Mobil) |
-| **Version** | Versionsnummer (1.0.0) |
-| **Autor** | Name des Entwicklers |
-
-### Windows-Einstellungen
-
-| Einstellung | Beschreibung |
-|-------------|--------------|
-| **Konsole** | Konsolenfenster anzeigen (zum Debuggen) |
-| **Eine Datei** | Einzelne .exe vs. Ordner mit _internal |
-| **UPX** | Mit UPX komprimieren (kleinere Größe) |
-
-### HTML5-Einstellungen
-
-| Einstellung | Beschreibung |
-|-------------|--------------|
-| **Komprimierung** | gzip-Komprimierung aktivieren |
-| **Vollbild** | Im Vollbildmodus starten |
-| **Touch-Steuerung** | Bildschirmsteuerung anzeigen |
+| Option | Wirkung |
+|--------|---------|
+| **Assets einbeziehen** | Derzeit ohne Wirkung: die Assets werden immer einbezogen |
+| **Für Veröffentlichung optimieren** | Desktop-Builds (Windows, Linux, macOS): das Programm mit UPX komprimieren, falls installiert |
+| **Debug-Informationen einbeziehen** | Desktop-Builds: ein Konsolenfenster behalten, damit Fehlermeldungen sichtbar sind. Android: den Build-Ordner behalten |
 
 ---
 

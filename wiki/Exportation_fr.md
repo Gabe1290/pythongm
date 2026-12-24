@@ -101,10 +101,10 @@ Créez un fichier HTML unique qui fonctionne dans les navigateurs web.
 
 ### Comment exporter
 
-1. Allez dans **Fichier → Exporter en HTML5…**
-2. Choisissez un emplacement de sortie
-3. Sélectionnez les options (compression, etc.)
-4. Cliquez sur Exporter
+1. Allez dans **Fichier → Exporter en HTML5...**
+2. Si le jeu utilise du code Python, choisissez d'inclure ou non l'environnement Python dans le fichier
+   (environ 14 Mo de plus, mais le jeu fonctionne alors hors ligne)
+3. Choisissez où enregistrer le fichier `.html`
 
 ### Ce qui est créé
 
@@ -224,39 +224,21 @@ toolchain create MonJeu ~/projet_ios
 
 ## Exportation du projet (.zip)
 
-Partagez le **projet modifiable** lui-même (pas un jeu compilé) : utilisez
-**Fichier → Exporter le projet…** (Ctrl+E) pour créer une archive `.zip` que
-quelqu'un d'autre peut rouvrir dans PyGameMaker. Idéal pour la collaboration, les
-sauvegardes ou la remise d'un travail scolaire.
+Pour partager le **projet modifiable** lui-même (pas un jeu compilé), utilisez **Fichier → Exporter en Zip...**,
+ou choisissez le `.zip` du projet dans **Fichier → Exporter le projet...** (Ctrl+E). Quelqu'un d'autre peut ouvrir
+l'archive dans PyGameMaker. Idéal pour le travail à plusieurs, les sauvegardes ou la remise d'un travail scolaire.
 
 ---
 
-## Paramètres d'exportation
+## Options d'export
 
-### Paramètres généraux
+La fenêtre **Fichier → Exporter le projet...** a trois cases à cocher sous **Options d'export** :
 
-| Paramètre | Description |
-|-----------|-------------|
-| **Nom du jeu** | Nom affiché dans la barre de titre/l'app |
-| **Icône** | Icône de l'application (Windows/mobile) |
-| **Version** | Numéro de version (1.0.0) |
-| **Auteur** | Nom du développeur |
-
-### Paramètres Windows
-
-| Paramètre | Description |
-|-----------|-------------|
-| **Console** | Afficher la fenêtre console (pour le débogage) |
-| **Un fichier** | Un seul .exe vs. dossier avec _internal |
-| **UPX** | Compresser avec UPX (taille réduite) |
-
-### Paramètres HTML5
-
-| Paramètre | Description |
-|-----------|-------------|
-| **Compression** | Activer la compression gzip |
-| **Plein écran** | Démarrer en mode plein écran |
-| **Contrôles tactiles** | Afficher les contrôles à l'écran |
+| Option | Effet |
+|--------|-------|
+| **Inclure les ressources** | Aucun effet pour l'instant : les ressources sont toujours incluses |
+| **Optimiser pour la publication** | Versions de bureau (Windows, Linux, macOS) : compresse le programme avec UPX s'il est installé |
+| **Inclure les informations de débogage** | Versions de bureau : garde une fenêtre de console, pour voir les messages d'erreur. Android : garde le dossier de compilation |
 
 ---
 

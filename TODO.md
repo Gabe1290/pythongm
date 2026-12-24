@@ -962,6 +962,13 @@ Two translation gaps found the same day, same area:
   in `widgets/asset_tree/asset_tree_widget.py`), so French reads "Créer un nouveau Object...". Needs one
   whole string per type (gender differs: un nouvel objet, une nouvelle salle) in all ten languages.
 
+## Export dialog: the "Include Assets" check box does nothing (found 2026-12-24)
+
+`core/ide/_export.py` stores `include_assets` in the export options, but no exporter reads it:
+every export always includes every asset. Either remove the check box or make it mean something
+(the other two, Optimize for Release and Include Debug Info, are read). The wiki's
+Exporting-Games page says it has no effect.
+
 ## Tutorials
 
 ### ~~Breakout lesson names the wrong toolbox categories~~ (DONE 2026-12-18 for en, fr, de, es, pl, pt; found 2026-12-14, W12 of WEB_IDE_LITE_PLAN)

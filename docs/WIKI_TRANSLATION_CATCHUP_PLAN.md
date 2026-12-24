@@ -38,14 +38,18 @@ technical identifiers stay English; never hand-edit generated pages
 
 ## Part B -- the other seven languages (de, es, it, pt, ru, uk, sl)
 
-- [ ] B1 Room-Editor: all seven have 23 of 30. **The English page was corrected in `3b5d8f3d`**
+- [x] B1 Room-Editor (done 2026-12-24, `11c22740`, `5a874a19`; de `17cfe62a`): all seven have 23 of 30. **The English page was corrected in `3b5d8f3d`**
   (it described an older editor: Ctrl-click, arrow-key nudging, a Speed field, a Delete menu...),
   so each translation must be rewritten from the new English, not just topped up. Use
   `Editeur_Salles_fr.md` as the model and each language's `.ts` labels. One commit per language
   is fine.
-- [ ] B2 Object-Editor: de 24, the others 25 of 26 (check which).
-- [ ] B3 Exporting-Games: every translation has 44 sections, English 43 -- find the extra
-  one (a section English dropped?) and decide.
+- [x] B2 Object-Editor (done 2026-12-24): the English page was wrong too (properties, event
+  names, mouse events that never fire -- filed in TODO.md); fixed with French in `17891eba`, then
+  the seven rewritten from it (`5e5c160d`, `adbf4da5`). All nine have 26 sections.
+- [x] B3 Exporting-Games (done 2026-12-24): English had dropped the project `.zip` section,
+  and every page described export settings that do not exist (game name, icon, gzip, full
+  screen...). All nine now show the real Export Options and the real HTML5 steps; 41 sections each.
+  The dead Include Assets check box is filed in TODO.md.
 - [ ] B4 Events-and-Actions: same sections, 251 vs 265 lines -- find what English added.
 
 ## Part C -- pages that exist only in English and French

@@ -102,9 +102,9 @@ Create a single HTML file that runs in web browsers.
 ### How to Export
 
 1. Go to **File → Export as HTML5…**
-2. Choose an output location
-3. Select options (compression, etc.)
-4. Click Export
+2. If the game uses Python code, choose whether to put the Python runtime in the file
+   (about 14 MB more, but the game then works offline)
+3. Choose where to save the `.html` file
 
 ### What's Created
 
@@ -222,32 +222,23 @@ toolchain create MyGame ~/ios_project
 
 ---
 
-## Export Settings
+## Project Export (.zip)
 
-### General Settings
+To share the **editable project** itself (not a built game), use **File → Export as Zip...**,
+or choose the project `.zip` in **File → Export Project...** (Ctrl+E). Someone else can open the
+archive in PyGameMaker. Good for working together, backups, or handing in schoolwork.
 
-| Setting | Description |
-|---------|-------------|
-| **Game Name** | Name shown in title bar/app |
-| **Icon** | Application icon (Windows/mobile) |
-| **Version** | Version number (1.0.0) |
-| **Author** | Developer name |
+---
 
-### Windows Settings
+## Export Options
 
-| Setting | Description |
-|---------|-------------|
-| **Console** | Show console window (for debugging) |
-| **One File** | Single .exe vs. folder with _internal |
-| **UPX** | Compress with UPX (smaller size) |
+The **File → Export Project...** dialog has three check boxes under **Export Options**:
 
-### HTML5 Settings
-
-| Setting | Description |
-|---------|-------------|
-| **Compression** | Enable gzip compression |
-| **Fullscreen** | Start in fullscreen mode |
-| **Touch Controls** | Show on-screen controls |
+| Option | Effect |
+|--------|--------|
+| **Include Assets** | No effect at the moment: the assets are always included |
+| **Optimize for Release** | Desktop builds (Windows, Linux, macOS): compress the program with UPX if it is installed |
+| **Include Debug Info** | Desktop builds: keep a console window, so error messages are visible. Android: keep the build folder |
 
 ---
 

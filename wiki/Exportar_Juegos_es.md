@@ -100,10 +100,10 @@ Crea un único archivo HTML que funciona en los navegadores web.
 
 ### Cómo exportar
 
-1. Ve a **Archivo → Exportar como HTML5…**
-2. Elige una ubicación de salida
-3. Selecciona las opciones (compresión, etc.)
-4. Haz clic en Exportar
+1. Ve a **Archivo → Exportar como HTML5...**
+2. Si el juego usa código Python, elige si incluir el entorno de Python en el archivo
+   (unos 14 MB más, pero así el juego funciona sin conexión)
+3. Elige dónde guardar el archivo `.html`
 
 ### Qué se crea
 
@@ -223,39 +223,21 @@ toolchain create MiJuego ~/proyecto_ios
 
 ## Exportación del proyecto (.zip)
 
-Comparte el **proyecto editable** en sí (no un juego compilado): usa
-**Archivo → Exportar proyecto…** (Ctrl+E) para crear un archivo `.zip` que otra
-persona puede volver a abrir en PyGameMaker. Ideal para la colaboración, las copias
-de seguridad o la entrega de trabajos escolares.
+Para compartir el **proyecto editable** en sí (no un juego compilado), usa **Archivo → Exportar como Zip...**,
+o elige el `.zip` del proyecto en **Archivo → Exportar proyecto...** (Ctrl+E). Otra persona puede abrir el
+archivo en PyGameMaker. Ideal para trabajar en equipo, hacer copias de seguridad o entregar un trabajo escolar.
 
 ---
 
 ## Opciones de exportación
 
-### Ajustes generales
+La ventana **Archivo → Exportar proyecto...** tiene tres casillas en **Opciones de exportación**:
 
-| Ajuste | Descripción |
-|--------|-------------|
-| **Nombre del juego** | Nombre mostrado en la barra de título/app |
-| **Icono** | Icono de la aplicación (Windows/móvil) |
-| **Versión** | Número de versión (1.0.0) |
-| **Autor** | Nombre del desarrollador |
-
-### Ajustes de Windows
-
-| Ajuste | Descripción |
-|--------|-------------|
-| **Consola** | Mostrar la ventana de consola (para depuración) |
-| **Un archivo** | Un solo .exe vs. carpeta con _internal |
-| **UPX** | Comprimir con UPX (tamaño reducido) |
-
-### Ajustes de HTML5
-
-| Ajuste | Descripción |
-|--------|-------------|
-| **Compresión** | Habilitar la compresión gzip |
-| **Pantalla completa** | Iniciar en modo pantalla completa |
-| **Controles táctiles** | Mostrar los controles en pantalla |
+| Opción | Efecto |
+|--------|--------|
+| **Incluir recursos** | Sin efecto por ahora: los recursos se incluyen siempre |
+| **Optimizar para publicación** | Versiones de escritorio (Windows, Linux, macOS): comprimir el programa con UPX si está instalado |
+| **Incluir información de depuración** | Versiones de escritorio: mantener una ventana de consola para ver los mensajes de error. Android: conservar la carpeta de compilación |
 
 ---
 

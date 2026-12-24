@@ -100,10 +100,10 @@ Crea un singolo file HTML che funziona nei browser web.
 
 ### Come esportare
 
-1. Vai su **File → Esporta come HTML5…**
-2. Scegli una posizione di output
-3. Seleziona le opzioni (compressione, ecc.)
-4. Clicca su Esporta
+1. Vai su **File → Esporta come HTML5...**
+2. Se il gioco usa codice Python, scegli se includere l'ambiente Python nel file
+   (circa 14 MB in più, ma il gioco funziona anche offline)
+3. Scegli dove salvare il file `.html`
 
 ### Cosa viene creato
 
@@ -223,39 +223,21 @@ toolchain create MioGioco ~/progetto_ios
 
 ## Esportazione del progetto (.zip)
 
-Condividi il **progetto modificabile** stesso (non un gioco compilato): usa
-**File → Esporta progetto…** (Ctrl+E) per creare un archivio `.zip` che qualcun
-altro può riaprire in PyGameMaker. Ideale per la collaborazione, i backup o la
-consegna di compiti scolastici.
+Per condividere il **progetto modificabile** stesso (non un gioco compilato), usa **File → Esporta come Zip...**,
+oppure scegli lo `.zip` del progetto in **File → Esporta progetto...** (Ctrl+E). Un'altra persona può aprire
+l'archivio in PyGameMaker. Ideale per lavorare insieme, per i backup o per consegnare un compito.
 
 ---
 
-## Impostazioni di esportazione
+## Opzioni di esportazione
 
-### Impostazioni generali
+La finestra **File → Esporta progetto...** ha tre caselle in **Opzioni di esportazione**:
 
-| Impostazione | Descrizione |
-|--------------|-------------|
-| **Nome gioco** | Nome mostrato nella barra del titolo/app |
-| **Icona** | Icona dell'applicazione (Windows/mobile) |
-| **Versione** | Numero di versione (1.0.0) |
-| **Autore** | Nome dello sviluppatore |
-
-### Impostazioni Windows
-
-| Impostazione | Descrizione |
-|--------------|-------------|
-| **Console** | Mostra la finestra della console (per il debug) |
-| **File singolo** | Un solo .exe vs. cartella con _internal |
-| **UPX** | Comprimi con UPX (dimensione ridotta) |
-
-### Impostazioni HTML5
-
-| Impostazione | Descrizione |
-|--------------|-------------|
-| **Compressione** | Abilita la compressione gzip |
-| **Schermo intero** | Avvia in modalità schermo intero |
-| **Controlli touch** | Mostra i controlli a schermo |
+| Opzione | Effetto |
+|---------|---------|
+| **Includi risorse** | Nessun effetto per ora: le risorse sono sempre incluse |
+| **Ottimizza per la pubblicazione** | Versioni desktop (Windows, Linux, macOS): comprimere il programma con UPX, se installato |
+| **Includi informazioni di debug** | Versioni desktop: tenere una finestra della console, per vedere i messaggi di errore. Android: tenere la cartella di compilazione |
 
 ---
 
