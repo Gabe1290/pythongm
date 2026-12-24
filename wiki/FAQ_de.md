@@ -80,6 +80,51 @@ pip install -r requirements.txt --force-reinstall
 
 ---
 
+## Aktualisierungen
+
+### Woran erkenne ich, dass es eine neue Version gibt?
+
+Ab der Version nach 1.6.3 prüft ein heruntergeladenes PyGameMaker einmal täglich, ob es eine neuere Version gibt. Wenn ja, erscheint oben im Fenster ein gelber Balken: **PyGameMaker X ist verfügbar.** Es ist kein Pop-up, unterbricht also nie eine Unterrichtsstunde. Seine Schaltflächen:
+
+- **Neuerungen** öffnet die Versionshinweise.
+- **Installieren** (Windows und Linux) lädt die neue Version herunter, prüft sie und setzt sie an die Stelle der alten. Siehe *Wie funktioniert Installieren?* weiter unten.
+- **Herunterladen** erscheint statt Installieren unter macOS und wenn der Ordner von PyGameMaker schreibgeschützt ist (zum Beispiel bei einer gemeinsamen Installation, in die der Benutzer nicht schreiben darf): Es lädt die neue Version herunter, und Sie ersetzen die alte Datei durch die neue.
+- **Später** blendet den Balken bis zum nächsten Start aus.
+- **Diese Version überspringen** sorgt dafür, dass die automatische Prüfung diese Version nicht mehr anbietet; eine spätere wird wieder angeboten.
+
+Eine neue Version wird erst **48 Stunden nach ihrer Veröffentlichung** angekündigt, damit eine fehlerhafte Version zurückgezogen werden kann, bevor jemand davon erfährt.
+
+Sie können auch jederzeit über **Hilfe → Nach Updates suchen…** nachfragen. Die Antwort kommt sofort (neue Version, „Sie haben die neueste Version“ oder „GitHub ist nicht erreichbar“) und ignoriert die 48 Stunden sowie jede übersprungene Version.
+
+Version 1.6.3 und älter haben keine Update-Prüfung: Laden Sie die neue Version einmal von Hand herunter.
+
+### Wie funktioniert Installieren?
+
+Nichts wird ohne Nachfrage installiert: **Installieren** ist eine Schaltfläche, die der Benutzer anklickt. Danach:
+
+1. Die neue Version wird neben das Programm heruntergeladen, und ihre Größe und Prüfsumme werden mit der Veröffentlichung verglichen. Ein Fortschrittsfenster zeigt den Download; **Abbrechen** stoppt ihn und entfernt die unvollständige Datei.
+2. Die neue Version **startet sich einmal im Hintergrund** (ohne Fenster), um zu beweisen, dass sie auf diesem Rechner funktioniert. Falls nicht, wird sie gelöscht, und Ihre aktuelle Version bleibt genau so, wie sie war.
+3. Erst dann ersetzt sie die Programmdatei. Die vorherige Version bleibt als `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux) daneben liegen, bis die neue Version 10 Sekunden gelaufen ist; dann wird sie gelöscht. **Stürzt die neue Version beim ersten Start ab**, bleibt die `.old`-Datei dauerhaft erhalten, und **Hilfe → Nach Updates suchen…** weist darauf hin: Um zurückzukehren, löschen Sie die neue Datei und benennen die `.old`-Datei um.
+4. PyGameMaker fragt **Jetzt neu starten** oder **Später**. Jetzt neu starten schließt die IDE auf normalem Weg, fragt also weiterhin nach einem ungespeicherten Projekt (und **Abbrechen** dort bricht den Neustart ab), und öffnet dann die neue Version. Mit **Später** startet die neue Version beim nächsten Öffnen von PyGameMaker.
+
+### Was sendet die Update-Prüfung?
+
+Eine einzige Anfrage nach der Datei `latest.json` auf der GitHub-Release-Seite des Projekts, die nur die PyGameMaker-Version enthält (`User-Agent: PyGameMaker/1.7.0`). Weder Rechnername, Benutzername, Sprache, Projekt noch Schulangaben werden gesendet, und nichts wird anderswohin gesendet. Ohne Internetzugang schlägt die Prüfung stillschweigend fehl und versucht es am nächsten Tag erneut.
+
+### Wie schalte ich die Update-Prüfung aus?
+
+Eine dieser Möglichkeiten genügt:
+
+| Wo | Wie | Geeignet für |
+|---|---|---|
+| Die IDE | **Werkzeuge → Einstellungen → Erweitert → Aktualisierungen**: *Beim Start nach Updates suchen* abwählen | Eine Person |
+| Eine Umgebungsvariable | `PYGM_NO_UPDATE_CHECK=1` | Ein Anmeldeskript |
+| Eine Datei neben dem Programm | Eine leere Datei namens `pygamemaker-no-updates` im selben Ordner wie `PyGameMaker.exe` / `PyGameMaker` | **Klassenzimmer:** eine Datei pro Rechner, übersteht Konten, die bei der Abmeldung zurückgesetzt werden, keine Einstellungen zu bearbeiten |
+
+**Hilfe → Nach Updates suchen…** funktioniert auch bei ausgeschalteter automatischer Prüfung, weil der Benutzer selbst gefragt hat. Kopien, die aus dem Quellcode laufen (`python main.py`), prüfen nie automatisch; verwenden Sie dort `git pull`.
+
+---
+
 ## Projekte
 
 ### Wo werden meine Projekte gespeichert?

@@ -80,6 +80,51 @@ pip install -r requirements.txt --force-reinstall
 
 ---
 
+## Aggiornamenti
+
+### Come faccio a sapere che è uscita una nuova versione?
+
+Dalla versione successiva alla 1.6.3, un PyGameMaker scaricato controlla una volta al giorno se esiste una versione più recente. Se c'è, in cima alla finestra compare una barra gialla: **PyGameMaker X è disponibile.** Non è una finestra a comparsa, quindi non interrompe mai una lezione. I suoi pulsanti:
+
+- **Novità** apre le note di rilascio.
+- **Installa** (Windows e Linux) scarica la nuova versione, la verifica e la mette al posto di quella vecchia. Vedi *Come funziona Installa?* più sotto.
+- **Scarica** compare al posto di Installa su macOS, e quando la cartella di PyGameMaker è di sola lettura (per esempio un'installazione condivisa in cui l'utente non può scrivere): scarica la nuova versione e tu sostituisci il vecchio file con quello nuovo.
+- **Più tardi** nasconde la barra fino al prossimo avvio.
+- **Salta questa versione** fa sì che il controllo automatico non proponga più questa versione; una successiva viene proposta di nuovo.
+
+Una nuova versione viene annunciata solo **48 ore dopo la pubblicazione**, così una versione difettosa può essere ritirata prima che qualcuno ne venga a sapere.
+
+Puoi anche chiedere in qualsiasi momento con **Aiuto → Verifica aggiornamenti…**. Risponde subito (nuova versione, «Hai la versione più recente» o «Impossibile contattare GitHub») e ignora le 48 ore e qualsiasi versione saltata.
+
+La versione 1.6.3 e precedenti non hanno il controllo degli aggiornamenti: scarica la nuova versione una volta a mano.
+
+### Come funziona Installa?
+
+Niente viene mai installato senza chiedere: **Installa** è un pulsante che l'utente clicca. Poi:
+
+1. La nuova versione viene scaricata accanto al programma e la sua dimensione e il suo checksum vengono confrontati con quelli della versione pubblicata. Una finestra di avanzamento mostra il download; **Annulla** lo interrompe e rimuove il file incompleto.
+2. La nuova versione **si avvia una volta in background** (senza finestra) per dimostrare che funziona su questo computer. Se non funziona, viene eliminata e la tua versione attuale resta esattamente com'era.
+3. Solo allora sostituisce il file del programma. La versione precedente resta accanto come `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux) finché la nuova versione non ha funzionato per 10 secondi; poi viene eliminata. **Se la nuova versione si blocca al primo avvio**, il file `.old` viene conservato definitivamente e **Aiuto → Verifica aggiornamenti…** lo segnala: per tornare indietro, elimina il nuovo file e rinomina quello `.old`.
+4. PyGameMaker chiede **Riavvia ora** o **Più tardi**. Riavvia ora chiude l'IDE nel modo normale, quindi chiede ancora di un progetto non salvato (e lì **Annulla** annulla il riavvio), poi apre la nuova versione. Con **Più tardi**, la nuova versione parte la prossima volta che apri PyGameMaker.
+
+### Cosa invia il controllo degli aggiornamenti?
+
+Una sola richiesta del file `latest.json` dalla pagina dei rilasci GitHub del progetto, che contiene solo la versione di PyGameMaker (`User-Agent: PyGameMaker/1.7.0`). Non vengono inviati il nome del computer, il nome utente, la lingua, il progetto né informazioni sulla scuola, e nulla viene inviato altrove. Senza accesso a Internet il controllo fallisce in silenzio e riprova il giorno dopo.
+
+### Come disattivo il controllo degli aggiornamenti?
+
+Basta una qualsiasi di queste:
+
+| Dove | Come | Adatto per |
+|---|---|---|
+| L'IDE | **Strumenti → Preferenze → Avanzato → Aggiornamenti**: togli la spunta a *Verifica aggiornamenti all'avvio* | Una persona |
+| Una variabile d'ambiente | `PYGM_NO_UPDATE_CHECK=1` | Uno script di accesso |
+| Un file accanto al programma | Un file vuoto chiamato `pygamemaker-no-updates` nella stessa cartella di `PyGameMaker.exe` / `PyGameMaker` | **Aule:** un file per computer, resiste agli account che vengono reimpostati alla disconnessione, nessuna impostazione da modificare |
+
+**Aiuto → Verifica aggiornamenti…** funziona anche con il controllo automatico disattivato, perché è l'utente a chiedere. Le copie eseguite dal codice sorgente (`python main.py`) non controllano mai automaticamente; lì usa `git pull`.
+
+---
+
 ## Progetti
 
 ### Dove vengono salvati i miei progetti?

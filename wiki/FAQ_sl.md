@@ -80,6 +80,51 @@ pip install -r requirements.txt --force-reinstall
 
 ---
 
+## Posodobitve
+
+### Kako vem, da je izšla nova različica?
+
+Od prve različice po 1.6.3 naprej preneseni PyGameMaker enkrat na dan preveri, ali obstaja novejša različica. Če obstaja, se na vrhu okna pojavi rumena vrstica: **Na voljo je PyGameMaker X.** To ni pojavno okno, zato nikoli ne zmoti učne ure. Njeni gumbi:
+
+- **Novosti** odpre opombe ob izdaji.
+- **Namesti** (Windows in Linux) prenese novo različico, jo preveri in jo postavi na mesto stare. Glejte *Kako deluje Namesti?* spodaj.
+- **Prenesi** se pojavi namesto Namesti v macOS in kadar je mapa PyGameMakerja samo za branje (na primer skupna namestitev, v katero uporabnik ne more pisati): prenese novo različico, staro datoteko pa z novo zamenjate sami.
+- **Pozneje** skrije vrstico do naslednjega zagona.
+- **Preskoči to različico** poskrbi, da samodejno preverjanje te različice ne ponuja več; poznejša bo spet ponujena.
+
+Nova različica je napovedana šele **48 ur po izidu**, da je mogoče pokvarjeno izdajo umakniti, preden kdo izve zanjo.
+
+Kadar koli lahko vprašate tudi sami: **Pomoč → Preveri posodobitve…**. Odgovori takoj (nova različica, »Imate najnovejšo različico« ali »Povezava z GitHubom ni uspela«) in ne upošteva 48 ur ali preskočenih različic.
+
+Različica 1.6.3 in starejše nimajo preverjanja posodobitev: novo različico enkrat prenesite ročno.
+
+### Kako deluje Namesti?
+
+Nič se ne namesti brez vprašanja: **Namesti** je gumb, ki ga klikne uporabnik. Nato:
+
+1. Nova različica se prenese poleg programa, njena velikost in kontrolna vsota pa se primerjata z objavljeno izdajo. Okno z napredkom prikazuje prenos; **Prekliči** ga ustavi in izbriše nepopolno datoteko.
+2. Nova različica se **enkrat zažene v ozadju** (brez okna), da dokaže, da na tem računalniku deluje. Če ne, se izbriše, vaša trenutna različica pa ostane točno takšna, kot je bila.
+3. Šele nato zamenja programsko datoteko. Prejšnja različica ostane poleg kot `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux), dokler nova ne teče 10 sekund; nato se izbriše. **Če se nova različica ob prvem zagonu sesuje**, datoteka `.old` ostane za stalno in **Pomoč → Preveri posodobitve…** to sporoči: za vrnitev izbrišite novo datoteko in preimenujte datoteko `.old`.
+4. PyGameMaker vpraša **Znova zaženi zdaj** ali **Pozneje**. Znova zaženi zdaj zapre IDE na običajen način, zato še vedno vpraša po neshranjenem projektu (in **Prekliči** tam prekliče ponovni zagon), nato odpre novo različico. Pri **Pozneje** se nova različica zažene, ko naslednjič odprete PyGameMaker.
+
+### Kaj pošlje preverjanje posodobitev?
+
+Eno samo zahtevo za datoteko `latest.json` s strani izdaj projekta na GitHubu, ki vsebuje samo različico PyGameMakerja (`User-Agent: PyGameMaker/1.7.0`). Ime računalnika, uporabniško ime, jezik, projekt ali podatki o šoli se ne pošljejo, in nič se ne pošlje nikamor drugam. Brez dostopa do interneta preverjanje tiho ne uspe in poskusi znova naslednji dan.
+
+### Kako izklopim preverjanje posodobitev?
+
+Dovolj je katera koli od teh možnosti:
+
+| Kje | Kako | Primerno za |
+|---|---|---|
+| V IDE | **Orodja → Nastavitve → Napredno → Posodobitve**: odznačite *Ob zagonu preveri posodobitve* | Eno osebo |
+| Okoljska spremenljivka | `PYGM_NO_UPDATE_CHECK=1` | Prijavni skript |
+| Datoteka poleg programa | Prazna datoteka z imenom `pygamemaker-no-updates` v isti mapi kot `PyGameMaker.exe` / `PyGameMaker` | **Učilnice:** ena datoteka na računalnik, preživi račune, ki se ob odjavi ponastavijo, ni nastavitev za urejanje |
+
+**Pomoč → Preveri posodobitve…** deluje tudi, ko je samodejno preverjanje izklopljeno, saj je vprašal uporabnik. Kopije, zagnane iz izvorne kode (`python main.py`), nikoli ne preverjajo samodejno; tam uporabite `git pull`.
+
+---
+
 ## Projekti
 
 ### Kje se shranjujejo moji projekti?

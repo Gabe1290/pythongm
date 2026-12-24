@@ -80,6 +80,51 @@ pip install -r requirements.txt --force-reinstall
 
 ---
 
+## Actualizaciones
+
+### ¿Cómo sé que hay una versión nueva?
+
+Desde la versión posterior a la 1.6.3, un PyGameMaker descargado comprueba una vez al día si existe una versión más reciente. Si la hay, aparece una barra amarilla en la parte superior de la ventana: **PyGameMaker X está disponible.** No es una ventana emergente, así que nunca interrumpe una clase. Sus botones:
+
+- **Novedades** abre las notas de la versión.
+- **Instalar** (Windows y Linux) descarga la versión nueva, la comprueba y la pone en lugar de la antigua. Consulta *¿Cómo funciona Instalar?* más abajo.
+- **Descargar** aparece en lugar de Instalar en macOS, y cuando la carpeta de PyGameMaker es de solo lectura (por ejemplo, una instalación compartida en la que el usuario no puede escribir): descarga la versión nueva y tú sustituyes el archivo antiguo por el nuevo.
+- **Más tarde** oculta la barra hasta el próximo inicio.
+- **Omitir esta versión** hace que la comprobación automática deje de ofrecer esta versión; una posterior se vuelve a ofrecer.
+
+Una versión nueva solo se anuncia **48 horas después de publicarse**, para que una versión defectuosa pueda retirarse antes de que nadie se entere.
+
+También puedes preguntar en cualquier momento con **Ayuda → Buscar actualizaciones…**. Responde al instante (versión nueva, «Tiene la versión más reciente» o «No se pudo contactar con GitHub») e ignora las 48 horas y cualquier versión omitida.
+
+La versión 1.6.3 y anteriores no tienen comprobación de actualizaciones: descarga la versión nueva una vez a mano.
+
+### ¿Cómo funciona Instalar?
+
+Nunca se instala nada sin preguntar: **Instalar** es un botón que pulsa el usuario. Después:
+
+1. La versión nueva se descarga junto al programa y su tamaño y suma de comprobación se verifican con los de la versión publicada. Una ventana de progreso muestra la descarga; **Cancelar** la detiene y borra el archivo incompleto.
+2. La versión nueva **se inicia una vez en segundo plano** (sin ventana) para demostrar que funciona en este equipo. Si no funciona, se borra y tu versión actual queda exactamente como estaba.
+3. Solo entonces sustituye al archivo del programa. La versión anterior se guarda a su lado como `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux) hasta que la nueva lleva 10 segundos funcionando; entonces se borra. **Si la versión nueva falla en su primer inicio**, el archivo `.old` se conserva definitivamente y **Ayuda → Buscar actualizaciones…** lo indica: para volver atrás, borra el archivo nuevo y cambia el nombre del `.old`.
+4. PyGameMaker pregunta **Reiniciar ahora** o **Más tarde**. Reiniciar ahora cierra el IDE de la forma normal, así que sigue preguntando por un proyecto sin guardar (y **Cancelar** ahí cancela el reinicio), y después abre la versión nueva. Con **Más tarde**, la versión nueva se inicia la próxima vez que abras PyGameMaker.
+
+### ¿Qué envía la comprobación de actualizaciones?
+
+Una sola solicitud del archivo `latest.json` de la página de versiones del proyecto en GitHub, que solo lleva la versión de PyGameMaker (`User-Agent: PyGameMaker/1.7.0`). No se envía el nombre del equipo, el nombre de usuario, el idioma, el proyecto ni datos del centro, y no se envía nada a ningún otro sitio. Sin acceso a Internet, la comprobación falla en silencio y lo vuelve a intentar al día siguiente.
+
+### ¿Cómo desactivo la comprobación de actualizaciones?
+
+Basta con cualquiera de estas opciones:
+
+| Dónde | Cómo | Útil para |
+|---|---|---|
+| El IDE | **Herramientas → Preferencias → Avanzado → Actualizaciones**: desmarca *Buscar actualizaciones al iniciar* | Una persona |
+| Una variable de entorno | `PYGM_NO_UPDATE_CHECK=1` | Un script de inicio de sesión |
+| Un archivo junto al programa | Un archivo vacío llamado `pygamemaker-no-updates` en la misma carpeta que `PyGameMaker.exe` / `PyGameMaker` | **Aulas:** un archivo por equipo, sobrevive a las cuentas que se restablecen al cerrar sesión, no hay ajustes que editar |
+
+**Ayuda → Buscar actualizaciones…** sigue funcionando con la comprobación automática desactivada, porque lo ha pedido el usuario. Las copias que se ejecutan desde el código fuente (`python main.py`) nunca comprueban automáticamente; usa `git pull` en ellas.
+
+---
+
 ## Proyectos
 
 ### ¿Dónde se guardan mis proyectos?

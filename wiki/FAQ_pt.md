@@ -80,6 +80,51 @@ pip install -r requirements.txt --force-reinstall
 
 ---
 
+## Atualizações
+
+### Como sei que saiu uma nova versão?
+
+A partir da versão seguinte à 1.6.3, um PyGameMaker baixado verifica uma vez por dia se existe uma versão mais recente. Se existir, aparece uma barra amarela no topo da janela: **PyGameMaker X está disponível.** Não é uma janela pop-up, por isso nunca interrompe uma aula. Os seus botões:
+
+- **Novidades** abre as notas da versão.
+- **Instalar** (Windows e Linux) baixa a nova versão, verifica-a e coloca-a no lugar da antiga. Veja *Como funciona Instalar?* abaixo.
+- **Baixar** aparece no lugar de Instalar no macOS, e quando a pasta do PyGameMaker é só de leitura (por exemplo, uma instalação compartilhada em que o usuário não pode escrever): baixa a nova versão e você substitui o arquivo antigo pelo novo.
+- **Mais tarde** esconde a barra até o próximo início.
+- **Pular esta versão** faz com que a verificação automática deixe de oferecer esta versão; uma posterior volta a ser oferecida.
+
+Uma nova versão só é anunciada **48 horas depois de publicada**, para que uma versão com defeito possa ser retirada antes que alguém saiba dela.
+
+Você também pode perguntar a qualquer momento com **Ajuda → Verificar atualizações…**. A resposta é imediata (nova versão, «Você tem a versão mais recente» ou «Não foi possível acessar o GitHub») e ignora as 48 horas e qualquer versão pulada.
+
+A versão 1.6.3 e anteriores não têm verificação de atualizações: baixe a nova versão uma vez manualmente.
+
+### Como funciona Instalar?
+
+Nada é instalado sem perguntar: **Instalar** é um botão que o usuário clica. Depois:
+
+1. A nova versão é baixada ao lado do programa, e o seu tamanho e checksum são conferidos com os da versão publicada. Uma janela de progresso mostra o download; **Cancelar** o interrompe e apaga o arquivo incompleto.
+2. A nova versão **inicia-se uma vez em segundo plano** (sem janela) para provar que funciona neste computador. Se não funcionar, é apagada e a sua versão atual fica exatamente como estava.
+3. Só então ela substitui o arquivo do programa. A versão anterior fica ao lado como `PyGameMaker.old.exe` (Windows) / `PyGameMaker.old` (Linux) até a nova versão ter funcionado durante 10 segundos; depois é apagada. **Se a nova versão falhar no primeiro início**, o arquivo `.old` é mantido de vez e **Ajuda → Verificar atualizações…** avisa: para voltar atrás, apague o arquivo novo e renomeie o `.old`.
+4. O PyGameMaker pergunta **Reiniciar agora** ou **Mais tarde**. Reiniciar agora fecha o IDE da forma normal, por isso continua a perguntar sobre um projeto não salvo (e **Cancelar** ali cancela o reinício), e depois abre a nova versão. Com **Mais tarde**, a nova versão inicia na próxima vez que você abrir o PyGameMaker.
+
+### O que a verificação de atualizações envia?
+
+Um único pedido do arquivo `latest.json` da página de versões do projeto no GitHub, levando apenas a versão do PyGameMaker (`User-Agent: PyGameMaker/1.7.0`). Não é enviado o nome do computador, o nome de usuário, o idioma, o projeto nem dados da escola, e nada é enviado para outro lugar. Sem acesso à internet, a verificação falha em silêncio e tenta de novo no dia seguinte.
+
+### Como desligo a verificação de atualizações?
+
+Qualquer uma destas basta:
+
+| Onde | Como | Bom para |
+|---|---|---|
+| O IDE | **Ferramentas → Preferências → Avançado → Atualizações**: desmarque *Verificar atualizações ao iniciar* | Uma pessoa |
+| Uma variável de ambiente | `PYGM_NO_UPDATE_CHECK=1` | Um script de login |
+| Um arquivo ao lado do programa | Um arquivo vazio chamado `pygamemaker-no-updates` na mesma pasta que `PyGameMaker.exe` / `PyGameMaker` | **Salas de aula:** um arquivo por computador, sobrevive a contas que são reiniciadas ao sair, nenhuma configuração para editar |
+
+**Ajuda → Verificar atualizações…** continua a funcionar com a verificação automática desligada, porque foi o usuário que pediu. Cópias executadas a partir do código-fonte (`python main.py`) nunca verificam automaticamente; use `git pull` nelas.
+
+---
+
 ## Projetos
 
 ### Onde são guardados os meus projetos?
