@@ -26,13 +26,22 @@ instance properties plus a minimap preview on the right](images/room-editor.png)
 
 ### Basic Properties
 
+Select the room (or click an empty part of it) to see its properties in the **Properties** panel:
+
 | Property | Description |
 |----------|-------------|
-| **Name** | Unique identifier (e.g., `room_level1`) |
+| **Name** | Unique identifier (e.g., `room_level1`); rename it in the resource tree |
 | **Width** | Room width in pixels |
 | **Height** | Room height in pixels |
-| **Speed** | Game speed in frames per second (default: 60) |
-| **Persistent** | Keep room state when leaving/returning |
+| **Background Color** | Colour behind everything else |
+| **Backgrounds** | **Configure...** opens the background layers (see below) |
+| **Enable Views** | Turns the camera on; **Configure...** opens the views (see below) |
+| **Instances** | How many instances the room holds |
+
+Two settings are not in this panel: the **game speed** is the same for every room
+(60 steps a second unless the project says otherwise) and is changed while the game
+runs with the **Set Room Speed** action, and a room is made to keep its state when you
+leave it with the **Set Room Persistent** action.
 
 ### Naming Convention
 
@@ -47,16 +56,20 @@ Use the `room_` prefix for rooms:
 ## Room Editor Interface
 
 ### Toolbar
-- **Select** - Select and move instances
-- **Add** - Place new instances
-- **Delete** - Remove instances
-- **Zoom** - Zoom in/out of the room view
+- **Save** - Save the room (Ctrl+S)
+- **Undo** / **Redo** - Undo or redo the last change (Ctrl+Z / Ctrl+Y)
+- **Copy**, **Cut**, **Paste**, **Duplicate** - Work on the selected instances (Ctrl+C / X / V / D)
+- **Grid** - Show or hide the grid
+- **Snap** - Snap placed and moved instances to the grid
+- **Shift All** - Move every instance by an X/Y offset
+- **Clear All** - Remove every instance from the room
+- **Tile Palette...** - Paint tiles from a tileset (**+** opens another palette)
+- **Float** - Open the editor in its own window
 
 ### Panels
-- **Objects** - List of available objects to place
-- **Backgrounds** - Background configuration
-- **Properties** - Room and instance settings
-- **Layers** - Manage drawing layers (if supported)
+- **Objects** (left) - The objects you can place; click one, then click in the room
+- **Room** (centre) - The room itself, where you place, select and move instances
+- **Properties** (right) - The room's properties, or the selected instance's
 
 ---
 
@@ -64,41 +77,36 @@ Use the `room_` prefix for rooms:
 
 ### Adding Instances
 
-1. Select an object from the **Objects** panel
-2. Click in the room view to place an instance
-3. Click and drag to place multiple instances
+1. Select an object in the **Objects** panel
+2. Click in the room to place an instance
+3. Click and drag to paint several instances in a row
 
 ### Selecting Instances
 
-- Click on an instance to select it
-- Hold **Ctrl** and click to select multiple
-- Draw a rectangle to select all instances within
+- Click an instance to select it (clicking again on a pile of instances picks the next one down)
+- Hold **Shift** and click to add an instance to the selection, or remove it
+- Drag a rectangle on an empty part of the room to select every instance inside it
 
 ### Moving Instances
 
-- Drag selected instances with the mouse
-- Use arrow keys for precise movement
-- Hold **Shift** for larger steps
+- Drag the selected instances with the mouse
+- With **Snap** on, they land on the grid
+- **Shift All** moves every instance in the room at once
 
 ### Deleting Instances
 
 - Select instances and press **Delete**, or
-- Right-click and choose **Delete**
+- Right-click an instance to erase it (right-drag erases every instance you pass over)
+- **Clear All** removes them all
 
 ---
 
 ## Grid Settings
 
-Enable the grid for precise placement:
+The grid is 32 x 32 pixels:
 
-1. Go to **View > Show Grid** or click the grid button
-2. Set grid size (e.g., 32x32 for tile-based games)
-3. Enable **Snap to Grid** for aligned placement
-
-Common grid sizes:
-- **16x16** - Small tiles
-- **32x32** - Standard tiles
-- **64x64** - Large tiles
+1. Click **Grid** in the toolbar to show it
+2. Click **Snap** so instances you place or move line up with it
 
 ---
 
@@ -106,21 +114,22 @@ Common grid sizes:
 
 ### Setting a Background
 
-1. Click on the **Backgrounds** tab
-2. Select a background resource
-3. Configure display options
+1. In the room's **Properties**, click **Configure...** next to **Backgrounds**
+2. Pick a layer (**Background 0** to **Background 7**) and an **Image**
+3. Set the display options
 
 ### Background Options
 
 | Option | Description |
 |--------|-------------|
-| **Visible** | Show/hide the background |
+| **Visible** | Show/hide the layer |
 | **Foreground** | Draw in front of objects |
-| **Tile Horizontal** | Repeat horizontally |
-| **Tile Vertical** | Repeat vertically |
-| **Stretch** | Stretch to fill room |
-| **Horizontal Speed** | Scroll speed (parallax) |
-| **Vertical Speed** | Scroll speed (parallax) |
+| **Image** | The background resource to show |
+| **Stretch** | Stretch to fill the room |
+| **Tile H** | Repeat horizontally |
+| **Tile V** | Repeat vertically |
+| **H Speed** | Horizontal scroll speed (parallax) |
+| **V Speed** | Vertical scroll speed (parallax) |
 
 ### Background Layers
 
@@ -142,25 +151,26 @@ in-picture setups.
 
 ### Enable Views
 
-1. Check **Enable Views** in room properties
-2. Configure View 0 (the primary view)
+1. Check **Enable Views** in the room's properties
+2. Click **Configure...** under it and set up View 0 (the primary view)
 
 ### View Properties
 
 | Property | Description |
 |----------|-------------|
-| **View X/Y** | Top-left corner of the view in the room |
-| **View Width/Height** | Size of the visible area |
-| **Port X/Y** | Position on screen |
-| **Port Width/Height** | Size on screen (can stretch) |
-| **Object Following** | Object the view follows |
-| **Border H/V** | Dead zone before camera moves |
+| **View in Room: X/Y** | Top-left corner of the view in the room |
+| **View in Room: Width/Height** | Size of the visible area |
+| **Port on Screen: X/Y** | Position on screen |
+| **Port on Screen: Width/Height** | Size on screen (can stretch) |
+| **Follow** | Object the view follows |
+| **H Border / V Border** | Dead zone before the camera moves |
+| **H Speed / V Speed** | How fast the camera may move (-1 = no limit) |
 
 ### Following an Object
 
 To make the camera follow the player:
-1. Set **Object Following** to `obj_player`
-2. Adjust **Border H** and **Border V** for smooth scrolling
+1. Set **Follow** to `obj_player`
+2. Adjust **H Border** and **V Border** for smooth scrolling
 
 ---
 
@@ -184,9 +194,9 @@ When you select an instance, you can modify:
 | Property | Description |
 |----------|-------------|
 | **Position (X, Y)** | Exact coordinates |
-| **Scale (X, Y)** | Size multiplier |
+| **Scale** | Size multiplier |
 | **Rotation** | Angle in degrees |
-| **Color** | Tint color (if supported) |
+| **Visible** | Whether the instance is drawn |
 
 ---
 
