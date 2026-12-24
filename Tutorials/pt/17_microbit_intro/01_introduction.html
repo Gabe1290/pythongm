@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>micro:bit: programe uma placa virtual</h1>
+    <div class="game-preview">
+        <p style="font-size: 40px; margin: 0;">&#129302;</p>
+        <p><strong>Uma BBC micro:bit de verdade, simulada dentro do seu jogo &mdash; sem precisar de hardware.</strong></p>
+        <p>Uma tela de LEDs de 5&times;5, dois botões, um logotipo sensível ao toque e mais, tudo desenhado na tela e programado do mesmo jeito que todo o resto no PyGameMaker.</p>
+    </div>
+    <h2>O que vamos construir</h2>
+    <p>A extensão <strong>micro:bit</strong> põe na tela uma BBC micro:bit simulada como um objeto de jogo comum.
+    Não é uma imagem &mdash; é uma placa que funciona, em que você pode clicar e que você programa com eventos e ações, exatamente
+    como qualquer outro objeto do seu jogo.</p>
+    <div class="info"><strong>Por que uma micro:bit num motor de jogos?</strong> Muitas salas de aula já usam micro:bits de verdade.
+    Assim você pode criar e testar programas para micro:bit &mdash; os botões, a tela de LEDs, sacudir, os sensores &mdash;
+    sem ter o hardware, e depois o mesmo projeto pode ser compartilhado com alunos que têm uma placa.</div>
+    <h2>Como este tutorial funciona</h2>
+    <div class="phase"><strong>Fase 1 &mdash; Construa a placa</strong><br>Crie um objeto que vira uma micro:bit e coloque-o numa sala.</div>
+    <div class="phase"><strong>Fase 2 &mdash; Programe os botões</strong><br>Faça o botão A mostrar um rosto alegre e o botão B um rosto triste.</div>
+    <div class="phase"><strong>Fase 3 &mdash; Teste e explore mais</strong><br>Brinque com ela e descubra como continuar: sacudir, o logotipo, o som, os sensores e conversar com uma segunda placa.</div>
+    <h2>O que você vai aprender</h2>
+    <ul>
+        <li>Como qualquer objeto vira uma micro:bit só pelo nome</li>
+        <li>Ativar a <strong>extensão</strong> micro:bit num projeto</li>
+        <li>A ação <strong>Mostrar uma imagem</strong> e as imagens que já vêm na placa</li>
+        <li>Os eventos próprios da micro:bit, como <strong>Botão A pressionado</strong></li>
+    </ul>
+    <div class="highlight"><strong>Tempo necessário:</strong> cerca de 15 minutos. Você já deve saber criar objetos
+    e salas e adicionar eventos no editor Blockly (veja o tutorial 1).</div>
+    <div class="info"><strong>Pronto?</strong> Clique em "Próximo" para construir a sua placa.</div>
+</body>
+</html>

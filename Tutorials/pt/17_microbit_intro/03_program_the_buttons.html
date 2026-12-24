@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Programe os botões</h1>
+    <p>Abra <code>microbit_1</code>, clique na aba <strong>Blockly</strong> e adicione estes eventos.
+    Todos os blocos da micro:bit estão na categoria de ações <strong>micro:bit</strong>, e todos os eventos dela
+    são escolhidos na mesma lista suspensa geral <em>"Evento de extensão"</em> &mdash; esse único bloco cobre todos os
+    eventos que qualquer extensão instalada traz.</p>
+    <h2>Botão A: um rosto alegre</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Evento de extensão: Botão A pressionado</span><br>
+        <span class="block block-microbit block-indent">Mostrar uma imagem &mdash; Imagem <span class="block-text">HAPPY</span> Duração (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <ol>
+        <li>Em <strong>Eventos</strong>, encaixe um <strong>Evento de extensão</strong></li>
+        <li>Na lista suspensa dele, escolha <strong>Botão A pressionado</strong></li>
+        <li>Na categoria <strong>micro:bit</strong>, encaixe <strong>Mostrar uma imagem</strong> e digite <code>HAPPY</code>
+        no campo <em>Imagem</em></li></ol>
+    <div class="info" style="margin-top: 8px;"><strong>Aqui sem aspas.</strong> O campo <em>Imagem</em> de Mostrar uma imagem é um
+    nome simples, não uma expressão &mdash; diferente do texto que você desenha com <em>Desenhar texto</em> ou <em>Rolar um texto</em>,
+    você <strong>não</strong> põe aspas em volta de <code>HAPPY</code>.</div></div>
+    <h2>Botão B: um rosto triste</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Evento de extensão: Botão B pressionado</span><br>
+        <span class="block block-microbit block-indent">Mostrar uma imagem &mdash; Imagem <span class="block-text">SAD</span> Duração (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <p>Igual ao botão A, mas escolha <strong>Botão B pressionado</strong> e digite <code>SAD</code>.</p></div>
+    <h2>Comece com um coração</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Ao ser criado</span><br>
+        <span class="block block-microbit block-indent">Mostrar uma imagem &mdash; Imagem <span class="block-text">HEART</span> Duração (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <p>Assim a placa mostra alguma coisa logo que o jogo começa, em vez de uma tela vazia.</p></div>
+    <div class="highlight"><strong>64 imagens incorporadas.</strong> <code>HEART</code>, <code>HAPPY</code> e
+    <code>SAD</code> são três dos 64 nomes que Mostrar uma imagem entende (<code>YES</code>, <code>NO</code>,
+    <code>SKULL</code>, <code>ARROW_N</code>&hellip;) &mdash; passe o mouse sobre a ação no Blockly para ver a lista completa, ou
+    acenda LEDs avulsos você mesmo com cinco linhas de algarismos de brilho como
+    <code>09090:99999:99999:09990:00900</code>.</div>
+    <div class="info">Clique em "Próximo" para testar a sua placa.</div>
+</body>
+</html>

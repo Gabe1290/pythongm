@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Teste e explore mais</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste a sua placa!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
+    <ul>
+        <li>A placa mostra um <strong>coração</strong> logo que o jogo começa</li>
+        <li>Clique no botão <strong>A</strong> &mdash; a tela muda para um <strong>rosto alegre</strong></li>
+        <li>Clique no botão <strong>B</strong> &mdash; a tela muda para um <strong>rosto triste</strong></li>
+    </ul></div>
+    <h2>Se algo parecer errado</h2>
+    <table class="t"><tr><th>O que você vê</th><th>Causa provável</th></tr>
+    <tr><td>Não há nenhuma placa na sala</td><td>O nome do objeto precisa <strong>começar com <code>microbit</code></strong> (procure um erro de digitação), ou falta a instância dele na sala</td></tr>
+    <tr><td>Os blocos da micro:bit não aparecem no Blockly</td><td>A extensão não está marcada: <code>Arquivo &gt; Configurações do Projeto&hellip; &gt; Extensões &gt; micro:bit</code></td></tr>
+    <tr><td>Clicar em A ou B não faz nada</td><td>Os eventos precisam estar no <strong>próprio objeto da placa</strong> &mdash; cada ação de micro:bit age sobre a micro:bit que a executa</td></tr>
+    <tr><td>A tela fica em branco</td><td>Confira como você escreveu o nome da imagem (<code>HEART</code>, <code>HAPPY</code>, <code>SAD</code>) &mdash; um nome desconhecido é ignorado sem aviso</td></tr>
+    </table>
+    <h2>Experimente depois</h2>
+    <div class="step"><p>A placa faz muito mais do que dois botões &mdash; sempre com o mesmo padrão de um
+    <strong>Evento de extensão</strong> mais uma ação de micro:bit:</p>
+    <ul>
+        <li><strong>Sacudida</strong> &mdash; escolha o evento <em>Sacudida</em> e depois faça <em>Mostrar uma imagem</em> mostrar algo
+        diferente, como <code>SKULL</code></li>
+        <li><strong>Tocar no logotipo</strong> &mdash; escolha <em>Logotipo tocado</em> e depois experimente <em>Tocar uma melodia</em>
+        <code>POWER_UP</code></li>
+        <li><strong>Sensores</strong> &mdash; <em>Ler um sensor</em> pode guardar numa variável o nível de luz, a temperatura, o rumo da bússola
+        ou a inclinação do acelerômetro</li>
+        <li><strong>Duas placas que conversam</strong> &mdash; copie o objeto como <code>microbit_2</code>, ponha
+        as duas na sala e use <em>Definir o grupo de rádio</em> e <em>Enviar uma mensagem por rádio</em></li>
+    </ul></div>
+    <h2>Você construiu uma micro:bit virtual!</h2>
+    <ul>
+        <li>Todo objeto chamado <code>microbit&hellip;</code> vira uma placa simulada que funciona</li>
+        <li>Os eventos e as ações próprios da micro:bit a programam exatamente como qualquer outro objeto</li>
+        <li>Sem hardware, e sem outra preparação além de marcar a extensão</li>
+    </ul>
+    <div class="highlight"><strong>E agora?</strong> Abra pela aba Bem-vindo o exemplo incluído <strong>micro:bit &mdash; Dado e humores</strong>
+    para ver um exemplo completo (sacudir, o logotipo, uma animação de dado), ou leia a página <strong>micro:bit</strong>
+    do wiki pelo menu Ajuda para ver a lista completa de ações, eventos e sensores.</div>
+</body>
+</html>
