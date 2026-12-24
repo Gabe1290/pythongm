@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2: Himmel und Boden</h1>
+    <h2>Den Himmel zeichnen</h2>
+    <div class="step"><ol>
+        <li>Erstellen Sie ein Sprite namens <code>spr_sky</code>, <strong>256&times;64</strong> Pixel &mdash; breit und niedrig, wie ein aus einem Panorama geschnittener Streifen</li>
+        <li>Füllen Sie es mit Himmelblau und fügen Sie ein paar weiße Wolken, eine Sonne oder Berge am unteren Rand hinzu. Speichern Sie es.</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>Wie sich der Himmel verhält:</strong> Er <em>verschiebt sich seitlich, wenn Sie sich drehen</em> &mdash; eine volle Drehung um 360&deg; schiebt den ganzen Streifen einmal vorbei &mdash;,
+        aber er wird nicht größer oder kleiner, wenn Sie gehen. Genau das tut ein ferner Horizont, und so haben ihn die klassischen Spiele vorgetäuscht.</div></div>
+    <h2>Die Bodenfliese zeichnen</h2>
+    <div class="step"><ol>
+        <li>Erstellen Sie ein Sprite namens <code>spr_floor</code>, <strong>32&times;32</strong> Pixel &mdash; die Größe einer Rasterzelle</li>
+        <li>Machen Sie ein Schachbrett, Steinplatten oder Dielen. Speichern Sie es.</li></ol>
+        <p style="font-style: italic;">Die Bodenfliese wird einmal pro Rasterzelle wiederholt und schließt an die Unterkanten der Wände an, sodass der Boden nie zu rutschen scheint.</p></div>
+    <h2>Beides einschalten</h2>
+    <div class="step"><div class="blockly-group"><span class="block block-event">Wenn erstellt</span><br>
+        <span class="block block-view block-indent">Raycast-Ansicht aktivieren &mdash; &hellip; Wandtextur <span class="block-text">spr_wall_texture</span> Himmelstextur <span class="block-text">spr_sky</span> Bodentextur <span class="block-text">spr_floor</span></span><br>
+        </div></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie es!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5!</strong></p>
+    <ul><li>Drehen Sie sich auf der Stelle: Der Himmel gleitet vorbei, während die Wände stehen bleiben</li>
+        <li>Schauen Sie auf den Boden: Die Fliesen werden zum Horizont hin kleiner und treffen sauber auf die Wände</li></ul></div>
+    <div class="highlight"><strong>Kein Himmel? Nehmen Sie eine Decke.</strong> Wenn Sie <strong>Himmelstextur</strong> leer lassen, können Sie stattdessen <strong>Deckentextur</strong> setzen:
+    Sie wird auf die Decke geworfen, so wie der Boden auf den Grund &mdash; gut für Innenräume. Ist ein Himmel gesetzt, gewinnt er immer.</div>
+    <div class="info">Klicken Sie auf „Weiter“, um das Aussehen anzupassen.</div>
+</body>
+</html>

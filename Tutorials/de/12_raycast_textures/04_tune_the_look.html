@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3: Das Aussehen anpassen</h1>
+    <h2>Alles hat eine einfache Ersatzfarbe</h2>
+    <table class="t"><tr><th>Textur</th><th>Farbe, die benutzt wird, wenn sie leer ist</th></tr>
+    <tr><td>Wandtextur</td><td>Wandfarbe (standardmäßig Dunkelrot)</td></tr>
+    <tr><td>Bodentextur</td><td>Bodenfarbe (standardmäßig dunkles Oliv)</td></tr>
+    <tr><td>Himmelstextur / Deckentextur</td><td>Deckenfarbe (standardmäßig Himmelblau)</td></tr></table>
+    <div class="step"><p>Probieren Sie es aus: Leeren Sie <strong>Himmelstextur</strong> und drücken Sie F5 &mdash; Sie bekommen die flache blaue Decke zurück, und sonst ändert sich nichts.
+    Schalten Sie <strong>Texturierte Wände</strong> aus, um einfache Wandfarben zu sehen, <em>obwohl</em> noch eine Wandtextur gesetzt ist &mdash; praktisch zum Vergleichen.</p></div>
+    <h2>Detail gegen Geschwindigkeit</h2>
+    <p>Eine 2.5D-Ansicht wird Spalte für Spalte gezeichnet, und der Boden ist der teuerste Teil. Zwei Einstellungen steuern den Kompromiss:</p>
+    <table class="t"><tr><th>Einstellung</th><th>Niedriger heißt</th><th>Höher heißt</th></tr>
+    <tr><td><strong>Spalten</strong> (Standard 320)</td><td>Gröbere Wände, schneller</td><td>Glattere Wände, langsamer</td></tr>
+    <tr><td><strong>Bodendetail</strong> (Standard 4)</td><td>Schärferer Boden, langsamer</td><td>Gröberer Boden, schneller</td></tr></table>
+    <div class="highlight"><strong>Faustregel:</strong> Wenn Ihr Spiel langsam wirkt, erhöhen Sie zuerst Bodendetail auf 6 oder 8 &mdash; Sie werden den Unterschied kaum bemerken &mdash;,
+    dann verringern Sie Spalten. Sieht es zu grob aus, gehen Sie den umgekehrten Weg.</div>
+    <h2>Herausforderungen</h2>
+    <div class="step"><ul>
+        <li>Gestalten Sie ein zweites Wandaussehen (bemooster Stein) &mdash; und tauschen Sie die Texturen dann, indem Sie einen einzigen Namen ändern</li>
+        <li>Entwerfen Sie einen Innenraum: Lassen Sie den Himmel leer und geben Sie ihm eine <strong>Deckentextur</strong> aus Holzdielen</li>
+        <li>Bauen Sie eine dunkle Höhle mit einer fast schwarzen <strong>Deckenfarbe</strong> und einer sehr kurzen <strong>Sichtweite</strong> (5)</li></ul></div>
+    <h2>Sie haben Ihre 2.5D-Welt gestaltet!</h2>
+    <ul><li>Eine Textur ist nur ein Sprite, das in <strong>Raycast-Ansicht aktivieren</strong> gewählt wird</li><li>Der Himmel verschiebt sich mit Ihrer Drehung; der Boden wird pro Zelle gefliest</li>
+        <li>Jede Textur kann auf eine einfache Farbe zurückfallen</li></ul>
+    <div class="highlight"><strong>Nächste Lektion:</strong> <em>Ziele, Edelsteine und Monster</em> &mdash; setzen Sie Dinge in die Welt, die man einsammeln kann und vor denen man fliehen muss.</div>
+</body>
+</html>
