@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 2: Запрограмуйте кнопки</h1>
+    <p>Відкрийте <code>microbit_1</code>, натисніть вкладку <strong>Blockly</strong> і додайте ці події.
+    Усі блоки micro:bit містяться в категорії дій <strong>micro:bit</strong>, а всі її події
+    вибираються в тому самому загальному випадному списку <em>«Подія розширення»</em> &mdash; цей один блок охоплює всі
+    події, які додає будь-яке встановлене розширення.</p>
+    <h2>Кнопка A: веселе обличчя</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Подія розширення: Кнопку A натиснуто</span><br>
+        <span class="block block-microbit block-indent">Показати зображення &mdash; Зображення <span class="block-text">HAPPY</span> Час показу (мс) <span class="block-num">0</span></span><br>
+    </div>
+    <ol>
+        <li>З категорії <strong>Події</strong> причепіть <strong>Подія розширення</strong></li>
+        <li>У його випадному списку виберіть <strong>Кнопку A натиснуто</strong></li>
+        <li>З категорії <strong>micro:bit</strong> причепіть <strong>Показати зображення</strong> і введіть <code>HAPPY</code>
+        у його поле <em>Зображення</em></li></ol>
+    <div class="info" style="margin-top: 8px;"><strong>Тут без лапок.</strong> Поле <em>Зображення</em> дії Показати зображення &mdash; це
+    проста назва, а не вираз &mdash; на відміну від тексту, який ви малюєте за допомогою <em>Малювати текст</em> чи <em>Прокрутити текст</em>,
+    навколо <code>HAPPY</code> лапки <strong>не</strong> ставлять.</div></div>
+    <h2>Кнопка B: сумне обличчя</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Подія розширення: Кнопку B натиснуто</span><br>
+        <span class="block block-microbit block-indent">Показати зображення &mdash; Зображення <span class="block-text">SAD</span> Час показу (мс) <span class="block-num">0</span></span><br>
+    </div>
+    <p>Так само, як для кнопки A, але виберіть <strong>Кнопку B натиснуто</strong> і введіть <code>SAD</code>.</p></div>
+    <h2>Почніть із серця</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Коли створено</span><br>
+        <span class="block block-microbit block-indent">Показати зображення &mdash; Зображення <span class="block-text">HEART</span> Час показу (мс) <span class="block-num">0</span></span><br>
+    </div>
+    <p>Так плата щось показує одразу, щойно починається гра, а не порожній екран.</p></div>
+    <div class="highlight"><strong>64 вбудовані зображення.</strong> <code>HEART</code>, <code>HAPPY</code> і
+    <code>SAD</code> &mdash; три з 64 назв, які розуміє Показати зображення (<code>YES</code>, <code>NO</code>,
+    <code>SKULL</code>, <code>ARROW_N</code>&hellip;) &mdash; наведіть мишу на дію в Blockly, щоб побачити повний список, або
+    вмикайте окремі світлодіоди самі п’ятьма рядками цифр яскравості, як-от
+    <code>09090:99999:99999:09990:00900</code>.</div>
+    <div class="info">Натисніть «Далі», щоб перевірити свою плату.</div>
+</body>
+</html>

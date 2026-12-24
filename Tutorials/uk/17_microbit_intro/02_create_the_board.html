@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 1: Створіть плату</h1>
+    <p>micro:bit &mdash; це просто <strong>об’єкт</strong>: рушій упізнає його за назвою й малює на ньому
+    плату. Спрайт не потрібен: сам малюнок плати <em>і є</em> її виглядом.</p>
+    <h2>Створіть новий проєкт</h2>
+    <div class="step"><ol>
+        <li>Відкрийте <code>Файл &gt; Новий проект</code></li>
+        <li>Назвіть його <strong>MyMicrobit</strong> і виберіть шаблон <strong>«Порожній проект»</strong></li></ol></div>
+    <h2>Створіть об’єкт micro:bit</h2>
+    <div class="step"><ol>
+        <li>Створіть новий об’єкт і назвіть його <code>microbit_1</code></li>
+        <li>Залиште його <strong>спрайт порожнім</strong> &mdash; плата малює себе сама</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>Правило назви:</strong> кожен об’єкт, назва якого
+        <strong>починається з <code>microbit</code></strong>, автоматично стає micro:bit. (Якщо хочете іншу
+        назву, можна натомість позначити властивість екземпляра <code>is_microbit</code> у кімнаті &mdash; але назва, що починається
+        з <code>microbit</code>, найпростіша, і саме її використовує цей урок.)</div></div>
+    <h2>Увімкніть розширення</h2>
+    <div class="step"><ol>
+        <li>Відкрийте <code>Файл &gt; Налаштування проекту&hellip; &gt; Розширення</code></li>
+        <li>Позначте <strong>micro:bit</strong></li></ol>
+        <div class="info" style="margin-top: 8px;">Саме завдяки цьому в Blockly з’являються події й дії micro:bit.
+        Проєкт, який ніколи не використовує дію micro:bit, тримає їх схованими &mdash; а коли ви додаєте першу,
+        розширення вмикається саме.</div></div>
+    <h2>Поставте її в кімнату</h2>
+    <div class="step"><ol>
+        <li>Створіть кімнату <code>room_main</code></li>
+        <li>Поставте <strong>один</strong> екземпляр <code>microbit_1</code> будь-де в кімнаті</li></ol></div>
+    <div class="highlight"><strong>Перевірте одразу:</strong> натисніть F5. Ви маєте побачити в кімнаті плату з вимкненим екраном
+    зі світлодіодів 5&times;5 &mdash; ще до того, як додали хоч одну подію. Клацайте її кнопки й рухайте її
+    повзунки датчиків; поки нічого не відбувається, але плата вже жива. Запрограмуємо її на наступній сторінці.</div>
+    <div class="info">Натисніть «Далі», щоб кнопки щось робили.</div>
+</body>
+</html>
