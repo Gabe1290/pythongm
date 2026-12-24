@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3: Testen und mehr entdecken</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Testen Sie Ihre Platine!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Drücken Sie F5 zum Spielen!</strong></p>
+    <ul>
+        <li>Die Platine zeigt ein <strong>Herz</strong>, sobald das Spiel beginnt</li>
+        <li>Klicken Sie auf Taste <strong>A</strong> &mdash; die Anzeige wechselt zu einem <strong>fröhlichen Gesicht</strong></li>
+        <li>Klicken Sie auf Taste <strong>B</strong> &mdash; die Anzeige wechselt zu einem <strong>traurigen Gesicht</strong></li>
+    </ul></div>
+    <h2>Wenn etwas nicht stimmt</h2>
+    <table class="t"><tr><th>Was Sie sehen</th><th>Wahrscheinliche Ursache</th></tr>
+    <tr><td>Gar keine Platine im Raum</td><td>Der Name des Objekts muss <strong>mit <code>microbit</code> beginnen</strong> (prüfen Sie auf Tippfehler), oder seine Instanz im Raum fehlt</td></tr>
+    <tr><td>Die micro:bit-Blöcke erscheinen nicht in Blockly</td><td>Die Erweiterung ist nicht angehakt: <code>Datei &gt; Projekteinstellungen&hellip; &gt; Erweiterungen &gt; micro:bit</code></td></tr>
+    <tr><td>Ein Klick auf A oder B bewirkt nichts</td><td>Die Ereignisse müssen im <strong>eigenen Objekt der Platine</strong> stehen &mdash; jede micro:bit-Aktion wirkt auf den micro:bit, der sie ausführt</td></tr>
+    <tr><td>Die Anzeige bleibt leer</td><td>Prüfen Sie die Schreibweise des Bildnamens (<code>HEART</code>, <code>HAPPY</code>, <code>SAD</code>) &mdash; ein unbekannter Name wird stillschweigend ignoriert</td></tr>
+    </table>
+    <h2>Probieren Sie als Nächstes</h2>
+    <div class="step"><p>Die Platine kann viel mehr als zwei Tasten &mdash; immer nach demselben Muster aus einem
+    <strong>Erweiterungs-Ereignis</strong> und einer micro:bit-Aktion:</p>
+    <ul>
+        <li><strong>Schütteln</strong> &mdash; wählen Sie das Ereignis <em>Schütteln</em> und lassen Sie mit <em>Bild anzeigen</em> etwas
+        anderes zeigen, etwa <code>SKULL</code></li>
+        <li><strong>Das Logo berühren</strong> &mdash; wählen Sie <em>Logo berührt</em> und probieren Sie dann <em>Melodie spielen</em>
+        <code>POWER_UP</code></li>
+        <li><strong>Sensoren</strong> &mdash; <em>Sensor lesen</em> kann die Helligkeit, die Temperatur, die Kompassrichtung
+        oder die Neigung des Beschleunigungssensors in eine Variable schreiben</li>
+        <li><strong>Zwei Platinen, die miteinander sprechen</strong> &mdash; kopieren Sie das Objekt als <code>microbit_2</code>, setzen Sie
+        beide in den Raum und benutzen Sie <em>Funkgruppe festlegen</em> und <em>Funknachricht senden</em></li>
+    </ul></div>
+    <h2>Sie haben einen virtuellen micro:bit gebaut!</h2>
+    <ul>
+        <li>Jedes Objekt namens <code>microbit&hellip;</code> wird zu einer funktionierenden simulierten Platine</li>
+        <li>Die eigenen Ereignisse und Aktionen des micro:bit programmieren ihn genau wie jedes andere Objekt</li>
+        <li>Keine Hardware, keine weitere Einrichtung außer dem Anhaken der Erweiterung</li>
+    </ul>
+    <div class="highlight"><strong>Wie geht es weiter?</strong> Öffnen Sie im Tab Willkommen das mitgelieferte Beispiel <strong>micro:bit &mdash; Würfel und Stimmungen</strong>
+    als vollständiges Beispiel (Schütteln, das Logo, eine Würfelanimation), oder lesen Sie im Menü Hilfe die Wiki-Seite
+    <strong>micro:bit</strong> mit der vollständigen Liste der Aktionen, Ereignisse und Sensoren.</div>
+</body>
+</html>

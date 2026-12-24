@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2: Die Tasten programmieren</h1>
+    <p>Öffnen Sie <code>microbit_1</code>, klicken Sie auf den Tab <strong>Blockly</strong> und fügen Sie diese Ereignisse hinzu.
+    Alle micro:bit-Blöcke liegen in der Aktionskategorie <strong>micro:bit</strong>, und alle seine Ereignisse
+    werden aus derselben allgemeinen Auswahlliste <em>„Erweiterungs-Ereignis“</em> gewählt &mdash; dieser eine Block deckt jedes
+    Ereignis ab, das eine installierte Erweiterung mitbringt.</p>
+    <h2>Taste A: ein fröhliches Gesicht</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Erweiterungs-Ereignis: Taste A gedrückt</span><br>
+        <span class="block block-microbit block-indent">Bild anzeigen &mdash; Bild <span class="block-text">HAPPY</span> Anzeigedauer (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <ol>
+        <li>Ziehen Sie aus <strong>Ereignisse</strong> den Block <strong>Erweiterungs-Ereignis</strong> hinein</li>
+        <li>Wählen Sie in seiner Auswahlliste <strong>Taste A gedrückt</strong></li>
+        <li>Ziehen Sie aus der Kategorie <strong>micro:bit</strong> den Block <strong>Bild anzeigen</strong> hinein und tippen Sie <code>HAPPY</code>
+        in sein Feld <em>Bild</em></li></ol>
+    <div class="info" style="margin-top: 8px;"><strong>Hier keine Anführungszeichen.</strong> Das Feld <em>Bild</em> von Bild anzeigen ist ein
+    einfacher Name, kein Ausdruck &mdash; anders als bei Text, den Sie mit <em>Text zeichnen</em> oder <em>Text scrollen</em> ausgeben, setzen Sie
+    <code>HAPPY</code> <strong>nicht</strong> in Anführungszeichen.</div></div>
+    <h2>Taste B: ein trauriges Gesicht</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Erweiterungs-Ereignis: Taste B gedrückt</span><br>
+        <span class="block block-microbit block-indent">Bild anzeigen &mdash; Bild <span class="block-text">SAD</span> Anzeigedauer (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <p>Wie bei Taste A, aber wählen Sie <strong>Taste B gedrückt</strong> und tippen Sie <code>SAD</code>.</p></div>
+    <h2>Mit einem Herz beginnen</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Wenn erstellt</span><br>
+        <span class="block block-microbit block-indent">Bild anzeigen &mdash; Bild <span class="block-text">HEART</span> Anzeigedauer (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <p>So zeigt die Platine gleich beim Spielstart etwas an statt einer leeren Anzeige.</p></div>
+    <div class="highlight"><strong>64 eingebaute Bilder.</strong> <code>HEART</code>, <code>HAPPY</code> und
+    <code>SAD</code> sind drei von 64 Namen, die Bild anzeigen versteht (<code>YES</code>, <code>NO</code>,
+    <code>SKULL</code>, <code>ARROW_N</code>&hellip;) &mdash; fahren Sie in Blockly mit der Maus über die Aktion, um die ganze Liste zu sehen, oder
+    schalten Sie einzelne LEDs selbst mit fünf Reihen von Helligkeitsziffern wie
+    <code>09090:99999:99999:09990:00900</code>.</div>
+    <div class="info">Klicken Sie auf „Weiter“, um Ihre Platine zu testen.</div>
+</body>
+</html>

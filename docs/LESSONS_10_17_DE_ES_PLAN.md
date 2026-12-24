@@ -33,7 +33,7 @@ commit, so a stop part-way loses nothing. The checkboxes are the resume state.
 | 14_raycast_hud_minimap | 4 | [x] | [x] |
 | 15_fruit_fusion | 6 | [x] | [x] |
 | 16_fruit_basket | 6 | [x] | [x] |
-| 17_microbit_intro | 4 | [ ] | [ ] |
+| 17_microbit_intro | 4 | [x] | [ ] |
 
 Closing unit: extend `tests/test_tutorial_translation_parity.py` to lessons 10–17 for de and es, update
 `TODO.md` ("Lessons 10-17 exist only in English and French") and the release QA checklist item that asks a

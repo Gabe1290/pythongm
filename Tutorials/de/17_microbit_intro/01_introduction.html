@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>micro:bit: Eine virtuelle Platine programmieren</h1>
+    <div class="game-preview">
+        <p style="font-size: 40px; margin: 0;">&#129302;</p>
+        <p><strong>Ein echter BBC micro:bit, direkt in Ihrem Spiel simuliert &mdash; ganz ohne Hardware.</strong></p>
+        <p>Eine LED-Anzeige mit 5&times;5 Punkten, zwei Tasten, ein Touch-Logo und mehr, alles auf dem Bildschirm gezeichnet und genauso programmiert wie alles andere in PyGameMaker.</p>
+    </div>
+    <h2>Was wir bauen</h2>
+    <p>Die Erweiterung <strong>micro:bit</strong> setzt einen simulierten BBC micro:bit als ganz normales Spielobjekt auf den Bildschirm.
+    Das ist kein Bild &mdash; es ist eine funktionierende Platine, die Sie anklicken können und die Sie mit Ereignissen und Aktionen programmieren, genau
+    wie jedes andere Objekt in Ihrem Spiel.</p>
+    <div class="info"><strong>Warum ein micro:bit in einer Spiel-Engine?</strong> In vielen Klassen werden schon echte micro:bits benutzt.
+    So können Sie micro:bit-Programme bauen und testen &mdash; Tasten, die LED-Anzeige, Schütteln, die Sensoren &mdash;,
+    ohne die Hardware zu besitzen, und dasselbe Projekt lässt sich später mit Schülerinnen und Schülern teilen, die eine Platine haben.</div>
+    <h2>Wie dieses Tutorial funktioniert</h2>
+    <div class="phase"><strong>Phase 1 &mdash; Die Platine bauen</strong><br>Erstellen Sie ein Objekt, das zu einem micro:bit wird, und setzen Sie es in einen Raum.</div>
+    <div class="phase"><strong>Phase 2 &mdash; Die Tasten programmieren</strong><br>Lassen Sie Taste A ein fröhliches Gesicht und Taste B ein trauriges zeigen.</div>
+    <div class="phase"><strong>Phase 3 &mdash; Testen und mehr entdecken</strong><br>Spielen Sie es und sehen Sie dann, wie es weitergeht: Schütteln, das Logo, Ton, Sensoren und die Verbindung mit einer zweiten Platine.</div>
+    <h2>Was Sie lernen</h2>
+    <ul>
+        <li>Wie jedes Objekt allein durch seinen Namen zu einem micro:bit wird</li>
+        <li>Die micro:bit-<strong>Erweiterung</strong> für ein Projekt einschalten</li>
+        <li>Die Aktion <strong>Bild anzeigen</strong> und die eingebauten Bilder der Platine</li>
+        <li>Die eigenen Ereignisse des micro:bit, etwa <strong>Taste A gedrückt</strong></li>
+    </ul>
+    <div class="highlight"><strong>Benötigte Zeit:</strong> Etwa 15 Minuten. Sie sollten schon wissen, wie man Objekte
+    und Räume erstellt und im Blockly-Editor Ereignisse hinzufügt (siehe Tutorial 1).</div>
+    <div class="info"><strong>Bereit?</strong> Klicken Sie auf „Weiter“, um Ihre Platine zu bauen.</div>
+</body>
+</html>

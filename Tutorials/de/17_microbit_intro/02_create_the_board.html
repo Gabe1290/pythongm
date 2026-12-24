@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1: Die Platine bauen</h1>
+    <p>Ein micro:bit ist einfach ein <strong>Objekt</strong> &mdash; die Engine erkennt es an seinem Namen und zeichnet die Platine
+    darüber. Ein Sprite ist nicht nötig: Die Zeichnung der Platine selbst <em>ist</em> ihr Aussehen.</p>
+    <h2>Ein neues Projekt erstellen</h2>
+    <div class="step"><ol>
+        <li>Gehen Sie zu <code>Datei &gt; Neues Projekt</code></li>
+        <li>Nennen Sie es <strong>MyMicrobit</strong> und wählen Sie die Vorlage <strong>„Leeres Projekt“</strong></li></ol></div>
+    <h2>Das micro:bit-Objekt erstellen</h2>
+    <div class="step"><ol>
+        <li>Erstellen Sie ein neues Objekt und nennen Sie es <code>microbit_1</code></li>
+        <li>Lassen Sie sein <strong>Sprite leer</strong> &mdash; die Platine zeichnet sich selbst</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>Die Namensregel:</strong> Jedes Objekt, dessen Name
+        <strong>mit <code>microbit</code> beginnt</strong>, wird automatisch zu einem micro:bit. (Möchten Sie einen anderen
+        Namen, können Sie stattdessen bei der Instanz im Raum die Eigenschaft <code>is_microbit</code> anhaken &mdash; aber den Namen
+        mit <code>microbit</code> beginnen zu lassen, ist am einfachsten, und so macht es dieses Tutorial.)</div></div>
+    <h2>Die Erweiterung einschalten</h2>
+    <div class="step"><ol>
+        <li>Gehen Sie zu <code>Datei &gt; Projekteinstellungen&hellip; &gt; Erweiterungen</code></li>
+        <li>Haken Sie <strong>micro:bit</strong> an</li></ol>
+        <div class="info" style="margin-top: 8px;">Dadurch erscheinen die micro:bit-Ereignisse und -Aktionen in Blockly.
+        Ein Projekt, das nie eine micro:bit-Aktion benutzt, hält sie verborgen &mdash; und sobald Sie die erste hinzufügen,
+        schaltet sich die Erweiterung von selbst ein.</div></div>
+    <h2>Sie in einen Raum setzen</h2>
+    <div class="step"><ol>
+        <li>Erstellen Sie einen Raum namens <code>room_main</code></li>
+        <li>Setzen Sie <strong>eine</strong> Instanz von <code>microbit_1</code> irgendwo in den Raum</li></ol></div>
+    <div class="highlight"><strong>Probieren Sie es gleich aus:</strong> Drücken Sie F5. Sie sollten die Platine sehen, mit dunkler
+    LED-Anzeige von 5&times;5, im Raum &mdash; noch bevor Sie ein einziges Ereignis hinzugefügt haben. Klicken Sie auf ihre Tasten und ziehen Sie an ihren
+    Sensor-Schiebereglern; noch passiert nichts, aber die Platine lebt schon. Programmiert wird sie auf der nächsten Seite.</div>
+    <div class="info">Klicken Sie auf „Weiter“, damit die Tasten etwas tun.</div>
+</body>
+</html>
