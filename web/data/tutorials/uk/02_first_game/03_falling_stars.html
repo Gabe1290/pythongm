@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 2: Зірки, що падають</h1>
+
+    <p>Тепер зробимо так, щоб угорі екрана з’являлися зірки й падали вниз!</p>
+
+    <h2>Створіть спрайт зірки</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт з назвою <code>spr_star</code></li>
+            <li>Намалюйте зірку або монету (32&times;32 пікселі) і збережіть</li>
+        </ol>
+    </div>
+
+    <h2>Створіть об’єкт зірки</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий об’єкт з назвою <code>obj_star</code></li>
+            <li>Виберіть спрайт <code>spr_star</code></li>
+        </ol>
+    </div>
+
+    <h2>Змусьте зірки падати</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть на <code>obj_star</code> &rarr; вкладка <strong>Blockly</strong></li>
+            <li>Додайте цей блок:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-move block-indent">встановити вертикальну швидкість на <span class="block-num">3</span></span>
+        </div>
+        <p>Кожна зірка, щойно з’явиться, падає вниз зі швидкістю 3.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Створіть генератор</h2>
+    <p>Нам потрібен невидимий об’єкт, який створює зірки у випадкових місцях.</p>
+
+    <div class="step">
+        <ol>
+            <li>Створіть новий об’єкт з назвою <code>obj_spawner</code></li>
+            <li><strong>Спрайт не потрібен</strong> (об’єкт буде невидимим)</li>
+        </ol>
+    </div>
+
+    <h2>Запрограмуйте генератор</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть на <code>obj_spawner</code> &rarr; вкладка <strong>Blockly</strong></li>
+            <li>Додайте ці блоки:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-move block-indent">Встановити будильник 0 на <span class="block-num">60</span> кроків</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Коли будильник 0 спрацьовує</span><br>
+            <span class="block block-instance block-indent">Створити obj_star в x: випадково y: <span class="block-num">0</span></span><br>
+            <span class="block block-move block-indent">Встановити будильник 0 на <span class="block-num">60</span> кроків</span>
+        </div>
+        <p>Подія «Коли створено» запускає таймер. Коли будильник спрацьовує (щосекунди),
+        він створює зірку у випадковій позиції x угорі екрана, а потім знову запускає таймер.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Поставте генератор у кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_game</code></li>
+            <li>Поставте <code>obj_spawner</code> будь-де (він невидимий, місце не має значення)</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Випробуйте гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Зірки мають падати з випадкових місць угорі</li>
+            <li>Рухайте гравця, щоб ухилятися від них або дістати їх</li>
+            <li>Поки що зірки пролітають крізь гравця &mdash; ловити їх ми навчимося далі!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати зіткнення й рахунок.
+    </div>
+</body>
+</html>

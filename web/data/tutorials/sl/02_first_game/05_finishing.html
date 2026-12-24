@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 4: Zadnji popravki</h1>
+
+    <p>Dodajmo še nekaj dodelave, da bo igra delovala dokončano!</p>
+
+    <h2>Igralca obdržite na zaslonu</h2>
+    <div class="step">
+        <p>Odprite <code>obj_player</code> v urejevalniku Blockly in dodajte dogodek <strong>Vsak korak</strong>
+        s preverjanjem robov:</p>
+        <ul>
+            <li><strong>Če</strong> <em>moj položaj</em>: <em>položaj x</em> &lt; 0 <em>potem</em> <strong>Nastavi spremenljivko</strong> x na 0</li>
+            <li><strong>Če</strong> <em>moj položaj</em>: <em>položaj x</em> &gt; 608 <em>potem</em> <strong>Nastavi spremenljivko</strong> x na 608 (608 = širina sobe 640 &minus; širina sprite-a 32)</li>
+        </ul>
+        <p>Tako igralec ne more oditi čez rob zaslona.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Izberite barvo ozadja</h2>
+    <div class="step">
+        <p>Odprite <code>room_game</code> v urejevalniku sobe in izberite barvo ozadja
+        &mdash; lepo nebesno modro ali temno vesoljsko.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Čestitamo!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Vaša prva igra je končana!</strong></p>
+        <p>Pritisnite <strong>F5</strong>, da zaigrate končano igro. Ujemite čim več zvezd!</p>
+    </div>
+
+    <h2>Ideje za izzive</h2>
+    <div class="challenge">
+        <strong>Želite iti dlje? Poskusite tole:</strong>
+        <ul>
+            <li>Dodajte življenja &mdash; igralec izgubi življenje, ko zvezda pade do dna</li>
+            <li>Naj zvezde padajo hitreje, ko rezultat raste</li>
+            <li>Dodajte zvezde različnih barv, ki so vredne različno število točk</li>
+            <li>Dodajte »slab« objekt (bombo), ki konča igro, če ga ujamete</li>
+            <li>Dodajte zvočne učinke, ko igralec ujame zvezdo</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Kaj sledi?</strong><br>
+        Oglejte si druge vaje in spoznajte odbijajoče se žoge, uganke in platformerje!
+    </div>
+</body>
+</html>

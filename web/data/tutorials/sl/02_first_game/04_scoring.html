@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: Lovljenje in točke</h1>
+
+    <p>Naj igralec lovi zvezde, dobiva točke in prikazuje rezultat!</p>
+
+    <h2>Lovite zvezde ob trku</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_player</code> &rarr; zavihek <strong>Blockly</strong></li>
+            <li>Dodajte ta nov blok dogodka (obstoječe bloke premikanja pustite):</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_star</span><br>
+            <span class="block block-score block-indent">Prištej k rezultatu <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">Uniči drugo instanco</span>
+        </div>
+        <p>Ko se igralec dotakne zvezde:</p>
+        <ul>
+            <li><strong>Prištej k rezultatu 10</strong> (iz razdelka <em>Spremenljivke</em>) &mdash; dobite 10 točk</li>
+            <li><strong>Uniči drugo instanco</strong> (iz razdelka <em>Zaznavanje</em>) &mdash; zvezda izgine</li>
+        </ul>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Prikažite rezultat</h2>
+    <p>Potrebujemo krmilnik igre, ki prikazuje rezultat na zaslonu.</p>
+
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov objekt z imenom <code>obj_game_controller</code></li>
+            <li><strong>Sprite ni potreben</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_game_controller</code> &rarr; zavihek <strong>Blockly</strong></li>
+            <li>Dodajte te bloke:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-score block-indent">Nastavi rezultat na <span class="block-num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-score block-indent">Prikaži rezultat na x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <h2>Počistite zgrešene zvezde</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_star</code> &rarr; zavihek <strong>Blockly</strong></li>
+            <li>Dodajte ta dogodek (obstoječi dogodek »Ko je ustvarjen« pustite):</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Drug dogodek: Zunaj sobe</span><br>
+            <span class="block block-instance block-indent">Uniči to instanco</span>
+        </div>
+        <div class="info">
+            <strong>Kje najdete »Zunaj sobe«:</strong> to ni samostojen blok
+            &mdash; v kategoriji <strong>Dogodki</strong> v paleti blokov
+            povlecite blok <strong>Drug dogodek:</strong> in nato v njegovem
+            spustnem seznamu izberite »Zunaj sobe«.
+        </div>
+        <p>Zvezde, ki padejo čez spodnji rob zaslona, se uničijo, da se ne kopičijo v pomnilniku.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Postavite krmilnik igre</h2>
+    <div class="step">
+        <p>Odprite <code>room_game</code> in postavite <code>obj_game_controller</code> kamorkoli v sobo.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Lovite padajoče zvezde, da dobite točke</li>
+            <li>Rezultat je prikazan v zgornjem levem kotu</li>
+            <li>Zgrešene zvezde padejo z zaslona in izginejo</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da dodate zadnje popravke in izzive.
+    </div>
+</body>
+</html>

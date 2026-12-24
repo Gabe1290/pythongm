@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 2: Ворота й рахунок</h1>
+
+    <p>М’яч вилітає за бокові краї, але ніхто не отримує очок! Додаймо невидимі ворота
+    за кожною ракеткою.</p>
+
+    <!-- ============= GOAL SPRITE ============= -->
+    <h2>Створіть спрайт воріт</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть новий спрайт з назвою <code>spr_goal</code></li>
+            <li>Намалюйте прямокутник 32&times;32 будь-якого кольору (він буде невидимим)</li>
+        </ol>
+    </div>
+
+    <!-- ============= GOAL OBJECTS ============= -->
+    <h2>Створіть об’єкти воріт</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть <code>obj_goal_left</code> &mdash; спрайт: <code>spr_goal</code>, зніміть позначку <strong>Видимий</strong>, позначте <strong>Твердий</strong></li>
+            <li>Створіть <code>obj_goal_right</code> &mdash; спрайт: <code>spr_goal</code>, зніміть позначку <strong>Видимий</strong>, позначте <strong>Твердий</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= BALL SCORING ============= -->
+    <h2>Додайте рахунок до м’яча</h2>
+    <div class="step">
+        <p>Двічі клацніть на <code>obj_ball</code> &rarr; вкладка <strong>Blockly</strong>. Додайте дві нові події зіткнення:</p>
+
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_goal_left</span><br>
+            <span class="block block-score block-indent">Задати змінну Змінна: p2score Значення: <span class="block-num">1</span> Область: глобальна Відносно: так</span><br>
+            <span class="block block-move block-indent">Перейти до стартової позиції</span>
+        </div>
+        <p>Коли м’яч долітає до лівих воріт, гравець 2 отримує очко, а м’яч повертається на місце.</p>
+
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_goal_right</span><br>
+            <span class="block block-score block-indent">Задати змінну Змінна: p1score Значення: <span class="block-num">1</span> Область: глобальна Відносно: так</span><br>
+            <span class="block block-move block-indent">Перейти до стартової позиції</span>
+        </div>
+        <p>Коли м’яч долітає до правих воріт, очко отримує гравець 1.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <div class="info">
+        <strong>Що таке <code>global.</code>?</strong> Префікс <code>global.</code> означає, що змінна
+        спільна для всіх об’єктів. Будь-який об’єкт може прочитати або змінити <code>global.p1score</code>.
+    </div>
+
+    <!-- ============= PLACE GOALS ============= -->
+    <h2>Поставте ворота в кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_pong</code></li>
+            <li>Розставте <code>obj_goal_left</code> уздовж <strong>лівого краю</strong> (за лівою ракеткою)</li>
+            <li>Розставте <code>obj_goal_right</code> уздовж <strong>правого краю</strong> (за правою ракеткою)</li>
+        </ol>
+        <p>Ворота невидимі, тож під час гри їх не видно.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Випробуйте гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Коли м’яч пролітає повз ракетку, він повертається в центр</li>
+            <li>Рахунок ведеться приховано (показувати його ми навчимося далі!)</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб показати рахунок на екрані.
+    </div>
+</body>
+</html>

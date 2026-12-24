@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Porte e punteggio</h1>
+
+    <p>La pallina esce dai lati, ma nessuno fa punto! Aggiungiamo delle porte invisibili
+    dietro ogni racchetta.</p>
+
+    <!-- ============= GOAL SPRITE ============= -->
+    <h2>Crea lo sprite della porta</h2>
+    <div class="step">
+        <ol>
+            <li>Crea un nuovo sprite chiamato <code>spr_goal</code></li>
+            <li>Disegna un rettangolo di 32&times;32 di un colore qualsiasi (sarà invisibile)</li>
+        </ol>
+    </div>
+
+    <!-- ============= GOAL OBJECTS ============= -->
+    <h2>Crea gli oggetti porta</h2>
+    <div class="step">
+        <ol>
+            <li>Crea <code>obj_goal_left</code> &mdash; sprite: <code>spr_goal</code>, togli la spunta a <strong>Visibile</strong>, spunta <strong>Solido</strong></li>
+            <li>Crea <code>obj_goal_right</code> &mdash; sprite: <code>spr_goal</code>, togli la spunta a <strong>Visibile</strong>, spunta <strong>Solido</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= BALL SCORING ============= -->
+    <h2>Aggiungi il punteggio alla pallina</h2>
+    <div class="step">
+        <p>Doppio clic su <code>obj_ball</code> &rarr; scheda <strong>Blockly</strong>. Aggiungi due nuovi eventi di collisione:</p>
+
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_goal_left</span><br>
+            <span class="block block-score block-indent">Imposta variabile Variabile: p2score Valore: <span class="block-num">1</span> Ambito: globale Relativo: sì</span><br>
+            <span class="block block-move block-indent">Salta alla posizione iniziale</span>
+        </div>
+        <p>Quando la pallina raggiunge la porta di sinistra, il giocatore 2 fa punto e la pallina riparte.</p>
+
+        <div class="blockly-group">
+            <span class="block block-event">Quando collisione con obj_goal_right</span><br>
+            <span class="block block-score block-indent">Imposta variabile Variabile: p1score Valore: <span class="block-num">1</span> Ambito: globale Relativo: sì</span><br>
+            <span class="block block-move block-indent">Salta alla posizione iniziale</span>
+        </div>
+        <p>Quando la pallina raggiunge la porta di destra, fa punto il giocatore 1.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <div class="info">
+        <strong>Che cos'è <code>global.</code>?</strong> Il prefisso <code>global.</code> vuol dire che la variabile
+        è condivisa da tutti gli oggetti. Qualsiasi oggetto può leggere o cambiare <code>global.p1score</code>.
+    </div>
+
+    <!-- ============= PLACE GOALS ============= -->
+    <h2>Metti le porte nella stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Apri <code>room_pong</code></li>
+            <li>Allinea <code>obj_goal_left</code> lungo il <strong>bordo sinistro</strong> (dietro la racchetta sinistra)</li>
+            <li>Allinea <code>obj_goal_right</code> lungo il <strong>bordo destro</strong> (dietro la racchetta destra)</li>
+        </ol>
+        <p>Le porte sono invisibili, quindi non si vedono durante il gioco.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        <ul>
+            <li>Quando la pallina supera una racchetta, torna al centro</li>
+            <li>Il punteggio viene contato di nascosto (tra poco lo mostreremo!)</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clicca su "Avanti" per mostrare i punteggi sullo schermo.
+    </div>
+</body>
+</html>

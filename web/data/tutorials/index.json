@@ -223,31 +223,25 @@
    },
    {
     "folder": "02_first_game",
-    "title": "Il Tuo Primo Gioco",
-    "description": "Crea un semplice gioco dove catturi stelle cadenti",
+    "title": "Il tuo primo gioco",
+    "description": "Crea un semplice gioco in cui prendi le stelle che cadono",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_add_movement.html",
-     "05_add_star.html",
-     "06_scoring.html",
-     "07_finishing.html"
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
     ]
    },
    {
     "folder": "03_pong",
-    "title": "Pong Classico: Gioco a Due Giocatori",
-    "description": "Crea il classico gioco arcade Pong a due giocatori",
+    "title": "Pong classico",
+    "description": "Crea il classico gioco Pong per due giocatori",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_paddle_movement.html",
-     "05_ball_movement.html",
-     "06_scoring.html",
-     "07_score_display.html",
-     "08_room_setup.html"
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
     ]
    },
    {
@@ -383,27 +377,21 @@
     "description": "Создайте простую игру, где вы ловите падающие звёзды",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_add_movement.html",
-     "05_add_star.html",
-     "06_scoring.html",
-     "07_finishing.html"
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
     ]
    },
    {
     "folder": "03_pong",
-    "title": "Классический Понг: Игра на двоих",
-    "description": "Создайте классическую аркадную игру Понг для двух игроков",
+    "title": "Классический Pong",
+    "description": "Создайте классическую игру Pong для двух игроков",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_paddle_movement.html",
-     "05_ball_movement.html",
-     "06_scoring.html",
-     "07_score_display.html",
-     "08_room_setup.html"
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
     ]
    },
    {
@@ -435,31 +423,25 @@
    },
    {
     "folder": "02_first_game",
-    "title": "Tvoja prva igra",
-    "description": "Ustvari preprosto igro, kjer loviš padajoče zvezde",
+    "title": "Vaša prva igra: Ujemi zvezdo",
+    "description": "Premikajte igralca, lovite padajoče zvezde in zbirajte točke",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_add_movement.html",
-     "05_add_star.html",
-     "06_scoring.html",
-     "07_finishing.html"
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
     ]
    },
    {
     "folder": "03_pong",
-    "title": "Klasični Pong: Igra za Dva Igralca",
-    "description": "Ustvari klasično arkadno igro Pong za dva igralca",
+    "title": "Klasični Pong: igra za dva igralca",
+    "description": "Loparja, žoga, ki se odbija, gola in rezultat",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_paddle_movement.html",
-     "05_ball_movement.html",
-     "06_scoring.html",
-     "07_score_display.html",
-     "08_room_setup.html"
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
     ]
    },
    {
@@ -491,31 +473,25 @@
    },
    {
     "folder": "02_first_game",
-    "title": "Твоя перша гра",
-    "description": "Створіть просту гру, де ви ловите падаючі зірки",
+    "title": "Ваша перша гра",
+    "description": "Створіть просту гру, у якій ви ловите зірки, що падають",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_add_movement.html",
-     "05_add_star.html",
-     "06_scoring.html",
-     "07_finishing.html"
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
     ]
    },
    {
     "folder": "03_pong",
-    "title": "Класичний Pong: Гра на Двох",
-    "description": "Створіть класичну аркадну гру Pong на двох гравців",
+    "title": "Класичний Pong",
+    "description": "Створіть класичну гру Pong для двох гравців",
     "pages": [
      "01_introduction.html",
-     "02_create_sprites.html",
-     "03_create_objects.html",
-     "04_paddle_movement.html",
-     "05_ball_movement.html",
-     "06_scoring.html",
-     "07_score_display.html",
-     "08_room_setup.html"
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
     ]
    },
    {

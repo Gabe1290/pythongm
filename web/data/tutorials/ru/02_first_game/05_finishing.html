@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 4: Последние штрихи</h1>
+
+    <p>Добавим немного шлифовки, чтобы игра казалась законченной!</p>
+
+    <h2>Не выпускайте игрока за экран</h2>
+    <div class="step">
+        <p>Откройте <code>obj_player</code> в редакторе Blockly и добавьте событие <strong>Каждый шаг</strong>
+        с проверками краёв:</p>
+        <ul>
+            <li><strong>Если</strong> <em>моя позиция</em>: <em>позиция x</em> &lt; 0 <em>тогда</em> <strong>Задать переменную</strong> x равной 0</li>
+            <li><strong>Если</strong> <em>моя позиция</em>: <em>позиция x</em> &gt; 608 <em>тогда</em> <strong>Задать переменную</strong> x равной 608 (608 = ширина комнаты 640 &minus; ширина спрайта 32)</li>
+        </ul>
+        <p>Так игрок не сможет уйти за край экрана.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Выберите цвет фона</h2>
+    <div class="step">
+        <p>Откройте <code>room_game</code> в редакторе комнат и выберите цвет фона
+        &mdash; красивый небесно-голубой или тёмный космический.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Поздравляем!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Ваша первая игра готова!</strong></p>
+        <p>Нажмите <strong>F5</strong>, чтобы сыграть в готовую игру. Поймайте как можно больше звёзд!</p>
+    </div>
+
+    <h2>Идеи для заданий</h2>
+    <div class="challenge">
+        <strong>Хотите пойти дальше? Попробуйте вот что:</strong>
+        <ul>
+            <li>Добавьте жизни &mdash; игрок теряет жизнь, когда звезда долетает до низа</li>
+            <li>Пусть звёзды падают быстрее по мере роста счёта</li>
+            <li>Добавьте звёзды разных цветов, которые стоят разное число очков</li>
+            <li>Добавьте «плохой» объект (бомбу), который заканчивает игру, если его поймать</li>
+            <li>Добавьте звуковые эффекты, когда игрок ловит звезду</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Что дальше?</strong><br>
+        Загляните в другие уроки, чтобы узнать о прыгающих мячах, головоломках и платформерах!
+    </div>
+</body>
+</html>

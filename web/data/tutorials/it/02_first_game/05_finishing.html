@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 4: Gli ultimi ritocchi</h1>
+
+    <p>Aggiungiamo qualche rifinitura perché il gioco sembri completo!</p>
+
+    <h2>Tieni il giocatore dentro lo schermo</h2>
+    <div class="step">
+        <p>Apri <code>obj_player</code> nell'editor Blockly e aggiungi un evento <strong>Ogni passo</strong>
+        con dei controlli sui bordi:</p>
+        <ul>
+            <li><strong>Se</strong> <em>la mia posizione</em>: <em>posizione x</em> &lt; 0 <em>allora</em> <strong>Imposta la variabile</strong> x a 0</li>
+            <li><strong>Se</strong> <em>la mia posizione</em>: <em>posizione x</em> &gt; 608 <em>allora</em> <strong>Imposta la variabile</strong> x a 608 (608 = larghezza della stanza 640 &minus; larghezza dello sprite 32)</li>
+        </ul>
+        <p>Così il giocatore non può uscire dallo schermo.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Scegli un colore di sfondo</h2>
+    <div class="step">
+        <p>Apri <code>room_game</code> nell'editor stanza e imposta come colore di sfondo
+        un bel celeste o un colore scuro da spazio.</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Complimenti!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Il tuo primo gioco è finito!</strong></p>
+        <p>Premi <strong>F5</strong> per giocare al gioco finito. Prendi più stelle che puoi!</p>
+    </div>
+
+    <h2>Idee per delle sfide</h2>
+    <div class="challenge">
+        <strong>Vuoi andare oltre? Prova queste:</strong>
+        <ul>
+            <li>Aggiungi le vite &mdash; perdi una vita quando una stella arriva in fondo</li>
+            <li>Fai cadere le stelle più in fretta man mano che il punteggio sale</li>
+            <li>Aggiungi stelle di colori diversi che valgono punti diversi</li>
+            <li>Aggiungi un oggetto "cattivo" (una bomba) che fa finire il gioco se lo prendi</li>
+            <li>Aggiungi degli effetti sonori quando prendi una stella</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>E adesso?</strong><br>
+        Esplora altri tutorial per scoprire palline che rimbalzano, rompicapi e giochi di piattaforme!
+    </div>
+</body>
+</html>

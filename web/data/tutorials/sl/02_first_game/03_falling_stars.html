@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 2: Padajoče zvezde</h1>
+
+    <p>Zdaj naredimo, da se na vrhu zaslona pojavljajo zvezde in padajo navzdol!</p>
+
+    <h2>Ustvarite sprite zvezde</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov sprite z imenom <code>spr_star</code></li>
+            <li>Narišite zvezdo ali kovanec (32&times;32 slikovnih pik) in shranite</li>
+        </ol>
+    </div>
+
+    <h2>Ustvarite objekt zvezde</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov objekt z imenom <code>obj_star</code></li>
+            <li>Izberite sprite <code>spr_star</code></li>
+        </ol>
+    </div>
+
+    <h2>Naj zvezde padajo</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_star</code> &rarr; zavihek <strong>Blockly</strong></li>
+            <li>Dodajte ta blok:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-move block-indent">nastavi navpično hitrost na <span class="block-num">3</span></span>
+        </div>
+        <p>Vsaka zvezda začne padati s hitrostjo 3, takoj ko se pojavi.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Ustvarite generator</h2>
+    <p>Potrebujemo neviden objekt, ki ustvarja zvezde na naključnih mestih.</p>
+
+    <div class="step">
+        <ol>
+            <li>Ustvarite nov objekt z imenom <code>obj_spawner</code></li>
+            <li><strong>Sprite ni potreben</strong> (objekt bo neviden)</li>
+        </ol>
+    </div>
+
+    <h2>Sprogramirajte generator</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_spawner</code> &rarr; zavihek <strong>Blockly</strong></li>
+            <li>Dodajte te bloke:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-move block-indent">Nastavi budilko 0 na <span class="block-num">60</span> korakov</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Ko budilka 0 zazvoni</span><br>
+            <span class="block block-instance block-indent">Ustvari obj_star na x: naključno y: <span class="block-num">0</span></span><br>
+            <span class="block block-move block-indent">Nastavi budilko 0 na <span class="block-num">60</span> korakov</span>
+        </div>
+        <p>Dogodek »Ko je ustvarjen« zažene časovnik. Ko budilka zazvoni (vsako sekundo),
+        ustvari zvezdo na naključnem položaju x na vrhu zaslona in nato znova zažene časovnik.</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>Postavite generator v sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Odprite <code>room_game</code></li>
+            <li>Postavite <code>obj_spawner</code> kamorkoli (je neviden, mesto ni pomembno)</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Zvezde morajo padati z naključnih mest na vrhu</li>
+            <li>Premikajte igralca, da se jim izmikate ali jih dosežete</li>
+            <li>Za zdaj zvezde letijo skozi igralca &mdash; lovljenje se naučimo v naslednjem koraku!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite »Naprej«, da dodate trke in točke.
+    </div>
+</body>
+</html>

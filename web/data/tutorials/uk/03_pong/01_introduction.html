@@ -9,11 +9,12 @@
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
-        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
     </style>
 </head>
 <body>
-    <h1>Класичний Pong: Гра для двох гравців</h1>
+    <h1>Класичний Pong: гра для двох</h1>
 
     <div class="game-preview">
         <img src="thumbnails/03_pong.png" width="280" height="210" style="border-radius: 5px;">
@@ -23,29 +24,38 @@
     </div>
 
     <h2>Що ми створимо</h2>
-    <p>У цьому посібнику ви створите класичну гру Pong:</p>
-    <ul>
-        <li>Дві ракетки, керовані різними клавішами (W/S та Вгору/Вниз)</li>
-        <li>М'яч, який відбивається від ракеток та стін</li>
-        <li>Підрахунок рахунку для обох гравців</li>
-        <li>Ворота, які визначають, коли гравець забиває</li>
-    </ul>
+    <p>У цьому уроці ви крок за кроком створите класичний Pong для двох гравців.
+    Після кожної фази у вас уже буде щось, у що можна пограти!</p>
+
+    <div class="phase">
+        <strong>Фаза 1 &mdash; Ракетки й м’яч</strong><br>
+        Створіть ракетки, стіни й м’яч, що відскакує, і одразу грайте!
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 2 &mdash; Ворота й рахунок</strong><br>
+        Додайте ворота за кожною ракеткою й рахуйте очки.
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 3 &mdash; Показ рахунку</strong><br>
+        Показуйте рахунок на екрані за допомогою ігрового контролера.
+    </div>
 
     <h2>Чого ви навчитеся</h2>
     <ul>
-        <li>Керування клавіатурою для двох гравців</li>
-        <li>Механіка відскоку з виявленням зіткнень</li>
-        <li>Використання глобальних змінних для підрахунку рахунку</li>
-        <li>Відображення рахунку на екрані</li>
-        <li>Події натискання та відпускання клавіш</li>
+        <li>Керування з клавіатури для двох гравців (W/S і стрілки вгору/вниз)</li>
+        <li>Відскоки з виявленням зіткнень</li>
+        <li>Глобальні змінні для підрахунку очок</li>
+        <li>Показ тексту на екрані</li>
     </ul>
 
     <div class="highlight">
-        <strong>Необхідний час:</strong> Приблизно 20-25 хвилин
+        <strong>Потрібний час:</strong> близько 20&ndash;25 хвилин
     </div>
 
     <div class="info">
-        <strong>Готові?</strong> Натисніть "Далі", щоб почати створювати спрайти для гри!
+        <strong>Готові?</strong> Натисніть «Далі», щоб почати!
     </div>
 </body>
 </html>

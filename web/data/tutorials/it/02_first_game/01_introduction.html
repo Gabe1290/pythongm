@@ -10,43 +10,61 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
     </style>
 </head>
 <body>
-    <h1>Il Tuo Primo Gioco: Cattura la Stella</h1>
+    <h1>Il tuo primo gioco: Prendi la stella</h1>
 
     <div class="game-preview">
         <img src="thumbnails/02_first_game.png" width="280" height="210" style="border-radius: 5px;">
         <p style="font-size: 24px;">&#11088;</p>
-        <p><strong>Cattura la Stella!</strong></p>
-        <p>Muovi il tuo giocatore per catturare le stelle cadenti e guadagnare punti!</p>
+        <p><strong>Prendi la stella!</strong></p>
+        <p>Muovi il giocatore per prendere le stelle che cadono e fare punti!</p>
     </div>
 
-    <h2>Cosa Creeremo</h2>
-    <p>In questo tutorial costruirai un gioco completo da zero:</p>
-    <ul>
-        <li>Un giocatore che si muove a sinistra e destra con i tasti freccia</li>
-        <li>Stelle che cadono dall'alto</li>
-        <li>Un sistema di punteggio che conta quante stelle catturi</li>
-        <li>Un Game Over quando perdi troppe stelle</li>
-    </ul>
+    <h2>Che cosa creeremo</h2>
+    <p>In questo tutorial costruirai un gioco completo, passo dopo passo.
+    Alla fine di ogni fase avrai già qualcosa a cui giocare!</p>
 
-    <h2>Cosa Imparerai</h2>
+    <h2>Come funziona questo tutorial</h2>
+
+    <div class="phase">
+        <strong>Fase 1 &mdash; Un giocatore che si muove</strong><br>
+        Crea un giocatore che si muove a sinistra e a destra. Provalo subito!
+    </div>
+
+    <div class="phase">
+        <strong>Fase 2 &mdash; Stelle che cadono</strong><br>
+        Aggiungi stelle che cadono dal cielo. Schivale o prova a raggiungerle!
+    </div>
+
+    <div class="phase">
+        <strong>Fase 3 &mdash; Prendere e fare punti</strong><br>
+        Prendi le stelle per guadagnare punti e mostra il punteggio sullo schermo.
+    </div>
+
+    <div class="phase">
+        <strong>Fase 4 &mdash; Gli ultimi ritocchi</strong><br>
+        Tieni il giocatore dentro lo schermo e aggiungi delle sfide per andare oltre.
+    </div>
+
+    <h2>Che cosa imparerai</h2>
     <ul>
-        <li>Creare e importare sprite</li>
-        <li>Creare oggetti con comportamenti</li>
-        <li>Usare eventi della tastiera per il controllo del giocatore</li>
-        <li>Rilevamento delle collisioni tra oggetti</li>
-        <li>Usare variabili per tenere traccia del punteggio</li>
-        <li>Visualizzare testo sullo schermo</li>
+        <li>Creare sprite e oggetti</li>
+        <li>Usare gli eventi della tastiera per controllare il giocatore</li>
+        <li>Creare oggetti automaticamente con un generatore</li>
+        <li>Rilevare le collisioni tra oggetti</li>
+        <li>Tenere il conto del punteggio e mostrarlo</li>
     </ul>
 
     <div class="highlight">
-        <strong>Tempo richiesto:</strong> Circa 15-20 minuti
+        <strong>Tempo necessario:</strong> circa 15&ndash;20 minuti
     </div>
 
     <div class="info">
-        <strong>Pronto?</strong> Clicca "Avanti" per iniziare a creare le grafiche del tuo gioco!
+        <strong>Pronto?</strong> Clicca su "Avanti" per iniziare!
     </div>
 </body>
 </html>
