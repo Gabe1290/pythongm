@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+        th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; font-size: 11px; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Dodatno: uvozite pripravljeno grafiko</h1>
+
+    <p>Vaša igra že deluje z oblikami, ki ste jih narisali sami &mdash; ta
+    stran je povsem neobvezna. PyGameMaker ima za ta vodič tudi nabor
+    pripravljenih slik, če bi jih raje uporabili
+    namesto svojih risb (ali skupaj z njimi).</p>
+
+    <h2>Sprite, ki jih lahko zamenjate</h2>
+    <div class="step">
+        <table>
+            <tr><th>Sprite</th><th>Čemu služi</th></tr>
+            <tr><td><code>spr_basket</code></td><td>Košara</td></tr>
+            <tr><td><code>spr_fruit</code></td><td>Sadež za pobiranje</td></tr>
+            <tr><td><code>spr_bomb</code></td><td>Bomba, ki se ji je treba izogniti</td></tr>
+        </table>
+    </div>
+
+    <h2>Kako uvoziti enega</h2>
+    <div class="step">
+        <ol>
+            <li>V drevesu virov z desno tipko kliknite sprite, ki ga želite zamenjati (na primer <code>spr_fruit</code>)</li>
+            <li>Izberite <strong>Uvozi sliko...</strong></li>
+            <li>Pojdite v <code>Tutorials/16_fruit_basket/assets/</code> in izberite
+            ustrezno datoteko &mdash; ima natanko isto ime kot sprite
+            (na primer <code>spr_fruit.png</code>)</li>
+        </ol>
+        <p>To naredite za toliko od treh spritov, kolikor jih želite. Igri
+        je vseeno, ali je bil sprite narisan ali uvožen &mdash; v obeh primerih deluje
+        povsem enako.</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Če ne najdete mape assets:</strong> na nekaterih šolskih
+        računalnikih PyGameMaker teče kot en sam pripravljen program namesto
+        iz svoje mape z datotekami, in ta program morda slik
+        tega vodiča ne pusti na mestu, ki ga lahko brskate. Če
+        <code>Uvozi sliko...</code> ne najde mape, je razlog v tem &mdash;
+        vprašajte učitelja ali obdržite oblike, ki ste jih naredili. Z ročno narisanim
+        sadežem ni nič narobe!
+    </div>
+</body>
+</html>

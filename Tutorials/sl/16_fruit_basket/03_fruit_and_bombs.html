@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 2: Sadje in bombe</h1>
+    <p>Zdaj dodamo sadje za pobiranje in bombe za izogibanje. Za razliko od
+    drugih iger tu nič ne pada in se ne premika samo od sebe &mdash;
+    sadje in bombe preprosto stojijo v sobi in čakajo, da košara
+    pride do njih.</p>
+    <h2>Ustvarite sprite sadeža</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Sprite</strong> &rarr; <strong>Ustvari nov sprite</strong></li>
+            <li>Poimenujte ga <code>spr_fruit</code></li>
+            <li>Odprite Urejevalnik spritov in narišite zelen krog velikosti 26&times;26. Shranite s <strong>Ctrl+S</strong>.</li>
+        </ol>
+    </div>
+    <h2>Ustvarite sprite bombe</h2>
+    <div class="step">
+        <ol>
+            <li>Ponovite zgornje korake za sprite z imenom <code>spr_bomb</code></li>
+            <li>Narišite temen krog velikosti 26&times;26, da bo bomba dobro vidna</li>
+        </ol>
+    </div>
+    <h2>Ustvarite objekt sadeža</h2>
+    <div class="step">
+        <ol>
+            <li>Desni klik na <strong>Objekti</strong> &rarr; <strong>Ustvari nov objekt</strong></li>
+            <li>Poimenujte ga <code>obj_fruit</code></li>
+            <li>Nastavite njegov sprite na <code>spr_fruit</code></li>
+        </ol>
+        <p>To je vse &mdash; zaenkrat brez dogodkov. Sadež, ki samo stoji,
+        ne potrebuje lastnih blokov; vse vedenje bo v
+        košari, v naslednji fazi.</p>
+    </div>
+    <h2>Ustvarite objekt bombe</h2>
+    <div class="step">
+        <ol>
+            <li>Ustvarite še en objekt z imenom <code>obj_bomb</code></li>
+            <li>Nastavite njegov sprite na <code>spr_bomb</code></li>
+        </ol>
+        <p>Enako kot pri sadju &mdash; tudi tu dogodki niso potrebni.</p>
+    </div>
+    <h2>Postavite jih v sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Odprite <code>room_main</code></li>
+            <li>Postavite <strong>5 sadežev</strong> v vrsto v spodnjem delu
+            sobe, z nekaj prostora med njimi &mdash; a ne
+            ravno nad mesto, kjer začne košara</li>
+            <li>Postavite <strong>2 bombi</strong>, eno blizu levega roba in
+            eno blizu desnega roba, daleč od vseh sadežev</li>
+            <li>Preverite, da je <code>obj_player</code> še vedno spodaj na
+            sredini, z nekaj prostora okoli</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Nasvet:</strong> ker nič ne pada in se ne pojavlja znova, bo vse
+            natanko tam, kamor ste ga postavili, ko
+            pritisnete F5 &mdash; bombe imejte daleč od sadja, da vas pobiranje
+            vsega nikoli ne prisili v tveganje, da se katere dotaknete.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite svojo igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Sadje in bombe morajo mirno stati v sobi</li>
+            <li>Košara se lahko premika levo in desno med njimi</li>
+            <li>Dotik zaenkrat ne naredi ničesar &mdash; to je naslednja faza!</li>
+        </ul>
+    </div>
+    <div class="info">
+        Kliknite »Naprej«, da sprogramirate pobiranje in izogibanje.
+    </div>
+</body>
+</html>

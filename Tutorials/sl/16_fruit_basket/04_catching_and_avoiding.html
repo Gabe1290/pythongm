@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: Pobiranje in izogibanje</h1>
+    <p>Čas je, da sadje in bombe zares nekaj <em>naredijo</em>. Dodamo tri pravila:</p>
+    <ul>
+        <li>Dotik sadeža: <strong>+10 točk</strong>, sadež izgine</li>
+        <li>Dotik bombe: <strong>soba se začne znova</strong> &mdash; nič se ne izgubi
+        za vedno, samo poskusite znova</li>
+        <li>Točke so prikazane na zaslonu</li>
+    </ul>
+    <h2>Odprite objekt košare</h2>
+    <div class="step">
+        <ol>
+            <li>Dvokliknite <code>obj_player</code>, da odprete Urejevalnik objektov</li>
+            <li>Kliknite zavihek <strong>Blockly</strong></li>
+        </ol>
+    </div>
+    <h2>Na začetku ponastavite točke</h2>
+    <div class="step">
+        <p>Dodajte ta dogodek, da se točke vsakič začnejo pri nič:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ko je ustvarjen</span><br>
+            <span class="block block-score block-indent">Nastavi rezultat na <span class="block-num">0</span></span>
+        </div>
+    </div>
+    <h2>Poberite sadež (dodajte točke in ga uničite)</h2>
+    <div class="step">
+        <p>Dodajte dogodek <strong>trka</strong> z <code>obj_fruit</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_fruit</span><br>
+            <span class="block block-score block-indent">Prištej k rezultatu <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">Uniči drugo instanco</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Uniči drugo instanco</strong> pomeni »uniči
+        sadež, ki smo se ga pravkar dotaknili« &mdash; ne košare.</p>
+    </div>
+    <h2>Dotik bombe (začnite znova)</h2>
+    <div class="step">
+        <p>Dodajte še en dogodek <strong>trka</strong>, tokrat z <code>obj_bomb</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ob trku z obj_bomb</span><br>
+            <span class="block block-room block-indent">Znova zaženi sobo</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>Znova zaženi sobo</strong> postavi
+        vse natanko tako, kot je bilo na začetku &mdash; košaro, vsak
+        sadež in vsako bombo. To ni kazen, le nov poskus.</p>
+    </div>
+    <h2>Prikažite točke na zaslonu</h2>
+    <div class="step">
+        <p>Dodajte dogodek <strong>Pri risanju</strong>, da so točke vidne med igro:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-score block-indent">Prikaži rezultat na x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+        </div>
+    </div>
+    <div class="step">
+        <p>Vaš <code>obj_player</code> ima zdaj:
+        <strong>Ko je ustvarjen</strong>, <strong>Pri risanju</strong>, <strong>dva trka</strong>
+        in <strong>tri dogodke tipkovnice</strong> iz faze 1 &mdash; <strong>skupaj sedem blokov dogodkov</strong>.</p>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite svojo igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        <ul>
+            <li>Poberite sadje &rarr; <strong>točke se povečajo</strong> in sadež izgine</li>
+            <li>Dotaknite se bombe &rarr; <strong>soba se začne znova</strong> in točke se vrnejo na nič</li>
+        </ul>
+    </div>
+    <div class="info">
+        Kliknite »Naprej«, da dodate zaslon zmage.
+    </div>
+</body>
+</html>
