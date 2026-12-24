@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: El minimapa</h1>
+    <p>Una sola acción te dibuja el mapa entero.</p>
+    <div class="step"><ol>
+        <li>En el mismo evento <strong>Al dibujar</strong>, añade <strong>Dibujar minimapa</strong> después de las otras acciones:</li></ol>
+        <div class="blockly-group"><span class="block block-event">Al dibujar</span><br>
+        <span class="block block-move block-indent">&hellip; (puntuación y vidas como antes)</span><br>
+        <span class="block block-move block-indent">Dibujar minimapa &mdash; X <span class="block-num">230</span> Y <span class="block-num">10</span> Tamaño <span class="block-num">80</span></span><br>
+        </div>
+        <table class="t"><tr><th>Ajuste</th><th>Qué hace</th></tr>
+        <tr><td><strong>X, Y</strong></td><td>Dónde va la esquina superior izquierda del mapa, en píxeles de pantalla</td></tr>
+        <tr><td><strong>Tamaño</strong></td><td>El mapa es un cuadrado de este ancho en píxeles</td></tr>
+        <tr><td><strong>Color de fondo / Color de los muros / Color del jugador</strong></td><td>Los tres colores; los valores por defecto ya quedan bien</td></tr></table></div>
+    <div class="highlight"><strong>Qué muestra el mapa:</strong> las paredes y una flecha que eres tú. El norte siempre está arriba &mdash; el mapa no gira cuando giras tú, gira la flecha.
+    A propósito, <em>no</em> muestra gemas ni monstruos: un mapa que revelara todas las gemas haría demasiado fácil un juego de recogerlas todas.</div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">¡Pruébalo!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>¡Pulsa F5!</strong></p>
+    <ul><li>Aparece un mapa pequeño en la esquina superior derecha con el borde y los bloques de tu sala</li>
+        <li>La flecha se mueve cuando caminas y gira cuando giras</li></ul></div>
+    <div class="highlight"><strong>Reto:</strong> haz un mapa que se pueda encender y apagar. Usa <strong>Establecer variable</strong> <code>map_on</code> = 0 en Al crearse, un evento <strong>Tecla pulsada: M</strong> que lo cambie,
+    y mete <strong>Dibujar minimapa</strong> dentro de un <strong>Comprobar variable</strong> <code>map_on</code> = 1. Es exactamente lo que hace <code>raycast_4</code>.</div>
+    <div class="info">Haz clic en «Siguiente» para la barra de estado.</div>
+</body>
+</html>
