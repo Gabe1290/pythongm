@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Этап 1: Комната и стены</h1>
+    <p>Всё в комнате 2.5D лежит на <strong>сетке</strong> из клеток 32&times;32 пикселя. Мы построим комнату шириной 10 клеток и высотой 10 клеток
+    (320&times;320 пикселей) и поставим блок стены в каждую клетку по краю.</p>
+    <h2>Создайте новый проект</h2>
+    <div class="step"><ol>
+        <li>Откройте <code>Файл &gt; Новый проект</code></li>
+        <li>Назовите его <strong>FirstPerson</strong> и выберите шаблон <strong>«Пустой проект»</strong></li></ol></div>
+    <h2>Создайте спрайты</h2>
+    <div class="step"><ol>
+        <li>Создайте спрайт <code>spr_wall</code>. Нарисуйте квадрат <strong>32&times;32</strong>, залитый светло-серым или узором кирпича.</li>
+        <li>Создайте спрайт <code>spr_player</code>. Нарисуйте квадрат <strong>16&times;16</strong> (любого цвета) &mdash; вы его никогда не увидите,
+        потому что игрок <em>и есть</em> камера, но каждому объекту нужен спрайт.</li></ol>
+        <p style="font-style: italic;">Спрайт стены должен быть точно размером с клетку (32&times;32). Примерно квадратный спрайт стены закрывает все четыре стороны своей клетки.</p></div>
+    <h2>Создайте объект стены</h2>
+    <div class="step"><ol>
+        <li>Создайте объект <code>obj_wall</code> и дайте ему спрайт <code>spr_wall</code></li>
+        <li>Отметьте свойство <strong>Твёрдый</strong> &mdash; именно оно говорит виду 2.5D «это стена»</li></ol></div>
+    <h2>Создайте объект игрока</h2>
+    <div class="step"><ol>
+        <li>Создайте объект <code>obj_player</code> со спрайтом <code>spr_player</code>. Оставьте его нетвёрдым. Его поведение мы добавим на этапе 2.</li></ol></div>
+    <h2>Постройте комнату</h2>
+    <div class="step"><ol>
+        <li>Создайте комнату <code>room_main</code>. В её свойствах задайте <strong>ширину и высоту 320</strong>.</li>
+        <li>Нажмите кнопку <strong>Сетка</strong> на панели инструментов Редактора комнат, чтобы показать сетку. По умолчанию она <strong>32</strong> пикселя, так что блоки прилипают точно к нужным клеткам.</li>
+        <li>Расставьте <code>obj_wall</code> в таких позициях:
+        <table class="t"><tr><th>Позиция (x, y)</th><th>Блоки</th></tr><tr><td><code>(0, 0) &hellip; (288, 0)</code></td><td>верхний ряд: 10 блоков, по одному через каждые 32 пикселя</td></tr><tr><td><code>(0, 288) &hellip; (288, 288)</code></td><td>нижний ряд: 10 блоков</td></tr><tr><td><code>(0, 32) &hellip; (0, 256)</code></td><td>левый столбец между углами: 8 блоков</td></tr><tr><td><code>(288, 32) &hellip; (288, 256)</code></td><td>правый столбец: 8 блоков</td></tr><tr><td><code>(128, 128), (160, 128), (128, 160)</code></td><td>три блока внутри, чтобы было на что смотреть</td></tr></table></li>
+        <li>Поставьте <strong>один</strong> <code>obj_player</code> в <code>(48, 48)</code> &mdash; внутри комнаты, подальше от стен.</li></ol></div>
+    <div class="info"><strong>Почему комната маленькая:</strong> окно игры принимает размер комнаты, так что комната 320&times;320 даёт вид 320&times;320.
+    Позже можно строить комнаты побольше &mdash; только держите каждую стену на 32-пиксельной сетке.</div>
+    <div class="info">Нажмите «Далее», чтобы оживить комнату.</div>
+</body>
+</html>
