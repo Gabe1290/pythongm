@@ -13,7 +13,7 @@ Objects are the core building blocks of your game. They represent everything fro
 ## Opening the Object Editor
 
 1. Double-click an existing object in the resource tree, or
-2. Right-click **Objects** > **Create Object**
+2. Right-click **Objects** > **Create New Object...**
 
 ![The Object Editor: an event list on the left (Create, Step, several
 Collision events, Keyboard, No More Lives, Game Start), object properties
@@ -29,12 +29,15 @@ actions](images/object-editor.png)
 
 | Property | Description |
 |----------|-------------|
-| **Name** | Unique identifier for the object (e.g., `obj_player`) |
-| **Sprite** | The visual representation of the object |
-| **Visible** | Whether the object is drawn (default: true) |
-| **Solid** | Used for collision detection with solid objects |
-| **Depth** | Drawing order (lower = drawn on top) |
-| **Persistent** | Object survives room changes |
+| **Sprite** | The picture the object shows |
+| **Parent** | An object this one inherits from (events, including collisions) |
+| **Depth** | Drawing order: a lower depth is drawn in front |
+| **Visible** | Whether the object is drawn (default: on) |
+| **Persistent** | The object survives room changes |
+| **Stay destroyed** | Once destroyed, it does not come back when the room restarts |
+| **Solid** | Solid objects block movement |
+
+The object's **name** (e.g. `obj_player`) is its name in the resource tree; rename it there.
 
 ### Naming Convention
 
@@ -48,7 +51,7 @@ Use the `obj_` prefix for objects:
 
 ## Events
 
-Events are triggers that cause actions to execute. Click **Add Event** to add one.
+Events are triggers that cause actions to execute. Click **+ Add Event** to add one.
 
 ### Common Events
 
@@ -56,44 +59,50 @@ Events are triggers that cause actions to execute. Click **Add Event** to add on
 |-------|------------------|
 | **Create** | Once when an instance is created |
 | **Destroy** | When the instance is destroyed |
-| **Step** | Every game frame (60 times per second) |
+| **Step** | Every game step (60 times per second by default) |
+| **Begin Step** / **End Step** | At the start / end of every step |
 | **Draw** | During the drawing phase |
+| **Draw GUI** | On top of everything, not moved by the view (for a score or a HUD) |
 | **Alarm [0-11]** | When an alarm timer reaches zero |
 
 ### Keyboard Events
 
 | Event | When It Triggers |
 |-------|------------------|
-| **Key Press** | Once when a key is pressed down |
-| **Key Release** | Once when a key is released |
-| **Keyboard** | Every frame while a key is held |
-| **No Key** | When no keys are pressed |
+| **Keyboard Press** | Once when a key is pressed down |
+| **Keyboard Release** | Once when a key is released |
+| **Keyboard (held)** | Every step while a key is held |
+| **Keyboard <No Key>** | Every step while no key is held |
 
 ### Mouse Events
 
 | Event | When It Triggers |
 |-------|------------------|
-| **Mouse Button** | When clicking on the instance |
-| **Global Mouse** | When clicking anywhere |
-| **Mouse Enter** | When cursor enters the instance |
-| **Mouse Leave** | When cursor exits the instance |
+| **Mouse <Left Button>** (Right, Middle) | When that button is pressed -- anywhere in the window |
+| **Mouse <Left Released>** (Right, Middle) | When that button is released |
+| **Mouse <Move>** | When the mouse moves |
+
+The mouse list offers more events (wheel, enter/leave, drag, double click...), but the game
+does not run them yet.
 
 ### Collision Events
 
 | Event | When It Triggers |
 |-------|------------------|
-| **Collision with [object]** | When touching another object type |
+| **Collision With...** [object] | When the instance starts touching an instance of that object |
 
 ### Other Events
 
 | Event | When It Triggers |
 |-------|------------------|
-| **Outside Room** | When instance leaves the room boundaries |
-| **Intersect Boundary** | When instance touches room edge |
+| **Outside Room** | When the instance is completely outside the room |
+| **Intersect Boundary** | When the instance overlaps the room's edge |
 | **Game Start** | Once when the game begins |
 | **Game End** | Once when the game closes |
 | **Room Start** | When entering a room |
 | **Room End** | When leaving a room |
+| **Animation End** | When the sprite's animation reaches its last frame |
+| **No More Lives** / **No More Health** | When lives / health drop to 0 |
 
 ---
 
@@ -108,9 +117,9 @@ Actions are operations performed when events trigger. Each event can have multip
 - **Set Horizontal Speed** - Set left/right velocity
 - **Set Vertical Speed** - Set up/down velocity
 - **Move Towards Point** - Move toward coordinates
-- **Jump to Position** - Instantly move to coordinates
-- **Jump to Start** - Return to starting position
-- **Jump to Random** - Move to random position
+- **Jump To Position** - Instantly move to coordinates
+- **Jump to Start Position** - Return to starting position
+- **Jump to Random Position** - Move to random position
 
 ### Instance Actions
 

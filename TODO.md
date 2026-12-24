@@ -932,6 +932,36 @@ Other:
     top of the newly switched scene, and that `next_room`/`restart_room`
     are unaffected). Full suite: 6305 passed, 0 failed.
 
+## Mouse events the editor offers but the game never fires (found 2026-12-24)
+
+The events panel's mouse picker (`events/mouse_events_complete.py`) offers ~23 mouse events,
+but the desktop runtime (`runtime/input_handler.py`, `_FLAT_MOUSE_KEY_ALIASES`) fires only:
+Left / Right / Middle Button (and the Left / Right Down variants, which fire once on the
+press, not every step while held), Left / Right / Middle Released, and
+Mouse Move. Also:
+
+- **The button events fire for a click ANYWHERE in the window**, for every instance that has
+  one -- there is no check that the cursor is over the instance, so "Mouse Left Button" is
+  really GameMaker's *Global* Left Button.
+- **Never fire:** Mouse Wheel Up/Down, Global Left/Right Button and Released, Mouse Leave,
+  Mouse Hover, double clicks, Drag Start / Drag / Drag End.
+- **Mouse Enter** is aliased to Mouse Move, so it runs on every mouse movement, not once on
+  entering.
+
+Fix: an over-the-instance check (bounding box, or the precise mask) for the button events;
+real Global events; Enter/Leave/Hover tracked per instance; wheel from `MOUSEWHEEL`. Then
+HTML5 and Kivy parity. Until then the wiki (Object-Editor page) lists only the events that
+work. Until fixed, consider hiding the dead ones from the picker rather than offering them.
+
+Two translation gaps found the same day, same area:
+
+- **The mouse picker is English in every language**: `dialogs/mouse_event_selector_dialog.py`
+  shows `display_name` / `description` / category straight from `events/mouse_events_complete.py`,
+  with no `tr()`.
+- **The asset tree's "➕ Create New {0}..." fills {0} with the ENGLISH type** (`singular_type.title()`
+  in `widgets/asset_tree/asset_tree_widget.py`), so French reads "Créer un nouveau Object...". Needs one
+  whole string per type (gender differs: un nouvel objet, une nouvelle salle) in all ten languages.
+
 ## Tutorials
 
 ### ~~Breakout lesson names the wrong toolbox categories~~ (DONE 2026-12-18 for en, fr, de, es, pl, pt; found 2026-12-14, W12 of WEB_IDE_LITE_PLAN)

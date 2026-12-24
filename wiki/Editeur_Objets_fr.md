@@ -13,7 +13,7 @@ Les objets sont les éléments de base de votre jeu. Ils représentent tout, des
 ## Ouvrir l'éditeur d'objets
 
 1. Double-cliquez sur un objet existant dans l'arbre des ressources, ou
-2. Clic droit sur **Objets** > **Créer un objet**
+2. Clic droit sur **Objets** > **➕ Créer un nouveau...**
 
 ![L'Éditeur d'Objets : une liste d'événements à gauche (Create, Step,
 plusieurs événements de Collision, Keyboard, Plus de vies, Début du jeu),
@@ -30,12 +30,16 @@ changent la façon d'écrire les actions de chaque
 
 | Propriété | Description |
 |-----------|-------------|
-| **Nom** | Identifiant unique de l'objet (ex. : `obj_joueur`) |
-| **Sprite** | La représentation visuelle de l'objet |
+| **Sprite** | L'image que montre l'objet |
+| **Parent** | Un objet dont celui-ci hérite (événements, collisions comprises) |
+| **Profondeur** | Ordre de dessin : une profondeur plus basse est dessinée devant |
 | **Visible** | Si l'objet est dessiné (par défaut : oui) |
-| **Solide** | Utilisé pour la détection de collision avec les objets solides |
-| **Profondeur** | Ordre de dessin (plus bas = dessiné au-dessus) |
 | **Persistant** | L'objet survit aux changements de salle |
+| **Rester détruit** | Une fois détruit, il ne revient pas quand la salle redémarre |
+| **Solide** | Les objets solides bloquent le mouvement |
+
+Le **nom** de l'objet (ex. : `obj_joueur`) est son nom dans l'arborescence des ressources ;
+renommez-le là.
 
 ### Convention de nommage
 
@@ -49,7 +53,7 @@ Utilisez le préfixe `obj_` pour les objets :
 
 ## Événements
 
-Les événements sont des déclencheurs qui provoquent l'exécution d'actions. Cliquez sur **Ajouter un événement** pour en ajouter un.
+Les événements sont des déclencheurs qui provoquent l'exécution d'actions. Cliquez sur **+ Ajouter un événement** pour en ajouter un.
 
 ### Événements courants
 
@@ -58,7 +62,9 @@ Les événements sont des déclencheurs qui provoquent l'exécution d'actions. C
 | **Création** | Une fois, quand une instance est créée |
 | **Destruction** | Quand l'instance est détruite |
 | **Étape** | À chaque pas du jeu (60 fois par seconde par défaut) |
+| **Début d'étape** / **Fin d'étape** | Au début / à la fin de chaque pas |
 | **Dessin** | Pendant la phase de dessin |
+| **Dessin de l'interface** | Par-dessus tout, sans bouger avec la vue (pour un score ou un HUD) |
 | **Alarme [0-11]** | Quand le compte à rebours d'une alarme atteint zéro |
 
 ### Événements clavier
@@ -68,33 +74,39 @@ Les événements sont des déclencheurs qui provoquent l'exécution d'actions. C
 | **Appui sur une touche** | Une fois, quand une touche est enfoncée |
 | **Relâchement d'une touche** | Une fois, quand une touche est relâchée |
 | **Clavier (maintenu)** | À chaque pas tant qu'une touche est maintenue |
-| **Clavier <aucune touche>** | Quand aucune touche n'est enfoncée |
+| **Clavier <aucune touche>** | À chaque pas tant qu'aucune touche n'est enfoncée |
 
 ### Événements souris
 
+La liste des événements souris est en anglais :
+
 | Événement | Quand il se déclenche |
 |-----------|----------------------|
-| **Bouton de souris** | Lors d'un clic sur l'instance |
-| **Souris globale** | Lors d'un clic n'importe où |
-| **Entrée de la souris** | Quand le curseur entre dans l'instance |
-| **Sortie de la souris** | Quand le curseur quitte l'instance |
+| **Mouse <Left Button>** (Right, Middle) | Quand ce bouton est enfoncé -- n'importe où dans la fenêtre |
+| **Mouse <Left Released>** (Right, Middle) | Quand ce bouton est relâché |
+| **Mouse <Move>** | Quand la souris bouge |
+
+La liste propose d'autres événements (molette, entrée/sortie, glisser, double-clic...), mais le
+jeu ne les exécute pas encore.
 
 ### Événements de collision
 
 | Événement | Quand il se déclenche |
 |-----------|----------------------|
-| **Collision avec [objet]** | Quand l'instance touche un autre type d'objet |
+| **Collision avec…** [objet] | Quand l'instance commence à toucher une instance de cet objet |
 
 ### Autres événements
 
 | Événement | Quand il se déclenche |
 |-----------|----------------------|
-| **Hors de la salle** | Quand l'instance sort des limites de la salle |
-| **Touche le bord de la salle** | Quand l'instance touche le bord de la salle |
+| **Hors de la salle** | Quand l'instance est entièrement hors de la salle |
+| **Touche le bord de la salle** | Quand l'instance chevauche le bord de la salle |
 | **Début du jeu** | Une fois, au lancement du jeu |
 | **Fin du jeu** | Une fois, à la fermeture du jeu |
 | **Début de la salle** | En entrant dans une salle |
 | **Fin de la salle** | En quittant une salle |
+| **Fin de l'animation** | Quand l'animation du sprite atteint sa dernière image |
+| **Plus de vies** / **Plus de santé** | Quand les vies / la santé tombent à 0 |
 
 ---
 
