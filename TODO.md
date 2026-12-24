@@ -1029,8 +1029,10 @@ A page-by-page count of block groups, block lines, pictures and headings against
 - Italian and Ukrainian lesson 1 pages 2-3 put their headings on a different page from English (likely
   harmless).
 
-Lessons 10-17 exist in English, French, German and Spanish (German and Spanish added 2026-12-24,
-`docs/LESSONS_10_17_DE_ES_PLAN.md`) and Polish has 10-14; the other languages fall back to English. The
+Lessons 10-17 exist in every language that has a `Tutorials/<lang>/` folder: en, fr, de, es, it, pt, uk,
+ru, sl and pl (all added 2026-12-24 except en / fr and Polish 10-14; `docs/LESSONS_10_17_DE_ES_PLAN.md`,
+`docs/LESSONS_10_17_MORE_LANGS_PLAN.md`). ja / zh have no lesson folder and fall back to English. No native
+speaker has read the new pages. The
 parity test now covers every lesson a language has, not only 01-09.
 
 ### ~~Blockly generated blocks stay English where the workspace is translated~~ (DONE 2026-11-22)

@@ -31,7 +31,9 @@ the resume state.
 | 16_fruit_basket | 6 | [x] | [x] | [x] | [x] | [x] | [x] |
 | 17_microbit_intro | 4 | [x] | [x] | [x] | [x] | [x] | [x] |
 
-Closing unit [ ]: `TODO.md` ("Lessons 10-17 exist in English, French, German and Spanish") and the release
+Closing unit [x]: `TODO.md` ("Lessons 10-17 exist in English, French, German and Spanish") and the release
 QA checklist item, then close this plan.
 
 No native speaker will have read the new text when this plan closes.
+
+**Closed 2026-12-24:** every box above is ticked; TODO.md and the release QA checklist item are updated.
