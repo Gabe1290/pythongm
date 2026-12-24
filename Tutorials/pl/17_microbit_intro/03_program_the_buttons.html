@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 2: Zaprogramuj przyciski</h1>
+    <p>Otwórz <code>microbit_1</code>, kliknij zakładkę <strong>Blockly</strong> i dodaj te zdarzenia.
+    Wszystkie bloki micro:bit są w kategorii akcji <strong>micro:bit</strong>, a wszystkie jej zdarzenia
+    wybiera się z tej samej ogólnej listy rozwijanej <em>„Zdarzenie rozszerzenia”</em> &mdash; ten jeden blok obejmuje wszystkie
+    zdarzenia dostarczane przez dowolne zainstalowane rozszerzenie.</p>
+    <h2>Przycisk A: wesoła mina</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Zdarzenie rozszerzenia: Przycisk A wciśnięty</span><br>
+        <span class="block block-microbit block-indent">Pokaż obraz &mdash; Obraz <span class="block-text">HAPPY</span> Czas wyświetlania (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <ol>
+        <li>Z kategorii <strong>Zdarzenia</strong> przyczep <strong>Zdarzenie rozszerzenia</strong></li>
+        <li>Na jego liście rozwijanej wybierz <strong>Przycisk A wciśnięty</strong></li>
+        <li>Z kategorii <strong>micro:bit</strong> przyczep <strong>Pokaż obraz</strong> i wpisz <code>HAPPY</code>
+        w jego pole <em>Obraz</em></li></ol>
+    <div class="info" style="margin-top: 8px;"><strong>Tu bez cudzysłowów.</strong> Pole <em>Obraz</em> akcji Pokaż obraz to
+    zwykła nazwa, a nie wyrażenie &mdash; w przeciwieństwie do tekstu, który rysujesz blokiem <em>Rysuj tekst</em> albo <em>Przewiń tekst</em>,
+    wokół <code>HAPPY</code> <strong>nie</strong> wpisujesz cudzysłowów.</div></div>
+    <h2>Przycisk B: smutna mina</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Zdarzenie rozszerzenia: Przycisk B wciśnięty</span><br>
+        <span class="block block-microbit block-indent">Pokaż obraz &mdash; Obraz <span class="block-text">SAD</span> Czas wyświetlania (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <p>Tak samo jak przy przycisku A, tylko wybierz <strong>Przycisk B wciśnięty</strong> i wpisz <code>SAD</code>.</p></div>
+    <h2>Zacznij od serca</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Gdy utworzony</span><br>
+        <span class="block block-microbit block-indent">Pokaż obraz &mdash; Obraz <span class="block-text">HEART</span> Czas wyświetlania (ms) <span class="block-num">0</span></span><br>
+    </div>
+    <p>Dzięki temu płytka coś pokazuje, gdy tylko gra się zacznie, zamiast pustego ekranu.</p></div>
+    <div class="highlight"><strong>64 wbudowane obrazy.</strong> <code>HEART</code>, <code>HAPPY</code> i
+    <code>SAD</code> to trzy z 64 nazw, które rozumie Pokaż obraz (<code>YES</code>, <code>NO</code>,
+    <code>SKULL</code>, <code>ARROW_N</code>&hellip;) &mdash; najedź myszą na akcję w Blockly, żeby zobaczyć pełną listę, albo
+    sam zapal poszczególne diody pięcioma wierszami cyfr jasności, na przykład
+    <code>09090:99999:99999:09990:00900</code>.</div>
+    <div class="info">Kliknij „Dalej”, aby przetestować swoją płytkę.</div>
+</body>
+</html>

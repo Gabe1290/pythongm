@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 1: Zbuduj płytkę</h1>
+    <p>micro:bit to po prostu <strong>obiekt</strong> &mdash; silnik rozpoznaje go po nazwie i rysuje na nim
+    płytkę. Sprite nie jest potrzebny: sam rysunek płytki <em>jest</em> jej wyglądem.</p>
+    <h2>Utwórz nowy projekt</h2>
+    <div class="step"><ol>
+        <li>Przejdź do <code>Plik &gt; Nowy projekt</code></li>
+        <li>Nazwij go <strong>MyMicrobit</strong> i wybierz szablon <strong>„Pusty projekt”</strong></li></ol></div>
+    <h2>Utwórz obiekt micro:bit</h2>
+    <div class="step"><ol>
+        <li>Utwórz nowy obiekt i nazwij go <code>microbit_1</code></li>
+        <li>Zostaw jego <strong>sprite pusty</strong> &mdash; płytka rysuje się sama</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>Zasada nazwy:</strong> każdy obiekt, którego nazwa
+        <strong>zaczyna się od <code>microbit</code></strong>, automatycznie staje się micro:bit. (Jeśli chcesz innej
+        nazwy, możesz zamiast tego zaznaczyć właściwość <code>is_microbit</code> instancji w sali &mdash; ale nazwa zaczynająca się
+        od <code>microbit</code> to najprostszy sposób i tego używa ten samouczek.)</div></div>
+    <h2>Włącz rozszerzenie</h2>
+    <div class="step"><ol>
+        <li>Przejdź do <code>Plik &gt; Ustawienia projektu&hellip; &gt; Rozszerzenia</code></li>
+        <li>Zaznacz <strong>micro:bit</strong></li></ol>
+        <div class="info" style="margin-top: 8px;">To właśnie sprawia, że zdarzenia i akcje micro:bit pojawiają się w Blockly.
+        Projekt, który nigdy nie używa akcji micro:bit, trzyma je ukryte &mdash; a gdy dodasz pierwszą,
+        rozszerzenie włącza się samo.</div></div>
+    <h2>Umieść ją w sali</h2>
+    <div class="step"><ol>
+        <li>Utwórz salę o nazwie <code>room_main</code></li>
+        <li>Umieść <strong>jedną</strong> instancję <code>microbit_1</code> w dowolnym miejscu sali</li></ol></div>
+    <div class="highlight"><strong>Wypróbuj ją od razu:</strong> naciśnij F5. W sali powinieneś zobaczyć płytkę z
+    wygaszonym ekranem LED 5&times;5 &mdash; jeszcze zanim dodasz choćby jedno zdarzenie. Klikaj jej przyciski i przesuwaj jej
+    suwaki czujników; na razie nic się nie dzieje, ale płytka już żyje. Zaprogramujemy ją na następnej stronie.</div>
+    <div class="info">Kliknij „Dalej”, aby przyciski coś robiły.</div>
+</body>
+</html>

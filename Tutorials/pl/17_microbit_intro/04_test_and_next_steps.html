@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 3: Testuj i odkrywaj</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Przetestuj swoją płytkę!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Naciśnij F5, aby zagrać!</strong></p>
+    <ul>
+        <li>Płytka pokazuje <strong>serce</strong>, gdy tylko gra się zacznie</li>
+        <li>Kliknij przycisk <strong>A</strong> &mdash; ekran pokazuje <strong>wesołą minę</strong></li>
+        <li>Kliknij przycisk <strong>B</strong> &mdash; ekran pokazuje <strong>smutną minę</strong></li>
+    </ul></div>
+    <h2>Jeśli coś wygląda nie tak</h2>
+    <table class="t"><tr><th>Co widzisz</th><th>Prawdopodobna przyczyna</th></tr>
+    <tr><td>W sali nie ma płytki</td><td>Nazwa obiektu musi <strong>zaczynać się od <code>microbit</code></strong> (poszukaj literówki) albo w sali brakuje jego instancji</td></tr>
+    <tr><td>Bloki micro:bit nie pojawiają się w Blockly</td><td>Rozszerzenie nie jest zaznaczone: <code>Plik &gt; Ustawienia projektu&hellip; &gt; Rozszerzenia &gt; micro:bit</code></td></tr>
+    <tr><td>Kliknięcie A albo B nic nie robi</td><td>Zdarzenia muszą być w <strong>samym obiekcie płytki</strong> &mdash; każda akcja micro:bit działa na tę micro:bit, która ją wykonuje</td></tr>
+    <tr><td>Ekran pozostaje pusty</td><td>Sprawdź, jak napisałeś nazwę obrazu (<code>HEART</code>, <code>HAPPY</code>, <code>SAD</code>) &mdash; nieznana nazwa jest pomijana bez ostrzeżenia</td></tr>
+    </table>
+    <h2>Spróbuj potem</h2>
+    <div class="step"><p>Płytka potrafi dużo więcej niż dwa przyciski &mdash; zawsze według tego samego wzoru:
+    <strong>Zdarzenie rozszerzenia</strong> plus akcja micro:bit:</p>
+    <ul>
+        <li><strong>Potrząśnięcie</strong> &mdash; wybierz zdarzenie <em>Potrząśnięcie</em> i niech <em>Pokaż obraz</em> pokaże coś
+        innego, na przykład <code>SKULL</code></li>
+        <li><strong>Dotknięcie logo</strong> &mdash; wybierz <em>Logo dotknięte</em> i spróbuj <em>Zagraj melodię</em>
+        <code>POWER_UP</code></li>
+        <li><strong>Czujniki</strong> &mdash; <em>Odczytaj czujnik</em> może zapisać w zmiennej poziom światła, temperaturę, kierunek kompasu
+        albo nachylenie akcelerometru</li>
+        <li><strong>Dwie płytki, które ze sobą rozmawiają</strong> &mdash; skopiuj obiekt jako <code>microbit_2</code>, umieść
+        obie w sali i użyj <em>Ustaw grupę radiową</em> oraz <em>Wyślij wiadomość radiową</em></li>
+    </ul></div>
+    <h2>Zbudowałeś wirtualną micro:bit!</h2>
+    <ul>
+        <li>Każdy obiekt o nazwie <code>microbit&hellip;</code> staje się działającą symulowaną płytką</li>
+        <li>Własne zdarzenia i akcje micro:bit programują ją dokładnie jak każdy inny obiekt</li>
+        <li>Bez sprzętu i bez przygotowań poza zaznaczeniem rozszerzenia</li>
+    </ul>
+    <div class="highlight"><strong>Co dalej?</strong> Na zakładce Witamy otwórz dołączony przykład <strong>micro:bit &mdash; Dice and Moods</strong>
+    (pełny przykład: potrząsanie, logo, animacja kostki) albo z menu Pomoc przeczytaj stronę <strong>micro:bit</strong>
+    na wiki, żeby poznać pełną listę akcji, zdarzeń i czujników.</div>
+</body>
+</html>
