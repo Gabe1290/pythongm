@@ -1008,11 +1008,11 @@ while the events panel now shows them translated (`config/ui_names`). `config/bl
 could fall back to `config/ui_names` for those languages; the French Blockly lessons and handouts, which
 name these blocks in English to match the screen, would then need the same conversion.
 
-### The Blockly WORKSPACE is translated in only 5 of the 11 languages (found 2026-11-22)
+### ~~The Blockly WORKSPACE is translated in only 5 of the 11 languages~~ (found 2026-11-22, DONE 2026-12-24)
 
-**Update 2026-12-24: 10 of 11 now** -- Russian (2026-11-23), Slovenian (2026-12-13), Spanish
-(2026-12-23), Portuguese and Japanese (2026-12-24) were added (`docs/OPEN_WORK_2026-11-22.md` U3-U7
-is the resume state). Still English: **zh**. The note below is the original.
+**DONE 2026-12-24: all 11** -- Russian (2026-11-23), Slovenian (2026-12-13), Spanish (2026-12-23),
+Portuguese, Japanese and Chinese (2026-12-24) were added (`docs/OPEN_WORK_2026-11-22.md` U3-U8). None
+of the six has been read by a native speaker. The note below is the original.
 
 `editors/object_editor/blockly/blockly_i18n.js`'s `BLOCK_MESSAGES` / `CATEGORY_MESSAGES` /
 `BLOCKLY_MSG_TRANSLATIONS` (and now `THYMIO_BLOCK_MESSAGES`) have fr, pl, de, it and uk only. In

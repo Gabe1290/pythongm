@@ -113,3 +113,24 @@ EVENTS = {
     "microbit_radio_received": "收到无线电消息",
     "microbit_sound_done": "声音结束",
 }
+
+# The labels of its drop-down values (the block still stores the English value).
+CHOICES = {
+    "ab": "A+B",
+    "logo": "标志",
+    "shake": "摇晃",
+    "face up": "屏幕朝上",
+    "face down": "屏幕朝下",
+    "freefall": "自由落体",
+    "accelerometer x": "加速度 x",
+    "accelerometer y": "加速度 y",
+    "accelerometer z": "加速度 z",
+    "acceleration strength": "加速度强度",
+    "compass heading": "指南针方向",
+    "light level": "亮度",
+    "temperature": "温度",
+    "sound level": "声音大小",
+    "pin 0 analog": "引脚 0 模拟",
+    "pin 1 analog": "引脚 1 模拟",
+    "pin 2 analog": "引脚 2 模拟",
+}

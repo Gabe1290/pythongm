@@ -51,10 +51,14 @@ def test_lookup_functions_fall_back_to_english():
     assert get_translated_action_display_name("bounce", "en", "Bounce") == "Bounce"
     assert get_translated_action_description("bounce", "en", "Bounce off") == "Bounce off"
     assert get_translated_param_label("Speed", "en") == "Speed"
-    # A language whose Blockly workspace is not translated (Chinese: the hand-written blocks are
-    # English) keeps generated blocks English too, rather than mixing two languages.
-    assert get_translated_action_display_name("bounce", "zh", "Bounce") == "Bounce"
-    assert get_translated_param_label("Speed", "zh") == "Speed"
+    # A language whose Blockly workspace is not translated (since 2026-12-24 every IDE language has
+    # one, so an unshipped code stands in) keeps generated blocks English too, rather than mixing two
+    # languages.
+    assert get_translated_action_display_name("bounce", "xx", "Bounce") == "Bounce"
+    assert get_translated_param_label("Speed", "xx") == "Speed"
+    # Chinese has a translated workspace since 2026-12-24: generated blocks take the panel's names.
+    assert get_translated_action_display_name("bounce", "zh", "Bounce") == "反弹"
+    assert get_translated_param_label("Speed", "zh") == "速度"
     # Japanese has a translated workspace since 2026-12-24: generated blocks take the panel's names.
     assert get_translated_action_display_name("bounce", "ja", "Bounce") == "跳ね返る"
     assert get_translated_param_label("Speed", "ja") == "速さ"
@@ -155,9 +159,14 @@ def test_register_custom_blocks_keeps_english_when_english_is_active(_qapp):
         manager.set_language(previous_language)
 
 
-def test_register_custom_blocks_untranslated_language_falls_back_to_english(_qapp):
-    """A language whose Blockly workspace is not translated (Chinese) renders generated blocks in
-    the same raw English as its hand-written ones -- never a KeyError, never a blank label."""
+def test_register_custom_blocks_untranslated_language_falls_back_to_english(_qapp, monkeypatch):
+    """A language whose Blockly workspace is not translated renders generated blocks in the same raw
+    English as its hand-written ones -- never a KeyError, never a blank label. Every IDE language has a
+    translated workspace since 2026-12-24, so Chinese is taken off the list here to stand in for a
+    future language that does not have one yet."""
+    import config.blockly_generated_block_i18n as i18n
+    monkeypatch.setattr(i18n, "BLOCKLY_WORKSPACE_LANGUAGES",
+                        tuple(lang for lang in i18n.BLOCKLY_WORKSPACE_LANGUAGES if lang != "zh"))
     from events.plugin_loader import load_all_plugins
     load_all_plugins()
     from core.language_manager import get_language_manager

@@ -80,8 +80,9 @@ ALLOWED = {
     "pt": _EVERYWHERE | _ENGLISH_KEYCAPS | {
         "Script:", "Sensor:", "Sprite:", "Volume:", "global", "horizontal", "item", "mouse",
         "mouse x", "mouse y", "vertical", "3 - Central",
-    },    # Japanese: provisional, trimmed to what the render shows.
+    },
     "ja": _EVERYWHERE | _ENGLISH_KEYCAPS,
+    "zh": _EVERYWHERE | _ENGLISH_KEYCAPS,
 }
 
 
