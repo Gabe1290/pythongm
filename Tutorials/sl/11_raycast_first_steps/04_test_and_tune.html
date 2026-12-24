@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: Preizkus in nastavitev</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite svojo igro!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+    <ul>
+        <li>Soba se prikaže v <strong>prvi osebi</strong> &mdash; sive stene, svetlo modri strop in temna tla</li>
+        <li>Puščici <strong>Levo</strong> in <strong>Desno</strong> vas obračata; <strong>Gor</strong> in <strong>Dol</strong> vas peljeta naprej in nazaj</li>
+        <li>Zaletavate se v stene ob robovih in v tri bloke na sredini, ne greste skozi njih</li></ul></div>
+    <h2>Če kaj ni videti prav</h2>
+    <table class="t"><tr><th>Kaj vidite</th><th>Verjeten vzrok</th></tr>
+    <tr><td>Navadno sobo od zgoraj</td><td>Ni dogodka Ko je ustvarjen z <strong>Omogoči pogled Raycast</strong>, ali pa je v objektu, ki ga ni v sobi</td></tr>
+    <tr><td>Hodite skozi stene</td><td>Ni dogodka <strong>Ob trku z obj_wall</strong>, ali pa <code>obj_wall</code> ni označen kot <strong>Trdno</strong></td></tr>
+    <tr><td>Stene so videti narobe ali se pojavijo reže</td><td>Blok stene je zunaj 32-pikselne mreže, ali pa <strong>Velikost celice</strong> ni 32</td></tr>
+    <tr><td>Obračate se v napačno smer</td><td>Zamenjajte <code>3</code> in <code>-3</code> v obeh dogodkih obračanja</td></tr></table>
+    <h2>Eksperimentirajte</h2>
+    <div class="step"><p>Spremenite po eno stvar v <strong>Omogoči pogled Raycast</strong> in znova pritisnite F5:</p><ul>
+        <li><strong>Vidno polje</strong> &mdash; poskusite 40 (kot daljnogled) in 100 (zelo široko, malo »ribje oko«)</li>
+        <li><strong>Razdalja izrisa</strong> &mdash; poskusite 3: oddaljene stene preprosto izginejo v ozadje</li>
+        <li><strong>Barva sten</strong>, <strong>Barva tal</strong>, <strong>Barva stropa</strong> &mdash; naredite ječo ali bazo na Marsu</li>
+        <li><strong>Stolpci</strong> &mdash; manj stolpcev se riše hitreje, a je videti bolj grobo</li></ul></div>
+    <h2>Ustvarili ste svoj prvi svet 2.5D!</h2>
+    <ul><li>Trdni bloki na 32-pikselni mreži postanejo stene</li><li>Objekt igralca je kamera</li>
+        <li>En kot pogleda določa tako to, kar vidite, kot tudi to, kam greste</li></ul>
+    <div class="highlight"><strong>Naslednji vodič:</strong> stene so zdaj enobarvno sive. V vodiču <em>Teksture, nebo in tla</em> jih boste obložili z opeko, dodali nebo, ki se premika, in kamnita tla.</div>
+</body>
+</html>
