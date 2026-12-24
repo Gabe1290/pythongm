@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-draw { background-color: #5BA58B; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 3: Ігровий контролер</h1>
+
+    <p>Ігровий контролер &mdash; це невидимий об’єкт, який показує рахунок і життя.
+    Ми також змінимо зіткнення з шипами, щоб використовувати систему життів.</p>
+
+    <h2>Створіть об’єкт контролера</h2>
+    <div class="step">
+        <ol>
+            <li>Права кнопка на <strong>Об’єкти</strong> &gt; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_game_controller</code></li>
+            <li>НЕ призначайте йому спрайт &mdash; він лишається невидимим</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Що таке ігровий контролер?</strong> Це невидимий об’єкт, що працює у фоні
+        й керує такими речами, як показ рахунку та життів. У нього немає спрайта, тож у грі
+        його не видно &mdash; він лише малює інформацію на екрані.
+    </div>
+
+    <h2>Запрограмуйте obj_game_controller у Blockly</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть на <code>obj_game_controller</code>, щоб відкрити редактор об’єктів</li>
+            <li>Відкрийте вкладку <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Задайте рахунок і життя (Інша подія: Початок гри)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Інша подія: Початок гри</span><br>
+            <span class="block block-score block-indent">Встановити рахунок на <span class="block-val">0</span></span><br>
+            <span class="block block-score block-indent">Встановити життя на <span class="block-val">3</span></span>
+        </div>
+        <p>Знайдіть <strong>Інша подія</strong> у категорії <em>Події</em> і виберіть <strong>Початок гри</strong>.
+        З категорії <em>Змінні</em> вкладіть <strong>Встановити рахунок на</strong> зі значенням <strong>0</strong>
+        і <strong>Встановити життя на</strong> зі значенням <strong>3</strong>.</p>
+        <div class="highlight"><strong>Чому «Початок гри», а не «Коли створено»?</strong> Подія «Коли створено» виконується знову щоразу, коли кімната
+        перезапускається &mdash; а шип якраз перезапускає кімнату. Якби життя задавалися як 3 у «Коли створено», кожен шип
+        повертав би вам усі життя, і вони ніколи б не закінчилися. <strong>Початок гри</strong> виконується лише один раз, коли гра починається.</div>
+    </div>
+
+    <h2>Малюйте рахунок і життя (Коли малювати)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли малювати</span><br>
+            <span class="block block-draw block-indent">Показати рахунок в x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">Показати життя в x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
+        </div>
+        <p>Знайдіть <strong>Коли малювати</strong> у категорії <em>Події</em>.
+        З категорії <em>Змінні</em> вкладіть <strong>Показати рахунок в</strong> у позиції (10, 10)
+        і <strong>Показати життя в</strong> у позиції (200, 10).
+        Рахунок і життя з’являться в лівій верхній частині екрана.</p>
+    </div>
+
+    <h2>Перевірте свої блоки</h2>
+    <div class="step">
+        <ol>
+            <li>У вас має бути <strong>2 блоки подій</strong> (початок гри + малювання)</li>
+        </ol>
+    </div>
+
+    <h2>Оновіть obj_player &mdash; зіткнення з шипом і життя</h2>
+    <div class="step">
+        <p>Тепер відкрийте редактор Blockly для <code>obj_player</code> і змініть зіткнення з шипом.
+        Знайдіть наявний блок зіткнення з <code>obj_spike</code> і додайте блок перед перезапуском:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_spike</span><br>
+            <span class="block block-score block-indent">Додати до життів <span class="block-val">-1</span></span><br>
+            <span class="block block-room block-indent">Перезапустити кімнату</span>
+        </div>
+        <p>Додайте <strong>Додати до життів</strong> (з категорії <em>Змінні</em>) зі значенням <strong>-1</strong>
+        перед блоком «Перезапустити кімнату». Тепер кожен шип коштує одне життя!</p>
+        <ol>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Як це працює:</strong> коли гравець торкається шипа, він втрачає одне життя, і кімната починається знову.
+        Ігровий контролер щокадру показує поточний рахунок і кількість життів, що лишилися.
+    </div>
+
+    <h2>Поставте контролер у кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_level1</code></li>
+            <li>Поставте один <code>obj_game_controller</code> будь-де в кімнаті</li>
+            <li>У нього немає спрайта, тож він буде невидимим &mdash; місце не має значення</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Випробуйте гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Рахунок і життя з’являються в лівому верхньому куті</li>
+            <li>Збирання монет збільшує рахунок</li>
+            <li>Дотик до шипа коштує одне життя й перезапускає кімнату</li>
+            <li>Коли ви дійдете до прапорця, з’явиться «Ви перемогли!»</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>Вітаємо!</strong> Ви створили цілий платформер
+            із гравітацією, стрибками, монетами, небезпеками, рахунком і життями!
+        </p>
+    </div>
+
+    <h2>Ідеї для завдань</h2>
+    <div class="challenge">
+        <p>Хочете піти далі? Спробуйте ось що:</p>
+        <ul>
+            <li><strong>Рухомі платформи:</strong> створіть об’єкт, що сам рухається ліворуч і праворуч</li>
+            <li><strong>Вороги:</strong> додайте об’єкти, що патрулюють платформи й шкодять гравцеві</li>
+            <li><strong>Подвійний стрибок:</strong> за допомогою змінної дозвольте ще один стрибок у повітрі</li>
+            <li><strong>Кілька рівнів:</strong> створіть додаткові кімнати й візьміть на прапорці «Перейти до наступної кімнати»</li>
+            <li><strong>Кінець гри:</strong> перевіряйте, чи життя дійшли до 0, і показуйте повідомлення «Game Over»</li>
+        </ul>
+    </div>
+</body>
+</html>

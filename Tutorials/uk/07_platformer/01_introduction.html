@@ -8,46 +8,70 @@
         h2 { color: #34495e; font-size: 14px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
-        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
     </style>
 </head>
 <body>
-    <h1>Платформер: Бігай, Стрибай та Збирай</h1>
+    <h1>Платформер: біжи, стрибай, збирай</h1>
 
     <div class="game-preview">
         <img src="thumbnails/07_platformer.png" width="280" height="210" style="border-radius: 5px;">
         <p style="font-size: 24px;">&#127939;</p>
         <p><strong>ГРА-ПЛАТФОРМЕР</strong></p>
-        <p>Стрибай по платформах, уникай небезпек, збирай монети!</p>
+        <p>Стрибайте по платформах, уникайте небезпек, збирайте монети!</p>
     </div>
 
     <h2>Що ми створимо</h2>
-    <p>У цьому посібнику ви створите класичну гру-платформер:</p>
-    <ul>
-        <li>Гравець, на якого діє гравітація і який падає вниз</li>
-        <li>Механіка стрибків з визначенням землі</li>
-        <li>Платформи, на яких можна стояти та між якими стрибати</li>
-        <li>Монети для збору очок</li>
-        <li>Шипи, які шкодять гравцеві</li>
-        <li>Прапор для завершення рівня</li>
-    </ul>
+    <p>У цьому уроці ви крок за кроком створите класичний платформер.
+    Гра <strong>працює наприкінці кожної фази</strong>, тож ви можете випробовувати її по ходу!</p>
 
-    <h2>Чого ви навчитесь</h2>
+    <div class="phase">
+        <strong>Фаза 1 &mdash; Гравець, який стрибає</strong><br>
+        Створіть гравця з гравітацією, який стрибає по платформах. Бігати й стрибати можна буде одразу!
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 2 &mdash; Монети й небезпеки</strong><br>
+        Додайте монети, які треба зібрати, шипи, яких треба уникати, і прапорець, до якого треба дійти. Рівень стає справжнім випробуванням!
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 3 &mdash; Ігровий контролер</strong><br>
+        Показуйте на екрані рахунок і життя та додайте систему життів для шипів.
+    </div>
+
+    <h2>Чого ви навчитеся</h2>
     <ul>
-        <li>Гравітація та фізика падіння</li>
-        <li>Механіка стрибків з визначенням землі</li>
-        <li>Зіткнення з платформами (приземлення зверху)</li>
-        <li>Керування рухом вліво/вправо</li>
-        <li>Предмети для збору та небезпеки</li>
+        <li>Гравітація й фізика падіння</li>
+        <li>Стрибки із зіткненням з платформами</li>
+        <li>Керування рухом ліворуч і праворуч</li>
+        <li>Предмети для збирання, небезпеки й мета</li>
+        <li>Показ рахунку й життів за допомогою ігрового контролера</li>
     </ul>
 
     <div class="highlight">
-        <strong>Необхідний час:</strong> Приблизно 30-40 хвилин
+        <strong>Потрібний час:</strong> близько 25-30 хвилин
     </div>
 
     <div class="info">
-        <strong>Готові?</strong> Натисніть "Далі", щоб почати створювати спрайти!
+        <strong>Готові?</strong> Натисніть «Далі», щоб створити гравця, який стрибає!
     </div>
 </body>
 </html>

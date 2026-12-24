@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 2: Монети й небезпеки</h1>
+
+    <p>Тепер додамо монети, які можна зібрати, небезпечні шипи й прапорець, до якого треба дійти.
+    Усе програмуємо як нові події зіткнення в <code>obj_player</code>.</p>
+
+    <h2>Створіть спрайти</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть спрайт <code>spr_coin</code>, розмір <strong>32x32</strong> &mdash; намалюйте жовте або золоте коло</li>
+            <li>Створіть спрайт <code>spr_spike</code>, розмір <strong>32x32</strong> &mdash; намалюйте трикутні шипи вістрям угору</li>
+            <li>Створіть спрайт <code>spr_flag</code>, розмір <strong>32x32</strong> &mdash; намалюйте прапорець на древку</li>
+        </ol>
+    </div>
+
+    <h2>Створіть об’єкти</h2>
+    <div class="step">
+        <ol>
+            <li>Створіть <code>obj_coin</code> зі спрайтом <code>spr_coin</code></li>
+            <li>Створіть <code>obj_spike</code> зі спрайтом <code>spr_spike</code></li>
+            <li>Створіть <code>obj_flag</code> зі спрайтом <code>spr_flag</code></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Цим об’єктам Blockly не потрібен!</strong> Усі взаємодії ми запрограмуємо
+        як події зіткнення в <code>obj_player</code>, адже саме гравець
+        торкається монет, шипів і прапорця.
+    </div>
+
+    <h2>Запрограмуйте obj_player &mdash; додайте події зіткнення</h2>
+    <div class="step">
+        <p>Відкрийте редактор Blockly для <code>obj_player</code> (блоки з фази 1 нікуди не зникли).
+        Додайте такі нові блоки подій:</p>
+    </div>
+
+    <h2>Збирання монет</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_coin</span><br>
+            <span class="block block-score block-indent">Додати до рахунку <span class="block-val">10</span></span><br>
+            <span class="block block-instance block-indent">Знищити інший екземпляр</span>
+        </div>
+        <p>Знайдіть <strong>Коли зіткнення з</strong> у категорії <em>Події</em> і введіть <code>obj_coin</code>.
+        Вкладіть <strong>Додати до рахунку</strong> (з категорії <em>Змінні</em>) зі значенням <strong>10</strong>.
+        Потім вкладіть <strong>Знищити інший екземпляр</strong> (з категорії <em>Сенсори</em>),
+        щоб монета зникала, коли її зібрано.</p>
+    </div>
+
+    <h2>Дотик до шипа</h2>
+    <div class="danger">
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_spike</span><br>
+            <span class="block block-room block-indent">Перезапустити кімнату</span>
+        </div>
+        <p>Знайдіть <strong>Коли зіткнення з</strong> у категорії <em>Події</em> і введіть <code>obj_spike</code>.
+        Вкладіть усередину <strong>Перезапустити кімнату</strong> (з категорії <em>Керування</em>).
+        Коли гравець торкається шипа, рівень починається знову!</p>
+    </div>
+
+    <h2>Досягніть прапорця</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли зіткнення з obj_flag</span><br>
+            <span class="block block-output block-indent">Показати повідомлення <span class="block-val">"Ви перемогли!"</span></span>
+        </div>
+        <p>Знайдіть <strong>Коли зіткнення з</strong> у категорії <em>Події</em> і введіть <code>obj_flag</code>.
+        Вкладіть <strong>Показати повідомлення</strong> (з категорії <em>Вигляд</em>) і введіть <strong>Ви перемогли!</strong>.
+        Коли гравець дійде до прапорця, з’явиться віконце!</p>
+    </div>
+
+    <h2>Перевірте свої блоки</h2>
+    <div class="step">
+        <ol>
+            <li>Тепер у <code>obj_player</code> має бути загалом <strong>9 блоків подій</strong>
+            (6 із фази 1 + 3 нові події зіткнення)</li>
+        </ol>
+    </div>
+
+    <h2>Оновіть кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_level1</code></li>
+            <li>Поставте <code>obj_coin</code> на платформи й у важкодоступні місця</li>
+            <li>Поставте <code>obj_spike</code> біля ям або на небезпечні платформи</li>
+            <li>Поставте <code>obj_flag</code> у кінці рівня (праворуч)</li>
+        </ol>
+    </div>
+
+    <pre>
+                                        F
+                                      ====
+                  C           C
+                ====        ====
+    C                               C
+  ====  X     X         X     ====
+    P               C
+  ====  ====  ====  ====  ====  ====  ====
+  GGGGGG      GGGG  GGGG       GGGGGGGGGG
+
+G = земля    P = гравець    F = прапорець    C = монета    X = шип</pre>
+
+    <div class="highlight">
+        <strong>Порада щодо рівня:</strong> ставте шипи біля провалів, щоб створити напругу.
+        Кладіть монети на високі платформи, щоб винагороджувати вправні стрибки. Поставте прапорець
+        у самому кінці, щоб гравцеві довелося пройти весь рівень!
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Випробуйте гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Збирайте монети &mdash; кожна дає 10 очок і зникає</li>
+            <li>Торкніться шипа &mdash; кімната починається знову!</li>
+            <li>Дійдіть до прапорця &mdash; з’являється повідомлення «Ви перемогли!»</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть «Далі», щоб додати ігровий контролер, який показує рахунок і життя!
+    </div>
+</body>
+</html>
