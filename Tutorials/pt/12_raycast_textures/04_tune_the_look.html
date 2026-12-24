@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Ajustar a aparência</h1>
+    <h2>Tudo tem uma cor lisa de reserva</h2>
+    <table class="t"><tr><th>Textura</th><th>Cor usada quando ela está vazia</th></tr>
+    <tr><td>Textura das paredes</td><td>Cor das paredes (vermelho-escuro por padrão)</td></tr>
+    <tr><td>Textura do chão</td><td>Cor do chão (verde-oliva escuro por padrão)</td></tr>
+    <tr><td>Textura do céu / Textura do teto</td><td>Cor do teto (azul-celeste por padrão)</td></tr></table>
+    <div class="step"><p>Experimente: apague <strong>Textura do céu</strong> e pressione F5 &mdash; o teto azul liso volta, e nada mais muda.
+    Desligue <strong>Paredes com textura</strong> para ver as cores lisas das paredes <em>mesmo com</em> uma Textura das paredes ainda definida &mdash; útil para comparar.</p></div>
+    <h2>Detalhe contra velocidade</h2>
+    <p>Uma vista 2.5D é desenhada coluna por coluna, e o chão é a parte mais cara. Duas configurações controlam essa troca:</p>
+    <table class="t"><tr><th>Configuração</th><th>Mais baixo quer dizer</th><th>Mais alto quer dizer</th></tr>
+    <tr><td><strong>Colunas</strong> (320 por padrão)</td><td>Paredes mais quadriculadas, mais rápido</td><td>Paredes mais suaves, mais lento</td></tr>
+    <tr><td><strong>Detalhe do chão</strong> (4 por padrão)</td><td>Chão mais nítido, mais lento</td><td>Chão mais quadriculado, mais rápido</td></tr></table>
+    <div class="highlight"><strong>Regra prática:</strong> se o seu jogo parecer lento, aumente primeiro Detalhe do chão para 6 ou 8 &mdash; você quase não vai notar a diferença &mdash;
+    e depois diminua Colunas. Se ficar quadriculado demais, faça o contrário.</div>
+    <h2>Desafios</h2>
+    <div class="step"><ul>
+        <li>Faça um segundo visual de parede (pedra com musgo) &mdash; e depois troque as texturas mudando um só nome</li>
+        <li>Crie uma sala interna: deixe o céu vazio e dê a ela uma <strong>Textura do teto</strong> de tábuas de madeira</li>
+        <li>Faça uma caverna escura com uma <strong>Cor do teto</strong> quase preta e uma <strong>Distância de desenho</strong> bem curta (5)</li></ul></div>
+    <h2>Você decorou o seu mundo 2.5D!</h2>
+    <ul><li>Uma textura é só um sprite escolhido em <strong>Ativar vista Raycast</strong></li><li>O céu desliza quando você gira; o chão tem uma lajota por célula</li>
+        <li>Toda textura pode voltar a uma cor lisa</li></ul>
+    <div class="highlight"><strong>Próxima lição:</strong> <em>Objetivos, gemas e monstros</em> &mdash; coloque no mundo coisas para coletar e coisas das quais fugir.</div>
+</body>
+</html>

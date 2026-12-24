@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Céu e chão</h1>
+    <h2>Desenhar o céu</h2>
+    <div class="step"><ol>
+        <li>Crie um sprite chamado <code>spr_sky</code>, com <strong>256&times;64</strong> pixels &mdash; largo e baixo, como uma faixa recortada de um panorama</li>
+        <li>Preencha-o com azul-celeste e acrescente algumas nuvens brancas, um sol ou montanhas ao longo da borda de baixo. Salve-o.</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>Como o céu se comporta:</strong> ele <em>desliza para o lado quando você gira</em> &mdash; uma volta completa de 360&deg; faz a faixa inteira passar uma vez &mdash;
+        mas não fica maior nem menor quando você anda. É exatamente o que faz um horizonte distante, e é assim que os jogos clássicos o imitavam.</div></div>
+    <h2>Desenhar a lajota do chão</h2>
+    <div class="step"><ol>
+        <li>Crie um sprite chamado <code>spr_floor</code>, com <strong>32&times;32</strong> pixels &mdash; o tamanho de uma célula da grade</li>
+        <li>Faça um tabuleiro de xadrez, lajes ou tábuas. Salve-o.</li></ol>
+        <p style="font-style: italic;">A lajota do chão se repete uma vez por célula da grade e se alinha com a base das paredes, então o chão nunca parece escorregar.</p></div>
+    <h2>Ligar os dois</h2>
+    <div class="step"><div class="blockly-group"><span class="block block-event">Ao ser criado</span><br>
+        <span class="block block-view block-indent">Ativar vista Raycast &mdash; &hellip; Textura das paredes <span class="block-text">spr_wall_texture</span> Textura do céu <span class="block-text">spr_sky</span> Textura do chão <span class="block-text">spr_floor</span></span><br>
+        </div></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste!</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>Pressione F5!</strong></p>
+    <ul><li>Gire no lugar: o céu desliza enquanto as paredes ficam paradas</li>
+        <li>Olhe para o chão: as lajotas ficam menores em direção ao horizonte e encontram as paredes certinho</li></ul></div>
+    <div class="highlight"><strong>Sem céu? Use um teto.</strong> Se deixar <strong>Textura do céu</strong> vazia, pode definir <strong>Textura do teto</strong>:
+    ela é projetada no teto do mesmo jeito que o chão é projetado no solo &mdash; bom para salas internas. Quando há um céu, ele sempre tem prioridade.</div>
+    <div class="info">Clique em "Próximo" para ajustar a aparência.</div>
+</body>
+</html>
