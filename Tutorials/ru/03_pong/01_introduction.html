@@ -9,43 +9,53 @@
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
-        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
     </style>
 </head>
 <body>
-    <h1>Классический Понг: Игра на двоих</h1>
+    <h1>Классический Pong: игра для двоих</h1>
 
     <div class="game-preview">
         <img src="thumbnails/03_pong.png" width="280" height="210" style="border-radius: 5px;">
         <p style="font-size: 24px;">&#127955;</p>
-        <p><strong>ПОНГ</strong></p>
+        <p><strong>PONG</strong></p>
         <p>Классическая аркадная игра для двух игроков!</p>
     </div>
 
     <h2>Что мы создадим</h2>
-    <p>В этом уроке вы создадите классическую игру Понг:</p>
-    <ul>
-        <li>Две Ракетки, управляемые разными клавишами (W/S и Вверх/Вниз)</li>
-        <li>Мяч, который отскакивает от Ракеток и Стен</li>
-        <li>Подсчёт Счёта для обоих игроков</li>
-        <li>Ворота, которые определяют, когда Игрок забивает гол</li>
-    </ul>
+    <p>В этом уроке вы шаг за шагом создадите классический Pong для двух игроков.
+    После каждой фазы у вас уже будет во что поиграть!</p>
+
+    <div class="phase">
+        <strong>Фаза 1 &mdash; Ракетки и мяч</strong><br>
+        Создайте ракетки, стены и отскакивающий мяч и сразу играйте!
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 2 &mdash; Ворота и счёт</strong><br>
+        Добавьте ворота за каждой ракеткой и считайте очки.
+    </div>
+
+    <div class="phase">
+        <strong>Фаза 3 &mdash; Показ счёта</strong><br>
+        Показывайте счёт на экране с помощью игрового контроллера.
+    </div>
 
     <h2>Чему вы научитесь</h2>
     <ul>
-        <li>Управление клавиатурой для двух игроков</li>
-        <li>Механика отскоков с обнаружением Столкновений</li>
-        <li>Использование глобальных переменных для подсчёта Счёта</li>
-        <li>Отображение Счёта на экране</li>
-        <li>События нажатия и отпускания клавиш</li>
+        <li>Управление с клавиатуры для двух игроков (W/S и стрелки вверх/вниз)</li>
+        <li>Отскоки с обнаружением столкновений</li>
+        <li>Глобальные переменные для подсчёта очков</li>
+        <li>Вывод текста на экран</li>
     </ul>
 
     <div class="highlight">
-        <strong>Время выполнения:</strong> Около 20-25 минут
+        <strong>Необходимое время:</strong> около 20&ndash;25 минут
     </div>
 
     <div class="info">
-        <strong>Готовы?</strong> Нажмите "Далее", чтобы начать создание Спрайтов для игры!
+        <strong>Готовы?</strong> Нажмите «Далее», чтобы начать!
     </div>
 </body>
 </html>
