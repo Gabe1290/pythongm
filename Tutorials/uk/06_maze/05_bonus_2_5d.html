@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Бонус: зробіть 2.5D</h1>
+
+    <div class="info">
+        <strong>Ця сторінка необов’язкова.</strong> Ваша гра-лабіринт уже готова
+        &mdash; це додаток для тих, хто хоче спробувати щось нове. Ні нового
+        лабіринту, ні нових малюнків для самого лабіринту: ви побачите <em>той самий
+        лабіринт</em> зсередини, у стилі Doom/Wolfenstein.
+    </div>
+
+    <p>Пам’ятаєте фазу 1, де гравець показував окрему картинку для кожного
+    напрямку руху? Це був <strong>напрямок погляду</strong>. Камері від першої
+    особи потрібна та сама ідея &mdash; куди вона спрямована &mdash; тільки
+    замість вибору картинки вона за цим напрямком вирішує, що малювати.
+    Ви вже знаєте цей прийом; зараз ви використаєте його знову.</p>
+
+    <h2>Увімкніть 2.5D-вигляд</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-view block-indent">Увімкнути вигляд Raycast &mdash; Поле зору <span class="block-num">66</span> Розмір клітинки <span class="block-num">32</span> Дальність промальовування <span class="block-num">20</span></span>
+        </div>
+        <ol>
+            <li>Двічі клацніть на <code>obj_player</code>, щоб відкрити редактор об’єктів, і відкрийте вкладку <strong>Blockly</strong></li>
+            <li>Додайте нову подію <strong>Коли створено</strong> (з категорії <em>Події</em>)</li>
+            <li>Знайдіть <strong>Увімкнути вигляд Raycast</strong> у категорії <em>3D-вигляд</em> і вкладіть його всередину</li>
+            <li>Задайте <strong>Розмір клітинки</strong> <code>32</code> &mdash; він має збігатися із сіткою, на якій побудовано лабіринт</li>
+            <li>Поле <strong>Об’єкт-камера</strong> залиште порожнім &mdash; це означає «той, хто виконує цю дію», тобто гравець</li>
+        </ol>
+        <div class="info">
+            Не бачите <em>3D-вигляд</em> на панелі блоків? Відкрийте <strong>Файл &rarr;
+            Налаштування проекту... &rarr; Розширення</strong> і позначте <strong>2.5D
+            Raycast View</strong>.
+        </div>
+    </div>
+
+    <h2>Нехай камера дивиться туди ж, куди й спрайт</h2>
+    <div class="step">
+        <p>Поверніться до тих самих 4 подій стрілок із фази 1 і додайте до кожної <strong>ще
+        один блок</strong> &mdash; <strong>Задати кут погляду</strong>
+        (з категорії <em>3D-вигляд</em>), з кутами як на компасі: 0 =
+        праворуч, 90 = угору, 180 = ліворуч, 270 = униз.</p>
+
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вправо (утримується)</span><br>
+            <span class="block block-move block-indent">встановити горизонтальну швидкість на <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Встановити спрайт на <span class="block-str">spr_player_right</span></span><br>
+            <span class="block block-view block-indent">Задати кут погляду <span class="block-num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вліво (утримується)</span><br>
+            <span class="block block-move block-indent">встановити горизонтальну швидкість на <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Встановити спрайт на <span class="block-str">spr_player_left</span></span><br>
+            <span class="block block-view block-indent">Задати кут погляду <span class="block-num">180</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вгору (утримується)</span><br>
+            <span class="block block-move block-indent">встановити вертикальну швидкість на <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">Встановити спрайт на <span class="block-str">spr_player_up</span></span><br>
+            <span class="block block-view block-indent">Задати кут погляду <span class="block-num">90</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Клавіатура: Стрілка вниз (утримується)</span><br>
+            <span class="block block-move block-indent">встановити вертикальну швидкість на <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">Встановити спрайт на <span class="block-str">spr_player_down</span></span><br>
+            <span class="block block-view block-indent">Задати кут погляду <span class="block-num">270</span></span>
+        </div>
+
+        <div class="highlight">
+            <strong>Чому не просто взяти спрайт?</strong> <strong>Встановити спрайт на</strong>
+            вибирає картинку; <strong>Задати кут погляду</strong> вибирає число (кут).
+            Камері потрібне число, щоб обчислити, що ви насправді побачили б
+            &mdash; стіни, коридори, усе &mdash; у цьому напрямку.
+        </div>
+    </div>
+
+    <h2>Стіни вже не пропускають гравця</h2>
+    <div class="info">
+        Тут нічого додавати не треба! Ваша подія <strong>Коли зіткнення з obj_wall &rarr; зупинити
+        рух</strong> із фази 1 уже зупиняє гравця біля стін
+        &mdash; це працює однаково, хоч кімнату намальовано згори, хоч
+        від першої особи.
+    </div>
+
+    <h2>Випробуйте свій 2.5D-лабіринт!</h2>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>Тепер кімнату видно <strong>від першої особи</strong>, а не згори</li>
+            <li>Стіни вкриті вашою картинкою <code>spr_wall</code> &mdash; ви ніколи не задавали текстуру стін, кожна стіна просто бере свій спрайт</li>
+            <li>Ви одразу повертаєтеся в бік стрілки, яку тримаєте, точно як ваш спрайт у фазі 1</li>
+            <li>Ви натрапляєте на стіни, а не проходите крізь них</li>
+            <li>Монети й вихід і далі працюють &mdash; вони висять у повітрі, повернуті до вас, без жодних змін</li>
+        </ul>
+    </div>
+
+    <h2>Якщо щось виглядає не так</h2>
+    <table class="t"><tr><th>Що ви бачите</th><th>Ймовірна причина</th></tr>
+    <tr><td>Звичайну кімнату згори, без змін</td><td>Бракує події <strong>Коли створено</strong> з <strong>Увімкнути вигляд Raycast</strong>, або <em>2.5D Raycast View</em> не позначено у Файл &rarr; Налаштування проекту... &rarr; Розширення</td></tr>
+    <tr><td>Ви проходите крізь стіни</td><td><code>obj_wall</code> не <strong>Твердий</strong>, або подію <strong>Коли зіткнення з obj_wall</strong> із фази 1 видалено</td></tr>
+    <tr><td>Стіни виглядають дивно або в них є шпарини</td><td>Якась стіна стоїть поза 32-піксельною сіткою, або <strong>Розмір клітинки</strong> не <code>32</code></td></tr>
+    <tr><td>Камера не повертається, коли ви рухаєтеся</td><td>В одній із 4 подій стрілок бракує блока <strong>Задати кут погляду</strong>, або в ньому неправильне число</td></tr>
+    <tr><td>Повороти ніби навпаки (ліворуч видно те, що має бути праворуч)</td><td>Два значення <strong>Задати кут погляду</strong> переплутано &mdash; звірте 0/90/180/270 з таблицею вище</td></tr>
+    </table>
+
+    <h2>Хочете більше?</h2>
+    <div class="highlight">
+        Є ще дві дії 3D-вигляду, якщо хочете досліджувати далі самостійно:
+        <strong>Намалювати мінікарту</strong> (маленька карта згори в куті
+        екрана) і <strong>Намалювати HUD DOOM</strong> (класична смуга стану зі
+        здоров’ям і рахунком). Тут ми їх не розглядаємо &mdash; спробуйте вкласти одну з них у подію
+        «Коли малювати» об’єкта <code>obj_game_controller</code> і подивіться, що вийде!
+    </div>
+
+    <div class="info">
+        Ви щойно перетворили 2D-лабіринт із виглядом згори на гру від першої особи в 3D-стилі,
+        з тією самою кімнатою, тими самими стінами й тією самою ідеєю напрямку
+        погляду з фази 1 &mdash; тільки спрямованою на камеру, а не на
+        спрайт.
+    </div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Фаза 3: Ігровий контролер</h1>
+
+    <p>Гра працює, але рахунку на екрані ще не видно!
+    У цій останній фазі ви створите невидимий об’єкт ігрового контролера,
+    який показує рахунок і обнуляє його на початку гри.</p>
+
+    <div class="info">
+        <strong>Що таке ігровий контролер?</strong> Це об’єкт без спрайта, який керує
+        такими речами, як показ рахунку. Він невидимий, тож не заважає
+        грі &mdash; просто працює у фоні.
+    </div>
+
+    <!-- ========== CREATE OBJECT ========== -->
+    <h2>Крок 1: Створіть об’єкт</h2>
+    <div class="step">
+        <ol>
+            <li>Права кнопка на <strong>Об’єкти</strong> &rarr; <strong>Створити новий об’єкт</strong></li>
+            <li>Назвіть його <code>obj_game_controller</code></li>
+            <li><strong>Спрайт не потрібен</strong> &mdash; поле спрайта залиште порожнім</li>
+            <li>«Твердий» залиште без позначки</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY PROGRAMMING ========== -->
+    <h2>Крок 2: Запрограмуйте ігровий контролер (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>Двічі клацніть на <code>obj_game_controller</code>, щоб відкрити редактор об’єктів</li>
+            <li>Відкрийте вкладку <strong>Blockly</strong></li>
+        </ol>
+    </div>
+
+    <h2>Обнуліть рахунок на початку</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли створено</span><br>
+            <span class="block block-score block-indent">Встановити рахунок на <span class="block-num">0</span></span>
+        </div>
+        <p>З категорії <em>Події</em> перетягніть блок <strong>Коли створено</strong>.
+        З категорії <em>Змінні</em> вкладіть усередину <strong>Встановити рахунок на</strong> і введіть <strong>0</strong>.</p>
+        <p>Так рахунок починається з нуля щоразу, коли завантажується кімната.</p>
+    </div>
+
+    <h2>Показуйте рахунок на екрані</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">Коли малювати</span><br>
+            <span class="block block-score block-indent">Показати рахунок в x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+        <p>З категорії <em>Події</em> перетягніть блок <strong>Коли малювати</strong>.
+        З категорії <em>Змінні</em> вкладіть усередину <strong>Показати рахунок в</strong>.
+        Задайте x = <strong>10</strong> і y = <strong>10</strong> (лівий верхній кут).</p>
+    </div>
+
+    <h2>Перевірте свої блоки</h2>
+    <div class="step">
+        <ol>
+            <li>У робочій області має бути <strong>2 блоки подій</strong> (створення й малювання)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Як це працює:</strong> подія <strong>Коли створено</strong> виконується один раз, коли об’єкт з’являється в кімнаті,
+        і встановлює рахунок 0. Подія <strong>Коли малювати</strong> виконується щокадру й показує
+        «Score: X» у лівому верхньому куті. Поки гравець збирає монети,
+        рахунок оновлюється сам!
+    </div>
+
+    <!-- ========== PLACE IN ROOM ========== -->
+    <h2>Крок 3: Поставте в кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Відкрийте <code>room_maze</code></li>
+            <li>Виберіть <code>obj_game_controller</code> і поставте його будь-де в кімнаті</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>Не забудьте!</strong> Ігровий контролер має стояти в кімнаті,
+        інакше рахунок не з’явиться. У нього немає спрайта, тож під час гри ви його не побачите,
+        але він однаково працюватиме.
+    </div>
+
+    <!-- ========== FINAL TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Випробуйте гру!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Натисніть F5, щоб грати!</strong></p>
+        <ul>
+            <li>У лівому верхньому куті має з’явитися <strong>«Score: 0»</strong></li>
+            <li>Збирайте монети &mdash; рахунок має зростати на <strong>10</strong> за кожну</li>
+            <li>Дійдіть до виходу &mdash; з’являється повідомлення <strong>«Ви перемогли!»</strong></li>
+            <li>Після повідомлення кімната запускається знову, а рахунок повертається до 0</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>Вітаємо!</strong> Ви створили цілу гру-лабіринт!
+        </p>
+        <p>У вашій грі є гравець, що ходить коридорами, монети, які можна зібрати,
+        рахунок на екрані й вихід для перемоги. Чудова робота!</p>
+    </div>
+
+    <!-- ========== CHALLENGES ========== -->
+    <h2>Ідеї для завдань</h2>
+    <div class="challenge">
+        <p>Хочете зробити свій лабіринт ще кращим? Спробуйте ці завдання:</p>
+        <ul>
+            <li><strong>Кілька рівнів:</strong> створіть додаткові кімнати (<code>room_maze2</code>, <code>room_maze3</code>)
+            зі складнішими лабіринтами. У виході замініть блок <strong>Перезапустити кімнату</strong> на <strong>Перейти до наступної кімнати</strong>.</li>
+            <li><strong>Таймер:</strong> додайте зворотний відлік за допомогою змінної. Якщо час вийшов, перезапустіть кімнату!</li>
+            <li><strong>Вороги:</strong> створіть ворога, який патрулює туди й назад.
+            Якщо гравець зіткнеться з ним, перезапустіть кімнату.</li>
+            <li><strong>Ключі й двері:</strong> додайте ключ, який треба зібрати, перш ніж відкриється вихід.</li>
+            <li><strong>Перейдіть у 2.5D:</strong> хочете побачити лабіринт зсередини?
+            Наступна сторінка &mdash; необов’язковий бонус, що перетворює його на гру від першої
+            особи в стилі Doom &mdash; новий лабіринт не потрібен.</li>
+        </ul>
+    </div>
+</body>
+</html>
