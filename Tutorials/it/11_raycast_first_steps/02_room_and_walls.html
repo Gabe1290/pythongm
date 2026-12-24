@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: La stanza e i muri</h1>
+    <p>Tutto in una stanza 2.5D sta su una <strong>griglia</strong> di celle da 32&times;32 pixel. Costruiremo una stanza larga 10 celle e alta 10 celle
+    (320&times;320 pixel) e metteremo un blocco di muro in ogni cella del bordo.</p>
+    <h2>Crea un nuovo progetto</h2>
+    <div class="step"><ol>
+        <li>Vai su <code>File &gt; Nuovo progetto</code></li>
+        <li>Chiamalo <strong>FirstPerson</strong> e scegli il modello <strong>"Progetto vuoto"</strong></li></ol></div>
+    <h2>Crea gli sprite</h2>
+    <div class="step"><ol>
+        <li>Crea uno sprite chiamato <code>spr_wall</code>. Disegna un quadrato di <strong>32&times;32</strong> riempito di grigio chiaro o con un motivo a mattoni.</li>
+        <li>Crea uno sprite chiamato <code>spr_player</code>. Disegna un quadrato di <strong>16&times;16</strong> (di qualsiasi colore) &mdash; non lo vedrai mai davvero,
+        perché il giocatore <em>è</em> la telecamera, ma ogni oggetto ha bisogno di uno sprite.</li></ol>
+        <p style="font-style: italic;">Lo sprite del muro deve avere esattamente la dimensione di una cella (32&times;32). Uno sprite di muro più o meno quadrato chiude tutti e quattro i lati della sua cella.</p></div>
+    <h2>Crea l'oggetto muro</h2>
+    <div class="step"><ol>
+        <li>Crea un oggetto chiamato <code>obj_wall</code> e assegnagli lo sprite <code>spr_wall</code></li>
+        <li>Spunta la proprietà <strong>Solido</strong> &mdash; è questo che dice alla vista 2.5D "questo è un muro"</li></ol></div>
+    <h2>Crea l'oggetto giocatore</h2>
+    <div class="step"><ol>
+        <li>Crea un oggetto chiamato <code>obj_player</code> con lo sprite <code>spr_player</code>. Lascialo non solido. Il suo comportamento arriva nella Fase 2.</li></ol></div>
+    <h2>Costruisci la stanza</h2>
+    <div class="step"><ol>
+        <li>Crea una stanza chiamata <code>room_main</code>. Nelle sue proprietà imposta <strong>larghezza e altezza a 320</strong>.</li>
+        <li>Clicca sul pulsante <strong>Griglia</strong> nella barra degli strumenti dell'Editor stanza per mostrare la griglia. È di <strong>32</strong> pixel per impostazione predefinita, quindi i blocchi si agganciano esattamente alle celle giuste.</li>
+        <li>Metti <code>obj_wall</code> in queste posizioni:
+        <table class="t"><tr><th>Posizione (x, y)</th><th>Blocchi</th></tr><tr><td><code>(0, 0) &hellip; (288, 0)</code></td><td>la riga in alto: 10 blocchi, uno ogni 32 pixel</td></tr><tr><td><code>(0, 288) &hellip; (288, 288)</code></td><td>la riga in basso: 10 blocchi</td></tr><tr><td><code>(0, 32) &hellip; (0, 256)</code></td><td>la colonna sinistra, tra gli angoli: 8 blocchi</td></tr><tr><td><code>(288, 32) &hellip; (288, 256)</code></td><td>la colonna destra: 8 blocchi</td></tr><tr><td><code>(128, 128), (160, 128), (128, 160)</code></td><td>tre blocchi all'interno, così c'è qualcosa da guardare</td></tr></table></li>
+        <li>Metti <strong>un</strong> <code>obj_player</code> in <code>(48, 48)</code> &mdash; dentro la stanza, lontano dai muri.</li></ol></div>
+    <div class="info"><strong>Perché la stanza è piccola:</strong> la finestra del gioco prende la dimensione della stanza, quindi una stanza di 320&times;320 dà una vista di 320&times;320.
+    Più avanti puoi costruire stanze più grandi &mdash; basta tenere ogni muro sulla griglia di 32 pixel.</div>
+    <div class="info">Clicca su "Avanti" per dare vita alla stanza.</div>
+</body>
+</html>

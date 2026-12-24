@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: La telecamera e i comandi</h1>
+    <p>In un gioco 2.5D l'<strong>oggetto giocatore è la telecamera</strong>: la vista viene disegnata dal punto in cui si trova, guardando nella direzione verso cui è rivolto.
+    Apri <code>obj_player</code>, clicca sulla scheda <strong>Blockly</strong> e aggiungi questi eventi.</p>
+    <h2>Accendere la vista 2.5D</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Quando creato</span><br>
+        <span class="block block-view block-indent">Abilita vista Raycast &mdash; Campo visivo <span class="block-num">66</span> Dimensione cella <span class="block-num">32</span> Distanza di visualizzazione <span class="block-num">20</span></span><br>
+    </div>
+    <div class="info" style="margin-top: 8px;"><strong>Cosa fa:</strong> da questo momento la stanza viene disegnata in prima persona.
+    <em>Dimensione cella</em> deve corrispondere alla griglia dei muri (32). <em>Distanza di visualizzazione</em> è quante celle lontano riesce a vedere la telecamera.
+    Lascia vuoto <em>Oggetto telecamera</em> &mdash; significa "l'oggetto che esegue questa azione", cioè il giocatore.</div></div>
+    <h2>Girarsi a sinistra e a destra</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Tastiera: Freccia sinistra (tenuto)</span><br>
+        <span class="block block-view block-indent">Imposta angolo di sguardo <span class="block-num">3</span> &nbsp;Relativo: sì</span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">Tastiera: Freccia destra (tenuto)</span><br>
+        <span class="block block-view block-indent">Imposta angolo di sguardo <span class="block-num">-3</span> &nbsp;Relativo: sì</span><br>
+    </div>
+    <p style="font-style: italic;">L'<strong>angolo di sguardo</strong> è la direzione in cui guardi, in gradi (0 = destra, 90 = su, 180 = sinistra, 270 = giù).
+    <em>Relativo</em> significa "aggiungi all'angolo attuale" &mdash; quindi tenendo premuto il tasto continui a girare, 3 gradi alla volta.</p></div>
+    <h2>Camminare avanti e indietro</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Tastiera: Freccia su (tenuto)</span><br>
+        <span class="block block-move block-indent">Imposta direzione e velocità &mdash; Direzione <span class="block-text">facing_angle</span> Velocità <span class="block-num">3</span></span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">Tastiera: Freccia giù (tenuto)</span><br>
+        <span class="block block-move block-indent">Imposta direzione e velocità &mdash; Direzione <span class="block-text">facing_angle+180</span> Velocità <span class="block-num">3</span></span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">Tastiera: Nessun tasto</span><br>
+        <span class="block block-move block-indent">Imposta direzione e velocità &mdash; Direzione <span class="block-num">0</span> Velocità <span class="block-num">0</span></span><br>
+    </div>
+    <p style="font-style: italic;">Camminare usa lo <em>stesso</em> angolo di sguardo della telecamera, quindi "avanti" è sempre la direzione in cui stai guardando.</p></div>
+    <h2>Rendere i muri solidi per il giocatore</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">Quando collisione con obj_wall</span><br>
+        <span class="block block-move block-indent">(nessuna azione &mdash; lascialo vuoto)</span><br>
+    </div>
+    <div class="highlight"><strong>Non saltare questo passo!</strong> Un evento di collisione vuoto sembra inutile, ma senza di esso il giocatore attraversa
+    tutti i muri. Un oggetto solido ferma solo un altro oggetto che ha un evento di collisione con lui &mdash; l'evento può essere vuoto.</div></div>
+    <div class="info">Clicca su "Avanti" per giocare nella tua stanza.</div>
+</body>
+</html>

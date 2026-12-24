@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>2.5D: primi passi</h1>
+    <div class="game-preview">
+        <img src="thumbnails/11_raycast_first_steps.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128377;</p>
+        <p><strong>Cammina dentro la tua stanza in stile Doom!</strong></p>
+        <p>Girati con le frecce, cammina in avanti e sbatti contro muri veri &mdash; tutto visto in prima persona.</p>
+    </div>
+    <h2>Cosa costruiremo</h2>
+    <p>Una piccola stanza in prima persona fatta di qualche blocco. La guarderai attraverso la
+    <strong>vista 2.5D (raycast)</strong>, lo stesso trucco usato da giochi classici come Wolfenstein&nbsp;3D:
+    il gioco resta una normale stanza 2D, ma l'immagine sullo schermo viene disegnata come se tu ci fossi dentro.</p>
+    <div class="info"><strong>2.5D, non 3D.</strong> I tuoi oggetti hanno ancora una normale posizione 2D (<code>x</code>, <code>y</code>)
+    e i muri funzionano come in qualsiasi altro gioco. Cambia solo l'<em>immagine</em> &mdash; quindi tutto quello che sai già continua a valere.</div>
+    <h2>Come funziona questo tutorial</h2>
+    <div class="phase"><strong>Fase 1 &mdash; La stanza e i muri</strong><br>Disegna un blocco, rendilo solido e costruisci una piccola stanza chiusa da muri.</div>
+    <div class="phase"><strong>Fase 2 &mdash; La telecamera e i comandi</strong><br>Trasforma un oggetto giocatore nella telecamera, poi fallo girare e camminare.</div>
+    <div class="phase"><strong>Fase 3 &mdash; Prova e regola</strong><br>Gioca, poi cambia il campo visivo e i colori.</div>
+    <h2>Cosa imparerai</h2>
+    <ul>
+        <li>Che cos'è una vista <strong>raycast</strong> (2.5D) e in che cosa differisce dal 3D</li>
+        <li>L'azione <strong>Abilita vista Raycast</strong> e l'<em>oggetto telecamera</em></li>
+        <li>Girarsi con <strong>Imposta angolo di sguardo</strong> e camminare con <strong>Imposta direzione e velocità</strong></li>
+        <li>Come gli oggetti solidi diventano muri</li>
+    </ul>
+    <div class="highlight"><strong>Tempo necessario:</strong> circa 20&ndash;25 minuti. Dovresti già saper creare sprite, oggetti e stanze (vedi il Tutorial 2).</div>
+    <div class="info"><strong>Pronto?</strong> Clicca su "Avanti" per iniziare a costruire.</div>
+</body>
+</html>
