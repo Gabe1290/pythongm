@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.lines { border-collapse: collapse; margin: 8px 0; }
+        table.lines td, table.lines th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Faza 4: Zmaga in nova igra</h1>
+    <p>Zadnji del: preverite tri oznake v vrsto, razglasite zmagovalca na
+    obeh zaslonih in pustite obema igralcema začeti znova.</p>
+    <h2>Preverite eno črto</h2>
+    <div class="step">
+        <ol>
+            <li>Dodajte objektu <code>obj_game</code> dogodek <strong>Krog končan</strong>
+            in vanj postavite tole, ki preveri zgornjo vrstico
+            (<code>cell_0_0</code>, <code>cell_1_0</code>, <code>cell_2_0</code>):</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Krog končan</span><br>
+            <span class="block block-control block-indent">Če <span class="block-text">global.cell_0_0 == global.cell_1_0 and global.cell_1_0 == global.cell_2_0 and global.cell_0_0 != 0</span> potem</span><br>
+            <span class="block block-control block-indent2">Nastavi spremenljivko Spremenljivka: winner Vrednost: <span class="block-text">global.cell_0_0</span> Obseg: self Relativno: ne</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Kaj to naredi:</strong> če imajo tri celice črte
+            <em>enako</em> oznako in je bila ta skupna spremenljivka res
+            nastavljena (pomnite: tista, ki se je nihče ni dotaknil, je
+            število <code>0</code>, ne prazna), je nekdo pravkar zmagal na tej
+            črti &mdash; <code>winner</code> postane ta oznaka.
+        </div>
+    </div>
+    <h2>Preverite preostalih sedem črt</h2>
+    <div class="step">
+        <p>Ponovite točno isti vzorec za vsako od teh črt &mdash;
+        tri imena celic, vse enake, ne enake <code>0</code>:</p>
+        <table class="lines">
+            <tr><th>Črta</th><th>Celica A</th><th>Celica B</th><th>Celica C</th></tr>
+            <tr><td>Srednja vrstica</td><td>cell_0_1</td><td>cell_1_1</td><td>cell_2_1</td></tr>
+            <tr><td>Spodnja vrstica</td><td>cell_0_2</td><td>cell_1_2</td><td>cell_2_2</td></tr>
+            <tr><td>Levi stolpec</td><td>cell_0_0</td><td>cell_0_1</td><td>cell_0_2</td></tr>
+            <tr><td>Srednji stolpec</td><td>cell_1_0</td><td>cell_1_1</td><td>cell_1_2</td></tr>
+            <tr><td>Desni stolpec</td><td>cell_2_0</td><td>cell_2_1</td><td>cell_2_2</td></tr>
+            <tr><td>Diagonala &#8598;&#8600;</td><td>cell_0_0</td><td>cell_1_1</td><td>cell_2_2</td></tr>
+            <tr><td>Diagonala &#8599;&#8601;</td><td>cell_2_0</td><td>cell_1_1</td><td>cell_0_2</td></tr>
+        </table>
+        <p style="font-style: italic;">Osem blokov <strong>Če</strong>
+        skupaj v dogodku <strong>Krog končan</strong> &mdash; dolgočasno
+        za vnašanje, a vsak ima enako obliko kot prvi (in
+        se natančno ujema s ploščo vgrajenega primera <code>fichier_1</code>,
+        če ju želite primerjati).</p>
+    </div>
+    <h2>Prikažite zmagovalca</h2>
+    <div class="step">
+        <ol>
+            <li>Dodajte v dogodek <strong>Ko je ustvarjen</strong> objekta <code>obj_game</code>:
+            nastavite <code>winner</code> na <code>""</code> (da ne ostane
+            zmagovalec prejšnje partije)</li>
+            <li>Dodajte v dogodek <strong>Pri risanju</strong>, za
+            vsem iz faz 1&ndash;3:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">Če <span class="block-text">winner != ""</span> potem</span><br>
+            <span class="block block-draw block-indent">Nariši besedilo <span class="block-text">winner + " wins! Press SPACE to play again."</span> na x:<span class="block-num">20</span> y:<span class="block-num">430</span></span>
+        </div>
+    </div>
+    <h2>Igrajte znova</h2>
+    <div class="step">
+        <p>Kateri koli igralec lahko začne znova, ko je zmagovalec znan:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: Preslednica</span><br>
+            <span class="block block-control block-indent">Če <span class="block-text">winner != ""</span> potem</span><br>
+            <span class="block block-network block-indent2">Zapusti igro (izmenjava datotek)</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Kaj to naredi:</strong> <strong>Zapusti igro (izmenjava
+            datotek)</strong> lepo konča to sejo, ne da bi se dotaknil
+            datotek drugega igralca. Na obeh računalnikih znova pritisnite <strong>H</strong> ali
+            <strong>J</strong> (iz faze 2), da
+            začnete novo partijo &mdash; devet spremenljivk <code>cell_*</code>
+            in <code>winner</code> je treba tudi ponastaviti, če
+            želite res čisto revanšo brez ponovnega zagona celotnega projekta
+            (to je ostalo kot »Poskusite pozneje« spodaj).
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite celotno igro!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 na obeh računalnikih!</strong></p>
+        <ul>
+            <li>Gostite in se pridružite kot v fazi 2</li>
+            <li>Izmenjujte poteze kot v fazi 3: X, nato O</li>
+            <li>Sestavite tri v vrsto &rarr; oba zaslona razglasita zmagovalca</li>
+            <li>Pritisnite <strong>PRESLEDNICO</strong>, nato znova H/J, da igrate novo partijo</li>
+        </ul>
+    </div>
+    <h2>Ustvarili ste igro za dva z izmenjavo datotek!</h2>
+    <p>To je celoten cikel večigralske igre po potezah, z isto idejo,
+    ki so jo pred desetletji uporabljale igre, kot je <strong>VGA Planets</strong> &mdash; brez neposredne
+    povezave, brez težav s požarnim zidom, samo datoteke v skupni mapi:</p>
+    <ul>
+        <li>Gostovanje in pridružitev prek skupne mape namesto neposredne povezave</li>
+        <li>Priprava poteze in pošiljanje s <strong>Končaj potezo (izmenjava datotek)</strong></li>
+        <li>Spremljanje, kdo je na potezi, in pas, ko niste na vrsti</li>
+        <li>Odziv na <strong>Krog končan</strong>, da računalnika ostaneta usklajena</li>
+        <li>Celotno preverjanje zmage in način za ponovno igro</li>
+    </ul>
+    <div class="highlight">
+        <strong>Poskusite pozneje:</strong> ponastavite devet spremenljivk <code>cell_*</code>
+        in <code>winner</code> v <strong>Zapusti igro (izmenjava
+        datotek)</strong> za pravo revanšo brez ponovnega zagona; dodajte
+        sporočilo za »Igralec je izpustil krog«, ko nekdo razmišlja predolgo;
+        ali rezultat, ki se sešteva čez več partij, z še eno skupno
+        spremenljivko.
+    </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Faza 2: Gostiti / pridružiti se</h1>
+    <p>Zdaj povežimo dva računalnika prek skupne mape. Eden
+    <strong>gosti</strong> igro (sodnik), drugi se <strong>pridruži</strong>.
+    Vse spodaj ostane v <code>obj_game</code>, istem objektu
+    kot v fazi 1.</p>
+    <div class="info">
+        <strong>Preden začnete:</strong> izberite mapo, do katere imata oba računalnika
+        dostop in vanjo lahko pišeta &mdash; skupni omrežni disk ali (da najprej zgradite in
+        preizkusite povezavo sami) preprosto ime mape, ustvarjene poleg
+        mesta, od koder se igra zažene. V spodnjih dveh dejanjih jo pišemo
+        kot <code>tictactoe_files</code> &mdash; za pravo igro na dveh
+        računalnikih jo zamenjajte s potjo, dosegljivo z obeh naprav (črko
+        priključenega diska ali potjo UNC, kot je <code>\\server\share\tictactoe</code>).
+    </div>
+    <h2>Gostite s tipko H, pridružite se s tipko J</h2>
+    <div class="step">
+        <p>Zaženite točno isti projekt na obeh računalnikih in na vsakem pritisnite
+        drugo tipko. Vsaka veja tudi takoj nastavi oznako tega računalnika
+        v <code>my_mark</code>:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: H</span><br>
+            <span class="block block-network block-indent">Gosti igro (izmenjava datotek)
+            Skupna mapa:<span class="block-text">tictactoe_files</span>
+            Najv. igralcev:<span class="block-num">2</span>
+            Ime igralca:<span class="block-text">Player 1</span></span><br>
+            <span class="block block-control block-indent">Nastavi spremenljivko Spremenljivka: my_mark Vrednost: <span class="block-text">"X"</span> Obseg: self Relativno: ne</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">Pritisk tipke: J</span><br>
+            <span class="block block-network block-indent">Pridruži se igri (izmenjava datotek)
+            Skupna mapa:<span class="block-text">tictactoe_files</span>
+            Ime igralca:<span class="block-text">Player 2</span></span><br>
+            <span class="block block-control block-indent">Nastavi spremenljivko Spremenljivka: my_mark Vrednost: <span class="block-text">"O"</span> Obseg: self Relativno: ne</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Zakaj tipke namesto menija?</strong> To je najpreprostejši način,
+            da preizkusite obe vlogi iz enega projekta &mdash; pritisnite H na
+            enem računalniku in J na drugem (ali obe, v dveh oknih Testiraj igro
+            na istem računalniku, kot to omogoča vgrajeni primer <code>fichier_1</code>
+            za hiter preizkus v samoti). Prava igra za razred bi lahko
+            na naslovnem zaslonu vprašala »Gostiti ali se pridružiti?«, vendar je to brušenje
+            vmesnika, ne pa tisto, kar naj bi naučil ta vodič.
+        </div>
+    </div>
+    <h2>Prikažite stanje povezave</h2>
+    <div class="step">
+        <ol>
+            <li>Dodajte v dogodek <strong>Pri risanju</strong> objekta <code>obj_game</code>,
+            pred risanjem mreže iz faze 1:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-control block-indent">Če <span class="block-text">global.waiting_for_players == 1</span> potem</span><br>
+            <span class="block block-draw block-indent2">Nariši besedilo <span class="block-text">Waiting for opponent...</span> na x:<span class="block-num">90</span> y:<span class="block-num">40</span></span><br>
+            <span class="block block-draw block-indent2">Zapusti dogodek</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-draw">Nariši besedilo <span class="block-text">"You are " + my_mark</span> na x:<span class="block-num">90</span> y:<span class="block-num">40</span></span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Kaj to naredi:</strong> <code>global.waiting_for_players</code>
+            je <code>1</code>, dokler se igri ne pridruži toliko igralcev, kot je navedeno v vašem
+            parametru <strong>Najv. igralcev</strong> (tu 2), nato pa <code>0</code>
+            &mdash; igralcev vam ni treba šteti sami.
+            <strong>Zapusti dogodek</strong> prepreči risanje mreže,
+            dokler se še čaka, tako kot vgrajeni primer obdrži svoj
+            zaslon »pritisnite H / pritisnite J«, dokler se nekdo ne poveže.
+            <code>global.player_id</code> se dodeli samodejno: tisti, ki
+            gosti, je vedno <code>0</code>, vsak igralec, ki se pridruži, pa se šteje
+            naprej od njega &mdash; tu se ne uporablja neposredno, ker
+            <code>my_mark</code> že vsebuje isto informacijo.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite povezavo!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 na dveh računalnikih!</strong></p>
+        <ul>
+            <li>Pritisnite <strong>H</strong> na enem in <strong>J</strong> na drugem</li>
+            <li>Oba bi morala nehati prikazovati »Waiting for opponent...« in
+            prikazati »You are X« / »You are O«, za tem pa ploščo</li>
+            <li>Če gostitelja ni mogoče doseči, se igra nadaljuje
+            za enega igralca &mdash; nikoli ne zamrzne in se ne zapre</li>
+        </ul>
+    </div>
+    <div class="info">
+        Kliknite »Naprej«, da bo ploščo res mogoče igrati z dveh računalnikov.
+    </div>
+</body>
+</html>

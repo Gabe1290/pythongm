@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .history { background-color: #eef2fb; padding: 10px; border-left: 4px solid #5b67a5; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Igra za dva po potezah: križci in krožci z izmenjavo datotek</h1>
+    <div class="game-preview">
+        <img src="thumbnails/10_file_exchange_multiplayer.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128196;</p>
+        <p><strong>Dva igralca, ena skupna mapa, nobene neposredne povezave.</strong></p>
+        <p>Igrajte križce in krožce s prijateljem za drugim računalnikom &mdash; vaše
+        poteze potujejo kot majhne datoteke na skupnem disku, ne
+        prek neposredne omrežne povezave.</p>
+    </div>
+    <h2>Kaj bomo ustvarili</h2>
+    <p>Križce in krožce za dva igralca. En računalnik gosti igro, drugi se pridruži, in
+    vsaka poteza se zapiše v skupno mapo (in prebere iz nje), do katere imata dostop oba računalnika
+    &mdash; brez kakršne koli neposredne povezave med obema napravama.
+    Igro lahko igrate na koncu vsake faze, zato se lahko kadar koli ustavite in jo preizkusite.</p>
+    <div class="history">
+        <strong>Ideja ni nova.</strong> Še preden so vsi imeli
+        stalni internet, so celotne zvrsti večigralskih iger
+        delovale prav tako: poteza igralca se je zapisala v datoteko,
+        ki so jo poslali naslednjemu igralcu (ali mu jo dali na voljo), igra pa je prebrala
+        najnovejšo datoteko. Klasične strategije, kot sta
+        <strong>VGA Planets</strong> (1992) in <strong>Stars!</strong>
+        (1995), so delovale prav tako, sama ideja pa je še starejša
+        &mdash; sega do iger po pošti, kjer je človeški »sodnik« zbral potezo,
+        ki jo je vsak igralec poslal po pošti, in razposlal izid. Ustvarili bomo
+        majhno sodobno različico iste ideje.
+    </div>
+    <h2>Kako poteka ta vodič</h2>
+    <div class="phase">
+        <strong>Faza 1 &mdash; Igralna plošča</strong><br>
+        Ustvarite mrežo 3&times;3, na katero s klikom postavite X. Še brez omrežja
+        &mdash; najprej vse preizkusite sami.
+    </div>
+    <div class="phase">
+        <strong>Faza 2 &mdash; Gostiti / pridružiti se</strong><br>
+        Povežite dva računalnika prek skupne mape in ugotovite,
+        ali igrate z X ali z O.
+    </div>
+    <div class="phase">
+        <strong>Faza 3 &mdash; Prave poteze</strong><br>
+        Dovolite klikanje samo tistemu, ki je na potezi, pošljite potezo in
+        znova narišite ploščo, ko se oba računalnika strinjata, kaj se je zgodilo.
+    </div>
+    <div class="phase">
+        <strong>Faza 4 &mdash; Zmaga in nova igra</strong><br>
+        Preverite tri v vrsto, razglasite zmagovalca in pustite obema igralcema
+        začeti novo partijo.
+    </div>
+    <h2>Česa se boste naučili</h2>
+    <ul>
+        <li>Dejanji <strong>Gosti igro (izmenjava datotek)</strong> /
+        <strong>Pridruži se igri (izmenjava datotek)</strong> in zakaj ta
+        razširitev uporablja skupno mapo namesto neposredne povezave</li>
+        <li>Brati globalne spremenljivke identitete, kot sta <code>global.player_id</code> in
+        <code>global.round_number</code></li>
+        <li>Pripraviti potezo z <strong>Nastavi skupno spremenljivko (izmenjava
+        datotek)</strong> in jo poslati s <strong>Končaj potezo (izmenjava
+        datotek)</strong></li>
+        <li>Odzvati se na dogodek <strong>Krog končan</strong>, da znova narišete
+        ploščo, ko je poteza potrjena</li>
+        <li>Uporabiti dejanje <strong>Če</strong>, da spremljate, kdo je na potezi</li>
+    </ul>
+    <div class="highlight">
+        <strong>Preden začnete:</strong> ta vodič uporablja razširitev <em>Večigralstvo
+        z izmenjavo datotek</em>, ki je izklopljena, dokler je ne vklopite.
+        Odprite <strong>Orodja</strong> &rarr; <strong>Nastavitve</strong> &rarr;
+        <strong>Razširitve</strong>, jo vklopite in znova zaženite IDE. Nato v svojem
+        projektu odprite <strong>Datoteka</strong> &rarr; <strong>Nastavitve projekta</strong> in
+        jo označite v razdelku <strong>Razširitve</strong>. Brez tega se bloki Gosti/Pridruži se/Končaj potezo
+        ne prikažejo. Ko je razširitev vklopljena, je končana igra na zavihku Dobrodošli pod imenom
+        <strong>Izmenjava datotek &mdash; Križci in krožci</strong> (primer <code>fichier_1</code>).
+    </div>
+    <div class="highlight">
+        <strong>Potreben čas:</strong> približno 25&ndash;30 minut.
+        <strong>Opomba:</strong> fazo 1 in večino faze 2 lahko zgradite in
+        preizkusite sami; da v celoti preizkusite faze 2&ndash;4, potrebujete drug računalnik
+        (ali prijatelja) in skupno mapo, do katere imata dostop oba računalnika. Lahko pa
+        poskusite obe vlogi na ENEM računalniku in sami pritisnete obe tipki
+        v dveh zagonih, tako kot to omogoča vgrajeni primer <code>fichier_1</code>
+        (vaša lastna končana različica te igre) za preizkus v samoti.
+    </div>
+    <div class="info">
+        <strong>Ste pripravljeni?</strong> Kliknite »Naprej«, da začnete.
+    </div>
+</body>
+</html>

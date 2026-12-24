@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Faza 3: Prave poteze</h1>
+    <p>Zaenkrat klik na celico spremeni celico samo na <em>vašem</em> zaslonu.
+    Ta faza pošlje klik prek skupne mape, tako da se
+    <strong>oba</strong> računalnika strinjata glede plošče &mdash; in poskrbi,
+    da lahko klika samo tisti, ki je na potezi.</p>
+    <h2>Vedeti, kdo je na potezi</h2>
+    <div class="step">
+        <ol>
+            <li>Dodajte v dogodek <strong>Ko je ustvarjen</strong> objekta <code>obj_game</code>
+            (iz faze 1): nastavite <code>last_round_acted</code> na
+            <code>0</code> in <code>my_turn</code> na <code>0</code></li>
+            <li>Dodajte dogodek <strong>Vsak korak</strong>:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">Če <span class="block-text">(global.round_number mod 2 == 1 and my_mark == "X") or (global.round_number mod 2 == 0 and my_mark == "O")</span> potem</span><br>
+            <span class="block block-control block-indent">Nastavi spremenljivko Spremenljivka: my_turn Vrednost: <span class="block-text">1</span> Obseg: self Relativno: ne</span><br>
+            <span class="block block-control">Sicer</span><br>
+            <span class="block block-control block-indent">Nastavi spremenljivko Spremenljivka: my_turn Vrednost: <span class="block-text">0</span> Obseg: self Relativno: ne</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Prvi objavljeni
+        krog je krog <strong>1</strong>, ne 0 &mdash; zato X (gostitelj)
+        igra v lihih krogih, O pa v sodih.</p>
+        <p style="margin-top: 4px;">V istem dogodku <strong>Vsak korak</strong>,
+        takoj naprej: igralec, ki <em>ni</em> na potezi, mora tudi
+        nekaj poslati, sicer bi krog vsakič čakal
+        ves dodeljeni čas:</p>
+        <div class="blockly-group">
+            <span class="block block-control">Če <span class="block-text">my_turn == 0 and last_round_acted != global.round_number</span> potem</span><br>
+            <span class="block block-network block-indent">Končaj potezo (izmenjava datotek)</span><br>
+            <span class="block block-control block-indent">Nastavi spremenljivko Spremenljivka: last_round_acted Vrednost: <span class="block-text">global.round_number</span> Obseg: self Relativno: ne</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Kaj to naredi:</strong> »pas« &mdash; poslan brez
+            kakršne koli pripravljene poteze, enkrat na krog (<code>last_round_acted</code>
+            prepreči, da bi se sprožil v vsakem kadru). Aktivni igralec
+            pošlje pravo potezo iz obdelave klika spodaj.
+        </div>
+    </div>
+    <h2>Prepišite obdelavo klika</h2>
+    <div class="step">
+        <p>Zaščitite vsako od devetih preverjanj klika iz faze 1 s pogojem
+        <code>my_turn == 1</code> in zamenjajte lokalni <strong>Nastavi spremenljivko</strong>
+        s pravim omrežnim zapisom in pošiljanjem.
+        Celica (0,0) v celoti:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Ko miška Pritisnjen levi gumb</span><br>
+            <span class="block block-control block-indent">Če <span class="block-text">cell_0_0 == "" and my_turn == 1 and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> potem</span><br>
+            <span class="block block-network block-indent2">Nastavi skupno spremenljivko (izmenjava datotek)
+            Ime:<span class="block-text">cell_0_0</span>
+            Vrednost:<span class="block-text">my_mark</span></span><br>
+            <span class="block block-network block-indent2">Končaj potezo (izmenjava datotek)</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">Enaka oblika za
+        ostalih osem &mdash; isti pravokotniki iz tabele faze 1, vsaka
+        zapiše dobesedno ime svoje celice.</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Kaj to naredi:</strong> aktivni igralec zapiše svojo
+            oznako v skupno spremenljivko te celice po dobesednem imenu
+            (tu je parameter <strong>Ime</strong> vedno samo vtipkano ime,
+            nikoli izračunan izraz), nato pa <strong>Končaj potezo
+            (izmenjava datotek)</strong> to pošlje.
+        </div>
+    </div>
+    <h2>Rišite po objavljeni plošči, ne po lokalnem ugibanju</h2>
+    <div class="step">
+        <p>Spremenite preverjanje risanja iz faze 1 za vsako celico &mdash; berite
+        <em>skupno</em> različico namesto lokalne. Skupna spremenljivka,
+        ki je še nihče ni nastavil, je število <code>0</code>, ne prazno
+        besedilo. Celica (0,0):</p>
+        <div class="blockly-group">
+            <span class="block block-event">Pri risanju</span><br>
+            <span class="block block-control block-indent">Če <span class="block-text">global.cell_0_0 != 0</span> potem</span><br>
+            <span class="block block-draw block-indent2">Nariši besedilo <span class="block-text">global.cell_0_0</span> na x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">Enaka oblika za ostalih osem, na istih
+        mestih kot v fazi 1.</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Kaj to naredi:</strong> spremenljivko, nastavljeno z <strong>Nastavi
+            skupno spremenljivko (izmenjava datotek)</strong>, lahko berete
+            <em>kjer koli</em>, na vseh napravah, kot
+            <code>global.&lt;ime&gt;</code> &mdash; da bi jo dobili, ne potrebujete nobenega
+            dodatnega dejanja, če je ime dobesedno, kot
+            <code>cell_0_0</code> tukaj (ime, sestavljeno med igro, na primer
+            iz položaja, bi potrebovalo <strong>Preberi skupno spremenljivko
+            (izmenjava datotek)</strong>, ker polje
+            <strong>Ime</strong> tega dejanja sprejme izraz).
+            To deluje šele, ko je gostitelj krog res objavil
+            &mdash; ne v trenutku klika.
+        </div>
+    </div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite prave poteze!</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 na obeh računalnikih; gostite in se pridružite kot v fazi 2!</strong></p>
+        <ul>
+            <li>Celico lahko klikne samo tisti, ki je na potezi</li>
+            <li>Oznaka se prikaže na <strong>obeh</strong> zaslonih, ko
+            se krog konča &mdash; niti na vašem zaslonu se ne prikaže takoj</li>
+            <li>Poteze se izmenjujejo same: X, nato O, nato X&hellip;</li>
+        </ul>
+    </div>
+    <div class="info">
+        Kliknite »Naprej«, da preverite zmagovalca in obema igralcema omogočite novo igro.
+    </div>
+</body>
+</html>
