@@ -70,6 +70,26 @@
         </div>
     </div>
 
+    <h2>Verpasste Münzen nach oben zurückbringen</h2>
+    <div class="step">
+        <p>Eine Münze, die Sie verpassen, fällt unten aus dem Raum &mdash; aber sie existiert weiter, also könnte das Spiel nie „keine Münzen mehr“ feststellen.
+        Geben Sie <strong>beiden</strong> Objekten <code>obj_coin</code> und <code>obj_enemy</code> dieses Ereignis, damit alles, was unten herausfällt,
+        oben wieder erscheint:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Anderes Ereignis: Außerhalb des Raums</span><br>
+            <span class="block block-move block-indent">Variable setzen Variable: y Wert: <span class="block-num">0</span> Gültigkeitsbereich: self Relativ: aus</span>
+        </div>
+        <div class="info">
+            <strong>„Außerhalb des Raums“ finden:</strong> Dafür gibt es keinen eigenen Block
+            &mdash; ziehen Sie in der Kategorie <strong>Ereignisse</strong> der Blockly-Werkzeugleiste den Block
+            <strong>Anderes Ereignis:</strong> herein und wählen Sie dann „Außerhalb des Raums“ in seiner Auswahlliste.
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Warum?</strong> Jetzt kann man eine Münze nur noch loswerden, indem man sie fängt, also funktioniert „alle Münzen fangen“ immer &mdash;
+            und der Gegner kommt immer wieder, also müssen Sie ihm weiter ausweichen.
+        </div>
+    </div>
+
     <h2>Sie im Raum platzieren</h2>
     <div class="step">
         <ol>

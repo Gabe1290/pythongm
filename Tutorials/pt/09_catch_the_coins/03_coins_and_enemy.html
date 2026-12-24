@@ -70,6 +70,26 @@
         </div>
     </div>
 
+    <h2>Traga as moedas perdidas de volta para o topo</h2>
+    <div class="step">
+        <p>Uma moeda que você não pega cai pela parte de baixo da sala &mdash; mas continua existindo, então o jogo nunca poderia constatar "nenhuma moeda restante".
+        Dê este evento aos <strong>dois</strong> objetos, <code>obj_coin</code> e <code>obj_enemy</code>, para que tudo o que cair por baixo
+        reapareça no topo:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Outro evento: Fora da sala</span><br>
+            <span class="block block-move block-indent">Definir variável Variável: y Valor: <span class="block-num">0</span> Âmbito: self Relativo: não</span>
+        </div>
+        <div class="info">
+            <strong>Como encontrar "Fora da sala":</strong> ele não tem um bloco próprio
+            &mdash; na categoria <strong>Eventos</strong> da caixa de ferramentas do Blockly, arraste o bloco
+            <strong>Outro evento:</strong> e escolha "Fora da sala" na lista suspensa dele.
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Por quê?</strong> Agora a única maneira de se livrar de uma moeda é pegá-la, então "pegar todas as moedas" sempre funciona &mdash;
+            e o inimigo volta sem parar, então você precisa continuar desviando dele.
+        </div>
+    </div>
+
     <h2>Posicione-os na sala</h2>
     <div class="step">
         <ol>

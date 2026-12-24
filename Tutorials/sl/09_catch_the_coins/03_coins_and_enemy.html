@@ -70,6 +70,26 @@
         </div>
     </div>
 
+    <h2>Zgrešene kovance vrnite na vrh</h2>
+    <div class="step">
+        <p>Kovanec, ki ga zgrešite, pade skozi dno sobe &mdash; a še vedno obstaja, zato igra nikoli ne bi mogla ugotoviti, da »ni več kovancev«.
+        <strong>Obema</strong> objektoma, <code>obj_coin</code> in <code>obj_enemy</code>, dodajte ta dogodek, da se vse, kar pade skozi dno,
+        spet pojavi na vrhu:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Drug dogodek: Zunaj sobe</span><br>
+            <span class="block block-move block-indent">Nastavi spremenljivko Spremenljivka: y Vrednost: <span class="block-num">0</span> Obseg: self Relativno: ne</span>
+        </div>
+        <div class="info">
+            <strong>Kje najdete »Zunaj sobe«:</strong> svojega bloka nima
+            &mdash; v kategoriji <strong>Dogodki</strong> orodjarne Blockly povlecite blok
+            <strong>Drug dogodek:</strong>, nato pa v njegovem spustnem seznamu izberite »Zunaj sobe«.
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Zakaj?</strong> Zdaj se kovanca lahko znebite le tako, da ga ujamete, zato »ujemi vse kovance« vedno deluje &mdash;
+            sovražnik pa se vedno znova vrača, zato se mu morate kar naprej izmikati.
+        </div>
+    </div>
+
     <h2>Postavite ju v sobo</h2>
     <div class="step">
         <ol>

@@ -70,6 +70,26 @@
         </div>
     </div>
 
+    <h2>Riporta in alto le monete mancate</h2>
+    <div class="step">
+        <p>Una moneta che manchi cade fuori dal fondo della stanza &mdash; ma esiste ancora, quindi il gioco non potrebbe mai constatare «nessuna moneta rimasta».
+        Dai questo evento a <strong>entrambi</strong> gli oggetti <code>obj_coin</code> e <code>obj_enemy</code>, così tutto ciò che esce dal basso
+        ricompare in alto:</p>
+        <div class="blockly-group">
+            <span class="block block-event">Altro evento: Fuori dalla stanza</span><br>
+            <span class="block block-move block-indent">Imposta variabile Variabile: y Valore: <span class="block-num">0</span> Ambito: self Relativo: no</span>
+        </div>
+        <div class="info">
+            <strong>Trovare «Fuori dalla stanza»:</strong> non ha un blocco tutto suo
+            &mdash; nella categoria <strong>Eventi</strong> della barra degli strumenti di Blockly trascina il blocco
+            <strong>Altro evento:</strong>, poi scegli «Fuori dalla stanza» dal suo menu a tendina.
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>Perché?</strong> Ora l'unico modo per liberarsi di una moneta è prenderla, quindi «prendi tutte le monete» funziona sempre &mdash;
+            e il nemico continua a tornare, quindi devi continuare a schivarlo.
+        </div>
+    </div>
+
     <h2>Posizionali nella stanza</h2>
     <div class="step">
         <ol>
