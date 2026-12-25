@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 18px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        h2 {
+            color: #34495e;
+            font-size: 14px;
+        }
+        .step {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .step-number {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            padding: 10px;
+            border-left: 4px solid #28a745;
+            margin: 10px 0;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>最初のプロジェクトを作る</h1>
+
+    <p>簡単なプロジェクトを一歩ずつ作ってみましょう。</p>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <span class="step-title">新しいプロジェクトを作る</span>
+        <p><code>ファイル &gt; 新しいプロジェクト</code> を選びます (または <code>Ctrl+N</code> を押します)。</p>
+        <p>プロジェクトの名前を入力し、保存する場所を選びます。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <span class="step-title">スプライトを作る</span>
+        <p>アセットツリーの <strong>スプライト</strong> を右クリックし、
+        <code>新しいスプライトを作成...</code> を選びます。</p>
+        <p>名前を "spr_player" にします。ダブルクリックしてスプライトエディタを開き、簡単なキャラクターを描きます。または右クリックして <strong>画像をインポート...</strong> を選び、手元の画像ファイルを読み込みます。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <span class="step-title">オブジェクトを作る</span>
+        <p><strong>オブジェクト</strong> を右クリックし、<code>新しいオブジェクトを作成...</code> を選びます。</p>
+        <p>名前を "obj_player" にして、いま作ったスプライトを割り当てます。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <span class="step-title">ルームを作る</span>
+        <p><strong>ルーム</strong> を右クリックし、<code>新しいルームを作成...</code> を選びます。</p>
+        <p>名前を "room_game" にします。これが最初のゲームのレベルになります。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <span class="step-title">オブジェクトを置く</span>
+        <p>ルームをダブルクリックして、ルームエディタを開きます。</p>
+        <p>一覧からオブジェクトを選び、ルームの中をクリックして置きます。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">6</span>
+        <span class="step-title">ゲームをテストする</span>
+        <p><code>F5</code> を押すか、<code>ビルド &gt; ゲームをテスト</code> を選びます。</p>
+        <p>ウィンドウが開き、置いたオブジェクトのあるゲームが表示されます！</p>
+    </div>
+
+    <div class="success">
+        <strong>おめでとうございます！</strong> 最初の PyGameMaker のプロジェクトができました！
+        まだほとんど何もしませんが、次のチュートリアルで動きの付け方を学びます。
+    </div>
+</body>
+</html>

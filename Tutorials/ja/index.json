@@ -1,0 +1,16 @@
+{
+  "tutorials": [
+    {
+      "title": "PyGameMaker をはじめよう",
+      "folder": "01_getting_started",
+      "description": "PyGameMaker の IDE の基本を学びます",
+      "thumbnail": "thumbnails/01_getting_started.png",
+      "pages": [
+        "01_welcome.html",
+        "02_interface.html",
+        "03_first_project.html",
+        "04_next_steps.html"
+      ]
+    }
+  ]
+}

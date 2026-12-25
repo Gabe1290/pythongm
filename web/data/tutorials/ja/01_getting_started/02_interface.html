@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 18px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        h2 {
+            color: #34495e;
+            font-size: 14px;
+        }
+        .panel {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .panel-title {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+  </head>
+  <body>
+    <h2>PyGameMaker の画面</h2>
+    <p>PyGameMaker のウィンドウは、大きく三つの部分に分かれています。</p>
+    <div class="panel">
+      <div class="panel-title">1. アセットツリー (左のパネル)</div>
+      <p>このパネルには、プロジェクトのすべてのアセットが種類ごとに
+        表示されます。</p>
+      <ul>
+        <li><strong>スプライト</strong> - ゲームの画像やアニメーション</li>
+        <li><strong>サウンド</strong> - 効果音と音楽</li>
+        <li><strong>オブジェクト</strong> - 動きを持つゲームの登場物</li>
+        <li><strong>ルーム</strong> - ゲームのレベルや画面</li>
+      </ul>
+      <p>どの種類でも、右クリックすると新しいアセットを作成できます。</p>
+    </div>
+    <div class="panel">
+      <div class="panel-title">2. エディタ領域 (中央)</div>
+      <p>ここでアセットを編集します。エディタはそれぞれタブで開きます。</p>
+      <ul>
+        <li><strong>スプライトエディタ</strong> - スプライトを見たり設定したりします</li>
+        <li><strong>オブジェクトエディタ</strong> - イベントでオブジェクトの動きを決めます</li>
+        <li><strong>ルームエディタ</strong> - ゲームのレベルを作ります</li>
+      </ul>
+      <p>ツリーのアセットをダブルクリックすると、そのエディタが開きます。</p>
+    </div>
+    <div class="panel">
+      <div class="panel-title">3. プロパティパネル (右のパネル)</div>
+      <p>選んでいるアセットやオブジェクトのプロパティを表示します。
+        ルームやオブジェクトを編集するときは、ここで設定を変えられます。</p>
+    </div>
+    <h2>主なメニュー</h2>
+    <ul>
+      <li><code>ファイル</code> - プロジェクトの作成、開く、保存</li>
+      <li><code>アセット</code> - ゲームのアセットの作成とインポート</li>
+      <li><code>ビルド</code> - ゲームのテストとエクスポート</li>
+      <li><code>ヘルプ</code> - チュートリアルと説明書</li>
+    </ul>
+    <div class="highlight"> <strong>ショートカット:</strong> <code>F5</code> を押すと、
+      すぐにゲームをテストできます！ </div>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 18px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        h2 {
+            color: #34495e;
+            font-size: 14px;
+        }
+        .topic {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .topic-title {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+        .info {
+            background-color: #d1ecf1;
+            padding: 10px;
+            border-left: 4px solid #17a2b8;
+            margin: 10px 0;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>次のステップ</h1>
+
+    <p>基本がわかったところで、次のようなことを試してみましょう。</p>
+
+    <div class="topic">
+        <div class="topic-title">動きを付ける</div>
+        <p>オブジェクトを開いて <strong>キーボード (押している間)</strong> のイベントを追加します。
+        「移動を開始 (方向)」や「速さを設定」などのアクションを使うと、
+        キーを押したときにオブジェクトが反応するようになります。</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">衝突の検出</div>
+        <p>別のオブジェクト (たとえば壁) を作り、プレイヤーに <strong>衝突…</strong>
+        のイベントを追加します。オブジェクトどうしがぶつかったときに、アクションで
+        動きを止めたり向きを変えたりします。</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">Blockly によるビジュアルプログラミング</div>
+        <p>PyGameMaker は Blockly のビジュアルプログラミングに対応しています。オブジェクトエディタで
+        <strong>🧩 Blockly</strong> のタブに切り替えると、コードを書く代わりに
+        ブロックをつなげて動きを作れます。</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">複数のルーム</div>
+        <p>レベルごとにルームを増やしましょう。プレイヤーがゴールやドアに着いたら、
+        「ルームへ移動」のアクションでルームを切り替えます。</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">ゲームのエクスポート</div>
+        <p>ゲームができたら <code>ファイル &gt; HTML5としてエクスポート...</code> を選び、
+        どのブラウザーでも遊べるウェブ版を作りましょう！</p>
+    </div>
+
+    <div class="info">
+        <strong>チュートリアルは今後も増えます！</strong><br>
+        次のようなチュートリアルをお楽しみに。
+        <ul>
+            <li>アニメーションの作り方</li>
+            <li>効果音と音楽の追加</li>
+            <li>スコアとライフのしくみ</li>
+            <li>敵の動きのパターン</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>困ったときは？</strong> <code>F1</code> を押すと説明書が開きます。
+        PyGameMaker の GitHub ページにも、さらに多くの資料があります。
+    </div>
+</body>
+</html>

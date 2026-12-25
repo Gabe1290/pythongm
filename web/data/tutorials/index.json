@@ -259,6 +259,56 @@
     ]
    }
   ],
+  "ja": [
+   {
+    "folder": "01_getting_started",
+    "title": "PyGameMaker をはじめよう",
+    "description": "PyGameMaker の IDE の基本を学びます",
+    "pages": [
+     "01_welcome.html",
+     "02_interface.html",
+     "03_first_project.html",
+     "04_next_steps.html"
+    ]
+   },
+   {
+    "folder": "02_first_game",
+    "title": "Your First Game: Catch the Star",
+    "description": "Create a simple game where you catch falling stars",
+    "pages": [
+     "01_introduction.html",
+     "02_moving_player.html",
+     "03_falling_stars.html",
+     "04_scoring.html",
+     "05_finishing.html"
+    ]
+   },
+   {
+    "folder": "03_pong",
+    "title": "Classic Pong: Two-Player Game",
+    "description": "Create the classic two-player Pong arcade game",
+    "pages": [
+     "01_introduction.html",
+     "02_paddles_and_ball.html",
+     "03_goals_and_scoring.html",
+     "04_score_display.html"
+    ]
+   },
+   {
+    "folder": "04_breakout",
+    "title": "Breakout: Brick Breaker",
+    "description": "Build a classic brick-breaking arcade game",
+    "pages": [
+     "01_introduction.html",
+     "02_sprites_basic.html",
+     "03_paddle_and_ball.html",
+     "04_first_room.html",
+     "05_first_bricks.html",
+     "06_more_bricks.html",
+     "07_game_controller.html"
+    ]
+   }
+  ],
   "pl": [
    {
     "folder": "01_getting_started",

@@ -441,9 +441,12 @@ def generate_tutorials():
     index = {"format": FORMAT, "languages": {}, "pictures": {}}
     dirs = [("en", TUTORIALS_SOURCE)] + [(d.name, d) for d in sorted(TUTORIALS_SOURCE.iterdir())
                                          if (d / "index.json").is_file()]
+    english = {t["folder"]: t for t in
+               json.loads((TUTORIALS_SOURCE / "index.json").read_text(encoding="utf-8"))["tutorials"]}
     for lang, source in dirs:
         listed = {t["folder"]: t for t in
-                  json.loads((source / "index.json").read_text(encoding="utf-8"))["tutorials"]}
+                  json.loads((source / "index.json").read_text(encoding="utf-8"))["tutorials"]
+                  if (source / t["folder"]).is_dir()}
         web_source = WEB_LESSONS_SOURCE / lang
         web_listed = {}
         if (web_source / "index.json").is_file():
@@ -451,7 +454,14 @@ def generate_tutorials():
                           json.loads((web_source / "index.json").read_text(encoding="utf-8"))["tutorials"]}
         lessons = []
         for folder in WEB_LESSONS:
-            entry, pages_from = (web_listed[folder], web_source) if folder in web_listed else (listed[folder], source)
+            # The web rewrite, else the language's own desktop lesson, else (a language translated
+            # lesson by lesson, docs/LESSONS_JA_ZH_PLAN.md) the English one -- as the desktop panel.
+            if folder in web_listed:
+                entry, pages_from = web_listed[folder], web_source
+            elif folder in listed:
+                entry, pages_from = listed[folder], source
+            else:
+                entry, pages_from = english[folder], TUTORIALS_SOURCE
             lesson = {k: entry[k] for k in ("folder", "title", "description", "pages")}
             if folder in web_listed:
                 lesson["web"] = True

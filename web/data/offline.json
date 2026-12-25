@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "a3b3034661121778",
- "bytes": 5401995,
+ "version": "cc8361b02d4bf6bb",
+ "bytes": 5504814,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -695,8 +695,8 @@
   },
   {
    "path": "data/tutorials/index.json",
-   "size": 14077,
-   "sha256": "8c96ed858eaedb88ae56081135436a9a42c83f5215f5d4e2136e6c5192c0f002"
+   "size": 15370,
+   "sha256": "249256b597e9d445cefca8012b415bbe7862945f1e8985b3d07955e2a052dff3"
   },
   {
    "path": "data/tutorials/it/01_getting_started/01_welcome.html",
@@ -797,6 +797,106 @@
    "path": "data/tutorials/it/04_breakout/07_game_controller.html",
    "size": 9832,
    "sha256": "dacfd16d930b1596b899b72d3c212a409d47e391069c4d37ede2f890ca80300f"
+  },
+  {
+   "path": "data/tutorials/ja/01_getting_started/01_welcome.html",
+   "size": 3062,
+   "sha256": "2b9f821adec428ec05b9beb134e28da235f5411f9700d3a9f43992208289a56f"
+  },
+  {
+   "path": "data/tutorials/ja/01_getting_started/02_interface.html",
+   "size": 3667,
+   "sha256": "0dd2885827184d034377c19ea1e0285ef12728f55d0c09718ef33a80a9b8e99e"
+  },
+  {
+   "path": "data/tutorials/ja/01_getting_started/03_first_project.html",
+   "size": 4590,
+   "sha256": "a88cada17d240e6d7f46b18dea0ad42261746419a5d39d0292b20a215e2a777e"
+  },
+  {
+   "path": "data/tutorials/ja/01_getting_started/04_next_steps.html",
+   "size": 3996,
+   "sha256": "e85f4ae1185676bfb5607c8989fff65ce311e011a28fb85627af22cc77de9d74"
+  },
+  {
+   "path": "data/tutorials/ja/02_first_game/01_introduction.html",
+   "size": 2743,
+   "sha256": "be509ed90b2f19c6dadd1e5d9a8c098d6d9b2e4e8c1bdc05d454da405ae2951d"
+  },
+  {
+   "path": "data/tutorials/ja/02_first_game/02_moving_player.html",
+   "size": 4669,
+   "sha256": "3420b09431055b5439ead63ef8041c210a66b78517f1f20efabb7561471514a6"
+  },
+  {
+   "path": "data/tutorials/ja/02_first_game/03_falling_stars.html",
+   "size": 4927,
+   "sha256": "cbf570e6f3f6df6cb729fe0a83573740f35495a7a52c31ca6339b25ff1b8162c"
+  },
+  {
+   "path": "data/tutorials/ja/02_first_game/04_scoring.html",
+   "size": 5280,
+   "sha256": "edea483751f0cba4cc77f3e0db6a1dcec76af893213f0946c815f924da809f59"
+  },
+  {
+   "path": "data/tutorials/ja/02_first_game/05_finishing.html",
+   "size": 3076,
+   "sha256": "2186fc0643b831b7b144bcaa3953f3521fb3872205d6d37bcc72b979692f9a5c"
+  },
+  {
+   "path": "data/tutorials/ja/03_pong/01_introduction.html",
+   "size": 2339,
+   "sha256": "6f8ca644c61b7778870c1da2c5db07d0aa49f46854b80c95401e63d03dd81d53"
+  },
+  {
+   "path": "data/tutorials/ja/03_pong/02_paddles_and_ball.html",
+   "size": 8074,
+   "sha256": "3b0f58fb908fac93b8efa217ddf9878c435e998558f27e411c5cdb0d62d110a5"
+  },
+  {
+   "path": "data/tutorials/ja/03_pong/03_goals_and_scoring.html",
+   "size": 4947,
+   "sha256": "e6ac4b1b06033c88bca85dd023da466168fa155d1fca016aa3ffd0278b4757f2"
+  },
+  {
+   "path": "data/tutorials/ja/03_pong/04_score_display.html",
+   "size": 4818,
+   "sha256": "4dc75416ab0e6f4ea43e923b63d4a971871889d6508dad962065accebb0c2ea2"
+  },
+  {
+   "path": "data/tutorials/ja/04_breakout/01_introduction.html",
+   "size": 3014,
+   "sha256": "e8ebbd3eab518f2af97b1c28fd4af118fe85128652509ab54905bd9698f246e9"
+  },
+  {
+   "path": "data/tutorials/ja/04_breakout/02_sprites_basic.html",
+   "size": 6466,
+   "sha256": "e8897bd69a14d2cdd97d98b13c8923693f14949ddb3280bb9e1513ddeacde49f"
+  },
+  {
+   "path": "data/tutorials/ja/04_breakout/03_paddle_and_ball.html",
+   "size": 8441,
+   "sha256": "a48e6c63ad3c227e698b64052e649d0e6bd56b8d90c9e2990a4623f6b8d5d92b"
+  },
+  {
+   "path": "data/tutorials/ja/04_breakout/04_first_room.html",
+   "size": 4505,
+   "sha256": "3bd42b5906a97de348ca3afd35c9110820d9e58d4498ee8d7e0f3fc55ded7573"
+  },
+  {
+   "path": "data/tutorials/ja/04_breakout/05_first_bricks.html",
+   "size": 6959,
+   "sha256": "b2cea7c115d3dbf79ae3f424ab3a5150af7c8069cb345ab6088e93843a4e1e82"
+  },
+  {
+   "path": "data/tutorials/ja/04_breakout/06_more_bricks.html",
+   "size": 6658,
+   "sha256": "8157002da5e8caef2e663b2ffa91a7bdfc77497f4f34f79e8afec2bb47c5ccbb"
+  },
+  {
+   "path": "data/tutorials/ja/04_breakout/07_game_controller.html",
+   "size": 9295,
+   "sha256": "b9b4f143480224b15add66cb22f258f866bcf6b5ce41bd46b6b8a64d5754dcb4"
   },
   {
    "path": "data/tutorials/pictures/01_getting_started/spr_player.png",
