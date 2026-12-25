@@ -53,6 +53,29 @@ NAV = {
 }
 DOWNLOAD = {"en": "**Download:**", "fr": "**Télécharger :**"}
 NOTES_HEADING = {"en": "## My Notes", "fr": "## Mes notes"}
+# Languages with a translated source (<kind>.<lang>.md) but no PDF/ODT and no Teacher resources page of
+# their own (docs/WIKI_TRANSLATION_CATCHUP_PLAN.md, C4-C6). Their page is built only where the source
+# exists; the banner links the English Teacher resources and says so.
+MORE = {
+    "de": ("Startseite", "Lehrmaterial", "(englisch)", "**Herunterladen:**", "## Meine Notizen",
+           ("Startprojekt", "Fertiges Projekt")),
+    "it": ("Home", "Risorse per insegnanti", "(in inglese)", "**Scarica:**", "## Le mie note",
+           ("Progetto di partenza", "Progetto finito")),
+    "es": ("Inicio", "Recursos para docentes", "(en inglés)", "**Descargar:**", "## Mis notas",
+           ("Proyecto inicial", "Proyecto terminado")),
+    "pt": ("Início", "Recursos para professores", "(em inglês)", "**Baixar:**", "## Minhas anotações",
+           ("Projeto inicial", "Projeto pronto")),
+    "ru": ("Главная", "Материалы для учителей", "(на английском)", "**Скачать:**", "## Мои заметки",
+           ("Начальный проект", "Готовый проект")),
+    "uk": ("Головна", "Матеріали для вчителів", "(англійською)", "**Завантажити:**", "## Мої нотатки",
+           ("Початковий проєкт", "Готовий проєкт")),
+    "sl": ("Domov", "Gradivo za učitelje", "(v angleščini)", "**Prenos:**", "## Moji zapiski",
+           ("Začetni projekt", "Dokončan projekt")),
+}
+for _lang, (_home, _res, _english, _dl, _notes, _) in MORE.items():
+    NAV[_lang] = f"*[{_home}](Home_{_lang}) | [{_res}](Teacher-Resources) {_english}*"
+    DOWNLOAD[_lang] = _dl
+    NOTES_HEADING[_lang] = _notes
 
 
 IMG_DST = WIKI / "images" / "junior"
@@ -88,24 +111,41 @@ def body(md: str, lang: str):
     return title, text
 
 
+def extra_links_for(extra_links, lang):
+    """The teacher page's project downloads in ``lang`` (MORE languages reuse the English zips)."""
+    extra_links = extra_links or {}
+    if lang in extra_links or lang not in MORE:
+        return extra_links.get(lang, [])
+    return [(label, filename) for label, (_, filename) in zip(MORE[lang][5], extra_links.get("en", []))]
+
+
+def page_text(src, page, kind, lang, extra_links=None, copy=False):
+    """The wiki page for one source file (``copy``: also publish its PDF/ODT)."""
+    suffix = "" if lang == "en" else f"_{lang}"
+    title, text = body(src.read_text(encoding="utf-8"), lang)
+    links = []
+    for ext in ("pdf", "odt"):
+        f = src.parent / f"{kind}.{lang}.{ext}"
+        if f.exists():
+            if copy:
+                shutil.copyfile(f, DL / f"{page}{suffix}.{ext}")
+            links.append(f"[{ext.upper()}](downloads/{page}{suffix}.{ext})")
+    if kind == "teacher":
+        for label, filename in extra_links_for(extra_links, lang):
+            links.append(f"[{label}](downloads/{filename})")
+    download = f"{DOWNLOAD[lang]} {' · '.join(links)}\n\n" if links else ""
+    return f"# {title}\n\n{NAV[lang]}\n\n{download}---\n\n{text}"
+
+
 def build_set(src_dir, pages, extra_links=None):
     """One student handout + one teacher guide, in every language."""
-    for lang in ("en", "fr"):
-        suffix = "" if lang == "en" else "_fr"
+    for lang in ("en", "fr") + tuple(MORE):
+        suffix = "" if lang == "en" else f"_{lang}"
         for kind, page in pages.items():
             src = src_dir / f"{kind}.{lang}.md"
-            title, text = body(src.read_text(encoding="utf-8"), lang)
-            links = []
-            for ext in ("pdf", "odt"):
-                f = src_dir / f"{kind}.{lang}.{ext}"
-                if f.exists():
-                    shutil.copyfile(f, DL / f"{page}{suffix}.{ext}")
-                    links.append(f"[{ext.upper()}](downloads/{page}{suffix}.{ext})")
-            if kind == "teacher":
-                for label, filename in (extra_links or {}).get(lang, []):
-                    links.append(f"[{label}](downloads/{filename})")
-            out = (f"# {title}\n\n{NAV[lang]}\n\n"
-                   f"{DOWNLOAD[lang]} {' · '.join(links)}\n\n---\n\n{text}")
+            if lang in MORE and not src.exists():
+                continue
+            out = page_text(src, page, kind, lang, extra_links, copy=True)
             (WIKI / f"{page}{suffix}.md").write_text(out, encoding="utf-8", newline="\n")
             print("wrote", f"{page}{suffix}.md")
 
