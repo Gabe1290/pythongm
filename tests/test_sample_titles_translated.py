@@ -6,7 +6,8 @@ most of them in English, and every language showed the Thymio activities and Sky
 (found 2026-12-25). scripts/i18n_catchup.py now counts these titles as used strings, so its
 "no gap to French" check covers them too; this test pins the result with a live QTranslator.
 
-The four "Réseau — ..." samples carry FRENCH titles in index.json, so they are left out here.
+The four network samples had FRENCH titles in index.json ("Réseau — Salle partagée", ...), so every
+language, English included, showed French; they are English now and translated like the rest.
 """
 import importlib.util
 from pathlib import Path
@@ -21,7 +22,7 @@ spec = importlib.util.spec_from_file_location("i18n_catchup_titles", ROOT / "scr
 catchup = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(catchup)
 
-TITLES = [t for t in catchup.example_titles() if not t.startswith("Réseau")]
+TITLES = catchup.example_titles()
 
 
 def _qm(lang):
@@ -31,6 +32,13 @@ def _qm(lang):
 def test_the_titles_are_read_from_the_manifest():
     assert "Maze — Level 3" in TITLES and "Sky Strike — Level 1" in TITLES
     assert len(TITLES) >= 30
+    assert "Network — Class Quiz" in TITLES
+
+
+def test_no_title_in_the_manifest_is_french():
+    # The manifest is the ENGLISH text; French belongs in the catalogue.
+    french = [t for t in TITLES if any(c in t for c in "éèêàçùîô") or t.startswith("Réseau")]
+    assert not french, french
 
 
 def test_the_catchup_tool_counts_them_as_used():

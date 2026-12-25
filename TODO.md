@@ -981,7 +981,7 @@ keyboard / mouse sub-events too, which exposed it. The Beginner preset now enabl
 
 ## Translations / i18n
 
-### Four sample titles are French in `examples/index.json` (found 2026-12-25)
+### ~~Four sample titles are French in `examples/index.json`~~ (found and DONE 2026-12-25: English titles "Network — Shared Room" etc., translated in all eleven catalogues; `tests/test_sample_titles_translated.py` covers them and fails on a French title in the manifest)
 
 `reseau_1`–`reseau_4` are titled "Réseau — Salle partagée", "Réseau — Quiz de classe", "Réseau — Récolte en
 équipe" and "Réseau — Salle partagée (Test Game)": the Welcome tab shows that French text in every language,

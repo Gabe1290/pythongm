@@ -3811,6 +3811,26 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Sky Strike — Level 1</source>
         <translation>Sky Strike — Уровень 1</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room</source>
+        <translation>Сеть — Общая комната</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Class Quiz</source>
+        <translation>Сеть — Классная викторина</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Team Harvest</source>
+        <translation>Сеть — Командный сбор</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room (Test Game)</source>
+        <translation>Сеть — Общая комната (Тест игры)</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

@@ -3811,6 +3811,26 @@ Sollen sie in einen Ordner „Old examples“ verschoben werden, damit Ihre Proj
         <source>Sky Strike — Level 1</source>
         <translation>Sky Strike — Level 1</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room</source>
+        <translation>Netzwerk — Gemeinsamer Raum</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Class Quiz</source>
+        <translation>Netzwerk — Klassenquiz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Team Harvest</source>
+        <translation>Netzwerk — Ernte im Team</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room (Test Game)</source>
+        <translation>Netzwerk — Gemeinsamer Raum (Spiel testen)</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

@@ -3811,6 +3811,26 @@ Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden
         <source>Sky Strike — Level 1</source>
         <translation>Sky Strike — Stopnja 1</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room</source>
+        <translation>Omrežje — Skupna soba</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Class Quiz</source>
+        <translation>Omrežje — Razredni kviz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Team Harvest</source>
+        <translation>Omrežje — Skupinsko nabiranje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room (Test Game)</source>
+        <translation>Omrežje — Skupna soba (Testiraj igro)</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

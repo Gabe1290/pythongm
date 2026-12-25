@@ -91,7 +91,7 @@ class TestSinglePlayer:
     def test_registered_in_welcome_tab_and_smoke(self):
         from widgets.welcome_tab import SAMPLE_PROJECTS
         from tools.smoke_run_samples import SAMPLES
-        assert ("examples/reseau_2", "Réseau — Quiz de classe") in SAMPLE_PROJECTS
+        assert ("examples/reseau_2", "Network — Class Quiz") in SAMPLE_PROJECTS
         assert "reseau_2" in SAMPLES
 
     def test_guides_exist(self):

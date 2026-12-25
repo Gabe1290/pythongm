@@ -654,6 +654,26 @@ Deseja salvar mesmo assim?</translation>
         <source>Sky Strike — Level 1</source>
         <translation>Sky Strike — Nível 1</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room</source>
+        <translation>Rede — Sala partilhada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Class Quiz</source>
+        <translation>Rede — Quiz da turma</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Team Harvest</source>
+        <translation>Rede — Colheita em equipa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room (Test Game)</source>
+        <translation>Rede — Sala partilhada (Testar Jogo)</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

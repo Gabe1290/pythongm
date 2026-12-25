@@ -11082,6 +11082,26 @@ Voulez-vous quand même enregistrer ?</translation>
         <source>Sky Strike — Level 1</source>
         <translation>Sky Strike — Niveau 1</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room</source>
+        <translation>Réseau — Salle partagée</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Class Quiz</source>
+        <translation>Réseau — Quiz de classe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Team Harvest</source>
+        <translation>Réseau — Récolte en équipe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room (Test Game)</source>
+        <translation>Réseau — Salle partagée (Tester le jeu)</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

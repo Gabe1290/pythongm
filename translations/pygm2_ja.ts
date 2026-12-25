@@ -2868,6 +2868,26 @@ Please use the Python operators instead (and / or / not), e.g. "vspeed &gt; 0 an
         <source>Sky Strike — Level 1</source>
         <translation>Sky Strike — レベル 1</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room</source>
+        <translation>ネットワーク — 共有ルーム</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Class Quiz</source>
+        <translation>ネットワーク — クラスクイズ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Team Harvest</source>
+        <translation>ネットワーク — チームで収穫</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room (Test Game)</source>
+        <translation>ネットワーク — 共有ルーム (ゲームをテスト)</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

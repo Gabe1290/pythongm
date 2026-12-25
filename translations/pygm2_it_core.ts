@@ -3811,6 +3811,26 @@ Vuoi spostarle in una cartella chiamata «Old examples» per tenere in ordine l'
         <source>Sky Strike — Level 1</source>
         <translation>Sky Strike — Livello 1</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room</source>
+        <translation>Rete — Stanza condivisa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Class Quiz</source>
+        <translation>Rete — Quiz di classe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Team Harvest</source>
+        <translation>Rete — Raccolta di squadra</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room (Test Game)</source>
+        <translation>Rete — Stanza condivisa (Testa gioco)</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

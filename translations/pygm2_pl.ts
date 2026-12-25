@@ -4439,6 +4439,26 @@ Błąd: {0}</translation>
         <source>Sky Strike — Level 1</source>
         <translation>Sky Strike — Poziom 1</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room</source>
+        <translation>Sieć — Wspólny pokój</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Class Quiz</source>
+        <translation>Sieć — Quiz klasowy</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Team Harvest</source>
+        <translation>Sieć — Zbiory drużynowe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Shared Room (Test Game)</source>
+        <translation>Sieć — Wspólny pokój (Testuj grę)</translation>
+    </message>
 </context>
 <context>
     <name>ActionConfigDialog</name>
