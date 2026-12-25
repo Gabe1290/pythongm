@@ -79,4 +79,5 @@ places). The others may have stale menu paths too (e.g. *Right-click Sprites > C
 
 ## Close
 
-- [ ] Re-run the survey (both name forms), update this file, ask the owner to publish.
+- [x] Re-run the survey (both name forms), update this file (done 2026-12-25): every wiki page now exists in all nine languages except the per-tutorial resources (`Student-Handout-*`, `Worksheet-*`, `Teacher-Guide-*`, `Answer-Key-*`, `Teacher-Resources*`), which stay English and French by design; the seven pages with localized names resolve through their language bars. No native speaker has read the new de/it/es/pt/ru/uk/sl pages, and the new-language Junior pages have no PDF/ODT downloads (they link the English ones).
+- [ ] Publish (`scripts/sync_wiki.sh push`): waiting for the owner's approval.
