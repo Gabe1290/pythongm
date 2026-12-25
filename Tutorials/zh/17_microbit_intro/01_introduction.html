@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>micro:bit：给虚拟开发板编程</h1>
+    <div class="game-preview">
+        <p style="font-size: 40px; margin: 0;">&#129302;</p>
+        <p><strong>一块真正的 BBC micro:bit，直接在你的游戏里模拟出来 &mdash; 不需要任何硬件。</strong></p>
+        <p>5&times;5 的 LED 显示屏、两个按钮、一个可以触摸的标志，还有更多，全都画在屏幕上，编程方式和 PyGameMaker 里的其他一切完全一样。</p>
+    </div>
+    <h2>我们要做什么</h2>
+    <p><strong>micro:bit</strong> 扩展把一块模拟的 BBC micro:bit 作为一个普通的游戏对象放到屏幕上。
+    它不是一张图片 &mdash; 它是一块可以点击、真正能工作的开发板，你用事件和动作给它编程，
+    就像游戏里的其他任何对象一样。</p>
+    <div class="info"><strong>为什么游戏引擎里会有 micro:bit？</strong>很多教室已经在用真正的 micro:bit。
+    有了它，你不用拥有硬件就能编写和测试 micro:bit 程序 &mdash; 按钮、LED 显示屏、摇晃、传感器 &mdash;
+    以后还可以把同一个项目分享给真正有开发板的学生。</div>
+    <h2>这个教程的步骤</h2>
+    <div class="phase"><strong>阶段 1 &mdash; 搭建开发板</strong><br>创建一个会变成 micro:bit 的对象，把它放进房间。</div>
+    <div class="phase"><strong>阶段 2 &mdash; 给按钮编程</strong><br>让按钮 A 显示笑脸，按钮 B 显示哭脸。</div>
+    <div class="phase"><strong>阶段 3 &mdash; 测试并探索更多</strong><br>玩一玩，然后看看接下来可以做什么：摇晃、标志、声音、传感器，以及和第二块开发板对话。</div>
+    <h2>你将学到什么</h2>
+    <ul>
+        <li>任何对象只要靠名字就能变成一块 micro:bit</li>
+        <li>为一个项目打开 micro:bit <strong>扩展</strong></li>
+        <li><strong>显示图像</strong> 动作，以及开发板自带的图案</li>
+        <li>micro:bit 自己的事件，比如 <strong>按钮A被按下</strong></li>
+    </ul>
+    <div class="highlight"><strong>大约需要:</strong> 15 分钟。你应该已经会创建对象和房间，
+    并在 Blockly 编辑器里加入事件 (见教程 1)。</div>
+    <div class="info"><strong>准备好了吗？</strong>点击“下一页 ＞”，搭建你的开发板。</div>
+</body>
+</html>

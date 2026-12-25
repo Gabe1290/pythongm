@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：测试并探索更多</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的开发板！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+    <ul>
+        <li>游戏一开始，开发板就显示一颗 <strong>心</strong></li>
+        <li>点击按钮 <strong>A</strong> &mdash; 显示屏切换成一张 <strong>笑脸</strong></li>
+        <li>点击按钮 <strong>B</strong> &mdash; 显示屏切换成一张 <strong>哭脸</strong></li>
+    </ul></div>
+    <h2>如果看起来不对</h2>
+    <table class="t"><tr><th>你看到的</th><th>可能的原因</th></tr>
+    <tr><td>房间里根本没有开发板</td><td>对象的名字必须 <strong>以 <code>microbit</code> 开头</strong> (检查有没有打错字)，或者它的房间实例不见了</td></tr>
+    <tr><td>Blockly 里没有 micro:bit 积木</td><td>扩展没有勾选：<code>文件 &gt; 项目设置... &gt; 扩展 &gt; micro:bit</code></td></tr>
+    <tr><td>点击 A 或 B 什么都没发生</td><td>事件必须放在 <strong>开发板自己的对象</strong> 上 &mdash; 每个 micro:bit 动作都作用于运行它的那块 micro:bit</td></tr>
+    <tr><td>显示屏一直是空白的</td><td>检查图像名字的拼写 (<code>HEART</code>、<code>HAPPY</code>、<code>SAD</code>) &mdash; 不认识的名字会被悄悄忽略</td></tr>
+    </table>
+    <h2>接下来试试</h2>
+    <div class="step"><p>开发板能做的远不止两个按钮 &mdash; 全都是同样的模式：一个
+    <strong>扩展事件</strong> 加上一个 micro:bit 动作：</p>
+    <ul>
+        <li><strong>摇晃</strong> &mdash; 选择 <em>摇晃</em> 事件，然后用 <em>显示图像</em> 显示一些
+        不同的东西，比如 <code>SKULL</code></li>
+        <li><strong>触摸标志</strong> &mdash; 选择 <em>触摸了标志</em>，然后试试 <em>播放旋律</em>
+        <code>POWER_UP</code></li>
+        <li><strong>传感器</strong> &mdash; <em>读取传感器</em> 可以把光线强度、温度、指南针方向
+        或加速度计的倾斜放进一个变量</li>
+        <li><strong>两块互相对话的开发板</strong> &mdash; 把对象复制为 <code>microbit_2</code>，把
+        两块都放进房间，然后使用 <em>设置无线电组</em> 和 <em>发送无线电消息</em></li>
+    </ul></div>
+    <h2>你做出了一块虚拟 micro:bit！</h2>
+    <ul>
+        <li>任何名为 <code>microbit&hellip;</code> 的对象都会变成一块能工作的模拟开发板</li>
+        <li>用 micro:bit 自己的事件和动作给它编程，和其他任何对象完全一样</li>
+        <li>不需要硬件，除了勾选扩展之外也不需要额外设置</li>
+    </ul>
+    <div class="highlight"><strong>接下来去哪里：</strong>从“欢迎”标签页打开附带的 <strong>micro:bit &mdash; 骰子与心情</strong>
+    示例，看一个完整的实例 (摇晃、标志、骰子动画)，或者从帮助菜单打开 wiki 的
+    <strong>micro:bit</strong> 页面，阅读动作、事件和传感器的完整列表。</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：搭建开发板</h1>
+    <p>micro:bit 只是一个 <strong>对象</strong> &mdash; 引擎根据名字认出它，并在它上面画出开发板。
+    不需要精灵：开发板自己画出的样子 <em>就是</em> 它的外观。</p>
+    <h2>新建一个项目</h2>
+    <div class="step"><ol>
+        <li>选择 <code>文件 &gt; 新建项目...</code></li>
+        <li>把它命名为 <strong>MyMicrobit</strong>，选择 <strong>“空白项目”</strong> 模板</li></ol></div>
+    <h2>创建 micro:bit 对象</h2>
+    <div class="step"><ol>
+        <li>创建一个新对象，把它命名为 <code>microbit_1</code></li>
+        <li>让它的 <strong>精灵保持空白</strong> &mdash; 开发板会自己画出来</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>命名规则：</strong>任何名字
+        <strong>以 <code>microbit</code> 开头</strong> 的对象都会自动变成一块 micro:bit。(如果你想用别的名字，
+        也可以改为勾选房间实例的 <code>is_microbit</code> 属性 &mdash; 不过让名字以 <code>microbit</code> 开头
+        是最简单的办法，这个教程也是这样做的。)</div></div>
+    <h2>打开扩展</h2>
+    <div class="step"><ol>
+        <li>打开 <code>文件 &gt; 项目设置... &gt; 扩展</code></li>
+        <li>勾选 <strong>micro:bit</strong></li></ol>
+        <div class="info" style="margin-top: 8px;">这样 micro:bit 的事件和动作才会出现在 Blockly 里。
+        一个从不使用 micro:bit 动作的项目会把它们隐藏起来 &mdash; 而你第一次加入一个时，
+        扩展会自动打开。</div></div>
+    <h2>把它放进房间</h2>
+    <div class="step"><ol>
+        <li>创建一个名为 <code>room_main</code> 的房间</li>
+        <li>在房间任意位置放 <strong>一个</strong> <code>microbit_1</code> 实例</li></ol></div>
+    <div class="highlight"><strong>现在就试试：</strong>按 F5。你应该会看到开发板待在房间里，它的 5&times;5
+    LED 显示屏是暗的 &mdash; 哪怕你还一个事件都没加。点点它的按钮，拖拖它的传感器滑块；
+    现在还什么都不会发生，但开发板已经活了。我们在下一页给它编程。</div>
+    <div class="info">点击“下一页 ＞”，让按钮做点什么。</div>
+</body>
+</html>

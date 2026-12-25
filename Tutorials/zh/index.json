@@ -202,6 +202,18 @@
         "05_winning.html",
         "06_import_sprites.html"
       ]
+    },
+    {
+      "title": "micro:bit：给虚拟开发板编程",
+      "folder": "17_microbit_intro",
+      "description": "用事件和动作给屏幕上模拟的 BBC micro:bit 编程",
+      "thumbnail": "thumbnails/17_microbit_intro.png",
+      "pages": [
+        "01_introduction.html",
+        "02_create_the_board.html",
+        "03_program_the_buttons.html",
+        "04_test_and_next_steps.html"
+      ]
     }
   ]
 }

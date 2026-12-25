@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：给按钮编程</h1>
+    <p>打开 <code>microbit_1</code>，点击 <strong>Blockly</strong> 标签页，加入下面这些事件。
+    所有 micro:bit 积木都在 <strong>micro:bit</strong> 动作类别里，而它的所有事件
+    都从同一个通用的 <em>“扩展事件”</em> 下拉菜单中选择 &mdash; 这一个积木涵盖了
+    所有已安装扩展提供的每一个事件。</p>
+    <h2>按钮 A：一张笑脸</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">扩展事件：按钮A被按下</span><br>
+        <span class="block block-microbit block-indent">显示图像 &mdash; 图像 <span class="block-text">HAPPY</span> 显示时长（毫秒） <span class="block-num">0</span></span><br>
+    </div>
+    <ol>
+        <li>从 <strong>事件</strong> 中拼上 <strong>扩展事件</strong></li>
+        <li>在它的下拉菜单里选择 <strong>按钮A被按下</strong></li>
+        <li>从 <strong>micro:bit</strong> 类别中拼上 <strong>显示图像</strong>，在它的 <em>图像</em> 栏里输入 <code>HAPPY</code></li></ol>
+    <div class="info" style="margin-top: 8px;"><strong>这里不加引号。</strong>显示图像的 <em>图像</em> 栏是一个
+    普通的名字，不是表达式 &mdash; 和你用 <em>绘制文本</em> 或 <em>滚动文字</em> 画出的文字不同，
+    你 <strong>不</strong> 用给 <code>HAPPY</code> 加引号。</div></div>
+    <h2>按钮 B：一张哭脸</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">扩展事件：按钮B被按下</span><br>
+        <span class="block block-microbit block-indent">显示图像 &mdash; 图像 <span class="block-text">SAD</span> 显示时长（毫秒） <span class="block-num">0</span></span><br>
+    </div>
+    <p>和按钮 A 一样，只是选择 <strong>按钮B被按下</strong>，并输入 <code>SAD</code>。</p></div>
+    <h2>从一颗心开始</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">当被创建时</span><br>
+        <span class="block block-microbit block-indent">显示图像 &mdash; 图像 <span class="block-text">HEART</span> 显示时长（毫秒） <span class="block-num">0</span></span><br>
+    </div>
+    <p>这样游戏一开始开发板就会显示点东西，而不是一块空白的显示屏。</p></div>
+    <div class="highlight"><strong>64 个自带图案。</strong><code>HEART</code>、<code>HAPPY</code> 和
+    <code>SAD</code> 是显示图像能认出的 64 个名字中的三个 (<code>YES</code>、<code>NO</code>、
+    <code>SKULL</code>、<code>ARROW_N</code>&hellip;) &mdash; 在 Blockly 里把鼠标停在这个动作上就能看到完整的列表，
+    你也可以用五行亮度数字，比如 <code>09090:99999:99999:09990:00900</code>，自己一个个点亮 LED。</div>
+    <div class="info">点击“下一页 ＞”，测试你的开发板。</div>
+</body>
+</html>
