@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: 動くかご</h1>
+
+    <p>まずは、矢印キーで左右に動くかごから始めましょう。</p>
+
+    <h2>新しいプロジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>ファイル &gt; 新しいプロジェクト...</code> を選びます</li>
+            <li>名前を <strong>FruitBasket</strong> にします</li>
+        </ol>
+    </div>
+
+    <h2>かごのスプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li>アセットツリーで <strong>スプライト</strong> を右クリック &rarr; <strong>新しいスプライトを作成...</strong></li>
+            <li>名前を <code>spr_basket</code> にします</li>
+            <li>ダブルクリックしてスプライトエディタを開き、大きさを <strong>56&times;40</strong> にします</li>
+            <li>上が広くなった、かんたんな茶色のおわんの形を描きます</li>
+            <li><strong>Ctrl+S</strong> を押して保存します</li>
+        </ol>
+        <div class="info">
+            自分で描くかわりに、できあいの絵を使いたいですか？ このチュートリアルの
+            いちばん最後に、そのためのおまけのページがあります &mdash; いまは、
+            かんたんなものを描いて先に進みましょう。
+        </div>
+    </div>
+
+    <h2>かごのオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &rarr; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_player</code> にします</li>
+            <li>スプライトを <code>spr_basket</code> にします</li>
+        </ol>
+    </div>
+
+    <h2>かごをルームに置く</h2>
+    <div class="step">
+        <ol>
+            <li><strong>ルーム</strong> を右クリック &rarr; <strong>新しいルームを作成...</strong> を選び、名前を <code>room_main</code> にします</li>
+            <li>ルームを開きます (ダブルクリック)。はじめから <strong>640&times;480</strong> で、このゲームにちょうどいい大きさです</li>
+            <li><code>obj_player</code> を <strong>下の真ん中</strong> あたりに置きます</li>
+        </ol>
+    </div>
+
+    <h2>かごの動きを加える</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+        </ol>
+    </div>
+
+    <h2>左に動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 左矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">-5</span></span>
+        </div>
+    </div>
+
+    <h2>右に動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 右矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">5</span></span>
+        </div>
+    </div>
+
+    <h2>キーを押していないときは止まる</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: キーなし</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+    </div>
+
+    <div class="step">
+        <p><strong>イベントのブロックが 3 つ</strong> あるはずです。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li><strong>左</strong> と <strong>右</strong> の矢印キーでかごを動かします</li>
+            <li>いまは画面の外に出ていってしまうこともあります &mdash; 次はフルーツです！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、フルーツとばくだんを加えましょう。
+    </div>
+</body>
+</html>

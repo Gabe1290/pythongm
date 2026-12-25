@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: 集めることとよけること</h1>
+
+    <p>いよいよ、フルーツとばくだんが本当に何かを <em>する</em> ようにします。3 つのルールを加えます:</p>
+    <ul>
+        <li>フルーツにさわる: <strong>スコア +10</strong>、フルーツは消える</li>
+        <li>ばくだんにさわる: <strong>ルームが最初からになる</strong> &mdash; 何かを
+        ずっと失うわけではなく、もう一度ためすだけです</li>
+        <li>スコアが画面に出る</li>
+    </ul>
+
+    <h2>かごのオブジェクトを開く</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+        </ol>
+    </div>
+
+    <h2>ゲームが始まったらスコアを 0 にする</h2>
+    <div class="step">
+        <p>スコアが毎回 0 から始まるように、次のイベントを加えます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-score block-indent">スコアを設定 <span class="block-num">0</span></span>
+        </div>
+    </div>
+
+    <h2>フルーツを受けとめる (点を入れて消す)</h2>
+    <div class="step">
+        <p><code>obj_fruit</code> との <strong>衝突</strong> のイベントを加えます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_fruit</span><br>
+            <span class="block block-score block-indent">スコアに加える <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">相手のインスタンスを消す</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>相手のインスタンスを消す</strong> は「いまさわった
+        フルーツを消す」という意味です &mdash; かごではありません。</p>
+    </div>
+
+    <h2>ばくだんにさわる (最初から)</h2>
+    <div class="step">
+        <p>もう 1 つ <strong>衝突</strong> のイベントを、今度は <code>obj_bomb</code> との衝突で加えます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_bomb</span><br>
+            <span class="block block-room block-indent">ルームをやり直す</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>ルームをやり直す</strong> は、
+        何もかもを始めたときとまったく同じにもどします &mdash; かごも、どの
+        フルーツも、どのばくだんもです。ばつではなく、新しいチャンスです。</p>
+    </div>
+
+    <h2>スコアを画面に出す</h2>
+    <div class="step">
+        <p>遊んでいるあいだスコアが見えるように、<strong>描画するとき</strong> のイベントを加えます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-score block-indent">スコアを描画 x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <div class="step">
+        <p>これで <code>obj_player</code> には:
+        <strong>作成されたとき</strong>、<strong>描画するとき</strong>、<strong>2 つの衝突</strong>、
+        そして段階 1 の <strong>3 つのキーボードのイベント</strong> があります &mdash; <strong>全部でイベントのブロックが 7 つ</strong> です。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>フルーツを受けとめる &rarr; <strong>スコアが上がり</strong>、フルーツが消えます</li>
+            <li>ばくだんにさわる &rarr; <strong>ルームが最初からになり</strong>、スコアも 0 にもどります</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、勝ちの画面を加えましょう。
+    </div>
+</body>
+</html>

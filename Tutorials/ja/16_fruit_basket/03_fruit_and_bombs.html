@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: フルーツとばくだん</h1>
+
+    <p>では、集めるフルーツと、よけるばくだんを加えましょう。ほかのゲームと
+    ちがって、ここでは何も落ちたり、ひとりでに動いたりしません &mdash;
+    フルーツとばくだんはルームにじっとしていて、かごが来るのを
+    待っています。</p>
+
+    <h2>フルーツのスプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>スプライト</strong> を右クリック &rarr; <strong>新しいスプライトを作成...</strong></li>
+            <li>名前を <code>spr_fruit</code> にします</li>
+            <li>スプライトエディタを開き、26&times;26 の緑の丸を描きます。<strong>Ctrl+S</strong> で保存します。</li>
+        </ol>
+    </div>
+
+    <h2>ばくだんのスプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li>上と同じ手順をくり返して、<code>spr_bomb</code> というスプライトを作ります</li>
+            <li>ばくだんがすぐ見つかるように、26&times;26 の暗い色の丸を描きます</li>
+        </ol>
+    </div>
+
+    <h2>フルーツのオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &rarr; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_fruit</code> にします</li>
+            <li>スプライトを <code>spr_fruit</code> にします</li>
+        </ol>
+        <p>これで終わりです &mdash; イベントはまだいりません。じっとしているだけのフルーツは、
+        自分のブロックを持つ必要がありません。動きはすべて、次の段階で
+        かごに持たせます。</p>
+    </div>
+
+    <h2>ばくだんのオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_bomb</code> という名前のオブジェクトをもう 1 つ作ります</li>
+            <li>スプライトを <code>spr_bomb</code> にします</li>
+        </ol>
+        <p>フルーツと同じです &mdash; ここでもイベントはいりません。</p>
+    </div>
+
+    <h2>ルームに置く</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_main</code> を開きます</li>
+            <li>ルームの下のほうに、<strong>フルーツを 5 つ</strong> 横にならべて置きます。
+            1 つずつあいだを空けますが &mdash; かごがスタートする場所のすぐ上には
+            置きません</li>
+            <li><strong>ばくだんを 2 つ</strong>、左のはし近くに 1 つ、右のはし近くに
+            1 つ、どのフルーツからも十分はなして置きます</li>
+            <li><code>obj_player</code> が、まわりに少しあき場所を残したまま、
+            まだ下の真ん中あたりにあることを確かめます</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>ヒント:</strong> 何も落ちたり、また出てきたりしないので、
+            置いた場所が、F5 を押したときにそのままある場所です
+            &mdash; ばくだんはフルーツから遠くに置き、全部集めるのに
+            ばくだんにさわる危険をおかさなくてすむようにしましょう。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>フルーツとばくだんが、ルームの中でじっとしているはずです</li>
+            <li>かごは、そのあいだを左右に動けます</li>
+            <li>さわってもまだ何も起こりません &mdash; それは次の段階です！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、集めることとよけることをつなぎましょう。
+    </div>
+</body>
+</html>

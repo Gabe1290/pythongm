@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 4: ゲームに勝つ</h1>
+
+    <p>いまは、フルーツを集めてばくだんをよけることはできますが、
+    <em>勝つ</em> 方法がありません。毎ステップ、
+    <strong>「フルーツはまだのこっている？」</strong> と調べることにしましょう &mdash;
+    のこっていなければ、新しい勝ちのルームへ行きます。</p>
+
+    <h2>勝ちのスプライトを作る (やってもやらなくてもよい)</h2>
+    <div class="step">
+        <p>お祝いらしい見た目にしたいなら、<code>spr_win_text</code> というスプライトを作ります。
+        この手順はやらなくてもかまいません &mdash; 次の手順で描く文字は、スプライトがなくても出ます。</p>
+    </div>
+
+    <h2>勝ちの文字のオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &rarr; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_win_text</code> にします</li>
+            <li><strong>Blockly</strong> のタブを開き、次の 2 つのイベントを加えます:</li>
+        </ol>
+
+        <p style="margin-top: 8px;"><strong>勝ちのメッセージを出す:</strong></p>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-draw block-indent">テキストを描画 <span class="block-text">YOU WIN!</span> x:<span class="block-num">412</span> y:<span class="block-num">320</span></span><br>
+            <span class="block block-draw block-indent">テキストを描画 <span class="block-text">Press SPACE to play again</span> x:<span class="block-num">340</span> y:<span class="block-num">400</span></span>
+        </div>
+
+        <p style="margin-top: 8px;"><strong>スペースでやり直す:</strong></p>
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: スペース</span><br>
+            <span class="block block-game block-indent">ゲームをやり直す</span>
+        </div>
+    </div>
+
+    <h2>勝ちのルームを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>ルーム</strong> を右クリック &rarr; <strong>新しいルームを作成...</strong></li>
+            <li>名前を <code>room_win</code> にします</li>
+            <li>背景色を、お祝いらしい色 (明るい緑か金色) にします</li>
+            <li><code>obj_win_text</code> のインスタンスを 1 つ、ルームのどこかに置きます (描く位置は決まった座標です)</li>
+        </ol>
+    </div>
+
+    <h2>勝ちの確かめ</h2>
+    <p>ここが大事なところです: かごは毎ステップ、フルーツがのこっているかを
+    調べます。数が 0 になったら、勝ちのルームへ行きます。</p>
+
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> を開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li>次の <strong>ステップごと</strong> のイベントを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">ステップごと</span><br>
+            <span class="block block-control block-indent">インスタンスの数を調べる オブジェクト: <span class="block-text">obj_fruit</span> 数: <span class="block-num">0</span> 比較: 等しい</span><br>
+            <span class="block block-control block-indent">ブロック開始</span><br>
+            <span class="block block-room block-indent">ルームへ行く <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">ブロック終了</span>
+        </div>
+
+        <div class="info" style="margin-top: 10px;">
+            <strong>何をしているのか:</strong> <strong>インスタンスの数を調べる</strong> のブロックはルームを見て、
+            <code>obj_fruit</code> のインスタンスがまだいくつのこっているかを数えます。全部受けとめたら、
+            数は 0 になり、<code>0</code> と <code>等しい</code> という比べ方が正しくなって、
+            <strong>ルームへ行く</strong> のアクションが実行されます。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">完成したゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>フルーツを全部受けとめる &rarr; <strong>YOU WIN!</strong> の画面が出ます</li>
+            <li>ばくだんにさわる &rarr; ルームが最初からになります。何もずっと失われることはありません</li>
+            <li>勝ちの画面で <strong>スペース</strong> を押すと、もう一度遊べます</li>
+        </ul>
+    </div>
+
+    <h2>ゲームがまるごと完成しました！</h2>
+    <p>おめでとうございます &mdash; これで、次のものがそろったゲームのひとまわりの完成です:</p>
+    <ul>
+        <li>プレイヤーの入力 (キーボードでの移動)</li>
+        <li>2 種類の衝突 (よいものとわるいもの)</li>
+        <li>プレイヤーがふえていくのを見られるスコア</li>
+        <li>はっきりした勝ちの状態と、やさしいやり直し方</li>
+        <li>どこにも変数はなし &mdash; どのブロックも、1 回で終わるできあいのアクションでした</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>次はこれをためしてみよう:</strong> フルーツをふやす、ばくだんをもっと近づけて
+        むずかしくする、またはスプライトエディタで色を変える。どの変更も、
+        描くか置くかするだけです &mdash; 直すコードはありません。
+    </div>
+</body>
+</html>

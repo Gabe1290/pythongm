@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+        th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; font-size: 11px; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>おまけ: できあいの絵を読み込む</h1>
+
+    <p>ゲームは、自分で描いた形でもう動いています &mdash; このページは
+    まったくやらなくてもかまいません。PyGameMaker には、このチュートリアル用の
+    できあいの絵も入っているので、自分の絵のかわりに (または自分の絵といっしょに)
+    使いたいときはどうぞ。</p>
+
+    <h2>取りかえられるスプライト</h2>
+    <div class="step">
+        <table>
+            <tr><th>スプライト</th><th>何に使うか</th></tr>
+            <tr><td><code>spr_basket</code></td><td>かご</td></tr>
+            <tr><td><code>spr_fruit</code></td><td>集めるフルーツ</td></tr>
+            <tr><td><code>spr_bomb</code></td><td>よけるばくだん</td></tr>
+        </table>
+    </div>
+
+    <h2>読み込み方</h2>
+    <div class="step">
+        <ol>
+            <li>アセットツリーで、取りかえたいスプライト (たとえば <code>spr_fruit</code>) を右クリックします</li>
+            <li><strong>画像をインポート...</strong> を選びます</li>
+            <li><code>Tutorials/16_fruit_basket/assets/</code> を開き、合うファイルを
+            選びます &mdash; スプライトとまったく同じ名前です
+            (たとえば <code>spr_fruit.png</code>)</li>
+        </ol>
+        <p>3 つのスプライトのうち、好きなだけこれをくり返します。ゲームにとっては、
+        スプライトを描いたのか読み込んだのかは関係ありません &mdash; どちらでも
+        まったく同じように動きます。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>assets のフォルダーが見つからないときは:</strong> 学校のコンピューターによっては、
+        PyGameMaker を、ファイルの入ったフォルダーからではなく、1 つのできあいの
+        プログラムとして動かしています。そのプログラムには、このチュートリアルの
+        絵が、さがせる場所に入っていないかもしれません。
+        <code>画像をインポート...</code> でフォルダーが見つからないのは、そのためです &mdash;
+        先生に聞くか、自分で作った形をそのまま使いましょう。手で描いたフルーツでも、
+        まったく問題ありません！
+    </div>
+</body>
+</html>
