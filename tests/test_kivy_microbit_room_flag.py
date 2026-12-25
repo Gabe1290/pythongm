@@ -80,6 +80,7 @@ def test_kivy_and_desktop_agree_about_which_instances_are_boards():
         scene_mod = importlib.import_module("scenes.room0")
         scene = scene_mod.Room0.__new__(scene_mod.Room0)
         scene.instances = []
+        scene.room_height = 480            # the real scene sets it before create_instances()
         scene.add_instance = scene.instances.append            # the real one needs a canvas
         scene.create_instances()
         assert len(scene.instances) == len(ENTRIES)

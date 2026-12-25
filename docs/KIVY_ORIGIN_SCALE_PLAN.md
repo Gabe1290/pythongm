@@ -76,7 +76,7 @@ sides or compares only the steps before the first random call, and says so.
   `tests/test_kivy_desktop_trace.py`: `maze_1` agrees at step 0 and after N steps; the known differences
   of `plateforme_3`, `match3_1` and Breakout are pinned as *expected* failures, each naming the unit
   that removes it (so each unit flips one to a pass).
-- [ ] **K2 — room placement uses the sprite's height.** Instances are built at the author's position and
+- [x] **K2 — room placement uses the sprite's height.** *(done: built at the grid guess, then `_set_gm_y` + start point + `_update_position` so the first frame draws it there; `plateforme_3` agrees at room entry. From step 1 it differs for a gravity reason outside this plan (TODO.md Export); the test pins room entry only.)* Instances are built at the author's position and
   placed with `_set_gm_y` (as `_create_gm` already does); `xstart`/`ystart` follow. Trace: `plateforme_3`
   and Breakout agree at step 0.
 - [ ] **K3 — the origin.** `origin_x`/`origin_y` written into `SPRITE_META` (only when non-zero),

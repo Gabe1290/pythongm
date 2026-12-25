@@ -1987,6 +1987,12 @@ lines rather than matching their text.
 
 ## Export
 
+- **Kivy vs desktop: a falling instance lands 1.5 px differently** (found 2026-12-25 by the K1 trace harness,
+  `tools/compare_kivy_desktop.py plateforme_3`). Both start in the same place; from step 1 the desktop lets
+  `obj_pingus` (gravity 0.5) sink 1.5 px into the floor and rest at y 577.5, while the Kivy export stops it
+  on top at 576. A gravity / solid-collision ordering difference, not placement or origin
+  (`docs/KIVY_ORIGIN_SCALE_PLAN.md` leaves it out). Decide which engine is right before changing either;
+  the harness shows the first differing step.
 - ~~**HTML5 and Kivy: 60 game steps a second whatever the room speed.**~~ **DONE 2026-12-24**: the desktop's
   clock ticks `settings.room_speed` times a second; both exports stepped 60 times and rescaled only movement, so
   alarms, Step-event counters and gravity timing ran 60/room_speed too fast (raycast_8's lift twice as fast at

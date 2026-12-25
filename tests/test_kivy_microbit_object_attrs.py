@@ -72,6 +72,7 @@ def _built(game):
     scene_mod = importlib.import_module("scenes.room0")
     scene = scene_mod.Room0.__new__(scene_mod.Room0)
     scene.instances = []
+    scene.room_height = 480            # the real scene sets it before create_instances()
     scene.add_instance = scene.instances.append
     scene.create_instances()
     return scene.instances

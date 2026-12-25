@@ -2360,10 +2360,13 @@ if __name__ == '__main__':
             y_gamemaker = instance.get('y', 0)
 
             # KIVY COORDINATE FIX: Flip Y-axis for room layout
-            # GameMaker: Y=0 at top, increases downward, position is sprite origin (usually top-left)
-            # Kivy: Y=0 at bottom, increases upward, position is bottom-left corner
-            # Formula: y_kivy = room_height - y_gamemaker - sprite_height
-            # Use grid_size as the object height for coordinate conversion
+            # GameMaker: Y=0 at top, increases downward; Kivy: Y=0 at bottom, a widget's position is
+            # its picture's bottom-left corner, so y_kivy = room_height - y_gamemaker - sprite_height.
+            # The sprite's height is known only once the instance has set its sprite, so it is built
+            # at the grid-size guess (right for a sprite-less object) and then placed with _set_gm_y,
+            # which uses the sprite's own height -- as _create_gm does for instances made at run time.
+            # (Until 2026-12-25 the grid size was used for every instance, which put any sprite not
+            # as tall as the grid -- plateforme_3's 32x16 pieces -- grid - height pixels too low.)
             y = height - y_gamemaker - self.grid_size
 
             if obj_type:
@@ -2371,6 +2374,9 @@ if __name__ == '__main__':
                 instance_code.append(
                     f"        inst_{i} = {class_name_obj}(self, {x}, {y})"
                 )
+                instance_code.append(f"        inst_{i}._set_gm_y({y_gamemaker})")
+                instance_code.append(f"        inst_{i}.xstart, inst_{i}.ystart = inst_{i}.x, inst_{i}.y")
+                instance_code.append(f"        inst_{i}._update_position()   # the first frame draws it there too")
                 # Room-entry flags an extension reads off its instances (INSTANCE_ATTRS,
                 # e.g. micro:bit's is_microbit). Plain JSON scalars only -- repr() of a
                 # bool/number/str is a safe Python literal.
