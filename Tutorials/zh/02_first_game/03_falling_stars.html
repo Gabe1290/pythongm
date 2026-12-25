@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：落下的星星</h1>
+
+    <p>现在，让星星出现在屏幕顶部，然后往下落！</p>
+
+    <h2>创建星星的精灵</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>spr_star</code> 的精灵</li>
+            <li>画一颗星星或一枚硬币 (32&times;32 像素) 并保存</li>
+        </ol>
+    </div>
+
+    <h2>创建星星的对象</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>obj_star</code> 的对象</li>
+            <li>把精灵设为 <code>spr_star</code></li>
+        </ol>
+    </div>
+
+    <h2>让星星落下</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_star</code> &rarr; <strong>🧩 Blockly</strong> 标签页</li>
+            <li>添加这个积木：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">3</span></span>
+        </div>
+        <p>每颗星星一出现，就以速度 3 往下落。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>创建生成器</h2>
+    <p>我们需要一个看不见的对象，在随机的位置创建星星。</p>
+
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>obj_spawner</code> 的对象</li>
+            <li><strong>不需要精灵</strong> (它是看不见的)</li>
+        </ol>
+    </div>
+
+    <h2>给生成器编程</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_spawner</code> &rarr; <strong>🧩 Blockly</strong> 标签页</li>
+            <li>添加这些积木：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">将闹钟 0 设为 <span class="block-num">60</span> 步</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">当闹钟 0 响起时</span><br>
+            <span class="block block-instance block-indent">创建 obj_star 在 x: 随机 y: <span class="block-num">0</span></span><br>
+            <span class="block block-move block-indent">将闹钟 0 设为 <span class="block-num">60</span> 步</span>
+        </div>
+        <p>“当被创建时”事件会启动一个计时器。每当闹钟响起 (每秒一次)，
+        它就在屏幕顶部一个随机的 x 位置创建一颗星星，然后重新设定计时器。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>把生成器放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_game</code></li>
+            <li>把 <code>obj_spawner</code> 放在任何地方 (它是看不见的，位置无所谓)</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 开始玩！</strong></p>
+        <ul>
+            <li>星星应该从顶部随机的位置落下</li>
+            <li>移动玩家来躲开或接近它们</li>
+            <li>现在星星会穿过玩家 &mdash; 下一步我们来接住它们！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，添加碰撞和得分。
+    </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 4：收尾</h1>
+
+    <p>我们来做一些润色，让游戏感觉更完整！</p>
+
+    <h2>让玩家留在屏幕内</h2>
+    <div class="step">
+        <p>在 Blockly 编辑器中打开 <code>obj_player</code>，添加一个 <strong>每一步</strong> 事件，
+        并加上边界检查：</p>
+        <ul>
+            <li><strong>如果</strong> <em>我的位置</em>：<em>x 坐标</em> &lt; 0 <em>那么</em> <strong>设置变量</strong> x 为 0</li>
+            <li><strong>如果</strong> <em>我的位置</em>：<em>x 坐标</em> &gt; 608 <em>那么</em> <strong>设置变量</strong> x 为 608 (608 = 房间宽度 640 &minus; 精灵宽度 32)</li>
+        </ul>
+        <p>这样玩家就不会离开屏幕了。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>设置背景颜色</h2>
+    <div class="step">
+        <p>在房间编辑器中打开 <code>room_game</code>，把背景颜色
+        设为好看的天蓝色或深色的太空色。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">恭喜！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>你的第一个游戏完成了！</strong></p>
+        <p>按 <strong>F5</strong> 来玩做好的游戏。尽量接住更多的星星！</p>
+    </div>
+
+    <h2>挑战的点子</h2>
+    <div class="challenge">
+        <strong>想更进一步吗？试试这些：</strong>
+        <ul>
+            <li>添加生命 &mdash; 星星落到底部时失去一条生命</li>
+            <li>分数越高，星星落得越快</li>
+            <li>添加不同颜色、分值不同的星星</li>
+            <li>添加一个“坏”对象 (炸弹)，接住它游戏就结束</li>
+            <li>接住星星时播放音效</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>接下来做什么？</strong><br>
+        探索更多教程，学习弹跳的球、解谜游戏和平台游戏！
+    </div>
+</body>
+</html>

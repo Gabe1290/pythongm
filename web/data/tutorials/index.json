@@ -573,8 +573,8 @@
    },
    {
     "folder": "02_first_game",
-    "title": "Your First Game: Catch the Star",
-    "description": "Create a simple game where you catch falling stars",
+    "title": "你的第一个游戏：接星星",
+    "description": "制作一个接住落下星星的简单游戏",
     "pages": [
      "01_introduction.html",
      "02_moving_player.html",

@@ -11,6 +11,19 @@
         "03_first_project.html",
         "04_next_steps.html"
       ]
+    },
+    {
+      "title": "你的第一个游戏：接星星",
+      "folder": "02_first_game",
+      "description": "制作一个接住落下星星的简单游戏",
+      "thumbnail": "thumbnails/02_first_game.png",
+      "pages": [
+        "01_introduction.html",
+        "02_moving_player.html",
+        "03_falling_stars.html",
+        "04_scoring.html",
+        "05_finishing.html"
+      ]
     }
   ]
 }
