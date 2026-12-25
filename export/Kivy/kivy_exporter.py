@@ -4533,7 +4533,9 @@ class GameObject(Widget):
             self._frame_w = fw
             self._frame_h = fh
             self._sprite_texture = img.texture
-            self.image_speed = float(meta.get('speed', 1.0) or 1.0)
+            # image_speed is NOT reset here: as on the desktop it is the instance's own setting
+            # (1 subimage per step until Set Sprite's speed or set_image_speed changes it), and the
+            # sprite's 'speed' field is not used (runtime/instance.py step).
             self.image_width = fw
             self.image_height = fh
             self._click_box = meta.get('bbox')    # None: the whole frame
@@ -4577,7 +4579,10 @@ class GameObject(Widget):
         if self._sprite_frames <= 1:
             return
         if self.image_speed:
-            self.image_index += self.image_speed * dt
+            # GameMaker semantics, as runtime/instance.py and engine.js: image_speed subimages per
+            # game STEP. The scene steps at the room speed, so this matches Test Game frame for
+            # frame; it used to add image_speed * dt, i.e. per SECOND.
+            self.image_index += self.image_speed
             if self.image_index >= self._sprite_frames or self.image_index < 0:
                 self.image_index = self.image_index % self._sprite_frames
                 if hasattr(self, 'on_animation_end'):
