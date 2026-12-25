@@ -73,8 +73,8 @@ workspace chrome — 11 right-click entries unregistered). Also shipped
 alongside it: a "Create Sprite" action (Assets menu, all editions) and
 a full junior student/teacher handout set (EN+FR, `docs/junior/`, with
 editable `.odt` files; wiki pages built into `wiki/` by
-`scripts/build_junior_wiki.py`, **not yet published to the live wiki** —
-waiting on the user's review, then `scripts/sync_wiki.sh push`).
+`scripts/build_junior_wiki.py`; published to the live wiki since (re-checked 2026-12-25: the Junior pages
+are in every wiki push from December, in all nine languages since `c6164a27`).
 Fixed after first real use: the object editor's Blockly tab never
 initialised when the other two tabs were removed, and the Preferences
 dialog is now capped at 75% of the IDE window height.
@@ -198,6 +198,10 @@ retranslated. Parameter FIELD labels had no existing source anywhere, but
 collapsed from 181 per-action-param instances to 119 DISTINCT English
 strings (many actions share "Speed"/"Object"/"X"/"Y" etc.), making fresh
 translation tractable in one sitting.
+
+**Since done (checked 2026-12-25):** generated blocks are translated in all eleven languages
+(`BLOCKLY_WORKSPACE_LANGUAGES`, falling back to `config/ui_names`; e.g. de *Geschwindigkeit setzen*,
+ja *速さを設定*); the paragraph below is the original note.
 
 **Follow-up, not done here:** the other 9+ shipped languages (de/uk/ru/
 it/es/pt/sl can mechanically reuse their own `tools/action_ref_i18n.py`
@@ -1360,9 +1364,8 @@ existed. Regenerated; 0 untranslated strings reported now.
 `docs/RAYCAST_CEILINGS_TELEPORT_PLAN.md` (C0-C8, T1-T2, D5 and docs all ticked). Set Ceiling Height, textured
 lowered ceilings with lintels, billboards clipped by lintels, `raycast_ceiling_z` and the view limit; Go to
 Room Seamlessly with the arrival applied before the first drawn frame; sample `raycast_6`. **Still open:** a
-human playing `raycast_6` (does the jump feel seamless? on a phone too -- QA checklist, raycast_6); the wiki
-`3D-View` page has the new section in English and French only (the other seven languages lack the stairs section
-as well); the new action text has had no native-speaker read; Kivy: a PERSISTENT room reused from the cache
+human playing `raycast_6` (does the jump feel seamless? on a phone too -- QA checklist, raycast_6); ~~the wiki `3D-View` page has the new section in English and French only~~ (done since: all nine languages have
+the stairs and ceilings sections, checked 2026-12-25); the new action text has had no native-speaker read; Kivy: a PERSISTENT room reused from the cache
 now draws its first frame at once (fixed 2026-12-24, `test_reused_persistent_room_draws_its_overlay_frame_at_once`); HTML5: the pre-change snapshot
 is now stretched to the new canvas, so rooms of different sizes no longer flash (fixed 2026-12-24, `test_a_wider_new_room_shows_the_old_frame_across_the_whole_canvas`). The held arrow keys are carried
 across the jump on every target (without that a player holding Up stops at the junction).
@@ -1419,9 +1422,10 @@ rough order of value:
   per language should skim it before release.
 - **Translations:** ~~the generated-block text is French only~~ -- **blocks done 2026-11-01** (M3):
   `extensions/microbit/translations_<lang>.py` give block labels, tooltips, parameter labels and
-  event labels in all ten languages. **Still open:** the wiki's
+  event labels in all ten languages. ~~**Still open:** the wiki's
   `Full-Action-Reference-Microbit-Actions_<lang>.md` pages keep the English action
-  descriptions (headings and table labels are translated; checked 2026-11-22).
+  descriptions~~ -- **done since** (checked 2026-12-25: the descriptions are translated in all eight
+  languages, e.g. de *Alle LEDs ausschalten und alles Wartende verwerfen*).
 - **A "New micro:bit project" template** was dropped (templates are core, see
   the plan's "Decided in S10"); revisit if teachers ask.
 - **Views:** ~~a room with a scrolling view would misplace the board~~ -- **not a bug, settled
@@ -1533,7 +1537,9 @@ without changing the picture would need a renderer rewrite. The notes below are 
   Shipped anyway (explicit user decision, 2026-08-21) since walled/
   structured worlds are the more common authored style for this feature,
   and neither sample is anywhere near its 30fps target regardless.
-- **Still open — neither sample reaches its target fps.** The deeper
+- ~~**Still open — neither sample reaches its target fps.**~~ **Closed 2026-11-22** (render distance 8 and
+  128 columns in the samples, `docs/BLOCK_WORLD_PERF_PLAN.md`): all three samples are over 30 fps static
+  and walking (re-measured 2026-12-25 on the Linux box: 32-48 fps). Original note: The deeper
   bottleneck is per-draw-call Surface-allocation overhead itself
   (`pygame.transform.scale`/`subsurface`/`blit`, ~10,700 calls/frame on
   `block_world_1` even after this fix) — occlusion culling only avoids
@@ -2119,7 +2125,8 @@ lines rather than matching their text.
     the scene's `on_touch_down`/`on_touch_up` invert the Android container
     transform (or the desktop DPI window scale), set room-coordinate
     `mouse_x`/`mouse_y`, and dispatch to every instance with the handler
-    (IDE-runtime semantics: no hit-test).
+    (IDE-runtime semantics: no hit-test). *Superseded 2026-12-25:* a button event now runs only over the
+    instance (its collision box) and Global ones anywhere, as the desktop does (`143b55d7`, `3a687934`).
   - ✅ The Android virtual D-pad is now generated only when the project has
     keyboard events (`NEEDS_DPAD`), so touch-only games don't get a corner
     overlay that swallows taps.
