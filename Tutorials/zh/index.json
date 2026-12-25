@@ -51,6 +51,18 @@
         "06_more_bricks.html",
         "07_game_controller.html"
       ]
+    },
+    {
+      "title": "推箱子：推箱子解谜游戏",
+      "folder": "05_sokoban",
+      "description": "把箱子推到目标位置上，做出经典的推箱子解谜游戏",
+      "thumbnail": "thumbnails/05_sokoban.png",
+      "pages": [
+        "01_introduction.html",
+        "02_player_and_walls.html",
+        "03_pushing_crates.html",
+        "04_targets_and_controller.html"
+      ]
     }
   ]
 }

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：目标和游戏控制器</h1>
+
+    <p>加入目标位置、视觉提示和一个显示说明的控制器，完成这个游戏吧！</p>
+
+    <h2>做出目标精灵和“放对的箱子”精灵</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个精灵：<code>spr_target</code> (32&times;32 像素)</li>
+            <li>用红色或黄色画一个叉、菱形或圆，标出目标位置</li>
+            <li>按 <strong>Ctrl+S</strong> 保存</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>新建一个精灵：<code>spr_crate_ok</code> (32&times;32 像素)</li>
+            <li>画一个绿色的箱子 &mdash; 它表示放对了位置的箱子</li>
+            <li>按 <strong>Ctrl+S</strong> 保存</li>
+        </ol>
+    </div>
+
+    <h2>做出目标对象</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_target</code>，把精灵设为 <code>spr_target</code></li>
+            <li><strong>不要</strong> 勾选实体 &mdash; 玩家和箱子必须能走到目标上面</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>为什么不设为实体？</strong>目标是地上的标记。玩家从上面走过，箱子停在上面。
+        如果目标是实体，什么都到不了那里！
+    </div>
+
+    <h2>为箱子编程：视觉提示</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_crate</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>加入一个带有如果/否则检查的 <strong>每一步</strong> 事件：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">每一步</span><br>
+            <span class="block block-control block-indent">如果碰撞 X 偏移: 0 Y 偏移: 0 针对: <span class="block-val">obj_target</span> 取反: &#9744;</span><br>
+            <span class="block block-instance block-indent2">将精灵设为 <span class="block-val">spr_crate_ok</span></span><br>
+            <span class="block block-control block-indent">否则</span><br>
+            <span class="block block-instance block-indent2">将精灵设为 <span class="block-val">spr_crate</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>每一步</strong>。
+        然后在 <em>控制</em> 中找到 <strong>如果碰撞</strong>，X 和 Y 偏移保持 <code>0</code>，
+        把 <strong>针对</strong> 设为 <code>obj_target</code>，<strong>取反</strong> 保持不勾选。
+        在“那么”的情况里放一个 <strong>将精灵设为</strong> 积木 (来自 <em>外观</em>)，选择 <code>spr_crate_ok</code>。
+        再加一个 <strong>否则</strong> 积木 (来自 <em>控制</em>)，在里面放另一个 <strong>将精灵设为</strong> 积木，选择 <code>spr_crate</code>。</p>
+    </div>
+
+    <div class="info">
+        <strong>视觉提示：</strong>箱子在目标上时会变成绿色。被推离后，又会变回原来的颜色。
+        这样玩家就知道哪些箱子放对了！
+    </div>
+
+    <h2>做出游戏控制器</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_controller</code></li>
+            <li>这个对象不需要精灵</li>
+        </ol>
+    </div>
+
+    <h2>为控制器编程：绘制说明</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_controller</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>加入一个 <strong>当绘制时</strong> 事件来显示说明：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-draw block-indent">绘制文本 <span class="block-val">"Push crates onto targets!"</span> 在 x: <span class="block-val">10</span> y: <span class="block-val">10</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当绘制时</strong>。
+        然后在 <em>外观</em> 中找到 <strong>绘制文本</strong>。
+        输入文字 <code>Push crates onto targets!</code>，把 X 设为 <strong>10</strong>，Y 设为 <strong>10</strong>。</p>
+    </div>
+
+    <h2>为控制器编程：重新开始关卡</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">按下按键：R</span><br>
+            <span class="block block-game block-indent">重新开始房间</span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>按下按键</strong>，选择 <strong>R</strong>。
+        然后在 <em>控制</em> 中找到 <strong>重新开始房间</strong>。
+        这样玩家卡住时就能重新开始这个谜题！</p>
+    </div>
+
+    <div class="step">
+        <p>你现在应该有 <strong>2 个事件积木</strong> (绘制 + 按下 R 键)。</p>
+    </div>
+
+    <h2>修改房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_sokoban</code></li>
+            <li>在你想让箱子最后停下的地方放 <code>obj_target</code></li>
+            <li>确保 <strong>目标的数量和箱子的数量相同</strong></li>
+            <li>把 <code>obj_controller</code> 放在房间里的任意位置 (它没有精灵，所以看不见)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>重要：</strong>箱子的数量一定要和目标的数量相同！
+        如果有 2 个箱子，就正好放 2 个目标。
+    </div>
+
+    <div class="highlight">
+        <strong>先放目标！</strong>游戏按照你在房间里放置的顺序来绘制物体，所以在箱子或玩家
+        <em>之后</em> 放的目标会画在它们上面 &mdash; 目标上的箱子会显示成红色而不是绿色，
+        玩家走到目标上时也会像是消失了。所以：先放目标，然后
+        <strong>删掉玩家和箱子，再把它们放到</strong> 上面。
+    </div>
+
+    <h2>关卡布局的例子</h2>
+    <pre>
+W W W W W W W W W W
+W . . . . . . . . W
+W . P . . . C . . W
+W . . W W . . . . W
+W . . W T . . C . W
+W . . . . . W W . W
+W . T . . . . . . W
+W . . . . . . . . W
+W . . . . . . . . W
+W W W W W W W W W W
+
+W = Wall     T = Target
+P = Player   C = Crate
+. = Empty</pre>
+
+    <div class="info">
+        <strong>提示：</strong>从简单的谜题开始！放置对象之前，先在脑子里走一遍路线，
+        确认玩家真的能解开它。
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>用 <strong>方向键</strong> 走动并推箱子</li>
+            <li>把每个箱子推到目标位置上 &mdash; 它会变成 <strong>绿色</strong>！</li>
+            <li>所有箱子都变绿时，你就解开了谜题</li>
+            <li>卡住时按 <strong>R</strong> 重新开始关卡</li>
+            <li>说明显示在屏幕上方</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="text-align: center;"><strong>恭喜！</strong>你的推箱子游戏完成了！</p>
+    </div>
+
+    <h2>挑战的点子</h2>
+    <div class="challenge">
+        <ul>
+            <li><strong>更难的关卡：</strong>做出箱子更多、通道更窄的新房间</li>
+            <li><strong>步数计数器：</strong>加一个变量，数一数玩家走了多少步</li>
+            <li><strong>多个房间：</strong>做几个越来越难的房间，所有箱子放好后用 <code>前往下一个房间</code></li>
+            <li><strong>撤销功能：</strong>记住上一个位置，让玩家按 U 撤销最后一步</li>
+        </ul>
+    </div>
+</body>
+</html>

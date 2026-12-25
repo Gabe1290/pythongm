@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：推箱子</h1>
+
+    <p>现在加入玩家可以推的箱子 &mdash; 这就是推箱子的核心玩法！</p>
+
+    <h2>做出箱子精灵</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>精灵</strong> &rarr; <strong>新建精灵...</strong></li>
+            <li>把它命名为 <code>spr_crate</code> (32&times;32 像素)</li>
+            <li>画一个棕色的箱子</li>
+            <li>按 <strong>Ctrl+S</strong> 保存</li>
+        </ol>
+    </div>
+
+    <h2>做出箱子对象</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_crate</code>，把精灵设为 <code>spr_crate</code></li>
+            <li>勾选 <strong>实体</strong></li>
+        </ol>
+    </div>
+
+    <h2>修改玩家：推箱子</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_player</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>加入一个和 <code>obj_crate</code> 的新碰撞事件：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_crate</span><br>
+            <span class="block block-control block-indent">如果可以推动 <span class="block-val">obj_crate</span> 方向 <span class="block-val">面朝方向</span> 那么 <span class="block-val">推动并前进</span> 否则 <span class="block-val">停止移动</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当碰到</strong>，在下拉菜单中选择 <code>obj_crate</code>。
+        然后在 <em>侦测</em> 中找到 <strong>如果可以推动</strong> &mdash; 这一个积木就会检查箱子能不能
+        朝玩家移动的方向推，并且自己完成推动：
+        在对象下拉菜单中选择 <code>obj_crate</code>，方向保持 <code>面朝方向</code>。
+        积木已经写好了会发生什么：<em>那么推动并前进，否则停止移动</em> &mdash;
+        不需要再填别的。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>推动的原理：</strong>玩家碰到箱子时，引擎会检查箱子后面 (玩家移动的方向) 是否空着。
+        如果空着，箱子就被推动一格。如果后面有墙或另一个箱子，就推不动。
+    </div>
+
+    <h2>为箱子编程：在墙前停下</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_crate</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>加入一个和 <code>obj_wall</code> 的碰撞事件：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_wall</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+        <p>这样箱子碰到墙时就会停下。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>修改房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_sokoban</code></li>
+            <li>在房间里放 2&ndash;3 个 <code>obj_crate</code></li>
+            <li>确保每个箱子周围都有空间可以推动</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>提示：</strong>不要把箱子紧贴着墙角放 &mdash; 那样它马上就推不动了！
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>走到箱子旁边，用 <strong>方向键</strong> 推它</li>
+            <li>箱子被推一次就移动一格</li>
+            <li>箱子碰到墙会停下</li>
+            <li>如果箱子后面有另一个箱子或墙，就推不动</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入目标，完成游戏！
+    </div>
+</body>
+</html>
