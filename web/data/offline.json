@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "fc3d577d61c6e84e",
- "bytes": 5615779,
+ "version": "4822134728b8131e",
+ "bytes": 5615767,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -1570,8 +1570,8 @@
   },
   {
    "path": "data/tutorials/zh/04_breakout/03_paddle_and_ball.html",
-   "size": 8122,
-   "sha256": "07cb62de506e7500bf116268238b3cb250e20bec6e7aab65c693a81e5808b197"
+   "size": 8110,
+   "sha256": "e5c8ec5112af924b20e33699d4142eb19e7567e98370d2476a27c338ff886417"
   },
   {
    "path": "data/tutorials/zh/04_breakout/04_first_room.html",
