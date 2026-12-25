@@ -145,13 +145,11 @@ Solides.
   instance** désigne la bombe. Les quatre blocs s'exécutent dans l'ordre : perdre
   une vie, la bombe disparaît, arrêt, retour au départ. Sans **arrêter le
   mouvement**, le héros continue de bouger si une touche est maintenue.
-- 5f, le but : le bloc **If** demande combien de gemmes existent (*count of
-  object obj_gem == 0*). Les blocs placés dans son emplacement **then** se passent
-  quand la réponse est oui, ceux de son emplacement **else** quand elle est non.
+- 5f, le but : le bloc **Si** demande combien de gemmes existent (*nombre d'objets
+  obj_gem == 0*). Les blocs placés dans son emplacement **alors** se passent
+  quand la réponse est oui, ceux de son emplacement **sinon** quand elle est non.
   C'est la seule idée nouvelle de la leçon : prends ton temps. La case d'objet du
-  bloc commence vide ; les élèves choisissent `obj_gem` dans sa liste. Ses
-  mots (If, count of, then, else) restent en anglais même quand l'IDE est en
-  français.
+  bloc commence vide ; les élèves choisissent `obj_gem` dans sa liste.
 - 5g, fin de partie : le bloc **Autre événement** a une liste déroulante ; choisis
   **Plus de vies**. **Redémarrer le Jeu** recommence tout : score 0, 3 vies, toutes
   les gemmes, portes, clés, cœurs et bombes reviennent (vérifié dans le moteur de
@@ -215,8 +213,8 @@ de sortie.
 | Le héros est coincé dans un chemin | Le chemin fait un carré de large. Élargis-le |
 | La clé ne fait rien | **Détruire toutes les instances de** obj_door manque ou vise le mauvais objet |
 | La porte ne peut jamais s'ouvrir | La clé est derrière la porte. Déplace-la |
-| Le but dit toujours « Collect every gem first! » | Une gemme est quelque part d'inatteignable, ou le nombre du bloc **If** n'est pas 0 |
-| Le but gagne tout de suite | Le bloc **If** manque, ou son objet n'est pas obj_gem (sa case commence vide) |
+| Le but dit toujours « Ramasse toutes les gemmes d'abord ! » | Une gemme est quelque part d'inatteignable, ou le nombre du bloc **Si** n'est pas 0 |
+| Le but gagne tout de suite | Le bloc **Si** manque, ou son objet n'est pas obj_gem (sa case commence vide) |
 | La bombe ne fait rien | L'événement est sur le héros : **Quand collision avec** obj_bomb |
 | Le héros ne peut pas esquiver une bombe | La bombe bloque tout le chemin. Mets-la au bord |
 | Les portes restent après la clé dans le navigateur | Ancienne version de l'export. Mets PyGameMaker à jour et exporte de nouveau |

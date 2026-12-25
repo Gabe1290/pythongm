@@ -110,7 +110,7 @@ Ouvre **obj_hero**.
 | **Quand collision avec** obj_wall | **arrêter le mouvement** |
 | **Quand collision avec** obj_door | **arrêter le mouvement** |
 
-> TIP : fais un clic droit sur un bloc pour le **dupliquer**. C'est plus rapide
+> TIP : fais un clic droit sur un bloc et choisis **Dupliquer**. C'est plus rapide
 > que de glisser un nouveau bloc à chaque fois.
 
 > DONE : appuie sur **F5**. Le héros marche et s'arrête devant les murs et les
@@ -161,20 +161,19 @@ ajoute cet événement :
 ### 5f. Le but (6 min)
 
 Ouvre **obj_goal**. Celui-ci pose une question : reste-t-il des gemmes ?
-Utilise le bloc **If**. Il a deux emplacements : **then** (quand la réponse est
-oui) et **else** (quand la réponse est non).
+Utilise le bloc **Si**. Il a deux emplacements : **alors** (quand la réponse est
+oui) et **sinon** (quand la réponse est non).
 
 | Où | Blocs |
 |---|---|
 | L'événement | **Quand collision avec** obj_hero |
-| Sous l'événement | **If** count of object : choisis `obj_gem` dans la liste, garde `==`, et mets le nombre **0** |
-| Dans **then** | **Afficher message** « Tu as gagné ! », puis **Redémarrer le Jeu** en dessous |
-| Dans **else** | **Afficher message** « Ramasse toutes les gemmes d'abord ! » |
+| Sous l'événement | **Si** nombre d'objets : choisis `obj_gem` dans la liste, garde `==`, et mets le nombre **0** |
+| Dans **alors** | **Afficher message** « Tu as gagné ! », puis **Redémarrer le Jeu** en dessous |
+| Dans **sinon** | **Afficher message** « Ramasse toutes les gemmes d'abord ! » |
 
-> INFO : la case d'objet du bloc **If** commence vide — clique
+> INFO : la case d'objet du bloc **Si** commence vide — clique
 > dedans et choisis `obj_gem` dans la liste. S'il ne reste aucune gemme (0), les
-> blocs dans **then** se passent, sinon ceux dans **else** se passent. (Les mots
-> du bloc restent en anglais, même en français.)
+> blocs dans **alors** se passent, sinon ceux dans **sinon** se passent.
 
 ### 5g. Fin de partie (2 min)
 

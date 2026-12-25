@@ -25,6 +25,8 @@ spec.loader.exec_module(bjw)
 SETS = [(JUNIOR, bjw.PAGES, None)] + [(JUNIOR / "lessons" / n, l["pages"], l["extra"]) for n, l in bjw.LESSONS.items()]
 SOURCES = [(d, kind, page, extra, lang) for d, pages, extra in SETS for kind, page in pages.items()
            for lang in bjw.MORE if (d / f"{kind}.{lang}.md").is_file()]
+# French was written by hand before these checks existed; it gets the interface check too.
+QUOTED = SOURCES + [(d, kind, page, extra, "fr") for d, pages, extra in SETS for kind, page in pages.items()]
 IMG = re.compile(r'!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
 I18N = (ROOT / "editors" / "object_editor" / "blockly" / "blockly_i18n.js").read_text(encoding="utf-8")
 
@@ -43,6 +45,20 @@ def _block(lang, key):
     section = re.search(r"\n    ['\"]?" + lang + r"['\"]?: \{(.*?)\n    \}", body, re.S).group(1)
     m = re.search(r"['\"]" + re.escape(key) + r"['\"]\s*:\s*(['\"])(.*?)(?<!\\)\1", section)
     return m.group(2).rstrip(" :")
+
+
+def _block_text(lang, english):
+    """A hand-written block's text (BLOCK_TEXT_MESSAGES, keyed by its English text)."""
+    i = I18N.index("const BLOCK_TEXT_MESSAGES = {")
+    body = I18N[i:I18N.index("\n};", i)]
+    section = re.search(r"\n    ['\"]?" + lang + r"['\"]?: \{(.*?)\n    \}", body, re.S).group(1)
+    return re.search(r"\"" + re.escape(english) + r"\"\s*:\s*(['\"])(.*?)\1", section).group(2)
+
+
+def _action_block(lang, action):
+    """A generated action block's label (the same table the Blockly editor is built from)."""
+    from config.blockly_action_defs import build_action_defs
+    return {d["name"]: d["display_name"] for d in build_action_defs(lang)}[action]
 
 
 def _blockly_msg(lang, key):
@@ -108,6 +124,17 @@ def _expected(lang, english):
     for en, source in WORDS.items():
         if en in english:
             out[en] = ts[source]
+    for en, key in {"**If**": "test_expression_if", "**then**": "test_expression_then",
+                    "**else**": "test_expression_else"}.items():
+        if en in english:
+            out[en.strip("*")] = _block(lang, key)
+    if "No More Lives" in english:
+        out["No More Lives"] = _block(lang, "event_other_opt_no_more_lives")
+    if "count of object" in english:
+        out["count of object"] = _block_text(lang, "count of object")
+    for en, action in {"Jump to Start Position": "jump_to_start", "Restart Game": "restart_game"}.items():
+        if en in english:
+            out[en] = _action_block(lang, action)
     if "**Duplicate**" in english:
         out["Duplicate"] = _blockly_msg(lang, "DUPLICATE_BLOCK")
     if re.search(r"\*\*Solid\*\*", english):
@@ -140,7 +167,7 @@ def test_same_shape_as_english(src):
         assert path.startswith("images/en/") and (JUNIOR / path).is_file(), path
 
 
-@pytest.mark.parametrize("src", SOURCES, ids=_ids)
+@pytest.mark.parametrize("src", QUOTED, ids=_ids)
 def test_the_interface_is_quoted_as_the_ide_shows_it(src):
     d, kind, page, extra, lang = src
     en, md = _read(d / f"{kind}.en.md"), _read(d / f"{kind}.{lang}.md")
@@ -156,6 +183,8 @@ def test_the_expected_words_are_read_from_real_tables():
     assert exp["Assets > Create Sprite"] == "Ressourcen > Sprite erstellen"
     assert len(exp) >= 10
     assert _blockly_msg("de", "DUPLICATE_BLOCK") == "Kopieren"
+    assert _block_text("de", "count of object") == "Anzahl der Objekte"
+    assert _action_block("ru", "restart_game") == "Перезапустить игру"
     assert _blockly_msg("ru", "DUPLICATE_BLOCK") == "Дублировать"
 
 

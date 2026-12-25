@@ -45,7 +45,7 @@ téléphone !
 
 - [ ] Clique sur **Enregistrer**.
 
-> TIP : fais un clic droit sur un bloc pour le **dupliquer**. C'est plus rapide
+> TIP : fais un clic droit sur un bloc et choisis **Dupliquer**. C'est plus rapide
 > que de glisser un nouveau bloc à chaque fois.
 
 > INFO : un signe moins fait aller le héros vers la gauche ou vers le haut. Un

@@ -71,8 +71,8 @@ les élèves sont créatifs : protège ce temps.
 
 **Partie 2, le dessin.** Créer un sprite ouvre une image vide de 32 sur 32 dans
 l'éditeur de sprites. Rappelle aux élèves de cliquer sur Enregistrer dans
-l'éditeur. Un nom de sprite déjà utilisé donne un message « Name Already Used »
-(affiché en anglais pour l'instant) au lieu d'écraser l'ancien.
+l'éditeur. Un nom de sprite déjà utilisé donne un message « Nom déjà utilisé » au lieu
+d'écraser l'ancien.
 
 **Partie 3, le héros.** Six événements : quatre flèches maintenues, Aucune
 touche, et une collision avec `obj_wall`. Les lignes se copient : clic droit >

@@ -469,7 +469,7 @@ def test_block_labels_in_the_student_sheets_are_the_real_ones():
                   "Up Arrow", "Down Arrow"):
         assert label in en_src or label in i18n, label
         assert label in en_student, label
-    # The nested If block (hand-written, English labels in every language).
+    # The nested If block (hand-written; translated through blockly_i18n.js: Si / alors / sinon).
     blocks_js = (blockly / "blockly_blocks.js").read_text(encoding="utf-8")
     if_block = blocks_js[blocks_js.index("Blockly.Blocks['if_condition']"):][:3500]
     for word in ('"If"', '"count of"', '"then"', '"else"'):
@@ -477,8 +477,9 @@ def test_block_labels_in_the_student_sheets_are_the_real_ones():
     # Its object box is a drop-down that starts empty (2026-11-18), so the
     # sheets say to pick obj_gem from the list, not to type it over obj_coin.
     assert 'ifConditionObjectField([])' in if_block
-    for student in (en_student, fr_student):
-        for word in ("**If**", "**then**", "**else**", "`obj_gem`", "`==`"):
+    for student, words in ((en_student, ("**If**", "**then**", "**else**")),
+                           (fr_student, ("**Si**", "**alors**", "**sinon**"))):
+        for word in words + ("`obj_gem`", "`==`"):
             assert word in student, word
         for gone in ("obj_coin", "type `obj_gem`", "écris `obj_gem`"):
             assert gone not in student, gone
