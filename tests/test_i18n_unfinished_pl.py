@@ -94,7 +94,7 @@ def test_every_message_has_a_real_non_empty_translation():
                 f"[{context}] {source!r}: translation equals the English source"
             )
         checked += 1
-    assert checked == 1992, checked  # +2 events-list summary "{0}: {1}" + "Applies to: {0}" (2026-12-23), +1 Preferences "Show toolbar" checkbox (2026-12-23), +2 object editor Depth label + tooltip (2026-12-23), +2 HTML5 export Save As title + web-page filter (2026-12-22), +6 tidy-old-example-copies question and status (SamplesMixin + PyGameMakerIDE, 2026-12-18), +16 Examples dialog, button, menu entry and theme names (2026-12-18), +5 unsaved-example title, dialog and text (PyGameMakerIDE + ProjectActionsMixin, 2026-12-18), +4 Create-a-room-first dialog, title + text under PyGameMakerIDE and TestGameMixin (2026-12-18), +70 background paint editor + Tile Palette "Tile H:" (2026-12-11), +15 Save Project As name + location dialog (2026-12-08), +1 update kept-old note (2026-12-07), +4 update restart question (2026-12-07), +4 update self-test + swap (2026-12-07), +10 update Install flow (2026-12-07), +14 update notice, Help > Check for Updates, Preferences > Updates (2026-12-07), +7 Events panel keyboard labels (2026-12-05), +2 Events list then/else branch rows (2026-12-04), +10 parameter-summary words (2026-11-22), +4 Thymio picker labels: Category / Parameters / parameter count (2026-11-22), +6 Stop Thymio robot menu entry and messages (2026-11-22), +36 strings translated through ide.tr() (micro:bit export dialogs + one export error, 2026-11-21), +135 mixin/base-class strings filed under the concrete classes that run them (121 copied + 14 new, 2026-11-21), +10 ActionConfigDialog / ConditionalActionEditor expression-help strings (catch-up to fr, 2026-11-21), +5 Open Roberta export dialog strings (2026-11-19), +30 ThymioDiagramWidget (2026-11-06, closing the fr-reference context gap), +3 Thymio activity-sheet sample names (2026-11-03), +16 'Send to Thymio robot' (File menu) dialogs and status lines (2026-11-02), +1 Thymio hardware-test sample name (2026-11-02), +1 Preferences extension UI toggle checkbox (2026-11-02), +1 Create Sprite menu entry (2026-10-16), +2 Save As "Replace Project?" dialog, +1 HTML5 export crash dialog, +4 folder-based Open Project (2026-10-07)
+    assert checked == 2037, checked  # +16 asset-tree category menu, one whole sentence per type (2026-12-25), +29 Welcome-tab sample titles (2026-12-25), +2 events-list summary "{0}: {1}" + "Applies to: {0}" (2026-12-23), +1 Preferences "Show toolbar" checkbox (2026-12-23), +2 object editor Depth label + tooltip (2026-12-23), +2 HTML5 export Save As title + web-page filter (2026-12-22), +6 tidy-old-example-copies question and status (SamplesMixin + PyGameMakerIDE, 2026-12-18), +16 Examples dialog, button, menu entry and theme names (2026-12-18), +5 unsaved-example title, dialog and text (PyGameMakerIDE + ProjectActionsMixin, 2026-12-18), +4 Create-a-room-first dialog, title + text under PyGameMakerIDE and TestGameMixin (2026-12-18), +70 background paint editor + Tile Palette "Tile H:" (2026-12-11), +15 Save Project As name + location dialog (2026-12-08), +1 update kept-old note (2026-12-07), +4 update restart question (2026-12-07), +4 update self-test + swap (2026-12-07), +10 update Install flow (2026-12-07), +14 update notice, Help > Check for Updates, Preferences > Updates (2026-12-07), +7 Events panel keyboard labels (2026-12-05), +2 Events list then/else branch rows (2026-12-04), +10 parameter-summary words (2026-11-22), +4 Thymio picker labels: Category / Parameters / parameter count (2026-11-22), +6 Stop Thymio robot menu entry and messages (2026-11-22), +36 strings translated through ide.tr() (micro:bit export dialogs + one export error, 2026-11-21), +135 mixin/base-class strings filed under the concrete classes that run them (121 copied + 14 new, 2026-11-21), +10 ActionConfigDialog / ConditionalActionEditor expression-help strings (catch-up to fr, 2026-11-21), +5 Open Roberta export dialog strings (2026-11-19), +30 ThymioDiagramWidget (2026-11-06, closing the fr-reference context gap), +3 Thymio activity-sheet sample names (2026-11-03), +16 'Send to Thymio robot' (File menu) dialogs and status lines (2026-11-02), +1 Thymio hardware-test sample name (2026-11-02), +1 Preferences extension UI toggle checkbox (2026-11-02), +1 Create Sprite menu entry (2026-10-16), +2 Save As "Replace Project?" dialog, +1 HTML5 export crash dialog, +4 folder-based Open Project (2026-10-07)
 
 
 def test_diacritics_survive():
@@ -108,6 +108,22 @@ def test_diacritics_survive():
     assert len(found) >= 6, found
 
 
+def _source(message_xml):
+    import html
+    m = re.search(r"<source>(.*?)</source>", message_xml, re.S)
+    return html.unescape(m.group(1)) if m else None
+
+
+def _sample_titles():
+    import json
+    data = json.loads((REPO_ROOT / "examples" / "index.json").read_text(encoding="utf-8"))
+    entries = data if isinstance(data, list) else data.get("examples", [])
+    return {e["title"] for e in entries if isinstance(e, dict) and e.get("title")}
+
+
+_SAMPLE_TITLES = _sample_titles()
+
+
 def test_context_and_message_count_matches_fr_reference():
     """pygm2_pl.ts must cover exactly the same (located-active) contexts
     and message count as the fr reference it was built from -- zero
@@ -117,8 +133,10 @@ def test_context_and_message_count_matches_fr_reference():
     fr_contexts = {}
     for ctx_body in re.findall(r"<context>(.*?)</context>", fr_content, re.S):
         name = re.search(r"<name>(.*?)</name>", ctx_body).group(1)
+        # sample titles come from examples/index.json, not a tr() literal, so French files
+        # some of them without a <location>; they are used all the same (2026-12-25)
         active = [m for m in re.findall(r"<message>(.*?)</message>", ctx_body, re.S)
-                  if "<location" in m]
+                  if "<location" in m or (name == "WelcomeTab" and _source(m) in _SAMPLE_TITLES)]
         if active:
             fr_contexts[name] = len(active)
 

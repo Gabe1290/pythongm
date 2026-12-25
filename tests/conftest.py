@@ -163,6 +163,42 @@ def dispose_qt_widget(widget, rounds=3):
             app.processEvents()
 
 
+def use_language_without_widget_walk(monkeypatch):
+    """Return ``use(code)``: the IDE in language ``code`` for this test, English after it.
+
+    ``LanguageManager.set_language`` sends LanguageChange to every widget in
+    ``app.allWidgets()``; late in one long pytest process that list can hold a widget
+    an earlier test freed, and PySide segfaults (it killed a CI chunk on 2026-12-25).
+    This installs the same .qm files directly and sets the manager's current language,
+    which is all ``self.tr()`` and ``core.ui_names`` read. Widgets made after ``use()``
+    come up translated; nothing else is touched.
+    """
+    from PySide6.QtCore import QTranslator
+    from PySide6.QtWidgets import QApplication
+    from core.language_manager import get_language_manager
+    app = QApplication.instance() or QApplication([])
+    manager = get_language_manager()
+    installed = []
+
+    def drop():
+        while installed:
+            app.removeTranslator(installed.pop())
+
+    def use(code):
+        drop()
+        monkeypatch.setattr(manager, "current_language", code)
+        if code != "en":
+            for tf in manager._get_translation_files(code):
+                translator = QTranslator()
+                assert translator.load(str(tf)), tf
+                app.installTranslator(translator)
+                installed.append(translator)
+
+    monkeypatch.setattr(manager, "set_language", lambda code: (use(code), True)[1])
+    use.drop = drop
+    return use
+
+
 # PIL/Pillow detection
 try:
     from PIL import Image as _PIL_Image  # noqa: F401

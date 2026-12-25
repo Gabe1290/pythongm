@@ -59,14 +59,12 @@ def test_a_key_written_another_way_finds_the_picker_event():
 
 
 @pytest.fixture
-def lang():
-    """The IDE switched to a language; English afterwards."""
-    from PySide6.QtWidgets import QApplication
-    QApplication.instance() or QApplication([])
-    from core.language_manager import get_language_manager
-    manager = get_language_manager()
-    yield manager.set_language
-    manager.set_language("en")
+def lang(monkeypatch):
+    """The IDE switched to a language; English afterwards (without the widget walk, see conftest)."""
+    from conftest import use_language_without_widget_walk
+    use = use_language_without_widget_walk(monkeypatch)
+    yield use
+    use.drop()
     from core.ui_names import clear_ui_translations
     clear_ui_translations()
 

@@ -11,7 +11,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest
 
-from conftest import skip_without_pyside6, dispose_qt_widget
+from conftest import skip_without_pyside6, dispose_qt_widget, use_language_without_widget_walk
 
 pytestmark = skip_without_pyside6
 
@@ -37,10 +37,9 @@ def lang(monkeypatch):
     real = editions.get_current_edition()
     monkeypatch.setattr(editions, "get_current_edition",
                         lambda: {**real, "hidden_asset_categories": frozenset()})
-    from core.language_manager import get_language_manager
-    manager = get_language_manager()
-    yield manager.set_language
-    manager.set_language("en")
+    use = use_language_without_widget_walk(monkeypatch)
+    yield use
+    use.drop()
 
 
 def _menu_texts(asset_type, monkeypatch):
