@@ -192,6 +192,7 @@ nombre_proyecto/
 ### Guías
 - [Editor web](Web-Editor_es) - PyGameMaker en un navegador web, nada que instalar (niveles Junior y Principiante)
 - [Laberinto 3, nivel a nivel](Course-maze-3_es) y [Laberinto 3 con Blockly](Course-maze-3-blockly_es) - Un curso de siete lecciones sobre el ejemplo «Laberinto — Nivel 3» (las lecciones existen en inglés y en francés)
+- [Edición Junior: ficha del alumno](Junior-Student-Handout_es) y [guía para docentes](Junior-Teacher-Guide_es) - Usar la edición Junior simplificada con alumnos de 8 a 9 años
 - [Editor de Objetos](Editor_Objetos_es) - Trabajar con objetos del juego
 - [Editor de Salas](Editor_Salas_es) - Diseñar niveles
 - [Editor de Sprites](Sprite-Editor_es) - Dibujar y animar sprites
