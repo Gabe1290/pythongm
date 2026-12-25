@@ -118,6 +118,7 @@ def test_french_overlay_really_translates():
     assert len(fr["blockly"]) > 100 and len(fr["names"]["actions"]) > 100
     assert fr["names"]["events"]["create"] == "Création"
     assert fr["names"]["categories"]["Movement"] == "Mouvement"
+    assert fr["names"]["mouse"]["mouse_left_press"] == "Souris <bouton gauche>"
 
 
 # ------------------------------------------------------------------ the real page
@@ -170,6 +171,9 @@ def test_the_page_in_french(site, tmp_path, browser_page):
     assert "Mouvement" in options
     assert page.eval_on_selector(".addEvent option", "o => o.textContent") == "+ Ajouter un événement…"
     assert "Événements" in page.eval_on_selector_all(".addEvent optgroup", "els => els.map(e => e.label)")
+    # mouse events in French too (they came straight from events.json's English names)
+    added = page.eval_on_selector_all(".addEvent option", "els => els.map(e => e.textContent)")
+    assert "Souris globale <bouton gauche>" in added, added
 
 
 @needs_browser

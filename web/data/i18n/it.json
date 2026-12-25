@@ -3383,6 +3383,31 @@
    "no_more_lives": "Vite esaurite",
    "no_more_health": "Salute esaurita",
    "animation_end": "Fine dell'animazione"
+  },
+  "mouse": {
+   "mouse_left_press": "Mouse <tasto sinistro>",
+   "mouse_left_release": "Mouse <sinistro rilasciato>",
+   "mouse_left_down": "Mouse <sinistro tenuto>",
+   "mouse_right_press": "Mouse <tasto destro>",
+   "mouse_right_release": "Mouse <destro rilasciato>",
+   "mouse_right_down": "Mouse <destro tenuto>",
+   "mouse_middle_press": "Mouse <tasto centrale>",
+   "mouse_middle_release": "Mouse <centrale rilasciato>",
+   "mouse_wheel_up_wheel": "Mouse <rotella su>",
+   "mouse_wheel_down_wheel": "Mouse <rotella giù>",
+   "mouse_enter": "Mouse <entrata>",
+   "mouse_leave": "Mouse <uscita>",
+   "mouse_hover": "Mouse <sopra>",
+   "mouse_move": "Mouse <movimento>",
+   "mouse_left_global_press": "Mouse globale <tasto sinistro>",
+   "mouse_left_global_release": "Mouse globale <sinistro rilasciato>",
+   "mouse_right_global_press": "Mouse globale <tasto destro>",
+   "mouse_right_global_release": "Mouse globale <destro rilasciato>",
+   "mouse_left_double_click": "Mouse <doppio clic sinistro>",
+   "mouse_right_double_click": "Mouse <doppio clic destro>",
+   "mouse_drag_start": "Mouse <inizio trascinamento>",
+   "mouse_drag": "Mouse <trascinamento>",
+   "mouse_drag_end": "Mouse <fine trascinamento>"
   }
  }
 }

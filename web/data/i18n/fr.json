@@ -3254,6 +3254,31 @@
    "no_more_lives": "Plus de vies",
    "no_more_health": "Plus de santé",
    "animation_end": "Fin de l'animation"
+  },
+  "mouse": {
+   "mouse_left_press": "Souris <bouton gauche>",
+   "mouse_left_release": "Souris <gauche relâché>",
+   "mouse_left_down": "Souris <gauche maintenu>",
+   "mouse_right_press": "Souris <bouton droit>",
+   "mouse_right_release": "Souris <droit relâché>",
+   "mouse_right_down": "Souris <droit maintenu>",
+   "mouse_middle_press": "Souris <bouton du milieu>",
+   "mouse_middle_release": "Souris <milieu relâché>",
+   "mouse_wheel_up_wheel": "Souris <molette vers le haut>",
+   "mouse_wheel_down_wheel": "Souris <molette vers le bas>",
+   "mouse_enter": "Souris <entrée>",
+   "mouse_leave": "Souris <sortie>",
+   "mouse_hover": "Souris <survol>",
+   "mouse_move": "Souris <mouvement>",
+   "mouse_left_global_press": "Souris globale <bouton gauche>",
+   "mouse_left_global_release": "Souris globale <gauche relâché>",
+   "mouse_right_global_press": "Souris globale <bouton droit>",
+   "mouse_right_global_release": "Souris globale <droit relâché>",
+   "mouse_left_double_click": "Souris <double-clic gauche>",
+   "mouse_right_double_click": "Souris <double-clic droit>",
+   "mouse_drag_start": "Souris <début du glisser>",
+   "mouse_drag": "Souris <glisser>",
+   "mouse_drag_end": "Souris <fin du glisser>"
   }
  }
 }

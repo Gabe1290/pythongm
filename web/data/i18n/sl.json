@@ -3390,6 +3390,31 @@
    "no_more_lives": "Ni več življenj",
    "no_more_health": "Ni več zdravja",
    "animation_end": "Konec animacije"
+  },
+  "mouse": {
+   "mouse_left_press": "Miška <levi gumb>",
+   "mouse_left_release": "Miška <levi spuščen>",
+   "mouse_left_down": "Miška <levi držan>",
+   "mouse_right_press": "Miška <desni gumb>",
+   "mouse_right_release": "Miška <desni spuščen>",
+   "mouse_right_down": "Miška <desni držan>",
+   "mouse_middle_press": "Miška <srednji gumb>",
+   "mouse_middle_release": "Miška <srednji spuščen>",
+   "mouse_wheel_up_wheel": "Miška <kolesce navzgor>",
+   "mouse_wheel_down_wheel": "Miška <kolesce navzdol>",
+   "mouse_enter": "Miška <vstop>",
+   "mouse_leave": "Miška <izhod>",
+   "mouse_hover": "Miška <nad>",
+   "mouse_move": "Miška <premik>",
+   "mouse_left_global_press": "Globalna miška <levi gumb>",
+   "mouse_left_global_release": "Globalna miška <levi spuščen>",
+   "mouse_right_global_press": "Globalna miška <desni gumb>",
+   "mouse_right_global_release": "Globalna miška <desni spuščen>",
+   "mouse_left_double_click": "Miška <levi dvojni klik>",
+   "mouse_right_double_click": "Miška <desni dvojni klik>",
+   "mouse_drag_start": "Miška <začetek vlečenja>",
+   "mouse_drag": "Miška <vlečenje>",
+   "mouse_drag_end": "Miška <konec vlečenja>"
   }
  }
 }

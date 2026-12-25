@@ -3432,6 +3432,31 @@
    "no_more_lives": "Жизни закончились",
    "no_more_health": "Здоровье закончилось",
    "animation_end": "Конец анимации"
+  },
+  "mouse": {
+   "mouse_left_press": "Мышь <левая кнопка>",
+   "mouse_left_release": "Мышь <левая отпущена>",
+   "mouse_left_down": "Мышь <левая удерживается>",
+   "mouse_right_press": "Мышь <правая кнопка>",
+   "mouse_right_release": "Мышь <правая отпущена>",
+   "mouse_right_down": "Мышь <правая удерживается>",
+   "mouse_middle_press": "Мышь <средняя кнопка>",
+   "mouse_middle_release": "Мышь <средняя отпущена>",
+   "mouse_wheel_up_wheel": "Мышь <колесо вверх>",
+   "mouse_wheel_down_wheel": "Мышь <колесо вниз>",
+   "mouse_enter": "Мышь <вход>",
+   "mouse_leave": "Мышь <выход>",
+   "mouse_hover": "Мышь <наведение>",
+   "mouse_move": "Мышь <движение>",
+   "mouse_left_global_press": "Глобальная мышь <левая кнопка>",
+   "mouse_left_global_release": "Глобальная мышь <левая отпущена>",
+   "mouse_right_global_press": "Глобальная мышь <правая кнопка>",
+   "mouse_right_global_release": "Глобальная мышь <правая отпущена>",
+   "mouse_left_double_click": "Мышь <двойной щелчок левой>",
+   "mouse_right_double_click": "Мышь <двойной щелчок правой>",
+   "mouse_drag_start": "Мышь <начало перетаскивания>",
+   "mouse_drag": "Мышь <перетаскивание>",
+   "mouse_drag_end": "Мышь <конец перетаскивания>"
   }
  }
 }

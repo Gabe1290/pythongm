@@ -3354,6 +3354,31 @@
    "no_more_lives": "Sin vidas",
    "no_more_health": "Sin salud",
    "animation_end": "Fin de la animación"
+  },
+  "mouse": {
+   "mouse_left_press": "Ratón <botón izquierdo>",
+   "mouse_left_release": "Ratón <izquierdo soltado>",
+   "mouse_left_down": "Ratón <izquierdo mantenido>",
+   "mouse_right_press": "Ratón <botón derecho>",
+   "mouse_right_release": "Ratón <derecho soltado>",
+   "mouse_right_down": "Ratón <derecho mantenido>",
+   "mouse_middle_press": "Ratón <botón central>",
+   "mouse_middle_release": "Ratón <central soltado>",
+   "mouse_wheel_up_wheel": "Ratón <rueda arriba>",
+   "mouse_wheel_down_wheel": "Ratón <rueda abajo>",
+   "mouse_enter": "Ratón <entrar>",
+   "mouse_leave": "Ratón <salir>",
+   "mouse_hover": "Ratón <encima>",
+   "mouse_move": "Ratón <mover>",
+   "mouse_left_global_press": "Ratón global <botón izquierdo>",
+   "mouse_left_global_release": "Ratón global <izquierdo soltado>",
+   "mouse_right_global_press": "Ratón global <botón derecho>",
+   "mouse_right_global_release": "Ratón global <derecho soltado>",
+   "mouse_left_double_click": "Ratón <doble clic izquierdo>",
+   "mouse_right_double_click": "Ratón <doble clic derecho>",
+   "mouse_drag_start": "Ratón <inicio de arrastre>",
+   "mouse_drag": "Ratón <arrastre>",
+   "mouse_drag_end": "Ratón <fin de arrastre>"
   }
  }
 }

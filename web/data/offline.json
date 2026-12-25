@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "d434572b5665a5e5",
- "bytes": 5389305,
+ "version": "34b1a13e6627f9ea",
+ "bytes": 5401488,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -215,53 +215,53 @@
   },
   {
    "path": "data/events.json",
-   "size": 18447,
-   "sha256": "a57c0a1b22653d0b87f5d03dfda151e4a598417870db9a099630be7c450b8059"
+   "size": 18734,
+   "sha256": "1f629515789e4f0d39e8eb3aa95e441493bfefc0af9efff9eaf5733d6be54e5d"
   },
   {
    "path": "data/i18n/de.json",
-   "size": 89083,
-   "sha256": "c488eb31387a85f0210914f01159cfcecfedd245b8facb2510190a659ab2c8d7"
+   "size": 90258,
+   "sha256": "7c26b76ac57da4e65b1b29228a72f439865eaba657228e19e5430aaacae89ef8"
   },
   {
    "path": "data/i18n/es.json",
-   "size": 91541,
-   "sha256": "efbe9549b5a57fea2c45266c1ff9cb87b682b85edb935e52af03ae864e2fb731"
+   "size": 92768,
+   "sha256": "08d752471f76e560e31b1b59176c75818d0361711e078e6daafd8f0815399165"
   },
   {
    "path": "data/i18n/fr.json",
-   "size": 89167,
-   "sha256": "af32799c6a08242698d7553767b4222094b5aaa9902ad5c8a338f3657636c78c"
+   "size": 90398,
+   "sha256": "d53bcfa9a0155ecb2007a78cc04fdfee468f4aa202ef1efd567077ea3af23915"
   },
   {
    "path": "data/i18n/it.json",
-   "size": 91251,
-   "sha256": "61959696cf74ea2663d1d7f3b506ae285121607ff4b774b996f59a4964429580"
+   "size": 92469,
+   "sha256": "b534ac97a7554e065422a39c93d0261688016844ceaf8149557118e88be368f2"
   },
   {
    "path": "data/i18n/pl.json",
-   "size": 71329,
-   "sha256": "04a4a5eda2c0ddc5cd8dd0b525df91e75848130b063534bdd734b9649e1f0b06"
+   "size": 72554,
+   "sha256": "17675c8ff61cf7cc6b78e1e1ed841d8f4250b5997b7e2cbc1456bacf988b99f1"
   },
   {
    "path": "data/i18n/pt.json",
-   "size": 90224,
-   "sha256": "f78ba104cac198627cf247207f5d1130de1e73ab4951f80f70f30adb9b0db557"
+   "size": 91419,
+   "sha256": "a0e2a56352585c57b8f8bfb637cfe766e44d27d3e287cad4b6adba2b2c3a580c"
   },
   {
    "path": "data/i18n/ru.json",
-   "size": 120193,
-   "sha256": "df597f490100f60f47aa27df0cb79b126e4cdd6146db0c9ae568d8a9420a7643"
+   "size": 121829,
+   "sha256": "6b3b971b2926001dcdb00592e03c83f7dfb293b8a231ed0782aa246e2d7d3ad0"
   },
   {
    "path": "data/i18n/sl.json",
-   "size": 86832,
-   "sha256": "f16b0bc413cbece3b3ed73d06ba4ec24cec8422e835f01103ad447ec8dbce2ce"
+   "size": 88026,
+   "sha256": "dbdbd367cc1b9f3d340386ec4f9e1895953316c2ad018a8df5bf33edf17021a8"
   },
   {
    "path": "data/i18n/uk.json",
-   "size": 117923,
-   "sha256": "e7c1b3ac8f15cfa693c3fc2daed22d11d35e2756615f7349cefe55a00e1129a8"
+   "size": 119549,
+   "sha256": "d56bb9b0b39d139c83730959aa1bc464e8c200a3c405af98c92fb1cda1eda584"
   },
   {
    "path": "data/pyodide.json",
@@ -1560,8 +1560,8 @@
   },
   {
    "path": "src/localize.js",
-   "size": 2363,
-   "sha256": "ae3fb4d5e23790edc815d9f647d550af462775fc035aeee4030a8ad0789c86a3"
+   "size": 2532,
+   "sha256": "57f40b3fd8548da84fd4f054b7e803ca8f41b3a09e1b969186ec9b886e9f30f0"
   },
   {
    "path": "src/new_project.js",

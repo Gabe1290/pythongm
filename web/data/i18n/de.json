@@ -3299,6 +3299,31 @@
    "no_more_lives": "Keine Leben mehr",
    "no_more_health": "Keine Gesundheit mehr",
    "animation_end": "Animationsende"
+  },
+  "mouse": {
+   "mouse_left_press": "Maus <Linke Taste>",
+   "mouse_left_release": "Maus <Links losgelassen>",
+   "mouse_left_down": "Maus <Links gehalten>",
+   "mouse_right_press": "Maus <Rechte Taste>",
+   "mouse_right_release": "Maus <Rechts losgelassen>",
+   "mouse_right_down": "Maus <Rechts gehalten>",
+   "mouse_middle_press": "Maus <Mittlere Taste>",
+   "mouse_middle_release": "Maus <Mitte losgelassen>",
+   "mouse_wheel_up_wheel": "Maus <Rad nach oben>",
+   "mouse_wheel_down_wheel": "Maus <Rad nach unten>",
+   "mouse_enter": "Maus <Betreten>",
+   "mouse_leave": "Maus <Verlassen>",
+   "mouse_hover": "Maus <Darüber>",
+   "mouse_move": "Maus <Bewegung>",
+   "mouse_left_global_press": "Globale Maus <Linke Taste>",
+   "mouse_left_global_release": "Globale Maus <Links losgelassen>",
+   "mouse_right_global_press": "Globale Maus <Rechte Taste>",
+   "mouse_right_global_release": "Globale Maus <Rechts losgelassen>",
+   "mouse_left_double_click": "Maus <Links Doppelklick>",
+   "mouse_right_double_click": "Maus <Rechts Doppelklick>",
+   "mouse_drag_start": "Maus <Ziehen beginnt>",
+   "mouse_drag": "Maus <Ziehen>",
+   "mouse_drag_end": "Maus <Ziehen endet>"
   }
  }
 }

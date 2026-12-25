@@ -183,10 +183,10 @@ def build_localized(lang, actions, events, action_types):
                the desktop sends its Blockly page;
       names    the names the desktop's event list shows (core/ui_names): actions {name: {label?, description?,
                parameters?: {param: {label?, description?, choices?}}}}, categories {English: text},
-               events {name: text}."""
+               events {name: text}, mouse {event key: text}."""
     from config.blockly_action_defs import build_action_defs
     from core.ui_names import (action_description_label, action_label, category_label, choice_label,
-                               event_label, param_label, ui_name)
+                               event_label, mouse_event_label, param_label, ui_name)
     from events.event_types import EVENT_TYPES
 
     english = {a["name"]: a for a in actions["actions"]}
@@ -206,7 +206,7 @@ def build_localized(lang, actions, events, action_types):
         if diff:
             blockly[d["name"]] = diff
 
-    names = {"actions": {}, "categories": {}, "events": {}}
+    names = {"actions": {}, "categories": {}, "events": {}, "mouse": {}}
     # Compared with what the list shows in English (actions.json), so English needs no overlay at all.
     for name, base in english.items():
         at = action_types[name]
@@ -244,6 +244,10 @@ def build_localized(lang, actions, events, action_types):
         text = event_label(EVENT_TYPES[e["name"]], lang=lang)
         if text != e["label"]:
             names["events"][e["name"]] = text
+    for m in events["mouse"]:
+        text = mouse_event_label(m["key"], m["label"], lang=lang)
+        if text != m["label"]:
+            names["mouse"][m["key"]] = text
     return {"format": FORMAT, "language": lang, "blockly": blockly, "names": names}
 
 

@@ -47,9 +47,14 @@ export function listActions(actions, overlay) {
   });
 }
 
-/** events.json with the event names in the overlay's language (keys, mouse events and presets unchanged). */
+/** events.json with the event and mouse event names in the overlay's language (keys and presets unchanged). */
 export function localEvents(catalog, overlay) {
   const table = overlay?.names?.events || {};
+  const mouse = overlay?.names?.mouse || {};
   if (!catalog) return catalog;
-  return { ...catalog, events: catalog.events.map((e) => (table[e.name] !== undefined ? { ...e, label: table[e.name] } : e)) };
+  return {
+    ...catalog,
+    events: catalog.events.map((e) => (table[e.name] !== undefined ? { ...e, label: table[e.name] } : e)),
+    mouse: (catalog.mouse || []).map((m) => (mouse[m.key] !== undefined ? { ...m, label: mouse[m.key] } : m)),
+  };
 }
