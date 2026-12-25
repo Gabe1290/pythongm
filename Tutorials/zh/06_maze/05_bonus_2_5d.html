@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>附加内容：变成 2.5D</h1>
+
+    <div class="info">
+        <strong>这一页是可选的。</strong>你的迷宫游戏已经完成了
+        &mdash; 这是给想尝试新东西的人准备的附加内容。不需要新的迷宫，
+        也不需要为迷宫画新的图：你将从里面看 <em>完全相同的迷宫</em>，
+        就像 Doom/Wolfenstein 那样。
+    </div>
+
+    <p>还记得阶段 1 中，玩家朝每个方向移动时都显示不同的图片吗？
+    那就是 <strong>朝向</strong>。第一人称的摄像机也需要完全相同的想法
+    &mdash; 它朝着哪个方向 &mdash; 只不过不是用来选图片，
+    而是用这个方向来决定画什么。
+    这个做法你已经会了，现在只是再用一次。</p>
+
+    <h2>打开 2.5D 视图</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-view block-indent">启用 2.5D 视图 &mdash; 视野 <span class="block-num">66</span> 单元格大小 <span class="block-num">32</span> 渲染距离 <span class="block-num">20</span></span>
+        </div>
+        <ol>
+            <li>双击 <code>obj_player</code> 打开对象编辑器，点击 <strong>Blockly</strong> 标签页</li>
+            <li>加入一个新的 <strong>当被创建时</strong> 事件 (来自 <em>事件</em>)</li>
+            <li>在 <em>3D 视图</em> 中找到 <strong>启用 2.5D 视图</strong>，把它放进去</li>
+            <li>把 <strong>单元格大小</strong> 设为 <code>32</code> &mdash; 它必须和搭迷宫用的网格一样</li>
+            <li><strong>摄像机对象</strong> 保持空白 &mdash; 意思是“运行这个动作的对象”，也就是玩家</li>
+        </ol>
+        <div class="info">
+            在工具箱里看不到 <em>3D 视图</em>？打开 <strong>文件 &rarr;
+            项目设置... &rarr; 扩展</strong>，勾选 <strong>2.5D
+            Raycast View</strong>。
+        </div>
+    </div>
+
+    <h2>让摄像机和精灵朝同一个方向</h2>
+    <div class="step">
+        <p>回到阶段 1 的 4 个方向键事件，在每个里面 <strong>再加一个积木</strong>
+        &mdash; <strong>设置朝向角度</strong> (来自 <em>3D 视图</em>)。
+        角度的意思和指南针一样：0 = 右，90 = 上，180 = 左，270 = 下。</p>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：右箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">将精灵设为 <span class="block-str">spr_player_right</span></span><br>
+            <span class="block block-view block-indent">设置朝向角度 <span class="block-num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：左箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">将精灵设为 <span class="block-str">spr_player_left</span></span><br>
+            <span class="block block-view block-indent">设置朝向角度 <span class="block-num">180</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：上箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">将精灵设为 <span class="block-str">spr_player_up</span></span><br>
+            <span class="block block-view block-indent">设置朝向角度 <span class="block-num">90</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：下箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">将精灵设为 <span class="block-str">spr_player_down</span></span><br>
+            <span class="block block-view block-indent">设置朝向角度 <span class="block-num">270</span></span>
+        </div>
+        <div class="highlight">
+            <strong>为什么不直接用精灵？</strong><code>将精灵设为</code> 选的是一张图片；
+            <code>设置朝向角度</code> 选的是一个数字 (角度)。
+            摄像机需要这个数字，才能算出从那个方向实际会看到什么
+            &mdash; 墙、通道，所有的东西。
+        </div>
+    </div>
+
+    <h2>墙对玩家来说已经是实体了</h2>
+    <div class="info">
+        这里什么都不用加！阶段 1 的 <strong>当碰到 obj_wall &rarr; 停止移动</strong>
+        事件已经让墙挡住玩家了
+        &mdash; 不管房间是从上往下画，还是用第一人称画，效果都完全一样。
+    </div>
+
+    <h2>测试你的 2.5D 迷宫！</h2>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>房间现在以 <strong>第一人称</strong> 显示，而不是从上往下看</li>
+            <li>墙上贴着你自己的 <code>spr_wall</code> 图片 &mdash; 你从来没有设置过墙的纹理，每面墙都会自动使用自己的精灵</li>
+            <li>转身时会立刻朝向你按住的方向键，和阶段 1 中的精灵完全一样</li>
+            <li>你会撞到墙，而不是穿过去</li>
+            <li>金币和出口还是能用 &mdash; 它们浮在空中，面朝着你，什么都不用改</li>
+        </ul>
+    </div>
+
+    <h2>如果有什么看起来不对</h2>
+    <table class="t"><tr><th>你看到的</th><th>可能的原因</th></tr>
+    <tr><td>还是普通的从上往下看的房间</td><td>缺少带 <strong>启用 2.5D 视图</strong> 的 <strong>当被创建时</strong> 事件，或者在 文件 &rarr; 项目设置... &rarr; 扩展 中没有勾选 <em>2.5D Raycast View</em></td></tr>
+    <tr><td>你能穿过墙</td><td><code>obj_wall</code> 不是 <strong>实体</strong>，或者阶段 1 的 <strong>当碰到 obj_wall</strong> 事件被删掉了</td></tr>
+    <tr><td>墙看起来不对，或者有缝隙</td><td>有墙块偏离了 32 像素的网格，或者 <strong>单元格大小</strong> 不是 <code>32</code></td></tr>
+    <tr><td>移动时摄像机不转动</td><td>4 个方向键事件中有一个缺少 <strong>设置朝向角度</strong> 积木，或者数字不对</td></tr>
+    <tr><td>转向好像反了 (左边显示的是应该在右边的东西)</td><td>有两个 <strong>设置朝向角度</strong> 的值弄反了 &mdash; 对照上面的 0/90/180/270 检查一下</td></tr>
+    </table>
+
+    <h2>还想要更多？</h2>
+    <div class="highlight">
+        如果你想自己继续探索，还有两个 3D 视图的动作：
+        <strong>绘制小地图</strong> (屏幕角落里一张从上往下看的小地图) 和
+        <strong>绘制 DOOM HUD</strong> (显示生命值和分数的经典状态栏)。
+        这里都不讲 &mdash; 试着把其中一个放进 <code>obj_game_controller</code>
+        的当绘制时事件里，看看会发生什么！
+    </div>
+
+    <div class="info">
+        你用完全相同的房间、完全相同的墙，以及阶段 1 中同样的“朝向”想法，
+        把一个从上往下看的 2D 迷宫变成了第一人称的 3D 风格游戏
+        &mdash; 只是把它用在了摄像机上，而不是精灵上。
+    </div>
+</body>
+</html>

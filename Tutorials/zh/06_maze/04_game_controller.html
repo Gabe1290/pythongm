@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：游戏控制器</h1>
+
+    <p>游戏能玩了，但屏幕上还看不到分数！
+    在这最后一个阶段，你将做出一个看不见的游戏控制器对象，
+    它显示分数，并在游戏开始时把分数归零。</p>
+
+    <div class="info">
+        <strong>什么是游戏控制器？</strong>它是一个没有精灵的对象，负责显示分数等事情。
+        因为看不见，它不会妨碍游戏 &mdash; 只在幕后工作。
+    </div>
+
+    <!-- ========== CREATE OBJECT ========== -->
+    <h2>第 1 步：做出对象</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_game_controller</code></li>
+            <li><strong>不需要精灵</strong> &mdash; 精灵栏保持空白</li>
+            <li>“实体”保持不勾选</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY PROGRAMMING ========== -->
+    <h2>第 2 步：为游戏控制器编程 (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_game_controller</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+        </ol>
+    </div>
+
+    <h2>开始时把分数归零</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-score block-indent">将分数设为 <span class="block-num">0</span></span>
+        </div>
+        <p>从 <em>事件</em> 中拖出一个 <strong>当被创建时</strong> 积木。
+        从 <em>变量</em> 中把 <strong>将分数设为</strong> 放进去，输入 <strong>0</strong>。</p>
+        <p>这样每次载入房间时，分数都从零开始。</p>
+    </div>
+
+    <h2>在屏幕上显示分数</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-score block-indent">绘制分数 x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+        <p>从 <em>事件</em> 中拖出一个 <strong>当绘制时</strong> 积木。
+        从 <em>变量</em> 中把 <strong>绘制分数</strong> 放进去。
+        把 x 设为 <strong>10</strong>，y 设为 <strong>10</strong> (左上角)。</p>
+    </div>
+
+    <h2>检查你的积木</h2>
+    <div class="step">
+        <ol>
+            <li>你的工作区里应该有 <strong>2 个事件积木</strong> (创建和绘制)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>原理：</strong><strong>当被创建时</strong> 事件在对象出现在房间里时运行一次，
+        把分数设为 0。<strong>当绘制时</strong> 事件每一帧都会运行，
+        在左上角显示“Score: X”。玩家收集金币时，分数会自动更新！
+    </div>
+
+    <!-- ========== PLACE IN ROOM ========== -->
+    <h2>第 3 步：放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_maze</code></li>
+            <li>选择 <code>obj_game_controller</code>，把它放在房间里的任意位置</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>别忘了！</strong>游戏控制器必须放进房间，分数才会显示。
+        它没有精灵，所以玩的时候看不见，但它仍然在工作。
+    </div>
+
+    <!-- ========== FINAL TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>左上角应该显示 <strong>“Score: 0”</strong></li>
+            <li>收集金币 &mdash; 每枚金币应该让分数增加 <strong>10</strong></li>
+            <li>走到出口 &mdash; 会出现 <strong>“You Win!”</strong> 的消息</li>
+            <li>消息之后，房间重新开始，分数归零</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>恭喜！</strong>你做出了一个完整的迷宫游戏！
+        </p>
+        <p>你的游戏有一个穿过通道的玩家、可以收集的金币、
+        分数显示和胜利的出口。做得好！</p>
+    </div>
+
+    <!-- ========== CHALLENGES ========== -->
+    <h2>挑战的点子</h2>
+    <div class="challenge">
+        <p>想让你的迷宫游戏更好玩吗？试试这些挑战：</p>
+        <ul>
+            <li><strong>多个关卡：</strong>加入有更难迷宫的房间 (<code>room_maze2</code>、<code>room_maze3</code>)。
+            把出口的 <strong>重新开始房间</strong> 积木换成 <strong>前往下一个房间</strong>。</li>
+            <li><strong>计时器：</strong>用一个变量加入倒计时。时间用完时，重新开始房间！</li>
+            <li><strong>敌人：</strong>做一个来回巡逻的敌人对象。
+            玩家碰到敌人时，重新开始房间。</li>
+            <li><strong>钥匙和门：</strong>加入一个钥匙对象，必须先收集它，出口才会打开。</li>
+            <li><strong>变成 2.5D：</strong>想从里面看看你的迷宫吗？
+            下一页是一个可选的附加内容，把它变成第一人称的 Doom 风格游戏
+            &mdash; 不需要新的迷宫。</li>
+        </ul>
+    </div>
+</body>
+</html>

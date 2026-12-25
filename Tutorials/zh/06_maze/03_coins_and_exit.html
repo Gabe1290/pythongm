@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：金币和出口</h1>
+
+    <p>你的迷宫已经可以走了！现在加入一个目标：收集金币得分，
+    走到出口就赢了。</p>
+
+    <!-- ========== SPRITES ========== -->
+    <h2>第 1 步：做出精灵</h2>
+
+    <h2>spr_coin (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>精灵</strong> &rarr; <strong>新建精灵...</strong></li>
+            <li>把它命名为 <code>spr_coin</code></li>
+        </ol>
+
+        <h3>方法 A &mdash; 自己画</h3>
+        <div class="option-box">
+            <ol>
+                <li>打开精灵编辑器，把大小设为 <strong>32x32 像素</strong></li>
+                <li>画一个黄色或金色的小圆</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 载入示例精灵</h3>
+        <div class="option-box">
+            <ol>
+                <li>右键点击 <code>spr_coin</code> &rarr; <strong>导入图像...</strong></li>
+                <li>打开 <code>Tutorials/06_maze/assets/</code></li>
+                <li>选择 <code>spr_coin.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>spr_exit (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>spr_exit</code> 的精灵</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自己画</h3>
+        <div class="option-box">
+            <ol>
+                <li>把大小设为 <strong>32x32 像素</strong></li>
+                <li>画一扇门、一面旗子或一个发光的标记</li>
+                <li>用 <strong>绿色或金色</strong>，让它显眼</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 载入示例精灵</h3>
+        <div class="option-box">
+            <ol>
+                <li>右键点击 <code>spr_exit</code> &rarr; <strong>导入图像...</strong></li>
+                <li>选择 <code>Tutorials/06_maze/assets/spr_exit.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ========== OBJECTS ========== -->
+    <h2>第 2 步：做出对象</h2>
+
+    <h2>obj_coin</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_coin</code></li>
+            <li>把精灵设为 <code>spr_coin</code></li>
+            <li>“实体”保持不勾选</li>
+        </ol>
+    </div>
+
+    <h2>obj_exit</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>obj_exit</code> 的对象</li>
+            <li>把精灵设为 <code>spr_exit</code></li>
+            <li>“实体”保持不勾选</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY: COIN ========== -->
+    <h2>第 3 步：为金币编程 (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>在资源树中双击 <code>obj_coin</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>搭出下面的积木：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_player</span><br>
+            <span class="block block-score block-indent">分数增加 <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">销毁这个实例</span>
+        </div>
+        <p>从 <em>事件</em> 中拖出一个 <strong>当碰到</strong> 积木，选择 <code>obj_player</code>。
+        从 <em>变量</em> 中把 <strong>分数增加</strong> 放进去，输入 <strong>10</strong>。
+        从 <em>侦测</em> 中把 <strong>销毁这个实例</strong> 放在它下面。</p>
+        <ol start="4">
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>原理：</strong>玩家碰到金币时，分数增加 10 分，金币消失。
+    </div>
+
+    <!-- ========== BLOCKLY: EXIT ========== -->
+    <h2>第 4 步：为出口编程 (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>在资源树中双击 <code>obj_exit</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>搭出下面的积木：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_player</span><br>
+            <span class="block block-output block-indent">显示消息 <span class="block-str">"You Win!"</span></span><br>
+            <span class="block block-room block-indent">重新开始房间</span>
+        </div>
+        <p>从 <em>事件</em> 中拖出一个 <strong>当碰到</strong> 积木，选择 <code>obj_player</code>。
+        从 <em>外观</em> 中把 <strong>显示消息</strong> 放进去，输入 <strong>You Win!</strong>。
+        从 <em>控制</em> 中把 <strong>重新开始房间</strong> 放在它下面。</p>
+        <ol start="4">
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>提示：</strong>以后做多个关卡时，用 <strong>前往下一个房间</strong>
+        (来自 <em>控制</em>) 代替 <strong>重新开始房间</strong>，就能进入下一个迷宫！
+    </div>
+
+    <!-- ========== UPDATE ROOM ========== -->
+    <h2>第 5 步：修改房间</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>room_maze</code> 打开它</li>
+            <li>选择 <code>obj_coin</code>，在迷宫的通道里撒上几枚金币</li>
+            <li>选择 <code>obj_exit</code>，把它放在迷宫的尽头 (离玩家的起点远一些)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>设计小窍门：</strong>在不同的道路上放金币，奖励探索。
+        把出口放在离玩家起点最远的角落，迷宫会更有趣。
+    </div>
+
+    <!-- ========== TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>穿过迷宫去碰金币 &mdash; 它们应该会 <strong>消失</strong></li>
+            <li>每枚金币让分数增加 <strong>10 分</strong> (在阶段 3 中你会在屏幕上看到它)</li>
+            <li>走到出口 &mdash; 应该会出现 <strong>“You Win!”</strong> 的消息</li>
+            <li>消息之后，房间重新开始，你可以再玩一次</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        金币和出口都能用了！点击“下一页 ＞”，加入分数显示。
+    </div>
+</body>
+</html>

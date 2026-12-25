@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：玩家和迷宫</h1>
+
+    <p>在这个阶段，你将做出玩家和墙的精灵，准备好对象，
+    用 Blockly 编写移动，让玩家朝向它走的方向，
+    并设计一个简单的迷宫。
+    做完后，你就能在迷宫里走来走去了！</p>
+
+    <!-- ========== SPRITES ========== -->
+    <h2>第 1 步：做出精灵</h2>
+
+    <h2>spr_player (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>在资源树中右键点击 <strong>精灵</strong>，选择 <strong>新建精灵...</strong></li>
+            <li>把它命名为 <code>spr_player</code></li>
+        </ol>
+
+        <h3>方法 A &mdash; 自己画</h3>
+        <div class="option-box">
+            <ol>
+                <li>双击 <code>spr_player</code>，打开精灵编辑器</li>
+                <li>把大小设为 <strong>32x32 像素</strong></li>
+                <li>画一个小角色 (一个带眼睛的圆，或者一个简单的人)</li>
+                <li>用 <strong>蓝色</strong> 等明亮的颜色</li>
+                <li>按 <strong>Ctrl+S</strong> 保存</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 载入示例精灵</h3>
+        <div class="option-box">
+            <ol>
+                <li>在资源树中右键点击 <code>spr_player</code></li>
+                <li>选择 <strong>导入图像...</strong></li>
+                <li>打开 <code>Tutorials/06_maze/assets/</code></li>
+                <li>选择 <code>spr_player.png</code>，点击“打开”</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>spr_wall (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>spr_wall</code> 的精灵</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自己画</h3>
+        <div class="option-box">
+            <ol>
+                <li>打开精灵编辑器，把大小设为 <strong>32x32 像素</strong></li>
+                <li>画砖块或石头的图案</li>
+                <li>用 <strong>灰色或棕色</strong></li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 载入示例精灵</h3>
+        <div class="option-box">
+            <ol>
+                <li>右键点击 <code>spr_wall</code> &rarr; <strong>导入图像...</strong></li>
+                <li>选择 <code>Tutorials/06_maze/assets/spr_wall.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ========== OBJECTS ========== -->
+    <h2>第 2 步：做出对象</h2>
+
+    <h2>obj_wall (实体)</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_wall</code></li>
+            <li>把精灵设为 <code>spr_wall</code></li>
+            <li><strong>勾选“实体”</strong> &mdash; 这一步一定要做，这样玩家才不能穿过墙</li>
+            <li>墙不需要任何事件</li>
+        </ol>
+    </div>
+
+    <h2>obj_player</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>obj_player</code> 的对象</li>
+            <li>把精灵设为 <code>spr_player</code></li>
+            <li>“实体”保持不勾选</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY PROGRAMMING ========== -->
+    <h2>第 3 步：为玩家编程 (Blockly)</h2>
+
+    <div class="info">
+        <strong>怎样使用 Blockly：</strong>把积木从左边的工具箱拖到工作区。
+        把动作积木放进事件积木里，决定会发生什么。积木一编辑就会马上保存到事件面板。
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>在资源树中双击 <code>obj_player</code>，打开对象编辑器</li>
+            <li>点击编辑器上方的 <strong>Blockly</strong> 标签页</li>
+        </ol>
+    </div>
+
+    <h2>向右移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：右箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">4</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>键盘 (按住)</strong>，在下拉菜单中选择 <strong>右箭头</strong>。
+        然后在 <em>运动</em> 中找到 <strong>将水平速度设为</strong>，把它放进去。
+        在数字栏里输入 <strong>4</strong>。</p>
+    </div>
+
+    <h2>向左移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：左箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">-4</span></span>
+        </div>
+        <p>和上面一样，但选择 <strong>左箭头</strong>，输入 <strong>-4</strong> (负数 = 向左)。</p>
+    </div>
+
+    <h2>向下移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：下箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">4</span></span>
+        </div>
+        <p>使用 <em>运动</em> 中的 <strong>将垂直速度设为</strong>。正数 = 向下。</p>
+    </div>
+
+    <h2>向上移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：上箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">-4</span></span>
+        </div>
+        <p>输入 <strong>-4</strong>，向上移动。</p>
+    </div>
+
+    <h2>不按键时停下</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>键盘：无按键</strong>，在 <em>运动</em> 中找到 <strong>停止移动</strong>。
+        这样玩家就不会一直滑下去！</p>
+    </div>
+
+    <h2>在墙前停下</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_wall</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当碰到</strong>，选择 <code>obj_wall</code>。
+        在里面放一个 <strong>停止移动</strong> 积木。</p>
+    </div>
+
+    <div class="step">
+        <p>你的工作区里现在应该有 <strong>6 个事件积木</strong>。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>原理：</strong>每个方向键设定那个方向的速度。
+        松开所有按键时，玩家会停下。玩家撞到墙时，也会停下。
+    </div>
+
+    <!-- ========== FACING DIRECTION ========== -->
+    <h2>第 3B 步：让玩家朝向正确的方向</h2>
+
+    <div class="info">
+        现在，不管玩家往哪边走，看起来都一样。
+        很多游戏会 <strong>为每个方向显示不同的图片</strong> &mdash;
+        根据角色朝向的方向，使用不同的 <em>精灵</em>。
+        4 个方向键事件你已经做好了，这一步只是给每个事件再加一个积木。
+    </div>
+
+    <h2>spr_player_up / _down / _left / _right (24x24)</h2>
+    <div class="step">
+        <ol>
+            <li>新建 <strong>4 个精灵</strong>：<code>spr_player_up</code>、
+            <code>spr_player_down</code>、<code>spr_player_left</code>、<code>spr_player_right</code></li>
+        </ol>
+
+        <h3>方法 A &mdash; 自己画</h3>
+        <div class="option-box">
+            <ol>
+                <li>每个精灵的大小都和 <code>spr_player</code> 一样</li>
+                <li>画同一个小角色，但移动眼睛 (或一个箭头)，表示它在看哪边：
+                <code>_down</code> 画两只眼睛，<code>_up</code> 不画脸 (后脑勺)，
+                <code>_left</code> / <code>_right</code> 在那一边画一只眼睛</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 载入示例精灵</h3>
+        <div class="option-box">
+            <ol>
+                <li>右键点击每个新精灵 &rarr; <strong>导入图像...</strong></li>
+                <li>打开 <code>Tutorials/06_maze/assets/</code></li>
+                <li>选择对应的文件 (<code>spr_player_up.png</code>、
+                <code>spr_player_down.png</code>、<code>spr_player_left.png</code>、
+                <code>spr_player_right.png</code>)</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>给每个方向键加一个“将精灵设为”积木</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_player</code> 打开对象编辑器 (如果还没打开)，
+            点击 <strong>Blockly</strong> 标签页</li>
+            <li>找到第 3 步做的 4 个方向键事件，在每个里面再放一个积木
+            &mdash; <strong>将精灵设为</strong> (来自 <em>外观</em>)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：右箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">将精灵设为 <span class="block-str">spr_player_right</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：左箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">将精灵设为 <span class="block-str">spr_player_left</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：上箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">将精灵设为 <span class="block-str">spr_player_up</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：下箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">将精灵设为 <span class="block-str">spr_player_down</span></span>
+        </div>
+        <p><strong>键盘：无按键</strong> 和 <strong>当碰到
+        obj_wall</strong> 保持原样 &mdash; 玩家只是一直显示最后移动的方向。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>原理：</strong>现在每个方向键做两件事：设定速度，<em>并且</em> 选择对应的图片。
+        即使停下来以后，玩家的精灵也一直显示你最后按下的方向。
+    </div>
+
+    <!-- ========== ROOM ========== -->
+    <h2>第 4 步：做出房间</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>房间</strong> &rarr; <strong>新建房间...</strong></li>
+            <li>把它命名为 <code>room_maze</code></li>
+            <li>把大小设为 <strong>640x480</strong></li>
+            <li>打开 <strong>吸附到网格</strong>：32x32</li>
+        </ol>
+    </div>
+
+    <h2>搭一个简单的迷宫</h2>
+    <div class="step">
+        <ol>
+            <li>选择 <code>obj_wall</code>，点击放置，在四周围上墙</li>
+            <li>在里面加墙，做出通道和道路</li>
+            <li>把 <code>obj_player</code> 放在迷宫左上角附近</li>
+            <li>留出一些空地，让你能走来走去</li>
+        </ol>
+    </div>
+
+    <h2>迷宫布局的例子</h2>
+    <pre>
+W W W W W W W W W W W W W W W W W W W W
+W P . . . . W . . . . . . . W . . . . W
+W . W W W . W . W W W W W . W . W W . W
+W . W . . . . . . . . . . . . . . W . W
+W . W . W W W W W . W W W W W W . W . W
+W . . . W . . . . . . . . . . W . . . W
+W W W . W . W W W W W W W . . W W W . W
+W . . . . . W . . . . . W . . . . . . W
+W . W W W W W . W W W . W W W W W W . W
+W . . . . . . . . . . . . . . . . . . W
+W . W W W W W W W W W . W W W W W W . W
+W . . . . . . . . . . . W . . . . . . W
+W W W W W W W W W W W . W . W W W W . W
+W . . . . . . . . . . . . . W . . . . W
+W W W W W W W W W W W W W W W W W W W W
+
+W = obj_wall   P = obj_player   . = Empty space</pre>
+
+    <div class="highlight">
+        <strong>提示：</strong>按住鼠标按钮拖动，可以很快地放下许多墙块。
+        每条通道至少要有一格宽，玩家才能通过。
+    </div>
+
+    <!-- ========== TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>用 <strong>方向键</strong> 移动玩家</li>
+            <li>玩家的图片应该会变成朝向你移动的方向</li>
+            <li>玩家撞到墙时应该会停下</li>
+            <li>松开所有按键时，玩家应该会停下</li>
+            <li>试着穿过迷宫的通道</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        你的迷宫已经可以玩了！点击“下一页 ＞”，加入金币和出口。
+    </div>
+</body>
+</html>
