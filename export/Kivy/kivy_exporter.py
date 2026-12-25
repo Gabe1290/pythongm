@@ -92,6 +92,33 @@ def _sprite_collision_box(image_path, data, frame_w, frame_h):
     return [int(v) for v in box]
 
 
+def _sprite_precise_masks(image_path, frames, frame_w, frame_h):
+    """Per-frame pixel masks for a sprite set to Precise collision: for each frame of the horizontal
+    strip, one int per pixel row (top row first) whose bit x is set where pixel x is opaque (alpha
+    > 127, pygame's mask threshold, as runtime/sprite.py builds them). None if it can't be read."""
+    if frames < 1 or frame_w <= 0 or frame_h <= 0:
+        return None
+    try:
+        from PIL import Image
+        with Image.open(image_path) as im:
+            alpha = im.convert('RGBA').getchannel('A')
+            masks = []
+            for f in range(frames):
+                frame = alpha.crop((f * frame_w, 0, (f + 1) * frame_w, frame_h))
+                px = frame.load()
+                rows = []
+                for y in range(frame_h):
+                    bits = 0
+                    for x in range(frame_w):
+                        if px[x, y] > 127:
+                            bits |= 1 << x
+                    rows.append(bits)
+                masks.append(rows)
+            return masks
+    except Exception:
+        return None
+
+
 # Kivy/SDL key codes, keyed by the event sub-key names the IDE writes.
 #
 # Until 2026-07-20 this lived as THREE copies inside the code generator and
@@ -189,6 +216,12 @@ class KivyExporter:
             _box = _sprite_collision_box(self.project_path / _fp, _data, _fw, _fh)
             if _box is not None:
                 _meta['bbox'] = _box
+            # Precise collision: the desktop refines a box hit with pixel masks (runtime/collision.py
+            # _precise_refine) when BOTH sprites are precise; ship the masks so Kivy can too.
+            if _data.get('precise'):
+                _masks = _sprite_precise_masks(self.project_path / _fp, _frames, _fw, _fh)
+                if _masks is not None:
+                    _meta['masks'] = _masks
             self.sprite_meta_map[f"assets/images/{_exported_asset_filename(_name, _fp)}"] = _meta
 
     def export(self) -> bool:
@@ -3267,7 +3300,7 @@ class {class_name}(Widget):
                 other = _live[j]
 
                 # Check collision between instance and other
-                if instance.check_collision(other):
+                if instance.check_collision(other) and instance._precise_overlap(other):
                     instance._collision_other = other
                     other._collision_other = instance
 
@@ -4539,6 +4572,7 @@ class GameObject(Widget):
             self.image_width = fw
             self.image_height = fh
             self._click_box = meta.get('bbox')    # None: the whole frame
+            self._precise_masks = meta.get('masks')  # None: not a Precise sprite
             self.size = (fw, fh)
             self.has_sprite = True  # Object has a sprite, can collide
             if self.image_index >= frames:
@@ -4829,6 +4863,31 @@ class GameObject(Widget):
             self.y + self.size[1] > other.y
         )
 
+    def _precise_overlap(self, other):
+        """After a box hit: do the two pictures really touch? Only when BOTH sprites are set to
+        Precise collision (otherwise the box hit stands), as the desktop's _precise_refine: the
+        current frames' pixel masks, offset by the integer difference of the two picture corners
+        (int() truncation, as the desktop passes to Mask.overlap). Kivy has no rotation or scale,
+        so the desktop's rotated/scaled exception never applies."""
+        ma = getattr(self, '_precise_masks', None)
+        mb = getattr(other, '_precise_masks', None)
+        if not ma or not mb:
+            return True
+        rows_a = ma[int(self.image_index) % len(ma)]
+        rows_b = mb[int(other.image_index) % len(mb)]
+        ha, hb = len(rows_a), len(rows_b)
+        dx = int(other.x - self.x)
+        # Rows run top-down; Kivy's y is up from the picture's BOTTOM, so a picture's top in a
+        # downward axis is -(y + height).
+        dy = int((self.y + ha) - (other.y + hb))
+        r0 = dy if dy > 0 else 0
+        r1 = ha if ha < hb + dy else hb + dy
+        for r in range(r0, r1):
+            row_b = rows_b[r - dy]
+            if (rows_a[r] & ((row_b << dx) if dx >= 0 else (row_b >> -dx))):
+                return True
+        return False
+
     def check_collision_at(self, x, y, object_name=None):
         """Return True if this object would collide at absolute (x, y).
 
@@ -4858,7 +4917,7 @@ class GameObject(Widget):
                     match = (other.__class__.__name__ == object_name or
                              other.__class__.__name__ == pascal or
                              getattr(other, 'object_name', '') == object_name)
-                if match and self.check_collision(other):
+                if match and self.check_collision(other) and self._precise_overlap(other):
                     hit = True
                     break
         finally:
