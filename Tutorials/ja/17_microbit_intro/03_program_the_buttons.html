@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-microbit { background-color: #888888; }
+        .block-indent { margin-left: 20px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: ボタンをプログラムする</h1>
+    <p><code>microbit_1</code> を開き、<strong>Blockly</strong> のタブをクリックして、次のイベントを加えます。
+    micro:bit のブロックはどれも <strong>micro:bit</strong> のアクションのカテゴリにあり、イベントはどれも
+    同じ一般用の <em>「拡張機能のイベント」</em> のドロップダウンから選びます &mdash; その 1 つのブロックで、
+    入っている拡張機能が用意するすべてのイベントをあつかえます。</p>
+    <h2>ボタン A: にっこりした顔</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">拡張機能のイベント: ボタンAが押された</span><br>
+        <span class="block block-microbit block-indent">画像を表示 &mdash; 画像 <span class="block-text">HAPPY</span> 表示時間（ミリ秒） <span class="block-num">0</span></span><br>
+    </div>
+    <ol>
+        <li><strong>イベント</strong> から、<strong>拡張機能のイベント</strong> をはめこみます</li>
+        <li>そのドロップダウンで、<strong>ボタンAが押された</strong> を選びます</li>
+        <li><strong>micro:bit</strong> のカテゴリから、<strong>画像を表示</strong> をはめこみ、その <em>画像</em> の欄に
+        <code>HAPPY</code> と入力します</li></ol>
+    <div class="info" style="margin-top: 8px;"><strong>ここでは引用符はいりません。</strong> 画像を表示 の <em>画像</em> の欄は、
+    式ではなく、ただの名前です &mdash; <em>テキストを描画</em> や <em>文字をスクロール</em> で出す文字とちがって、
+    <code>HAPPY</code> を引用符でかこむことは <strong>しません</strong>。</div></div>
+    <h2>ボタン B: 悲しい顔</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">拡張機能のイベント: ボタンBが押された</span><br>
+        <span class="block block-microbit block-indent">画像を表示 &mdash; 画像 <span class="block-text">SAD</span> 表示時間（ミリ秒） <span class="block-num">0</span></span><br>
+    </div>
+    <p>ボタン A と同じですが、<strong>ボタンBが押された</strong> を選び、<code>SAD</code> と入力します。</p></div>
+    <h2>ハートから始める</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">作成されたとき</span><br>
+        <span class="block block-microbit block-indent">画像を表示 &mdash; 画像 <span class="block-text">HEART</span> 表示時間（ミリ秒） <span class="block-num">0</span></span><br>
+    </div>
+    <p>こうすれば、表示がからっぽのままではなく、ゲームが始まったとたんにボードに何かが出ます。</p></div>
+    <div class="highlight"><strong>はじめから入っている 64 の絵。</strong> <code>HEART</code>、<code>HAPPY</code>、
+    <code>SAD</code> は、画像を表示 がわかる 64 の名前のうちの 3 つです (<code>YES</code>、<code>NO</code>、
+    <code>SKULL</code>、<code>ARROW_N</code>&hellip;) &mdash; Blockly でアクションの上にマウスを置くと全部の一覧が見られます。また、
+    <code>09090:99999:99999:09990:00900</code> のような、明るさの数字 5 行で、LED を 1 つずつ自分で
+    つけることもできます。</div>
+    <div class="info">「次へ ＞」をクリックして、ボードをテストしましょう。</div>
+</body>
+</html>

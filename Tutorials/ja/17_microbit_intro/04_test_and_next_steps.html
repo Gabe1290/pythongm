@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: テストして、もっと調べる</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ボードをテストしよう！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+    <ul>
+        <li>ゲームが始まるとすぐに、ボードに <strong>ハート</strong> が出ます</li>
+        <li>ボタン <strong>A</strong> をクリック &mdash; 表示が <strong>にっこりした顔</strong> に変わります</li>
+        <li>ボタン <strong>B</strong> をクリック &mdash; 表示が <strong>悲しい顔</strong> に変わります</li>
+    </ul></div>
+    <h2>何かおかしく見えたら</h2>
+    <table class="t"><tr><th>見えるもの</th><th>考えられる原因</th></tr>
+    <tr><td>ルームにボードがまったくない</td><td>オブジェクトの名前は <strong><code>microbit</code> で始まら</strong> なければなりません (打ちまちがいを確かめる)。または、ルームのインスタンスがない</td></tr>
+    <tr><td>Blockly に micro:bit のブロックが出ない</td><td>拡張機能にチェックが入っていない: <code>ファイル &gt; プロジェクト設定... &gt; 拡張機能 &gt; micro:bit</code></td></tr>
+    <tr><td>A や B をクリックしても何も起こらない</td><td>イベントは <strong>ボードそのもののオブジェクト</strong> にないといけません &mdash; micro:bit のアクションはどれも、それを実行している micro:bit に働きます</td></tr>
+    <tr><td>表示がからっぽのまま</td><td>画像の名前のつづりを確かめる (<code>HEART</code>、<code>HAPPY</code>、<code>SAD</code>) &mdash; 知らない名前は、何も言わずに無視されます</td></tr>
+    </table>
+    <h2>次はこれをためしてみよう</h2>
+    <div class="step"><p>ボードは、2 つのボタンよりずっと多くのことができます &mdash; どれも、
+    <strong>拡張機能のイベント</strong> と micro:bit のアクションという同じ形です:</p>
+    <ul>
+        <li><strong>ふる</strong> &mdash; <em>振った</em> のイベントを選び、<em>画像を表示</em> で <code>SKULL</code> のような
+        ちがうものを出す</li>
+        <li><strong>ロゴにさわる</strong> &mdash; <em>ロゴにさわった</em> を選び、<em>メロディを演奏</em> で
+        <code>POWER_UP</code> をためす</li>
+        <li><strong>センサー</strong> &mdash; <em>センサーを読む</em> で、明るさ、温度、コンパスの向き、
+        加速度センサーのかたむきを変数に入れられる</li>
+        <li><strong>おしゃべりする 2 つのボード</strong> &mdash; オブジェクトを <code>microbit_2</code> としてコピーし、
+        両方をルームに置いて、<em>無線グループを設定</em> と <em>無線メッセージを送信</em> を使う</li>
+    </ul></div>
+    <h2>仮想の micro:bit ができました！</h2>
+    <ul>
+        <li><code>microbit&hellip;</code> という名前のオブジェクトは、どれも本当に動くシミュレートしたボードになる</li>
+        <li>micro:bit 専用のイベントとアクションで、ほかのどのオブジェクトともまったく同じようにプログラムできる</li>
+        <li>機材はいらず、拡張機能にチェックを入れるほかに準備もいらない</li>
+    </ul>
+    <div class="highlight"><strong>次はどこへ:</strong> 「ようこそ」のタブから、付属の見本 <strong>micro:bit &mdash; サイコロと気分</strong>
+    を開くと、仕上がった例 (ふること、ロゴ、サイコロのアニメーション) が見られます。また、
+    ヘルプのメニューから wiki の <strong>micro:bit</strong> のページを開くと、アクション、イベント、センサーの全部の一覧が読めます。</div>
+</body>
+</html>

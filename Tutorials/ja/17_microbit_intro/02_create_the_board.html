@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: ボードを作る</h1>
+    <p>micro:bit は、ただの <strong>オブジェクト</strong> です &mdash; エンジンは名前でそれを見分け、その上に
+    ボードを描きます。スプライトはいりません: ボードが自分で描く絵 <em>そのもの</em> が、見た目です。</p>
+    <h2>新しいプロジェクトを作る</h2>
+    <div class="step"><ol>
+        <li><code>ファイル &gt; 新しいプロジェクト...</code> を選びます</li>
+        <li>名前を <strong>MyMicrobit</strong> にして、<strong>「空のプロジェクト」</strong> のテンプレートを選びます</li></ol></div>
+    <h2>micro:bit のオブジェクトを作る</h2>
+    <div class="step"><ol>
+        <li>新しいオブジェクトを作り、名前を <code>microbit_1</code> にします</li>
+        <li><strong>スプライトは空のまま</strong> にします &mdash; ボードは自分で描かれます</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>名前のルール:</strong> 名前が
+        <strong><code>microbit</code> で始まる</strong> オブジェクトは、どれも自動的に micro:bit になります。(ちがう
+        名前にしたいなら、かわりにルームのインスタンスの <code>is_microbit</code> のプロパティにチェックを入れられます &mdash; でも、
+        名前を <code>microbit</code> で始めるのがいちばんかんたんで、このチュートリアルもそうします。)</div></div>
+    <h2>拡張機能をオンにする</h2>
+    <div class="step"><ol>
+        <li><code>ファイル &gt; プロジェクト設定... &gt; 拡張機能</code> を開きます</li>
+        <li><strong>micro:bit</strong> にチェックを入れます</li></ol>
+        <div class="info" style="margin-top: 8px;">これで、micro:bit のイベントとアクションが Blockly に出てきます。
+        micro:bit のアクションを 1 つも使わないプロジェクトでは、それらはかくれたままです &mdash; そして、はじめて 1 つ加えたときに、
+        拡張機能はひとりでにオンになります。</div></div>
+    <h2>ルームに置く</h2>
+    <div class="step"><ol>
+        <li><code>room_main</code> という名前のルームを作ります</li>
+        <li><code>microbit_1</code> のインスタンスを <strong>1 つ</strong>、ルームのどこかに置きます</li></ol></div>
+    <div class="highlight"><strong>すぐにためしてみましょう:</strong> F5 を押します。ルームにボードが出て、5&times;5 の
+    LED 表示が暗いままになっているはずです &mdash; イベントを 1 つも加えないうちから。ボタンをクリックしたり、
+    センサーのスライダーをドラッグしたりしてみましょう。まだ何も起こりませんが、ボードはもう動いています。プログラムは次のページでします。</div>
+    <div class="info">「次へ ＞」をクリックして、ボタンが何かをするようにしましょう。</div>
+</body>
+</html>

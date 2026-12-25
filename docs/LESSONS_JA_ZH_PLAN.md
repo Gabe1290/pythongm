@@ -64,7 +64,7 @@ U0 [x] per-lesson English fallback in the Tutorials panel *(done: `widgets/_tuto
 | 14_raycast_hud_minimap | 4 | [x] | [x] |
 | 15_fruit_fusion | 6 | [x] | [x] |
 | 16_fruit_basket | 6 | [x] | [x] |
-| 17_microbit_intro | 4 | [ ] | [ ] |
+| 17_microbit_intro | 4 | [x] | [ ] |
 
 Closing unit [ ]: `TODO.md` (the "Lessons 10-17 exist in every language that has a folder" note), the
 release QA checklist item for the newer languages, `tests/test_tutorial_panel_i18n_verification.py`'s
