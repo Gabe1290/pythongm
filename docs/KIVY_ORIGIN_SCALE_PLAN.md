@@ -1,0 +1,108 @@
+# Kivy (Android/iOS) export: sprite origin, sprite height and instance scale
+
+Written 2026-12-25 (K0 of `docs/OPEN_WORK_2026-12-25.md`). Resume state: the checkboxes below. One unit
+is one commit pushed to `main`, with a test that fails before the change (mutation-checked) and a
+desktop-vs-Kivy comparison where the unit changes where something is.
+
+## The problem, as the code stands
+
+The desktop engine (`runtime/`) treats an instance's `x`/`y` as the sprite's **origin point**: the
+picture is drawn at `(x - origin_x, y - origin_y)` (`runtime/instance.py` `render`), the collision box is
+`x - origin_x + bbox_left …` (`runtime/collision.py`, every path), the click box the same
+(`runtime/input_handler.py` `point_over_instance`). HTML5 does the same.
+
+The Kivy generator (`export/Kivy/kivy_exporter.py` + `code_generator.py`) keeps a Kivy widget whose
+`self.x`/`self.y` is the picture's **bottom-left corner** (Kivy is y-up), and:
+
+1. **Room placement uses the grid size, not the sprite's height** (`_generate_room_scene`,
+   `y = height - y_gamemaker - self.grid_size`). Any sprite whose height is not the room's grid size is
+   placed `grid - height` pixels off, *even with a top-left origin*: `plateforme_3`'s 32x16 and 16x32
+   pieces, Breakout's 32x16 bricks. (`_gm_y`/`_set_gm_y`/`_create_gm` already use the sprite height, so
+   instances created at run time are right and room-placed ones are not.)
+2. **The origin is never read.** `SPRITE_META` carries frames/size/`bbox`/`masks`, no origin. A centred
+   origin (`match3_1`, `maze_3`'s explosion, `reseau_1`/`reseau_4`, `multiplayer_lan_1`, the Breakout
+   lesson's ball and paddle) is drawn, collides and clicks half a sprite away from Test Game.
+3. **Collisions use the whole frame**, not the sprite's collision box (`check_collision`: `self.size`).
+   The desktop uses `bbox_*` (set, or the opaque pixels of frame 0). The click box already uses it
+   (`_click_box`, 2026-12-25).
+4. **Instance scale is ignored** (no `scale_x` anywhere in the Kivy generator). The room editor sets it
+   (Instance properties, 10–1000 %); no bundled example uses anything but 1.0 (6,542 instances checked).
+
+## Model (decided)
+
+**Keep the Kivy widget position as the picture's bottom-left corner**, and put the origin into the
+*author-facing* conversion, exactly as y is already handled:
+
+- `GameObject._gm_x()` = `self.x + origin_x`; `_gm_y()` = `room_height - self.y - image_height + origin_y`;
+  `_set_gm_x` / `_set_gm_y` are their inverses. Every author-facing read or write of x/y (expressions,
+  Set Variable x/y, Jump to position, Create instance at, Move towards, snap/grid tests, views follow,
+  extension ports) goes through them.
+- Drawing (`_redraw_frame`), the widget `pos`, collisions between two pictures and the precise-mask
+  offsets stay in picture space: the origin cancels out there (both the desktop and Kivy compare
+  `x - origin` against `x - origin`), so they need no origin at all.
+
+Why not make `self.x` the origin (the desktop's literal model)? `self.x` is the Kivy Widget's own
+position: the Rectangle, `on_pos`, the child-widget/Fbo draw path, the extension renderers and ~40
+generated collision expressions read it as the picture corner. Moving the origin there would touch every
+one of them; the `_gm_*` route is the one the y-flip already proved (2026-08 onwards) and confines the
+change to the places that speak the author's coordinates.
+
+**Relative moves stay as they are** (`self.x += dx` moves the picture and the origin by the same
+amount). **Scale** follows the desktop *as it behaves*, not GameMaker: drawn size `frame * scale`
+anchored at the unscaled `x - origin_x` corner, collisions unscaled, the click box scaled about the
+origin (`point_over_instance`). That the desktop's own three rules disagree with each other is a desktop
+question, recorded in `TODO.md`, not changed here.
+
+## Proof (decided)
+
+A trace harness, built first (K1): the same room run headless on the desktop engine (`GameRunner`, SDL
+dummy driver, a tick hook) and on the real-Kivy harness (`tests/_real_kivy_game.py`, a subprocess; Kivy
+2.3.1 works here), no input, N steps, recording each step's live instances as
+`(object, author x, author y)` plus the step's collision events and destroyed instances. A unit is done
+when the two traces agree (positions to 1e-6; events and destructions exactly) on:
+
+- `plateforme_3` (sprites of three sizes on a 16 px grid; moving monsters) — catches 1 and 3;
+- `maze_1` (top-left origins, a mover) — must stay identical throughout (the regression guard);
+- `match3_1` (centred origins on every gem; falling and matching) — catches 2;
+- the Breakout reference project from `tools/tutorial_reference_projects.py` (32x16 bricks, centred ball).
+
+Where a trace can only differ for a reason outside this plan (e.g. randomness), the harness seeds both
+sides or compares only the steps before the first random call, and says so.
+
+## Units
+
+- [ ] **K1 — the trace harness.** `tools/compare_kivy_desktop.py ROOM_PROJECT [--steps N]` printing the
+  first difference; the Kivy side as a worker in `tests/_real_kivy_game.py` style. Test
+  `tests/test_kivy_desktop_trace.py`: `maze_1` agrees at step 0 and after N steps; the known differences
+  of `plateforme_3`, `match3_1` and Breakout are pinned as *expected* failures, each naming the unit
+  that removes it (so each unit flips one to a pass).
+- [ ] **K2 — room placement uses the sprite's height.** Instances are built at the author's position and
+  placed with `_set_gm_y` (as `_create_gm` already does); `xstart`/`ystart` follow. Trace: `plateforme_3`
+  and Breakout agree at step 0.
+- [ ] **K3 — the origin.** `origin_x`/`origin_y` written into `SPRITE_META` (only when non-zero),
+  `set_sprite` stores them, `_gm_x`/`_set_gm_x` added and `_gm_y`/`_set_gm_y` take the origin; room
+  placement and `_create_gm` place by them; Set Sprite keeps the author's point fixed when the origin
+  changes (the desktop keeps `x`/`y`). Trace: `match3_1` agrees at step 0.
+- [ ] **K4 — every author-facing x through `_gm_x`.** `code_generator.py`: the ~36 `self.x`/`other.x`
+  sites that mean the author's x (absolute positions, expression names, snap tests, Move towards, Jump
+  to, Create at) — relative offsets left alone. Each site listed in the commit. Trace: `match3_1` and
+  Breakout agree over N steps.
+- [ ] **K5 — collisions use the sprite's collision box.** `check_collision` (and so `check_collision_at`
+  and the collision-event loop) on `bbox` rather than the whole frame; `bbox` written for every sprite
+  whose box is smaller than the frame (already so for the click box). Trace: `plateforme_3` agrees over
+  N steps (events included).
+- [ ] **K6 — the rest of the engine that reads a position:** views follow target, `outside_room` /
+  `intersect_boundary`, `draw_sprite` in the draw queue (the desktop draws it at x - origin), mouse
+  box with an origin (already picture-space; prove it), particles' emitter positions. One test each.
+- [ ] **K7 — extension ports.** `extensions/raycast_2_5d/export_kivy.py` (14 sites) and
+  `extensions/block_world/export_kivy.py` (3) convert positions with `room_height - y - image_height`;
+  route them through `_gm_x`/`_gm_y` so a camera or block sprite with an origin agrees with the desktop.
+  Raycast/Block World Kivy tests unchanged; one new test with a centred-origin camera.
+- [ ] **K8 — instance scale.** `scale_x`/`scale_y` baked from the room entry (`INSTANCE_ATTRS`-style),
+  drawn size scaled, click box scaled about the origin, collisions unscaled — the desktop's behaviour.
+  Real-Kivy frame test against a desktop frame.
+- [ ] **K9 — docs.** `TODO.md` (strike the Kivy origin entry; add the desktop's scale-rule inconsistency),
+  the Kivy export wiki page's limitations list (regenerate/edit per its rules), `CLAUDE.md` note.
+
+Not in this plan: rotation (`image_angle`) on Kivy — the desktop's collisions ignore it too; a real
+phone run (needs a device; `docs/RELEASE_QA_CHECKLIST.md`).
