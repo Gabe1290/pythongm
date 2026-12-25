@@ -150,6 +150,18 @@
         "03_sky_and_floor.html",
         "04_tune_the_look.html"
       ]
+    },
+    {
+      "title": "2.5D：目标、宝石和怪物",
+      "folder": "13_raycast_goals_monsters",
+      "description": "收集宝石，躲开巡逻的怪物，找到只有收齐宝石才会打开的出口",
+      "thumbnail": "thumbnails/13_raycast_goals_monsters.png",
+      "pages": [
+        "01_introduction.html",
+        "02_gems_and_score.html",
+        "03_monster_and_lives.html",
+        "04_the_exit.html"
+      ]
     }
   ]
 }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：宝石和分数</h1>
+    <div class="info"><strong>好消息是：</strong>要让对象出现在 2.5D 画面里，你不需要做任何特别的事。
+    每个有精灵、<em>可见且非实体</em> 的对象，都会自动画成一块广告牌。
+    (墙是实体，所以变成墙；你的玩家是摄像机，所以永远不会被画出来。)</div>
+    <h2>创建宝石</h2>
+    <div class="step"><ol>
+        <li>画一个 <strong>16&times;16</strong> 的黄色菱形精灵，命名为 <code>spr_gem</code></li>
+        <li>用这个精灵创建一个对象 <code>obj_gem</code>。不要勾选 <strong>实体</strong>。</li>
+        <li>加入一个 <strong>当碰到 obj_player</strong> 事件：</li></ol>
+        <div class="blockly-group"><span class="block block-event">当碰到 obj_player</span><br>
+        <span class="block block-move block-indent">销毁这个实例</span><br>
+        </div>
+        <ol start="4"><li>给 <code>obj_gem</code> 加一个 <strong>当被销毁时</strong> 事件。每当宝石消失时它就会运行：</li></ol>
+        <div class="blockly-group"><span class="block block-event">当被销毁时</span><br>
+        <span class="block block-move block-indent">分数增加 <span class="block-num">10</span></span><br>
+        </div></div>
+    <h2>设置分数和生命</h2>
+    <div class="step"><ol>
+        <li>打开 <code>obj_player</code>，加入一个 <strong>其他事件：游戏开始</strong> 事件：</li></ol>
+        <div class="blockly-group"><span class="block block-event">其他事件：游戏开始</span><br>
+        <span class="block block-move block-indent">将分数设为 <span class="block-num">0</span></span><br>
+        <span class="block block-move block-indent">将生命设为 <span class="block-num">3</span></span><br>
+        </div>
+        <div class="highlight"><strong>为什么用游戏开始，而不是“当被创建时”？</strong>“当被创建时”在每次重新开始房间时都会再运行一次 &mdash; 而我们每次失去一条生命时都会重新开始房间。
+        如果在“当被创建时”里把生命设为 3，你每死一次就会把三条生命全部拿回来。<strong>游戏开始</strong> 只在游戏开始时运行一次。</div></div>
+    <h2>放置宝石</h2>
+    <div class="step"><p>打开房间，在空着的走廊里放几颗宝石。不要放在墙块上。
+    这一课里玩家从左上角出发，面朝右边，所以把第一颗宝石放在它正前方的一条直线上。</p></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试一下！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>按 F5！</strong></p>
+    <ul><li>宝石飘在你面前，你走近时它们会变大</li>
+        <li>走进一颗：它消失了，你得到 10 分</li>
+        <li>转身让一面墙挡在你和宝石之间：宝石会 <strong>被挡住</strong>，直到墙不再挡着它</li></ul></div>
+    <div class="info"><strong>我的分数在哪里？</strong>3D 画面不会自己画出分数 &mdash; 那是下一课的内容。</div>
+    <div class="info">点击“下一页 ＞”，加入危险。</div>
+</body>
+</html>

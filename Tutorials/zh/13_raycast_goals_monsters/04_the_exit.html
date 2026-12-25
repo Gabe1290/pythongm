@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：出口</h1>
+    <h2>一个检查宝石的目标</h2>
+    <div class="step"><ol>
+        <li>画一个 <strong>16&times;16</strong> 的蓝色门或传送门精灵 <code>spr_goal</code>，并创建一个非实体的 <code>obj_goal</code></li>
+        <li>加入一个 <strong>当碰到 obj_player</strong> 事件。它需要两个检查，每种情况一个：</li></ol>
+        <div class="blockly-group"><span class="block block-event">当碰到 obj_player</span><br>
+        <span class="block block-move block-indent">测试实例数量 对象: <b>obj_gem</b> 数字: <span class="block-num">0</span> 比较: <b>等于</b></span><br>
+        <span class="block block-move block-indent">块开始</span><br>
+        <span class="block block-move block-indent">显示消息 <span class="block-text">You win!</span></span><br>
+        <span class="block block-move block-indent">重新开始游戏</span><br>
+        <span class="block block-move block-indent">块结束</span><br>
+        <span class="block block-move block-indent">测试实例数量 对象: <b>obj_gem</b> 数字: <span class="block-num">0</span> 比较: <b>大于</b></span><br>
+        <span class="block block-move block-indent">块开始</span><br>
+        <span class="block block-move block-indent">显示消息 <span class="block-text">Collect all the gems first!</span></span><br>
+        <span class="block block-move block-indent">块结束</span><br>
+        </div>
+        <p style="font-style: italic;"><strong>测试实例数量</strong> 动作会问“现在有多少个 <code>obj_gem</code> 实例？”。每颗收集到的宝石都会被销毁，所以当数量变成 0 时，你就把它们全收齐了。
+        <br>设置它的选项：<strong>对象</strong> = <code>obj_gem</code>，<strong>数字</strong> = 0，<strong>比较</strong> = 等于 / 大于。</p></div>
+    <div class="highlight"><strong>消息里的文字要加引号。</strong>消息里的文字加上引号，是为了让其中的破折号或加号不会被当成算术。</div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试一下！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>按 F5！</strong></p>
+    <ul><li>还有宝石没收集时走进目标：你会看到“Collect all the gems first!”消息，游戏继续</li>
+        <li>收集完所有宝石，再走进目标：“You win!”</li></ul></div>
+    <h2>挑战</h2>
+    <div class="step"><ul>
+        <li>加一个更快的第二只怪物 (速度 4)，在另一条走廊巡逻</li>
+        <li>做第二个房间，在出口用 <strong>前往下一个房间</strong> 代替 <strong>重新开始游戏</strong>。给第二个房间一个 <em>它自己的</em> 摄像机对象 &mdash; 比如一个用不同纹理的 &mdash; 并把它的 <strong>摄像机对象</strong> 设为 <code>obj_player</code>。<code>raycast_2</code> 就是这样做的。</li>
+        <li>让一颗宝石值 50 分而不是 10 分，做成一件“宝藏”</li></ul></div>
+    <h2>你做出了一个游戏！</h2>
+    <ul><li>有精灵的非实体对象就是广告牌，会被墙挡住</li><li>分数和生命放在 <strong>游戏开始</strong> 里</li>
+        <li><strong>测试实例数量</strong> 让出口在宝石收齐前保持关闭</li></ul>
+    <div class="highlight"><strong>下一课：</strong><em>HUD 和小地图</em> &mdash; 把分数、生命、生命值条和地图直接显示在屏幕上。</div>
+</body>
+</html>
