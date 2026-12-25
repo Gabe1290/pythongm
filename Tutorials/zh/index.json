@@ -88,6 +88,18 @@
         "03_coins_and_hazards.html",
         "04_game_controller.html"
       ]
+    },
+    {
+      "title": "登月着陆：降落在月球上",
+      "folder": "08_lunar_lander",
+      "description": "在月球重力下驾驶着陆器，安全降落在着陆台上",
+      "thumbnail": "thumbnails/08_lunar_lander.png",
+      "pages": [
+        "01_introduction.html",
+        "02_flying_lander.html",
+        "03_landing_and_crashing.html",
+        "04_game_controller.html"
+      ]
     }
   ]
 }

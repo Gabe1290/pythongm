@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：会飞的着陆器</h1>
+
+    <p>在这个阶段，我们做出在月球重力下驾驶着陆器所需的精灵、对象和操作。
+    做完后，你就有了一个可以飞来飞去的着陆器！</p>
+
+    <h2>做出精灵</h2>
+    <div class="step">
+        <p><strong>spr_lander</strong> (32x32) &mdash; 宇宙飞船</p>
+        <ol>
+            <li>右键点击 <strong>精灵</strong> &gt; <strong>新建精灵...</strong></li>
+            <li>把它命名为 <code>spr_lander</code> (32x32 像素)</li>
+            <li>画一艘小飞船 (三角形，或经典的着陆器形状)</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>spr_ground</strong> (32x32) &mdash; 岩石地面</p>
+        <ol>
+            <li>新建一个名为 <code>spr_ground</code> 的精灵 (32x32 像素)</li>
+            <li>用灰色或棕色画岩石地面，或者从素材中导入</li>
+        </ol>
+    </div>
+
+    <h2>做出对象</h2>
+    <div class="step">
+        <p><strong>obj_ground</strong></p>
+        <ol>
+            <li>右键点击 <strong>对象</strong> &gt; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_ground</code>，指定 <code>spr_ground</code></li>
+            <li>勾选 <strong>实体</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>obj_lander</strong></p>
+        <ol>
+            <li>新建一个名为 <code>obj_lander</code> 的对象</li>
+            <li>指定 <code>spr_lander</code></li>
+        </ol>
+    </div>
+
+    <h2>为着陆器编程 (Blockly)</h2>
+    <p>双击 <code>obj_lander</code>，打开 <strong>Blockly</strong> 标签页。</p>
+
+    <h2>1. 打开重力 (当被创建时)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">设置重力 方向: <span class="block-val">270</span> 强度: <span class="block-val">0.05</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当被创建时</strong>。
+        然后在 <em>运动</em> 中找到 <strong>设置重力</strong>。
+        把方向设为 <strong>270</strong> (向下)，强度设为 <strong>0.05</strong>。</p>
+    </div>
+
+    <div class="info">
+        <strong>为什么是 0.05？</strong>月球的重力大约是地球的六分之一。
+        像 0.05 这样很小的值，会让着陆器慢慢地、轻飘飘地移动 &mdash; 就像真正的登月一样！
+    </div>
+
+    <h2>2. 向上推进 (按住上箭头)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：上箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-val">-2</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>键盘 (按住)</strong>，选择 <strong>上箭头</strong>。
+        加入 <strong>将垂直速度设为</strong> (来自 <em>运动</em>)，值为 <strong>-2</strong>。
+        负的垂直速度让着陆器向上移动 (对抗重力的推力)。</p>
+    </div>
+
+    <h2>3. 向左转向 (按住左箭头)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：左箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-val">-2</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>键盘 (按住)</strong>，选择 <strong>左箭头</strong>。
+        加入 <strong>将水平速度设为</strong> (来自 <em>运动</em>)，值为 <strong>-2</strong>。</p>
+    </div>
+
+    <h2>4. 向右转向 (按住右箭头)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：右箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-val">2</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>键盘 (按住)</strong>，选择 <strong>右箭头</strong>。
+        加入 <strong>将水平速度设为</strong> (来自 <em>运动</em>)，值为 <strong>2</strong>。</p>
+    </div>
+
+    <h2>5. 不按键时停止水平移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-val">0</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>键盘：无按键</strong>。
+        加入 <strong>将水平速度设为</strong>，值为 <strong>0</strong>。
+        不按方向键时，水平移动会停下，但重力还在把着陆器往下拉！</p>
+    </div>
+
+    <div class="highlight">
+        <strong>重要：</strong>我们只把 <code>hspeed</code> 设回 0，不动 <code>vspeed</code>。
+        这样不按键时重力仍然作用在着陆器上 &mdash; 着陆器会一直下落！
+    </div>
+
+    <div class="step">
+        <p>你应该有 <strong>5 个事件积木</strong> (创建 + 3 个键盘 + 无按键)。</p>
+    </div>
+
+    <h2>做出房间</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>房间</strong> &gt; <strong>新建房间...</strong></li>
+            <li>把它命名为 <code>room_game</code></li>
+            <li>把大小设为 <strong>640 x 480</strong></li>
+            <li>把背景颜色设为 <strong>黑色</strong> (太空！)</li>
+            <li>打开“吸附到网格” (32x32)</li>
+            <li>沿着整个最下面一行放 <code>obj_ground</code> 方块</li>
+            <li>把 <code>obj_lander</code> 放在房间上方</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>着陆器慢慢地落向地面 (月球重力！)</li>
+            <li><strong>上箭头：</strong>向上推进，对抗重力</li>
+            <li><strong>左右箭头：</strong>水平转向</li>
+            <li>松开所有按键，看着陆器慢慢飘落</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入着陆和坠毁！
+    </div>
+</body>
+</html>
