@@ -245,9 +245,9 @@ def test_the_scene_calls_the_hooks_before_the_authored_mouse_events_and_has_touc
     game = _export({})
     text = (game / "scenes" / "room0.py").read_text(encoding="utf-8")
     down = text.index("self._extension_touch_down(touch, mx, my, button)")
-    assert down < text.index("on_mouse_left_press'", down)
+    assert down < text.index("self._dispatch_mouse(kinds, button, mx, my", down)
     up = text.index("self._extension_touch_up(touch, mx, my, button)")
-    assert up < text.index("on_mouse_left_release'", up)
+    assert up < text.index("self._dispatch_mouse(('release',), button, mx, my", up)
     assert "def on_touch_move(self, touch):" in text
     assert "self._extension_key_down(key)" in text and "self._extension_key_up(key)" in text
 

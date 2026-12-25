@@ -81,12 +81,12 @@ def test_scene_dispatches_touch_as_mouse(exported):
     assert "def on_touch_down(self, touch):" in scene
     assert "def on_touch_up(self, touch):" in scene
     assert "def _touch_to_room(self, touch):" in scene
-    assert "on_mouse_left_press" in scene
+    assert "self._dispatch_mouse(kinds, button, mx, my, extra=start_drag)" in scene
 
 
 def test_mouse_event_generates_method(exported):
     obj = (exported / "objects" / "obj_GridManager.py").read_text(encoding="utf-8")
-    assert "def on_mouse_left_press(self):" in obj
+    assert "def on_mouse_left_global_press(self):" in obj   # match3's grid has no sprite
     assert "def on_draw(self, dt):" in obj
     compile(obj, "obj_GridManager.py", "exec")
 
@@ -94,11 +94,10 @@ def test_mouse_event_generates_method(exported):
 def test_mouse_event_map_covers_flat_keys():
     exporter = KivyExporter(_match3_project_data(), SAMPLE,
                             Path(tempfile.mkdtemp(prefix="kivy_dq_map_")))
-    for key in ("mouse_left_press", "mouse_left_button", "mouse_left_down"):
-        assert exporter._get_event_method_name(
-            {"event_type": key}) == "on_mouse_left_press"
-    assert exporter._get_event_method_name(
-        {"event_type": "mouse_left_release"}) == "on_mouse_left_release"
+    # Each key its own method: an object may have the local and the Global one.
+    for key in ("mouse_left_press", "mouse_left_button", "mouse_left_down",
+                "mouse_left_release", "mouse_left_global_press", "mouse_enter"):
+        assert exporter._get_event_method_name({"event_type": key}) == "on_" + key
 
 
 def test_dpad_disabled_for_mouse_only_game(exported):

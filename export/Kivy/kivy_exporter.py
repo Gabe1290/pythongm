@@ -10,6 +10,14 @@ from typing import Dict, List, Any
 
 from core.logger import get_logger
 from runtime.room_notice import NOTICE_SECONDS, room_end_notices_for_export
+from runtime.input_handler import (
+    DOUBLE_CLICK_PIXELS, DOUBLE_CLICK_SECONDS, MOUSE_EVENT_KEYS, _NESTED_MOUSE_NAMES)
+
+# The old nested events['mouse'][name] form -> the flat key with the same
+# meaning (the first key of MOUSE_EVENT_KEYS for that (kind, button, scope)).
+NESTED_MOUSE_TO_FLAT = {
+    name: next(k for k, v in MOUSE_EVENT_KEYS.items() if v == spec)
+    for name, spec in _NESTED_MOUSE_NAMES.items()}
 
 logger = get_logger(__name__)
 
@@ -1781,6 +1789,7 @@ class GameApp(App):
                     Window.unbind(on_keyboard=old_scene.on_keyboard)
                     Window.unbind(on_key_up=old_scene.on_keyboard_up)
                     Window.unbind(mouse_pos=old_scene._on_mouse_pos)
+                    Window.unbind(on_touch_up=old_scene._on_window_touch_up)
                 except Exception:
                     pass
                 # A persistent room's live scene (instance positions,
@@ -1810,6 +1819,7 @@ class GameApp(App):
                 Window.bind(on_keyboard=new_scene.on_keyboard)
                 Window.bind(on_key_up=new_scene.on_keyboard_up)
                 Window.bind(mouse_pos=new_scene._on_mouse_pos)
+                Window.bind(on_touch_up=new_scene._on_window_touch_up)
                 # A reused scene still shows the canvas it last drew when it
                 # was left. Draw its first frame now, as the constructor does
                 # for a fresh scene: otherwise an extension overlay (the
@@ -2523,6 +2533,7 @@ class {class_name}(Widget):
         Window.bind(on_keyboard=self.on_keyboard)
         Window.bind(on_key_up=self.on_keyboard_up)
         Window.bind(mouse_pos=self._on_mouse_pos)
+        Window.bind(on_touch_up=self._on_window_touch_up)
 
         # Initialize room
         self.create_instances()
@@ -3186,6 +3197,10 @@ class {class_name}(Widget):
                 if anykey is not None:
                     anykey()
 
+        # 3c. MOUSE per-step events (held buttons, enter/leave, hover, no
+        # button), like the desktop's _process_mouse_step.
+        self._process_mouse_step(_live)
+
         # 3d. PARTICLES & TIMELINE (Tier 5.1/5.3) -- runs every frame
         # regardless of step-event authoring, mirroring GameInstance.
         # update_particle_system/update_timeline in runtime/game_runner.py.
@@ -3445,6 +3460,10 @@ class {class_name}(Widget):
         except Exception:
             return
         self._track_mouse(mx, my, None, None)
+        if getattr(self, '_mouse_buttons', None):
+            self._mouse_st()['screen'] = (pos[0], pos[1])    # on_touch_move reports a drag
+        else:
+            self._mouse_motion(pos[0], pos[1])
 
     def _track_mouse(self, mx, my, button, down):
         """Remember the pointer for the mouse_check condition: its last position
@@ -3458,15 +3477,132 @@ class {class_name}(Widget):
             else:
                 held.discard(button)
 
-    def on_touch_down(self, touch):
-        """Dispatch a touch/click as the GameMaker mouse press event.
+    # The desktop's mouse rules (runtime/input_handler.py): a button event runs
+    # only while the pointer is over the instance's image, its Global version
+    # wherever the touch lands; held buttons, Enter, Leave, Hover and No Button
+    # are checked every step (_process_mouse_step). Kivy reports the wheel as
+    # 'scrolldown' (wheel up, away from you) and 'scrollup' touches.
+    _KIVY_WHEEL = {{'scrolldown': 'wheel_up', 'scrollup': 'wheel_down'}}
+    _MOUSE_STEP_KINDS = ('held', 'enter', 'leave', 'hover', 'nobutton')
+    _DOUBLE_CLICK_SECONDS = {double_click_seconds}
+    _DOUBLE_CLICK_PIXELS = {double_click_pixels}
 
-        Matches the IDE runtime: the event fires on EVERY instance that
-        has it (no hit-test), with mouse_x/mouse_y set in room coords.
-        touch.button distinguishes left/right/middle for real mouse input;
-        touchscreen touches carry no button attribute and default to
-        'left', matching Android's single-button touch model.
-        """
+    def _mouse_st(self):
+        st = self.__dict__.get('_mouse')
+        if st is None:
+            st = dict(held=set(), screen=None, last_press=dict())
+            self._mouse = st
+        return st
+
+    def _forget_mouse_buttons(self):
+        """Drop held buttons and drags (a popup took the release)."""
+        self._mouse_st()['held'].clear()
+        for instance in list(self.instances):
+            instance._mouse_drag = None
+
+    def _on_window_touch_up(self, window, touch):
+        """Every release, even one a popup takes: the button is no longer held,
+        and with a popup open any drag ends without a Drag End (the desktop
+        forgets the buttons when a dialog opens)."""
+        self._mouse_st()['held'].discard(getattr(touch, 'button', 'left'))
+        try:
+            import main
+            if getattr(main, '_popup_open', False):
+                self._forget_mouse_buttons()
+        except Exception:
+            pass
+
+    def _run_mouse(self, instance, method, mx, my):
+        instance.mouse_x = mx
+        instance.mouse_y = my
+        try:
+            getattr(instance, method)()
+        except Exception as exc:
+            print("[ERROR] %s: %s" % (method, exc))
+
+    def _dispatch_mouse(self, kinds, button, mx, my, extra=None):
+        """Run every handler whose kind is in `kinds` and whose button matches, on
+        every instance: Global ones always, local ones only over the instance.
+        extra(instance, handlers) may run more. Returns how many handlers ran."""
+        ran = 0
+        for instance in list(self.instances):
+            finder = getattr(instance, '_mouse_handlers', None)
+            handlers = finder() if finder is not None else ()
+            if not handlers and extra is None:
+                continue
+            over = None
+            for kind, b, scope, method in handlers:
+                if kind not in kinds or (b is not None and b != button):
+                    continue
+                if scope == 'local':
+                    if over is None:
+                        over = instance._point_over(mx, my)
+                    if not over:
+                        continue
+                self._run_mouse(instance, method, mx, my)
+                ran += 1
+            if extra is not None:
+                extra(instance, handlers)
+        return ran
+
+    def _mouse_motion(self, wx, wy):
+        """The pointer moved (window coordinates): Move anywhere, and a drag."""
+        self._mouse_st()['screen'] = (wx, wy)
+        mx, my = self._touch_to_room(__import__('types').SimpleNamespace(x=wx, y=wy))
+
+        def drag(instance, handlers):
+            state = getattr(instance, '_mouse_drag', None)
+            if state is None:
+                return
+            # A drag follows the pointer even after it leaves the instance.
+            if not state['started']:
+                state['started'] = True
+                for kind, _b, _s, method in handlers:
+                    if kind == 'drag_start':
+                        self._run_mouse(instance, method, mx, my)
+            for kind, _b, _s, method in handlers:
+                if kind == 'drag':
+                    self._run_mouse(instance, method, mx, my)
+
+        self._dispatch_mouse(('move',), None, mx, my, extra=drag)
+
+    def _process_mouse_step(self, live):
+        """Per-step mouse events: held buttons, Hover / No Button, Enter / Leave
+        (checked every step, so an instance moving under a still pointer enters
+        and leaves too). Nothing runs before the pointer has been seen."""
+        st = self.__dict__.get('_mouse')
+        if st is None or st['screen'] is None:
+            return
+        mx, my = self._touch_to_room(__import__('types').SimpleNamespace(x=st['screen'][0], y=st['screen'][1]))
+        held = st['held']
+        for instance in live:
+            finder = getattr(instance, '_mouse_handlers', None)
+            handlers = finder() if finder is not None else ()
+            if not any(h[0] in self._MOUSE_STEP_KINDS for h in handlers):
+                continue
+            over = instance._point_over(mx, my)
+            was = getattr(instance, '_mouse_was_over', False)
+            instance._mouse_was_over = over
+            for kind, b, scope, method in handlers:
+                if kind == 'enter':
+                    fire = over and not was
+                elif kind == 'leave':
+                    fire = was and not over
+                elif kind == 'hover':
+                    fire = over
+                elif kind == 'nobutton':
+                    fire = over and not held
+                elif kind == 'held':
+                    fire = b in held and (scope == 'global' or over)
+                else:
+                    continue
+                if fire:
+                    self._run_mouse(instance, method, mx, my)
+
+    def on_touch_down(self, touch):
+        """A touch/click: the GameMaker mouse press, wheel or double click.
+        touch.button tells left/right/middle for a real mouse; a touchscreen
+        touch has none and is the left button."""
         if super().on_touch_down(touch):
             return True
         from main import get_game_app
@@ -3475,27 +3611,43 @@ class {class_name}(Widget):
             return False
         mx, my = self._touch_to_room(touch)
         button = getattr(touch, 'button', 'left')
+        st = self._mouse_st()
+        st['screen'] = (touch.x, touch.y)
+        wheel = self._KIVY_WHEEL.get(button)
+        if wheel:
+            self._track_mouse(mx, my, None, None)
+            self._dispatch_mouse((wheel,), None, mx, my)
+            return False
         self._track_mouse(mx, my, button, True)
         if self._extension_touch_down(touch, mx, my, button):
             return True
-        if button == 'right':
-            method_name = 'on_mouse_right_press'
-        elif button == 'middle':
-            method_name = 'on_mouse_middle_press'
+        if button not in ('left', 'middle', 'right'):
+            return False
+        st['held'].add(button)
+        now = __import__('time').monotonic()
+        last = st['last_press'].get(button)
+        double = (last is not None and now - last[0] <= self._DOUBLE_CLICK_SECONDS
+                  and abs(last[1] - touch.x) <= self._DOUBLE_CLICK_PIXELS
+                  and abs(last[2] - touch.y) <= self._DOUBLE_CLICK_PIXELS)
+        # A third click starts a new pair rather than double-clicking again.
+        if double:
+            st['last_press'].pop(button, None)
         else:
-            method_name = 'on_mouse_left_press'
-        for instance in list(self.instances):
-            if hasattr(instance, method_name):
-                instance.mouse_x = mx
-                instance.mouse_y = my
-                try:
-                    getattr(instance, method_name)()
-                except Exception as exc:
-                    print(f"[ERROR] {{method_name}}: {{exc}}")
+            st['last_press'][button] = (now, touch.x, touch.y)
+
+        def start_drag(instance, handlers):
+            # (Not if this click's own actions opened a popup, which forgets the button.)
+            if (button == 'left' and 'left' in st['held']
+                    and any(h[0] in ('drag_start', 'drag', 'drag_end') for h in handlers)
+                    and instance._point_over(mx, my)):
+                instance._mouse_drag = dict(started=False)
+
+        kinds = ('press', 'double') if double else ('press',)
+        self._dispatch_mouse(kinds, button, mx, my, extra=start_drag)
         return False
 
     def on_touch_up(self, touch):
-        """Dispatch touch release as the GameMaker mouse release event."""
+        """A release: the GameMaker mouse release, and the end of a drag."""
         if super().on_touch_up(touch):
             return True
         from main import get_game_app
@@ -3504,28 +3656,32 @@ class {class_name}(Widget):
             return False
         mx, my = self._touch_to_room(touch)
         button = getattr(touch, 'button', 'left')
+        if button in self._KIVY_WHEEL:
+            return False
+        st = self._mouse_st()
+        st['screen'] = (touch.x, touch.y)
+        st['held'].discard(button)
         self._track_mouse(mx, my, button, False)
         if self._extension_touch_up(touch, mx, my, button):
             return True
-        if button == 'right':
-            method_name = 'on_mouse_right_release'
-        elif button == 'middle':
-            method_name = 'on_mouse_middle_release'
-        else:
-            method_name = 'on_mouse_left_release'
-        for instance in list(self.instances):
-            if hasattr(instance, method_name):
-                instance.mouse_x = mx
-                instance.mouse_y = my
-                try:
-                    getattr(instance, method_name)()
-                except Exception as exc:
-                    print(f"[ERROR] {{method_name}}: {{exc}}")
+        if button not in ('left', 'middle', 'right'):
+            return False
+
+        def end_drag(instance, handlers):
+            drag = getattr(instance, '_mouse_drag', None)
+            if button == 'left' and drag is not None:
+                instance._mouse_drag = None
+                if drag.get('started'):
+                    for kind, _b, _s, method in handlers:
+                        if kind == 'drag_end':
+                            self._run_mouse(instance, method, mx, my)
+
+        self._dispatch_mouse(('release',), button, mx, my, extra=end_drag)
         return False
 
     def on_touch_move(self, touch):
-        """A moving touch/drag: only extensions care (a held micro:bit tilt pad
-        or slider follows it); there is no GameMaker mouse-move event."""
+        """A moving touch/drag: extensions first (a held micro:bit tilt pad or
+        slider follows it), then Move and Drag."""
         if super().on_touch_move(touch):
             return True
         from main import get_game_app
@@ -3534,7 +3690,10 @@ class {class_name}(Widget):
             return False
         mx, my = self._touch_to_room(touch)
         self._track_mouse(mx, my, None, None)
-        return bool(self._extension_touch_move(touch, mx, my))
+        if self._extension_touch_move(touch, mx, my):
+            return True
+        self._mouse_motion(touch.x, touch.y)
+        return False
 '''
 
         # Format the template with actual values
@@ -3558,7 +3717,9 @@ class {class_name}(Widget):
             bg_b=b,
             bg_image_body=bg_image_body,
             tiles_repr=tiles_repr,
-            bg_layers_repr=bg_layers_repr
+            bg_layers_repr=bg_layers_repr,
+            double_click_seconds=repr(DOUBLE_CLICK_SECONDS),
+            double_click_pixels=repr(DOUBLE_CLICK_PIXELS),
         )
         code_formatted = self._inject_extension_scene_code(code_formatted)
 
@@ -4985,6 +5146,36 @@ class GameObject(Widget):
         else:
             self.y = scene.room_height - gm_y - (self.image_height or self.grid_size)
 
+    # Mouse event key -> (kind, button, scope): the desktop's MOUSE_EVENT_KEYS
+    # (runtime/input_handler.py), written in at export time. A key's handler is
+    # the method on_<key>.
+    _MOUSE_EVENT_KEYS = {mouse_event_keys}
+
+    def _mouse_handlers(self):
+        """[(kind, button, scope, method)] for this object's mouse events, found
+        once per class (a child inherits its parent's)."""
+        cls = type(self)
+        found = cls.__dict__.get('_mouse_handlers_found')
+        if found is None:
+            found = []
+            for key, (kind, button, scope) in GameObject._MOUSE_EVENT_KEYS.items():
+                if getattr(cls, 'on_' + key, None) is not None:
+                    found.append((kind, button, scope, 'on_' + key))
+            cls._mouse_handlers_found = found
+        return found
+
+    def _point_over(self, mx, my):
+        """Is the room point (mx, my) (y down) over this instance? Its whole image,
+        the box Kivy's collisions use. No sprite, nothing to be over: a
+        click-anywhere controller uses the Global events."""
+        scene = self.scene
+        if scene is None or not self.has_sprite:
+            return False
+        width = float(self.image_width or self.grid_size)
+        height = float(self.image_height or self.grid_size)
+        top = scene.room_height - self.y - height      # the author's y: down from the top
+        return self.x <= mx < self.x + width and top <= my < top + height
+
     def _mouse_check(self, check):
         """if_condition mouse_check, as the desktop runtime answers it: which
         button is held, or whether the pointer is over this instance. "In region"
@@ -5000,15 +5191,8 @@ class GameObject(Widget):
         if check == 'Right button pressed':
             return 'right' in held
         if check == 'Over object':
-            if not self.has_sprite:
-                return False                   # no sprite, no footprint to be over
             pos = getattr(scene, '_mouse_pos', None)
-            if pos is None:
-                return False
-            width = float(self.image_width or self.grid_size)
-            height = float(self.image_height or self.grid_size)
-            top = scene.room_height - self.y - height      # the author's y: down from the top
-            return self.x <= pos[0] < self.x + width and top <= pos[1] < top + height
+            return pos is not None and self._point_over(pos[0], pos[1])
         return False
 
     def jump_to_start(self):
@@ -5604,6 +5788,7 @@ class GameObject(Widget):
         code_formatted = code.format(
             grid_size=self.grid_size,
             key_map_items=repr(list(_KIVY_KEY_NAME_TO_CODE.items())),
+            mouse_event_keys=repr(dict(MOUSE_EVENT_KEYS)),
         )
         code_formatted = self._inject_extension_base_code(code_formatted)
 
@@ -5705,6 +5890,13 @@ class GameObject(Widget):
                                     }
                                     events_list.append(key_event)
                                     logger.debug(f"        Added keyboard_release sub-event for '{key_name}' -> '{normalized_key}' with {len(actions)} actions")
+                    elif event_key == 'mouse' and 'actions' not in event_data:
+                        # The old nested form (mouse -> left_button ...), read by the
+                        # desktop too: each becomes the flat key with the same meaning.
+                        for name, sub in event_data.items():
+                            flat = NESTED_MOUSE_TO_FLAT.get(name)
+                            if flat and isinstance(sub, dict) and sub.get('actions'):
+                                events_list.append({**sub, 'event_type': flat})
                     elif event_key == 'alarm' and 'actions' not in event_data:
                         # Alarms nested as the block editors save them (alarm -> alarm_N); the
                         # desktop runtime reads this form too. Each becomes its own alarm_N event.
@@ -6339,42 +6531,6 @@ class {class_name}(GameObject):
             'keyboard_up': 'on_keyboard_up',  # Legacy name
             'draw': 'on_draw',
             'draw_gui': 'on_draw_gui',
-            # Flat mouse-event keys as written by the IDE events panel
-            # (mirrors runtime _FLAT_MOUSE_KEY_ALIASES; audit H11). The
-            # scene's on_touch_down/on_touch_up dispatch these — press and
-            # held variants fire on touch down, matching the IDE runtime,
-            # which has no per-frame held-mouse loop either. Right/middle
-            # are keyed off touch.button (real mouse input only — a
-            # touchscreen touch has no button and is always treated as
-            # left, same as Android's single-button model).
-            'mouse_left_press': 'on_mouse_left_press',
-            'mouse_left_button': 'on_mouse_left_press',
-            'mouse_left_down': 'on_mouse_left_press',
-            'mouse_left_release': 'on_mouse_left_release',
-            'mouse_right_press': 'on_mouse_right_press',
-            'mouse_right_button': 'on_mouse_right_press',
-            'mouse_right_down': 'on_mouse_right_press',
-            'mouse_right_release': 'on_mouse_right_release',
-            'mouse_middle_press': 'on_mouse_middle_press',
-            'mouse_middle_button': 'on_mouse_middle_press',
-            'mouse_middle_down': 'on_mouse_middle_press',
-            'mouse_middle_release': 'on_mouse_middle_release',
-            # Global Mouse events (click anywhere) -- interim, same handlers.
-            'mouse_left_global_press': 'on_mouse_left_press',
-            'mouse_global_left_press': 'on_mouse_left_press',
-            'mouse_global_left_button': 'on_mouse_left_press',
-            'mouse_left_global_release': 'on_mouse_left_release',
-            'mouse_global_left_release': 'on_mouse_left_release',
-            'mouse_right_global_press': 'on_mouse_right_press',
-            'mouse_global_right_press': 'on_mouse_right_press',
-            'mouse_global_right_button': 'on_mouse_right_press',
-            'mouse_right_global_release': 'on_mouse_right_release',
-            'mouse_global_right_release': 'on_mouse_right_release',
-            'mouse_middle_global_press': 'on_mouse_middle_press',
-            'mouse_global_middle_press': 'on_mouse_middle_press',
-            'mouse_global_middle_button': 'on_mouse_middle_press',
-            'mouse_middle_global_release': 'on_mouse_middle_release',
-            'mouse_global_middle_release': 'on_mouse_middle_release',
             'room_start': 'on_room_start',
             'room_end': 'on_room_end',
             'animation_end': 'on_animation_end',
@@ -6389,6 +6545,12 @@ class {class_name}(GameObject):
         if event_type == 'collision':
             collision_obj = event.get('collision_object', 'object')
             return f"on_collision_{collision_obj.lower()}"
+
+        # Every mouse event (the desktop's table): each key its own on_<key>
+        # method, so an object may have both the over-the-instance and the
+        # Global version of an event. The scene dispatches them by the table.
+        if event_type in MOUSE_EVENT_KEYS:
+            return f"on_{event_type}"
 
         if event_type not in event_map:
             from export.Kivy.code_generator import extension_event_methods

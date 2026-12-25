@@ -73,9 +73,12 @@ def classes(game_dir):
     """A stand-in scene and instance that carry the REAL generated methods."""
     scene_file, scene_name = _scene_class(game_dir)
     track = _method(scene_file, scene_name, "_track_mouse")
-    check = _method(game_dir / "objects" / "base_object.py", "GameObject", "_mouse_check")
+    base = game_dir / "objects" / "base_object.py"
+    check = _method(base, "GameObject", "_mouse_check")
+    over = _method(base, "GameObject", "_point_over")
     ns = {}
-    exec("class Scene:\n" + _indent(track) + "\n\nclass Inst:\n" + _indent(check) + "\n", ns)
+    exec("class Scene:\n" + _indent(track) + "\n\nclass Inst:\n" + _indent(check) + "\n"
+         + _indent(over) + "\n", ns)
     return ns["Scene"], ns["Inst"]
 
 
@@ -188,14 +191,25 @@ def test_the_scene_binds_and_releases_the_hover_pointer_with_its_keyboard_handle
 
 def test_a_hover_moves_the_pointer_without_pressing_anything(classes, game_dir):
     scene_file, scene_name = _scene_class(game_dir)
-    hover = _method(scene_file, scene_name, "_on_mouse_pos")
+    methods = [_method(scene_file, scene_name, m) for m in
+               ("_on_mouse_pos", "_mouse_st", "_mouse_motion", "_dispatch_mouse", "_run_mouse")]
     Scene, Inst = classes
     ns = {"Scene": Scene}
+    saved_main = sys.modules.get("main")
     exec("import sys, types\n_main = types.ModuleType('main'); _main.get_game_app = lambda: None\n"
          "sys.modules['main'] = _main\n"
          "def _touch_to_room(self, touch):\n    return touch.x, 480 - touch.y\n"
          "Scene._touch_to_room = _touch_to_room\n"
-         "class H(Scene):\n" + _indent(hover) + "\n", ns)
+         "class H(Scene):\n    instances = []\n" + "\n".join(_indent(m) for m in methods) + "\n", ns)
+    try:
+        _hover_checks(ns, classes)
+    finally:
+        sys.modules.pop("main", None)
+        if saved_main is not None:
+            sys.modules["main"] = saved_main
+
+
+def _hover_checks(ns, classes):
     scene = ns["H"]()
     scene.room_height = 480
     inst_scene, inst = _world(classes)
@@ -207,4 +221,3 @@ def test_a_hover_moves_the_pointer_without_pressing_anything(classes, game_dir):
     assert inst._mouse_check("Over object") is True          # over the instance at Kivy (100, 300), 32 px
     scene._on_mouse_pos(None, (400, 400))
     assert inst._mouse_check("Over object") is False
-    sys.modules.pop("main", None)

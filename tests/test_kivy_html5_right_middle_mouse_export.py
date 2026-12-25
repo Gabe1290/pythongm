@@ -34,14 +34,15 @@ ENGINE_JS = (REPO_ROOT / "export" / "HTML5" / "templates" / "engine.js").read_te
 
 
 def _click_project_data():
-    """One object recording which button pressed/released it last."""
+    """One object recording which button pressed/released it last. It has no
+    sprite, so it uses the Global events (a click anywhere)."""
     events = {}
     for button in ("left", "right", "middle"):
-        events[f"mouse_{button}_press"] = {
+        events[f"mouse_{button}_global_press"] = {
             "actions": [{"action": "execute_code",
                         "parameters": {"code": f"self.last = 'press_{button}'"}}]
         }
-        events[f"mouse_{button}_release"] = {
+        events[f"mouse_{button}_global_release"] = {
             "actions": [{"action": "execute_code",
                         "parameters": {"code": f"self.last = 'release_{button}'"}}]
         }
@@ -75,32 +76,24 @@ def exported():
 def test_kivy_event_map_covers_right_middle_flat_keys():
     exporter = KivyExporter(_click_project_data(), REPO_ROOT,
                             Path(tempfile.mkdtemp(prefix="kivy_mouse_map_")))
-    for key in ("mouse_right_press", "mouse_right_button", "mouse_right_down"):
-        assert exporter._get_event_method_name(
-            {"event_type": key}) == "on_mouse_right_press"
-    assert exporter._get_event_method_name(
-        {"event_type": "mouse_right_release"}) == "on_mouse_right_release"
-    for key in ("mouse_middle_press", "mouse_middle_button", "mouse_middle_down"):
-        assert exporter._get_event_method_name(
-            {"event_type": key}) == "on_mouse_middle_press"
-    assert exporter._get_event_method_name(
-        {"event_type": "mouse_middle_release"}) == "on_mouse_middle_release"
+    # Each key its own method; the scene picks them by the desktop's table.
+    for b in ("right", "middle"):
+        for key in (f"mouse_{b}_press", f"mouse_{b}_button", f"mouse_{b}_down",
+                    f"mouse_{b}_release", f"mouse_{b}_global_press"):
+            assert exporter._get_event_method_name({"event_type": key}) == "on_" + key
 
 
 def test_kivy_scene_dispatches_by_touch_button(exported):
     scene = next((exported / "scenes").glob("rm_click*.py")).read_text(encoding="utf-8")
     assert "getattr(touch, 'button', 'left')" in scene
-    assert "on_mouse_right_press" in scene
-    assert "on_mouse_middle_press" in scene
-    assert "on_mouse_right_release" in scene
-    assert "on_mouse_middle_release" in scene
+    assert "if kind not in kinds or (b is not None and b != button):" in scene
     compile(scene, "rm_click.py", "exec")
 
 
 def test_kivy_object_generates_all_three_button_methods(exported):
     obj = (exported / "objects" / "obj_click.py").read_text(encoding="utf-8")
-    for method in ("on_mouse_left_press", "on_mouse_right_press", "on_mouse_middle_press",
-                   "on_mouse_left_release", "on_mouse_right_release", "on_mouse_middle_release"):
+    for method in (f"on_mouse_{b}_global_{k}" for b in ("left", "right", "middle")
+                   for k in ("press", "release")):
         assert f"def {method}(self):" in obj, method
     compile(obj, "obj_click.py", "exec")
 
@@ -314,7 +307,7 @@ def test_global_mouse_keys_are_dispatched_on_both_exports():
             kind = "press" if "press" in key else "release"
             assert f'"{key}": ["{kind}", "{b}", "global"]' in ENGINE_JS, key
             method = KivyExporter._get_event_method_name(None, {"event_type": key})
-            assert method == f"on_mouse_{b}_{'press' if 'press' in key else 'release'}", (key, method)
+            assert method == "on_" + key, (key, method)
 
 
 def test_html5_mousedown_mouseup_dispatch_by_button_name():
