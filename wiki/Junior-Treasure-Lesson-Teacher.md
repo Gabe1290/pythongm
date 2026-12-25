@@ -139,8 +139,8 @@ Solid.
   obj_gem == 0*). Blocks placed in its **then** slot run when the answer is yes,
   blocks in its **else** slot when it is no. This is the one new idea of the
   lesson: take your time with it. The block's object box starts empty;
-  students pick `obj_gem` from its list. Its words (If, count of, then,
-  else) stay in English even when the IDE is in French.
+  students pick `obj_gem` from its list. In another language the block's words
+  are translated too (in French: Si, nombre d'objets, alors, sinon).
 - 5g, game over: the **Other event** block has a drop-down; choose **No More
   Lives**. **Restart Game** starts everything again: score 0, 3 lives, every gem,
   door, key, heart and bomb back (checked in the game engine and in a browser).
