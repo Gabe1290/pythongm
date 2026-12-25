@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: コインと出口</h1>
+
+    <p>迷路はもう歩けます！ 次は目標を加えましょう: コインを集めて点数をかせぎ、
+    出口に着いたら勝ちです。</p>
+
+    <!-- ========== SPRITES ========== -->
+    <h2>ステップ 1: スプライトを作る</h2>
+
+    <h2>spr_coin (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li><strong>スプライト</strong> を右クリック &rarr; <strong>新しいスプライトを作成...</strong></li>
+            <li>名前を <code>spr_coin</code> にします</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <ol>
+                <li>スプライトエディタを開き、大きさを <strong>32x32 ピクセル</strong> にします</li>
+                <li>黄色か金色の小さな円を描きます</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <ol>
+                <li><code>spr_coin</code> を右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/06_maze/assets/</code> を開きます</li>
+                <li><code>spr_coin.png</code> を選びます</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>spr_exit (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li><code>spr_exit</code> という名前の新しいスプライトを作ります</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <ol>
+                <li>大きさを <strong>32x32 ピクセル</strong> にします</li>
+                <li>ドア、旗、または光るしるしを描きます</li>
+                <li>目立つように <strong>緑か金色</strong> を使います</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <ol>
+                <li><code>spr_exit</code> を右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/06_maze/assets/spr_exit.png</code> を選びます</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ========== OBJECTS ========== -->
+    <h2>ステップ 2: オブジェクトを作る</h2>
+
+    <h2>obj_coin</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &rarr; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_coin</code> にします</li>
+            <li>スプライトを <code>spr_coin</code> にします</li>
+            <li>「ソリッド」はチェックしないままにします</li>
+        </ol>
+    </div>
+
+    <h2>obj_exit</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_exit</code> という名前の新しいオブジェクトを作ります</li>
+            <li>スプライトを <code>spr_exit</code> にします</li>
+            <li>「ソリッド」はチェックしないままにします</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY: COIN ========== -->
+    <h2>ステップ 3: コインをプログラムする (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>アセットツリーで <code>obj_coin</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li>次のブロックを組み立てます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_player</span><br>
+            <span class="block block-score block-indent">スコアに加える <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">このインスタンスを消す</span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> のブロックを引き出し、<code>obj_player</code> を選びます。
+        <em>変数</em> から <strong>スコアに加える</strong> を中にはめ、<strong>10</strong> と入力します。
+        <em>調べる</em> から <strong>このインスタンスを消す</strong> をその下にはめます。</p>
+        <ol start="4">
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>しくみ:</strong> プレイヤーがコインにふれると、スコアに 10 点が加わり、
+        コインは消えます。
+    </div>
+
+    <!-- ========== BLOCKLY: EXIT ========== -->
+    <h2>ステップ 4: 出口をプログラムする (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li>アセットツリーで <code>obj_exit</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li>次のブロックを組み立てます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_player</span><br>
+            <span class="block block-output block-indent">メッセージを表示 <span class="block-str">"You Win!"</span></span><br>
+            <span class="block block-room block-indent">ルームをやり直す</span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> のブロックを引き出し、<code>obj_player</code> を選びます。
+        <em>見た目</em> から <strong>メッセージを表示</strong> を中にはめ、<strong>You Win!</strong> と入力します。
+        <em>制御</em> から <strong>ルームをやり直す</strong> をその下にはめます。</p>
+        <ol start="4">
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>ヒント:</strong> あとでレベルをいくつも作るときは、<strong>ルームをやり直す</strong> のかわりに
+        <strong>次のルームへ行く</strong> (<em>制御</em> から) を使うと、次の迷路へ進めます！
+    </div>
+
+    <!-- ========== UPDATE ROOM ========== -->
+    <h2>ステップ 5: ルームを変える</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_maze</code> をダブルクリックして開きます</li>
+            <li><code>obj_coin</code> を選び、迷路の通路にコインをいくつかちらばらせます</li>
+            <li><code>obj_exit</code> を選び、迷路の終わり (プレイヤーのスタートから遠いところ) に置きます</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>作り方のヒント:</strong> いろいろな道にコインを置くと、探検するのが楽しくなります。
+        出口をプレイヤーのスタート地点からいちばん遠い角に置くと、
+        迷路がもっとおもしろくなります。
+    </div>
+
+    <!-- ========== TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>迷路を進んでコインにふれましょう &mdash; コインは <strong>消える</strong> はずです</li>
+            <li>コイン 1 つで、スコアが <strong>10 点</strong> 増えます (段階 3 で画面に表示されます)</li>
+            <li>出口に着くと &mdash; <strong>「You Win!」</strong> のメッセージが出るはずです</li>
+            <li>メッセージのあと、ルームが最初からやり直しになり、もう一度遊べます</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        コインと出口がはたらいています！「次へ ＞」をクリックして、スコアの表示を加えましょう。
+    </div>
+</body>
+</html>

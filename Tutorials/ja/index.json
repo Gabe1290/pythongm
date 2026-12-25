@@ -63,6 +63,19 @@
         "03_pushing_crates.html",
         "04_targets_and_controller.html"
       ]
+    },
+    {
+      "title": "迷路: 出口をめざそう",
+      "folder": "06_maze",
+      "description": "迷路をぬけてコインを集め、出口をめざすゲームを作ります",
+      "thumbnail": "thumbnails/06_maze.png",
+      "pages": [
+        "01_introduction.html",
+        "02_player_and_maze.html",
+        "03_coins_and_exit.html",
+        "04_game_controller.html",
+        "05_bonus_2_5d.html"
+      ]
     }
   ]
 }

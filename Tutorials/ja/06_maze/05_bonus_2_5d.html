@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>おまけ: 2.5D にしよう</h1>
+
+    <div class="info">
+        <strong>このページはやってもやらなくてもかまいません。</strong> 迷路ゲームはもう完成しています
+        &mdash; これは、新しいことをためしてみたい人のためのおまけです。新しい迷路も、
+        迷路のための新しい絵もいりません: <em>まったく同じ迷路</em> を、
+        Doom/Wolfenstein 風に中から見ます。
+    </div>
+
+    <p>段階 1 で、プレイヤーが動く向きごとにちがう絵を見せたのを覚えていますか？
+    あれが <strong>向いている方向</strong> です。一人称のカメラにも、まったく同じ考え
+    &mdash; どちらを向いているか &mdash; が必要です。ちがうのは、絵を選ぶかわりに、
+    その向きを使って何を描くかを決めることです。
+    このやり方はもう知っています。それをもう一度使うのです。</p>
+
+    <h2>2.5D の表示をオンにする</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-view block-indent">2.5D 表示を有効化 &mdash; 視野角 <span class="block-num">66</span> セルのサイズ <span class="block-num">32</span> 描画距離 <span class="block-num">20</span></span>
+        </div>
+        <ol>
+            <li><code>obj_player</code> をダブルクリックしてオブジェクトエディタを開き、<strong>Blockly</strong> のタブをクリックします</li>
+            <li>新しい <strong>作成されたとき</strong> のイベント (<em>イベント</em> から) を加えます</li>
+            <li><em>3D 表示</em> から <strong>2.5D 表示を有効化</strong> を探し、中にはめます</li>
+            <li><strong>セルのサイズ</strong> を <code>32</code> にします &mdash; 迷路を作ったグリッドと同じでなければなりません</li>
+            <li><strong>カメラのオブジェクト</strong> は空のままにします &mdash; 「このアクションを実行するもの」、つまりプレイヤーのことです</li>
+        </ol>
+        <div class="info">
+            ツールボックスに <em>3D 表示</em> が見つかりませんか？ <strong>ファイル &rarr;
+            プロジェクト設定... &rarr; 拡張機能</strong> を開き、<strong>2.5D
+            Raycast View</strong> にチェックします。
+        </div>
+    </div>
+
+    <h2>カメラをスプライトと同じ向きに向ける</h2>
+    <div class="step">
+        <p>段階 1 の矢印キーの 4 つのイベントにもどり、それぞれに <strong>ブロックを
+        もう 1 つ</strong> 加えます &mdash; <strong>向きの角度を設定</strong>
+        (<em>3D 表示</em> から) です。角度の意味は方位磁針と同じです: 0 =
+        右、90 = 上、180 = 左、270 = 下。</p>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 右矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">スプライトを <span class="block-str">spr_player_right</span> に設定</span><br>
+            <span class="block block-view block-indent">向きの角度を設定 <span class="block-num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 左矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">スプライトを <span class="block-str">spr_player_left</span> に設定</span><br>
+            <span class="block block-view block-indent">向きの角度を設定 <span class="block-num">180</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 上矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">スプライトを <span class="block-str">spr_player_up</span> に設定</span><br>
+            <span class="block block-view block-indent">向きの角度を設定 <span class="block-num">90</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 下矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">スプライトを <span class="block-str">spr_player_down</span> に設定</span><br>
+            <span class="block block-view block-indent">向きの角度を設定 <span class="block-num">270</span></span>
+        </div>
+        <div class="highlight">
+            <strong>なぜスプライトをそのまま使わないのですか？</strong> <code>スプライトを設定</code>
+            は絵を選びます。<code>向きの角度を設定</code> は数 (角度) を選びます。
+            カメラは、その向きから実際に何が見えるか &mdash; 壁も、通路も、全部 &mdash;
+            を計算するために、その数が必要なのです。
+        </div>
+    </div>
+
+    <h2>壁はもうプレイヤーにとってソリッドです</h2>
+    <div class="info">
+        ここで加えるものはありません！ 段階 1 の <strong>衝突したとき: obj_wall &rarr; 移動を止める</strong>
+        のイベントで、壁はもうプレイヤーをふさいでいます
+        &mdash; ルームを上から描いても、一人称で描いても、まったく同じようにはたらきます。
+    </div>
+
+    <h2>2.5D の迷路をテストしよう！</h2>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>ルームが、上から見た形ではなく <strong>一人称</strong> で見えるようになります</li>
+            <li>壁には自分の <code>spr_wall</code> の絵がはられています &mdash; 壁のテクスチャを設定したことはありません。それぞれの壁が、自分のスプライトを自動的に使うのです</li>
+            <li>向きを変えると、押している矢印の方向をぱっと向きます。段階 1 のスプライトとまったく同じです</li>
+            <li>壁を通りぬけずに、ぶつかります</li>
+            <li>コインと出口もそのままはたらきます &mdash; 何も変えなくても、こちらを向いて宙に浮かんで見えます</li>
+        </ul>
+    </div>
+
+    <h2>うまくいかないときは</h2>
+    <table class="t"><tr><th>見えるもの</th><th>考えられる原因</th></tr>
+    <tr><td>ふつうの上から見たルームのまま</td><td><strong>2.5D 表示を有効化</strong> の入った <strong>作成されたとき</strong> のイベントがないか、ファイル &rarr; プロジェクト設定... &rarr; 拡張機能 で <em>2.5D Raycast View</em> にチェックが入っていません</td></tr>
+    <tr><td>壁を通りぬけてしまう</td><td><code>obj_wall</code> が <strong>ソリッド</strong> ではないか、段階 1 の <strong>衝突したとき: obj_wall</strong> のイベントが消えています</td></tr>
+    <tr><td>壁の見た目がおかしい、またはすき間がある</td><td>壁が 32 ピクセルのグリッドからずれているか、<strong>セルのサイズ</strong> が <code>32</code> ではありません</td></tr>
+    <tr><td>動いてもカメラが向きを変えない</td><td>矢印キーの 4 つのイベントのどれかに <strong>向きの角度を設定</strong> のブロックがないか、数がまちがっています</td></tr>
+    <tr><td>向きの変わり方が逆 (左に、右にあるはずのものが見える)</td><td><strong>向きの角度を設定</strong> の値が 2 つ入れかわっています &mdash; 上の 0/90/180/270 と見くらべましょう</td></tr>
+    </table>
+
+    <h2>もっとやりたい？</h2>
+    <div class="highlight">
+        自分でさらに探検したい人のために、3D 表示のアクションがあと 2 つあります:
+        <strong>ミニマップを描画</strong> (画面のすみに出る、上から見た小さな地図) と
+        <strong>DOOM HUD を描画</strong> (体力やスコアを出す、クラシックなステータスバー) です。
+        どちらもここではあつかいません &mdash; <code>obj_game_controller</code> の
+        描画するときのイベントにはめて、どうなるか見てみましょう！
+    </div>
+
+    <div class="info">
+        あなたは、まったく同じルーム、まったく同じ壁、そして段階 1 と同じ
+        「向いている方向」の考えを使って、上から見た 2D の迷路を一人称の 3D 風ゲームに
+        変えました &mdash; 向ける先を、スプライトからカメラに変えただけです。
+    </div>
+</body>
+</html>

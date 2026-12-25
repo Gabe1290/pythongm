@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-str { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: プレイヤーと迷路</h1>
+
+    <p>この段階では、プレイヤーと壁のスプライトを作り、オブジェクトを用意し、
+    Blockly で動きをプログラムし、プレイヤーが歩く向きを向くようにして、
+    かんたんな迷路を作ります。
+    終わるころには、迷路の中を歩き回れます！</p>
+
+    <!-- ========== SPRITES ========== -->
+    <h2>ステップ 1: スプライトを作る</h2>
+
+    <h2>spr_player (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li>アセットツリーで <strong>スプライト</strong> を右クリックし、<strong>新しいスプライトを作成...</strong> を選びます</li>
+            <li>名前を <code>spr_player</code> にします</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <ol>
+                <li><code>spr_player</code> をダブルクリックして、スプライトエディタを開きます</li>
+                <li>大きさを <strong>32x32 ピクセル</strong> にします</li>
+                <li>小さなキャラクター (目のある円や、かんたんな人) を描きます</li>
+                <li><strong>青</strong> などの明るい色を使います</li>
+                <li><strong>Ctrl+S</strong> で保存します</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <ol>
+                <li>アセットツリーで <code>spr_player</code> を右クリックします</li>
+                <li><strong>画像をインポート...</strong> を選びます</li>
+                <li><code>Tutorials/06_maze/assets/</code> を開きます</li>
+                <li><code>spr_player.png</code> を選んで「開く」をクリックします</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>spr_wall (32x32)</h2>
+    <div class="step">
+        <ol>
+            <li><code>spr_wall</code> という名前の新しいスプライトを作ります</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <ol>
+                <li>スプライトエディタを開き、大きさを <strong>32x32 ピクセル</strong> にします</li>
+                <li>レンガか石のもようを描きます</li>
+                <li><strong>灰色か茶色</strong> を使います</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <ol>
+                <li><code>spr_wall</code> を右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/06_maze/assets/spr_wall.png</code> を選びます</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ========== OBJECTS ========== -->
+    <h2>ステップ 2: オブジェクトを作る</h2>
+
+    <h2>obj_wall (ソリッド)</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &rarr; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_wall</code> にします</li>
+            <li>スプライトを <code>spr_wall</code> にします</li>
+            <li><strong>「ソリッド」にチェックします</strong> &mdash; プレイヤーが壁を通りぬけないために、これがかならず必要です</li>
+            <li>壁にはイベントはいりません</li>
+        </ol>
+    </div>
+
+    <h2>obj_player</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> という名前の新しいオブジェクトを作ります</li>
+            <li>スプライトを <code>spr_player</code> にします</li>
+            <li>「ソリッド」はチェックしないままにします</li>
+        </ol>
+    </div>
+
+    <!-- ========== BLOCKLY PROGRAMMING ========== -->
+    <h2>ステップ 3: プレイヤーをプログラムする (Blockly)</h2>
+
+    <div class="info">
+        <strong>Blockly の使い方:</strong> 左のツールボックスからブロックをワークスペースに引き出します。
+        アクションのブロックをイベントのブロックの中にはめて、何が起こるかを決めます。
+        ブロックは、編集するとすぐにイベントのパネルに保存されます。
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>アセットツリーで <code>obj_player</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li>エディタの上にある <strong>Blockly</strong> のタブをクリックします</li>
+        </ol>
+    </div>
+
+    <h2>右へ動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 右矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">4</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>キーボード (押している間)</strong> を探し、ドロップダウンで <strong>右矢印</strong> を選びます。
+        そして <em>動き</em> から <strong>横の速さを設定</strong> を探して中にはめます。
+        数の欄に <strong>4</strong> と入力します。</p>
+    </div>
+
+    <h2>左へ動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 左矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">-4</span></span>
+        </div>
+        <p>上と同じですが、<strong>左矢印</strong> を選び、<strong>-4</strong> と入力します (マイナス = 左向き)。</p>
+    </div>
+
+    <h2>下へ動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 下矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">4</span></span>
+        </div>
+        <p><em>動き</em> の <strong>縦の速さを設定</strong> を使います。プラス = 下向きです。</p>
+    </div>
+
+    <h2>上へ動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 上矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">-4</span></span>
+        </div>
+        <p>上へ動くには <strong>-4</strong> と入力します。</p>
+    </div>
+
+    <h2>キーを押していないときは止まる</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: キーなし</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+        <p><em>イベント</em> から <strong>キーボード: キーなし</strong> を、<em>動き</em> から <strong>移動を止める</strong> を探します。
+        これで、プレイヤーがいつまでもすべり続けなくなります！</p>
+    </div>
+
+    <h2>壁で止まる</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_wall</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> を探し、<code>obj_wall</code> を選びます。
+        中に <strong>移動を止める</strong> のブロックをはめます。</p>
+    </div>
+
+    <div class="step">
+        <p>ワークスペースに <strong>6 つのイベントのブロック</strong> ができているはずです。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>しくみ:</strong> それぞれの矢印キーが、その向きの速さを設定します。
+        キーを全部離すと、プレイヤーは止まります。壁にぶつかったときも止まります。
+    </div>
+
+    <!-- ========== FACING DIRECTION ========== -->
+    <h2>ステップ 3B: プレイヤーを進む向きに向かせる</h2>
+
+    <div class="info">
+        いまのプレイヤーは、どちらに動いても同じ見た目です。
+        多くのゲームでは、<strong>向きごとにちがう絵</strong> を見せます &mdash;
+        キャラクターが向いている方向によって、ちがう <em>スプライト</em> を使うのです。
+        矢印キーの 4 つのイベントはもうできているので、このステップでは
+        それぞれにブロックを 1 つずつ加えるだけです。
+    </div>
+
+    <h2>spr_player_up / _down / _left / _right (24x24)</h2>
+    <div class="step">
+        <ol>
+            <li><strong>4 つの新しいスプライト</strong> を作ります: <code>spr_player_up</code>、
+            <code>spr_player_down</code>、<code>spr_player_left</code>、<code>spr_player_right</code></li>
+        </ol>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <ol>
+                <li>どれも、大きさを <code>spr_player</code> と同じにします</li>
+                <li>同じ小さなキャラクターを描きますが、目 (または矢印) を動かして、
+                どちらを見ているかがわかるようにします: <code>_down</code> は両目、
+                <code>_up</code> は顔なし (頭のうしろ)、<code>_left</code> /
+                <code>_right</code> はその側に目を 1 つ</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <ol>
+                <li>新しいスプライトをそれぞれ右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/06_maze/assets/</code> を開きます</li>
+                <li>合うファイルを選びます (<code>spr_player_up.png</code>、
+                <code>spr_player_down.png</code>、<code>spr_player_left.png</code>、
+                <code>spr_player_right.png</code>)</li>
+            </ol>
+        </div>
+    </div>
+
+    <h2>矢印キーのそれぞれに「スプライトを設定」のブロックを加える</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> をダブルクリックしてオブジェクトエディタを開き
+            (まだ開いていなければ)、<strong>Blockly</strong> のタブをクリックします</li>
+            <li>ステップ 3 で作った矢印キーの 4 つのイベントを探し、それぞれにもう 1 つブロックをはめます
+            &mdash; <strong>スプライトを設定</strong> (<em>見た目</em> から) です</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 右矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">スプライトを <span class="block-str">spr_player_right</span> に設定</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 左矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">スプライトを <span class="block-str">spr_player_left</span> に設定</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 上矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">-4</span></span><br>
+            <span class="block block-instance block-indent">スプライトを <span class="block-str">spr_player_up</span> に設定</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 下矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">4</span></span><br>
+            <span class="block block-instance block-indent">スプライトを <span class="block-str">spr_player_down</span> に設定</span>
+        </div>
+        <p><strong>キーボード: キーなし</strong> と <strong>衝突したとき:
+        obj_wall</strong> は、そのままにしておきます &mdash; プレイヤーは、
+        最後に動いた向きの絵を見せ続けるだけです。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>しくみ:</strong> それぞれの矢印キーが、2 つのことをするようになりました: 速さを設定し、
+        <em>さらに</em> 合う絵を選びます。プレイヤーのスプライトは、止まったあとも、
+        最後に押した向きを見せ続けます。
+    </div>
+
+    <!-- ========== ROOM ========== -->
+    <h2>ステップ 4: ルームを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>ルーム</strong> を右クリック &rarr; <strong>新しいルームを作成...</strong></li>
+            <li>名前を <code>room_maze</code> にします</li>
+            <li>大きさを <strong>640x480</strong> にします</li>
+            <li><strong>グリッドにスナップ</strong> をオンにします: 32x32</li>
+        </ol>
+    </div>
+
+    <h2>かんたんな迷路を作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_wall</code> を選び、クリックして、まわりに壁を置きます</li>
+            <li>中にも壁を加えて、通路や道を作ります</li>
+            <li><code>obj_player</code> を迷路の左上の近くに置きます</li>
+            <li>歩き回れるように、あいた場所を残しておきます</li>
+        </ol>
+    </div>
+
+    <h2>迷路の配置の例</h2>
+    <pre>
+W W W W W W W W W W W W W W W W W W W W
+W P . . . . W . . . . . . . W . . . . W
+W . W W W . W . W W W W W . W . W W . W
+W . W . . . . . . . . . . . . . . W . W
+W . W . W W W W W . W W W W W W . W . W
+W . . . W . . . . . . . . . . W . . . W
+W W W . W . W W W W W W W . . W W W . W
+W . . . . . W . . . . . W . . . . . . W
+W . W W W W W . W W W . W W W W W W . W
+W . . . . . . . . . . . . . . . . . . W
+W . W W W W W W W W W . W W W W W W . W
+W . . . . . . . . . . . W . . . . . . W
+W W W W W W W W W W W . W . W W W W . W
+W . . . . . . . . . . . . . W . . . . W
+W W W W W W W W W W W W W W W W W W W W
+
+W = obj_wall   P = obj_player   . = Empty space</pre>
+
+    <div class="highlight">
+        <strong>ヒント:</strong> マウスのボタンを押したまま引くと、壁をたくさんすばやく置けます。
+        プレイヤーが通れるように、どの通路も少なくとも 1 マスの幅にします。
+    </div>
+
+    <!-- ========== TEST ========== -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li><strong>矢印キー</strong> でプレイヤーを動かします</li>
+            <li>プレイヤーの絵が、動いている向きに変わるはずです</li>
+            <li>プレイヤーは壁にぶつかると止まるはずです</li>
+            <li>キーを全部離すと、プレイヤーは止まるはずです</li>
+            <li>迷路の通路を進んでみましょう</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        迷路はもう遊べます！「次へ ＞」をクリックして、コインと出口を加えましょう。
+    </div>
+</body>
+</html>
