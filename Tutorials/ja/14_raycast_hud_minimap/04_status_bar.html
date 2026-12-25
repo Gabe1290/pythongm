@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: ステータスバー</h1>
+    <p>すみの文字でもかまいませんが、クラシックなシューティングゲームは、下にしっかりしたバーを置いています。2 つの手順があります: <strong>場所を空ける</strong>、そして <strong>バーを描く</strong> です。</p>
+    <h2>手順 1: 場所を空ける</h2>
+    <div class="step"><p>ルームの高さは 320 ピクセルで、64 ピクセルのバーがほしいとします。すると、3D の画面には <strong>320 &minus; 64 = 256</strong> ピクセルが残ります。
+    <code>obj_player</code> の <strong>作成されたとき</strong> のイベントで、<strong>2.5D 表示を有効化</strong> の <strong>ビューの高さ</strong> を設定します:</p>
+        <div class="blockly-group"><span class="block block-event">作成されたとき</span><br>
+        <span class="block block-view block-indent">2.5D 表示を有効化 &mdash; &hellip; ビューの高さ <span class="block-num">256</span></span><br>
+        </div>
+        <p style="font-style: italic;">0 のままだと、3D の画面がウィンドウ全体をうめて、バーがその一部をかくしてしまいます。</p></div>
+    <h2>手順 2: プレイヤーに体力をあたえる</h2>
+    <div class="step"><p><strong>ゲームの開始</strong> で、スコアと残機のあとに <strong>体力を設定</strong> = 100 を加えます。バーはこの数を表示します。</p></div>
+    <h2>手順 3: バーを描く</h2>
+    <div class="step"><p><strong>描画するとき</strong> のイベントで、スコアと残機を 1 つのアクションにおきかえます:</p>
+        <div class="blockly-group"><span class="block block-event">描画するとき</span><br>
+        <span class="block block-view block-indent">DOOM HUD を描画 &mdash; X <span class="block-num">0</span> Y <span class="block-num">-1</span> 幅 <span class="block-num">0</span> 高さ <span class="block-num">64</span> 体力のラベル <span class="block-text">HEALTH</span> スコアのラベル <span class="block-text">SCORE </span></span><br>
+        <span class="block block-move block-indent">ミニマップを描画 &mdash; X <span class="block-num">230</span> Y <span class="block-num">10</span> サイズ <span class="block-num">80</span></span><br>
+        </div>
+        <ul><li><strong>Y = -1</strong> は「バーをウィンドウの下に置く」という意味です</li>
+        <li><strong>幅 = 0</strong> は「横いっぱい」という意味です</li>
+        <li><strong>高さ</strong> は、空けた帯 (64) と同じでなければなりません</li></ul></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">テストしよう！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>F5 を押しましょう！</strong></p>
+    <ul><li>3D の画面の下に暗いバーができ、数字のついた緑の体力バー、スコア、残機が出ます</li>
+        <li>ミニマップは、3D の画面のすみにそのままあります</li></ul></div>
+    <h2>チャレンジ</h2>
+    <div class="step"><ul>
+        <li>モンスターに、残機ではなく <strong>体力を 25</strong> へらさせ (<strong>体力を設定</strong> &minus;25、相対)、残機がへったら体力を満タンにもどす &mdash; <code>raycast_3</code> のように</li>
+        <li>バーに <strong>顔</strong> を描く: 4 つの顔をならべたスプライトの帯 (いちばん元気な顔が最初) を <strong>顔のスプライト</strong> にして、<strong>顔のフレーム数</strong> = 4 にする。体力がへると顔が変わります</li>
+        <li>バーには <strong>目標のラベル</strong> (「Keys: 」) のついたカウンターがあります: 集めた宝石をインスタンス変数で数え、その名前を <strong>目標の値</strong> にわたします</li></ul></div>
+    <h2>シリーズを最後までやりとげました！</h2>
+    <ul><li>「描画するとき」のイベントが、3D の画面の上に HUD を出す</li><li><strong>ミニマップを描画</strong> と <strong>DOOM HUD を描画</strong> が、大変な仕事を引き受けてくれる</li>
+        <li><strong>ビューの高さ</strong> でバーの場所を空ける</li></ul>
+    <div class="highlight"><strong>次はどこへ？</strong>「ようこそ」のタブから、4 つの見本 <code>raycast_1</code> から <code>raycast_4</code> を開きましょう: このレッスンのすべてを仕上げた版です。そして、同じプロジェクトを Web にも Android にもエクスポートできます。</div>
+</body>
+</html>

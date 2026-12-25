@@ -162,6 +162,18 @@
         "03_monster_and_lives.html",
         "04_the_exit.html"
       ]
+    },
+    {
+      "title": "2.5D: HUD とミニマップ",
+      "folder": "14_raycast_hud_minimap",
+      "description": "画面にスコアと残機、すみに地図、そして体力メーターのある DOOM 風のステータスバーを出します",
+      "thumbnail": "thumbnails/14_raycast_hud_minimap.png",
+      "pages": [
+        "01_introduction.html",
+        "02_score_and_lives.html",
+        "03_minimap.html",
+        "04_status_bar.html"
+      ]
     }
   ]
 }

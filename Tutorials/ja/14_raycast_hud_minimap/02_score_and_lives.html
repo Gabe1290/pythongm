@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: スコアと残機</h1>
+    <p>レッスン 13 では、スコアは変わっても見えませんでした。3D の画面がえがくのは世界だけです。その上に出るものは、どれも <strong>描画するとき</strong> のイベントから来ます。</p>
+    <h2>「描画するとき」のイベントを加える</h2>
+    <div class="step"><ol>
+        <li><code>obj_player</code> を開き、<strong>描画するとき</strong> のイベントを加えます</li>
+        <li>次のアクションを加えます:</li></ol>
+        <div class="blockly-group"><span class="block block-event">描画するとき</span><br>
+        <span class="block block-move block-indent">描画色を設定 色: <span class="block-text">#ffffff</span></span><br>
+        <span class="block block-move block-indent">スコアを描画 x: <span class="block-num">8</span> y: <span class="block-num">8</span></span><br>
+        <span class="block block-move block-indent">残機を描画 x: <span class="block-num">230</span> y: <span class="block-num">6</span></span><br>
+        </div>
+        <div class="highlight"><strong>先に色を設定しましょう。</strong> <strong>テキストを描画</strong> は、ほかの色を言わないかぎり黒です &mdash; 暗い壁の前では見えません &mdash; いっぽう <strong>スコアを描画</strong> は白です。「描画するとき」のイベントのいちばん上で 1 回色を設定しておけば、どれも思ったとおりになります。</div></div>
+    <div class="info"><strong>HUD のオブジェクトは表示されていなければなりません。</strong> その「描画するとき」のイベントは、オブジェクトが表示されているあいだしか実行されません。プレイヤーはカメラで、カメラは 3D の画面には決して描かれません &mdash; でも、オブジェクトそのものは <em>表示</em> されたままなので、その「描画するとき」のイベントは動きます。HUD を別のオブジェクトにのせるなら、<strong>表示</strong> にチェックを入れたままにしないと、何も出ません。</div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">テストしよう！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>F5 を押しましょう！</strong></p>
+    <ul><li>左上にスコアが、右上に残機 1 つにつき小さなアイコンが 1 つ出ます</li>
+        <li>宝石をとると: スコアが上がります。モンスターにさわると: アイコンが 1 つ消えます</li></ul></div>
+    <div class="info">「次へ ＞」をクリックして、地図を加えましょう。</div>
+</body>
+</html>
