@@ -232,11 +232,10 @@ l'archive dans PyGameMaker. Idéal pour le travail à plusieurs, les sauvegardes
 
 ## Options d'export
 
-La fenêtre **Fichier → Exporter le projet...** a trois cases à cocher sous **Options d'export** :
+La fenêtre **Fichier → Exporter le projet...** a deux cases à cocher sous **Options d'export** :
 
 | Option | Effet |
 |--------|-------|
-| **Inclure les ressources** | Aucun effet pour l'instant : les ressources sont toujours incluses |
 | **Optimiser pour la publication** | Versions de bureau (Windows, Linux, macOS) : compresse le programme avec UPX s'il est installé |
 | **Inclure les informations de débogage** | Versions de bureau : garde une fenêtre de console, pour voir les messages d'erreur. Android : garde le dossier de compilation |
 

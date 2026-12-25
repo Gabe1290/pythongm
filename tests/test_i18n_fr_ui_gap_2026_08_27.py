@@ -71,7 +71,6 @@ SOURCES = [
     ('PyGameMakerIDE', 'Please open or create a project first before testing an object.'),
     ('PyGameMakerIDE', 'Play Object: {0}'),
     ('PyGameMakerIDE', 'Failed to prepare object test: {0}'),
-    ('PyGameMakerIDE', 'Include Assets'),
     ('PyGameMakerIDE', 'Optimize for Release'),
     ('PyGameMakerIDE', 'Include Debug Info'),
     ('PyGameMakerIDE', 'Building Game'),
@@ -218,7 +217,7 @@ SOURCES = [
     ('PyGameMakerIDE', 'Kivy export complete'),
 ]
 
-assert len(SOURCES) == 163, len(SOURCES)
+assert len(SOURCES) == 162, len(SOURCES)
 
 
 def _get_context_block(content, name):

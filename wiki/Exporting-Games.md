@@ -232,11 +232,10 @@ archive in PyGameMaker. Good for working together, backups, or handing in school
 
 ## Export Options
 
-The **File → Export Project...** dialog has three check boxes under **Export Options**:
+The **File → Export Project...** dialog has two check boxes under **Export Options**:
 
 | Option | Effect |
 |--------|--------|
-| **Include Assets** | No effect at the moment: the assets are always included |
 | **Optimize for Release** | Desktop builds (Windows, Linux, macOS): compress the program with UPX if it is installed |
 | **Include Debug Info** | Desktop builds: keep a console window, so error messages are visible. Android: keep the build folder |
 

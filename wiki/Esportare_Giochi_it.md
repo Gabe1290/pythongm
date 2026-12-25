@@ -231,11 +231,10 @@ l'archivio in PyGameMaker. Ideale per lavorare insieme, per i backup o per conse
 
 ## Opzioni di esportazione
 
-La finestra **File → Esporta progetto...** ha tre caselle in **Opzioni di esportazione**:
+La finestra **File → Esporta progetto...** ha due caselle in **Opzioni di esportazione**:
 
 | Opzione | Effetto |
 |---------|---------|
-| **Includi risorse** | Nessun effetto per ora: le risorse sono sempre incluse |
 | **Ottimizza per la pubblicazione** | Versioni desktop (Windows, Linux, macOS): comprimere il programma con UPX, se installato |
 | **Includi informazioni di debug** | Versioni desktop: tenere una finestra della console, per vedere i messaggi di errore. Android: tenere la cartella di compilazione |
 

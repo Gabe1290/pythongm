@@ -87,17 +87,16 @@ def _run_windows_export_with_options(options):
 def test_export_executable_honors_checkbox_options(_qapp):
     """L9: the user's Export Options choices must reach ExeExporter."""
     settings = _run_windows_export_with_options(
-        {"include_assets": False, "optimize": False, "include_debug": True})
+        {"optimize": False, "include_debug": True})
     assert settings["include_debug"] is True
     assert settings["optimize"] is False
-    assert settings["include_assets"] is False
     assert settings["output_path"] == "/tmp/out"
 
 
 def test_export_executable_default_checkbox_states(_qapp):
-    """The defaults (debug off, optimize on, assets on) still flow through
+    """The defaults (debug off, optimize on) still flow through
     unchanged when no dialog stashed options -- guards inverted logic."""
     settings = _run_windows_export_with_options(None)
     assert settings["include_debug"] is False
     assert settings["optimize"] is True
-    assert settings["include_assets"] is True
+    assert "include_assets" not in settings     # the dead box is gone (2026-12-25)

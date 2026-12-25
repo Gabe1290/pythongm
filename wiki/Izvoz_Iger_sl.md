@@ -230,11 +230,10 @@ v PyGameMakerju. Odlično za skupinsko delo, varnostne kopije ali oddajo šolske
 
 ## Možnosti izvoza
 
-Okno **Datoteka → Izvozi projekt...** ima pod **Možnosti izvoza** tri potrditvena polja:
+Okno **Datoteka → Izvozi projekt...** ima pod **Možnosti izvoza** dve potrditveni polji:
 
 | Možnost | Učinek |
 |---------|--------|
-| **Vključi vire** | Trenutno brez učinka: viri so vedno vključeni |
 | **Optimiziraj za izdajo** | Namizne različice (Windows, Linux, macOS): stisni program z UPX, če je nameščen |
 | **Vključi podatke za razhroščevanje** | Namizne različice: obdrži okno konzole, da so sporočila o napakah vidna. Android: obdrži mapo za gradnjo |
 

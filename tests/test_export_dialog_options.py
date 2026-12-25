@@ -47,13 +47,11 @@ def test_current_export_options_returns_dialog_choices():
     from core.ide_window import PyGameMakerIDE
 
     class Stub:
-        _export_options = {
-            "include_assets": False, "optimize": False, "include_debug": True}
+        _export_options = {"optimize": False, "include_debug": True}
 
     options = PyGameMakerIDE._current_export_options(Stub())
     assert {k: options[k] for k in
-            ("include_assets", "optimize", "include_debug")} == {
-        "include_assets": False, "optimize": False, "include_debug": True}
+            ("optimize", "include_debug")} == {"optimize": False, "include_debug": True}
     # `language` also rides along (it tells the exporter which authored
     # translations to bake in). Its VALUE is whatever this machine is
     # configured to, so pin the contract, not the locale.
@@ -69,8 +67,8 @@ def test_current_export_options_defaults_without_dialog():
 
     options = PyGameMakerIDE._current_export_options(Stub())
     assert {k: options[k] for k in
-            ("include_assets", "optimize", "include_debug")} == {
-        "include_assets": True, "optimize": True, "include_debug": False}
+            ("optimize", "include_debug")} == {"optimize": True, "include_debug": False}
+    assert "include_assets" not in options
     assert isinstance(options["language"], str) and options["language"]
 
 
@@ -83,5 +81,13 @@ def test_runner_shells_use_the_options_not_hardcoded_dicts():
     """
     src = (REPO_ROOT / "core" / "ide" / "_export.py").read_text(encoding="utf-8")
     assert src.count("**self._current_export_options()") >= 4
-    hardcoded = "'include_assets': True,\n                'optimize': True,"
+    hardcoded = "'optimize': True,\n                'include_debug': False,"
     assert hardcoded not in src
+
+
+def test_the_dead_include_assets_box_is_gone():
+    """It was never read by any exporter, and a game exported without its
+    pictures and sounds could not run (removed 2026-12-25)."""
+    src = (REPO_ROOT / "core" / "ide" / "_export.py").read_text(encoding="utf-8")
+    assert 'self.tr("Include Assets")' not in src
+    assert "include_assets" not in src

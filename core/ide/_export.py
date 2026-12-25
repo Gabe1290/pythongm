@@ -201,13 +201,13 @@ class ExportMixin:
         from PySide6.QtWidgets import QCheckBox, QGroupBox
         options_group = QGroupBox(self.tr("Export Options"))
         options_layout = QVBoxLayout(options_group)
-        include_assets_check = QCheckBox(self.tr("Include Assets"))
-        include_assets_check.setChecked(True)
         optimize_check = QCheckBox(self.tr("Optimize for Release"))
         optimize_check.setChecked(True)
         include_debug_check = QCheckBox(self.tr("Include Debug Info"))
         include_debug_check.setChecked(False)
-        for check in (include_assets_check, optimize_check, include_debug_check):
+        # (An "Include Assets" box was removed 2026-12-25: no exporter read it, and a
+        # game exported without its pictures and sounds could not run.)
+        for check in (optimize_check, include_debug_check):
             options_layout.addWidget(check)
         layout.addWidget(options_group)
 
@@ -227,7 +227,6 @@ class ExportMixin:
                 # Stash the options for the runner (audit L9 lineage: the
                 # checkbox states must reach the exporter settings).
                 self._export_options = {
-                    'include_assets': include_assets_check.isChecked(),
                     'optimize': optimize_check.isChecked(),
                     'include_debug': include_debug_check.isChecked(),
                 }
@@ -253,7 +252,7 @@ class ExportMixin:
         to hardcode this dict)."""
         options = getattr(self, '_export_options', None)
         options = dict(options) if isinstance(options, dict) else {
-            'include_assets': True, 'optimize': True, 'include_debug': False}
+            'optimize': True, 'include_debug': False}
         # Language to bake authored <param>_translations into. The author's
         # language is their students' language, and the export engines cannot
         # read translation dicts themselves -- see export/message_localizer.py.

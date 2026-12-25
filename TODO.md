@@ -949,12 +949,11 @@ Two translation gaps found the same day, same area:
   in `widgets/asset_tree/asset_tree_widget.py`), so French reads "Créer un nouveau Object...". Needs one
   whole string per type (gender differs: un nouvel objet, une nouvelle salle) in all ten languages.
 
-## Export dialog: the "Include Assets" check box does nothing (found 2026-12-24)
+## ~~Export dialog: the "Include Assets" check box does nothing~~ (DONE 2026-12-25; found 2026-12-24)
 
-`core/ide/_export.py` stores `include_assets` in the export options, but no exporter reads it:
-every export always includes every asset. Either remove the check box or make it mean something
-(the other two, Optimize for Release and Include Debug Info, are read). The wiki's
-Exporting-Games page says it has no effect.
+Removed: no exporter read it, and a game exported without its pictures and sounds could not run.
+The dialog has two check boxes now (Optimize for Release, Include Debug Info); the Exporting-Games
+wiki page says so in all nine languages. Guard: `tests/test_export_dialog_options.py`.
 
 ## Tutorials
 

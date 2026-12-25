@@ -232,11 +232,10 @@ in PyGameMaker öffnen. Gut für Zusammenarbeit, Sicherungen oder die Abgabe von
 
 ## Exportoptionen
 
-Das Fenster **Datei → Projekt exportieren...** hat unter **Exportoptionen** drei Kontrollkästchen:
+Das Fenster **Datei → Projekt exportieren...** hat unter **Exportoptionen** zwei Kontrollkästchen:
 
 | Option | Wirkung |
 |--------|---------|
-| **Assets einbeziehen** | Derzeit ohne Wirkung: die Assets werden immer einbezogen |
 | **Für Veröffentlichung optimieren** | Desktop-Builds (Windows, Linux, macOS): das Programm mit UPX komprimieren, falls installiert |
 | **Debug-Informationen einbeziehen** | Desktop-Builds: ein Konsolenfenster behalten, damit Fehlermeldungen sichtbar sind. Android: den Build-Ordner behalten |
 

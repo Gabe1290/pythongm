@@ -87,7 +87,7 @@ class TestBuildDesktopRouting:
         assert stub.captured["export_settings"]["output_path"] == "/tmp/mygame_build"
 
     def test_checkbox_options_reach_export_settings(self, _qapp):
-        stub = _StubIDE(options={"include_assets": False, "optimize": False,
+        stub = _StubIDE(options={"optimize": False,
                                   "include_debug": True})
         _ide_cls()._build_desktop(stub, run_after=False)
         settings = stub.captured["export_settings"]

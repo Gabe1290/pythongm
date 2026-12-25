@@ -231,11 +231,10 @@ archivo en PyGameMaker. Ideal para trabajar en equipo, hacer copias de seguridad
 
 ## Opciones de exportación
 
-La ventana **Archivo → Exportar proyecto...** tiene tres casillas en **Opciones de exportación**:
+La ventana **Archivo → Exportar proyecto...** tiene dos casillas en **Opciones de exportación**:
 
 | Opción | Efecto |
 |--------|--------|
-| **Incluir recursos** | Sin efecto por ahora: los recursos se incluyen siempre |
 | **Optimizar para publicación** | Versiones de escritorio (Windows, Linux, macOS): comprimir el programa con UPX si está instalado |
 | **Incluir información de depuración** | Versiones de escritorio: mantener una ventana de consola para ver los mensajes de error. Android: conservar la carpeta de compilación |
 
