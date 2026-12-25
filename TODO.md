@@ -1988,15 +1988,22 @@ lines rather than matching their text.
   second with nothing rescaled, Kivy bakes the speed in and schedules each scene's update at it, and
   `set_room_speed` holds for the rest of the game on both, as on the desktop. Tests:
   `tests/test_html5_fixed_step_loop.py` (30 steps/s at 60/120/144 Hz), `tests/test_kivy_room_actions.py`.
-- **Kivy: sprite animation runs on seconds, not steps (found 2026-12-24, not changed).** `_advance_animation`
-  adds `image_speed * dt` with `image_speed` from the sprite's speed (frames per second); the desktop adds
-  `image_speed` subimages per step. Changing it alters how every Kivy sample animates, so it wants its own unit
-  with a look at each sample. HTML5 already follows the desktop rule.
+- ~~**Kivy: sprite animation runs on seconds, not steps**~~ (found 2026-12-24, **DONE 2026-12-25**, `d43fe470`):
+  `_advance_animation` added `image_speed * dt`, and `set_sprite` reset `image_speed` to the sprite's own speed
+  (frames per second), a field the desktop never reads. It now adds `image_speed` subimages per step and leaves
+  `image_speed` alone on a sprite change, as the desktop and HTML5 do; the scene steps at the room speed, so it
+  matches Test Game step for step (`tests/test_kivy_animation_steps.py`, against `GameInstance.step`). Every
+  Kivy sample with a strip now animates at its Test Game rate (most were slower before); nobody has watched one
+  on a phone.
 - ~~**HTML5: *Precise collision* on a sprite has no effect.**~~ **DONE 2026-12-22**: `engine.js` refines a box hit
   with per-frame pixel masks (alpha > 127, as pygame) in collision events and the place-free checks, only when both
   sprites are precise, never rotated/scaled -- the desktop's `_precise_refine` rules; the solid-wall stop stays on the
   rectangle on both. Pinned position by position against the desktop: `tests/test_html5_precise_and_bg_stretch.py`.
-  Kivy not checked.
+  **Kivy DONE 2026-12-25** (`69c5a2f3`): a precise sprite's masks ship in `sprite_meta` (`masks`, one int per
+  row) and `GameObject._precise_overlap` refines collision events and `check_collision_at` (If Collision, Check
+  Empty, pushing) when both sprites are precise; the solid-wall stop, `_check_wall_ahead` and Jump to Random stay
+  on the rectangle. Pinned offset by offset against pygame's `Mask.overlap` (`tests/test_kivy_precise_collision.py`).
+  Kivy still places pictures by their corner (no origin), so this matches the desktop for top-left-origin sprites.
 - ~~**HTML5: an older room with `bg_stretch: false` still shows its background stretched.**~~ **DONE 2026-12-22**
   (same test file). Kivy not checked.
 - ~~**HTML5: a sprite with no explicit collision box uses the whole frame.**~~ Overstated when written: both exporters
