@@ -66,6 +66,32 @@ def _exported_asset_filename(asset_name: str, file_path) -> str:
     return f"{asset_name}{Path(str(file_path)).suffix}"
 
 
+def _sprite_collision_box(image_path, data, frame_w, frame_h):
+    """(left, top, right, bottom) in frame pixels, y down: the box the desktop clicks and
+    collides with (runtime/sprite.py _compute_collision_bbox). The sprite's own bbox_* if all
+    four are set, else the opaque pixels (alpha > 127, pygame's mask threshold) of the first
+    frame, else None (the whole frame). Also None when the box IS the whole frame, so an
+    export whose sprites have no transparent margin is unchanged."""
+    keys = ('bbox_left', 'bbox_top', 'bbox_right', 'bbox_bottom')
+    box = None
+    if all(k in data for k in keys):
+        try:
+            box = tuple(int(data[k]) for k in keys)
+        except (TypeError, ValueError):
+            box = None
+    elif frame_w > 0 and frame_h > 0:
+        try:
+            from PIL import Image
+            with Image.open(image_path) as im:
+                alpha = im.convert('RGBA').crop((0, 0, frame_w, frame_h)).getchannel('A')
+                box = alpha.point(lambda a: 255 if a > 127 else 0).getbbox()
+        except Exception:
+            box = None
+    if not box or box == (0, 0, frame_w, frame_h):
+        return None
+    return [int(v) for v in box]
+
+
 # Kivy/SDL key codes, keyed by the event sub-key names the IDE writes.
 #
 # Until 2026-07-20 this lived as THREE copies inside the code generator and
@@ -153,12 +179,17 @@ class KivyExporter:
             _frames = max(1, int(_data.get('frames', 1) or 1))
             _fw = int(_data.get('frame_width') or (_data.get('width') if _frames == 1 else 0) or 0)
             _fh = int(_data.get('frame_height') or _data.get('height') or 0)
-            self.sprite_meta_map[f"assets/images/{_exported_asset_filename(_name, _fp)}"] = {
+            _meta = {
                 'frames': _frames,
                 'frame_width': _fw,
                 'frame_height': _fh,
                 'speed': float(_data.get('speed', 1.0) or 1.0),
             }
+            # The click box: the desktop clicks the collision box, not the whole picture.
+            _box = _sprite_collision_box(self.project_path / _fp, _data, _fw, _fh)
+            if _box is not None:
+                _meta['bbox'] = _box
+            self.sprite_meta_map[f"assets/images/{_exported_asset_filename(_name, _fp)}"] = _meta
 
     def export(self) -> bool:
         """Export project to Kivy format"""
@@ -4505,6 +4536,7 @@ class GameObject(Widget):
             self.image_speed = float(meta.get('speed', 1.0) or 1.0)
             self.image_width = fw
             self.image_height = fh
+            self._click_box = meta.get('bbox')    # None: the whole frame
             self.size = (fw, fh)
             self.has_sprite = True  # Object has a sprite, can collide
             if self.image_index >= frames:
@@ -5165,15 +5197,22 @@ class GameObject(Widget):
         return found
 
     def _point_over(self, mx, my):
-        """Is the room point (mx, my) (y down) over this instance? Its whole image,
-        the box Kivy's collisions use. No sprite, nothing to be over: a
-        click-anywhere controller uses the Global events."""
+        """Is the room point (mx, my) (y down) over this instance? The sprite's
+        collision box (the opaque part of its first frame, or the box the sprite
+        sets), as the desktop clicks it, placed where Kivy draws the picture.
+        No sprite, nothing to be over: a click-anywhere controller uses the
+        Global events."""
         scene = self.scene
         if scene is None or not self.has_sprite:
             return False
         width = float(self.image_width or self.grid_size)
         height = float(self.image_height or self.grid_size)
         top = scene.room_height - self.y - height      # the author's y: down from the top
+        box = getattr(self, '_click_box', None)
+        if box:
+            left, btop, right, bottom = box
+            return (self.x + left <= mx < self.x + right
+                    and top + btop <= my < top + bottom)
         return self.x <= mx < self.x + width and top <= my < top + height
 
     def _mouse_check(self, check):

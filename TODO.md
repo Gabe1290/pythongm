@@ -936,9 +936,12 @@ Other:
 
 The mouse events themselves were fixed on 2026-12-25 (desktop `6a4a806b`, HTML5 `7b92303d`,
 Kivy `143b55d7`): button events run over the instance, Global ones anywhere, and every event
-the picker offers now fires. Still open on Kivy: the hit box is the whole picture (Kivy applies
-no origin, collision box or scale anywhere), and nobody has turned a real wheel or dragged on a
-real phone in an export.
+the picker offers now fires. **Kivy hit box DONE 2026-12-25:** a click hits the sprite's collision
+box (the opaque part of its first frame, or the sprite's own bbox_*), worked out at export like the
+desktop's and checked point by point against `point_over_instance` (`tests/test_kivy_click_box.py`).
+Still not applied on Kivy, anywhere (drawing and collisions too, so the click box follows the drawn
+picture): the sprite ORIGIN, the instance's scale, and a precise sprite's pixel mask. Nobody has
+turned a real wheel or dragged on a real phone in an export.
 
 Two translation gaps found the same day, same area:
 
