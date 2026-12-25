@@ -272,10 +272,17 @@ def _runner_with(instances):
     screen_to_room is the identity."""
     from types import SimpleNamespace
     import pygame
+    from runtime.input_handler import InputMixin
+
+    class _Runner(InputMixin):          # the mixin's own helpers (mouse state, dispatch)
+        pass
+
     room = SimpleNamespace(instances=instances,
                            screen_to_room=lambda x, y: (x, y))
-    return SimpleNamespace(current_room=room,
-                           _get_key_name=lambda key: "up" if key == pygame.K_UP else None)
+    runner = _Runner()
+    runner.current_room = room
+    runner._get_key_name = lambda key: "up" if key == pygame.K_UP else None
+    return runner
 
 
 def _instance_with_events(name, events):
@@ -323,9 +330,10 @@ def test_mouse_hooks_swallow_the_click_before_mouse_events(clean_input):
         def execute_action_list(self, inst, actions):
             fired.append(actions)
 
+    # Global events: the instance has no sprite, so it is never under the pointer.
     inst = _instance_with_events("obj_a", {
-        "mouse": {"left_button": {"actions": ["press"]},
-                  "left_button_released": {"actions": ["release"]}},
+        "mouse_left_global_press": {"actions": ["press"]},
+        "mouse_left_global_release": {"actions": ["release"]},
     })
     inst.action_executor = _Exec()
     runner = _runner_with([inst])
