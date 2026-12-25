@@ -135,9 +135,12 @@ page without relying on dense instructions.
 
 ## Units of work (one commit each)
 
-- [ ] **U1 — Reference project + regression tests.** `build_t15` +
-      sprites + `tests/test_tutorial_reference_projects.py` coverage +
-      checkpoint-zip wiring. *(in progress)*
+- [x] **U1 — Reference project + regression tests (DONE, `4fd587ab`; box
+      ticked 2026-12-25).** `build_t15` + sprites +
+      `tests/test_tutorial_reference_projects.py` coverage (9 tests through the
+      real GameRunner) + checkpoint-zip wiring. Re-checked 2026-12-25: all four
+      phases in `wiki/downloads/solutions/15_fruit_fusion_checkpoints.zip` match
+      a fresh `build_t15` file for file.
 - [x] **U2 — In-app tutorial pages, EN (DONE 2026-10-09).** 5 HTML pages
       (`01_introduction`, `02_moving_basket`, `03_first_fusion`,
       `04_second_fusion`, `05_winning`) + 8 generated sample sprite assets
