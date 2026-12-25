@@ -130,7 +130,7 @@ def test_wiki_pages_use_the_ide_names(lang, registry):
 GROUP = re.compile(r'<div class="blockly-group">(.*?)</div>', re.S)
 VALUE = re.compile(r'<span class="block-(?:num|val|str|text)">.*?</span>')
 WORDS = re.compile(r"[A-Za-z]{3}")
-MOCK_LANGS = ["de", "es", "fr", "it", "pt", "ru", "sl", "uk", "ja"]
+MOCK_LANGS = ["de", "es", "fr", "it", "pt", "ru", "sl", "uk", "ja", "zh"]
 
 
 def _mock_lines(html):

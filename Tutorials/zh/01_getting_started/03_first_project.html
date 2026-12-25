@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 18px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        h2 {
+            color: #34495e;
+            font-size: 14px;
+        }
+        .step {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .step-number {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            padding: 10px;
+            border-left: 4px solid #28a745;
+            margin: 10px 0;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>创建你的第一个项目</h1>
+
+    <p>我们来一步一步地创建一个简单的项目。</p>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <span class="step-title">新建项目</span>
+        <p>选择 <code>文件 &gt; 新建项目</code> (或按 <code>Ctrl+N</code>)。</p>
+        <p>输入项目名称，并选择保存的位置。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <span class="step-title">创建精灵</span>
+        <p>在资源树中右键点击 <strong>精灵</strong>，然后选择
+        <code>新建精灵...</code>。</p>
+        <p>把它命名为 "spr_player"。双击它打开精灵编辑器，画一个简单的角色；或者右键点击它，选择 <strong>导入图像...</strong>，载入一个现有的图像文件。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <span class="step-title">创建对象</span>
+        <p>右键点击 <strong>对象</strong>，然后选择 <code>新建对象...</code>。</p>
+        <p>把它命名为 "obj_player"，并给它指定刚才创建的精灵。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <span class="step-title">创建房间</span>
+        <p>右键点击 <strong>房间</strong>，然后选择 <code>新建房间...</code>。</p>
+        <p>把它命名为 "room_game"。这将是你的第一个游戏关卡。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <span class="step-title">放置对象</span>
+        <p>双击你的房间，打开房间编辑器。</p>
+        <p>从列表中选择你的对象，然后在房间里点击来放置它。</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">6</span>
+        <span class="step-title">测试游戏</span>
+        <p>按 <code>F5</code>，或选择 <code>构建 &gt; 测试游戏</code>。</p>
+        <p>会打开一个窗口，显示放有你的对象的游戏！</p>
+    </div>
+
+    <div class="success">
+        <strong>恭喜！</strong>你已经创建了第一个 PyGameMaker 项目！
+        它现在还做不了什么，但在接下来的教程中，你会学习如何添加行为。
+    </div>
+</body>
+</html>

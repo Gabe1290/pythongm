@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 18px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        h2 {
+            color: #34495e;
+            font-size: 14px;
+        }
+        .panel {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .panel-title {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+  </head>
+  <body>
+    <h2>PyGameMaker 的界面</h2>
+    <p>PyGameMaker 的窗口分为三个主要区域：</p>
+    <div class="panel">
+      <div class="panel-title">1. 资源树 (左侧面板)</div>
+      <p>这个面板按类型列出项目中的所有资源：</p>
+      <ul>
+        <li><strong>精灵</strong> - 游戏中的图像和动画</li>
+        <li><strong>声音</strong> - 音效和音乐</li>
+        <li><strong>对象</strong> - 带有行为的游戏角色和物体</li>
+        <li><strong>房间</strong> - 游戏的关卡和画面</li>
+      </ul>
+      <p>右键点击任何一个类别，就可以创建新的资源。</p>
+    </div>
+    <div class="panel">
+      <div class="panel-title">2. 编辑区 (中间)</div>
+      <p>你在这里编辑资源。不同的编辑器在各自的标签页中打开：</p>
+      <ul>
+        <li><strong>精灵编辑器</strong> - 查看和设置精灵</li>
+        <li><strong>对象编辑器</strong> - 用事件定义对象的行为</li>
+        <li><strong>房间编辑器</strong> - 设计游戏关卡</li>
+      </ul>
+      <p>在资源树中双击一个资源，就会打开它的编辑器。</p>
+    </div>
+    <div class="panel">
+      <div class="panel-title">3. 属性面板 (右侧面板)</div>
+      <p>显示当前选中的资源或对象的属性。编辑房间或对象时，
+        你可以在这里修改设置。</p>
+    </div>
+    <h2>主要菜单</h2>
+    <ul>
+      <li><code>文件</code> - 创建、打开和保存项目</li>
+      <li><code>资源</code> - 创建和导入游戏资源</li>
+      <li><code>构建</code> - 测试和导出游戏</li>
+      <li><code>帮助</code> - 教程和文档</li>
+    </ul>
+    <div class="highlight"> <strong>快捷键：</strong>按 <code>F5</code>
+      可以马上测试你的游戏！ </div>
+  </body>
+</html>

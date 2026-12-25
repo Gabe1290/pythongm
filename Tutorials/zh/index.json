@@ -1,0 +1,16 @@
+{
+  "tutorials": [
+    {
+      "title": "PyGameMaker 入门",
+      "folder": "01_getting_started",
+      "description": "学习 PyGameMaker IDE 的基础知识",
+      "thumbnail": "thumbnails/01_getting_started.png",
+      "pages": [
+        "01_welcome.html",
+        "02_interface.html",
+        "03_first_project.html",
+        "04_next_steps.html"
+      ]
+    }
+  ]
+}
