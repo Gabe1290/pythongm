@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: 見た目の調整</h1>
+    <h2>どれにも、ただの色の代わりがある</h2>
+    <table class="t"><tr><th>テクスチャ</th><th>空のときに使われる色</th></tr>
+    <tr><td>壁のテクスチャ</td><td>壁の色 (はじめは暗い赤)</td></tr>
+    <tr><td>床のテクスチャ</td><td>床の色 (はじめは暗いオリーブ色)</td></tr>
+    <tr><td>空のテクスチャ / 天井のテクスチャ</td><td>天井の色 (はじめは空色)</td></tr></table>
+    <div class="step"><p>ためしてみましょう: <strong>空のテクスチャ</strong> を消して F5 を押します &mdash; 平らな青い天井がもどり、ほかは何も変わりません。
+    <strong>壁にテクスチャ</strong> をオフにすると、壁のテクスチャがまだ設定されてい <em>ても</em>、ただの壁の色になります &mdash; 見くらべるのに便利です。</p></div>
+    <h2>細かさと速さ</h2>
+    <p>2.5D 表示は 1 列ずつ描かれ、いちばん手間がかかるのは床です。2 つの設定で、その取り引きを決めます:</p>
+    <table class="t"><tr><th>設定</th><th>小さくすると</th><th>大きくすると</th></tr>
+    <tr><td><strong>列数</strong> (はじめは 320)</td><td>壁があらくなり、速くなる</td><td>壁がなめらかになり、おそくなる</td></tr>
+    <tr><td><strong>床の細かさ</strong> (はじめは 4)</td><td>床がくっきりして、おそくなる</td><td>床がブロック状になり、速くなる</td></tr></table>
+    <div class="highlight"><strong>目安:</strong> ゲームがおそく感じたら、まず床の細かさを 6 か 8 に上げます &mdash; ちがいはほとんどわかりません &mdash;
+    それから列数を下げます。ブロック状すぎるように見えたら、その反対にします。</div>
+    <h2>チャレンジ</h2>
+    <div class="step"><ul>
+        <li>2 つ目の壁の見た目 (こけのはえた石) を作る &mdash; そして、名前を 1 つ変えるだけでテクスチャを入れかえる</li>
+        <li>室内のルームをデザインする: 空は空のままにして、木の板の <strong>天井のテクスチャ</strong> をつける</li>
+        <li>ほとんど黒の <strong>天井の色</strong> と、とても短い <strong>描画距離</strong> (5) で暗いどうくつを作る</li></ul></div>
+    <h2>2.5D の世界をかざりました！</h2>
+    <ul><li>テクスチャは、<strong>2.5D 表示を有効化</strong> で選ぶただのスプライト</li><li>空は向きを変えると流れ、床はマスごとにタイルがならぶ</li>
+        <li>どのテクスチャも、ただの色にもどせる</li></ul>
+    <div class="highlight"><strong>次のレッスン:</strong> <em>ゴール、宝石とモンスター</em> &mdash; 世界の中に、集めるものと、にげるものを置きます。</div>
+</body>
+</html>

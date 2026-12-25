@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: 空と床</h1>
+    <h2>空を描く</h2>
+    <div class="step"><ol>
+        <li><code>spr_sky</code> という名前の、<strong>256&times;64</strong> ピクセルのスプライトを作ります &mdash; パノラマから切り取った帯のような、横長で低い絵です</li>
+        <li>空色でぬり、白い雲をいくつか、太陽、または下のふちにそって山を加えます。保存します。</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>空の動き方:</strong> 空は <em>向きを変えると横に流れます</em> &mdash; 360&deg; ぐるりと 1 回まわると、帯全体が 1 回通りすぎます &mdash;
+        でも、歩いても大きくなったり小さくなったりしません。それはまさに遠くの地平線と同じで、クラシックなゲームはこうして地平線を作ったのです。</div></div>
+    <h2>床のタイルを描く</h2>
+    <div class="step"><ol>
+        <li><code>spr_floor</code> という名前の、<strong>32&times;32</strong> ピクセルのスプライトを作ります &mdash; グリッドの 1 マスの大きさです</li>
+        <li>市松模様、しき石、または板を描きます。保存します。</li></ol>
+        <p style="font-style: italic;">床のタイルは、グリッドの 1 マスに 1 回ずつくり返され、壁の下のはしとそろうので、床がすべって見えることはありません。</p></div>
+    <h2>両方をオンにする</h2>
+    <div class="step"><div class="blockly-group"><span class="block block-event">作成されたとき</span><br>
+        <span class="block block-view block-indent">2.5D 表示を有効化 &mdash; &hellip; 壁のテクスチャ <span class="block-text">spr_wall_texture</span> 空のテクスチャ <span class="block-text">spr_sky</span> 床のテクスチャ <span class="block-text">spr_floor</span></span><br>
+        </div></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">テストしよう！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>F5 を押しましょう！</strong></p>
+    <ul><li>その場で向きを変えると、壁は動かずに、空が横に流れます</li>
+        <li>床を見下ろすと、タイルは地平線に向かって小さくなり、壁ときれいにつながります</li></ul></div>
+    <div class="highlight"><strong>空がない？ 天井を使いましょう。</strong> <strong>空のテクスチャ</strong> を空のままにしておけば、かわりに <strong>天井のテクスチャ</strong> を設定できます:
+    床が地面にはられるのと同じように、天井にはられます &mdash; 室内のルームにぴったりです。空を設定したときは、いつも空のほうが勝ちます。</div>
+    <div class="info">「次へ ＞」をクリックして、見た目を調整しましょう。</div>
+</body>
+</html>
