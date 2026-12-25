@@ -11,6 +11,19 @@
         "03_first_project.html",
         "04_next_steps.html"
       ]
+    },
+    {
+      "title": "はじめてのゲーム: 星をキャッチ",
+      "folder": "02_first_game",
+      "description": "落ちてくる星をキャッチする、シンプルなゲームを作ります",
+      "thumbnail": "thumbnails/02_first_game.png",
+      "pages": [
+        "01_introduction.html",
+        "02_moving_player.html",
+        "03_falling_stars.html",
+        "04_scoring.html",
+        "05_finishing.html"
+      ]
     }
   ]
 }

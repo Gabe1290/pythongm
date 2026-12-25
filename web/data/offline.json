@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "37432e36e1fbfd06",
- "bytes": 5605270,
+ "version": "64632880daa37e45",
+ "bytes": 5608322,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -695,8 +695,8 @@
   },
   {
    "path": "data/tutorials/index.json",
-   "size": 16645,
-   "sha256": "da5323fb48acdc6290187529f03ff30d14e8adfa2aff1ad0d464cd7a213d63d2"
+   "size": 16689,
+   "sha256": "7e04f7241e441ba942d5264a9568882fac53cfb04bc707d2d7383c3c462799e8"
   },
   {
    "path": "data/tutorials/it/01_getting_started/01_welcome.html",
@@ -820,28 +820,28 @@
   },
   {
    "path": "data/tutorials/ja/02_first_game/01_introduction.html",
-   "size": 2743,
-   "sha256": "be509ed90b2f19c6dadd1e5d9a8c098d6d9b2e4e8c1bdc05d454da405ae2951d"
+   "size": 3137,
+   "sha256": "507d14ab20622f855a3c717b95f79f3dba28b36db4c5a0f4fe5cb9c4ec400035"
   },
   {
    "path": "data/tutorials/ja/02_first_game/02_moving_player.html",
-   "size": 4669,
-   "sha256": "3420b09431055b5439ead63ef8041c210a66b78517f1f20efabb7561471514a6"
+   "size": 5362,
+   "sha256": "785fe6797a8f0f91f2596284c58b54bbbecf86a8815fe9c3c758a1da8274d48f"
   },
   {
    "path": "data/tutorials/ja/02_first_game/03_falling_stars.html",
-   "size": 4927,
-   "sha256": "cbf570e6f3f6df6cb729fe0a83573740f35495a7a52c31ca6339b25ff1b8162c"
+   "size": 5629,
+   "sha256": "ef8897ff93d2b70d86eb1b58f330c0c083ad42aee3181ec012c6d8e4fc6e9127"
   },
   {
    "path": "data/tutorials/ja/02_first_game/04_scoring.html",
-   "size": 5280,
-   "sha256": "edea483751f0cba4cc77f3e0db6a1dcec76af893213f0946c815f924da809f59"
+   "size": 6044,
+   "sha256": "0a36d9ede4e7e252a378f9971d1c0c16c6cfa5758b9f0a0111f00fb56cea6fd2"
   },
   {
    "path": "data/tutorials/ja/02_first_game/05_finishing.html",
-   "size": 3076,
-   "sha256": "2186fc0643b831b7b144bcaa3953f3521fb3872205d6d37bcc72b979692f9a5c"
+   "size": 3531,
+   "sha256": "f6e23ec24f3cb861b830235faeb21729f232ecf29ae380584302de788fd0e21e"
   },
   {
    "path": "data/tutorials/ja/03_pong/01_introduction.html",

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>段階 4: 仕上げ</h1>
+
+    <p>少し手を加えて、ゲームを完成させましょう！</p>
+
+    <h2>プレイヤーを画面の中にとどめる</h2>
+    <div class="step">
+        <p>Blockly エディタで <code>obj_player</code> を開き、<strong>ステップごと</strong> のイベントを加えて、
+        端のチェックをします:</p>
+        <ul>
+            <li><strong>もし</strong> <em>自分の位置</em>: <em>x 座標</em> &lt; 0 <em>なら</em> <strong>変数を設定</strong> x を 0 に</li>
+            <li><strong>もし</strong> <em>自分の位置</em>: <em>x 座標</em> &gt; 608 <em>なら</em> <strong>変数を設定</strong> x を 608 に (608 = ルームの幅 640 &minus; スプライトの幅 32)</li>
+        </ul>
+        <p>これで、プレイヤーが画面の外に出なくなります。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>背景の色を設定する</h2>
+    <div class="step">
+        <p>ルームエディタで <code>room_game</code> を開き、背景の色を
+        きれいな空色や、暗い宇宙の色にします。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">おめでとうございます！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>はじめてのゲームの完成です！</strong></p>
+        <p><strong>F5</strong> を押して、完成したゲームで遊びましょう。できるだけたくさん星をキャッチしましょう！</p>
+    </div>
+
+    <h2>挑戦のアイデア</h2>
+    <div class="challenge">
+        <strong>もっと先へ進みたいですか？ 次のことを試してみましょう:</strong>
+        <ul>
+            <li>ライフを加える &mdash; 星が下まで落ちたらライフが 1 つ減ります</li>
+            <li>スコアが上がるほど、星が速く落ちるようにする</li>
+            <li>色ごとに点数のちがう星を加える</li>
+            <li>キャッチするとゲームが終わる「悪い」オブジェクト (爆弾) を加える</li>
+            <li>星をキャッチしたときに効果音を鳴らす</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>次は？</strong><br>
+        ほかのチュートリアルで、はねるボール、パズル、プラットフォームゲームについて学びましょう！
+    </div>
+</body>
+</html>

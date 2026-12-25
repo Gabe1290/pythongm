@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: キャッチと得点</h1>
+
+    <p>プレイヤーが星をキャッチして点数をかせぎ、スコアを表示できるようにしましょう！</p>
+
+    <h2>衝突で星をキャッチする</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次の新しいイベントのブロックを加えます (いまある動きのブロックはそのままにします):</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_star</span><br>
+            <span class="block block-score block-indent">スコアに加える <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">相手のインスタンスを消す</span>
+        </div>
+        <p>プレイヤーが星にふれると:</p>
+        <ul>
+            <li><strong>スコアに加える 10</strong> (<em>変数</em> から) &mdash; 10 点をかせぎます</li>
+            <li><strong>相手のインスタンスを消す</strong> (<em>調べる</em> から) &mdash; 星が消えます</li>
+        </ul>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>スコアを表示する</h2>
+    <p>画面にスコアを表示するために、ゲームの管理役 (コントローラー) が必要です。</p>
+
+    <div class="step">
+        <ol>
+            <li><code>obj_game_controller</code> という名前の新しいオブジェクトを作ります</li>
+            <li><strong>スプライトはいりません</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li><code>obj_game_controller</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次のブロックを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-score block-indent">スコアを設定 <span class="block-num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-score block-indent">スコアを描画 x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <h2>取りのがした星を片付ける</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_star</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次のイベントを加えます (いまある「作成されたとき」のイベントはそのままにします):</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">その他のイベント: ルームの外</span><br>
+            <span class="block block-instance block-indent">このインスタンスを消す</span>
+        </div>
+        <div class="info">
+            <strong>「ルームの外」の見つけ方:</strong> 専用のブロックはありません
+            &mdash; Blockly のツールボックスの <strong>イベント</strong> のカテゴリーから
+            <strong>その他のイベント:</strong> のブロックを引き出し、ドロップダウンで
+            「ルームの外」を選びます。
+        </div>
+        <p>画面の下から落ちた星は消されるので、メモリーにたまっていきません。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>ゲームの管理役を置く</h2>
+    <div class="step">
+        <p><code>room_game</code> を開き、<code>obj_game_controller</code> をルームのどこかに置きます。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>落ちてくる星をキャッチして点数をかせぎます</li>
+            <li>スコアは左上に表示されます</li>
+            <li>取りのがした星は画面の外へ落ちて消えます</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、仕上げと挑戦に進みましょう。
+    </div>
+</body>
+</html>

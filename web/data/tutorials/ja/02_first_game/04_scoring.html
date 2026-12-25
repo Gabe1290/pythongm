@@ -23,95 +23,95 @@
     </style>
 </head>
 <body>
-    <h1>Phase 3: Catching and Scoring</h1>
+    <h1>段階 3: キャッチと得点</h1>
 
-    <p>Let's make the player catch stars, earn points, and display the score!</p>
+    <p>プレイヤーが星をキャッチして点数をかせぎ、スコアを表示できるようにしましょう！</p>
 
-    <h2>Catch Stars on Collision</h2>
+    <h2>衝突で星をキャッチする</h2>
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_player</code> &rarr; <strong>Blockly</strong> tab</li>
-            <li>Add this new event block (keep your existing movement blocks):</li>
+            <li><code>obj_player</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次の新しいイベントのブロックを加えます (いまある動きのブロックはそのままにします):</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_star</span><br>
-            <span class="block block-score block-indent">Add to score <span class="block-num">10</span></span><br>
-            <span class="block block-instance block-indent">Destroy other instance</span>
+            <span class="block block-event">衝突したとき: obj_star</span><br>
+            <span class="block block-score block-indent">スコアに加える <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">相手のインスタンスを消す</span>
         </div>
-        <p>When the player touches a star:</p>
+        <p>プレイヤーが星にふれると:</p>
         <ul>
-            <li><strong>Add to score 10</strong> (from <em>Variables</em>) &mdash; earn 10 points</li>
-            <li><strong>Destroy other instance</strong> (from <em>Sensing</em>) &mdash; the star disappears</li>
+            <li><strong>スコアに加える 10</strong> (<em>変数</em> から) &mdash; 10 点をかせぎます</li>
+            <li><strong>相手のインスタンスを消す</strong> (<em>調べる</em> から) &mdash; 星が消えます</li>
         </ul>
     </div>
 
     <div class="step">
     </div>
 
-    <h2>Display the Score</h2>
-    <p>We need a game controller to show the score on screen.</p>
+    <h2>スコアを表示する</h2>
+    <p>画面にスコアを表示するために、ゲームの管理役 (コントローラー) が必要です。</p>
 
     <div class="step">
         <ol>
-            <li>Create a new object named <code>obj_game_controller</code></li>
-            <li><strong>No sprite needed</strong></li>
+            <li><code>obj_game_controller</code> という名前の新しいオブジェクトを作ります</li>
+            <li><strong>スプライトはいりません</strong></li>
         </ol>
     </div>
 
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_game_controller</code> &rarr; <strong>Blockly</strong> tab</li>
-            <li>Add these blocks:</li>
+            <li><code>obj_game_controller</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次のブロックを加えます:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-score block-indent">スコアを設定 <span class="block-num">0</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Draw score at x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-score block-indent">スコアを描画 x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
         </div>
     </div>
 
-    <h2>Clean Up Missed Stars</h2>
+    <h2>取りのがした星を片付ける</h2>
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_star</code> &rarr; <strong>Blockly</strong> tab</li>
-            <li>Add this event (keep the existing When created event):</li>
+            <li><code>obj_star</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次のイベントを加えます (いまある「作成されたとき」のイベントはそのままにします):</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Other event: Outside Room</span><br>
-            <span class="block block-instance block-indent">Destroy this instance</span>
+            <span class="block block-event">その他のイベント: ルームの外</span><br>
+            <span class="block block-instance block-indent">このインスタンスを消す</span>
         </div>
         <div class="info">
-            <strong>Finding "Outside Room":</strong> it isn't its own block
-            &mdash; in the Blockly toolbox's <strong>Events</strong> category,
-            drag in the <strong>Other event:</strong> block, then pick
-            "Outside Room" from its dropdown.
+            <strong>「ルームの外」の見つけ方:</strong> 専用のブロックはありません
+            &mdash; Blockly のツールボックスの <strong>イベント</strong> のカテゴリーから
+            <strong>その他のイベント:</strong> のブロックを引き出し、ドロップダウンで
+            「ルームの外」を選びます。
         </div>
-        <p>Stars that fall off the bottom of the screen are destroyed so they don't pile up in memory.</p>
+        <p>画面の下から落ちた星は消されるので、メモリーにたまっていきません。</p>
     </div>
 
     <div class="step">
     </div>
 
-    <h2>Place the Game Controller</h2>
+    <h2>ゲームの管理役を置く</h2>
     <div class="step">
-        <p>Open <code>room_game</code> and place <code>obj_game_controller</code> anywhere in the room.</p>
+        <p><code>room_game</code> を開き、<code>obj_game_controller</code> をルームのどこかに置きます。</p>
     </div>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Test Your Game!</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
         <ul>
-            <li>Catch falling stars to earn points</li>
-            <li>The score displays in the top-left corner</li>
-            <li>Stars you miss fall off the screen and disappear</li>
+            <li>落ちてくる星をキャッチして点数をかせぎます</li>
+            <li>スコアは左上に表示されます</li>
+            <li>取りのがした星は画面の外へ落ちて消えます</li>
         </ul>
     </div>
 
     <div class="info">
-        Click "Next" for finishing touches and challenges.
+        「次へ ＞」をクリックして、仕上げと挑戦に進みましょう。
     </div>
 </body>
 </html>

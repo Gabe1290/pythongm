@@ -23,94 +23,94 @@
     </style>
 </head>
 <body>
-    <h1>Phase 2: Falling Stars</h1>
+    <h1>段階 2: 落ちてくる星</h1>
 
-    <p>Now let's make stars appear at the top of the screen and fall down!</p>
+    <p>次は、画面の上に星を出して、下へ落としましょう！</p>
 
-    <h2>Create the Star Sprite</h2>
+    <h2>星のスプライトを作る</h2>
     <div class="step">
         <ol>
-            <li>Create a new sprite named <code>spr_star</code></li>
-            <li>Draw a star or coin (32&times;32 pixels) and save</li>
+            <li><code>spr_star</code> という名前の新しいスプライトを作ります</li>
+            <li>星かコイン (32&times;32 ピクセル) を描いて保存します</li>
         </ol>
     </div>
 
-    <h2>Create the Star Object</h2>
+    <h2>星のオブジェクトを作る</h2>
     <div class="step">
         <ol>
-            <li>Create a new object named <code>obj_star</code></li>
-            <li>Set the sprite to <code>spr_star</code></li>
+            <li><code>obj_star</code> という名前の新しいオブジェクトを作ります</li>
+            <li>スプライトを <code>spr_star</code> にします</li>
         </ol>
     </div>
 
-    <h2>Make Stars Fall</h2>
+    <h2>星を落とす</h2>
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_star</code> &rarr; <strong>Blockly</strong> tab</li>
-            <li>Add this block:</li>
-        </ol>
-        <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">3</span></span>
-        </div>
-        <p>Each star falls downward at speed 3 as soon as it appears.</p>
-    </div>
-
-    <div class="step">
-    </div>
-
-    <h2>Create a Spawner</h2>
-    <p>We need an invisible object that creates stars at random positions.</p>
-
-    <div class="step">
-        <ol>
-            <li>Create a new object named <code>obj_spawner</code></li>
-            <li><strong>No sprite needed</strong> (it will be invisible)</li>
-        </ol>
-    </div>
-
-    <h2>Program the Spawner</h2>
-    <div class="step">
-        <ol>
-            <li>Double-click <code>obj_spawner</code> &rarr; <strong>Blockly</strong> tab</li>
-            <li>Add these blocks:</li>
+            <li><code>obj_star</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次のブロックを加えます:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-move block-indent">Set Alarm 0 to <span class="block-num">60</span> steps</span>
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">3</span></span>
         </div>
-        <div class="blockly-group">
-            <span class="block block-event">When alarm 0 triggers</span><br>
-            <span class="block block-instance block-indent">Create instance of obj_star at x: random y: <span class="block-num">0</span></span><br>
-            <span class="block block-move block-indent">Set Alarm 0 to <span class="block-num">60</span> steps</span>
-        </div>
-        <p>The When created event starts a timer. When the alarm fires (every second),
-        it creates a star at a random x position at the top of the screen, then restarts the timer.</p>
+        <p>星は現れるとすぐに、速さ 3 で下へ落ちていきます。</p>
     </div>
 
     <div class="step">
     </div>
 
-    <h2>Place the Spawner in the Room</h2>
+    <h2>出現役 (スポナー) を作る</h2>
+    <p>ランダムな位置に星を作る、見えないオブジェクトが必要です。</p>
+
     <div class="step">
         <ol>
-            <li>Open <code>room_game</code></li>
-            <li>Place <code>obj_spawner</code> anywhere (it's invisible, location doesn't matter)</li>
+            <li><code>obj_spawner</code> という名前の新しいオブジェクトを作ります</li>
+            <li><strong>スプライトはいりません</strong> (見えないオブジェクトです)</li>
         </ol>
     </div>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Test Your Game!</h1>
+    <h2>出現役をプログラムする</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_spawner</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次のブロックを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">アラーム 0 を <span class="block-num">60</span> ステップに設定</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">アラーム 0 が鳴ったとき</span><br>
+            <span class="block block-instance block-indent">作成 obj_star x: ランダム y: <span class="block-num">0</span></span><br>
+            <span class="block block-move block-indent">アラーム 0 を <span class="block-num">60</span> ステップに設定</span>
+        </div>
+        <p>「作成されたとき」のイベントでタイマーが動き出します。アラームが鳴るたびに (1 秒ごとに)、
+        画面の上のランダムな x の位置に星を作り、もう一度タイマーをかけます。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>出現役をルームに置く</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_game</code> を開きます</li>
+            <li><code>obj_spawner</code> をどこかに置きます (見えないので、場所はどこでもかまいません)</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
         <ul>
-            <li>Stars should fall from random positions at the top</li>
-            <li>Move the player to dodge or reach them</li>
-            <li>Stars pass through the player for now &mdash; we'll add catching next!</li>
+            <li>星が画面の上のランダムな位置から落ちてくるはずです</li>
+            <li>プレイヤーを動かして、よけたり取りに行ったりしましょう</li>
+            <li>いまは星がプレイヤーを通り抜けます &mdash; 次にキャッチできるようにします！</li>
         </ul>
     </div>
 
     <div class="info">
-        Click "Next" to add collision and scoring.
+        「次へ ＞」をクリックして、衝突と得点を加えましょう。
     </div>
 </body>
 </html>

@@ -273,8 +273,8 @@
    },
    {
     "folder": "02_first_game",
-    "title": "Your First Game: Catch the Star",
-    "description": "Create a simple game where you catch falling stars",
+    "title": "はじめてのゲーム: 星をキャッチ",
+    "description": "落ちてくる星をキャッチする、シンプルなゲームを作ります",
     "pages": [
      "01_introduction.html",
      "02_moving_player.html",

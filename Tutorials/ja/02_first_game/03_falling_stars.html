@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: 落ちてくる星</h1>
+
+    <p>次は、画面の上に星を出して、下へ落としましょう！</p>
+
+    <h2>星のスプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>spr_star</code> という名前の新しいスプライトを作ります</li>
+            <li>星かコイン (32&times;32 ピクセル) を描いて保存します</li>
+        </ol>
+    </div>
+
+    <h2>星のオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_star</code> という名前の新しいオブジェクトを作ります</li>
+            <li>スプライトを <code>spr_star</code> にします</li>
+        </ol>
+    </div>
+
+    <h2>星を落とす</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_star</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次のブロックを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">3</span></span>
+        </div>
+        <p>星は現れるとすぐに、速さ 3 で下へ落ちていきます。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>出現役 (スポナー) を作る</h2>
+    <p>ランダムな位置に星を作る、見えないオブジェクトが必要です。</p>
+
+    <div class="step">
+        <ol>
+            <li><code>obj_spawner</code> という名前の新しいオブジェクトを作ります</li>
+            <li><strong>スプライトはいりません</strong> (見えないオブジェクトです)</li>
+        </ol>
+    </div>
+
+    <h2>出現役をプログラムする</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_spawner</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ</li>
+            <li>次のブロックを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">アラーム 0 を <span class="block-num">60</span> ステップに設定</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">アラーム 0 が鳴ったとき</span><br>
+            <span class="block block-instance block-indent">作成 obj_star x: ランダム y: <span class="block-num">0</span></span><br>
+            <span class="block block-move block-indent">アラーム 0 を <span class="block-num">60</span> ステップに設定</span>
+        </div>
+        <p>「作成されたとき」のイベントでタイマーが動き出します。アラームが鳴るたびに (1 秒ごとに)、
+        画面の上のランダムな x の位置に星を作り、もう一度タイマーをかけます。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <h2>出現役をルームに置く</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_game</code> を開きます</li>
+            <li><code>obj_spawner</code> をどこかに置きます (見えないので、場所はどこでもかまいません)</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>星が画面の上のランダムな位置から落ちてくるはずです</li>
+            <li>プレイヤーを動かして、よけたり取りに行ったりしましょう</li>
+            <li>いまは星がプレイヤーを通り抜けます &mdash; 次にキャッチできるようにします！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、衝突と得点を加えましょう。
+    </div>
+</body>
+</html>
