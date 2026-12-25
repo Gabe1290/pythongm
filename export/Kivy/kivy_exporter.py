@@ -2294,7 +2294,10 @@ if __name__ == '__main__':
             views_list.append({
                 'visible': bool(vd.get('visible', vi == 0)),
                 'view_x': int(vd.get('view_x', 0) or 0),
-                'view_y': int(vd.get('view_y', 0) or 0),
+                # The scene keeps views in Kivy's y-up space (texture coordinates from the room's
+                # bottom); the room data is y-down from the top. Copied unflipped, a view started
+                # at the room's BOTTOM where Test Game shows the top, until a follow moved it.
+                'view_y': height - int(vd.get('view_y', 0) or 0) - vh_,
                 'view_w': vw_,
                 'view_h': vh_,
                 'port_x': int(vd.get('port_x', 0) or 0),
@@ -3180,8 +3183,16 @@ class {class_name}(Widget):
             old_x = int(view['view_x'])
             old_y = int(view['view_y'])
             new_x, new_y = old_x, old_y
-            tx = float(target.x)
-            ty = float(target.y)
+            # The point the desktop follows is the target's x/y -- its sprite's ORIGIN -- mirrored
+            # into this y-up space (room_height - the author's y). It used to be the picture's
+            # bottom-left corner: off by the origin across, and by the sprite's height down.
+            gm_x, gm_y = getattr(target, '_gm_x', None), getattr(target, '_gm_y', None)
+            if gm_x is not None and gm_y is not None:
+                tx = float(gm_x())
+                ty = float(self.room_height - gm_y())
+            else:
+                tx = float(target.x)
+                ty = float(target.y)
 
             # Horizontal border follow
             if tx < old_x + hb:

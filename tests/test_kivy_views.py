@@ -326,7 +326,9 @@ def test_camera_follows_and_clamps_headlessly(exported):
         scene._render_views()
         # tx=1200 > view_x(0)+view_w(800)-hb(100)=700 -> view_x = 1200-800+100 = 500
         assert scene.views[0]['view_x'] == 500
-        assert scene.views[0]['view_y'] == 0
+        # view_y is Kivy's y-up: the view starts at the room's TOP (800 - 0 - 600 = 200), where the
+        # desktop starts it; it used to be exported unflipped (0 = the room's bottom). K6a.
+        assert scene.views[0]['view_y'] == 200
         # The one visible view blits into its full-window port, sampling the
         # room region [500..1300] horizontally -> tex_coords u0 = 500/2400.
         rects = _rects_in(scene._view_group)

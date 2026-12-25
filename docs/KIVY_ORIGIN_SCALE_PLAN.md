@@ -91,7 +91,7 @@ sides or compares only the steps before the first random call, and says so.
   and the collision-event loop) on `bbox` rather than the whole frame; `bbox` written for every sprite
   whose box is smaller than the frame (already so for the click box). Trace: `plateforme_3` agrees over
   N steps (events included).
-- [ ] **K6 — the rest of the engine that reads a position:** views follow target, `outside_room` /
+- [ ] **K6 — the rest of the engine that reads a position:** *(K6a done: the views camera — each view's y was exported unflipped, so a Kivy camera started at the room's BOTTOM; and the follow tracked the picture's bottom-left corner, not the origin. The trace harness now records views and takes the desktop's step after render(), where it moves its views. Still open: outside_room / intersect_boundary, draw_sprite, mouse box with an origin, particles.)* views follow target, `outside_room` /
   `intersect_boundary`, `draw_sprite` in the draw queue (the desktop draws it at x - origin), mouse
   box with an origin (already picture-space; prove it), particles' emitter positions. One test each.
 - [ ] **K7 — extension ports.** `extensions/raycast_2_5d/export_kivy.py` (14 sites) and

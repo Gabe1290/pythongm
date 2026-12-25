@@ -11,6 +11,7 @@ request: {"module": "scenes.room0", "class": "Room0", "steps": 30, "seed": 0}
 result:  {"kivy": version, "trace": [[[object, x, y(, left, top)], ...] per step], "error": traceback or null}
 
 (left, top) is where the picture is drawn, y down; absent for an instance that draws nothing.
+In a views room each visible view adds a row ["<viewN>", view_x, view_y] (y down).
 """
 import json
 import os
@@ -60,9 +61,15 @@ try:
     Window.add_widget(scene)
 
     def snapshot():
-        return [[getattr(i, "object_name", type(i).__name__), author_x(i), author_y(i)] + picture(i)
+        rows = [[getattr(i, "object_name", type(i).__name__), author_x(i), author_y(i)] + picture(i)
                 for i in scene.instances
                 if not getattr(i, "_destroyed", False) and i not in getattr(scene, "instances_to_destroy", ())]
+        if getattr(scene, "views_enabled", False):          # each visible view's room position, y down
+            for n, view in enumerate(getattr(scene, "views", ())):
+                if view.get("visible"):
+                    rows.append([f"<view{n}>", float(view["view_x"]),
+                                 float(scene.room_height - view["view_y"] - view["view_h"])])
+        return rows
 
     dt = 1.0 / float(getattr(scene, "room_speed", 60) or 60)    # one game step per update
     result["trace"].append(snapshot())

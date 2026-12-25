@@ -117,6 +117,28 @@ def test_collisions_use_the_sprites_collision_box(tmp_path):
     assert _compare(_collision_box_project(tmp_path / "p"), 40) is None
 
 
+def _follow_camera_project(root):
+    """A 960x720 room seen through a 320x240 view that starts at (40, 30) and follows a centred
+    ball moving down-right at (3, 2) a step, with 64 px borders."""
+    p = Project(root, "follow_camera", 320, 240)
+    p.sprite("spr_ball", "circle", 32, 32, (220, 40, 40))
+    p.data["assets"]["sprites"]["spr_ball"].update(origin_x=16, origin_y=16)
+    p.obj("obj_ball", "spr_ball", {"create": {"actions": [act("set_hspeed", speed=3), act("set_vspeed", speed=2)]}})
+    p.room("room0", 960, 720, [("obj_ball", 150, 120)])
+    p.data["assets"]["rooms"]["room0"].update(views_enabled=True, views={"view_0": {
+        "visible": True, "view_x": 40, "view_y": 30, "view_w": 320, "view_h": 240,
+        "port_x": 0, "port_y": 0, "port_w": 320, "port_h": 240,
+        "follow": "obj_ball", "hborder": 64, "vborder": 64, "hspeed": -1, "vspeed": -1}})
+    p.save()
+    return root
+
+
+def test_the_camera_starts_and_follows_where_the_desktops_does(tmp_path):
+    """K6: the view's y was exported unflipped (the camera started at the room's bottom), and the
+    follow tracked the picture's bottom-left corner instead of the sprite's origin."""
+    assert _compare(_follow_camera_project(tmp_path / "p"), 60) is None
+
+
 def test_first_difference_finds_a_moved_picture():
     desktop = [[["a", 1.0, 2.0, 1.0, 2.0]]]
     assert trace.first_difference(desktop, [[["a", 1.0, 2.0, 1.0, 2.0]]]) is None

@@ -5,7 +5,8 @@ instance is, step by step (docs/KIVY_ORIGIN_SCALE_PLAN.md, K1).
 Both sides run the project's first room with no input. Each step records every live instance as
 (object, author x, author y[, picture left, picture top]) -- the author's coordinates (x/y of the
 sprite's origin, y down) and, for an instance that draws a sprite, where the picture's top-left corner
-is drawn (the desktop draws it at x - origin_x, y - origin_y). The desktop
+is drawn (the desktop draws it at x - origin_x, y - origin_y). In a views room, each visible view
+adds a row ("<viewN>", view x, view y) -- where the camera is. The desktop
 side is the real GameRunner under SDL's dummy driver; the Kivy side is the generated export built under
 real Kivy in a subprocess (tools/_kivy_trace_worker.py).
 
@@ -72,18 +73,29 @@ def desktop_trace(example, steps, seed=0):
             if i.sprite is not None and i.visible:          # the drawn picture's corner (render())
                 row += [float(i.x - i.sprite.origin_x), float(i.y - i.sprite.origin_y)]
             out.append(row)
+        room = runner.current_room
+        if getattr(room, "views_enabled", False):              # each visible view's position
+            for n, view in enumerate(getattr(room, "views", ())):
+                if view.get("visible"):
+                    out.append([f"<view{n}>", float(view["view_x"]), float(view["view_y"])])
         return out
 
     real_updates = extension_hooks.run_frame_updates
+    real_render = runner.render
 
     def recording(game, phase):
         if phase == "before_step" and not trace:
             trace.append(snapshot())
         real_updates(game, phase)
-        if phase == "after_update":
-            trace.append(snapshot())
-            if len(trace) > steps:
-                runner.running = False
+
+    def render_and_record():
+        # A step ends after render(): that is where the desktop moves its views (follow + clamp).
+        real_render()
+        trace.append(snapshot())
+        if len(trace) > steps:
+            runner.running = False
+
+    runner.render = render_and_record
 
     class _Clock:
         def tick(self, fps=0):
