@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：显示分数</h1>
+
+    <p>我们来添加一个游戏控制器，初始化分数并把它们显示在屏幕上。</p>
+
+    <!-- ============= SCORE CONTROLLER ============= -->
+    <h2>创建分数控制器</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>obj_score</code> 的对象</li>
+            <li><strong>不需要精灵</strong></li>
+        </ol>
+    </div>
+
+    <h2>初始化分数</h2>
+    <div class="step">
+        <p>双击 <code>obj_score</code> &rarr; <strong>🧩 Blockly</strong> 标签页。</p>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-score block-indent">设置变量 变量: p1score 值: <span class="block-num">0</span> 范围: 全局 相对: 关</span><br>
+            <span class="block block-score block-indent">设置变量 变量: p2score 值: <span class="block-num">0</span> 范围: 全局 相对: 关</span>
+        </div>
+    </div>
+
+    <h2>在屏幕上绘制分数</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-score block-indent">设置绘制颜色 颜色: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-score block-indent">绘制文本 "Player 1:" 在 x: <span class="block-num">10</span> y: <span class="block-num">40</span></span><br>
+            <span class="block block-score block-indent">绘制变量 X: <span class="block-num">100</span> Y: <span class="block-num">40</span> 变量: global.p1score</span><br>
+            <span class="block block-score block-indent">绘制文本 "Player 2:" 在 x: <span class="block-num">10</span> y: <span class="block-num">60</span></span><br>
+            <span class="block block-score block-indent">绘制变量 X: <span class="block-num">100</span> Y: <span class="block-num">60</span> 变量: global.p2score</span>
+        </div>
+    </div>
+
+    <!-- ============= PLACE IN ROOM ============= -->
+    <h2>放进房间</h2>
+    <div class="step">
+        <p>打开 <code>room_pong</code>，把 <code>obj_score</code> 放在任何地方
+        (它没有精灵，只负责绘制文本)。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">恭喜！测试你完成的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 开始玩！</strong></p>
+        <ul>
+            <li><strong>玩家 1：</strong>W (上) 和 S (下)</li>
+            <li><strong>玩家 2：</strong>上箭头和下箭头</li>
+            <li>分数显示在左上角</li>
+            <li>谁先漏接了球，对方就得 1 分！</li>
+        </ul>
+    </div>
+
+    <div class="challenge">
+        <strong>挑战的点子：</strong>
+        <ul>
+            <li>每一回合后让球变快</li>
+            <li>有一方得到 10 分时结束游戏</li>
+            <li>加一条中线，让画面更好看</li>
+            <li>根据球打到球拍的位置改变球的角度</li>
+        </ul>
+    </div>
+</body>
+</html>

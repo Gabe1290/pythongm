@@ -24,6 +24,18 @@
         "04_scoring.html",
         "05_finishing.html"
       ]
+    },
+    {
+      "title": "经典乒乓：双人游戏",
+      "folder": "03_pong",
+      "description": "制作经典的双人街机游戏乒乓",
+      "thumbnail": "thumbnails/03_pong.png",
+      "pages": [
+        "01_introduction.html",
+        "02_paddles_and_ball.html",
+        "03_goals_and_scoring.html",
+        "04_score_display.html"
+      ]
     }
   ]
 }

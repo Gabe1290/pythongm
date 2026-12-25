@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：球门和得分</h1>
+
+    <p>球从两侧飞出去了，但没有人得分！我们在每个球拍后面
+    加上看不见的球门。</p>
+
+    <!-- ============= GOAL SPRITE ============= -->
+    <h2>创建球门的精灵</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>spr_goal</code> 的精灵</li>
+            <li>用任意颜色画一个 32&times;32 的长方形 (它将是看不见的)</li>
+        </ol>
+    </div>
+
+    <!-- ============= GOAL OBJECTS ============= -->
+    <h2>创建球门的对象</h2>
+    <div class="step">
+        <ol>
+            <li>创建 <code>obj_goal_left</code> &mdash; 精灵：<code>spr_goal</code>，取消勾选 <strong>可见</strong>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_goal_right</code> &mdash; 精灵：<code>spr_goal</code>，取消勾选 <strong>可见</strong>，勾选 <strong>实体</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= BALL SCORING ============= -->
+    <h2>给球加上得分</h2>
+    <div class="step">
+        <p>双击 <code>obj_ball</code> &rarr; <strong>🧩 Blockly</strong> 标签页。添加两个新的碰撞事件：</p>
+
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_goal_left</span><br>
+            <span class="block block-score block-indent">设置变量 变量: p2score 值: <span class="block-num">1</span> 范围: 全局 相对: 开</span><br>
+            <span class="block block-move block-indent">跳到起始位置</span>
+        </div>
+        <p>球到达左边的球门时，玩家 2 得分，球回到原位。</p>
+
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_goal_right</span><br>
+            <span class="block block-score block-indent">设置变量 变量: p1score 值: <span class="block-num">1</span> 范围: 全局 相对: 开</span><br>
+            <span class="block block-move block-indent">跳到起始位置</span>
+        </div>
+        <p>球到达右边的球门时，玩家 1 得分。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <div class="info">
+        <strong><code>global.</code> 是什么？</strong>前缀 <code>global.</code> 表示这个变量
+        由所有对象共享。任何对象都可以读取或修改 <code>global.p1score</code>。
+    </div>
+
+    <!-- ============= PLACE GOALS ============= -->
+    <h2>把球门放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_pong</code></li>
+            <li>沿着 <strong>左边缘</strong> 叠放 <code>obj_goal_left</code> (在左边球拍的后面)</li>
+            <li>沿着 <strong>右边缘</strong> 叠放 <code>obj_goal_right</code> (在右边球拍的后面)</li>
+        </ol>
+        <p>球门是看不见的，所以游戏时不会显示出来。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 开始玩！</strong></p>
+        <ul>
+            <li>球越过球拍后，会回到中央</li>
+            <li>分数已经在内部记录 (下一步我们来显示它！)</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，把分数显示在屏幕上。
+    </div>
+</body>
+</html>

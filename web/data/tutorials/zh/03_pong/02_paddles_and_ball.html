@@ -26,108 +26,108 @@
     </style>
 </head>
 <body>
-    <h1>Phase 1: Paddles and Bouncing Ball</h1>
+    <h1>阶段 1：球拍和弹跳的球</h1>
 
-    <p>Let's create everything we need for a playable Pong game!</p>
+    <p>我们来创建一个可以玩的乒乓游戏所需的一切！</p>
 
     <!-- ============= SPRITES ============= -->
-    <h2>Create the Sprites</h2>
+    <h2>创建精灵</h2>
     <div class="step">
-        <p>Create these 3 sprites (draw them or import images):</p>
+        <p>创建下面 3 个精灵 (自己画或导入图像)：</p>
         <table>
-            <tr><th>Sprite</th><th>Size</th><th>Description</th></tr>
-            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Small white circle</td></tr>
-            <tr><td><code>spr_paddle</code></td><td>16&times;64</td><td>Tall narrow rectangle</td></tr>
-            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Gray block</td></tr>
+            <tr><th>精灵</th><th>大小</th><th>说明</th></tr>
+            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>白色小圆</td></tr>
+            <tr><td><code>spr_paddle</code></td><td>16&times;64</td><td>又高又窄的长方形</td></tr>
+            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>灰色方块</td></tr>
         </table>
     </div>
 
     <!-- ============= OBJECTS ============= -->
-    <h2>Create the Objects</h2>
+    <h2>创建对象</h2>
     <div class="step">
         <ol>
-            <li>Create <code>obj_wall</code> &mdash; sprite: <code>spr_wall</code>, check <strong>Solid</strong></li>
-            <li>Create <code>obj_paddle_left</code> &mdash; sprite: <code>spr_paddle</code>, check <strong>Solid</strong></li>
-            <li>Create <code>obj_paddle_right</code> &mdash; sprite: <code>spr_paddle</code>, check <strong>Solid</strong></li>
-            <li>Create <code>obj_ball</code> &mdash; sprite: <code>spr_ball</code>, leave Solid <strong>unchecked</strong></li>
+            <li>创建 <code>obj_wall</code> &mdash; 精灵：<code>spr_wall</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_paddle_left</code> &mdash; 精灵：<code>spr_paddle</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_paddle_right</code> &mdash; 精灵：<code>spr_paddle</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_ball</code> &mdash; 精灵：<code>spr_ball</code>，实体 <strong>不要勾选</strong></li>
         </ol>
     </div>
 
     <!-- ============= LEFT PADDLE ============= -->
-    <h2>Program the Left Paddle (Player 1: W/S)</h2>
+    <h2>给左边的球拍编程 (玩家 1：W/S)</h2>
     <div class="step">
-        <p>Double-click <code>obj_paddle_left</code> &rarr; <strong>Blockly</strong> tab.</p>
+        <p>双击 <code>obj_paddle_left</code> &rarr; <strong>🧩 Blockly</strong> 标签页。</p>
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: W (held)</span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">-8</span></span>
+            <span class="block block-event">键盘：W (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">-8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: S (held)</span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">8</span></span>
+            <span class="block block-event">键盘：S (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: No key</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">停止移动</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">当碰到 obj_wall</span><br>
+            <span class="block block-move block-indent">停止移动</span>
         </div>
     </div>
 
     <!-- ============= RIGHT PADDLE ============= -->
-    <h2>Program the Right Paddle (Player 2: Arrows)</h2>
+    <h2>给右边的球拍编程 (玩家 2：方向键)</h2>
     <div class="step">
-        <p>Double-click <code>obj_paddle_right</code> &rarr; <strong>Blockly</strong> tab. Same structure but different keys:</p>
+        <p>双击 <code>obj_paddle_right</code> &rarr; <strong>🧩 Blockly</strong> 标签页。结构相同，只是按键不同：</p>
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Up Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">-8</span></span>
+            <span class="block block-event">键盘：上箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">-8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Down Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">8</span></span>
+            <span class="block block-event">键盘：下箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: No key</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">停止移动</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">当碰到 obj_wall</span><br>
+            <span class="block block-move block-indent">停止移动</span>
         </div>
     </div>
 
     <!-- ============= BALL ============= -->
-    <h2>Program the Ball</h2>
+    <h2>给球编程</h2>
     <div class="step">
-        <p>Double-click <code>obj_ball</code> &rarr; <strong>Blockly</strong> tab.</p>
+        <p>双击 <code>obj_ball</code> &rarr; <strong>🧩 Blockly</strong> 标签页。</p>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-move block-indent">Move or angle <span class="block-num">45</span> at speed <span class="block-num">6</span></span>
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">移动 或角度 <span class="block-num">45</span> 速度 <span class="block-num">6</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall</span><br>
-            <span class="block block-move block-indent">Bounce</span>
+            <span class="block block-event">当碰到 obj_wall</span><br>
+            <span class="block block-move block-indent">反弹</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_paddle_left</span><br>
-            <span class="block block-move block-indent">Bounce</span>
+            <span class="block block-event">当碰到 obj_paddle_left</span><br>
+            <span class="block block-move block-indent">反弹</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_paddle_right</span><br>
-            <span class="block block-move block-indent">Bounce</span>
+            <span class="block block-event">当碰到 obj_paddle_right</span><br>
+            <span class="block block-move block-indent">反弹</span>
         </div>
     </div>
 
     <!-- ============= ROOM ============= -->
-    <h2>Create the Room</h2>
+    <h2>创建房间</h2>
     <div class="step">
         <ol>
-            <li>Create a new room named <code>room_pong</code> (640&times;480)</li>
-            <li>Place <code>obj_wall</code> along the <strong>top and bottom</strong> edges</li>
-            <li>Place <code>obj_paddle_left</code> near the left edge, centered vertically</li>
-            <li>Place <code>obj_paddle_right</code> near the right edge, centered vertically</li>
-            <li>Place <code>obj_ball</code> in the center of the room</li>
+            <li>新建一个名为 <code>room_pong</code> 的房间 (640&times;480)</li>
+            <li>沿着 <strong>上边和下边</strong> 放置 <code>obj_wall</code></li>
+            <li>把 <code>obj_paddle_left</code> 放在左边缘附近、垂直居中</li>
+            <li>把 <code>obj_paddle_right</code> 放在右边缘附近、垂直居中</li>
+            <li>把 <code>obj_ball</code> 放在房间的中央</li>
         </ol>
     </div>
 
@@ -140,19 +140,19 @@
 |                                     |
 +--[WALL WALL WALL WALL WALL WALL]--+</pre>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Test Your Game!</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 开始玩！</strong></p>
         <ul>
-            <li><strong>Player 1:</strong> W (up) and S (down)</li>
-            <li><strong>Player 2:</strong> Up Arrow and Down Arrow</li>
-            <li>The ball bounces off walls and paddles</li>
-            <li>The ball flies off the sides &mdash; we'll add goals next!</li>
+            <li><strong>玩家 1：</strong>W (上) 和 S (下)</li>
+            <li><strong>玩家 2：</strong>上箭头和下箭头</li>
+            <li>球会在墙和球拍上反弹</li>
+            <li>球会从左右两侧飞出去 &mdash; 下一步我们来加球门！</li>
         </ul>
     </div>
 
     <div class="info">
-        Click "Next" to add goals and scoring.
+        点击“下一页 ＞”，添加球门和得分。
     </div>
 </body>
 </html>

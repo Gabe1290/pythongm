@@ -585,8 +585,8 @@
    },
    {
     "folder": "03_pong",
-    "title": "Classic Pong: Two-Player Game",
-    "description": "Create the classic two-player Pong arcade game",
+    "title": "经典乒乓：双人游戏",
+    "description": "制作经典的双人街机游戏乒乓",
     "pages": [
      "01_introduction.html",
      "02_paddles_and_ball.html",

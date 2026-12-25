@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：球拍和弹跳的球</h1>
+
+    <p>我们来创建一个可以玩的乒乓游戏所需的一切！</p>
+
+    <!-- ============= SPRITES ============= -->
+    <h2>创建精灵</h2>
+    <div class="step">
+        <p>创建下面 3 个精灵 (自己画或导入图像)：</p>
+        <table>
+            <tr><th>精灵</th><th>大小</th><th>说明</th></tr>
+            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>白色小圆</td></tr>
+            <tr><td><code>spr_paddle</code></td><td>16&times;64</td><td>又高又窄的长方形</td></tr>
+            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>灰色方块</td></tr>
+        </table>
+    </div>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>创建对象</h2>
+    <div class="step">
+        <ol>
+            <li>创建 <code>obj_wall</code> &mdash; 精灵：<code>spr_wall</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_paddle_left</code> &mdash; 精灵：<code>spr_paddle</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_paddle_right</code> &mdash; 精灵：<code>spr_paddle</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_ball</code> &mdash; 精灵：<code>spr_ball</code>，实体 <strong>不要勾选</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= LEFT PADDLE ============= -->
+    <h2>给左边的球拍编程 (玩家 1：W/S)</h2>
+    <div class="step">
+        <p>双击 <code>obj_paddle_left</code> &rarr; <strong>🧩 Blockly</strong> 标签页。</p>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：W (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：S (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_wall</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+    </div>
+
+    <!-- ============= RIGHT PADDLE ============= -->
+    <h2>给右边的球拍编程 (玩家 2：方向键)</h2>
+    <div class="step">
+        <p>双击 <code>obj_paddle_right</code> &rarr; <strong>🧩 Blockly</strong> 标签页。结构相同，只是按键不同：</p>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：上箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：下箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_wall</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+    </div>
+
+    <!-- ============= BALL ============= -->
+    <h2>给球编程</h2>
+    <div class="step">
+        <p>双击 <code>obj_ball</code> &rarr; <strong>🧩 Blockly</strong> 标签页。</p>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">移动 或角度 <span class="block-num">45</span> 速度 <span class="block-num">6</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_wall</span><br>
+            <span class="block block-move block-indent">反弹</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_paddle_left</span><br>
+            <span class="block block-move block-indent">反弹</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_paddle_right</span><br>
+            <span class="block block-move block-indent">反弹</span>
+        </div>
+    </div>
+
+    <!-- ============= ROOM ============= -->
+    <h2>创建房间</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>room_pong</code> 的房间 (640&times;480)</li>
+            <li>沿着 <strong>上边和下边</strong> 放置 <code>obj_wall</code></li>
+            <li>把 <code>obj_paddle_left</code> 放在左边缘附近、垂直居中</li>
+            <li>把 <code>obj_paddle_right</code> 放在右边缘附近、垂直居中</li>
+            <li>把 <code>obj_ball</code> 放在房间的中央</li>
+        </ol>
+    </div>
+
+    <pre>
++--[WALL WALL WALL WALL WALL WALL]--+
+|                                     |
+|  [P1]                        [P2]  |
+|  [  ]         (o)            [  ]  |
+|  [  ]                        [  ]  |
+|                                     |
++--[WALL WALL WALL WALL WALL WALL]--+</pre>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 开始玩！</strong></p>
+        <ul>
+            <li><strong>玩家 1：</strong>W (上) 和 S (下)</li>
+            <li><strong>玩家 2：</strong>上箭头和下箭头</li>
+            <li>球会在墙和球拍上反弹</li>
+            <li>球会从左右两侧飞出去 &mdash; 下一步我们来加球门！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，添加球门和得分。
+    </div>
+</body>
+</html>
