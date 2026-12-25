@@ -26,162 +26,161 @@
     </style>
 </head>
 <body>
-    <h1>Phase 4: Game Controller</h1>
+    <h1>段階 4: ゲームの管理役</h1>
 
-    <p>The final step! We'll add an invisible game controller that manages lives,
-    displays the score on screen, and makes the ball lose a life when it falls.</p>
+    <p>最後のステップです！ 残機を管理し、スコアを画面に表示し、ボールが落ちたら
+    残機を 1 つ減らす、見えないゲームの管理役を加えます。</p>
 
     <!-- ============= CREATE OBJECT ============= -->
-    <h2>Create the Game Controller Object</h2>
+    <h2>ゲームの管理役のオブジェクトを作る</h2>
     <div class="step">
         <ol>
-            <li>Create a new object named <code>obj_game_controller</code></li>
-            <li><strong>No sprite needed</strong> (leave it empty)</li>
-            <li>Leave Solid <strong>unchecked</strong></li>
+            <li><code>obj_game_controller</code> という名前の新しいオブジェクトを作ります</li>
+            <li><strong>スプライトはいりません</strong> (空のままにします)</li>
+            <li>ソリッドは <strong>チェックしない</strong> ままにします</li>
         </ol>
     </div>
 
     <div class="info">
-        <strong>What is a game controller?</strong> It's an invisible object that manages
-        things like score and lives. Since it has no sprite, it doesn't appear
-        in the game &mdash; it just works in the background.
+        <strong>ゲームの管理役とは？</strong> スコアや残機などを管理する、見えないオブジェクトです。
+        スプライトがないのでゲームには現れません &mdash; 裏ではたらくだけです。
     </div>
 
     <!-- ============= INITIALIZE ============= -->
-    <h2>Initialize Lives and Score</h2>
+    <h2>残機とスコアを初期化する</h2>
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_game_controller</code> to open the Object Editor</li>
-            <li>Click the <strong>Blockly</strong> tab</li>
-            <li>Build these blocks:</li>
+            <li><code>obj_game_controller</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li>次のブロックを組み立てます:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set lives to <span class="block-num">3</span></span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-score block-indent">残機を設定 <span class="block-num">3</span></span><br>
+            <span class="block block-score block-indent">スコアを設定 <span class="block-num">0</span></span>
         </div>
-        <p>The <strong>When created</strong> event runs once when the game starts.
-        It gives the player 3 lives and resets the score to zero.</p>
+        <p><strong>作成されたとき</strong> のイベントは、ゲームが始まったときに 1 回だけ実行されます。
+        プレイヤーに残機を 3 つあたえ、スコアを 0 にもどします。</p>
     </div>
 
     <!-- ============= DRAW ============= -->
-    <h2>Display Score and Lives</h2>
+    <h2>スコアと残機を表示する</h2>
     <div class="step">
-        <p>Add a second event block to show the score and lives on screen:</p>
+        <p>スコアと残機を画面に表示する、2 つ目のイベントのブロックを加えます:</p>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Draw score at x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
-            <span class="block block-score block-indent">Draw lives at x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-score block-indent">スコアを描画 x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
+            <span class="block block-score block-indent">残機を描画 x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
         </div>
-        <p>The <strong>When drawing</strong> event runs every frame. It paints the score and lives text on screen.</p>
+        <p><strong>描画するとき</strong> のイベントは毎フレーム実行され、スコアと残機の文字を画面に描きます。</p>
     </div>
 
     <div class="step">
-        <p>You should have <strong>2 event blocks</strong>.</p>
+        <p><strong>2 つのイベントのブロック</strong> ができているはずです。</p>
     </div>
 
     <!-- ============= UPDATE BALL ============= -->
-    <h2>Update the Ball: Lose a Life</h2>
-    <p>Currently, the ball just respawns when it falls. Let's make it subtract a life too.</p>
+    <h2>ボールを変える: 残機を減らす</h2>
+    <p>いまは、ボールが落ちても、もう一度現れるだけです。残機も 1 つ減るようにしましょう。</p>
 
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_ball</code> to open the Object Editor</li>
-            <li>Click the <strong>Blockly</strong> tab</li>
-            <li>Find the <strong>collision with obj_death_zone</strong> event block</li>
-            <li>Add a new block <strong>before</strong> the jump block:</li>
+            <li><code>obj_ball</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li><strong>obj_death_zone との衝突</strong> のイベントのブロックを探します</li>
+            <li>移動のブロックの <strong>前</strong> に、新しいブロックを加えます:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_death_zone</span><br>
-            <span class="block block-score block-indent">Add to lives <span class="block-num">-1</span></span><br>
-            <span class="block block-move block-indent">Jump to x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+            <span class="block block-event">衝突したとき: obj_death_zone</span><br>
+            <span class="block block-score block-indent">残機に加える <span class="block-num">-1</span></span><br>
+            <span class="block block-move block-indent">位置へ移動 x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
         </div>
-        <p><strong>Add to lives -1</strong> (from <em>Variables</em>) subtracts one life
-        each time the ball falls past the paddle.</p>
+        <p><strong>残機に加える -1</strong> (<em>変数</em> から) は、ボールがパドルより下に
+        落ちるたびに、残機を 1 つ減らします。</p>
     </div>
 
     <div class="step">
     </div>
 
     <!-- ============= PLACE IN ROOM ============= -->
-    <h2>Place the Game Controller in the Room</h2>
+    <h2>ゲームの管理役をルームに置く</h2>
     <div class="step">
         <ol>
-            <li>Open <code>room_breakout</code></li>
-            <li>Place <code>obj_game_controller</code> anywhere in the room
-            (it has no sprite, so location doesn't matter)</li>
+            <li><code>room_breakout</code> を開きます</li>
+            <li><code>obj_game_controller</code> をルームのどこかに置きます
+            (スプライトがないので、場所はどこでもかまいません)</li>
         </ol>
     </div>
 
     <div class="highlight">
-        <strong>Don't forget!</strong> The game controller must be in the room for lives and score to work.
-        Even though it's invisible, it needs to exist in the room.
+        <strong>忘れないで！</strong> 残機とスコアがはたらくには、ゲームの管理役がルームに入っていなければなりません。
+        見えなくても、ルームの中にある必要があります。
     </div>
 
     <!-- ============= GAME OVER ============= -->
-    <h2>Game Over and Highscore</h2>
-    <p>Right now, when the player runs out of lives the ball just keeps respawning
-    forever. Let's make the game show a <strong>Game Over</strong> message, display
-    the highscore table, and then close.</p>
+    <h2>ゲームオーバーとハイスコア</h2>
+    <p>いまは、残機がなくなっても、ボールがいつまでも現れ続けます。
+    <strong>ゲームオーバー</strong> のメッセージを出し、ハイスコアの表を表示してから、
+    ゲームを閉じるようにしましょう。</p>
 
     <div class="info">
-        <strong>The <code>No More Lives</code> event</strong> runs automatically the
-        moment the player's lives drop to zero. You don't have to check for it yourself
-        &mdash; just add the event and the engine will trigger it.
+        <strong><code>残機なし</code> のイベント</strong> は、プレイヤーの残機が 0 になった
+        しゅんかんに自動的に実行されます。自分で調べる必要はありません
+        &mdash; イベントを加えるだけで、エンジンが実行してくれます。
     </div>
 
     <div class="step">
         <ol>
-            <li>Open <code>obj_game_controller</code> in the Object Editor</li>
-            <li>Click the <strong>Blockly</strong> tab</li>
-            <li>Add a third event block. From <em>Events</em>, pick <strong>Other event</strong>
-                and choose <strong>No More Lives</strong></li>
-            <li>Snap these three blocks inside it, in order:</li>
+            <li>オブジェクトエディタで <code>obj_game_controller</code> を開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li>3 つ目のイベントのブロックを加えます。<em>イベント</em> から <strong>その他のイベント</strong> を選び、
+                <strong>残機なし</strong> を選びます</li>
+            <li>その中に、次の 3 つのブロックを順番にはめます:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Other event: No More Lives</span><br>
-            <span class="block block-output block-indent">Show message "Game Over!"</span><br>
-            <span class="block block-game block-indent">Show High-Score Table</span><br>
-            <span class="block block-game block-indent">End Game</span>
+            <span class="block block-event">その他のイベント: 残機なし</span><br>
+            <span class="block block-output block-indent">メッセージを表示 "Game Over!"</span><br>
+            <span class="block block-game block-indent">ハイスコアを表示</span><br>
+            <span class="block block-game block-indent">ゲームを終了</span>
         </div>
         <ul>
-            <li><strong>Show message</strong> (from <em>Looks</em>) &mdash; pops a "Game Over!" dialog</li>
-            <li><strong>Show High-Score Table</strong> (from <em>Variables</em>) &mdash; displays the highscore table
-                and, if the player made the top list, asks for their name</li>
-            <li><strong>End Game</strong> (from <em>Control</em>) &mdash; closes the game window</li>
+            <li><strong>メッセージを表示</strong> (<em>見た目</em> から) &mdash; 「Game Over!」の画面を出します</li>
+            <li><strong>ハイスコアを表示</strong> (<em>変数</em> から) &mdash; ハイスコアの表を表示し、
+                プレイヤーが上位に入ったら名前をたずねます</li>
+            <li><strong>ゲームを終了</strong> (<em>制御</em> から) &mdash; ゲームのウィンドウを閉じます</li>
         </ul>
     </div>
 
     <div class="highlight">
-        <strong>Order matters!</strong> Put <em>Show High-Score Table</em> <strong>before</strong>
-        <em>End Game</em>. If you end the game first, the highscore dialog never gets a
-        chance to appear.
+        <strong>順番が大事です！</strong> <em>ハイスコアを表示</em> を <em>ゲームを終了</em> の
+        <strong>前</strong> に置きます。先にゲームを終えると、ハイスコアの画面が出る
+        ひまがありません。
     </div>
 
     <div class="step">
-        <p>You should now have <strong>3 event blocks</strong> on the game controller
-        (Create, Draw, No More Lives).</p>
+        <p>これでゲームの管理役には <strong>3 つのイベントのブロック</strong> があるはずです
+        (作成、描画、残機なし)。</p>
     </div>
 
     <!-- ============= FINAL TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Congratulations! Test Your Final Game!</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">おめでとうございます！ 完成したゲームをテストしよう！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
         <ul>
-            <li>Use <strong>Left</strong> and <strong>Right</strong> arrow keys to move the paddle</li>
-            <li>Break all the bricks to win!</li>
-            <li>Don't let the ball fall past the paddle &mdash; you only have 3 lives!</li>
-            <li>Watch your score and lives in the top-left corner</li>
+            <li><strong>左</strong> と <strong>右</strong> の矢印キーでパドルを動かします</li>
+            <li>レンガを全部こわせば勝ちです！</li>
+            <li>ボールをパドルより下に落とさないで &mdash; 残機は 3 つだけです！</li>
+            <li>スコアと残機は左上に表示されます</li>
         </ul>
     </div>
 
     <div class="highlight">
-        <strong>Challenge Ideas:</strong>
+        <strong>挑戦のアイデア:</strong>
         <ul>
-            <li>Give different colored bricks different point values (red = 40, orange = 30, yellow = 20, green = 10)</li>
-            <li>Make the ball speed up as bricks are destroyed</li>
-            <li>Add a second level with a different brick layout</li>
-            <li>Play a sound when the game ends (add it to the <em>No More Lives</em> event)</li>
+            <li>色ごとにレンガの点数を変える (赤 = 40、オレンジ = 30、黄色 = 20、緑 = 10)</li>
+            <li>レンガがこわれるほど、ボールを速くする</li>
+            <li>レンガの並びのちがう、2 つ目のレベルを加える</li>
+            <li>ゲームが終わるときに音を鳴らす (<em>残機なし</em> のイベントに加えます)</li>
         </ul>
     </div>
 </body>

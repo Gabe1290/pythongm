@@ -296,8 +296,8 @@
    },
    {
     "folder": "04_breakout",
-    "title": "Breakout: Brick Breaker",
-    "description": "Build a classic brick-breaking arcade game",
+    "title": "ブロックくずし: レンガをこわすゲーム",
+    "description": "ボールとパドルでレンガをこわす、クラシックなブロックくずしを作ります",
     "pages": [
      "01_introduction.html",
      "02_sprites_basic.html",

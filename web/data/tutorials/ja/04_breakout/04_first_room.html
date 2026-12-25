@@ -17,21 +17,21 @@
     </style>
 </head>
 <body>
-    <h1>Phase 1: Create the Room &mdash; Let's Play!</h1>
+    <h1>段階 1: ルームを作る &mdash; 遊んでみよう！</h1>
 
-    <p>Time to build the room and test your game! We'll place walls around the edges,
-    a death zone at the bottom, a paddle, and the ball.</p>
+    <p>ルームを作って、ゲームをテストしましょう！ まわりに壁を、下に落下ゾーンを置き、
+    パドルとボールを置きます。</p>
 
-    <h2>Create the Room</h2>
+    <h2>ルームを作る</h2>
     <div class="step">
         <ol>
-            <li>Right-click on <strong>Rooms</strong> and select <strong>Create New Room</strong></li>
-            <li>Name it <code>room_breakout</code></li>
-            <li>Set size to <strong>640&times;480</strong> pixels</li>
+            <li><strong>ルーム</strong> を右クリックし、<strong>新しいルームを作成...</strong> を選びます</li>
+            <li>名前を <code>room_breakout</code> にします</li>
+            <li>大きさを <strong>640&times;480</strong> ピクセルにします</li>
         </ol>
     </div>
 
-    <h2>Room Layout</h2>
+    <h2>ルームの配置</h2>
     <pre>
 S T T T T T T T T T T T T T T T T T T S
 S                                     S
@@ -50,61 +50,60 @@ T = Top Wall (obj_wall_top)
 D = Death Zone (obj_death_zone, invisible)
 (o) = Ball</pre>
 
-    <h2>Place the Objects</h2>
+    <h2>オブジェクトを置く</h2>
 
-    <h3>1. Side Walls</h3>
+    <h3>1. 横の壁</h3>
     <div class="step">
-        <p>Place <code>obj_wall_side</code> along the <strong>left and right</strong> edges,
-        from top to bottom. Stack them vertically to form solid columns.</p>
+        <p><code>obj_wall_side</code> を <strong>左と右</strong> の端に、上から下まで置きます。
+        縦に積み重ねて、すき間のない柱にします。</p>
     </div>
 
-    <h3>2. Top Wall</h3>
+    <h3>2. 上の壁</h3>
     <div class="step">
-        <p>Place <code>obj_wall_top</code> along the <strong>top</strong> edge,
-        between the side walls.</p>
+        <p><code>obj_wall_top</code> を <strong>上</strong> の端に、横の壁のあいだに置きます。</p>
     </div>
 
-    <h3>3. Death Zone</h3>
+    <h3>3. 落下ゾーン</h3>
     <div class="step">
-        <p>Place <code>obj_death_zone</code> along the <strong>bottom</strong> edge.
-        It will be invisible during gameplay &mdash; it catches the ball when it falls.</p>
+        <p><code>obj_death_zone</code> を <strong>下</strong> の端に沿って置きます。
+        遊んでいるときは見えません &mdash; 落ちてきたボールを受け止めます。</p>
     </div>
 
     <div class="highlight">
-        <strong>Important:</strong> There is NO wall at the bottom! The open bottom is where
-        the ball can escape. The invisible death zone detects when that happens.
+        <strong>大事なこと:</strong> 下には壁を置きません！ 下があいているので、
+        ボールはそこから落ちることがあります。見えない落下ゾーンが、それを見つけます。
     </div>
 
-    <h3>4. Paddle</h3>
+    <h3>4. パドル</h3>
     <div class="step">
-        <p>Place <code>obj_paddle</code> near the bottom of the room, centered horizontally.</p>
+        <p><code>obj_paddle</code> をルームの下のほう、横の真ん中に置きます。</p>
     </div>
 
-    <h3>5. Ball</h3>
+    <h3>5. ボール</h3>
     <div class="step">
-        <p>Place <code>obj_ball</code> just above the paddle, near the center of the room.</p>
+        <p><code>obj_ball</code> をパドルのすぐ上、ルームの中央の近くに置きます。</p>
     </div>
 
     <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Test Your Game!</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
         <ul>
-            <li>Use <strong>Left</strong> and <strong>Right</strong> arrow keys to move the paddle</li>
-            <li>The ball should bounce off the walls and the paddle</li>
-            <li>When the ball falls past the paddle, it respawns in the center</li>
+            <li><strong>左</strong> と <strong>右</strong> の矢印キーでパドルを動かします</li>
+            <li>ボールは壁とパドルではね返るはずです</li>
+            <li>ボールがパドルより下に落ちると、中央にもう一度現れます</li>
         </ul>
-        <p>If something isn't working, go back and check your Blockly blocks.
-        Your changes are saved automatically as you edit, so the paddle and ball blocks are already live.</p>
+        <p>うまく動かないときは、もどって Blockly のブロックを確かめましょう。
+        変更は編集するとすぐに保存されるので、パドルとボールのブロックはもう動いています。</p>
     </div>
 
     <div class="highlight">
-        <strong>Well done!</strong> You already have a playable game with a bouncing ball.
-        Now let's make it more interesting by adding bricks to break!
+        <strong>よくできました！</strong> はねるボールで遊べるゲームが、もうできています。
+        次は、こわすレンガを加えて、もっとおもしろくしましょう！
     </div>
 
     <div class="info">
-        Click "Next" to add your first row of bricks.
+        「次へ ＞」をクリックして、最初のレンガの列を加えましょう。
     </div>
 </body>
 </html>

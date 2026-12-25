@@ -39,6 +39,7 @@ NEW = {
     "ru": dict(drawers=["Движение", "Сенсоры", "Переменные", "Управление", "Внешний вид"], wc="При столкновении с"),
     "sl": dict(drawers=["Gibanje", "Zaznavanje", "Spremenljivke", "Krmiljenje", "Videz"], wc="Ob trku z"),
     "uk": dict(drawers=["Рух", "Сенсори", "Змінні", "Керування", "Вигляд"], wc="Коли зіткнення з"),
+    "ja": dict(drawers=["動き", "調べる", "変数", "制御", "見た目"], wc="衝突したとき:"),
 }
 PAGES = ["01_introduction.html", "02_sprites_basic.html", "03_paddle_and_ball.html", "04_first_room.html",
          "05_first_bricks.html", "06_more_bricks.html", "07_game_controller.html"]

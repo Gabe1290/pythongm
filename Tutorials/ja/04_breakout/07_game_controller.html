@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A65CA6; }
+        .block-output { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 4: ゲームの管理役</h1>
+
+    <p>最後のステップです！ 残機を管理し、スコアを画面に表示し、ボールが落ちたら
+    残機を 1 つ減らす、見えないゲームの管理役を加えます。</p>
+
+    <!-- ============= CREATE OBJECT ============= -->
+    <h2>ゲームの管理役のオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_game_controller</code> という名前の新しいオブジェクトを作ります</li>
+            <li><strong>スプライトはいりません</strong> (空のままにします)</li>
+            <li>ソリッドは <strong>チェックしない</strong> ままにします</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>ゲームの管理役とは？</strong> スコアや残機などを管理する、見えないオブジェクトです。
+        スプライトがないのでゲームには現れません &mdash; 裏ではたらくだけです。
+    </div>
+
+    <!-- ============= INITIALIZE ============= -->
+    <h2>残機とスコアを初期化する</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_game_controller</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li>次のブロックを組み立てます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-score block-indent">残機を設定 <span class="block-num">3</span></span><br>
+            <span class="block block-score block-indent">スコアを設定 <span class="block-num">0</span></span>
+        </div>
+        <p><strong>作成されたとき</strong> のイベントは、ゲームが始まったときに 1 回だけ実行されます。
+        プレイヤーに残機を 3 つあたえ、スコアを 0 にもどします。</p>
+    </div>
+
+    <!-- ============= DRAW ============= -->
+    <h2>スコアと残機を表示する</h2>
+    <div class="step">
+        <p>スコアと残機を画面に表示する、2 つ目のイベントのブロックを加えます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-score block-indent">スコアを描画 x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
+            <span class="block block-score block-indent">残機を描画 x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
+        </div>
+        <p><strong>描画するとき</strong> のイベントは毎フレーム実行され、スコアと残機の文字を画面に描きます。</p>
+    </div>
+
+    <div class="step">
+        <p><strong>2 つのイベントのブロック</strong> ができているはずです。</p>
+    </div>
+
+    <!-- ============= UPDATE BALL ============= -->
+    <h2>ボールを変える: 残機を減らす</h2>
+    <p>いまは、ボールが落ちても、もう一度現れるだけです。残機も 1 つ減るようにしましょう。</p>
+
+    <div class="step">
+        <ol>
+            <li><code>obj_ball</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li><strong>obj_death_zone との衝突</strong> のイベントのブロックを探します</li>
+            <li>移動のブロックの <strong>前</strong> に、新しいブロックを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_death_zone</span><br>
+            <span class="block block-score block-indent">残機に加える <span class="block-num">-1</span></span><br>
+            <span class="block block-move block-indent">位置へ移動 x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+        </div>
+        <p><strong>残機に加える -1</strong> (<em>変数</em> から) は、ボールがパドルより下に
+        落ちるたびに、残機を 1 つ減らします。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <!-- ============= PLACE IN ROOM ============= -->
+    <h2>ゲームの管理役をルームに置く</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_breakout</code> を開きます</li>
+            <li><code>obj_game_controller</code> をルームのどこかに置きます
+            (スプライトがないので、場所はどこでもかまいません)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>忘れないで！</strong> 残機とスコアがはたらくには、ゲームの管理役がルームに入っていなければなりません。
+        見えなくても、ルームの中にある必要があります。
+    </div>
+
+    <!-- ============= GAME OVER ============= -->
+    <h2>ゲームオーバーとハイスコア</h2>
+    <p>いまは、残機がなくなっても、ボールがいつまでも現れ続けます。
+    <strong>ゲームオーバー</strong> のメッセージを出し、ハイスコアの表を表示してから、
+    ゲームを閉じるようにしましょう。</p>
+
+    <div class="info">
+        <strong><code>残機なし</code> のイベント</strong> は、プレイヤーの残機が 0 になった
+        しゅんかんに自動的に実行されます。自分で調べる必要はありません
+        &mdash; イベントを加えるだけで、エンジンが実行してくれます。
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>オブジェクトエディタで <code>obj_game_controller</code> を開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li>3 つ目のイベントのブロックを加えます。<em>イベント</em> から <strong>その他のイベント</strong> を選び、
+                <strong>残機なし</strong> を選びます</li>
+            <li>その中に、次の 3 つのブロックを順番にはめます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">その他のイベント: 残機なし</span><br>
+            <span class="block block-output block-indent">メッセージを表示 "Game Over!"</span><br>
+            <span class="block block-game block-indent">ハイスコアを表示</span><br>
+            <span class="block block-game block-indent">ゲームを終了</span>
+        </div>
+        <ul>
+            <li><strong>メッセージを表示</strong> (<em>見た目</em> から) &mdash; 「Game Over!」の画面を出します</li>
+            <li><strong>ハイスコアを表示</strong> (<em>変数</em> から) &mdash; ハイスコアの表を表示し、
+                プレイヤーが上位に入ったら名前をたずねます</li>
+            <li><strong>ゲームを終了</strong> (<em>制御</em> から) &mdash; ゲームのウィンドウを閉じます</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>順番が大事です！</strong> <em>ハイスコアを表示</em> を <em>ゲームを終了</em> の
+        <strong>前</strong> に置きます。先にゲームを終えると、ハイスコアの画面が出る
+        ひまがありません。
+    </div>
+
+    <div class="step">
+        <p>これでゲームの管理役には <strong>3 つのイベントのブロック</strong> があるはずです
+        (作成、描画、残機なし)。</p>
+    </div>
+
+    <!-- ============= FINAL TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">おめでとうございます！ 完成したゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li><strong>左</strong> と <strong>右</strong> の矢印キーでパドルを動かします</li>
+            <li>レンガを全部こわせば勝ちです！</li>
+            <li>ボールをパドルより下に落とさないで &mdash; 残機は 3 つだけです！</li>
+            <li>スコアと残機は左上に表示されます</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>挑戦のアイデア:</strong>
+        <ul>
+            <li>色ごとにレンガの点数を変える (赤 = 40、オレンジ = 30、黄色 = 20、緑 = 10)</li>
+            <li>レンガがこわれるほど、ボールを速くする</li>
+            <li>レンガの並びのちがう、2 つ目のレベルを加える</li>
+            <li>ゲームが終わるときに音を鳴らす (<em>残機なし</em> のイベントに加えます)</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>ブロックくずし: レンガをこわすゲーム</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/04_breakout.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#129521;</p>
+        <p><strong>BREAKOUT</strong></p>
+        <p>ボールとパドルで、レンガをすべてこわしましょう！</p>
+    </div>
+
+    <h2>作るもの</h2>
+    <p>このチュートリアルでは、<strong>Blockly のビジュアルなブロック</strong> を使って、
+    クラシックなブロックくずしを一歩ずつ作ります。全部を作ってからテストするのではなく、
+    少しずつ進めます &mdash; どの段階でも、遊べるゲームができあがります！</p>
+
+    <h2>このチュートリアルの進め方</h2>
+
+    <div class="phase">
+        <strong>段階 1 &mdash; はねるボール</strong><br>
+        パドル、ボール、壁を作ります。ボールがはね回り、すぐに遊べます！
+    </div>
+
+    <div class="phase">
+        <strong>段階 2 &mdash; 最初のレンガの列</strong><br>
+        こわすレンガを 1 列加えます。親オブジェクトと得点について学びます。
+    </div>
+
+    <div class="phase">
+        <strong>段階 3 &mdash; レンガの列を増やす</strong><br>
+        色とりどりのレンガの列を加えます。
+    </div>
+
+    <div class="phase">
+        <strong>段階 4 &mdash; ゲームの管理役</strong><br>
+        残機のしくみを加え、スコアを画面に表示します。
+    </div>
+
+    <h2>学ぶこと</h2>
+    <ul>
+        <li><strong>Blockly のビジュアルなブロック</strong> でゲームの動きをプログラムすること</li>
+        <li>キーボードでパドルを動かすこと</li>
+        <li>動きを反転するブロックで、ボールをはね返すこと</li>
+        <li>衝突したときにオブジェクトを消すこと</li>
+        <li>よく似たレンガのために <strong>親オブジェクト</strong> を使うこと</li>
+        <li>スコアと残機の記録</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>かかる時間:</strong> 25&ndash;30 分ほど
+    </div>
+
+    <div class="info">
+        <strong>準備はいいですか？</strong>「次へ ＞」をクリックして、最初のスプライトを作りましょう！
+    </div>
+</body>
+</html>

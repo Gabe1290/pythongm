@@ -20,50 +20,50 @@
     </style>
 </head>
 <body>
-    <h1>Phase 3: More Brick Rows</h1>
+    <h1>段階 3: レンガの列を増やす</h1>
 
-    <p>Let's add three more rows of colorful bricks! Thanks to the parent object,
-    we don't need to change the ball's code at all &mdash; each new brick color
-    automatically inherits the collision behavior.</p>
+    <p>色とりどりのレンガを、あと 3 列加えましょう！ 親オブジェクトのおかげで、
+    ボールのコードは何も変える必要がありません &mdash; 新しい色のレンガは、
+    衝突のときの動きを自動的に受けつぎます。</p>
 
     <!-- ============= SPRITES ============= -->
-    <h2>Create the New Brick Sprites</h2>
-    <p>Create three new sprites. For each one, draw a solid rectangle or import the sample image:</p>
+    <h2>新しいレンガのスプライトを作る</h2>
+    <p>新しいスプライトを 3 つ作ります。それぞれ、ぬりつぶした長方形を描くか、見本の画像をインポートします:</p>
 
     <div class="step">
         <table>
-            <tr><th>Sprite</th><th>Size</th><th>Color</th><th>Sample file</th></tr>
-            <tr><td><code>spr_brick_orange</code></td><td>32&times;16</td><td>Orange</td><td><code>spr_brick_orange.png</code></td></tr>
-            <tr><td><code>spr_brick_yellow</code></td><td>32&times;16</td><td>Yellow</td><td><code>spr_brick_yellow.png</code></td></tr>
-            <tr><td><code>spr_brick_green</code></td><td>32&times;16</td><td>Green</td><td><code>spr_brick_green.png</code></td></tr>
+            <tr><th>スプライト</th><th>大きさ</th><th>色</th><th>見本のファイル</th></tr>
+            <tr><td><code>spr_brick_orange</code></td><td>32&times;16</td><td>オレンジ</td><td><code>spr_brick_orange.png</code></td></tr>
+            <tr><td><code>spr_brick_yellow</code></td><td>32&times;16</td><td>黄色</td><td><code>spr_brick_yellow.png</code></td></tr>
+            <tr><td><code>spr_brick_green</code></td><td>32&times;16</td><td>緑</td><td><code>spr_brick_green.png</code></td></tr>
         </table>
 
-        <h3>Option A &mdash; Draw them yourself</h3>
+        <h3>方法 A &mdash; 自分で描く</h3>
         <div class="option-box">
-            <p>For each sprite, open the Sprite Editor and draw a solid rectangle
-            in the matching color. Size: <strong>32&times;16 pixels</strong>.</p>
+            <p>それぞれのスプライトでスプライトエディタを開き、合う色でぬりつぶした長方形を
+            描きます。大きさ: <strong>32&times;16 ピクセル</strong>。</p>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprites</h3>
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
         <div class="option-box">
-            <p>For each sprite, right-click &rarr; <strong>Import Image...</strong> and select
-            the matching file from <code>Tutorials/04_breakout/assets/</code>.</p>
+            <p>それぞれのスプライトを右クリック &rarr; <strong>画像をインポート...</strong> を選び、
+            <code>Tutorials/04_breakout/assets/</code> から合うファイルを選びます。</p>
         </div>
     </div>
 
     <!-- ============= OBJECTS ============= -->
-    <h2>Create the New Brick Objects</h2>
-    <p>Each brick uses the same parent, so the ball's collision code works for all of them.</p>
+    <h2>新しいレンガのオブジェクトを作る</h2>
+    <p>どのレンガも同じ親を使うので、ボールの衝突のコードはすべてのレンガにはたらきます。</p>
 
     <div class="step">
-        <p>For each new brick color:</p>
+        <p>新しい色のレンガごとに:</p>
         <ol>
-            <li>Create the object with the name and sprite below</li>
-            <li>Set <strong>Parent</strong> to <code>obj_brick_parent</code></li>
-            <li>Check <strong>Solid</strong></li>
+            <li>下の名前とスプライトで、オブジェクトを作ります</li>
+            <li><strong>親</strong> を <code>obj_brick_parent</code> にします</li>
+            <li><strong>ソリッド</strong> にチェックします</li>
         </ol>
         <table>
-            <tr><th>Object</th><th>Sprite</th><th>Parent</th></tr>
+            <tr><th>オブジェクト</th><th>スプライト</th><th>親</th></tr>
             <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
             <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
             <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
@@ -71,17 +71,17 @@
     </div>
 
     <div class="highlight">
-        <strong>No programming needed!</strong> Because all bricks share the same parent
-        (<code>obj_brick_parent</code>), the ball already knows how to bounce off them
-        and destroy them. That's the power of parent objects!
+        <strong>プログラムはいりません！</strong> すべてのレンガが同じ親
+        (<code>obj_brick_parent</code>) を持っているので、ボールはもう、はね返り方も
+        こわし方も知っています。これが親オブジェクトの力です！
     </div>
 
     <!-- ============= UPDATE ROOM ============= -->
-    <h2>Add Brick Rows to the Room</h2>
+    <h2>レンガの列をルームに加える</h2>
     <div class="step">
         <ol>
-            <li>Open <code>room_breakout</code></li>
-            <li>Arrange the bricks in 4 rows near the top of the room:</li>
+            <li><code>room_breakout</code> を開きます</li>
+            <li>ルームの上のほうに、レンガを 4 列並べます:</li>
         </ol>
     </div>
 
@@ -103,38 +103,38 @@ R = Red   O = Orange   Y = Yellow   G = Green</pre>
 
     <div class="step">
         <ul>
-            <li><strong>Top row:</strong> Red bricks (<code>obj_brick_red</code>)</li>
-            <li><strong>Second row:</strong> Orange bricks (<code>obj_brick_orange</code>)</li>
-            <li><strong>Third row:</strong> Yellow bricks (<code>obj_brick_yellow</code>)</li>
-            <li><strong>Fourth row:</strong> Green bricks (<code>obj_brick_green</code>)</li>
+            <li><strong>1 列目:</strong> 赤いレンガ (<code>obj_brick_red</code>)</li>
+            <li><strong>2 列目:</strong> オレンジのレンガ (<code>obj_brick_orange</code>)</li>
+            <li><strong>3 列目:</strong> 黄色いレンガ (<code>obj_brick_yellow</code>)</li>
+            <li><strong>4 列目:</strong> 緑のレンガ (<code>obj_brick_green</code>)</li>
         </ul>
-        <p>Use <strong>Snap to Grid</strong> (32&times;16) for easy alignment.</p>
+        <p>そろえやすいように <strong>グリッドにスナップ</strong> (32&times;16) を使います。</p>
     </div>
 
     <div class="highlight">
-        <strong>Tip:</strong> Keep brick sizes consistent (32&times;16) so they line up nicely in rows!
+        <strong>ヒント:</strong> レンガの大きさをそろえる (32&times;16) と、きれいに列に並びます！
     </div>
 
     <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Test Your Game!</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
         <ul>
-            <li>All four colors of bricks should break when the ball hits them</li>
-            <li>Each brick gives 10 points</li>
-            <li>Try to clear all the rows!</li>
+            <li>4 色のレンガがすべて、ボールが当たるとこわれるはずです</li>
+            <li>レンガ 1 つで 10 点です</li>
+            <li>全部の列を消してみましょう！</li>
         </ul>
     </div>
 
     <div class="info">
-        <strong>Challenge:</strong> Right now all bricks give 10 points. In a classic Breakout game,
-        the top rows are worth more because they're harder to reach. We could give different
-        point values to each color &mdash; but first, let's add a proper game controller
-        to manage lives and display the score!
+        <strong>挑戦:</strong> いまはどのレンガも 10 点です。クラシックなブロックくずしでは、
+        上の列ほど届きにくいので、点数が高くなっています。色ごとに点数を変えることも
+        できます &mdash; でもその前に、残機の管理とスコアの表示をする、
+        ゲームの管理役を加えましょう！
     </div>
 
     <div class="info">
-        Click "Next" to add the game controller.
+        「次へ ＞」をクリックして、ゲームの管理役を加えましょう。
     </div>
 </body>
 </html>

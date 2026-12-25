@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "9fdb9799e43edbfc",
- "bytes": 5610460,
+ "version": "e4a8407e06945b57",
+ "bytes": 5616995,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -695,8 +695,8 @@
   },
   {
    "path": "data/tutorials/index.json",
-   "size": 16728,
-   "sha256": "72287c8f9d788c852597775868c3d8e15fdf244484b9a4be9bf085f0b6822f98"
+   "size": 16818,
+   "sha256": "4f7e998a2ff39fefde476afe3d9730ecefa8fc88f6ce0fe9c3c9b9c59069659c"
   },
   {
    "path": "data/tutorials/it/01_getting_started/01_welcome.html",
@@ -865,38 +865,38 @@
   },
   {
    "path": "data/tutorials/ja/04_breakout/01_introduction.html",
-   "size": 3014,
-   "sha256": "e8ebbd3eab518f2af97b1c28fd4af118fe85128652509ab54905bd9698f246e9"
+   "size": 3432,
+   "sha256": "6aa8b3ba215ae98db47f9f9071f2994e3473bc035c4ebb74edf553358cd0bb2b"
   },
   {
    "path": "data/tutorials/ja/04_breakout/02_sprites_basic.html",
-   "size": 6466,
-   "sha256": "e8897bd69a14d2cdd97d98b13c8923693f14949ddb3280bb9e1513ddeacde49f"
+   "size": 7350,
+   "sha256": "d86fd89bede1e5fc0d91b8978d88ec54101bd68a03952832f2571916df6e7fa3"
   },
   {
    "path": "data/tutorials/ja/04_breakout/03_paddle_and_ball.html",
-   "size": 8441,
-   "sha256": "a48e6c63ad3c227e698b64052e649d0e6bd56b8d90c9e2990a4623f6b8d5d92b"
+   "size": 9734,
+   "sha256": "b86331e7731e290e179459f8cfa0e829fd6b5458289f7b8d7df5670d7173a2fd"
   },
   {
    "path": "data/tutorials/ja/04_breakout/04_first_room.html",
-   "size": 4505,
-   "sha256": "3bd42b5906a97de348ca3afd35c9110820d9e58d4498ee8d7e0f3fc55ded7573"
+   "size": 4999,
+   "sha256": "bc8b070652d8b3419cb1ce49efcb93a71cc24e34170de024231bb4620152cd76"
   },
   {
    "path": "data/tutorials/ja/04_breakout/05_first_bricks.html",
-   "size": 6959,
-   "sha256": "b2cea7c115d3dbf79ae3f424ab3a5150af7c8069cb345ab6088e93843a4e1e82"
+   "size": 8007,
+   "sha256": "485681e63569696b448a5b5b98aa89286d4d646eca3b835547185f15e2afe27c"
   },
   {
    "path": "data/tutorials/ja/04_breakout/06_more_bricks.html",
-   "size": 6658,
-   "sha256": "8157002da5e8caef2e663b2ffa91a7bdfc77497f4f34f79e8afec2bb47c5ccbb"
+   "size": 7463,
+   "sha256": "5d725137b1a62ff7ed6cddce961bc05a06d881d0c92b054d938d6df9ef5de456"
   },
   {
    "path": "data/tutorials/ja/04_breakout/07_game_controller.html",
-   "size": 9295,
-   "sha256": "b9b4f143480224b15add66cb22f258f866bcf6b5ce41bd46b6b8a64d5754dcb4"
+   "size": 10798,
+   "sha256": "dc828b8432d824427aab507876e7c8e9787aba6381dccf3d50ebaa82cc304774"
   },
   {
    "path": "data/tutorials/pictures/01_getting_started/spr_player.png",

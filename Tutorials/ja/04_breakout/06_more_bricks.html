@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 8px 0; }
+        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: レンガの列を増やす</h1>
+
+    <p>色とりどりのレンガを、あと 3 列加えましょう！ 親オブジェクトのおかげで、
+    ボールのコードは何も変える必要がありません &mdash; 新しい色のレンガは、
+    衝突のときの動きを自動的に受けつぎます。</p>
+
+    <!-- ============= SPRITES ============= -->
+    <h2>新しいレンガのスプライトを作る</h2>
+    <p>新しいスプライトを 3 つ作ります。それぞれ、ぬりつぶした長方形を描くか、見本の画像をインポートします:</p>
+
+    <div class="step">
+        <table>
+            <tr><th>スプライト</th><th>大きさ</th><th>色</th><th>見本のファイル</th></tr>
+            <tr><td><code>spr_brick_orange</code></td><td>32&times;16</td><td>オレンジ</td><td><code>spr_brick_orange.png</code></td></tr>
+            <tr><td><code>spr_brick_yellow</code></td><td>32&times;16</td><td>黄色</td><td><code>spr_brick_yellow.png</code></td></tr>
+            <tr><td><code>spr_brick_green</code></td><td>32&times;16</td><td>緑</td><td><code>spr_brick_green.png</code></td></tr>
+        </table>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <p>それぞれのスプライトでスプライトエディタを開き、合う色でぬりつぶした長方形を
+            描きます。大きさ: <strong>32&times;16 ピクセル</strong>。</p>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <p>それぞれのスプライトを右クリック &rarr; <strong>画像をインポート...</strong> を選び、
+            <code>Tutorials/04_breakout/assets/</code> から合うファイルを選びます。</p>
+        </div>
+    </div>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>新しいレンガのオブジェクトを作る</h2>
+    <p>どのレンガも同じ親を使うので、ボールの衝突のコードはすべてのレンガにはたらきます。</p>
+
+    <div class="step">
+        <p>新しい色のレンガごとに:</p>
+        <ol>
+            <li>下の名前とスプライトで、オブジェクトを作ります</li>
+            <li><strong>親</strong> を <code>obj_brick_parent</code> にします</li>
+            <li><strong>ソリッド</strong> にチェックします</li>
+        </ol>
+        <table>
+            <tr><th>オブジェクト</th><th>スプライト</th><th>親</th></tr>
+            <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        <strong>プログラムはいりません！</strong> すべてのレンガが同じ親
+        (<code>obj_brick_parent</code>) を持っているので、ボールはもう、はね返り方も
+        こわし方も知っています。これが親オブジェクトの力です！
+    </div>
+
+    <!-- ============= UPDATE ROOM ============= -->
+    <h2>レンガの列をルームに加える</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_breakout</code> を開きます</li>
+            <li>ルームの上のほうに、レンガを 4 列並べます:</li>
+        </ol>
+    </div>
+
+    <pre>
+S T T T T T T T T T T T T T T T T T T S
+S                                     S
+S   [R][R][R][R][R][R][R][R][R][R]    S
+S   [O][O][O][O][O][O][O][O][O][O]    S
+S   [Y][Y][Y][Y][Y][Y][Y][Y][Y][Y]    S
+S   [G][G][G][G][G][G][G][G][G][G]    S
+S                                     S
+S                                     S
+S                (o)                  S
+S                                     S
+S            [==PADDLE==]             S
+D D D D D D D D D D D D D D D D D D D D
+
+R = Red   O = Orange   Y = Yellow   G = Green</pre>
+
+    <div class="step">
+        <ul>
+            <li><strong>1 列目:</strong> 赤いレンガ (<code>obj_brick_red</code>)</li>
+            <li><strong>2 列目:</strong> オレンジのレンガ (<code>obj_brick_orange</code>)</li>
+            <li><strong>3 列目:</strong> 黄色いレンガ (<code>obj_brick_yellow</code>)</li>
+            <li><strong>4 列目:</strong> 緑のレンガ (<code>obj_brick_green</code>)</li>
+        </ul>
+        <p>そろえやすいように <strong>グリッドにスナップ</strong> (32&times;16) を使います。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>ヒント:</strong> レンガの大きさをそろえる (32&times;16) と、きれいに列に並びます！
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>4 色のレンガがすべて、ボールが当たるとこわれるはずです</li>
+            <li>レンガ 1 つで 10 点です</li>
+            <li>全部の列を消してみましょう！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>挑戦:</strong> いまはどのレンガも 10 点です。クラシックなブロックくずしでは、
+        上の列ほど届きにくいので、点数が高くなっています。色ごとに点数を変えることも
+        できます &mdash; でもその前に、残機の管理とスコアの表示をする、
+        ゲームの管理役を加えましょう！
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、ゲームの管理役を加えましょう。
+    </div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: オブジェクト、パドルとボール</h1>
+
+    <p>ゲームのオブジェクトを作ってプログラムし、すぐにゲームをテストできるようにしましょう！</p>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>オブジェクトを作る</h2>
+    <p>ボールがどちらの向きにはね返ればよいかわかるように、2 種類の壁が必要です。</p>
+
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &rarr; <strong>新しいオブジェクトを作成...</strong></li>
+            <li><code>obj_wall_side</code> を作ります &mdash; スプライト: <code>spr_wall</code>、<strong>ソリッド</strong> にチェック</li>
+            <li><code>obj_wall_top</code> を作ります &mdash; スプライト: <code>spr_wall</code>、<strong>ソリッド</strong> にチェック</li>
+            <li><code>obj_paddle</code> を作ります &mdash; スプライト: <code>spr_paddle</code>、<strong>ソリッド</strong> にチェック</li>
+            <li><code>obj_ball</code> を作ります &mdash; スプライト: <code>spr_ball</code>、ソリッドは <strong>チェックしない</strong></li>
+            <li><code>obj_death_zone</code> を作ります &mdash; スプライト: <code>spr_death_zone</code>、<strong>表示</strong> のチェックを外す</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>なぜ壁が 2 種類なのですか？</strong> ボールが横の壁に当たったら、
+        横の向きを反転します。上の壁に当たったら、縦の向きを反転します。
+        オブジェクトを 2 つに分けると、はね返り方を別々にプログラムできます！
+    </div>
+
+    <!-- ============= PADDLE ============= -->
+    <h2>パドルをプログラムする</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_paddle</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Blockly の使い方:</strong> 左のツールボックスからブロックをワークスペースに引き出します。
+        アクションのブロックをイベントのブロックの中にはめて、何が起こるかを決めます。
+        ブロックは、編集するとすぐにイベントのパネルに保存されます。
+    </div>
+
+    <h2>左へ動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 左矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">-8</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>キーボード (押している間)</strong> を探し、<strong>左矢印</strong> を選びます。
+        そして <em>動き</em> から <strong>横の速さを設定</strong> を中にはめます。
+        <strong>-8</strong> と入力します (マイナス = 左)。</p>
+    </div>
+
+    <h2>右へ動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 右矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">8</span></span>
+        </div>
+        <p>上と同じですが、<strong>右矢印</strong> を選び、<strong>8</strong> と入力します (プラス = 右)。</p>
+    </div>
+
+    <h2>キーを押していないときは止まる</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: キーなし</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+        <p>キーを離したときに、パドルがすべり続けないようにします。</p>
+    </div>
+
+    <h2>横の壁で止まる</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_wall_side</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+        <p>パドルが遊ぶ場所の中にとどまります。</p>
+    </div>
+
+    <div class="step">
+        <p><strong>4 つのイベントのブロック</strong> ができているはずです。</p>
+    </div>
+
+    <!-- ============= BALL ============= -->
+    <h2>ボールをプログラムする</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_ball</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+        </ol>
+    </div>
+
+    <h2>ボールを動かし始める</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-num">3</span></span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">-3</span></span>
+        </div>
+        <p><strong>作成されたとき</strong> のイベントは、ゲームが始まったときに 1 回だけ実行されます。
+        2 つの速さを設定すると、ボールはななめ上に動きます。</p>
+    </div>
+
+    <div class="info">
+        <strong>なぜ速さが 2 つなのですか？</strong> 横の速さ (3) はボールを横に動かします。
+        縦の速さ (-3) はボールを上に動かします (マイナス = 上)。2 つを合わせると、ボールはななめに動きます！
+    </div>
+
+    <h2>横の壁ではね返る</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_wall_side</span><br>
+            <span class="block block-move block-indent">横に反転</span>
+        </div>
+        <p>ボールは横の壁に当たると、左右の向きを反転します。</p>
+    </div>
+
+    <h2>上の壁ではね返る</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_wall_top</span><br>
+            <span class="block block-move block-indent">縦に反転</span>
+        </div>
+        <p>ボールは上の壁に当たると、下へはね返ります。</p>
+    </div>
+
+    <h2>パドルではね返る</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_paddle</span><br>
+            <span class="block block-move block-indent">縦に反転</span>
+        </div>
+        <p>上の壁と同じです &mdash; ボールは上へはね返ります。</p>
+    </div>
+
+    <h2>ボールが画面から落ちる</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_death_zone</span><br>
+            <span class="block block-move block-indent">位置へ移動 x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+        </div>
+        <p>ボールが下の「落下ゾーン」に当たると、パドルの上にもう一度現れます。
+        残機は後で加えます &mdash; いまは、ボールがもどってくるだけです！</p>
+    </div>
+
+    <div class="step">
+        <p><strong>5 つのイベントのブロック</strong> ができているはずです。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>はね返りのしくみ:</strong> ボールはいつもななめに動きます。縦の面 (横の壁) に
+        当たったら、横の動きを反転します。横の面 (上の壁、パドル) に当たったら、縦の動きを
+        反転します。これで本物らしくはね返ります！
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、ルームを作り、ゲームで遊びましょう！
+    </div>
+</body>
+</html>

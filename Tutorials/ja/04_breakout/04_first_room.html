@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #7f8c8d; font-size: 13px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: ルームを作る &mdash; 遊んでみよう！</h1>
+
+    <p>ルームを作って、ゲームをテストしましょう！ まわりに壁を、下に落下ゾーンを置き、
+    パドルとボールを置きます。</p>
+
+    <h2>ルームを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>ルーム</strong> を右クリックし、<strong>新しいルームを作成...</strong> を選びます</li>
+            <li>名前を <code>room_breakout</code> にします</li>
+            <li>大きさを <strong>640&times;480</strong> ピクセルにします</li>
+        </ol>
+    </div>
+
+    <h2>ルームの配置</h2>
+    <pre>
+S T T T T T T T T T T T T T T T T T T S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                (o)                  S
+S                                     S
+S            [==PADDLE==]             S
+D D D D D D D D D D D D D D D D D D D D
+
+S = Side Wall (obj_wall_side)
+T = Top Wall (obj_wall_top)
+D = Death Zone (obj_death_zone, invisible)
+(o) = Ball</pre>
+
+    <h2>オブジェクトを置く</h2>
+
+    <h3>1. 横の壁</h3>
+    <div class="step">
+        <p><code>obj_wall_side</code> を <strong>左と右</strong> の端に、上から下まで置きます。
+        縦に積み重ねて、すき間のない柱にします。</p>
+    </div>
+
+    <h3>2. 上の壁</h3>
+    <div class="step">
+        <p><code>obj_wall_top</code> を <strong>上</strong> の端に、横の壁のあいだに置きます。</p>
+    </div>
+
+    <h3>3. 落下ゾーン</h3>
+    <div class="step">
+        <p><code>obj_death_zone</code> を <strong>下</strong> の端に沿って置きます。
+        遊んでいるときは見えません &mdash; 落ちてきたボールを受け止めます。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>大事なこと:</strong> 下には壁を置きません！ 下があいているので、
+        ボールはそこから落ちることがあります。見えない落下ゾーンが、それを見つけます。
+    </div>
+
+    <h3>4. パドル</h3>
+    <div class="step">
+        <p><code>obj_paddle</code> をルームの下のほう、横の真ん中に置きます。</p>
+    </div>
+
+    <h3>5. ボール</h3>
+    <div class="step">
+        <p><code>obj_ball</code> をパドルのすぐ上、ルームの中央の近くに置きます。</p>
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li><strong>左</strong> と <strong>右</strong> の矢印キーでパドルを動かします</li>
+            <li>ボールは壁とパドルではね返るはずです</li>
+            <li>ボールがパドルより下に落ちると、中央にもう一度現れます</li>
+        </ul>
+        <p>うまく動かないときは、もどって Blockly のブロックを確かめましょう。
+        変更は編集するとすぐに保存されるので、パドルとボールのブロックはもう動いています。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>よくできました！</strong> はねるボールで遊べるゲームが、もうできています。
+        次は、こわすレンガを加えて、もっとおもしろくしましょう！
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、最初のレンガの列を加えましょう。
+    </div>
+</body>
+</html>

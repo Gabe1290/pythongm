@@ -19,44 +19,44 @@
     </style>
 </head>
 <body>
-    <h1>Phase 1: Create the Sprites</h1>
+    <h1>段階 1: スプライトを作る</h1>
 
-    <p>We'll start with just what we need for a bouncing ball game &mdash; no bricks yet!
-    For each sprite you can <strong>draw it yourself</strong> or <strong>load a sample image</strong>.</p>
+    <p>まずは、はねるボールのゲームに必要なものだけを作ります &mdash; レンガはまだです！
+    どのスプライトも、<strong>自分で描く</strong> か、<strong>見本の画像を読み込む</strong> ことができます。</p>
 
     <table>
-        <tr><th>Sprite</th><th>Size</th><th>Description</th></tr>
-        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Small yellow circle</td></tr>
-        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>Wide blue rectangle</td></tr>
-        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Gray brick pattern</td></tr>
-        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>Dark rectangle (invisible in game)</td></tr>
+        <tr><th>スプライト</th><th>大きさ</th><th>説明</th></tr>
+        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>小さな黄色い円</td></tr>
+        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>横長の青い長方形</td></tr>
+        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>灰色のレンガもよう</td></tr>
+        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>暗い色の長方形 (ゲームでは見えません)</td></tr>
     </table>
 
     <!-- ================================================== -->
     <h2>spr_ball (16&times;16)</h2>
     <div class="step">
         <ol>
-            <li>In the Asset Tree, right-click on <strong>Sprites</strong> and select <strong>Create New Sprite</strong></li>
-            <li>Name it <code>spr_ball</code></li>
+            <li>アセットツリーで <strong>スプライト</strong> を右クリックし、<strong>新しいスプライトを作成...</strong> を選びます</li>
+            <li>名前を <code>spr_ball</code> にします</li>
         </ol>
 
-        <h3>Option A &mdash; Draw it yourself</h3>
+        <h3>方法 A &mdash; 自分で描く</h3>
         <div class="option-box">
             <ol>
-                <li>Double-click <code>spr_ball</code> to open the Sprite Editor</li>
-                <li>Draw a small circle in a bright color like <strong>yellow</strong> or white</li>
-                <li>Keep the size at <strong>16&times;16 pixels</strong></li>
-                <li>Save your work with <strong>Ctrl+S</strong></li>
+                <li><code>spr_ball</code> をダブルクリックして、スプライトエディタを開きます</li>
+                <li><strong>黄色</strong> や白などの明るい色で、小さな円を描きます</li>
+                <li>大きさは <strong>16&times;16 ピクセル</strong> のままにします</li>
+                <li><strong>Ctrl+S</strong> で保存します</li>
             </ol>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprite</h3>
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
         <div class="option-box">
             <ol>
-                <li>Right-click on <code>spr_ball</code> in the Asset Tree</li>
-                <li>Select <strong>Import Image...</strong></li>
-                <li>Browse to <code>Tutorials/04_breakout/assets/</code> inside the PyGameMaker folder</li>
-                <li>Select <code>spr_ball.png</code> and click Open</li>
+                <li>アセットツリーで <code>spr_ball</code> を右クリックします</li>
+                <li><strong>画像をインポート...</strong> を選びます</li>
+                <li>PyGameMaker のフォルダーの中の <code>Tutorials/04_breakout/assets/</code> を開きます</li>
+                <li><code>spr_ball.png</code> を選んで「開く」をクリックします</li>
             </ol>
         </div>
     </div>
@@ -65,23 +65,23 @@
     <h2>spr_paddle (64&times;16)</h2>
     <div class="step">
         <ol>
-            <li>Create a new sprite named <code>spr_paddle</code></li>
+            <li><code>spr_paddle</code> という名前の新しいスプライトを作ります</li>
         </ol>
 
-        <h3>Option A &mdash; Draw it yourself</h3>
+        <h3>方法 A &mdash; 自分で描く</h3>
         <div class="option-box">
             <ol>
-                <li>Open the Sprite Editor and draw a wide, flat rectangle</li>
-                <li>Use a bright color like <strong>blue</strong></li>
-                <li>Size: <strong>64&times;16 pixels</strong></li>
+                <li>スプライトエディタを開き、横長で平たい長方形を描きます</li>
+                <li><strong>青</strong> などの明るい色を使います</li>
+                <li>大きさ: <strong>64&times;16 ピクセル</strong></li>
             </ol>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprite</h3>
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
         <div class="option-box">
             <ol>
-                <li>Right-click <code>spr_paddle</code> &rarr; <strong>Import Image...</strong></li>
-                <li>Select <code>Tutorials/04_breakout/assets/spr_paddle.png</code></li>
+                <li><code>spr_paddle</code> を右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/04_breakout/assets/spr_paddle.png</code> を選びます</li>
             </ol>
         </div>
     </div>
@@ -90,22 +90,22 @@
     <h2>spr_wall (32&times;32)</h2>
     <div class="step">
         <ol>
-            <li>Create a new sprite named <code>spr_wall</code></li>
+            <li><code>spr_wall</code> という名前の新しいスプライトを作ります</li>
         </ol>
 
-        <h3>Option A &mdash; Draw it yourself</h3>
+        <h3>方法 A &mdash; 自分で描く</h3>
         <div class="option-box">
             <ol>
-                <li>Draw a brick or stone pattern using <strong>gray</strong> colors</li>
-                <li>Size: <strong>32&times;32 pixels</strong></li>
+                <li><strong>灰色</strong> で、レンガか石のもようを描きます</li>
+                <li>大きさ: <strong>32&times;32 ピクセル</strong></li>
             </ol>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprite</h3>
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
         <div class="option-box">
             <ol>
-                <li>Right-click <code>spr_wall</code> &rarr; <strong>Import Image...</strong></li>
-                <li>Select <code>Tutorials/04_breakout/assets/spr_wall.png</code></li>
+                <li><code>spr_wall</code> を右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/04_breakout/assets/spr_wall.png</code> を選びます</li>
             </ol>
         </div>
     </div>
@@ -114,39 +114,39 @@
     <h2>spr_death_zone (32&times;32)</h2>
     <div class="step">
         <ol>
-            <li>Create a new sprite named <code>spr_death_zone</code></li>
+            <li><code>spr_death_zone</code> という名前の新しいスプライトを作ります</li>
         </ol>
 
-        <h3>Option A &mdash; Draw it yourself</h3>
+        <h3>方法 A &mdash; 自分で描く</h3>
         <div class="option-box">
             <ol>
-                <li>Draw a solid rectangle in any color (e.g. dark red)</li>
-                <li>Size: <strong>32&times;32 pixels</strong></li>
+                <li>好きな色 (たとえば暗い赤) で、ぬりつぶした長方形を描きます</li>
+                <li>大きさ: <strong>32&times;32 ピクセル</strong></li>
             </ol>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprite</h3>
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
         <div class="option-box">
             <ol>
-                <li>Right-click <code>spr_death_zone</code> &rarr; <strong>Import Image...</strong></li>
-                <li>Select <code>Tutorials/04_breakout/assets/spr_death_zone.png</code></li>
+                <li><code>spr_death_zone</code> を右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/04_breakout/assets/spr_death_zone.png</code> を選びます</li>
             </ol>
         </div>
     </div>
 
     <div class="info">
-        <strong>Learning point:</strong> The <strong>Import Image</strong> feature lets you load any PNG, GIF
-        or BMP file as a sprite. This is useful when you have artwork created in an external program
-        or sample assets provided with a tutorial.
+        <strong>ポイント:</strong> <strong>画像をインポート</strong> を使うと、PNG、GIF、
+        BMP のファイルをスプライトとして読み込めます。ほかのプログラムで描いた絵や、
+        チュートリアルに付いている見本を使いたいときに便利です。
     </div>
 
     <div class="highlight">
-        <strong>That's it for now!</strong> We only need 4 sprites to get started.
-        We'll add the brick sprites later when we need them.
+        <strong>いまはこれで十分です！</strong> 始めるのに必要なスプライトは 4 つだけです。
+        レンガのスプライトは、必要になったときに加えます。
     </div>
 
     <div class="info">
-        Click "Next" to create the objects and program the paddle and ball.
+        「次へ ＞」をクリックして、オブジェクトを作り、パドルとボールをプログラムしましょう。
     </div>
 </body>
 </html>

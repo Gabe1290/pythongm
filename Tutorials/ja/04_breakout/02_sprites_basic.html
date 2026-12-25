@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 8px 0; }
+        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: スプライトを作る</h1>
+
+    <p>まずは、はねるボールのゲームに必要なものだけを作ります &mdash; レンガはまだです！
+    どのスプライトも、<strong>自分で描く</strong> か、<strong>見本の画像を読み込む</strong> ことができます。</p>
+
+    <table>
+        <tr><th>スプライト</th><th>大きさ</th><th>説明</th></tr>
+        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>小さな黄色い円</td></tr>
+        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>横長の青い長方形</td></tr>
+        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>灰色のレンガもよう</td></tr>
+        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>暗い色の長方形 (ゲームでは見えません)</td></tr>
+    </table>
+
+    <!-- ================================================== -->
+    <h2>spr_ball (16&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li>アセットツリーで <strong>スプライト</strong> を右クリックし、<strong>新しいスプライトを作成...</strong> を選びます</li>
+            <li>名前を <code>spr_ball</code> にします</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <ol>
+                <li><code>spr_ball</code> をダブルクリックして、スプライトエディタを開きます</li>
+                <li><strong>黄色</strong> や白などの明るい色で、小さな円を描きます</li>
+                <li>大きさは <strong>16&times;16 ピクセル</strong> のままにします</li>
+                <li><strong>Ctrl+S</strong> で保存します</li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <ol>
+                <li>アセットツリーで <code>spr_ball</code> を右クリックします</li>
+                <li><strong>画像をインポート...</strong> を選びます</li>
+                <li>PyGameMaker のフォルダーの中の <code>Tutorials/04_breakout/assets/</code> を開きます</li>
+                <li><code>spr_ball.png</code> を選んで「開く」をクリックします</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_paddle (64&times;16)</h2>
+    <div class="step">
+        <ol>
+            <li><code>spr_paddle</code> という名前の新しいスプライトを作ります</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <ol>
+                <li>スプライトエディタを開き、横長で平たい長方形を描きます</li>
+                <li><strong>青</strong> などの明るい色を使います</li>
+                <li>大きさ: <strong>64&times;16 ピクセル</strong></li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <ol>
+                <li><code>spr_paddle</code> を右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/04_breakout/assets/spr_paddle.png</code> を選びます</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_wall (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li><code>spr_wall</code> という名前の新しいスプライトを作ります</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <ol>
+                <li><strong>灰色</strong> で、レンガか石のもようを描きます</li>
+                <li>大きさ: <strong>32&times;32 ピクセル</strong></li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <ol>
+                <li><code>spr_wall</code> を右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/04_breakout/assets/spr_wall.png</code> を選びます</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <h2>spr_death_zone (32&times;32)</h2>
+    <div class="step">
+        <ol>
+            <li><code>spr_death_zone</code> という名前の新しいスプライトを作ります</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自分で描く</h3>
+        <div class="option-box">
+            <ol>
+                <li>好きな色 (たとえば暗い赤) で、ぬりつぶした長方形を描きます</li>
+                <li>大きさ: <strong>32&times;32 ピクセル</strong></li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 見本のスプライトを読み込む</h3>
+        <div class="option-box">
+            <ol>
+                <li><code>spr_death_zone</code> を右クリック &rarr; <strong>画像をインポート...</strong></li>
+                <li><code>Tutorials/04_breakout/assets/spr_death_zone.png</code> を選びます</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="info">
+        <strong>ポイント:</strong> <strong>画像をインポート</strong> を使うと、PNG、GIF、
+        BMP のファイルをスプライトとして読み込めます。ほかのプログラムで描いた絵や、
+        チュートリアルに付いている見本を使いたいときに便利です。
+    </div>
+
+    <div class="highlight">
+        <strong>いまはこれで十分です！</strong> 始めるのに必要なスプライトは 4 つだけです。
+        レンガのスプライトは、必要になったときに加えます。
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、オブジェクトを作り、パドルとボールをプログラムしましょう。
+    </div>
+</body>
+</html>
