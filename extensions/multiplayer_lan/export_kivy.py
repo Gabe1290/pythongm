@@ -117,7 +117,7 @@ def _cg_network_spawn(gen, params, event_type):
     num, _ = _helpers()
     x, y = num(params.get('x'), 0), num(params.get('y'), 0)
     if _truthy(params.get('relative')):
-        x, y = f"self.x + {x}", f"self._gm_y() + {y}"            # the author's y: down from the top
+        x, y = f"self._gm_x() + {x}", f"self._gm_y() + {y}"            # the author's y: down from the top
     return ("from mp_lan.glue import network_spawn; "
             f"network_spawn(self, {_raw(params, 'object')!r}, {x}, {y}, {num(params.get('owner'), 0)})")
 

@@ -3377,6 +3377,15 @@ class {class_name}(Widget):
         for instance in _live:
             instance._drain_sound_queue()
 
+        # 7b2. PICTURE SYNC - an instance moved without speed (Set Variable x, Jump to position,
+        # a snap, a teleport) used to keep drawing at its old place until it next moved under
+        # its own speed, the only path that called _update_position. The desktop draws every
+        # instance where it is at the end of the step.
+        for instance in _live:
+            rect = getattr(instance, 'rect', None)
+            if rect is not None and (rect.pos[0] != instance.x or rect.pos[1] != instance.y):
+                instance._update_position()
+
         # 7c. CAMERA - follow/clamp every visible view, then re-blit each view's
         # room region into its screen port (the Fbo already holds the room).
         self.update_views()
@@ -5257,7 +5266,18 @@ class GameObject(Widget):
 
     def _set_gm_x(self, gm_x):
         """Place this instance at the author's x (its origin point): the inverse of _gm_x()."""
-        self.x = gm_x - getattr(self, '_xorigin', 0.0)
+        self.x = self._kivy_x(gm_x)
+
+    def _kivy_x(self, gm_x):
+        """The widget x (picture's left edge) this instance has when its author's x is gm_x."""
+        return gm_x - getattr(self, '_xorigin', 0.0)
+
+    def _kivy_y(self, gm_y):
+        """The widget y (picture's bottom edge, up) this instance has when its author's y is gm_y."""
+        scene = self.scene
+        if scene is None:
+            return gm_y
+        return scene.room_height - gm_y - (self.image_height or self.grid_size) + getattr(self, '_yorigin', 0.0)
 
     def _gm_y(self):
         """This instance's y in the author's space (down from the top, at the sprite's ORIGIN point),
@@ -5287,11 +5307,7 @@ class GameObject(Widget):
     def _set_gm_y(self, gm_y):
         """Place this instance at the author's y (down from the sprite's TOP): the inverse of
         _gm_y(). set_variable y writes through it."""
-        scene = self.scene
-        if scene is None:
-            self.y = gm_y
-        else:
-            self.y = scene.room_height - gm_y - (self.image_height or self.grid_size) + getattr(self, '_yorigin', 0.0)
+        self.y = self._kivy_y(gm_y)
 
     # Mouse event key -> (kind, button, scope): the desktop's MOUSE_EVENT_KEYS
     # (runtime/input_handler.py), written in at export time. A key's handler is

@@ -83,7 +83,7 @@ sides or compares only the steps before the first random call, and says so.
   `set_sprite` stores them, `_gm_x`/`_set_gm_x` added and `_gm_y`/`_set_gm_y` take the origin; room
   placement and `_create_gm` place by them; Set Sprite keeps the author's point fixed when the origin
   changes (the desktop keeps `x`/`y`). Trace: `match3_1` agrees at step 0.
-- [ ] **K4 — every author-facing x through `_gm_x`.** `code_generator.py`: the ~36 `self.x`/`other.x`
+- [x] **K4 — every author-facing x through `_gm_x`.** *(done. Sites: expression names `x`/`self.x`/`other.x` (condition resolver + self/other read code), grid-alignment test (also read the Kivy y — now `_gm_x`/`_gm_y`), Check Empty absolute (new `_kivy_x`/`_kivy_y`; a relative check with no x used to add `self.x` to itself), position check on x, Create instance relative, Move towards point, Jump to position, Set Variable x, LAN `network_spawn` relative. Relative offsets and collision probes left in picture space. Found on the way and fixed: an instance moved without speed (Set Variable x, Jump to) kept drawing at its old place until it next moved — the scene now syncs every picture at the end of the step.)* `code_generator.py`: the ~36 `self.x`/`other.x`
   sites that mean the author's x (absolute positions, expression names, snap tests, Move towards, Jump
   to, Create at) — relative offsets left alone. Each site listed in the commit. Trace: `match3_1` and
   Breakout agree over N steps.

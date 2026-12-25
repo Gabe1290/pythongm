@@ -18,8 +18,20 @@ def _gen(params, event_type="step"):
     return g.get_code()
 
 
+# GameObject._gm_x / _gm_y as the generated base object has them (the author's point: origin
+# included, y down from the top); the generated position checks read through them (K4).
+_GM_HELPERS = (
+    "    def _gm_x(self):\n"
+    "        return self.x + getattr(self, '_xorigin', 0.0)\n"
+    "    def _gm_y(self):\n"
+    "        scene = self.scene\n"
+    "        if scene is None:\n"
+    "            return self.y\n"
+    "        return scene.room_height - self.y - (self.image_height or self.grid_size) + getattr(self, '_yorigin', 0.0)\n")
+
+
 def _run(code, **attrs):
-    src = "class _C:\n    def m(self):\n        self.out = []\n" + code + "\n"
+    src = "class _C:\n" + _GM_HELPERS + "    def m(self):\n        self.out = []\n" + code + "\n"
     ns = {}
     exec(compile(src, "<gen>", "exec"), ns)
     inst = ns["_C"]()
@@ -119,7 +131,7 @@ def test_position_check_operator_names_junk_values_and_the_default_axis():
     assert _branches({**base, "operator": "; import os", "value": 3}, x=3, scene=_Room()).hit == 1
     assert "import os" not in _gen({**base, "operator": "; import os", "value": 3})
     # anything without an "x" in check_type is the y axis, as on desktop
-    assert "room_height - self.y" in _gen({"condition_type": "position_check", "check_type": "Vertical"})
+    assert "self._gm_y()" in _gen({"condition_type": "position_check", "check_type": "Vertical"})
 
 
 class _Probe:

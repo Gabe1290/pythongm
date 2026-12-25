@@ -389,6 +389,12 @@ def _load_object_namespace(game_dir: Path, stem: str):
         def __init__(self, *a, **k):
             pass
 
+        def _gm_x(self):              # the author's point; these stubs have no origin or room
+            return self.x
+
+        def _gm_y(self):
+            return self.y
+
         def __getattr__(self, name):
             # Any engine call the generated code makes is recorded, not run.
             def record(*args, **kwargs):

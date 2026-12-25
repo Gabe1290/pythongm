@@ -25,7 +25,7 @@ from test_if_condition_parity import kivy_base_methods  # noqa: E402,F401
 ROOM_H, IMG_H = 480, 32
 START_X, START_Y = 10, 20                         # the caller, in the author's space
 
-PARTICLE_METHODS = ("_cond", "_gm_y", "update_particle_system", "_spawn_particles", "create_particle_system",
+PARTICLE_METHODS = ("_cond", "_gm_x", "_gm_y", "update_particle_system", "_spawn_particles", "create_particle_system",
                     "create_particle_type", "create_emitter", "destroy_emitter", "burst_particles",
                     "render_particles")
 

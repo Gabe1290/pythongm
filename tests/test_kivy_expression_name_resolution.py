@@ -46,7 +46,7 @@ def test_reported_crash_expression_resolves():
 
 
 def test_bare_instance_vars_get_self_prefix():
-    assert _equiv(_R("x > 100"), "self.x > 100")
+    assert _equiv(_R("x > 100"), "self._gm_x() > 100")          # the author's x: the origin point (K4)
     assert _equiv(_R("hspeed != 0 or speed > 2"),
                   "self.hspeed != 0 or self.speed > 2")
 
@@ -80,7 +80,7 @@ def test_game_globals_map_to_export_equivalents():
 
 def test_globals_and_instance_vars_mix():
     # A condition can reference both an instance var and a game global.
-    assert _equiv(_R("x > room_width"), "self.x > self.scene.width")
+    assert _equiv(_R("x > room_width"), "self._gm_x() > self.scene.width")
 
 
 def test_malformed_expression_returned_unchanged():

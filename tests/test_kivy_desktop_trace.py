@@ -64,6 +64,28 @@ def test_created_and_resprited_instances_keep_the_authors_point(tmp_path):
     assert _compare(_origin_paths_project(tmp_path / "p"), 3) is None
 
 
+def _reads_its_own_x_project(root):
+    """A centred ball whose Step event reads and writes the AUTHOR's x: `x = x + 3` (absolute, so
+    a read and a write), and past x 130 a jump back to (40, 100). On the desktop x is the origin
+    point; generated Kivy code used to read the picture's left edge instead."""
+    p = Project(root, "reads_x", 320, 240)
+    p.sprite("spr_ball", "circle", 32, 32, (220, 40, 40))
+    p.data["assets"]["sprites"]["spr_ball"].update(origin_x=16, origin_y=16)
+    p.obj("obj_ball", "spr_ball", {"step": {"actions": [
+        act("set_variable", variable="x", value="x + 3", scope="self", relative=False),
+        {"action": "test_expression", "parameters": {"expression": "x > 130", "then_actions": [
+            act("jump_to_position", x=40, y=100, relative=False)]}},
+    ]}})
+    p.room("room0", 320, 240, [("obj_ball", 100, 100)])
+    p.save()
+    return root
+
+
+def test_generated_code_reads_and_writes_the_authors_x(tmp_path):
+    """K4: every author-facing x in the generated code goes through _gm_x / _set_gm_x."""
+    assert _compare(_reads_its_own_x_project(tmp_path / "p"), 20) is None
+
+
 def test_first_difference_finds_a_moved_picture():
     desktop = [[["a", 1.0, 2.0, 1.0, 2.0]]]
     assert trace.first_difference(desktop, [[["a", 1.0, 2.0, 1.0, 2.0]]]) is None

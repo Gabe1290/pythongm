@@ -981,9 +981,8 @@ class TestActionCodeGeneratorBlocks:
             'parameters': {'x': 100, 'y': 200}
         }, 'step')
         code = code_generator.get_code()
-        # an absolute y is the author's (down from the top), converted to Kivy's (up from the bottom)
-        assert ('if not self.check_collision_at(100, self.scene.room_height - (200) - '
-                '(self.image_height or self.grid_size)):') in code
+        # an absolute position is the author's (origin point, y down), converted to the widget's own
+        assert 'if not self.check_collision_at(self._kivy_x(100), self._kivy_y(200)):' in code
 
     def test_check_empty_relative(self, code_generator):
         """check_empty with relative should offset from current position"""
@@ -1082,7 +1081,7 @@ class TestActionCodeGeneratorBlocks:
         }, 'step')
         code = code_generator.get_code()
 
-        assert any(l.strip().startswith('if ') and 'self.x > 100' in l for l in code.splitlines())
+        assert any(l.strip().startswith('if ') and 'self._gm_x() > 100' in l for l in code.splitlines())
         assert 'else:' in code
         assert 'self.hspeed = 5' in code
         assert 'self.hspeed = -5' in code

@@ -44,7 +44,7 @@ def test_move_towards_point_target_is_the_authors_y_and_speeds_stay_in_kivy_spac
     the vertical difference is taken in the author's space and negated (2026-11-20; it used to
     compare the author's target with Kivy's raw y)."""
     out = _gen("move_towards_point", {"x": "10", "y": "20", "speed": "4"})
-    assert "(10) - self.x" in out
+    assert "(10) - self._gm_x()" in out          # the target is the author's point (K4)
     assert "_mtp_dy = -((20) - self._gm_y())" in out
     assert "self.hspeed" in out and "self.vspeed" in out
     assert _valid(out)

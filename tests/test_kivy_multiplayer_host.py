@@ -408,7 +408,7 @@ def test_the_generated_code_for_the_host_actions(export_dir):
     assert code("network_spawn", {"object": "obj_ball", "x": 120, "y": 80, "owner": "player_id"}) == \
         "from mp_lan.glue import network_spawn; network_spawn(self, 'obj_ball', 120, 80, (self.player_id))"
     rel = code("network_spawn", {"object": "obj_ball", "x": 5, "y": 8, "relative": True, "owner": 0})
-    assert "network_spawn(self, 'obj_ball', self.x + 5, self._gm_y() + 8, 0)" in rel
+    assert "network_spawn(self, 'obj_ball', self._gm_x() + 5, self._gm_y() + 8, 0)" in rel
 
 
 def test_remote_input_is_a_real_condition_now(export_dir):

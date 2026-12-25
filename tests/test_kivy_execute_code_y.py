@@ -27,7 +27,7 @@ ROOM_H, IMG_H = 480, 32
 START = dict(x=10, y=20, hp=5, vspeed=0)
 OTHER = dict(x=70, y=90, hp=1, vspeed=2)
 
-HELPERS = ("_cond", "_gm_y", "_set_gm_y", "_gm_view", "_script_game", "_check_key")
+HELPERS = ("_cond", "_gm_x", "_set_gm_x", "_kivy_x", "_kivy_y", "_gm_y", "_set_gm_y", "_gm_view", "_script_game", "_check_key")
 
 
 @pytest.fixture(scope="module")

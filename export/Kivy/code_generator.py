@@ -82,24 +82,27 @@ class _SelfNameResolver(ast.NodeTransformer):
 
 
 class _ConditionNameResolver(_SelfNameResolver):
-    """_SelfNameResolver for a CONDITION expression. Authors write `y` (and `self.y`,
-    `other.y`) in the editor's y-DOWN, top-anchored space, as the desktop runtime evaluates
-    them; an instance here keeps Kivy's y-UP, bottom-anchored one, so each read is converted
-    back through GameObject._gm_y(). (`vspeed` already is, in the parent class.) Without it
-    `y < other.y + 8` -- the platformer stomp test -- compared the wrong way round."""
+    """_SelfNameResolver for a CONDITION expression. Authors write `x`/`y` (and `self.y`,
+    `other.x`...) in the editor's space -- y DOWN, both at the sprite's ORIGIN point -- as the
+    desktop runtime evaluates them; an instance here keeps Kivy's picture corner (y up from the
+    bottom), so each read is converted back through GameObject._gm_x() / _gm_y(). (`vspeed`
+    already is, in the parent class.) Without it `y < other.y + 8` -- the platformer stomp
+    test -- compared the wrong way round, and a centred sprite's x was off by its origin."""
+
+    _GM = {'x': '_gm_x', 'y': '_gm_y'}
 
     def visit_Name(self, node):
-        if isinstance(node.ctx, ast.Load) and node.id == 'y':
+        if isinstance(node.ctx, ast.Load) and node.id in self._GM:
             return ast.copy_location(
-                ast.parse('self._gm_y()', mode='eval').body, node)
+                ast.parse(f'self.{self._GM[node.id]}()', mode='eval').body, node)
         return super().visit_Name(node)
 
     def visit_Attribute(self, node):
         self.generic_visit(node)
-        if (isinstance(node.ctx, ast.Load) and node.attr == 'y'
+        if (isinstance(node.ctx, ast.Load) and node.attr in self._GM
                 and isinstance(node.value, ast.Name) and node.value.id in ('self', 'other')):
             return ast.copy_location(
-                ast.Call(func=ast.Attribute(value=node.value, attr='_gm_y', ctx=ast.Load()),
+                ast.Call(func=ast.Attribute(value=node.value, attr=self._GM[node.attr], ctx=ast.Load()),
                          args=[], keywords=[]), node)
         return node
 
@@ -343,6 +346,8 @@ def _variable_read_code(var_name, event_type='', applies=('self', None)):
         return "-(self.vspeed)"
     if name == 'y':
         return "self._gm_y()"       # the author's y, not Kivy's (see _ConditionNameResolver)
+    if name == 'x':
+        return "self._gm_x()"       # the author's x: the sprite's origin point
     return f"getattr(self, {name!r}, 0)"
 
 
@@ -353,6 +358,8 @@ def _other_read_code(attr, event_type):
         return '0'
     if attr == 'y':
         return 'other._gm_y()'
+    if attr == 'x':
+        return 'other._gm_x()'
     if attr == 'vspeed':
         return '-(other.vspeed)'
     return f"getattr(other, {attr!r}, 0)"
@@ -802,7 +809,7 @@ class ActionCodeGenerator:
             except (TypeError, ValueError):
                 hsnap, vsnap = 32, 32
             self._open_guard(
-                f"if (self.x % {hsnap} == 0) and (self.y % {vsnap} == 0):")
+                f"if (self._gm_x() % {hsnap} == 0) and (self._gm_y() % {vsnap} == 0):")
             return
 
         elif action_type == 'test_expression':
@@ -900,22 +907,22 @@ class ActionCodeGenerator:
             return
 
         elif action_type == 'check_empty':
-            # Check if position is collision-free
-            # A missing coordinate means "where I am now" -- written here in Kivy's own space.
-            x = 'self.x' if params.get('x') in (None, '') else _num_code(params.get('x'))
+            # Check if position is collision-free. check_collision_at takes the widget's own
+            # (picture-corner) position: an offset applies as it is (y flipped, as if_collision),
+            # an absolute author position converts through _kivy_x/_kivy_y (origin included), and
+            # a missing coordinate means "where I am now". (A relative check with no x used to
+            # add self.x to self.x.)
             relative = params.get('relative', False)
             if relative:
-                y = _num_code(params.get('y', 0))
-                # Same GM-offset-to-Kivy flip as if_collision above.
+                x = _num_code(params.get('x') if params.get('x') not in (None, '') else 0)
+                y = _num_code(params.get('y') if params.get('y') not in (None, '') else 0)
                 self._open_guard(f"if not self.check_collision_at(self.x + {x}, self.y - ({y})):")
-            elif params.get('y') in (None, ''):
-                self._open_guard(f"if not self.check_collision_at({x}, self.y):")
             else:
-                y = _num_code(params.get('y'))
-                # An absolute y is the author's (down from the top); convert to Kivy's.
-                self._open_guard(
-                    f"if not self.check_collision_at({x}, self.scene.room_height - ({y}) "
-                    f"- (self.image_height or self.grid_size)):")
+                x = ('self.x' if params.get('x') in (None, '')
+                     else f"self._kivy_x({_num_code(params.get('x'))})")
+                y = ('self.y' if params.get('y') in (None, '')
+                     else f"self._kivy_y({_num_code(params.get('y'))})")
+                self._open_guard(f"if not self.check_collision_at({x}, {y}):")
             return
 
         elif action_type == 'if_key_pressed':
@@ -1028,10 +1035,9 @@ class ActionCodeGenerator:
                 except (TypeError, ValueError):
                     value = 0            # desktop: int(value) or 0, no expression evaluation
                 if 'x' in check_type:
-                    current = "self.x"
+                    current = "self._gm_x()"
                 else:
-                    current = ("(self.scene.room_height - self.y - "
-                               "(self.image_height or self.grid_size))")
+                    current = "self._gm_y()"
                 condition = f"{current} {operator} {value}"
             elif condition_type == 'collision_check':
                 # Would this instance overlap `object` at an offset? Offsets are the
@@ -1611,7 +1617,7 @@ class ActionCodeGenerator:
             # The position is the author's (y down from the TOP); _create_gm places the new
             # instance there, whatever its own height.
             if relative:
-                return f"self._create_gm({obj_name!r}, self.x + {x}, self._gm_y() + {y})"
+                return f"self._create_gm({obj_name!r}, self._gm_x() + {x}, self._gm_y() + {y})"
             else:
                 return f"self._create_gm({obj_name!r}, {x}, {y})"
 
@@ -2164,7 +2170,7 @@ class ActionCodeGenerator:
             ty = _num_code(params.get('y', 0))
             speed = _num_code(params.get('speed', 4))
             return (
-                f"_mtp_dx = ({tx}) - self.x\n"
+                f"_mtp_dx = ({tx}) - self._gm_x()\n"
                 # the target is the author's y (down); hspeed/vspeed stay in Kivy's space (up)
                 f"_mtp_dy = -(({ty}) - self._gm_y())\n"
                 f"_mtp_dist = (_mtp_dx ** 2 + _mtp_dy ** 2) ** 0.5\n"
@@ -2355,7 +2361,7 @@ class ActionCodeGenerator:
             if relative:
                 return f"self.x += {x}; self.y -= {y}"
             else:
-                return f"self.x = {x}; self._set_gm_y({y})"
+                return f"self._set_gm_x({x}); self._set_gm_y({y})"
 
         elif action_type == 'change_instance':
             # Change the object type (sprite) of this instance
@@ -2468,6 +2474,9 @@ class ActionCodeGenerator:
                 # The author's y is down from the top; Kivy's is up from the bottom: +y is DOWN
                 # (a smaller Kivy y), and an absolute y is converted.
                 return (f"{holder}.y -= {value}" if relative else f"{holder}._set_gm_y({value})")
+            if name == 'x' and not relative:
+                # The author's x is the sprite's origin point; the widget's is the picture's edge.
+                return f"{holder}._set_gm_x({value})"
             if name == 'vspeed':
                 # The author's vspeed is positive DOWN; Kivy's is positive UP (set_vspeed flips on
                 # export the same way), so a jump written `vspeed = -8` went DOWN.
