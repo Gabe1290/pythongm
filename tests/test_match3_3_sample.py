@@ -13,7 +13,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = REPO_ROOT / "examples" / "match3_3"
 
-REQUIRED_EVENTS = ("create", "mouse_left_press", "step", "draw")
+REQUIRED_EVENTS = ("create", "mouse_left_global_press", "step", "draw")
 GEM_COLORS = ("red", "blue", "green", "yellow")
 SOUND_NAMES = ("snd_swap", "snd_match", "snd_cascade", "snd_special", "snd_level_up")
 ROOM_NAMES = ("rm_level1", "rm_level2", "rm_level3")
@@ -100,13 +100,13 @@ def test_advance_level_uses_goto_room_target_not_bare_local():
 
 
 def test_mouse_only_spends_a_move_on_a_matching_swap():
-    code = _event_code("mouse_left_press")
+    code = _event_code("mouse_left_global_press")
     assert "if marks:" in code
     assert "self.moves = self.moves - 1" in code
 
 
 def test_lost_state_retries_via_restart_room_flag():
-    mouse_code = _event_code("mouse_left_press")
+    mouse_code = _event_code("mouse_left_global_press")
     step_code = _event_code("step")
     assert "self.lost = True" in step_code
     assert "self.restart_room_flag = True" in mouse_code

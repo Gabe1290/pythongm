@@ -89,7 +89,7 @@ idle ──(Klick-Tausch, Übereinstimmung gefunden)──▶ FLASH (Blinken, 36
 - **`create`** — baut das Startgitter (würfelt jede Kachel neu, die
   eine sofortige Übereinstimmung vervollständigen würde), initialisiert
   den obigen Zustand und definiert `find_matches`.
-- **`mouse_left_press`** — Auswahl-/Abwahllogik; bei einem
+- **`mouse_left_global_press`** — Auswahl-/Abwahllogik; bei einem
   benachbarten Tausch wendet sie den Tausch an und bewaffnet entweder
   das Blinken (`marked`, `flash`) oder macht ihn rückgängig. Eingaben
   werden ignoriert, während ein Blinken oder Fallen läuft, sowie nachdem
@@ -144,7 +144,7 @@ lesbare Weiterentwicklung der vorherigen.
 - **Android (.apk) / Mobil (Kivy):** **unterstützt** (seit 03.07.2026).
   Die exportierte Kivy-Laufzeitumgebung rendert die Zeichen-Warteschlange
   des Spiels (Rechtecke und Text, mit der y-Achse ins Kivy-Koordinatensystem
-  von unten nach oben umgewandelt), verteilt Taps als `mouse_left_press`-
+  von unten nach oben umgewandelt), verteilt Taps als `mouse_left_global_press`-
   Ereignis mit raumkoordinierten `mouse_x`/`mouse_y` sowohl auf Android
   (unter Umkehrung der Vollbild-Skalierungstransformation) als auch auf
   Desktop-Kivy, und — da dieses Spiel keine Tastaturereignisse hat —

@@ -97,7 +97,7 @@ klik na sosednjo ploščico
 - **`create`** — enako sejanje mreže kot match3_1, plus
   `sprite_names`, `swap_off`/`swap_speed`/`swap_phase`/`last_swap`/
   `pending_marks`, in pomožna funkcija `arm_swap`.
-- **`mouse_left_press`** — logika izbire je nespremenjena; veljavna
+- **`mouse_left_global_press`** — logika izbire je nespremenjena; veljavna
   sosednja zamenjava zdaj uveljavi zamenjavo mreže, izračuna
   `pending_marks`, sproži drsenje naprej in postavi v vrsto `snd_swap`.
 - **`step`** — bloki bliskanja/padanja so nespremenjeni glede na

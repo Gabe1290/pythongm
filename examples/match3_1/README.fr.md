@@ -87,7 +87,7 @@ repos ──(clic échange, alignement trouvé)──▶ CLIGNOTEMENT (36 images
 - **`create`** — construit la grille de départ (en retirant au hasard toute tuile
   qui compléterait un alignement immédiat), initialise l'état ci-dessus et
   définit `find_matches`.
-- **`mouse_left_press`** — logique de sélection et de désélection ; sur un
+- **`mouse_left_global_press`** — logique de sélection et de désélection ; sur un
   échange entre cases voisines, applique l'échange puis soit arme le clignotement
   (`marked`, `flash`), soit annule. Les clics sont ignorés pendant un
   clignotement ou une chute en cours, ainsi qu'une fois la partie gagnée.
@@ -139,7 +139,7 @@ chacune est une évolution lisible de la précédente.
 - **Android (.apk) / Mobile (Kivy) :** **pris en charge** (depuis le 03/07/2026).
   Le moteur Kivy exporté dessine la file d'affichage du jeu (rectangles et
   textes, avec l'axe y converti vers le repère de bas en haut de Kivy), transmet
-  les appuis comme l'événement `mouse_left_press` avec des `mouse_x`/`mouse_y` en
+  les appuis comme l'événement `mouse_left_global_press` avec des `mouse_x`/`mouse_y` en
   coordonnées de salle, aussi bien sur Android (en inversant la transformation de
   mise à l'échelle plein écran) que sur Kivy en version bureau, et — puisque ce
   jeu n'a aucun événement clavier — n'affiche pas la croix directionnelle

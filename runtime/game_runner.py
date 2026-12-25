@@ -164,10 +164,9 @@ ALARM_KEYS = tuple(f"alarm_{i}" for i in range(12))
 
 # _FLAT_MOUSE_KEY_ALIASES/_mouse_sub_event/_find_key_in_event moved to
 # runtime/input_handler.py (docs/POST_1_0_REFACTOR.md File 3, cluster 4) --
-# _mouse_sub_event re-exported here so the existing
-# `from runtime.game_runner import _mouse_sub_event` call sites (tests
-# included) keep working unchanged.
-from runtime.input_handler import InputMixin, _mouse_sub_event  # noqa: F401,E402
+# The mouse helpers (mouse_handlers, point_over_instance) are re-exported
+# here for `from runtime.game_runner import ...` call sites.
+from runtime.input_handler import InputMixin, mouse_handlers, point_over_instance  # noqa: F401,E402
 # CollisionMixin (docs/POST_1_0_REFACTOR.md File 3, cluster 5) -- a fresh
 # module, not a revival of the old, deleted `collision_system.CollisionMixin`
 # (see ARCHITECTURE.md §6 and runtime/collision.py's own module docstring).
@@ -933,6 +932,9 @@ class GameRunner(InputMixin, CollisionMixin):
 
                     # 3b. KEYBOARD HELD events (fire every frame while key is down)
                     self._process_held_keys(instance)
+
+                    # 3c. MOUSE per-step events (held button, hover, enter/leave)
+                    self._process_mouse_step(instance)
 
                 # 4. KEYBOARD/MOUSE EVENTS
                 self.handle_events()
@@ -1892,6 +1894,7 @@ class GameRunner(InputMixin, CollisionMixin):
         The dialog shows the message centered on screen with an OK button.
         User can click OK or press Enter/Space/Escape to dismiss.
         """
+        self._forget_mouse_buttons()  # the dialog's loop swallows the release
         logger.debug(f"📢 Showing message dialog: {message}")
 
         # Make sure we have a screen
@@ -2071,6 +2074,7 @@ class GameRunner(InputMixin, CollisionMixin):
         dismissal -- a student holding Space to move would otherwise answer
         the question by accident the instant it appeared.
         """
+        self._forget_mouse_buttons()  # the dialog's loop swallows the release
         logger.debug(f"❔ Showing question dialog: {question}")
 
         if not self.screen:
@@ -2218,6 +2222,7 @@ class GameRunner(InputMixin, CollisionMixin):
         restore treatment. Scaled to fit the screen while preserving
         aspect ratio, letterboxed in black.
         """
+        self._forget_mouse_buttons()  # the dialog's loop swallows the release
         logger.debug("🖼️ Showing splash image")
 
         if not self.screen:
@@ -2344,6 +2349,7 @@ class GameRunner(InputMixin, CollisionMixin):
             other_color: Color for other entries (R, G, B) - ignored, uses theme colors
             allow_name_entry: If True and current score qualifies, prompt for name
         """
+        self._forget_mouse_buttons()  # the dialog's loop swallows the release
         logger.debug(f"🏆 Showing highscore dialog (score: {self.score})")
 
         if not self.screen:
@@ -2559,6 +2565,7 @@ class GameRunner(InputMixin, CollisionMixin):
         Returns:
             Player name or empty string if cancelled
         """
+        self._forget_mouse_buttons()  # the dialog's loop swallows the release
         logger.debug("📝 Showing name entry dialog")
 
         if not self.screen:

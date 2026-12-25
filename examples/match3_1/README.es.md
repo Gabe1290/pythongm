@@ -89,7 +89,7 @@ idle ──(intercambio por clic, alineamiento encontrado)──▶ FLASH (parpa
 - **`create`** — construye la cuadrícula inicial (volviendo a sortear
   cualquier tesela que completaría un alineamiento inmediato),
   inicializa el estado de arriba, y define `find_matches`.
-- **`mouse_left_press`** — lógica de selección/deselección; en un
+- **`mouse_left_global_press`** — lógica de selección/deselección; en un
   intercambio adyacente aplica el intercambio, y o bien arma el
   parpadeo (`marked`, `flash`) o revierte. La entrada se ignora
   mientras un parpadeo o caída están en curso, y después de que el
@@ -147,7 +147,7 @@ cada una es un diff legible respecto a la anterior.
   03/07/2026). El motor Kivy exportado renderiza la cola de dibujo del
   juego (rectángulos y texto, con el eje y convertido al sistema de
   abajo hacia arriba de Kivy), envía los toques como evento
-  `mouse_left_press` con `mouse_x`/`mouse_y` en coordenadas de sala
+  `mouse_left_global_press` con `mouse_x`/`mouse_y` en coordenadas de sala
   tanto en Android (invirtiendo la transformación de escala a pantalla
   completa) como en Kivy de escritorio, y — dado que este juego no
   tiene eventos de teclado — omite la superposición del D-pad virtual

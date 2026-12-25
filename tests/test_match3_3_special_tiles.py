@@ -73,7 +73,7 @@ def _make(seed, room_name="rm_level1"):
 def _click(ae, inst, gx, gy):
     inst.mouse_x = inst.ox + gx * inst.tile + inst.tile / 2
     inst.mouse_y = inst.oy + gy * inst.tile + inst.tile / 2
-    ae.execute_event(inst, "mouse_left_press", inst.object_data["events"])
+    ae.execute_event(inst, "mouse_left_global_press", inst.object_data["events"])
 
 
 def _step(ae, inst):

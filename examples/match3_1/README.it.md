@@ -90,7 +90,7 @@ idle ──(scambio da clic, allineamento trovato)──▶ FLASH (lampeggio, 36
 - **`create`** — costruisce la griglia iniziale (ripescando ogni
   tessera che completerebbe un allineamento immediato), inizializza lo
   stato sopra, e definisce `find_matches`.
-- **`mouse_left_press`** — logica di selezione/deselezione; su uno
+- **`mouse_left_global_press`** — logica di selezione/deselezione; su uno
   scambio adiacente applica lo scambio, e o arma il lampeggio
   (`marked`, `flash`) oppure annulla. L'input viene ignorato mentre un
   lampeggio o una caduta sono in corso, e dopo che il gioco è stato vinto.
@@ -145,7 +145,7 @@ ognuna è un diff leggibile rispetto alla precedente.
   Il motore Kivy esportato renderizza la coda di disegno del gioco
   (rettangoli e testo, con l'asse y convertito nel sistema Kivy
   dal basso verso l'alto), invia i tocchi come evento
-  `mouse_left_press` con `mouse_x`/`mouse_y` in coordinate della
+  `mouse_left_global_press` con `mouse_x`/`mouse_y` in coordinate della
   stanza sia su Android (invertendo la trasformazione di scala a
   schermo intero) sia su Kivy desktop, e — poiché questo gioco non ha
   eventi da tastiera — omette l'overlay del D-pad virtuale che

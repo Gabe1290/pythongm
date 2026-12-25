@@ -91,14 +91,14 @@ einem `execute_code`-Ereignis definiert wird, **nicht** in ein späteres
 Ereignis überlebt — siehe die Landmine-Anmerkung unten), und setzt
 `self.target`/`self.moves`/`self.level_num` aus der obigen Tabelle.
 
-### Züge und Verlieren (neu in `mouse_left_press`)
+### Züge und Verlieren (neu in `mouse_left_global_press`)
 
 Ein Tausch verbraucht nur dann einen Zug, wenn `find_matches` meldet,
 dass er tatsächlich eine Übereinstimmung ergibt
 (`if marks: self.moves = self.moves - 1`), sodass ein abgelehnter
 Tausch, der zurückrutscht, kostenlos ist. Wenn `self.moves` 0 erreicht,
 ohne das Ziel zu treffen, setzt `step` `self.lost = True`;
-`mouse_left_press` prüft dieses Flag **zuerst**, vor der normalen
+`mouse_left_global_press` prüft dieses Flag **zuerst**, vor der normalen
 Eingabesperre, und verwandelt jeden Klick in
 `self.restart_room_flag = True` (dasselbe Flag, das `restart_room`
 verwendet), was den Raum neu aufbaut — und damit auch eine frische

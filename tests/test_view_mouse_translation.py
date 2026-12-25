@@ -188,7 +188,7 @@ class TestInputHandlerMouseTranslation:
         })
         room.instances = []
         runner = _runner_with_room(room)
-        inst = _mock_instance({'mouse_left_press': {'actions': []}})
+        inst = _mock_instance({'mouse_left_global_press': {'actions': []}})
         room.instances = [inst]
 
         runner.handle_mouse_press(1, (110, 110))
@@ -214,7 +214,7 @@ class TestInputHandlerMouseTranslation:
         room = _room(views_enabled=False)
         room.instances = []
         runner = _runner_with_room(room)
-        inst = _mock_instance({'mouse_left_press': {'actions': []}})
+        inst = _mock_instance({'mouse_left_global_press': {'actions': []}})
         room.instances = [inst]
 
         runner.handle_mouse_press(1, (10, 20))

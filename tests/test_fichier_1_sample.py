@@ -131,7 +131,7 @@ class TestWiring:
         assert "end_turn" in repr(self._events()["step"])
 
     def test_mouse_click_stages_a_mark_and_ends_turn(self):
-        blob = repr(self._events()["mouse_left_press"])
+        blob = repr(self._events()["mouse_left_global_press"])
         assert "set_shared_var_files" in blob
         assert "end_turn" in blob
 
@@ -200,7 +200,7 @@ def _tick(*runners):
 def _click(inst, col, row):
     inst.mouse_x = GRID_X0 + col * CELL + CELL // 2
     inst.mouse_y = GRID_Y0 + row * CELL + CELL // 2
-    _run_event(inst, "mouse_left_press")
+    _run_event(inst, "mouse_left_global_press")
 
 
 def _connect(tmp, timeout=8.0):

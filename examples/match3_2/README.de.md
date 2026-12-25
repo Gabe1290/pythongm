@@ -97,7 +97,7 @@ Klick auf benachbarte Kachel
 - **`create`** — dieselbe Gitter-Aussaat wie match3_1, plus
   `sprite_names`, `swap_off`/`swap_speed`/`swap_phase`/`last_swap`/
   `pending_marks` und die `arm_swap`-Hilfsfunktion.
-- **`mouse_left_press`** — die Auswahllogik ist unverändert; ein
+- **`mouse_left_global_press`** — die Auswahllogik ist unverändert; ein
   gültiger benachbarter Tausch wendet jetzt den Gittertausch an,
   berechnet `pending_marks`, bewaffnet das Vorwärts-Rutschen und stellt
   `snd_swap` in die Warteschlange.

@@ -107,10 +107,12 @@
     <h2>Mark a Cell on Click</h2>
     <div class="step">
         <p>One <strong>If</strong> per cell, checking the mouse position
-        against that cell's own pixel rectangle. Cell (0,0), fully worked
-        out:</p>
+        against that cell's own pixel rectangle. Pick the mouse event's
+        <strong>Left Button Pressed (anywhere)</strong>: obj_game has no sprite,
+        and the plain <strong>Left Button Pressed</strong> only runs for a click
+        on the object's own sprite. Cell (0,0), fully worked out:</p>
         <div class="blockly-group">
-            <span class="block block-event">When mouse Left Button Pressed</span><br>
+            <span class="block block-event">When mouse Left Button Pressed (anywhere)</span><br>
             <span class="block block-control block-indent">If <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> then</span><br>
             <span class="block block-control block-indent2">Set Variable Variable: cell_0_0 Value: <span class="block-text">"X"</span> Scope: self Relative: off</span>
         </div>

@@ -51,6 +51,7 @@ exactly where these methods actually live.
 """
 
 import math
+import time
 from typing import Optional
 
 from runtime import extension_hooks
@@ -60,47 +61,141 @@ from core.logger import get_logger
 logger = get_logger(__name__)
 
 
-# Flat top-level mouse event keys (as actually written by the IDE events panel --
-# f"mouse_{button}_{event_type}" -- and by the GMK importer's GM_MOUSE_SUBEVENT)
-# mapped onto the runtime button_name the mouse dispatchers expect. The
-# dispatchers historically read ONLY the nested events['mouse'][button_name]
-# form, which no live writer produces, so every authored or GMK-imported mouse
-# event was silently inert (audit H11). 'down'/'button' (held) variants fire on
-# press since the runtime has no per-frame held-mouse loop.
-_FLAT_MOUSE_KEY_ALIASES = {
-    'mouse_left_button': 'left_button',
-    'mouse_left_press': 'left_button',
-    'mouse_left_down': 'left_button',
-    'mouse_right_button': 'right_button',
-    'mouse_right_press': 'right_button',
-    'mouse_right_down': 'right_button',
-    'mouse_middle_button': 'middle_button',
-    'mouse_middle_press': 'middle_button',
-    'mouse_middle_down': 'middle_button',
-    'mouse_left_release': 'left_button_released',
-    'mouse_right_release': 'right_button_released',
-    'mouse_middle_release': 'middle_button_released',
-    'mouse_move': 'mouse_move',
-    'mouse_enter': 'mouse_move',
+# ---------------------------------------------------------------------------
+# Mouse events (rewritten 2026-12-24, GameMaker semantics)
+#
+# Event keys, as written by the IDE's mouse picker
+# (events/mouse_events_complete.py: f"mouse_{button}_{event_type}") and by
+# the GMK importer (importers/gmk_mappings.py GM_MOUSE_SUBEVENT), mapped to
+# (kind, button, scope). scope "local" = only while the cursor is over the
+# instance (its sprite's collision box, see point_over_instance); "global" =
+# anywhere in the window. Before this rewrite every button event fired for a
+# click anywhere, Mouse Enter ran on every movement, and wheel / global /
+# leave / hover / double-click / drag never ran at all (TODO.md, 2026-12-24).
+# ---------------------------------------------------------------------------
+_MOUSE_BUTTONS = ('left', 'right', 'middle')
+MOUSE_EVENT_KEYS = {}
+for _b in _MOUSE_BUTTONS:
+    MOUSE_EVENT_KEYS[f'mouse_{_b}_press'] = ('press', _b, 'local')
+    MOUSE_EVENT_KEYS[f'mouse_{_b}_release'] = ('release', _b, 'local')
+    MOUSE_EVENT_KEYS[f'mouse_{_b}_down'] = ('held', _b, 'local')
+    MOUSE_EVENT_KEYS[f'mouse_{_b}_button'] = ('held', _b, 'local')   # GMK "button" = held
+    MOUSE_EVENT_KEYS[f'mouse_{_b}_double_click'] = ('double', _b, 'local')
+    for _k in (f'mouse_{_b}_global_press', f'mouse_global_{_b}_press'):
+        MOUSE_EVENT_KEYS[_k] = ('press', _b, 'global')
+    for _k in (f'mouse_{_b}_global_release', f'mouse_global_{_b}_release'):
+        MOUSE_EVENT_KEYS[_k] = ('release', _b, 'global')
+    for _k in (f'mouse_{_b}_global_button', f'mouse_global_{_b}_button',
+               f'mouse_{_b}_global_down', f'mouse_global_{_b}_down'):
+        MOUSE_EVENT_KEYS[_k] = ('held', _b, 'global')
+MOUSE_EVENT_KEYS.update({
+    'mouse_enter': ('enter', None, 'local'),
+    'mouse_leave': ('leave', None, 'local'),
+    'mouse_hover': ('hover', None, 'local'),
+    'mouse_no_button': ('nobutton', None, 'local'),
+    'mouse_move': ('move', None, 'global'),
+    'mouse_wheel_up': ('wheel_up', None, 'global'),
+    'mouse_wheel_up_wheel': ('wheel_up', None, 'global'),
+    'mouse_wheel_down': ('wheel_down', None, 'global'),
+    'mouse_wheel_down_wheel': ('wheel_down', None, 'global'),
+    'mouse_drag_start': ('drag_start', 'left', 'local'),
+    'mouse_drag': ('drag', 'left', 'local'),
+    'mouse_drag_end': ('drag_end', 'left', 'local'),
+})
+del _b, _k
+
+# The old nested form events['mouse'][name] (no live writer produces it, but
+# old projects may hold it) -- same meanings as the flat keys.
+_NESTED_MOUSE_NAMES = {
+    'left_button': ('press', 'left', 'local'),
+    'right_button': ('press', 'right', 'local'),
+    'middle_button': ('press', 'middle', 'local'),
+    'left_button_released': ('release', 'left', 'local'),
+    'right_button_released': ('release', 'right', 'local'),
+    'middle_button_released': ('release', 'middle', 'local'),
+    'mouse_move': ('move', None, 'global'),
 }
 
+_PYGAME_BUTTONS = {1: 'left', 2: 'middle', 3: 'right'}
+_PYGAME_WHEEL = {4: 'wheel_up', 5: 'wheel_down'}
+DOUBLE_CLICK_SECONDS = 0.5
+DOUBLE_CLICK_PIXELS = 6
+# Kinds that are checked every step rather than on an input event.
+_STEP_KINDS = frozenset({'held', 'enter', 'leave', 'hover', 'nobutton'})
 
-def _mouse_sub_event(events, button_name):
-    """Return the sub-event dict (with 'actions') for a runtime mouse
-    button_name, accepting both the nested events['mouse'][button_name] form
-    and the flat top-level keys writers actually emit (see
-    _FLAT_MOUSE_KEY_ALIASES). Returns None when there's no matching handler."""
-    mouse_event = events.get('mouse')
-    if isinstance(mouse_event, dict):
-        sub = mouse_event.get(button_name)
-        if isinstance(sub, dict) and 'actions' in sub:
-            return sub
-    for flat_key, mapped in _FLAT_MOUSE_KEY_ALIASES.items():
-        if mapped == button_name and flat_key in events:
-            sub = events[flat_key]
-            if isinstance(sub, dict) and 'actions' in sub:
-                return sub
-    return None
+
+def mouse_handlers(events):
+    """[(kind, button, scope, actions)] for every mouse event in an object's
+    events dict, flat keys and the old nested form alike."""
+    found = []
+    if not isinstance(events, dict):
+        return found
+    for key, sub in events.items():
+        spec = MOUSE_EVENT_KEYS.get(key)
+        if spec and isinstance(sub, dict) and 'actions' in sub:
+            found.append(spec + (sub['actions'],))
+    nested = events.get('mouse')
+    if isinstance(nested, dict):
+        for name, sub in nested.items():
+            spec = _NESTED_MOUSE_NAMES.get(name)
+            if spec and isinstance(sub, dict) and 'actions' in sub:
+                found.append(spec + (sub['actions'],))
+    return found
+
+
+def _instance_mouse_handlers(instance):
+    """mouse_handlers() for an instance, cached on it (keyed by the identity
+    of its events dict, so a changed object is re-read)."""
+    data = getattr(instance, 'object_data', None)
+    events = data.get('events', {}) if isinstance(data, dict) else {}
+    cache = getattr(instance, '_mouse_handlers_cache', None)
+    if cache is not None and cache[0] is events:
+        return cache[1]
+    handlers = mouse_handlers(events)
+    try:
+        instance._mouse_handlers_cache = (events, handlers)
+    except AttributeError:
+        pass
+    return handlers
+
+
+def point_over_instance(instance, px, py) -> bool:
+    """Is the room point (px, py) over the instance?
+
+    The same box collisions use (runtime/collision.py _bbox_in_world): the
+    sprite's collision bbox placed by its origin, scaled by the instance's
+    scale. A precise sprite also checks its pixel mask (unrotated only, like
+    collisions). An instance with no sprite has nothing to be over -- in
+    GameMaker too; a click-anywhere controller uses the Global events.
+    Rotation is not applied (the unrotated box is used)."""
+    _missing = object()
+    s = getattr(instance, 'sprite', _missing)
+    if s is None:
+        return False
+    if s is _missing:
+        # No sprite attribute at all (a bare stand-in): the cached size box.
+        w = getattr(instance, '_cached_width', 32)
+        h = getattr(instance, '_cached_height', 32)
+        return instance.x <= px < instance.x + w and instance.y <= py < instance.y + h
+    sx = getattr(instance, 'scale_x', 1) or 1
+    sy = getattr(instance, 'scale_y', 1) or 1
+    ox, oy = getattr(s, 'origin_x', 0), getattr(s, 'origin_y', 0)
+    left, top = getattr(s, 'bbox_left', 0), getattr(s, 'bbox_top', 0)
+    right, bottom = getattr(s, 'bbox_right', 0), getattr(s, 'bbox_bottom', 0)
+    x1, x2 = sorted((instance.x + (left - ox) * sx, instance.x + (right - ox) * sx))
+    y1, y2 = sorted((instance.y + (top - oy) * sy, instance.y + (bottom - oy) * sy))
+    if not (x1 <= px < x2 and y1 <= py < y2):
+        return False
+    if (getattr(s, 'precise', False) and sx == 1 and sy == 1
+            and not getattr(instance, 'rotation', 0)
+            and not getattr(instance, 'image_angle', 0)
+            and hasattr(s, 'get_mask')):
+        mask = s.get_mask(getattr(instance, 'image_index', 0))
+        if mask is not None:
+            fx, fy = int(px - (instance.x - ox)), int(py - (instance.y - oy))
+            mw, mh = mask.get_size()
+            return 0 <= fx < mw and 0 <= fy < mh and bool(mask.get_at((fx, fy)))
+    return True
 
 
 def _find_key_in_event(event_dict: dict, key: str) -> Optional[str]:
@@ -334,22 +429,63 @@ class InputMixin:
             # Extension input hooks (runtime/extension_hooks), per instance.
             extension_hooks.run_key_up(instance, sub_key)
 
+    # ------------------------------------------------------------------
+    # Mouse (GameMaker semantics -- see MOUSE_EVENT_KEYS at the top)
+    # ------------------------------------------------------------------
+
+    def _mouse_state(self):
+        """Per-runner mouse state, created on first use (a mixin cannot rely
+        on GameRunner.__init__)."""
+        st = getattr(self, '_mouse', None)
+        if st is None:
+            st = {'held': set(), 'screen': None, 'last_press': {}}
+            self._mouse = st
+        return st
+
+    def _forget_mouse_buttons(self):
+        """Drop held buttons and drags. Called when a modal dialog opens: its
+        own event loop swallows the release, which would otherwise leave the
+        button held (and a drag running) forever."""
+        st = self._mouse_state()
+        st['held'].clear()
+        if self.current_room:
+            for inst in self.current_room.instances:
+                inst._mouse_drag = None
+
+    def _run_mouse_actions(self, instance, actions, rx, ry):
+        instance.mouse_x = rx
+        instance.mouse_y = ry
+        instance.action_executor.execute_action_list(instance, actions)
+
+    def _dispatch_mouse(self, kinds, button, rx, ry, extra=None):
+        """Run every handler whose kind is in `kinds` and whose button matches,
+        on every instance: global ones always, local ones only over the
+        instance. `extra(instance, over)` may run more handlers."""
+        for instance in list(self.current_room.instances):
+            if not getattr(instance, 'object_data', None):
+                continue
+            handlers = _instance_mouse_handlers(instance)
+            if not handlers and extra is None:
+                continue
+            over = None
+            for kind, b, scope, actions in handlers:
+                if kind not in kinds or (b is not None and b != button):
+                    continue
+                if scope == 'local':
+                    if over is None:
+                        over = point_over_instance(instance, rx, ry)
+                    if not over:
+                        continue
+                self._run_mouse_actions(instance, actions, rx, ry)
+            if extra is not None:
+                extra(instance, handlers)
+
     def handle_mouse_press(self, button, pos):
         """Handle mouse button press event"""
         if not self.current_room:
             return
-
-        # Map pygame mouse buttons to event names
-        button_map = {
-            1: "left_button",
-            2: "middle_button",
-            3: "right_button",
-        }
-
-        button_name = button_map.get(button)
-        if not button_name:
-            return
-
+        st = self._mouse_state()
+        st['screen'] = pos
         mouse_x, mouse_y = pos
         # Screen -> room space (L6, docs/FULL_AUDIT_2026-09-07.md) -- a
         # scrolled view's offset must be undone before it reaches
@@ -357,7 +493,16 @@ class InputMixin:
         # coordinates. Extension hooks get the raw screen position on
         # purpose: an on-screen widget (a robot's buttons) lives there.
         room_mouse_x, room_mouse_y = self.current_room.screen_to_room(mouse_x, mouse_y)
-        logger.debug(f"\n🖱️  Mouse pressed: {button_name} at ({mouse_x}, {mouse_y})")
+
+        wheel = _PYGAME_WHEEL.get(button)
+        if wheel:
+            self._dispatch_mouse({wheel}, None, room_mouse_x, room_mouse_y)
+            return
+
+        name = _PYGAME_BUTTONS.get(button)
+        if not name:
+            return
+        logger.debug(f"\n🖱️  Mouse pressed: {name} at ({mouse_x}, {mouse_y})")
 
         # Extension input hooks (runtime/extension_hooks) take precedence
         # over generic mouse events: a handler returning True swallows the
@@ -365,80 +510,115 @@ class InputMixin:
         if extension_hooks.run_mouse_down(self, button, mouse_x, mouse_y):
             return
 
-        # Execute mouse events for all instances (snapshot, M49)
-        for instance in list(self.current_room.instances):
-            if not instance.object_data:
-                continue
+        st['held'].add(name)
+        now = time.monotonic()
+        last = st['last_press'].get(name)
+        double = (last is not None and now - last[0] <= DOUBLE_CLICK_SECONDS
+                  and abs(last[1] - mouse_x) <= DOUBLE_CLICK_PIXELS
+                  and abs(last[2] - mouse_y) <= DOUBLE_CLICK_PIXELS)
+        # A third click starts a new pair rather than double-clicking again.
+        st['last_press'][name] = None if double else (now, mouse_x, mouse_y)
+        if st['last_press'][name] is None:
+            del st['last_press'][name]
 
-            events = instance.object_data.get('events', {})
+        def start_drag(instance, handlers):
+            # (Not if this click's own actions opened a dialog, which forgets the button.)
+            if name == 'left' and name in st['held'] and any(k in ('drag_start', 'drag', 'drag_end')
+                                      for k, _b, _s, _a in handlers):
+                if point_over_instance(instance, room_mouse_x, room_mouse_y):
+                    instance._mouse_drag = {'started': False}
 
-            # Check for mouse event (nested or flat key form)
-            sub_event_data = _mouse_sub_event(events, button_name)
-            if sub_event_data is not None:
-                logger.debug(f"  ✅ Executing mouse.{button_name} for {instance.object_name}")
-                # Add mouse position to instance for actions to use
-                instance.mouse_x = room_mouse_x
-                instance.mouse_y = room_mouse_y
-                instance.action_executor.execute_action_list(instance, sub_event_data["actions"])
+        kinds = {'press', 'double'} if double else {'press'}
+        self._dispatch_mouse(kinds, name, room_mouse_x, room_mouse_y, extra=start_drag)
 
     def handle_mouse_release(self, button, pos):
         """Handle mouse button release event"""
         if not self.current_room:
             return
+        st = self._mouse_state()
+        st['screen'] = pos
 
         # Extension input hooks (runtime/extension_hooks), raw screen space;
         # True means the release belonged to an extension's on-screen widget.
         if extension_hooks.run_mouse_up(self, button, *pos):
             return
 
-        button_map = {
-            1: "left_button_released",
-            2: "middle_button_released",
-            3: "right_button_released",
-        }
-
-        button_name = button_map.get(button)
-        if not button_name:
+        name = _PYGAME_BUTTONS.get(button)
+        if not name:
             return
-
+        st['held'].discard(name)
         mouse_x, mouse_y = pos
         # Screen -> room space (L6, docs/FULL_AUDIT_2026-09-07.md).
         room_mouse_x, room_mouse_y = self.current_room.screen_to_room(mouse_x, mouse_y)
 
-        # Execute mouse release events (snapshot, M49)
-        for instance in list(self.current_room.instances):
-            if not instance.object_data:
-                continue
+        def end_drag(instance, handlers):
+            drag = getattr(instance, '_mouse_drag', None)
+            if name == 'left' and drag is not None:
+                instance._mouse_drag = None
+                if drag.get('started'):
+                    for kind, _b, _s, actions in handlers:
+                        if kind == 'drag_end':
+                            self._run_mouse_actions(instance, actions, room_mouse_x, room_mouse_y)
 
-            events = instance.object_data.get('events', {})
-
-            sub_event_data = _mouse_sub_event(events, button_name)
-            if sub_event_data is not None:
-                instance.mouse_x = room_mouse_x
-                instance.mouse_y = room_mouse_y
-                instance.action_executor.execute_action_list(instance, sub_event_data["actions"])
+        self._dispatch_mouse({'release'}, name, room_mouse_x, room_mouse_y, extra=end_drag)
 
     def handle_mouse_motion(self, pos):
         """Handle mouse movement event"""
         if not self.current_room:
             return
-
+        self._mouse_state()['screen'] = pos
         mouse_x, mouse_y = pos
         # Screen -> room space (L6, docs/FULL_AUDIT_2026-09-07.md).
         room_mouse_x, room_mouse_y = self.current_room.screen_to_room(mouse_x, mouse_y)
 
-        # Execute mouse motion events (snapshot, M49)
-        for instance in list(self.current_room.instances):
-            if not instance.object_data:
+        def drag(instance, handlers):
+            state = getattr(instance, '_mouse_drag', None)
+            if state is None:
+                return
+            # A drag follows the cursor even after it leaves the instance.
+            if not state['started']:
+                state['started'] = True
+                for kind, _b, _s, actions in handlers:
+                    if kind == 'drag_start':
+                        self._run_mouse_actions(instance, actions, room_mouse_x, room_mouse_y)
+            for kind, _b, _s, actions in handlers:
+                if kind == 'drag':
+                    self._run_mouse_actions(instance, actions, room_mouse_x, room_mouse_y)
+
+        self._dispatch_mouse({'move'}, None, room_mouse_x, room_mouse_y, extra=drag)
+
+    def _process_mouse_step(self, instance):
+        """Per-step mouse events for one instance: held buttons, hover / no
+        button, and enter / leave (checked every step, so an instance moving
+        under a still cursor enters and leaves too)."""
+        st = getattr(self, '_mouse', None)
+        if st is None or st['screen'] is None or not self.current_room:
+            return
+        handlers = _instance_mouse_handlers(instance)
+        if not handlers:
+            return
+        if not any(k in _STEP_KINDS for k, _b, _s, _a in handlers):
+            return
+        rx, ry = self.current_room.screen_to_room(*st['screen'])
+        over = point_over_instance(instance, rx, ry)
+        was = getattr(instance, '_mouse_was_over', False)
+        instance._mouse_was_over = over
+        held = st['held']
+        for kind, b, scope, actions in handlers:
+            if kind == 'enter':
+                fire = over and not was
+            elif kind == 'leave':
+                fire = was and not over
+            elif kind == 'hover':
+                fire = over
+            elif kind == 'nobutton':
+                fire = over and not held
+            elif kind == 'held':
+                fire = b in held and (scope == 'global' or over)
+            else:
                 continue
-
-            events = instance.object_data.get('events', {})
-
-            sub_event_data = _mouse_sub_event(events, "mouse_move")
-            if sub_event_data is not None:
-                instance.mouse_x = room_mouse_x
-                instance.mouse_y = room_mouse_y
-                instance.action_executor.execute_action_list(instance, sub_event_data["actions"])
+            if fire:
+                self._run_mouse_actions(instance, actions, rx, ry)
 
     def _room_transition_pending(self) -> bool:
         """True if any instance has queued a room change/restart/game-restart

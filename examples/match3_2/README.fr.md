@@ -97,7 +97,7 @@ clic sur une tuile voisine
 - **`create`** — même initialisation de grille que `match3_1`, plus
   `sprite_names`, `swap_off`/`swap_speed`/`swap_phase`/`last_swap`/
   `pending_marks` et la fonction `arm_swap`.
-- **`mouse_left_press`** — la logique de sélection est inchangée ; un échange
+- **`mouse_left_global_press`** — la logique de sélection est inchangée ; un échange
   valide entre cases voisines applique désormais l'échange dans la grille,
   calcule `pending_marks`, arme le glissement aller et met `snd_swap` en file.
 - **`step`** — les blocs de clignotement et de chute sont inchangés par rapport à

@@ -335,7 +335,7 @@
               }
             ]
           },
-          "mouse_left_press": {
+          "mouse_left_global_press": {
             "actions": [
               {
                 "action": "if_condition",

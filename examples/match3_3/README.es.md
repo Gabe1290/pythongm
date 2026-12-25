@@ -87,14 +87,14 @@ en un evento `execute_code` **no** sobrevive a un evento posterior —
 ver la nota sobre la trampa abajo), y fija
 `self.target`/`self.moves`/`self.level_num` a partir de la tabla de arriba.
 
-### Movimientos y derrota (nuevo en `mouse_left_press`)
+### Movimientos y derrota (nuevo en `mouse_left_global_press`)
 
 Un intercambio solo consume un movimiento si `find_matches` dice que
 realmente producirá un alineamiento
 (`if marks: self.moves = self.moves - 1`), así que un intercambio
 rechazado que se desliza de vuelta es gratis. Cuando `self.moves`
 llega a 0 sin alcanzar el objetivo, `step` fija `self.lost = True`;
-`mouse_left_press` comprueba esa bandera **primero**, antes de la
+`mouse_left_global_press` comprueba esa bandera **primero**, antes de la
 guardia de entrada normal, y convierte cualquier clic en
 `self.restart_room_flag = True` (la misma bandera que usa
 `restart_room`), lo que reconstruye la sala — y con ella, una nueva

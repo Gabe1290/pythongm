@@ -93,7 +93,7 @@ click adjacent tile
 - **`create`** — same grid seeding as match3_1, plus `sprite_names`,
   `swap_off`/`swap_speed`/`swap_phase`/`last_swap`/`pending_marks`, and
   the `arm_swap` helper.
-- **`mouse_left_press`** — selection logic is unchanged; a valid adjacent
+- **`mouse_left_global_press`** — selection logic is unchanged; a valid adjacent
   swap now applies the grid swap, computes `pending_marks`, arms the
   forward slide, and queues `snd_swap`.
 - **`step`** — the flash/fall blocks are unchanged from match3_1 (still

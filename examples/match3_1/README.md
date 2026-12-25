@@ -85,7 +85,7 @@ idle ──(click swaps, match found)──▶ FLASH (marked blink, 36 frames)
 - **`create`** — builds the starting grid (rerolling any tile that would
   complete an immediate match), initializes the state above, and defines
   `find_matches`.
-- **`mouse_left_press`** — selection/deselection logic; on an adjacent
+- **`mouse_left_global_press`** — selection/deselection logic; on an adjacent
   swap it applies the swap, and either arms the flash (`marked`,
   `flash`) or reverts. Input is ignored while a flash or fall is in
   progress, and after the game is won.
@@ -134,7 +134,7 @@ readable diff over the previous.
 - **Android (.apk) / Mobile (Kivy):** **supported** (as of 2026-07-03).
   The exported Kivy runtime renders the game's draw queue (rectangles and
   text, with the y-axis converted to Kivy's bottom-up frame), dispatches
-  taps as the `mouse_left_press` event with room-coordinate
+  taps as the `mouse_left_global_press` event with room-coordinate
   `mouse_x`/`mouse_y` on both Android (inverting the fullscreen scaling
   transform) and desktop Kivy, and — since this game has no keyboard
   events — omits the virtual D-pad overlay that would otherwise cover the

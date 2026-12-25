@@ -670,7 +670,7 @@ def build_t10(root, phase=4, folder="tictactoe_files", draw_colour=True):
     if phase < 3:
         draw += [_cond(f'{name(c, r)} != ""', [act("draw_text", text=name(c, r), x=125 + 100 * c, y=115 + 100 * r)])
                  for c, r in T10_CELLS]
-        ev["mouse_left_press"] = {"actions": [
+        ev["mouse_left_global_press"] = {"actions": [
             _cond(f'{name(c, r)} == "" and {box(c, r)}', [act("set_variable", variable=name(c, r), value='"X"')])
             for c, r in T10_CELLS]}
     else:
@@ -682,7 +682,7 @@ def build_t10(root, phase=4, folder="tictactoe_files", draw_colour=True):
                   [act("set_variable", variable="my_turn", value=0)]),
             _cond("my_turn == 0 and last_round_acted != global.round_number", [
                 act("end_turn"), act("set_variable", variable="last_round_acted", value="global.round_number")])]}
-        ev["mouse_left_press"] = {"actions": [
+        ev["mouse_left_global_press"] = {"actions": [
             _cond(f'{name(c, r)} == "" and my_turn == 1 and {box(c, r)}', [
                 act("set_shared_var_files", name=name(c, r), value="my_mark"), act("end_turn")])
             for c, r in T10_CELLS]}

@@ -94,7 +94,7 @@ clique em tile adjacente
 - **`create`** — mesma semeadura de grade que match3_1, mais
   `sprite_names`, `swap_off`/`swap_speed`/`swap_phase`/`last_swap`/
   `pending_marks`, e a função auxiliar `arm_swap`.
-- **`mouse_left_press`** — a lógica de seleção não muda; uma troca
+- **`mouse_left_global_press`** — a lógica de seleção não muda; uma troca
   adjacente válida agora aplica a troca na grade, calcula
   `pending_marks`, arma o deslize para frente, e enfileira `snd_swap`.
 - **`step`** — os blocos de piscar/queda não mudam em relação a

@@ -169,6 +169,10 @@ Blockly.Blocks['event_mouse'] = {
                 ["Left Button Released", "left_release"],
                 ["Right Button Pressed", "right_press"],
                 ["Right Button Released", "right_release"],
+                ["Left Button Pressed (anywhere)", "left_global_press"],
+                ["Left Button Released (anywhere)", "left_global_release"],
+                ["Right Button Pressed (anywhere)", "right_global_press"],
+                ["Right Button Released (anywhere)", "right_global_release"],
                 ["Mouse Enters", "enter"],
                 ["Mouse Leaves", "leave"]
             ]), "BUTTON");

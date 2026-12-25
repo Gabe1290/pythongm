@@ -88,7 +88,7 @@ idle ──(troca por clique, combinação encontrada)──▶ FLASH (piscar, 3
 - **`create`** — constrói a grade inicial (sorteando novamente
   qualquer tile que completaria uma combinação imediata), inicializa
   o estado acima, e define `find_matches`.
-- **`mouse_left_press`** — lógica de seleção/deseleção; em uma troca
+- **`mouse_left_global_press`** — lógica de seleção/deseleção; em uma troca
   adjacente aplica a troca, e ou arma o piscar (`marked`, `flash`) ou
   reverte. A entrada é ignorada enquanto um piscar ou queda está em
   andamento, e depois que o jogo é vencido.
@@ -138,7 +138,7 @@ As versões pretendem espelhar a progressão maze_1→3: cada uma um diff legív
   03/07/2026). O motor Kivy exportado renderiza a fila de desenho do
   jogo (retângulos e texto, com o eixo y convertido para o sistema de
   baixo para cima do Kivy), despacha toques como o evento
-  `mouse_left_press` com `mouse_x`/`mouse_y` em coordenadas de sala
+  `mouse_left_global_press` com `mouse_x`/`mouse_y` em coordenadas de sala
   tanto no Android (invertendo a transformação de escala de tela
   cheia) quanto no Kivy desktop, e — como este jogo não tem eventos
   de teclado — omite a sobreposição do D-pad virtual que de outra

@@ -86,13 +86,13 @@ level_config = {
 sobre a armadilha abaixo), e define
 `self.target`/`self.moves`/`self.level_num` a partir da tabela acima.
 
-### Movimentos e derrota (novo em `mouse_left_press`)
+### Movimentos e derrota (novo em `mouse_left_global_press`)
 
 Uma troca só consome um movimento se `find_matches` disser que ela
 realmente vai combinar (`if marks: self.moves = self.moves - 1`),
 então uma troca rejeitada que desliza de volta é grátis. Quando
 `self.moves` chega a 0 sem atingir o alvo, `step` define
-`self.lost = True`; `mouse_left_press` verifica essa bandeira
+`self.lost = True`; `mouse_left_global_press` verifica essa bandeira
 **primeiro**, antes da guarda de entrada normal, e transforma
 qualquer clique em `self.restart_room_flag = True` (a mesma bandeira
 que `restart_room` usa), o que reconstrói a sala — e com ela, uma

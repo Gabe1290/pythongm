@@ -367,7 +367,7 @@ def test_clicking_a_fires_its_event_and_the_click_is_swallowed(tmp_path):
 def test_clicking_elsewhere_still_reaches_authored_mouse_events(tmp_path):
     project = _write_project(
         tmp_path, {},
-        other_events={"mouse_left_button": {"actions": [
+        other_events={"mouse_left_global_press": {"actions": [
             _act("set_variable", variable="clicked", value="1")]}})
     seen = {}
 

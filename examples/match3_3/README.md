@@ -82,12 +82,12 @@ event does **not** survive into a later event — see the landmine note
 below), and sets `self.target`/`self.moves`/`self.level_num` from the
 table above.
 
-### Moves and losing (new in `mouse_left_press`)
+### Moves and losing (new in `mouse_left_global_press`)
 
 A swap only consumes a move if `find_matches` says it will actually
 match (`if marks: self.moves = self.moves - 1`), so a rejected swap that
 slides back out is free. When `self.moves` reaches 0 without hitting the
-target, `step` sets `self.lost = True`; `mouse_left_press` checks that
+target, `step` sets `self.lost = True`; `mouse_left_global_press` checks that
 flag **first**, before the normal input guard, and turns any click into
 `self.restart_room_flag = True` (the same flag `restart_room` uses),
 which rebuilds the room — and with it, a fresh `obj_GridManager` instance

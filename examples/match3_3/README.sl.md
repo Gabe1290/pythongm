@@ -84,13 +84,13 @@ definirana v enem dogodku `execute_code`, **ne** preživi v poznejši
 dogodek — glejte opombo o pasti spodaj), in nastavi
 `self.target`/`self.moves`/`self.level_num` iz zgornje tabele.
 
-### Poteze in poraz (novo v `mouse_left_press`)
+### Poteze in poraz (novo v `mouse_left_global_press`)
 
 Zamenjava porabi potezo samo, če `find_matches` pove, da se bo
 dejansko ujemala (`if marks: self.moves = self.moves - 1`), tako da
 je zavrnjena zamenjava, ki zdrsne nazaj, brezplačna. Ko `self.moves`
 doseže 0, ne da bi zadel cilj, `step` nastavi `self.lost = True`;
-`mouse_left_press` to zastavico preveri **najprej**, pred navadno
+`mouse_left_global_press` to zastavico preveri **najprej**, pred navadno
 zaščito vnosa, in vsak klik spremeni v `self.restart_room_flag =
 True` (ista zastavica, ki jo uporablja `restart_room`), kar znova
 zgradi sobo — in z njo svežo instanco `obj_GridManager`, katere

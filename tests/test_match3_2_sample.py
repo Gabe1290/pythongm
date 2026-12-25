@@ -13,7 +13,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = REPO_ROOT / "examples" / "match3_2"
 
-REQUIRED_EVENTS = ("create", "mouse_left_press", "step", "draw")
+REQUIRED_EVENTS = ("create", "mouse_left_global_press", "step", "draw")
 GEM_COLORS = ("red", "blue", "green", "yellow")
 SOUND_NAMES = ("snd_swap", "snd_match", "snd_cascade")
 
@@ -109,7 +109,7 @@ def test_draw_event_uses_sprite_commands_not_color_fills():
 
 
 def test_sound_queue_used_for_swap_match_cascade():
-    mouse_code = _event_code("mouse_left_press")
+    mouse_code = _event_code("mouse_left_global_press")
     step_code = _event_code("step")
     assert "self._sound_queue.append('snd_swap')" in mouse_code
     assert "self._sound_queue.append('snd_match')" in step_code

@@ -98,7 +98,7 @@ clic en tesela adyacente
 - **`create`** — misma siembra de cuadrícula que match3_1, más
   `sprite_names`, `swap_off`/`swap_speed`/`swap_phase`/`last_swap`/
   `pending_marks`, y la función auxiliar `arm_swap`.
-- **`mouse_left_press`** — la lógica de selección no cambia; un
+- **`mouse_left_global_press`** — la lógica de selección no cambia; un
   intercambio adyacente válido ahora aplica el intercambio en la
   cuadrícula, calcula `pending_marks`, arma el deslizamiento hacia
   adelante, y encola `snd_swap`.

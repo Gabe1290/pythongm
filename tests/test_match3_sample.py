@@ -13,7 +13,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SAMPLE = REPO_ROOT / "examples" / "match3_1"
 
-REQUIRED_EVENTS = ("create", "mouse_left_press", "step", "draw")
+REQUIRED_EVENTS = ("create", "mouse_left_global_press", "step", "draw")
 
 
 def _object_data():

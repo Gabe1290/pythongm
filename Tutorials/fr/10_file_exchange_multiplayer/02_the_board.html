@@ -110,10 +110,13 @@
     <h2>Marquer une case au clic</h2>
     <div class="step">
         <p>Un <strong>Si</strong> par case, comparant la position de la
-        souris au rectangle propre à cette case. Case (0,0), entièrement
+        souris au rectangle propre à cette case. Dans l'événement souris,
+        choisissez <strong>Bouton gauche appuyé (n'importe où)</strong> : obj_game
+        n'a pas de sprite, et le simple <strong>Bouton gauche appuyé</strong> ne
+        réagit qu'à un clic sur le sprite de l'objet. Case (0,0), entièrement
         détaillée :</p>
         <div class="blockly-group">
-            <span class="block block-event">Quand souris Left Button Pressed</span><br>
+            <span class="block block-event">Quand souris Bouton gauche appuyé (n'importe où)</span><br>
             <span class="block block-control block-indent">Si <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> alors</span><br>
             <span class="block block-control block-indent2">Définir une variable Variable : cell_0_0 Valeur : <span class="block-text">"X"</span> Portée : self Relatif : non</span>
         </div>

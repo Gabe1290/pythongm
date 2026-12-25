@@ -85,12 +85,12 @@ level_config = {
 sur le piège ci-dessous), et règle `self.target`, `self.moves` et
 `self.level_num` d'après la table ci-dessus.
 
-### Coups et défaite (nouveau dans `mouse_left_press`)
+### Coups et défaite (nouveau dans `mouse_left_global_press`)
 
 Un échange ne consomme un coup que si `find_matches` indique qu'il produira
 réellement un alignement (`if marks: self.moves = self.moves - 1`) ; un échange
 refusé qui repart en glissant est donc gratuit. Quand `self.moves` atteint 0 sans
-que l'objectif soit atteint, `step` met `self.lost = True` ; `mouse_left_press`
+que l'objectif soit atteint, `step` met `self.lost = True` ; `mouse_left_global_press`
 vérifie cet indicateur **en premier**, avant le contrôle d'entrée habituel, et
 transforme n'importe quel clic en `self.restart_room_flag = True` (le même
 indicateur qu'utilise `restart_room`), ce qui reconstruit la salle — et avec

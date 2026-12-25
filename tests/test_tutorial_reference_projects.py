@@ -1195,7 +1195,7 @@ def _t10_connect(tmp_path, phase=4, timeout=8.0):
 def _t10_click(inst, col, row):
     inst.mouse_x = GRID_X0 + col * CELL + CELL // 2
     inst.mouse_y = GRID_Y0 + row * CELL + CELL // 2
-    _t10_run(inst, "mouse_left_press")
+    _t10_run(inst, "mouse_left_global_press")
 
 
 def _t10_move(host, hc, client, cc, who, col, row, timeout=8.0):
@@ -1230,7 +1230,7 @@ def test_t10_phase1_board_is_invisible_without_a_draw_colour_and_visible_with_on
             if f == 3:
                 inst = insts(r, "obj_game")[0]
                 inst.mouse_x, inst.mouse_y = 140, 140
-                inst.action_executor.execute_event(inst, "mouse_left_press", inst._cached_object_data["events"])
+                inst.action_executor.execute_event(inst, "mouse_left_global_press", inst._cached_object_data["events"])
             if f == 6:
                 got["img"] = Image.frombytes("RGB", r.screen.get_size(), pygame.image.tostring(r.screen, "RGB"))
         play(path, script, 7)
@@ -1247,7 +1247,7 @@ def test_t10_phase1_click_marks_an_empty_cell_once(tmp_path):
         inst = insts(r, "obj_game")[0]
         if f in (3, 4):
             inst.mouse_x, inst.mouse_y = 140, 140
-            inst.action_executor.execute_event(inst, "mouse_left_press", inst._cached_object_data["events"])
+            inst.action_executor.execute_event(inst, "mouse_left_global_press", inst._cached_object_data["events"])
             inst.cell_0_0_first = getattr(inst, "cell_0_0", None)
         if f == 3:
             snap["after_first"] = inst.cell_0_0

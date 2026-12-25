@@ -88,7 +88,7 @@ idle ──(kliki zamenjajo, ujemanje najdeno)──▶ FLASH (označene bliskaj
 - **`create`** — zgradi začetno mrežo (znova žreba katero koli
   ploščico, ki bi ustvarila takojšnje ujemanje), inicializira zgornje
   stanje in definira `find_matches`.
-- **`mouse_left_press`** — logika izbire/preklica izbire; ob sosednji
+- **`mouse_left_global_press`** — logika izbire/preklica izbire; ob sosednji
   zamenjavi jo izvede in bodisi sproži bliskanje (`marked`, `flash`)
   bodisi jo razveljavi. Vnos se ignorira, dokler poteka bliskanje ali
   padanje, in po tem, ko je igra zmagana.
@@ -138,7 +138,7 @@ glede na prejšnjo.
 - **Android (.apk) / mobilno (Kivy):** **podprto** (od 03.07.2026).
   Izvožen izvajalnik Kivy izriše vrsto ukazov za risanje igre
   (pravokotnike in besedilo, z osjo y pretvorjeno v Kivyjev okvir od
-  spodaj navzgor), pošilja dotike kot dogodek `mouse_left_press` s
+  spodaj navzgor), pošilja dotike kot dogodek `mouse_left_global_press` s
   koordinatama sobe `mouse_x`/`mouse_y` tako na Androidu (z
   obračanjem transformacije celozaslonskega skaliranja) kot na
   namiznem Kivyju, in — ker ta igra nima dogodkov tipkovnice —

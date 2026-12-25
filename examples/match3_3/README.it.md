@@ -87,14 +87,14 @@ definita in un evento `execute_code` **non** sopravvive in un evento
 successivo — vedi la nota sulla trappola sotto), e imposta
 `self.target`/`self.moves`/`self.level_num` dalla tabella sopra.
 
-### Mosse e sconfitta (nuovo in `mouse_left_press`)
+### Mosse e sconfitta (nuovo in `mouse_left_global_press`)
 
 Uno scambio consuma una mossa solo se `find_matches` dice che
 produrrà effettivamente un allineamento
 (`if marks: self.moves = self.moves - 1`), quindi uno scambio
 rifiutato che scivola indietro è gratuito. Quando `self.moves`
 raggiunge 0 senza raggiungere l'obiettivo, `step` imposta
-`self.lost = True`; `mouse_left_press` controlla quel flag **per
+`self.lost = True`; `mouse_left_global_press` controlla quel flag **per
 primo**, prima della normale guardia di input, e trasforma qualsiasi
 clic in `self.restart_room_flag = True` (lo stesso flag che usa
 `restart_room`), che ricostruisce la stanza — e con essa, una nuova

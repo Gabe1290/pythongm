@@ -1135,23 +1135,16 @@ class ActionExecutor(DrawingMixin, MovementMixin, ScoreLivesHealthMixin, RoomMix
             if check == "Right button pressed":
                 return bool(buttons[2])
             if check == "Over object":
-                # A spriteless instance has no visual footprint, so the mouse
-                # can never be "over" it. (Only treat an *explicit* sprite=None
-                # as footprint-less; an instance with no sprite attribute at all
-                # falls back to the cached-size box.)
-                _missing = object()
-                if getattr(instance, 'sprite', _missing) is None:
-                    return False
                 mx, my = pygame.mouse.get_pos()
                 # Screen -> room space (L6, docs/FULL_AUDIT_2026-09-07.md) --
                 # instance.x/y are room coordinates, so a scrolled view's
                 # offset must be undone before comparing.
                 if self.game_runner and self.game_runner.current_room:
                     mx, my = self.game_runner.current_room.screen_to_room(mx, my)
-                width = getattr(instance, '_cached_width', 32)
-                height = getattr(instance, '_cached_height', 32)
-                return (instance.x <= mx < instance.x + width and
-                        instance.y <= my < instance.y + height)
+                # The same "over" rule as the mouse events (sprite origin and
+                # collision box; a spriteless instance is never under the mouse).
+                from runtime.input_handler import point_over_instance
+                return point_over_instance(instance, mx, my)
             # "In region" has no region parameters in the editor, so it is not
             # evaluable; fall through to False.
             return False

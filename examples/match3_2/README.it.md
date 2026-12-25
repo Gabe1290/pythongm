@@ -97,7 +97,7 @@ clic su tessera adiacente
 - **`create`** — stessa inizializzazione griglia di match3_1, più
   `sprite_names`, `swap_off`/`swap_speed`/`swap_phase`/`last_swap`/
   `pending_marks`, e la funzione ausiliaria `arm_swap`.
-- **`mouse_left_press`** — la logica di selezione è invariata; uno
+- **`mouse_left_global_press`** — la logica di selezione è invariata; uno
   scambio adiacente valido ora applica lo scambio nella griglia,
   calcola `pending_marks`, arma lo scivolamento in avanti, e mette in
   coda `snd_swap`.
