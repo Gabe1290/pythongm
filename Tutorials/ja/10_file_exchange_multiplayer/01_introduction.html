@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .history { background-color: #eef2fb; padding: 10px; border-left: 4px solid #5b67a5; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>ターン制のマルチプレイ: ファイル交換で三目並べ</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/10_file_exchange_multiplayer.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128196;</p>
+        <p><strong>プレイヤー 2 人、共有フォルダー 1 つ、じかの接続はなし。</strong></p>
+        <p>別のコンピューターにいる友だちと三目並べをしましょう &mdash; 手は、
+        ネットワークのじかの接続ではなく、共有ドライブの小さなファイルとして
+        行き来します。</p>
+    </div>
+
+    <h2>作るもの</h2>
+    <p>2 人で遊ぶ三目並べです。1 台のコンピューターがホストになり、もう 1 台が参加します。
+    そして、どの手も、両方のコンピューターから使える共有フォルダーに書きこまれ (そこから読まれ) ます
+    &mdash; 2 台のあいだにじかの接続はまったくありません。
+    どの段階の終わりにもゲームを遊べるので、いつでも手を止めて
+    ためしてみることができます。</p>
+
+    <div class="history">
+        <strong>これは新しい考えではありません。</strong> だれもがいつもインターネットに
+        つながっていたわけではないころ、マルチプレイのゲームのいくつもの種類が、
+        まさにこのしくみで動いていました: プレイヤーの番はファイルに書かれ、
+        次のプレイヤーに手わたされ (または共有され)、ゲームはそのときのファイルを読んだのです。
+        <strong>VGA Planets</strong> (1992 年) や <strong>Stars!</strong>
+        (1995 年) のようなクラシックな戦略ゲームがこのしくみで動いていましたし、考えそのものはもっと昔にさかのぼります
+        &mdash; 郵便で遊ぶゲームです。そこでは人間の「審判」が、どのプレイヤーの手も郵便で集め、
+        結果を郵便で送り返しました。わたしたちは、同じ考えの小さな、いまのやり方の版を作ります。
+    </div>
+
+    <h2>このチュートリアルの進め方</h2>
+
+    <div class="phase">
+        <strong>段階 1 &mdash; 盤</strong><br>
+        クリックすると X が置ける 3&times;3 のマス目を作ります。ネットワークは
+        まだありません &mdash; まずは全部ひとりでテストします。
+    </div>
+
+    <div class="phase">
+        <strong>段階 2 &mdash; ゲームをホストする / ゲームに参加する</strong><br>
+        共有フォルダーで 2 台のコンピューターをつなぎ、自分が X と O の
+        どちらで遊ぶのかを知ります。
+    </div>
+
+    <div class="phase">
+        <strong>段階 3 &mdash; 本当に番を交代する</strong><br>
+        番のプレイヤーだけがクリックでき、その手を送り、
+        両方のコンピューターが起こったことに同意したら盤を描き直すようにします。
+    </div>
+
+    <div class="phase">
+        <strong>段階 4 &mdash; 勝ちと、もう一度遊ぶこと</strong><br>
+        3 つ並んだかを調べ、勝った人を知らせ、2 人とも
+        新しいゲームを始められるようにします。
+    </div>
+
+    <h2>学ぶこと</h2>
+    <ul>
+        <li><strong>ゲームをホストする (ファイル交換)</strong> /
+        <strong>ゲームに参加する (ファイル交換)</strong> のアクションと、この
+        拡張機能がじかの接続ではなく共有フォルダーを使う理由</li>
+        <li><code>global.player_id</code> や
+        <code>global.round_number</code> のような、自分がだれかを表すグローバル変数を読むこと</li>
+        <li><strong>共有変数を設定 (ファイル
+        交換)</strong> で手を用意し、<strong>ターンを終了 (ファイル
+        交換)</strong> で送ること</li>
+        <li><strong>ラウンド終了</strong> のイベントに反応して、番が確定したら
+        盤を描き直すこと</li>
+        <li><strong>もし</strong> のアクションで、だれの番かによって分けること</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>始める前に:</strong> このチュートリアルでは <em>File Exchange
+        Multiplayer</em> の拡張機能を使います。これは、自分でオンにするまでオフになっています。
+        <strong>ツール</strong> &rarr; <strong>設定...</strong> &rarr;
+        <strong>拡張機能</strong> を開いてオンにし、IDE を再起動します。それから、
+        プロジェクトで <strong>ファイル</strong> &rarr; <strong>プロジェクト設定...</strong> を開き、
+        <strong>拡張機能</strong> の下でチェックします。これをしないと、ホスト/参加/ターンを終了 の
+        ブロックは出てきません。オンにすると、完成したゲームが「ようこそ」のタブに
+        <strong>ファイル交換 — 三目並べ</strong> (<code>fichier_1</code> の見本) として出ます。
+    </div>
+
+    <div class="highlight">
+        <strong>かかる時間:</strong> 25&ndash;30 分ほど。
+        <strong>注意:</strong> 段階 1 と段階 2 のほとんどは、ひとりで作って
+        テストできます。段階 2&ndash;4 をすっかりテストするには、2 台目のコンピューター
+        (または友だち) と、両方のコンピューターから使える共有フォルダーが必要です。
+        1 台のコンピューターで、2 回起動して両方のキーを自分で押し、両方の役を
+        ためすこともできます。付属の <code>fichier_1</code> の見本
+        (このゲームの完成版) も、同じようにひとりでテストできます。
+    </div>
+
+    <div class="info">
+        <strong>準備はいいですか？</strong>「次へ ＞」をクリックして、作り始めましょう。
+    </div>
+</body>
+</html>

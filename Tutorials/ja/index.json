@@ -113,6 +113,19 @@
         "04_catching_and_crashing.html",
         "05_winning.html"
       ]
+    },
+    {
+      "title": "ターン制のマルチプレイ: ファイル交換で三目並べ",
+      "folder": "10_file_exchange_multiplayer",
+      "description": "共有フォルダーのファイルで手をやりとりして、2 台のコンピューターで三目並べをします",
+      "thumbnail": "thumbnails/10_file_exchange_multiplayer.png",
+      "pages": [
+        "01_introduction.html",
+        "02_the_board.html",
+        "03_host_and_join.html",
+        "04_taking_turns.html",
+        "05_winning_and_playing_again.html"
+      ]
     }
   ]
 }

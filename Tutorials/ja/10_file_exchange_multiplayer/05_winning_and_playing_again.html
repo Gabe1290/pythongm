@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.lines { border-collapse: collapse; margin: 8px 0; }
+        table.lines td, table.lines th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 4: 勝ちと、もう一度遊ぶこと</h1>
+
+    <p>最後の部分です: 印が 3 つ並んだかを調べ、両方の画面で勝った人を知らせ、
+    2 人ともやり直せるようにします。</p>
+
+    <h2>1 本の線を調べる</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_game</code> に <strong>ラウンド終了</strong> のイベントを加え、
+            上の行 (<code>cell_0_0</code>、<code>cell_1_0</code>、<code>cell_2_0</code>) を
+            調べる次のものを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">ラウンド終了</span><br>
+            <span class="block block-control block-indent">もし <span class="block-text">global.cell_0_0 == global.cell_1_0 and global.cell_1_0 == global.cell_2_0 and global.cell_0_0 != 0</span> なら</span><br>
+            <span class="block block-control block-indent2">変数を設定 変数: winner 値: <span class="block-text">global.cell_0_0</span> 範囲: 自分 相対: オフ</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>何をしているのか:</strong> 線の 3 つのマスに <em>同じ</em> 印があり、
+            その共有変数が本当に設定されているなら (思い出してください、まださわっていないものは
+            空ではなく数の <code>0</code> として読まれます)、だれかがこの線で
+            勝ったのです &mdash; <code>winner</code> は、その印になります。
+        </div>
+    </div>
+
+    <h2>ほかの 7 本の線を調べる</h2>
+    <div class="step">
+        <p>次のそれぞれの線でも、まったく同じ形をくり返します &mdash;
+        3 つのマスの名前が全部等しく、<code>0</code> ではないこと:</p>
+        <table class="lines">
+            <tr><th>線</th><th>マス A</th><th>マス B</th><th>マス C</th></tr>
+            <tr><td>真ん中の行</td><td>cell_0_1</td><td>cell_1_1</td><td>cell_2_1</td></tr>
+            <tr><td>下の行</td><td>cell_0_2</td><td>cell_1_2</td><td>cell_2_2</td></tr>
+            <tr><td>左の列</td><td>cell_0_0</td><td>cell_0_1</td><td>cell_0_2</td></tr>
+            <tr><td>真ん中の列</td><td>cell_1_0</td><td>cell_1_1</td><td>cell_1_2</td></tr>
+            <tr><td>右の列</td><td>cell_2_0</td><td>cell_2_1</td><td>cell_2_2</td></tr>
+            <tr><td>ななめ &#8598;&#8600;</td><td>cell_0_0</td><td>cell_1_1</td><td>cell_2_2</td></tr>
+            <tr><td>ななめ &#8599;&#8601;</td><td>cell_2_0</td><td>cell_1_1</td><td>cell_0_2</td></tr>
+        </table>
+        <p style="font-style: italic;"><strong>ラウンド終了</strong> のイベントに、全部で
+        8 つの <strong>もし</strong> のブロックです &mdash; 入力するのはたいへんですが、
+        どれも最初のものと同じ形です (付属の <code>fichier_1</code> の見本の盤の配置とも
+        まったく同じなので、見くらべることもできます)。</p>
+    </div>
+
+    <h2>勝った人を表示する</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_game</code> の <strong>作成されたとき</strong> のイベントに加えます:
+            <code>winner</code> を <code>""</code> にします (前のゲームの勝ちが
+            残らないように)</li>
+            <li><strong>描画するとき</strong> のイベントの、段階 1&ndash;3 の
+            すべてのあとに加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">もし <span class="block-text">winner != ""</span> なら</span><br>
+            <span class="block block-draw block-indent">テキストを描画 <span class="block-text">winner + " wins! Press SPACE to play again."</span> x:<span class="block-num">20</span> y:<span class="block-num">430</span></span>
+        </div>
+    </div>
+
+    <h2>もう一度遊ぶ</h2>
+    <div class="step">
+        <p>勝った人が決まったら、どちらのプレイヤーもやり直せます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: スペース</span><br>
+            <span class="block block-control block-indent">もし <span class="block-text">winner != ""</span> なら</span><br>
+            <span class="block block-network block-indent2">ゲームから抜ける (ファイル交換)</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>何をしているのか:</strong> <strong>ゲームから抜ける (ファイル
+            交換)</strong> は、相手のプレイヤーのファイルにはさわらずに、このセッションを
+            きれいに終わらせます。両方のコンピューターで (段階 2 の) <strong>H</strong> か
+            <strong>J</strong> をもう一度押すと、新しいゲームが始まります &mdash;
+            プロジェクト全体を再起動せずに、本当にきれいな再戦をしたいなら、9 つの
+            <code>cell_*</code> の変数と <code>winner</code> ももどす必要があります
+            (下の「次はこれをためしてみよう」に残しておきます)。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">完成したゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>両方のコンピューターで F5 を押しましょう！</strong></p>
+        <ul>
+            <li>段階 2 と同じようにホストと参加をします</li>
+            <li>段階 3 と同じように、X、次に O と番を交代します</li>
+            <li>3 つ並べる &rarr; 両方の画面で勝った人が知らされます</li>
+            <li><strong>スペース</strong> を押し、もう一度 H/J を押すと、新しいゲームで遊べます</li>
+        </ul>
+    </div>
+
+    <h2>ファイル交換のマルチプレイゲームができました！</h2>
+    <p>これで、ターン制のマルチプレイのひとまわりが完成しました。何十年も前に
+    <strong>VGA Planets</strong> のようなゲームが使ったのと同じ考えです &mdash; じかの
+    接続も、ファイアウォールの問題もなく、共有フォルダーのファイルだけです:</p>
+    <ul>
+        <li>じかの接続ではなく、共有フォルダーでホストと参加をすること</li>
+        <li>手を用意して、<strong>ターンを終了 (ファイル交換)</strong> で送ること</li>
+        <li>だれの番かによって分け、番でないときはパスすること</li>
+        <li><strong>ラウンド終了</strong> に反応して、コンピューターどうしをそろえること</li>
+        <li>完全な勝ちの確かめと、もう一度遊ぶ方法</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>次はこれをためしてみよう:</strong> <strong>ゲームから抜ける (ファイル
+        交換)</strong> のときに 9 つの <code>cell_*</code> の変数と <code>winner</code> を
+        もどして、再起動なしで本当の再戦ができるようにする。だれかが時間をかけすぎたときのために
+        「プレイヤーがラウンドをスキップ」のメッセージを加える。
+        または、もう 1 つの共有変数を使って、何回かのゲームを通したスコアをつける。
+    </div>
+</body>
+</html>

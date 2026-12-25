@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: 盤</h1>
+
+    <p>ネットワークの前に、クリックできる三目並べの盤を作りましょう
+    &mdash; 全部このコンピューターの中だけで、すぐにひとりでテストできます。このゲームの
+    すべては <strong>1 つのオブジェクト</strong>、<code>obj_game</code> にあります
+    &mdash; 盤全体を描き、(段階 2 からは) ホストや参加もするので、
+    ほかに盤のようすを知る必要のあるものはありません。</p>
+
+    <h2>新しいプロジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>ファイル &gt; 新しいプロジェクト...</code> を選びます</li>
+            <li>名前を <strong>TicTacToeFiles</strong> にします</li>
+            <li><strong>テンプレート</strong> では <strong>「空のプロジェクト」</strong> を選びます</li>
+        </ol>
+    </div>
+
+    <h2>ゲームのオブジェクトを作り、ルームを用意する</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &rarr; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_game</code> にします。スプライトはいりません (見えないままにします)</li>
+            <li><strong>ルーム</strong> を右クリック &rarr; <strong>新しいルームを作成...</strong> を選び、名前を <code>room_board</code> にします</li>
+            <li><code>room_board</code> を選び、<strong>プロパティ</strong> のパネルで
+            <strong>幅</strong> と <strong>高さ</strong> を <code>480</code> にします (480&times;480 のルーム)</li>
+            <li><code>room_board</code> のどこかに、<code>obj_game</code> の
+            <strong>インスタンスを 1 つ</strong> 置きます</li>
+        </ol>
+    </div>
+
+    <h2>9 つのマスを記録する</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_game</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+            <li>9 つの変数を空にする <strong>作成されたとき</strong> のイベントを加えます
+            &mdash; <code>cell_0_0</code>、
+            <code>cell_1_0</code>、<code>cell_2_0</code>、
+            <code>cell_0_1</code>、<code>cell_1_1</code>、
+            <code>cell_2_1</code>、<code>cell_0_2</code>、
+            <code>cell_1_2</code>、<code>cell_2_2</code> (列、そのあと
+            行) &mdash; それぞれに <strong>変数を設定</strong> のブロックを 1 つずつ使います:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-control block-indent">変数を設定 変数: cell_0_0 値: <span class="block-text">""</span> 範囲: 自分 相対: オフ</span><br>
+            <span class="block block-control block-indent">変数を設定 変数: cell_1_0 値: <span class="block-text">""</span> 範囲: 自分 相対: オフ</span><br>
+            <span class="block block-control block-indent">... (9 つ全部)</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>なぜ 9 つのオブジェクトではなく、9 つのふつうの変数なのですか？</strong>
+            このエンジンでは、2 つのちがうインスタンスが、計算で作った名前を
+            おたがいにわたして読み書きする方法がありません &mdash; 使えるのは
+            <code>self</code>、<code>global</code>、そして (衝突のときの)
+            <code>other</code> だけです。1 つのオブジェクトに、それぞれ決まった名前をもつ
+            9 つの変数を置けば、その問題はまったく起こりません: 下のどのアクションも、
+            自分の言うマスの名前をそのまま書くだけです。
+        </div>
+    </div>
+
+    <h2>マス目を描く</h2>
+    <div class="step">
+        <p>(90, 90) から始まる 300&times;300 の盤 &mdash; 100 ピクセルの列が 3 つ、
+        100 ピクセルの行が 3 つです:</p>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-draw block-indent">描画色を設定 色: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-draw block-indent">線を描画 X1: <span class="block-num">190</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">190</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">線を描画 X1: <span class="block-num">290</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">290</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">線を描画 X1: <span class="block-num">90</span> Y1: <span class="block-num">190</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">190</span></span><br>
+            <span class="block block-draw block-indent">線を描画 X1: <span class="block-num">90</span> Y1: <span class="block-num">290</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">290</span></span>
+        </div>
+        <p><strong>先に描画色を設定しましょう！</strong> 線と文字は、ほかの色を言わないかぎり黒で描かれます。そして、新しいルームも黒です &mdash;
+        描画するときのイベントのいちばん上に、白の <strong>描画色を設定</strong> のブロックがないと、画面には何も見えません。
+        色は、あとに続くどの描画のブロックにも使われます。あとの段階で加える印やメッセージも同じです。</p>
+    </div>
+
+    <h2>クリックでマスに印をつける</h2>
+    <div class="step">
+        <p>マス 1 つごとに <strong>もし</strong> を 1 つ使い、マウスの位置が
+        そのマスの長方形の中かを調べます。マウスのイベントでは
+        <strong>左ボタンを押した（どこでも）</strong> を選びます: obj_game にはスプライトがなく、
+        ふつうの <strong>左ボタンを押した</strong> は、オブジェクト自身のスプライトの上で
+        クリックしたときにしか実行されないからです。マス (0,0) をすっかり書くと:</p>
+        <div class="blockly-group">
+            <span class="block block-event">マウスのとき 左ボタンを押した（どこでも）</span><br>
+            <span class="block block-control block-indent">もし <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> なら</span><br>
+            <span class="block block-control block-indent2">変数を設定 変数: cell_0_0 値: <span class="block-text">"X"</span> 範囲: 自分 相対: オフ</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">ほかの 8 つも、まったく
+        同じ形をくり返します。それぞれ、自分の変数と自分の長方形を調べます:</p>
+        <table class="cells">
+            <tr><th>マス</th><th>x の範囲</th><th>y の範囲</th></tr>
+            <tr><td>cell_1_0</td><td>190&ndash;290</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_2_0</td><td>290&ndash;390</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_0_1</td><td>90&ndash;190</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_1_1</td><td>190&ndash;290</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_2_1</td><td>290&ndash;390</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_0_2</td><td>90&ndash;190</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_2</td><td>190&ndash;290</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_2_2</td><td>290&ndash;390</td><td>290&ndash;390</td></tr>
+        </table>
+        <p style="font-style: italic;">いまは X だけです &mdash; 本当の 2 人のプレイヤーのために
+        X と O を交代させるのは、段階 3 で加えます。</p>
+    </div>
+
+    <h2>それぞれの印を描く</h2>
+    <div class="step">
+        <p>もう一度マス (0,0) をすっかり書くと &mdash; 文字はマスのだいたい
+        真ん中に置きます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-control block-indent">もし <span class="block-text">cell_0_0 != ""</span> なら</span><br>
+            <span class="block block-draw block-indent2">テキストを描画 <span class="block-text">cell_0_0</span> x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">ほかの 8 つも同じ形です (上の表に合わせて、
+        列ごとに x に 100、行ごとに y に 100 を足します)。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">盤をテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>どこかのマスをクリック &rarr; <strong>X</strong> が出ます</li>
+            <li>もう一度クリック &rarr; 何も起こりません (もう印がついています)</li>
+            <li>番の交代も、相手も、まだありません &mdash; それは次です</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、2 台のコンピューターをつなぎましょう。
+    </div>
+</body>
+</html>

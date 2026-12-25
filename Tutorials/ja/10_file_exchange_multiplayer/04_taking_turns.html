@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: 本当に番を交代する</h1>
+
+    <p>いまは、マスをクリックしても <em>自分の</em> 画面でしか変わりません。
+    この段階では、クリックが共有フォルダーを通って伝わるようにして、
+    <strong>両方の</strong> コンピューターの盤が同じになるようにします &mdash; そして、
+    番のプレイヤーだけがクリックできるようにします。</p>
+
+    <h2>だれの番かを記録する</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_game</code> の (段階 1 の) <strong>作成されたとき</strong> のイベントに加えます:
+            <code>last_round_acted</code> を <code>0</code> に、<code>my_turn</code> を <code>0</code> にします</li>
+            <li><strong>ステップごと</strong> のイベントを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">もし <span class="block-text">(global.round_number mod 2 == 1 and my_mark == "X") or (global.round_number mod 2 == 0 and my_mark == "O")</span> なら</span><br>
+            <span class="block block-control block-indent">変数を設定 変数: my_turn 値: <span class="block-text">1</span> 範囲: 自分 相対: オフ</span><br>
+            <span class="block block-control">でなければ</span><br>
+            <span class="block block-control block-indent">変数を設定 変数: my_turn 値: <span class="block-text">0</span> 範囲: 自分 相対: オフ</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">最初に発表される
+        ラウンドは 0 ではなく、ラウンド <strong>1</strong> です &mdash; だから X (ホスト) は
+        奇数のラウンド、O は偶数のラウンドに打ちます。</p>
+        <p style="margin-top: 4px;">同じ <strong>ステップごと</strong> のイベントの、
+        すぐあとに: 番では <em>ない</em> プレイヤーも、何かを送らなければなりません。
+        そうしないと、ラウンドは毎回、締め切りまでずっと待ち続けてしまいます:</p>
+        <div class="blockly-group">
+            <span class="block block-control">もし <span class="block-text">my_turn == 0 and last_round_acted != global.round_number</span> なら</span><br>
+            <span class="block block-network block-indent">ターンを終了 (ファイル交換)</span><br>
+            <span class="block block-control block-indent">変数を設定 変数: last_round_acted 値: <span class="block-text">global.round_number</span> 範囲: 自分 相対: オフ</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>何をしているのか:</strong> 「パス」です &mdash; 何も用意しないまま、
+            ラウンドごとに 1 回送ります (<code>last_round_acted</code> のおかげで、
+            毎フレーム送ることはありません)。番のプレイヤーは、かわりに本当の手を、
+            下のクリックの処理から送ります。
+        </div>
+    </div>
+
+    <h2>クリックの処理を書き直す</h2>
+    <div class="step">
+        <p>段階 1 の 9 つのクリックの確かめを、どれも
+        <code>my_turn == 1</code> で守り、このコンピューターだけの
+        <strong>変数を設定</strong> を、本当のネットワークへの書きこみ + 送信に取りかえます。
+        マス (0,0) をすっかり書くと:</p>
+        <div class="blockly-group">
+            <span class="block block-event">マウスのとき 左ボタンを押した（どこでも）</span><br>
+            <span class="block block-control block-indent">もし <span class="block-text">cell_0_0 == "" and my_turn == 1 and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> なら</span><br>
+            <span class="block block-network block-indent2">共有変数を設定 (ファイル交換)
+            名前:<span class="block-text">cell_0_0</span>
+            値:<span class="block-text">my_mark</span></span><br>
+            <span class="block block-network block-indent2">ターンを終了 (ファイル交換)</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">ほかの 8 つも同じ形です
+        &mdash; 段階 1 の表と同じ長方形で、それぞれ自分のマスの名前を
+        そのまま書きこみます。</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>何をしているのか:</strong> 番のプレイヤーが、自分の印を、
+            そのマスの共有変数にその名前のまま書きこみます
+            (<strong>名前</strong> のパラメーターには、ここではいつもふつうに入力した
+            名前を書き、計算した式は使いません)。そのあと <strong>ターンを終了
+            (ファイル交換)</strong> で送ります。
+        </div>
+    </div>
+
+    <h2>自分の予想ではなく、発表された盤から描く</h2>
+    <div class="step">
+        <p>段階 1 の、それぞれのマスを描く確かめを取りかえます &mdash; このコンピューターだけの版ではなく、
+        <em>共有</em> の版を読むのです。まだだれも設定していない共有変数は、空の文字列ではなく
+        数の <code>0</code> として読まれます。マス (0,0):</p>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-control block-indent">もし <span class="block-text">global.cell_0_0 != 0</span> なら</span><br>
+            <span class="block block-draw block-indent2">テキストを描画 <span class="block-text">global.cell_0_0</span> x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">ほかの 8 つも同じ形で、位置も段階 1 と
+        同じです。</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>何をしているのか:</strong> <strong>共有変数を設定 (ファイル交換)</strong>
+            で設定した変数は、<em>どこでも</em>、どのコンピューターでも、
+            <code>global.&lt;名前&gt;</code> として読めます &mdash; 取ってくるための
+            アクションはいりません。ただし、名前がここの <code>cell_0_0</code> のように
+            そのまま書いたものの場合です (位置から作るような、実行中に作る名前なら、
+            <strong>共有変数を読む (ファイル交換)</strong> が必要です。
+            このアクションの <strong>共有名</strong> の欄には式が書けるからです)。
+            それに、これが効くのは、ホストが実際にラウンドを発表してからです
+            &mdash; クリックしたしゅんかんではありません。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">本当の番の交代をテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>両方のコンピューターで F5 を押し、段階 2 と同じようにホストと参加をしましょう！</strong></p>
+        <ul>
+            <li>番のプレイヤーだけがマスをクリックできます</li>
+            <li>印は、ラウンドが終わってから <strong>両方の</strong> 画面に出ます
+            &mdash; 自分の画面にも、すぐには出ません</li>
+            <li>番は自動的に交代します: X、次に O、次に X&hellip;</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、勝った人を調べ、2 人がもう一度遊べるようにしましょう。
+    </div>
+</body>
+</html>

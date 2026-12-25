@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: ゲームをホストする / ゲームに参加する</h1>
+
+    <p>では、共有フォルダーで 2 台のコンピューターをつなぎましょう。1 台は
+    <strong>ホスト</strong> (審判) になり、もう 1 台は <strong>参加</strong> します。
+    下のことも全部、段階 1 と同じオブジェクトの <code>obj_game</code> に
+    加えます。</p>
+
+    <div class="info">
+        <strong>始める前に:</strong> 両方のコンピューターから使えて、書きこめる
+        フォルダーを選びます &mdash; 共有ネットワークドライブか、(まずひとりで
+        つなぎ方を作ってテストするなら) ゲームを実行する場所のとなりに作られる、
+        ただのフォルダー名でかまいません。下の 2 つのアクションには
+        <code>tictactoe_files</code> と書きます &mdash; 本当に 2 台で
+        遊ぶときは、両方のコンピューターから使えるパス (割り当てたドライブ文字や、
+        <code>\\server\share\tictactoe</code> のような UNC パス) に変えます。
+    </div>
+
+    <h2>H キーでホスト、J キーで参加</h2>
+    <div class="step">
+        <p>まったく同じプロジェクトを両方のコンピューターで実行し、それぞれで
+        ちがうキーを押します。どちらの分かれ道でも、このコンピューターの印を
+        <code>my_mark</code> に 1 回だけ決めます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: H</span><br>
+            <span class="block block-network block-indent">ゲームをホストする (ファイル交換)
+            共有フォルダー:<span class="block-text">tictactoe_files</span>
+            最大プレイヤー数:<span class="block-num">2</span>
+            プレイヤー名:<span class="block-text">Player 1</span></span><br>
+            <span class="block block-control block-indent">変数を設定 変数: my_mark 値: <span class="block-text">"X"</span> 範囲: 自分 相対: オフ</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: J</span><br>
+            <span class="block block-network block-indent">ゲームに参加する (ファイル交換)
+            共有フォルダー:<span class="block-text">tictactoe_files</span>
+            プレイヤー名:<span class="block-text">Player 2</span></span><br>
+            <span class="block block-control block-indent">変数を設定 変数: my_mark 値: <span class="block-text">"O"</span> 範囲: 自分 相対: オフ</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>なぜメニューではなくキーなのですか？</strong> まったく同じプロジェクトで
+            両方の役をテストするには、これがいちばんかんたんだからです &mdash; 1 台で H、
+            もう 1 台で J を押します (または、1 台のコンピューターで 2 つの「ゲームをテスト」の
+            ウィンドウを開いて両方押します。付属の <code>fichier_1</code>
+            の見本も、そうしてすぐにひとりで確かめられます)。本物の教室のゲームなら、
+            タイトル画面で「ホストする？ 参加する？」とたずねるかもしれませんが、それは見た目の
+            仕上げで、このチュートリアルで教えることではありません。
+        </div>
+    </div>
+
+    <h2>つながりのようすを表示する</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_game</code> の <strong>描画するとき</strong> のイベントの、
+            段階 1 のマス目を描く部分の前に、次のものを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-control block-indent">もし <span class="block-text">global.waiting_for_players == 1</span> なら</span><br>
+            <span class="block block-draw block-indent2">テキストを描画 <span class="block-text">Waiting for opponent...</span> x:<span class="block-num">90</span> y:<span class="block-num">40</span></span><br>
+            <span class="block block-draw block-indent2">イベントを終了</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-draw">テキストを描画 <span class="block-text">"You are " + my_mark</span> x:<span class="block-num">90</span> y:<span class="block-num">40</span></span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>何をしているのか:</strong> <code>global.waiting_for_players</code>
+            は、ゲームのプレイヤーが <strong>最大プレイヤー数</strong> の設定 (ここでは 2) に
+            なるまで <code>1</code>、なったら <code>0</code> です
+            &mdash; プレイヤーを自分で数える必要はありません。
+            <strong>イベントを終了</strong> は、まだ待っているあいだ、マス目をまったく
+            描かないようにします。付属の見本も、だれかがつながるまで
+            「H を押す / J を押す」の画面を出し続けるのに同じやり方を使っています。
+            <code>global.player_id</code> は自動的に決まります: ホストは
+            いつも <code>0</code> で、参加するプレイヤーはそこから 1 つずつ
+            増えます &mdash; ここでは直接は使いません。
+            <code>my_mark</code> が同じ情報をもう持っているからです。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">つながりをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>2 台のコンピューターで F5 を押しましょう！</strong></p>
+        <ul>
+            <li>1 台で <strong>H</strong>、もう 1 台で <strong>J</strong> を押します</li>
+            <li>どちらも「Waiting for opponent...」が消えて、
+            「You are X」/「You are O」と、そのあとに盤が出るはずです</li>
+            <li>ホストに届かないときも、ゲームはひとり用として動き続けます
+            &mdash; 止まったり、こわれたりすることはありません</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、2 台のコンピューターで本当に遊べる盤にしましょう。
+    </div>
+</body>
+</html>
