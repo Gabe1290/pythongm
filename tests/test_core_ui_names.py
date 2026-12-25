@@ -16,7 +16,8 @@ sys.path.insert(0, str(ROOT))
 from config.ui_names import LANGUAGES, all_tables, language_table  # noqa: E402
 
 KINDS = {"core.action", "core.action_description", "core.param", "core.param_description",
-         "core.choice", "core.event", "core.event_description", "core.category"}
+         "core.choice", "core.event", "core.event_description", "core.category",
+         "core.mouse_event", "core.mouse_event_description", "core.mouse_category"}
 PRESENT = [lang for lang in LANGUAGES if language_table(lang)]
 
 

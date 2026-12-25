@@ -93,7 +93,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'press',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Left Button>',
-            'description': 'Left mouse button pressed',
+            'description': 'Left button pressed over the instance',
             'icon': '🖱️',
         },
         {
@@ -104,7 +104,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'release',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Left Released>',
-            'description': 'Left mouse button released',
+            'description': 'Left button released over the instance',
             'icon': '🖱️',
         },
         {
@@ -115,7 +115,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'down',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Left Down>',
-            'description': 'Left mouse button held down',
+            'description': 'Left button held down over the instance',
             'icon': '🖱️',
         },
     ])
@@ -130,7 +130,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'press',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Right Button>',
-            'description': 'Right mouse button pressed',
+            'description': 'Right button pressed over the instance',
             'icon': '🖱️',
         },
         {
@@ -141,7 +141,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'release',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Right Released>',
-            'description': 'Right mouse button released',
+            'description': 'Right button released over the instance',
             'icon': '🖱️',
         },
         {
@@ -152,7 +152,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'down',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Right Down>',
-            'description': 'Right mouse button held down',
+            'description': 'Right button held down over the instance',
             'icon': '🖱️',
         },
     ])
@@ -167,7 +167,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'press',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Middle Button>',
-            'description': 'Middle mouse button pressed',
+            'description': 'Middle button pressed over the instance',
             'icon': '🖱️',
         },
         {
@@ -178,7 +178,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'release',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Middle Released>',
-            'description': 'Middle mouse button released',
+            'description': 'Middle button released over the instance',
             'icon': '🖱️',
         },
     ])
@@ -193,7 +193,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'wheel',
             'category': 'Mouse Wheel',
             'display_name': 'Mouse <Wheel Up>',
-            'description': 'Mouse wheel scrolled up',
+            'description': 'Mouse wheel turned up, anywhere',
             'icon': '🖱️',
         },
         {
@@ -204,7 +204,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'wheel',
             'category': 'Mouse Wheel',
             'display_name': 'Mouse <Wheel Down>',
-            'description': 'Mouse wheel scrolled down',
+            'description': 'Mouse wheel turned down, anywhere',
             'icon': '🖱️',
         },
     ])
@@ -217,7 +217,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'enter',
             'category': 'Mouse Movement',
             'display_name': 'Mouse <Enter>',
-            'description': 'Mouse cursor enters the object',
+            'description': 'The pointer moves onto the instance',
             'icon': '🖱️',
         },
         {
@@ -226,7 +226,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'leave',
             'category': 'Mouse Movement',
             'display_name': 'Mouse <Leave>',
-            'description': 'Mouse cursor leaves the object',
+            'description': 'The pointer moves off the instance',
             'icon': '🖱️',
         },
         {
@@ -235,7 +235,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'hover',
             'category': 'Mouse Movement',
             'display_name': 'Mouse <Hover>',
-            'description': 'Mouse cursor over the object',
+            'description': 'The pointer is over the instance (every step)',
             'icon': '🖱️',
         },
         {
@@ -244,7 +244,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'move',
             'category': 'Mouse Movement',
             'display_name': 'Mouse <Move>',
-            'description': 'Mouse cursor moves',
+            'description': 'The pointer moves, anywhere',
             'icon': '🖱️',
         },
     ])
@@ -307,7 +307,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'double_click',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Left Double Click>',
-            'description': 'Left button double clicked',
+            'description': 'Left button double-clicked over the instance',
             'icon': '🖱️',
         },
         {
@@ -318,7 +318,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'double_click',
             'category': 'Mouse Buttons',
             'display_name': 'Mouse <Right Double Click>',
-            'description': 'Right button double clicked',
+            'description': 'Right button double-clicked over the instance',
             'icon': '🖱️',
         },
     ])
@@ -331,7 +331,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'drag_start',
             'category': 'Mouse Drag',
             'display_name': 'Mouse <Drag Start>',
-            'description': 'Mouse drag started',
+            'description': 'The pointer starts moving after a left press on the instance',
             'icon': '🖱️',
         },
         {
@@ -340,7 +340,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'drag',
             'category': 'Mouse Drag',
             'display_name': 'Mouse <Drag>',
-            'description': 'Mouse being dragged',
+            'description': 'The pointer moves during a drag (even off the instance)',
             'icon': '🖱️',
         },
         {
@@ -349,7 +349,7 @@ def get_all_mouse_events() -> List[Dict]:
             'event_type': 'drag_end',
             'category': 'Mouse Drag',
             'display_name': 'Mouse <Drag End>',
-            'description': 'Mouse drag ended',
+            'description': 'The left button is released, ending a drag',
             'icon': '🖱️',
         },
     ])
@@ -385,8 +385,50 @@ def get_mouse_position_event() -> Dict:
     }
 
 
+def picker_event_key(event: dict) -> str:
+    """The event key the object editor stores for a picker entry (``mouse_left_press``)."""
+    button = (event.get('button') or '').lower()
+    event_type = event.get('event_type', '')
+    return f"mouse_{button}_{event_type}" if button else f"mouse_{event_type}"
+
+
+def canonical_mouse_event_key(event_key: str) -> str:
+    """The picker key for the same event as ``event_key``.
+
+    Several keys name one event (``mouse_global_left_press`` = ``mouse_left_global_press``,
+    ``mouse_wheel_up`` = ``mouse_wheel_up_wheel``); the translation tables are keyed by the picker's.
+    A key the picker does not offer comes back unchanged.
+    """
+    picker = {picker_event_key(e): e for e in get_all_mouse_events()}
+    if event_key in picker:
+        return event_key
+    try:
+        from runtime.input_handler import MOUSE_EVENT_KEYS
+    except Exception:
+        return event_key
+    wanted = MOUSE_EVENT_KEYS.get(event_key)
+    if wanted is None:
+        return event_key
+    for key in picker:
+        if MOUSE_EVENT_KEYS.get(key) == wanted:
+            return key
+    return event_key
+
+
+def mouse_event_by_key(event_key: str):
+    """The picker entry for ``event_key`` (or for the same event under another key), or None."""
+    key = canonical_mouse_event_key(event_key)
+    for event in get_all_mouse_events():
+        if picker_event_key(event) == key:
+            return event
+    return None
+
+
 # Export for easy importing
 __all__ = [
+    'picker_event_key',
+    'canonical_mouse_event_key',
+    'mouse_event_by_key',
     'PYGAME_MOUSE_BUTTONS',
     'KIVY_MOUSE_BUTTONS',
     'MOUSE_EVENT_TYPES',

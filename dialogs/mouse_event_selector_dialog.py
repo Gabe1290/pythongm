@@ -13,6 +13,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
 
 from events.event_types import get_mouse_events_for_selector
+from events.mouse_events_complete import picker_event_key
+from core.ui_names import (
+    mouse_category_label, mouse_event_description_label, mouse_event_label)
 
 
 class MouseEventSelectorDialog(QDialog):
@@ -74,8 +77,13 @@ class MouseEventSelectorDialog(QDialog):
                 # Add events to list
                 for event in events:
                     icon = event.get('icon', '🖱️')
-                    name = event.get('display_name', event.get('name', 'Unknown'))
-                    desc = event.get('description', '')
+                    # Names, descriptions and tabs come from config/ui_names
+                    # (core.mouse_*), keyed by the event key; English when a
+                    # language has no entry.
+                    key = picker_event_key(event)
+                    name = mouse_event_label(
+                        key, event.get('display_name', event.get('name', 'Unknown')), self.tr)
+                    desc = mouse_event_description_label(key, event.get('description', ''), self.tr)
 
                     item_text = f"{icon} {name}"
                     if desc:
@@ -87,7 +95,8 @@ class MouseEventSelectorDialog(QDialog):
 
                 tab_layout.addWidget(list_widget)
 
-                self.tab_widget.addTab(tab, f"{category} ({len(events)})")
+                self.tab_widget.addTab(
+                    tab, f"{mouse_category_label(category, self.tr)} ({len(events)})")
                 self.list_widgets[category] = list_widget
 
         layout.addWidget(self.tab_widget)
@@ -118,9 +127,12 @@ class MouseEventSelectorDialog(QDialog):
                 display_name = event_data.get('display_name', '').lower()
                 description = event_data.get('description', '').lower()
 
+                # The shown (translated) text too, so a search in the
+                # interface language finds its events.
                 matches = (text in name or
                           text in display_name or
-                          text in description)
+                          text in description or
+                          text in item.text().lower())
 
                 item.setHidden(not matches)
 

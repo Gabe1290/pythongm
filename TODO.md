@@ -942,9 +942,11 @@ real phone in an export.
 
 Two translation gaps found the same day, same area:
 
-- **The mouse picker is English in every language**: `dialogs/mouse_event_selector_dialog.py`
-  shows `display_name` / `description` / category straight from `events/mouse_events_complete.py`,
-  with no `tr()`.
+- ~~**The mouse picker is English in every language**~~ (DONE 2026-12-25): names, descriptions and
+  tabs come from `config/ui_names` (`core.mouse_event`, `core.mouse_event_description`,
+  `core.mouse_category`, keyed by event key) in all eleven tables, and the events tree translates a
+  mouse event's stored English name too. Guard: `tests/test_mouse_picker_i18n.py`. No native speaker
+  has read them.
 - **The asset tree's "➕ Create New {0}..." fills {0} with the ENGLISH type** (`singular_type.title()`
   in `widgets/asset_tree/asset_tree_widget.py`), so French reads "Créer un nouveau Object...". Needs one
   whole string per type (gender differs: un nouvel objet, une nouvelle salle) in all ten languages.

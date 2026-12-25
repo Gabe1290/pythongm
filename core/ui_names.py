@@ -122,3 +122,28 @@ def choice_label(value, tr=None, lang: Optional[str] = None) -> str:
     """A drop-down value as shown; the project still stores ``value`` itself."""
     text = str(value)
     return _translated("core.choice", text, "choice", text, tr, lang)
+
+
+# Mouse events (the picker and the events tree): keyed by the picker's event key, so a key written
+# another way (``mouse_global_left_press``) finds the same translation. Categories by English name.
+
+def _mouse_key(event_key):
+    try:
+        from events.mouse_events_complete import canonical_mouse_event_key
+        return canonical_mouse_event_key(event_key)
+    except Exception:
+        return event_key
+
+
+def mouse_event_label(event_key, english, tr=None, lang: Optional[str] = None) -> str:
+    """A mouse event's name (``Mouse <Left Button>``) as the editor shows it."""
+    return _translated("core.mouse_event", _mouse_key(event_key), "mouse_event", english, tr, lang)
+
+
+def mouse_event_description_label(event_key, english, tr=None, lang: Optional[str] = None) -> str:
+    return _translated("core.mouse_event_description", _mouse_key(event_key), "mouse_event_description",
+                       english, tr, lang)
+
+
+def mouse_category_label(category, tr=None, lang: Optional[str] = None) -> str:
+    return _translated("core.mouse_category", category, "mouse_category", category, tr, lang)

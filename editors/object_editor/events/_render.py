@@ -14,7 +14,8 @@ from PySide6.QtGui import QBrush, QColor
 from PySide6.QtCore import Qt
 
 from events.event_types import get_event_type
-from core.ui_names import action_label, event_label
+from events.mouse_events_complete import mouse_event_by_key
+from core.ui_names import action_label, event_label, mouse_event_label
 
 from ._action_lookup import get_action_type
 from ._nested import BRANCH_ROLE, nested_branches, branch_list, branch_of
@@ -271,8 +272,12 @@ class RenderMixin:
 
             # Handle mouse events
             elif event_name.startswith("mouse_") and isinstance(event_data, dict):
-                mouse_event_data = event_data.get("mouse_event", {})
-                display_name = mouse_event_data.get("display_name", event_name)
+                # The project stores the English name the picker showed when the
+                # event was added (or nothing, for a key written by hand): show
+                # the event's name in the interface language instead.
+                mouse_event_data = event_data.get("mouse_event") or mouse_event_by_key(event_name) or {}
+                display_name = mouse_event_label(
+                    event_name, mouse_event_data.get("display_name", event_name), self.tr)
                 icon = mouse_event_data.get("icon", "🖱️")
 
                 event_item = QTreeWidgetItem(self.events_tree)

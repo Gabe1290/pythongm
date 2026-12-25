@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The toolbar can no longer be hidden by accident.** Students right-clicked the menu bar, unticked the toolbar, and it then stayed hidden at every start. It is no longer offered in that menu; whether it shows is now the **Show toolbar** checkbox in Preferences > Appearance (on by default), and a toolbar hidden by an older version comes back at the next start.
 
 ### Fixed
+- **The mouse event picker speaks the interface language.** Its tabs, event names and descriptions were English in every language, and so was a mouse event's name in the object's event list. The descriptions now also say what the events really do ("over the instance", "anywhere").
 - **Mouse events work as in GameMaker, on the desktop, in HTML5 and in Android/iOS exports.** A button event (Left Button, Left Released, Left Down...) now runs only while the pointer is over the instance's sprite; the **Global Mouse** events run wherever the click lands. Before, every button event ran for a click anywhere, and Wheel, Enter, Leave, Hover, Double Click and Drag never ran (Enter ran on every movement). They all run now. An object without a sprite is never under the pointer, so it needs the Global events: the match-3 and file-exchange examples and Tutorial 10 now use them. The Blockly mouse block has four new choices marked "(anywhere)".
 
 ## [1.9.0] - 2026-12-22
