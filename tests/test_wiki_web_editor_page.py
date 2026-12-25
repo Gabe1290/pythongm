@@ -15,6 +15,10 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "wiki"
 PAGES = {"en": WIKI / "Web-Editor.md", "fr": WIKI / "Web-Editor_fr.md"}
+# The seven other wiki languages (docs/WIKI_TRANSLATION_CATCHUP_PLAN.md, C1), added as they are written.
+PAGES.update({lang: WIKI / f"Web-Editor_{lang}.md" for lang in ("de", "it", "es", "pt", "ru", "uk", "sl")
+              if (WIKI / f"Web-Editor_{lang}.md").is_file()})
+HOMES = {lang: WIKI / ("Home.md" if lang == "en" else f"Home_{lang}.md") for lang in PAGES}
 HOSTING = ROOT / "docs" / "WEB_HOSTING.md"
 # interface texts each page must quote exactly (catalogue keys)
 QUOTED = ["newProject", "open", "save", "importFiles", "edit", "tabBlocks", "tabList", "propVisible", "propSolid", "propPersistent",
@@ -68,8 +72,9 @@ def _shape(text):
             "bullets": len(re.findall(r"^- ", text, re.M))}
 
 
-def test_same_shape_in_both_languages():
-    assert _shape(_page("fr")) == _shape(_page("en"))
+@pytest.mark.parametrize("lang", [l for l in PAGES if l != "en"])
+def test_same_shape_as_english(lang):
+    assert _shape(_page(lang)) == _shape(_page("en"))
 
 
 @pytest.mark.parametrize("lang", PAGES)
@@ -81,13 +86,18 @@ def test_links_resolve(lang):
             assert (ROOT / target.split("/blob/main/", 1)[1]).is_file(), target
         else:
             assert (WIKI / f"{target}.md").is_file(), target
-            if lang == "fr":
-                assert target.endswith("_fr"), target
+            if lang != "en":
+                assert target.endswith(f"_{lang}"), target
 
 
-@pytest.mark.parametrize("lang,home,target", [("en", "Home.md", "Web-Editor"), ("fr", "Home_fr.md", "Web-Editor_fr")])
-def test_home_links_to_the_page(lang, home, target):
-    assert f"]({target})" in (WIKI / home).read_text(encoding="utf-8")
+@pytest.mark.parametrize("lang", PAGES)
+def test_home_links_to_the_page(lang):
+    assert f"]({PAGES[lang].stem})" in HOMES[lang].read_text(encoding="utf-8")
+
+
+def test_all_seven_translations_exist():
+    """C1 is done only when every wiki language has the page."""
+    assert set(PAGES) == {"en", "fr", "de", "it", "es", "pt", "ru", "uk", "sl"}
 
 
 def test_french_keeps_its_accents_and_has_no_mojibake():

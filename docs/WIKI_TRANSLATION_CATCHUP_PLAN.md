@@ -59,7 +59,7 @@ technical identifiers stay English; never hand-edit generated pages
 
 Each is one unit per page, all seven languages in one commit if it fits, else per language.
 
-- [ ] C1 Web-Editor (114 lines)
+- [x] C1 Web-Editor (114 lines) (done 2026-12-25): all seven, in the web editor's own words (its catalogues, which `tests/test_wiki_web_editor_page.py` now checks in every language), linked from each Home page.
 - [ ] C2 FileExchange (202 lines)
 - [ ] C3 Course-maze-3 + Course-maze-3-blockly (63 + 67 lines)
 - [ ] C4 Junior-Teacher-Guide (105), Junior-Student-Handout (138)

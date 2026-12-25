@@ -190,6 +190,7 @@ ime_projekta/
 - [Razširitve](Extensions_sl) - Dodatne akcije in izrisovalniki (kako se distribuirajo Pogled 3D, Omrežje, File Exchange Multiplayer in micro:bit)
 
 ### Vodniki
+- [Spletni urejevalnik](Web-Editor_sl) - PyGameMaker v spletnem brskalniku, nič za namestiti (stopnji Junior in Začetnik)
 - [Urejevalnik Objektov](Urejevalnik_Objektov_sl) - Delo z igralnimi objekti
 - [Urejevalnik Sob](Urejevalnik_Sob_sl) - Oblikovanje nivojev
 - [Urejevalnik Sprite-ov](Sprite-Editor_sl) - Risanje in animiranje sprite-ov

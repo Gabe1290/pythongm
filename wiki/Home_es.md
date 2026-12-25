@@ -190,6 +190,7 @@ nombre_proyecto/
 - [Extensiones](Extensions_es) - Acciones y renderizadores adicionales (cómo se distribuyen la Vista 3D, la Red, File Exchange Multiplayer y micro:bit)
 
 ### Guías
+- [Editor web](Web-Editor_es) - PyGameMaker en un navegador web, nada que instalar (niveles Junior y Principiante)
 - [Editor de Objetos](Editor_Objetos_es) - Trabajar con objetos del juego
 - [Editor de Salas](Editor_Salas_es) - Diseñar niveles
 - [Editor de Sprites](Sprite-Editor_es) - Dibujar y animar sprites

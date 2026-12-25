@@ -194,6 +194,7 @@ projektname/
 - [Erweiterungen](Extensions_de) - Zusätzliche Aktionen und Renderer (wie 3D-Ansicht, Netzwerk, File Exchange Multiplayer und micro:bit ausgeliefert werden)
 
 ### Anleitungen
+- [Web-Editor](Web-Editor_de) - PyGameMaker im Webbrowser, nichts zu installieren (Stufen Junior und Anfänger)
 - [Objekt-Editor](Objekt_Editor_de) - Arbeiten mit Spielobjekten
 - [Raum-Editor](Raum_Editor_de) - Level gestalten
 - [Sprite-Editor](Sprite-Editor_de) - Sprites zeichnen und animieren

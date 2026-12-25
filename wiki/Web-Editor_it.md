@@ -1,0 +1,114 @@
+# Editor web
+
+*[Home](Home_it) | [Iniziare](Iniziare_it) | [Esportare giochi](Esportare_Giochi_it)*
+
+---
+
+L’**editor web di PyGameMaker** è un PyGameMaker più semplice che funziona interamente in un browser web: non c’è
+nulla da installare e funziona su un Chromebook della scuola. È pensato per i livelli **Junior** e **Principiante**:
+oggetti con blocchi, stanze, sprite e sfondi che disegni o importi, suoni e le prime quattro lezioni.
+I progetti passano liberamente dall’editor web al PyGameMaker per desktop e viceversa.
+
+## Aprirlo
+
+Usa l’indirizzo che ti dà l’insegnante. Gli insegnanti che vogliono mettere l’editor online, su un sito della scuola o
+su una chiavetta USB, trovano i dettagli in
+[docs/WEB_HOSTING.md](https://github.com/Gabe1290/pythongm/blob/main/docs/WEB_HOSTING.md).
+
+L’editor non si apre con un doppio clic sul suo file `index.html`; deve arrivare da un indirizzo web.
+
+## La disposizione
+
+L’editor è organizzato come il PyGameMaker per desktop:
+
+- **la barra degli strumenti** in alto: piccole immagini, ognuna con il suo nome quando ci posi sopra il mouse, e un ☰
+  **Menu** all’estrema destra per la lingua e il tema;
+- **l’elenco del tuo progetto** a sinistra: Sprite, Suoni, Sfondi, Oggetti e Stanze, con una casella di filtro,
+  un **+** per creare uno sprite, uno sfondo, un oggetto o una stanza, e un menu con il clic destro o una pressione lunga;
+- **gli editor** al centro, una **scheda** per ogni sprite, sfondo, oggetto o stanza aperto, dopo una scheda **Benvenuto**;
+- **Proprietà** a destra: nome, tipo e anteprima della risorsa selezionata, *Rinomina* ed *Elimina* (e, mentre una
+  stanza è aperta, la sua dimensione, il colore di sfondo e l’immagine di sfondo);
+- **Tutorial** all’estrema destra quando sono aperti, e una barra di stato in basso.
+
+I riquadri si ridimensionano trascinando le linee tra di loro. Su uno schermo stretto (un tablet, sotto i 1100 pixel
+di larghezza circa) l’elenco e il riquadro Proprietà vengono ripiegati e si aprono sopra l’editor con due pulsanti in
+più nella barra degli strumenti.
+
+## Che cosa puoi fare
+
+| | |
+|---|---|
+| **Nuovo progetto** | Inizia un progetto vuoto (contiene già una stanza). |
+| **Apri progetto** | Apre un progetto salvato come `.zip`, dall’editor web o dal PyGameMaker per desktop. Puoi anche trascinare lo `.zip` sulla pagina. |
+| **Importa immagini o suoni** | Aggiungi immagini PNG, JPG, GIF, BMP o WEBP e suoni WAV, OGG, MP3 o M4A (oppure trascinali sulla pagina). Un’immagine diventa uno sprite (per uno sfondo, usa *Importa un’immagine* dal **+** accanto a Sfondi); un suono diventa un suono. |
+| **Oggetti** | Un clic sul suo nome (o *Modifica* nel suo menu) apre un oggetto con due schede: **Blocchi** (gli stessi blocchi Blockly del desktop) ed **Elenco** (eventi e azioni come elenco, con le loro impostazioni). Sopra, scegli lo sprite dell’oggetto e il suo *Genitore* (un oggetto da cui eredita eventi e collisioni), e spunta *Visibile*, *Solido* o *Persistente*. |
+| **Stanze** | Un clic apre la stanza: scegli un oggetto e clicca per piazzarlo, trascina per spostarlo, usa la gomma o il tasto destro del mouse per toglierlo. Griglia e aggancio sono sopra la stanza; dimensione, colore di sfondo e immagine di sfondo (ripetuta o allungata) in Proprietà. *Annulla* e *Ripeti* funzionano qui. |
+| **Sprite** | *Disegna un nuovo sprite* (il **+** accanto a Sprite), oppure clicca su uno per aprirlo. Disegna con matita, gomma, contagocce, riempimento, linea, rettangolo, ellisse e selezione, in qualsiasi colore, anche semitrasparente; aggiungi, copia, sposta e riproduci i fotogrammi dell’animazione; imposta la velocità, l’origine e la collisione precisa; ridimensiona; annulla e ripeti. |
+| **Sfondi** | *Disegna un nuovo sfondo* (640 x 480) o importane uno, con gli stessi strumenti. Imposta *Ripeti orizzontalmente* e *Ripeti verticalmente*, controlla i bordi con *Ripetuto 3 x 3* e imposta una griglia di tileset. |
+| **▶ Testa gioco** | Avvia il gioco al centro della pagina, con le tue ultime modifiche, anche quelle non salvate (F5 dentro un editor fa lo stesso). *Ferma* lo termina. |
+| **Esporta come HTML5…** | Scarica il gioco come un unico file `.html`: chiunque può aprirlo in un browser per giocare, senza PyGameMaker. È lo stesso file che crea l’esportazione HTML5 del desktop. |
+| **Tutorial** | I primi quattro tutorial, accanto all’editor, con un pulsante *Aggiungi le immagini di questa lezione*. In inglese e in francese sono scritti per l’editor web stesso: ogni passo nomina i suoi pulsanti e i cassetti di blocchi. Nelle altre lingue le lezioni sono quelle del desktop, con una nota che spiega come si fanno qui i loro passi. |
+| **Lingua** | Nel menu ☰: English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
+| **Tema** | Nel menu ☰: *Predefinito*, *Chiaro* o *Scuro*, i tre del desktop. Finché non ne scegli uno, l’editor segue l’impostazione chiara o scura del computer; la scelta resta in questo browser. |
+
+## Salvare il tuo lavoro
+
+- **L’editor tiene una bozza in questo browser** mentre lavori (*Salvataggio automatico: attivo*). Se la pagina viene
+  chiusa per sbaglio, la volta successiva propone di **ripristinare** la bozza.
+- **La bozza resta in questo browser su questo computer, a questo indirizzo.** Per conservare il tuo lavoro, portarlo
+  a casa o aprirlo nel PyGameMaker per desktop, usa **Salva progetto** e conserva il file.
+- Se l’editor dice *Il salvataggio automatico qui non è disponibile* (navigazione privata, alcune impostazioni
+  scolastiche), salva spesso uno `.zip`.
+- Aprire un altro progetto mentre quello aperto ha modifiche non salvate chiede prima conferma.
+
+## Usarlo senza Internet
+
+Dopo averlo aperto una volta con una connessione, l’editor si apre e funziona anche **senza Internet** allo stesso
+indirizzo: le lezioni, tutte le lingue, **▶ Testa gioco** ed **Esporta come HTML5…**.
+
+- Mentre la rete manca, nella barra degli strumenti compare il segno **Senza rete**. Il ☰ **Menu** dice *Disponibile
+  senza rete* quando l’editor è pronto; fino ad allora dice *Non ancora pronto senza rete*.
+- **Conservalo su questo dispositivo**, nel menu ☰, chiede al browser di non togliere l’editor e la tua bozza quando
+  il disco è pieno. Salvare uno `.zip` resta il modo sicuro per conservare il tuo lavoro.
+- **I giochi che usano Python** (gli esempi match-3) richiedono un passo in più: nel menu ☰ scegli, mentre sei connesso,
+  *Fai funzionare i giochi Python senza rete* (circa 14 MB). Il menu dice poi
+  *I giochi Python funzionano senza rete su questo dispositivo.*, e i giochi che esporti portano Python con sé.
+- Quando viene pubblicata una nuova versione dell’editor, un avviso dice *È pronta una nuova versione dell’editor.*
+  Premi **Ricarica** quando ti va bene: il tuo progetto e la sua scheda aperta tornano com’erano.
+- Dentro la pagina di un altro sito (l’editor incorporato in Google Sites, per esempio), funziona solo online.
+
+## Installarlo
+
+Su un Chromebook, o in Chrome o Edge su un computer, l’editor si può installare come app: usa l’icona di installazione
+a destra della barra degli indirizzi, o *Installa* nel menu ⋮ del browser. Si apre poi nella sua finestra da
+un’icona nella barra delle applicazioni, condivide la tua bozza con la pagina e funziona come lei senza Internet.
+Su un iPad: Condividi → *Aggiungi alla schermata Home*.
+
+## Passare dall’editor web al desktop
+
+Uno `.zip` salvato dall’editor web si apre invariato nel PyGameMaker per desktop, e un progetto del desktop salvato
+come `.zip` si apre nell’editor web. L’editor web rifiuta un progetto creato da un PyGameMaker più recente di quelli
+che conosce, invece di rischiare di danneggiarlo.
+
+Alcuni progetti usano cose che l’editor web non ha ancora. Si aprono, si giocano e si salvano lo stesso, ma:
+- **font e script** vengono conservati ma non si possono modificare (non sono elencati), e **Testa gioco** salta le
+  azioni che chiamano uno script: l’esempio *treasure*, per esempio, si gioca senza di esse e i messaggi del gioco
+  dicono *Unknown action: execute_script*;
+- le **estensioni** (vista 3D, micro:bit, Thymio, giochi in rete…) non sono disponibili;
+- un oggetto i cui blocchi l’editor web non riesce a mostrare del tutto si apre **bloccato** nella scheda *Blocchi*,
+  con un messaggio che dice che cosa andrebbe perso. La sua scheda *Elenco* funziona ancora.
+
+## Che cosa non fa (ancora)
+
+- Modificare i suoni: importa suoni creati altrove.
+- Piazzare tile in una stanza, o più di uno sfondo (quelli esistenti vengono mostrati).
+- I giochi di esempio non sono elencati nell’editor; apri invece lo `.zip` di un esempio.
+- Le lezioni dalla 5 in poi e le funzioni dei livelli superiori.
+
+## Buono a sapersi
+
+- **Testa gioco** nell’editor web usa lo stesso motore di gioco dell’esportazione HTML5, non quello del desktop. Un
+  gioco può comportarsi in modo leggermente diverso da *Testa gioco* nel PyGameMaker per desktop.
+- I giochi che eseguono codice Python (l’azione *Esegui codice*, usata dagli esempi match-3) hanno bisogno di Internet
+  all’avvio, a meno che questo dispositivo non abbia fatto *Fai funzionare i giochi Python senza rete* (vedi sopra).
+- Niente di ciò che crei viene inviato da qualche parte: i tuoi progetti restano nel tuo browser e nei file che salvi.
