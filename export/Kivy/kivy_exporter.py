@@ -2430,13 +2430,24 @@ if __name__ == '__main__':
                     # Only draw if at least partially visible
                     if x < self.room_width and y < self.room_height:
                         Rectangle(texture=tex, pos=(x, y), size=(tex_width, tex_height))'''
-            else:
+            elif room_data.get('bg_stretch', True):
                 bg_image_body = f'''\
         # Load and draw background image (stretched to fit)
         Color(1, 1, 1, 1)  # Reset color to white for untinted textures
         bg_img = load_image('assets/images/{bg_filename}')
         if bg_img:
             Rectangle(texture=bg_img.texture, pos=(0, 0), size=(self.room_width, self.room_height))'''
+            else:
+                # bg_stretch false: the picture at its own size from the room's top-left, as the
+                # desktop (runtime/room.py) and HTML5 draw it. Kivy's y is up, so its bottom edge sits
+                # one picture height below the top of the room.
+                bg_image_body = f'''\
+        # Load and draw background image (own size, top-left)
+        Color(1, 1, 1, 1)  # Reset color to white for untinted textures
+        bg_img = load_image('assets/images/{bg_filename}')
+        if bg_img:
+            tex = bg_img.texture
+            Rectangle(texture=tex, pos=(0, self.room_height - tex.height), size=(tex.width, tex.height))'''
         else:
             bg_image_body = "        pass  # No background image"
 

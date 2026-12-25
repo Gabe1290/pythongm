@@ -2011,7 +2011,8 @@ lines rather than matching their text.
   on the rectangle. Pinned offset by offset against pygame's `Mask.overlap` (`tests/test_kivy_precise_collision.py`).
   Kivy still places pictures by their corner (no origin), so this matches the desktop for top-left-origin sprites.
 - ~~**HTML5: an older room with `bg_stretch: false` still shows its background stretched.**~~ **DONE 2026-12-22**
-  (same test file). Kivy not checked.
+  (same test file). **Kivy DONE 2026-12-25:** it always stretched; with `bg_stretch` false the picture is now drawn
+  at its own size from the room's top-left (`tests/test_kivy_bg_stretch.py`, including a real Kivy frame).
 - ~~**HTML5: a sprite with no explicit collision box uses the whole frame.**~~ Overstated when written: both exporters
   already write the automatic box into the game data. The real difference, **fixed 2026-12-22**: they counted every
   pixel not fully clear, the desktop only alpha above 127, so a faint edge made the web box bigger
