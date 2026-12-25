@@ -187,6 +187,32 @@ def test_snap_and_destroy_at_position_use_the_authors_point(tmp_path):
     assert _compare(_point_actions_project(tmp_path / "p"), 4) is None
 
 
+def _raycast_centred_camera_project(root):
+    """K7: a 2.5D camera whose sprite has a centred origin walks right (hspeed 2) into a 20-px step
+    it cannot climb (max_step 12); the climbing hook undoes the move that would put the picture's
+    centre on the step. The extension works on the picture (desktop: room._sprite_top_left; Kivy:
+    the widget corner), so both stop it at the same author x."""
+    p = Project(root, "raycast_origin", 320, 96)
+    p.sprite("spr_cam", "circle", 16, 16, (220, 40, 40))
+    p.data["assets"]["sprites"]["spr_cam"].update(origin_x=8, origin_y=8)
+    p.sprite("spr_step", "rect", 32, 32, (90, 90, 90))
+    p.obj("obj_cam", "spr_cam", {"create": {"actions": [
+        act("enable_raycast_view", camera_object="", fov="66", cell_size="32", render_distance="8",
+            wall_color="#993333", floor_color="#464632", ceiling_color="#87CEEB", max_step="12"),
+        act("set_hspeed", speed=2)]}})
+    p.obj("obj_step", "spr_step", {"create": {"actions": [act("set_floor_height", height="20")]}})
+    p.room("room0", 320, 96, [("obj_step", 160, 32), ("obj_cam", 56, 48)])
+    p.save()
+    return root
+
+
+def test_raycast_climbing_stops_a_centred_camera_where_the_desktop_does(tmp_path):
+    """K7: the raycast Kivy port (positions in picture space) agrees with the desktop for a camera
+    with an origin -- the 14 conversion sites need no change since K3 made the widget x the
+    picture's left edge."""
+    assert _compare(_raycast_centred_camera_project(tmp_path / "p"), 60) is None
+
+
 def test_first_difference_finds_a_moved_picture():
     desktop = [[["a", 1.0, 2.0, 1.0, 2.0]]]
     assert trace.first_difference(desktop, [[["a", 1.0, 2.0, 1.0, 2.0]]]) is None
