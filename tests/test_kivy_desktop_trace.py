@@ -139,6 +139,54 @@ def test_the_camera_starts_and_follows_where_the_desktops_does(tmp_path):
     assert _compare(_follow_camera_project(tmp_path / "p"), 60) is None
 
 
+def _outside_room_project(root):
+    """Two centred balls leave a 320x240 room, one to the right (hspeed 5), one at the top (vspeed
+    -4), and wrap back in their Outside Room event (Set Variable x = 16 / y = 220). The desktop fires
+    it every step the picture is wholly outside the room; the Kivy scene never fired it at all."""
+    p = Project(root, "outside_room", 320, 240)
+    p.sprite("spr_ball", "circle", 32, 32, (220, 40, 40))
+    p.data["assets"]["sprites"]["spr_ball"].update(origin_x=16, origin_y=16)
+    p.obj("obj_right", "spr_ball", {
+        "create": {"actions": [act("set_hspeed", speed=5)]},
+        "outside_room": {"actions": [act("set_variable", variable="x", value=16, scope="self", relative=False)]}})
+    p.obj("obj_up", "spr_ball", {
+        "create": {"actions": [act("set_vspeed", speed=-4)]},
+        "outside_room": {"actions": [act("set_variable", variable="y", value=220, scope="self", relative=False)]}})
+    p.room("room0", 320, 240, [("obj_right", 280, 60), ("obj_up", 160, 40)])
+    p.save()
+    return root
+
+
+def test_outside_room_fires_where_the_desktop_fires_it(tmp_path):
+    """K6b: the Kivy scene had no Outside Room event."""
+    assert _compare(_outside_room_project(tmp_path / "p"), 40) is None
+
+
+def _point_actions_project(root):
+    """Snap to Grid and Destroy at Position work on the author's point (origin, y down). A centred
+    20x20 ball placed at (50, 70) snaps on a 40 grid to (40, 80) on the desktop. A centred bomb at
+    (200, 100) destroys whatever sits 40 px to its right (a target placed at (240, 100)) and not the
+    decoy at (240, 140): measured from the picture's corner, the decoy was the nearer one."""
+    p = Project(root, "point_actions", 320, 240)
+    p.sprite("spr_ball", "circle", 20, 20, (220, 40, 40))
+    p.data["assets"]["sprites"]["spr_ball"].update(origin_x=10, origin_y=10)
+    p.sprite("spr_band", "rect", 16, 48, (40, 40, 220))
+    p.data["assets"]["sprites"]["spr_band"].update(origin_x=8, origin_y=40)
+    p.obj("obj_snap", "spr_ball", {"create": {"actions": [act("snap_to_grid", grid_size=40)]}})
+    p.obj("obj_bomb", "spr_ball", {"create": {"actions": [
+        act("destroy_at_position", x=40, y=0, radius=6, object="obj_target", relative=True)]}})
+    p.obj("obj_target", "spr_band", {})
+    p.room("room0", 320, 240, [("obj_target", 240, 100), ("obj_target", 240, 140),
+                               ("obj_snap", 50, 70), ("obj_bomb", 200, 100)])
+    p.save()
+    return root
+
+
+def test_snap_and_destroy_at_position_use_the_authors_point(tmp_path):
+    """K6b: both measured the widget's corner (y up, no origin)."""
+    assert _compare(_point_actions_project(tmp_path / "p"), 4) is None
+
+
 def test_first_difference_finds_a_moved_picture():
     desktop = [[["a", 1.0, 2.0, 1.0, 2.0]]]
     assert trace.first_difference(desktop, [[["a", 1.0, 2.0, 1.0, 2.0]]]) is None

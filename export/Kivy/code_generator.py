@@ -1553,7 +1553,8 @@ class ActionCodeGenerator:
             return "self.hspeed = 0; self.vspeed = 0; self.speed = 0"
 
         elif action_type == 'snap_to_grid':
-            return "self.snap_to_grid()"
+            # The action's own grid size, as the desktop reads it (default 32).
+            return f"self.snap_to_grid({_num_code(params.get('grid_size', 32), 32)})"
 
         elif action_type == 'stop_if_no_keys':
             # This is handled as a block action in process_action, not here

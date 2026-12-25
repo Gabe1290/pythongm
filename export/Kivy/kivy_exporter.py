@@ -3372,6 +3372,20 @@ class {class_name}(Widget):
                     if target_type not in instance_collisions:
                         getattr(instance, attr_name)()
 
+        # 6b2. OUTSIDE ROOM - every step an instance's picture is wholly outside the room, as the
+        # desktop's check_outside_room_events (after the collision passes). The scene never fired
+        # it before 2026-12-25: a bullet or a falling star that left the room was never destroyed
+        # or wrapped on Android/iOS (sky_strike_1, treasure, tutorials 2, 9 and 15).
+        for instance in _live:
+            handler = getattr(instance, 'on_outside_room', None)
+            if handler is None or instance in self.instances_to_destroy:
+                continue
+            w, h = instance.size
+            left = instance.x
+            top = self.room_height - instance.y - h         # the picture's top, y down
+            if left + w < 0 or left > self.room_width or top + h < 0 or top > self.room_height:
+                handler()
+
         # 6c. EXTENSION FRAME UPDATE - after collision, before end step (the
         # desktop's after_collision hook; e.g. the micro:bit boards step here).
         self._update_extensions(dt)
@@ -5007,20 +5021,24 @@ class GameObject(Widget):
         base_speed = max(abs(self.hspeed), abs(self.vspeed), 4)
         tolerance = base_speed * 2.5  # Handle up to ~24 FPS
 
-        # Find nearest grid position
-        nearest_x = round(self.x / self.grid_size) * self.grid_size
-        nearest_y = round(self.y / self.grid_size) * self.grid_size
+        # Find nearest grid position -- of the author's point (origin, y down), the one the
+        # desktop's grid is laid over; the widget's corner is y-up and origin-free.
+        gx, gy = self._gm_x(), self._gm_y()
+        nearest_x = round(gx / self.grid_size) * self.grid_size
+        nearest_y = round(gy / self.grid_size) * self.grid_size
 
         # Check if we're close enough to that grid position
-        x_diff = abs(self.x - nearest_x)
-        y_diff = abs(self.y - nearest_y)
+        x_diff = abs(gx - nearest_x)
+        y_diff = abs(gy - nearest_y)
 
         return x_diff <= tolerance and y_diff <= tolerance
 
-    def snap_to_grid(self):
-        """Snap object to nearest grid position"""
-        self.x = round(self.x / self.grid_size) * self.grid_size
-        self.y = round(self.y / self.grid_size) * self.grid_size
+    def snap_to_grid(self, grid=None):
+        """Snap object to nearest grid position: the author's point (origin, y down), as the desktop
+        snaps instance.x / instance.y. grid is the Snap to Grid action's size (else the object's)."""
+        g = int(grid or self.grid_size) or 1
+        self._set_gm_x(round(self._gm_x() / g) * g)
+        self._set_gm_y(round(self._gm_y() / g) * g)
         self._update_position()
 
     def _check_wall_ahead(self, dx, dy):
@@ -5153,7 +5171,7 @@ class GameObject(Widget):
             return
         # Author space throughout (y down from the sprite's top): the centre, and each
         # candidate's own y, so a relative offset and an absolute point mean the same as on desktop.
-        cx = self.x + x if relative else x
+        cx = self._gm_x() + x if relative else x
         cy = self._gm_y() + y if relative else y
         for other in list(self.scene.instances):
             if other is self:
@@ -5166,7 +5184,7 @@ class GameObject(Widget):
                 other_name = getattr(other, 'object_name', other.__class__.__name__)
                 if other_name != object_filter and other.__class__.__name__ != object_filter:
                     continue
-            dx = other.x - cx
+            dx = other._gm_x() - cx
             dy = other._gm_y() - cy
             in_range = (dx * dx + dy * dy <= radius * radius) if radius > 0 \
                 else (dx == 0 and dy == 0)
@@ -5188,8 +5206,9 @@ class GameObject(Widget):
             ny = random.randrange(0, max(1, int(self.scene.room_height) - h))
             nx = (nx // snap_h) * snap_h
             ny = (ny // snap_v) * snap_v
-            self.x = float(nx)
-            self.y = float(ny)
+            # nx/ny are the author's position (origin point, y down), as the desktop picks them
+            self._set_gm_x(float(nx))
+            self._set_gm_y(float(ny))
             self._update_position()
             blocked = False
             for other in self.scene.instances:
