@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: ジャンプするプレイヤー</h1>
+
+    <p>この段階では、プレイヤーと地面を作り、重力と動きを設定して、
+    足場のあるルームを作ります。終わるころには、走ったりとんだりできます！</p>
+
+    <h2>スプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>スプライト</strong> を右クリック &gt; <strong>新しいスプライトを作成...</strong></li>
+            <li>名前を <code>spr_player</code>、大きさを <strong>32x32</strong> にします</li>
+            <li>キャラクターを描きます</li>
+            <li>もう 1 つスプライトを作ります: <code>spr_ground</code>、大きさ <strong>32x32</strong></li>
+            <li>地面のタイル (上が緑、下が茶色) を描くか、インポートします</li>
+        </ol>
+    </div>
+
+    <h2>オブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &gt; <strong>新しいオブジェクトを作成...</strong></li>
+            <li><code>obj_ground</code> を作り、スプライト <code>spr_ground</code> を割り当てます</li>
+            <li><code>obj_ground</code> の <strong>ソリッド</strong> にチェックします</li>
+            <li><code>obj_player</code> を作り、スプライト <code>spr_player</code> を割り当てます</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>なぜソリッドなのですか？</strong> <code>obj_ground</code> をソリッドにすると、
+        ほかのオブジェクトがそこを通りぬけてはいけないことがエンジンに伝わります。足場には、これがかならず必要です！
+    </div>
+
+    <h2>Blockly で obj_player をプログラムする</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+        </ol>
+    </div>
+
+    <h2>重力をオンにする (作成されたとき)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">重力を設定 向き: <span class="block-val">270</span> 強さ: <span class="block-val">0.5</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>作成されたとき</strong> を探します。
+        そして <em>動き</em> から <strong>重力を設定</strong> を探します。
+        向きを <strong>270</strong> (下)、強さを <strong>0.5</strong> にします。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>向き 270 = 下。</strong> 角度は 0 (右) から始まり、時計と反対まわりに進みます:
+        90 = 上、180 = 左、270 = 下。
+    </div>
+
+    <h2>左へ動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 左矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-val">-4</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>キーボード (押している間)</strong> を探し、<strong>左矢印</strong> を選びます。
+        そして <em>動き</em> の <strong>横の速さを設定</strong> をはめ、値を <strong>-4</strong> にします
+        (マイナス = 左)。</p>
+    </div>
+
+    <h2>右へ動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 右矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-val">4</span></span>
+        </div>
+    </div>
+
+    <h2>キーを押していないときは止まる</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: キーなし</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-val">0</span></span>
+        </div>
+        <p>キーを押していないときに、横の動きを止めます。
+        重力がはたらき続けるように、(「移動を止める」ではなく) <strong>横の速さを設定 0</strong> を使います！</p>
+    </div>
+
+    <div class="highlight">
+        <strong>大事なこと:</strong> ここで「移動を止める」を使うと、縦の速さも消えてしまい、
+        重力が止まります。横の速さだけを 0 にすれば、プレイヤーはふつうに落ちます。
+    </div>
+
+    <h2>ジャンプ</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: 上矢印</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-val">-10</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>キーを押した</strong> を探し、<strong>上矢印</strong> を選びます。
+        縦の速さを <strong>-10</strong> (マイナス = 上向き) にします。
+        <em>キーを押した</em> のイベントは 1 回だけ実行されるので、1 回のジャンプの勢いになります。</p>
+    </div>
+
+    <h2>地面とぶつかる</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_ground</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> を探し、<code>obj_ground</code> を選びます。
+        中に <strong>移動を止める</strong> をはめます。これで、プレイヤーが地面を通りぬけて落ちなくなり、
+        壁にぶつかったときにも止まります。</p>
+    </div>
+
+    <div class="step">
+        <p>ワークスペースに <strong>6 つのイベントのブロック</strong> ができているはずです
+        (作成 + 左 + 右 + キーなし + 上を押す + 衝突)。</p>
+    </div>
+
+    <h2>ルームを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>ルーム</strong> を右クリック &gt; <strong>新しいルームを作成...</strong></li>
+            <li>名前を <code>room_level1</code> にします</li>
+            <li>大きさを <strong>800 x 480</strong> にします</li>
+            <li>背景色を明るい青 (空) にします</li>
+            <li>「グリッドにスナップ」をオンにし、グリッドを <strong>32x32</strong> にします</li>
+            <li>いちばん下の列に沿って <code>obj_ground</code> を置きます</li>
+            <li>空中にも <code>obj_ground</code> のブロックを置いて、いろいろな高さの足場を作ります</li>
+            <li><code>obj_player</code> を 1 つ、左側の地面の上に置きます</li>
+        </ol>
+    </div>
+
+    <pre>
+                        ====
+            ====                  ====
+    P                 ====
+  ====  ====  ====          ====  ====  ====
+  GGGGGGGGGGGGGGGG    GGGGGGGGGGGGGGGGGGGGGG
+
+G = Ground (obj_ground)     P = Player (obj_player)
+==== = Platforms at different heights</pre>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>プレイヤーは重力で落ちます</li>
+            <li>左右の矢印でプレイヤーが動きます</li>
+            <li>上矢印でプレイヤーがジャンプします</li>
+            <li>プレイヤーは足場や地面の上に着地します</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、コイン、トゲ、旗を加えましょう！
+    </div>
+</body>
+</html>

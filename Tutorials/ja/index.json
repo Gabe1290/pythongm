@@ -76,6 +76,18 @@
         "04_game_controller.html",
         "05_bonus_2_5d.html"
       ]
+    },
+    {
+      "title": "アクションゲーム: 走って、とんで、集めよう",
+      "folder": "07_platformer",
+      "description": "重力、ジャンプ、コイン、わなのあるクラシックなアクションゲームを作ります",
+      "thumbnail": "thumbnails/07_platformer.png",
+      "pages": [
+        "01_introduction.html",
+        "02_jumping_player.html",
+        "03_coins_and_hazards.html",
+        "04_game_controller.html"
+      ]
     }
   ]
 }

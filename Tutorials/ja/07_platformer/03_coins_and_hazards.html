@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: コインとわな</h1>
+
+    <p>次は、集めるコイン、あぶないトゲ、ゴールの旗を加えます。
+    どれも、<code>obj_player</code> の新しい衝突のイベントとしてプログラムします。</p>
+
+    <h2>スプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li>スプライト <code>spr_coin</code> を作ります。大きさ <strong>32x32</strong> &mdash; 黄色か金色の円を描きます</li>
+            <li>スプライト <code>spr_spike</code> を作ります。大きさ <strong>32x32</strong> &mdash; 上向きの三角のトゲを描きます</li>
+            <li>スプライト <code>spr_flag</code> を作ります。大きさ <strong>32x32</strong> &mdash; ポールについた旗を描きます</li>
+        </ol>
+    </div>
+
+    <h2>オブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_coin</code> を作り、スプライト <code>spr_coin</code> を割り当てます</li>
+            <li><code>obj_spike</code> を作り、スプライト <code>spr_spike</code> を割り当てます</li>
+            <li><code>obj_flag</code> を作り、スプライト <code>spr_flag</code> を割り当てます</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>これらのオブジェクトには Blockly はいりません！</strong> コイン、トゲ、旗にふれるのは
+        プレイヤーなので、やりとりはすべて <code>obj_player</code> の衝突のイベントとして
+        プログラムします。
+    </div>
+
+    <h2>obj_player をプログラムする &mdash; 衝突のイベントを加える</h2>
+    <div class="step">
+        <p><code>obj_player</code> の Blockly エディタを開きます (段階 1 のブロックはそのまま残っています)。
+        次の新しいイベントのブロックを加えます:</p>
+    </div>
+
+    <h2>コインを集める</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_coin</span><br>
+            <span class="block block-score block-indent">スコアに加える <span class="block-val">10</span></span><br>
+            <span class="block block-instance block-indent">相手のインスタンスを消す</span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> を探し、<code>obj_coin</code> を選びます。
+        <strong>スコアに加える</strong> (<em>変数</em> から) をはめ、値を <strong>10</strong> にします。
+        そして <strong>相手のインスタンスを消す</strong> (<em>調べる</em> から) をはめると、
+        集めたコインが消えます。</p>
+    </div>
+
+    <h2>トゲに当たる</h2>
+    <div class="danger">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_spike</span><br>
+            <span class="block block-room block-indent">ルームをやり直す</span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> を探し、<code>obj_spike</code> を選びます。
+        中に <strong>ルームをやり直す</strong> (<em>制御</em> から) をはめます。
+        プレイヤーがトゲにふれると、レベルが最初からやり直しになります！</p>
+    </div>
+
+    <h2>旗に着く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_flag</span><br>
+            <span class="block block-output block-indent">メッセージを表示 <span class="block-val">"You Win!"</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> を探し、<code>obj_flag</code> を選びます。
+        <strong>メッセージを表示</strong> (<em>見た目</em> から) をはめ、<strong>You Win!</strong> と入力します。
+        プレイヤーが旗に着くと、メッセージが出ます！</p>
+    </div>
+
+    <h2>ブロックを確かめる</h2>
+    <div class="step">
+        <ol>
+            <li>これで <code>obj_player</code> には全部で <strong>9 つのイベントのブロック</strong> があるはずです
+            (段階 1 の 6 つ + 新しい衝突のイベント 3 つ)</li>
+        </ol>
+    </div>
+
+    <h2>ルームを変える</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_level1</code> を開きます</li>
+            <li>足場の上や、行きにくい場所に <code>obj_coin</code> を置きます</li>
+            <li>穴の近くや、あぶない足場に <code>obj_spike</code> を置きます</li>
+            <li>レベルの終わり (右側) に <code>obj_flag</code> を置きます</li>
+        </ol>
+    </div>
+
+    <pre>
+                                        F
+                                      ====
+                  C           C
+                ====        ====
+    C                               C
+  ====  X     X         X     ====
+    P               C
+  ====  ====  ====  ====  ====  ====  ====
+  GGGGGG      GGGG  GGGG       GGGGGGGGGG
+
+G = Ground    P = Player    F = Flag    C = Coin    X = Spike</pre>
+
+    <div class="highlight">
+        <strong>レベル作りのヒント:</strong> 穴の近くにトゲを置くと、どきどきします。
+        高い足場にコインを置くと、ジャンプのうまい人へのごほうびになります。旗はいちばん奥に置いて、
+        プレイヤーがレベル全体を進まなければならないようにします！
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>コインを集める &mdash; 1 つで 10 点になり、コインは消えます</li>
+            <li>トゲにふれる &mdash; ルームがやり直しになります！</li>
+            <li>旗に着く &mdash; 「You Win!」のメッセージが出ます</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、スコアと残機を表示するゲームの管理役を加えましょう！
+    </div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-draw { background-color: #5BA58B; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: ゲームの管理役</h1>
+
+    <p>ゲームの管理役は、スコアと残機の表示を管理する見えないオブジェクトです。
+    トゲとの衝突も、残機のしくみを使うように変えます。</p>
+
+    <h2>管理役のオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &gt; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_game_controller</code> にします</li>
+            <li>スプライトは割り当て <strong>ません</strong> &mdash; 見えないままにします</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>ゲームの管理役とは？</strong> スコアの表示や残機などを管理するために、裏ではたらく見えないオブジェクトです。
+        スプライトがないのでゲームには現れません &mdash; 画面に情報を描くだけです。
+    </div>
+
+    <h2>Blockly で obj_game_controller をプログラムする</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_game_controller</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+        </ol>
+    </div>
+
+    <h2>スコアと残機の初期化 (その他のイベント: ゲームの開始)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">その他のイベント: ゲームの開始</span><br>
+            <span class="block block-score block-indent">スコアを設定 <span class="block-val">0</span></span><br>
+            <span class="block block-score block-indent">残機を設定 <span class="block-val">3</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>その他のイベント</strong> を探し、<strong>ゲームの開始</strong> を選びます。
+        <em>変数</em> から <strong>スコアを設定</strong> をはめて値を <strong>0</strong> に、
+        <strong>残機を設定</strong> をはめて値を <strong>3</strong> にします。</p>
+        <div class="highlight"><strong>なぜ「作成されたとき」ではなく「ゲームの開始」なのですか？</strong> 「作成されたとき」のイベントは、ルームがやり直しになるたびに
+        もう一度実行されます &mdash; そして、トゲはルームをやり直しにします。「作成されたとき」で残機を 3 にすると、トゲに当たるたびに
+        残機がもどってしまい、いつまでもなくなりません。<strong>ゲームの開始</strong> は、ゲームが始まったときに 1 回だけ実行されます。</div>
+    </div>
+
+    <h2>スコアと残機を描く (描画するとき)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-draw block-indent">スコアを描画 x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">残機を描画 x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>描画するとき</strong> を探します。
+        <em>変数</em> から <strong>スコアを描画</strong> を位置 (10, 10) に、
+        <strong>残機を描画</strong> を位置 (200, 10) にしてはめます。
+        スコアと残機が、画面の左上のあたりに表示されます。</p>
+    </div>
+
+    <h2>ブロックを確かめる</h2>
+    <div class="step">
+        <ol>
+            <li><strong>2 つのイベントのブロック</strong> (ゲームの開始 + 描画) ができているはずです</li>
+        </ol>
+    </div>
+
+    <h2>obj_player を変える &mdash; 残機を使ったトゲとの衝突</h2>
+    <div class="step">
+        <p>次に <code>obj_player</code> の Blockly エディタを開き、トゲとの衝突を変えます。
+        <code>obj_spike</code> との衝突のブロックを探し、やり直しの前にブロックを 1 つ加えます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_spike</span><br>
+            <span class="block block-score block-indent">残機に加える <span class="block-val">-1</span></span><br>
+            <span class="block block-room block-indent">ルームをやり直す</span>
+        </div>
+        <p><strong>ルームをやり直す</strong> のブロックの前に、<strong>残機に加える</strong> (<em>変数</em> から) を値 <strong>-1</strong> で加えます。
+        これで、トゲに当たるたびに残機が 1 つ減ります！</p>
+        <ol>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>しくみ:</strong> プレイヤーがトゲにふれると、残機が 1 つ減り、ルームがやり直しになります。
+        ゲームの管理役は、いまのスコアと残りの残機を毎フレーム表示します。
+    </div>
+
+    <h2>管理役をルームに置く</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_level1</code> を開きます</li>
+            <li><code>obj_game_controller</code> を 1 つ、ルームのどこかに置きます</li>
+            <li>スプライトがないので見えません &mdash; 場所はどこでもかまいません</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>スコアと残機が左上の角に表示されます</li>
+            <li>コインを集めるとスコアが増えます</li>
+            <li>トゲに当たると残機が 1 つ減り、ルームがやり直しになります</li>
+            <li>旗に着くと「You Win!」が表示されます</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>おめでとうございます！</strong> 重力、ジャンプ、コイン、わな、スコア、残機のある、
+            完全なアクションゲームができました！
+        </p>
+    </div>
+
+    <h2>挑戦のアイデア</h2>
+    <div class="challenge">
+        <p>もっと先へ進みたいですか？ 次のアイデアをためしてみましょう:</p>
+        <ul>
+            <li><strong>動く足場:</strong> 自動的に左右に動くオブジェクトを作る</li>
+            <li><strong>敵:</strong> 足場の上を行ったり来たりして、プレイヤーを傷つけるオブジェクトを加える</li>
+            <li><strong>2 段ジャンプ:</strong> 変数を使って、空中でもう 1 回ジャンプできるようにする</li>
+            <li><strong>いくつものレベル:</strong> ルームを加えて、旗で「次のルームへ行く」を使う</li>
+            <li><strong>ゲームオーバー:</strong> 残機が 0 になったかを調べて、「Game Over」のメッセージを出す</li>
+        </ul>
+    </div>
+</body>
+</html>
