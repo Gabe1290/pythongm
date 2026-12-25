@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：摄像机和操作</h1>
+    <p>在 2.5D 游戏里，<strong>玩家对象就是摄像机</strong>：画面从它站的地方、朝它面对的方向画出来。
+    打开 <code>obj_player</code>，点击 <strong>Blockly</strong> 标签页，加入下面这些事件。</p>
+    <h2>打开 2.5D 视图</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">当被创建时</span><br>
+        <span class="block block-view block-indent">启用 2.5D 视图 &mdash; 视野 <span class="block-num">66</span> 单元格大小 <span class="block-num">32</span> 渲染距离 <span class="block-num">20</span></span><br>
+    </div>
+    <div class="info" style="margin-top: 8px;"><strong>它做了什么：</strong>从现在起，这个房间用第一人称来画。
+    <em>单元格大小</em> 必须和墙的网格 (32) 一致。<em>渲染距离</em> 是摄像机能看到多少格远。
+    让 <em>摄像机对象</em> 保持空白 &mdash; 意思是“运行这个动作的对象”，也就是玩家。</div></div>
+    <h2>向左和向右转</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">键盘：左箭头 (按住)</span><br>
+        <span class="block block-view block-indent">设置朝向角度 <span class="block-num">3</span> &nbsp;相对: 开</span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">键盘：右箭头 (按住)</span><br>
+        <span class="block block-view block-indent">设置朝向角度 <span class="block-num">-3</span> &nbsp;相对: 开</span><br>
+    </div>
+    <p style="font-style: italic;"><strong>朝向角度</strong> 就是你看的方向，以度为单位 (0 = 右，90 = 上，180 = 左，270 = 下)。
+    <em>相对</em> 的意思是“加到当前的角度上” &mdash; 所以按住键就会一直转，每次 3 度。</p></div>
+    <h2>向前和向后走</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">键盘：上箭头 (按住)</span><br>
+        <span class="block block-move block-indent">设置方向和速度 &mdash; 方向 <span class="block-text">facing_angle</span> 速度 <span class="block-num">3</span></span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">键盘：下箭头 (按住)</span><br>
+        <span class="block block-move block-indent">设置方向和速度 &mdash; 方向 <span class="block-text">facing_angle+180</span> 速度 <span class="block-num">3</span></span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">键盘：无按键</span><br>
+        <span class="block block-move block-indent">设置方向和速度 &mdash; 方向 <span class="block-num">0</span> 速度 <span class="block-num">0</span></span><br>
+    </div>
+    <p style="font-style: italic;">行走使用和摄像机 <em>同一个</em> 朝向角度，所以“向前”永远是你正在看的方向。</p></div>
+    <h2>让墙壁挡住玩家</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">当碰到 obj_wall</span><br>
+        <span class="block block-move block-indent">(没有动作 &mdash; 让它保持空白)</span><br>
+    </div>
+    <div class="highlight"><strong>不要跳过这一步！</strong>一个空的碰撞事件看起来毫无用处，但没有它，玩家会直接
+    穿过每一面墙。实体对象只会挡住那些对它有碰撞事件的其他对象 &mdash; 这个事件可以是空的。</div></div>
+    <div class="info">点击“下一页 ＞”，来玩你的房间。</div>
+</body>
+</html>

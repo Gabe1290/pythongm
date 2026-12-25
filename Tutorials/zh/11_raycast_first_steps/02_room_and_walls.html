@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：房间和墙壁</h1>
+    <p>2.5D 房间里的一切都放在由 32&times;32 像素单元格组成的 <strong>网格</strong> 上。我们要做一个宽 10 格、高 10 格
+    (320&times;320 像素) 的房间，在边上的每一格都放一块墙。</p>
+    <h2>新建一个项目</h2>
+    <div class="step"><ol>
+        <li>选择 <code>文件 &gt; 新建项目...</code></li>
+        <li>把它命名为 <strong>FirstPerson</strong>，选择 <strong>“空白项目”</strong> 模板</li></ol></div>
+    <h2>创建精灵</h2>
+    <div class="step"><ol>
+        <li>创建一个名为 <code>spr_wall</code> 的精灵。画一个 <strong>32&times;32</strong> 的正方形，用浅灰色或砖块图案填满。</li>
+        <li>创建一个名为 <code>spr_player</code> 的精灵。画一个 <strong>16&times;16</strong> 的正方形 (什么颜色都行) &mdash; 你永远不会真正看到它，
+        因为玩家本身 <em>就是</em> 摄像机，但每个对象都需要一个精灵。</li></ol>
+        <p style="font-style: italic;">墙的精灵必须和一个单元格一样大 (32&times;32)。一个大致是正方形的墙精灵会挡住它所在单元格的四条边。</p></div>
+    <h2>创建墙对象</h2>
+    <div class="step"><ol>
+        <li>创建一个名为 <code>obj_wall</code> 的对象，给它精灵 <code>spr_wall</code></li>
+        <li>勾选 <strong>实体</strong> 属性 &mdash; 正是它告诉 2.5D 视图“这是一面墙”</li></ol></div>
+    <h2>创建玩家对象</h2>
+    <div class="step"><ol>
+        <li>创建一个名为 <code>obj_player</code> 的对象，使用精灵 <code>spr_player</code>。不要设为实体。它的行为在阶段 2 加入。</li></ol></div>
+    <h2>搭建房间</h2>
+    <div class="step"><ol>
+        <li>创建一个名为 <code>room_main</code> 的房间。在它的属性中把 <strong>宽度和高度设为 320</strong>。</li>
+        <li>点击房间编辑器工具栏上的 <strong>网格</strong> 按钮来显示网格。它默认是 <strong>32</strong> 像素，所以方块会正好吸附到正确的格子里。</li>
+        <li>把 <code>obj_wall</code> 放在下面这些位置：
+        <table class="t"><tr><th>位置 (x, y)</th><th>方块</th></tr><tr><td><code>(0, 0) &hellip; (288, 0)</code></td><td>最上面一行：每隔 32 像素一块，共 10 块</td></tr><tr><td><code>(0, 288) &hellip; (288, 288)</code></td><td>最下面一行：10 块</td></tr><tr><td><code>(0, 32) &hellip; (0, 256)</code></td><td>左边一列，两个角之间：8 块</td></tr><tr><td><code>(288, 32) &hellip; (288, 256)</code></td><td>右边一列：8 块</td></tr><tr><td><code>(128, 128), (160, 128), (128, 160)</code></td><td>里面的三块，好让你有东西可看</td></tr></table></li>
+        <li>在 <code>(48, 48)</code> 放 <strong>一个</strong> <code>obj_player</code> &mdash; 在房间里面，离墙远一点。</li></ol></div>
+    <div class="info"><strong>为什么房间这么小：</strong>游戏窗口和房间一样大，所以 320&times;320 的房间就得到 320&times;320 的画面。
+    以后你可以搭更大的房间 &mdash; 只要让每面墙都在 32 像素的网格上。</div>
+    <div class="info">点击“下一页 ＞”，让房间活起来。</div>
+</body>
+</html>

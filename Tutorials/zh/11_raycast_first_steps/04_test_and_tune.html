@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：测试和调整</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+    <ul>
+        <li>房间以 <strong>第一人称</strong> 出现 &mdash; 灰色的墙、天蓝色的天花板和深色的地面</li>
+        <li><strong>左</strong> 和 <strong>右</strong> 箭头让你转身；<strong>上</strong> 和 <strong>下</strong> 让你行走</li>
+        <li>你会撞上四周的墙和中间的三块方块，而不是穿过去</li></ul></div>
+    <h2>如果看起来不对</h2>
+    <table class="t"><tr><th>你看到的</th><th>可能的原因</th></tr>
+    <tr><td>普通的俯视房间</td><td>带有 <strong>启用 2.5D 视图</strong> 的“当被创建时”事件不见了，或者放在了一个不在房间里的对象上</td></tr>
+    <tr><td>你穿墙而过</td><td><strong>当碰到 obj_wall</strong> 事件不见了，或者 <code>obj_wall</code> 不是 <strong>实体</strong></td></tr>
+    <tr><td>墙看起来不对，或者出现缝隙</td><td>某块墙不在 32 像素的网格上，或者 <strong>单元格大小</strong> 不是 32</td></tr>
+    <tr><td>你转错了方向</td><td>把两个转身事件里的 <code>3</code> 和 <code>-3</code> 对调</td></tr></table>
+    <h2>动手试试</h2>
+    <div class="step"><p>在 <strong>启用 2.5D 视图</strong> 上一次只改一样东西，再按一次 F5：</p><ul>
+        <li><strong>视野</strong> &mdash; 试试 40 (像望远镜) 和 100 (非常宽，有点像鱼眼)</li>
+        <li><strong>渲染距离</strong> &mdash; 试试 3：远处的墙会直接消失在背景里</li>
+        <li><strong>墙壁颜色</strong>、<strong>地面颜色</strong>、<strong>天花板颜色</strong> &mdash; 做一个地牢或者火星基地</li>
+        <li><strong>列数</strong> &mdash; 列越少画得越快，但看起来更粗糙</li></ul></div>
+    <h2>你搭出了你的第一个 2.5D 世界！</h2>
+    <ul><li>32 像素网格上的实体方块会变成墙</li><li>玩家对象就是摄像机</li>
+        <li>一个朝向角度同时决定你看到什么和你往哪里走</li></ul>
+    <div class="highlight"><strong>下一课：</strong>墙现在只是普通的灰色。在 <em>纹理、天空和地面</em> 中，你将给墙铺上砖块，加上一片会移动的天空和石头地面。</div>
+</body>
+</html>
