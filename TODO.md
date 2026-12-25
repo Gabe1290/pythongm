@@ -962,7 +962,7 @@ wiki page says so in all nine languages. Guard: `tests/test_export_dialog_option
 
 ### ~~Breakout lesson names the wrong toolbox categories~~ (DONE 2026-12-18 for en, fr, de, es, pl, pt; found 2026-12-14, W12 of WEB_IDE_LITE_PLAN)
 
-Fixed in `Tutorials/<lang>/04_breakout/` pages 03, 05 and 07 (guard: `tests/test_breakout_lesson_categories.py`). (The Italian, Russian, Slovenian and Ukrainian Breakout lessons, once the older 8-page Execute Code version, are the seven-page Blockly lesson too and are guarded by the same test file; checked 2026-12-24.) Original note:
+Fixed in `Tutorials/<lang>/04_breakout/` pages 03, 05 and 07 (guard: `tests/test_breakout_lesson_categories.py`). **Every other lesson checked 2026-12-25** (Tutorials/ in all ten languages, the web lessons, the handouts): only Lunar Lander page 4 in French ("Score", "Dessin") and Polish ("Wynik", "Rysowanie") still named merged categories; fixed. `tests/test_lesson_drawer_names.py` now checks every lesson against the real drawer names. (The Italian, Russian, Slovenian and Ukrainian Breakout lessons, once the older 8-page Execute Code version, are the seven-page Blockly lesson too and are guarded by the same test file; checked 2026-12-24.) Original note:
 
 `Tutorials/04_breakout/07_game_controller.html` (and its translations, at least `es/` and `pt/`) says
 *Show High-Score Table* and *End Game* are "from *Game*". The toolbox has them under *Score/Lives/Health*
