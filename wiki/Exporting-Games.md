@@ -220,6 +220,15 @@ toolchain create MyGame ~/ios_project
 - Test on multiple screen sizes
 - Optimize asset sizes for mobile
 
+### Differences from Test Game
+
+The Kivy export places, draws and collides sprites as Test Game does, origins and room-editor
+scale included (checked step by step against the desktop engine). Known differences:
+
+- An instance's **rotation** is not drawn (Test Game's collisions ignore it too).
+- A falling instance can come to rest about 1.5 pixels higher than in Test Game.
+- **Intersect Boundary** never runs (Test Game does not run it either).
+
 ---
 
 ## Project Export (.zip)

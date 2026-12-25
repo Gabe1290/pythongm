@@ -220,6 +220,16 @@ toolchain create MonJeu ~/projet_ios
 - Testez sur plusieurs tailles d'écran
 - Optimisez les tailles des ressources pour mobile
 
+### Différences avec « Tester le jeu »
+
+L'exportation Kivy place, dessine et fait entrer en collision les sprites comme « Tester le jeu »,
+origines et échelle de l'éditeur de salle comprises (vérifié pas à pas face au moteur du bureau).
+Différences connues :
+
+- La **rotation** d'une instance n'est pas dessinée (les collisions de « Tester le jeu » l'ignorent aussi).
+- Une instance qui tombe peut s'arrêter environ 1,5 pixel plus haut que dans « Tester le jeu ».
+- L'événement **Touche le bord de la salle** ne se déclenche jamais (pas plus que dans « Tester le jeu »).
+
 ---
 
 ## Exportation du projet (.zip)

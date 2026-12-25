@@ -2992,3 +2992,21 @@ the site and the wiki needs the owner's approval, as always.
   no manifest (useless); `test_web_install.py` checks the parsed manifest instead. A manifest `"id": "./"`
   resolves against the ORIGIN. The worker is off on 127.0.0.1/localhost unless `?sw=on` (tests use it). Two
   publishes in the same second look unchanged to the test server (it compares file dates to the second).
+
+**2026-12-25 — Kivy export: sprite origins and room scale (plan `docs/KIVY_ORIGIN_SCALE_PLAN.md`, K0–K9 done).**
+- **The model:** a Kivy `GameObject`'s `x`/`y` is the drawn picture's bottom-left (y up). The author's
+  coordinates (origin point, y down) exist only through `_gm_x()`/`_gm_y()`/`_set_gm_x()`/`_set_gm_y()`
+  (and `_kivy_x`/`_kivy_y` for a point). Any generated code or engine method that means "the author's x"
+  must go through them; collision boxes, picture rectangles and extension geometry stay in picture space
+  (the desktop's `_sprite_top_left`), which is why the raycast/Block World ports needed no change.
+- **The proof tool:** `tools/compare_kivy_desktop.py <example or project folder> --steps N` runs the first
+  room on the real desktop GameRunner and on the generated export under real Kivy and prints the first
+  differing step (author x/y, picture corner, drawn size, views). `tests/test_kivy_desktop_trace.py` builds
+  small synthetic projects for it (`Project`/`act` from `tools/tutorial_reference_projects.py`). Use it for
+  any Kivy position/collision change instead of reasoning about y-flips.
+- **Found on the way and fixed:** room placement used the grid size for every sprite's height; the views
+  camera started at the room's bottom; Kivy never fired Outside Room; Snap to Grid/Destroy at Position/
+  Jump to Random measured the widget corner; a picture moved without speed kept drawing at its old place.
+- **Open (TODO.md Export):** a 1.5-px gravity landing difference; the desktop's own inconsistent scale rules
+  (drawn from the top-left, collisions unscaled, mouse box scaled) which Kivy copies; no target runs
+  Intersect Boundary. `draw_sprite` ignores the origin on the desktop, so Kivy matches it as is.

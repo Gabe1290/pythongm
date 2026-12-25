@@ -943,8 +943,9 @@ Kivy `143b55d7`): button events run over the instance, Global ones anywhere, and
 the picker offers now fires. **Kivy hit box DONE 2026-12-25:** a click hits the sprite's collision
 box (the opaque part of its first frame, or the sprite's own bbox_*), worked out at export like the
 desktop's and checked point by point against `point_over_instance` (`tests/test_kivy_click_box.py`).
-Still not applied on Kivy, anywhere (drawing and collisions too, so the click box follows the drawn
-picture): the sprite ORIGIN, the instance's scale, and a precise sprite's pixel mask. Nobody has
+~~Still not applied on Kivy, anywhere: the sprite ORIGIN, the instance's scale~~ **DONE 2026-12-25**
+(`docs/KIVY_ORIGIN_SCALE_PLAN.md`, K1-K9, checked step by step against the desktop by
+`tools/compare_kivy_desktop.py`); a precise sprite's pixel mask was done the same day. Nobody has
 turned a real wheel or dragged on a real phone in an export.
 
 Two translation gaps found the same day, same area:
@@ -1987,6 +1988,15 @@ lines rather than matching their text.
 
 ## Export
 
+- **The desktop applies an instance's scale inconsistently** (found 2026-12-25 while porting it to Kivy,
+  K8): `render()` draws the scaled picture with its TOP-LEFT at the unscaled x - origin (so a centred
+  sprite scaled up grows right and down, not about its origin); collisions use the UNSCALED box
+  (`runtime/collision.py` `_bbox_in_world`); the mouse box IS scaled, about the origin
+  (`runtime/input_handler.py` `point_over_instance`). So a sprite drawn twice as big collides at its old
+  size and is clickable where it is not drawn. Kivy now copies all three rules exactly (K8); HTML5 not
+  checked. GameMaker scales all three about the origin. Changing it would move existing games -- decide first.
+- **No target runs Intersect Boundary.** The event is offered in the editor; the desktop runtime has no
+  implementation, nor does HTML5 (`engine.js` never names it); Kivy only had a method name. Found 2026-12-25 (K6b).
 - **Kivy vs desktop: a falling instance lands 1.5 px differently** (found 2026-12-25 by the K1 trace harness,
   `tools/compare_kivy_desktop.py plateforme_3`). Both start in the same place; from step 1 the desktop lets
   `obj_pingus` (gravity 0.5) sink 1.5 px into the floor and rest at y 577.5, while the Kivy export stops it
