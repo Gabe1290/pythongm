@@ -113,7 +113,9 @@ def _kivy_game_object():
     start = src.index("    def _gm_math(self, fn, x):")
     end = src.index("    def choose(self, *options):")
     ns = {}
-    exec("class GO:\n    x = 16\n" + src[start:end], ns)
+    # x is the author's x (no origin here); generated code reads it through _gm_x() since K4
+    # (docs/KIVY_ORIGIN_SCALE_PLAN.md).
+    exec("class GO:\n    x = 16\n    def _gm_x(self):\n        return self.x\n" + src[start:end], ns)
     return ns["GO"]()
 
 
@@ -157,7 +159,9 @@ def test_kivy_logic_block_conditions_mean_the_same(expr, expected):
     from export.Kivy.code_generator import _resolve_instance_names
     code = _resolve_instance_names(expr)
     main = SimpleNamespace(get_score=lambda: 12, get_lives=lambda: 2, get_health=lambda: 50)
-    env = {"__import__": lambda name: main, "self": SimpleNamespace(x=16, y=20)}
+    me = SimpleNamespace(x=16, y=20)
+    me._gm_x, me._gm_y = (lambda: me.x), (lambda: me.y)     # the author's x/y accessors (K4)
+    env = {"__import__": lambda name: main, "self": me}
     assert bool(eval(code, {"__builtins__": {}}, env)) is expected
 
 
