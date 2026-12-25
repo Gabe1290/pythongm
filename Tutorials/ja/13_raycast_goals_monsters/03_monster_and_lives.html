@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: モンスターと残機</h1>
+    <h2>見回りをするモンスター</h2>
+    <div class="step"><ol>
+        <li><strong>16&times;16</strong> の赤いモンスターのスプライト <code>spr_monster</code> を描き、ソリッドでない <code>obj_monster</code> を作ります</li>
+        <li>左右に見回るようにします:</li></ol>
+        <div class="blockly-group"><span class="block block-event">作成されたとき</span><br>
+        <span class="block block-move block-indent">移動を開始 (方向): 左、右 &mdash; 速さ <span class="block-num">2</span></span><br>
+        </div>
+        <ol start="3"><li>壁に着いたら向きを変えるようにします:</li></ol>
+        <div class="blockly-group"><span class="block block-event">衝突したとき: obj_wall</span><br>
+        <span class="block block-move block-indent">横に反転</span><br>
+        </div>
+        <p style="font-style: italic;">見回る場所があるように、モンスターは長くまっすぐな列 (たとえば下の通路ぞい) に置きます。
+        ソリッドなブロックは、プレイヤーと同じようにモンスターも止めます。</p></div>
+    <h2>残機をへらす</h2>
+    <div class="step"><p><code>obj_player</code> にもどって、2 つのイベントを加えます:</p>
+        <div class="blockly-group"><span class="block block-event">衝突したとき: obj_monster</span><br>
+        <span class="block block-move block-indent">残機に加える <span class="block-num">-1</span></span><br>
+        <span class="block block-move block-indent">ルームをやり直す</span><br>
+        </div>
+        <div class="blockly-group"><span class="block block-event">その他のイベント: 残機なし</span><br>
+        <span class="block block-move block-indent">ゲームをやり直す</span><br>
+        </div></div>
+    <p>ルームをやり直すと、スタートの場所にもどり、宝石も元にもどります &mdash; でも、のこりの残機とスコアはおぼえています。
+    前のページの <strong>その他のイベント: ゲームの開始</strong> のイベントで設定したからです。</p>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">テストしよう！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>F5 を押しましょう！</strong></p>
+    <ul><li>モンスターは通路にそってすべり、はしに着くたびに向きを変えます</li>
+        <li>近づいてくるのが見えます。宝石と同じように、壁のうしろではかくれます</li>
+        <li>さわると残機が 1 つへり、3 回目のあとはゲームが最初から始まります</li></ul></div>
+    <div class="highlight"><strong>知っておくとよいこと:</strong> 衝突イベントは、2 つのオブジェクトがふれ <em>始めた</em> ときに起こります。モンスターの上でじっとしていても、へる残機は 1 つで、1 フレームごとに 1 つではありません。</div>
+    <div class="info">「次へ ＞」をクリックして、出口を作りましょう。</div>
+</body>
+</html>

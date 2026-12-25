@@ -150,6 +150,18 @@
         "03_sky_and_floor.html",
         "04_tune_the_look.html"
       ]
+    },
+    {
+      "title": "2.5D: ゴール、宝石とモンスター",
+      "folder": "13_raycast_goals_monsters",
+      "description": "宝石を集め、見回りをするモンスターをよけ、宝石を全部集めたら開く出口を見つけます",
+      "thumbnail": "thumbnails/13_raycast_goals_monsters.png",
+      "pages": [
+        "01_introduction.html",
+        "02_gems_and_score.html",
+        "03_monster_and_lives.html",
+        "04_the_exit.html"
+      ]
     }
   ]
 }

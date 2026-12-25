@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: 宝石とスコア</h1>
+    <div class="info"><strong>よい知らせ:</strong> オブジェクトを 2.5D の画面に出すのに、特別なことは何もいりません。
+    スプライトのある、<em>表示されていて、ソリッドでない</em> オブジェクトは、どれも自動的にビルボードとして描かれます。
+    (壁はソリッドなので壁になり、プレイヤーはカメラなので、決して描かれません。)</div>
+    <h2>宝石を作る</h2>
+    <div class="step"><ol>
+        <li><code>spr_gem</code> という名前で、<strong>16&times;16</strong> の黄色いダイヤ形のスプライトを描きます</li>
+        <li>そのスプライトをつけたオブジェクト <code>obj_gem</code> を作ります。<strong>ソリッド</strong> はチェックしないままにします。</li>
+        <li><strong>衝突したとき: obj_player</strong> のイベントを加えます:</li></ol>
+        <div class="blockly-group"><span class="block block-event">衝突したとき: obj_player</span><br>
+        <span class="block block-move block-indent">このインスタンスを消す</span><br>
+        </div>
+        <ol start="4"><li><code>obj_gem</code> に <strong>消されたとき</strong> のイベントを加えます。宝石が消えるたびに実行されます:</li></ol>
+        <div class="blockly-group"><span class="block block-event">消されたとき</span><br>
+        <span class="block block-move block-indent">スコアに加える <span class="block-num">10</span></span><br>
+        </div></div>
+    <h2>スコアと残機を用意する</h2>
+    <div class="step"><ol>
+        <li><code>obj_player</code> を開き、<strong>その他のイベント: ゲームの開始</strong> のイベントを加えます:</li></ol>
+        <div class="blockly-group"><span class="block block-event">その他のイベント: ゲームの開始</span><br>
+        <span class="block block-move block-indent">スコアを設定 <span class="block-num">0</span></span><br>
+        <span class="block block-move block-indent">残機を設定 <span class="block-num">3</span></span><br>
+        </div>
+        <div class="highlight"><strong>なぜ「作成されたとき」ではなく、ゲームの開始なのですか？</strong> 「作成されたとき」は、ルームをやり直すたびにもう一度実行されます &mdash; そして、残機がへるたびにルームをやり直します。
+        「作成されたとき」で残機を 3 にすると、やられるたびに 3 つ全部もどってしまいます。<strong>ゲームの開始</strong> は、ゲームが始まるときに 1 回だけ実行されます。</div></div>
+    <h2>宝石を置く</h2>
+    <div class="step"><p>ルームを開き、あいている通路にいくつか宝石を置きます。壁のブロックの上には置きません。
+    このレッスンでは、プレイヤーは左上で右を向いて始まるので、1 つ目の宝石はその前にまっすぐならべて置きましょう。</p></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">テストしよう！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>F5 を押しましょう！</strong></p>
+    <ul><li>宝石が目の前にうかび、近づくと大きくなります</li>
+        <li>1 つに向かって歩くと: 消えて、10 点入ります</li>
+        <li>宝石とのあいだに壁が来るように向きを変えると: 壁がじゃまをしなくなるまで、宝石は <strong>かくれて</strong> います</li></ul></div>
+    <div class="info"><strong>スコアはどこ？</strong> 3D の画面は、スコアを自分では描きません &mdash; それは次のレッスンです。</div>
+    <div class="info">「次へ ＞」をクリックして、危険を加えましょう。</div>
+</body>
+</html>
