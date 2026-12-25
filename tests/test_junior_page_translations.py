@@ -131,7 +131,8 @@ def test_the_interface_is_quoted_as_the_ide_shows_it(src):
     d, kind, page, extra, lang = src
     en, md = _read(d / f"{kind}.en.md"), _read(d / f"{kind}.{lang}.md")
     expected = _expected(lang, en)
-    missing = {e: t for e, t in expected.items() if t not in md}
+    flat = re.sub(r"\s+", " ", md)  # a quoted block name may wrap onto the next line
+    missing = {e: t for e, t in expected.items() if t not in flat}
     assert not missing, missing
 
 
