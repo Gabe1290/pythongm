@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：金币和敌人</h1>
+
+    <p>现在我们加入要收集的金币，以及一个要避开的敌人。它们都会直直地往下落。</p>
+
+    <h2>做出金币精灵</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>精灵</strong> &rarr; <strong>新建精灵...</strong></li>
+            <li>把它命名为 <code>spr_coin</code></li>
+            <li>打开精灵编辑器，画一个 24&times;24 的黄色圆。按 <strong>Ctrl+S</strong> 保存。</li>
+        </ol>
+    </div>
+
+    <h2>做出敌人精灵</h2>
+    <div class="step">
+        <ol>
+            <li>按照上面的步骤，做一个叫 <code>spr_enemy</code> 的精灵</li>
+            <li>画一个 32&times;32 的红色方块，让敌人一眼就能认出来</li>
+        </ol>
+    </div>
+
+    <h2>做出金币对象</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_coin</code></li>
+            <li>把精灵设为 <code>spr_coin</code></li>
+            <li>打开 <strong>Blockly</strong> 标签页，加入下面的积木：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">3</span></span>
+        </div>
+    </div>
+
+    <h2>做出敌人对象</h2>
+    <div class="step">
+        <ol>
+            <li>再做一个叫 <code>obj_enemy</code> 的对象</li>
+            <li>把它的精灵设为 <code>spr_enemy</code></li>
+            <li>加入同样的 <strong>当被创建时</strong> 事件，让它也往下落：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">3</span></span>
+        </div>
+    </div>
+
+    <h2>让漏掉的金币回到上面</h2>
+    <div class="step">
+        <p>漏掉的金币会从房间底部掉出去 &mdash; 但它仍然存在，所以游戏永远数不到“没有金币了”。
+        给 <code>obj_coin</code> 和 <code>obj_enemy</code> <strong>两个对象</strong> 都加上这个事件，
+        让从底部掉出去的东西重新出现在上面：</p>
+        <div class="blockly-group">
+            <span class="block block-event">其他事件：在房间外</span><br>
+            <span class="block block-move block-indent">设置变量 变量: y 值: <span class="block-num">0</span> 范围: 自己 相对: 关</span>
+        </div>
+        <div class="info">
+            <strong>怎样找到“在房间外”：</strong>它没有单独的积木
+            &mdash; 在 Blockly 工具箱的 <strong>事件</strong> 中，
+            拖出 <strong>其他事件：</strong> 积木，然后在它的下拉菜单中选择“在房间外”。
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>为什么？</strong>这样一来，去掉金币的唯一办法就是接住它，所以“接住所有金币”一定能实现 &mdash;
+            而敌人会一直回来，你就得一直躲。
+        </div>
+    </div>
+
+    <h2>把它们放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_main</code></li>
+            <li>在房间上方横向分散地放 <strong>5 到 8 枚金币</strong></li>
+            <li>在上方金币之间的某个地方放 <strong>1 个敌人</strong></li>
+            <li>确认 <code>obj_player</code> 还在底部中间</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>提示：</strong>金币的数量就是玩家要赢所需的分数。
+            先放 5 枚，快速试一试 &mdash; 以后随时可以再加。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>金币和敌人应该会从房间上方落下</li>
+            <li>玩家可以在它们下面左右移动</li>
+            <li>碰到它们还不会发生任何事 &mdash; 那是下一个阶段！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，接上计分和游戏结束的碰撞。
+    </div>
+</body>
+</html>

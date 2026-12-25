@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：接住和撞上</h1>
+
+    <p>现在让金币和敌人真正 <em>起作用</em>。我们加入三条规则：</p>
+    <ul>
+        <li>碰到金币：<strong>分数 +1</strong>，金币消失</li>
+        <li>碰到敌人：<strong>游戏结束</strong></li>
+        <li>在屏幕上显示分数</li>
+    </ul>
+
+    <h2>打开玩家对象</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_player</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+        </ol>
+    </div>
+
+    <h2>游戏开始时把分数归零</h2>
+    <div class="step">
+        <p>加入这个事件，让分数每次都从零开始：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-score block-indent">将分数设为 <span class="block-num">0</span></span>
+        </div>
+    </div>
+
+    <h2>接住金币 (得分并销毁它)</h2>
+    <div class="step">
+        <p>加入一个和 <code>obj_coin</code> 的 <strong>碰撞</strong> 事件：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_coin</span><br>
+            <span class="block block-score block-indent">分数增加 <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">销毁另一个实例</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>销毁另一个实例</strong> 的意思是“销毁我们刚碰到的金币” &mdash;
+        而不是玩家。</p>
+    </div>
+
+    <h2>撞上敌人 (游戏结束)</h2>
+    <div class="step">
+        <p>再加一个 <strong>碰撞</strong> 事件，这次是和 <code>obj_enemy</code>：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_enemy</span><br>
+            <span class="block block-room block-indent">前往房间 <span class="block-text">room_gameover</span></span>
+        </div>
+        <p style="margin-top: 8px;"><code>room_gameover</code> 这个房间来自
+        <strong>“带游戏结束界面”</strong> 模板 &mdash; 它已经会显示
+        “GAME OVER”，并在玩家按下 <strong>空格</strong> 时重新开始。</p>
+    </div>
+
+    <h2>在屏幕上显示分数</h2>
+    <div class="step">
+        <p>加入一个 <strong>当绘制时</strong> 事件，让你玩的时候能看到分数：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-score block-indent">绘制分数 x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <div class="step">
+        <p>现在你的 <code>obj_player</code> 有：
+        <strong>当被创建时</strong>、<strong>当绘制时</strong>、<strong>两个碰撞</strong>，
+        以及阶段 1 的 <strong>三个键盘事件</strong> &mdash; <strong>一共七个事件积木</strong>。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>接住金币 &rarr; <strong>分数增加</strong>，金币消失</li>
+            <li>碰到敌人 &rarr; <strong>出现游戏结束画面</strong></li>
+            <li>在游戏结束画面按 <strong>空格</strong> 重新开始</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入胜利画面。
+    </div>
+</body>
+</html>
