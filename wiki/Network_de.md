@@ -156,7 +156,7 @@ Im Create-Ereignis des Spielerobjekts:
 
 ## Siehe auch
 
-- [File Exchange Multiplayer](FileExchange) (englisch) — der rundenbasierte
+- [Multiplayer per Dateiaustausch](FileExchange_de) — der rundenbasierte
   Verwandte für ein Klassenzimmer, in dem eine Firewall die direkten
   Verbindungen dieser Erweiterung blockiert
 - [Erweiterungen](Extensions_de) — wie LAN-Multiplayer ausgeliefert und wie es abgeschaltet wird

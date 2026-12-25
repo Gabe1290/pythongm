@@ -23,8 +23,8 @@ Multiplayer](FileExchange) feature) is a turn-based sibling to LAN
 Multiplayer: it adds 7 "Network" actions and six events, exchanging game
 state through files on a shared drive instead of a live connection, for a
 classroom where a firewall blocks LAN Multiplayer's direct connections.
-Desktop export only — see [File Exchange Multiplayer](FileExchange)'s own
-"Why not every export" note.
+Desktop and Kivy/Android exports — see [File Exchange Multiplayer](FileExchange)'s
+own "Why not every export" section.
 The built-in **micro:bit** extension (the [micro:bit](Microbit) feature) puts a
 simulated BBC micro:bit in the game window: 16 actions, 24 events, a drawn board
 with clickable buttons and a sensor strip, sound and a radio. It ships enabled

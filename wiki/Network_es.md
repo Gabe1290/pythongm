@@ -161,7 +161,7 @@ En el evento Create del objeto jugador:
 
 ## Véase también
 
-- [File Exchange Multiplayer](FileExchange) (en inglés) — el hermano por
+- [Multijugador por intercambio de archivos](FileExchange_es) — el hermano por
   turnos, para un aula donde un cortafuegos bloquea las conexiones directas de
   esta extensión
 - [Extensiones](Extensions_es) — cómo se incluye LAN Multiplayer y cómo desactivarla

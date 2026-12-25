@@ -150,12 +150,12 @@ indiqué ici entre parenthèses.
 
 | Événement | Se déclenche quand |
 |-----------|---------------------|
-| **Session de fichiers démarrée** *(File Session Started)* | Un client termine sa connexion au dossier partagé de l'hôte. |
-| **Joueur connecté (fichiers)** *(Player Joined (Files))* | La demande de connexion d'un nouveau joueur est acceptée. `global.network_sender` / `global.network_player_name` l'identifient. |
-| **Tour résolu** *(Round Resolved)* | L'hôte a publié l'état d'un nouveau tour et cette machine l'a récupéré. |
-| **Tour manqué** *(Player Skipped Round)* | Le tour d'un joueur n'a pas été soumis avant la fin du délai d'attente. |
+| **Session par fichiers démarrée** *(File Session Started)* | Un client termine sa connexion au dossier partagé de l'hôte. |
+| **Joueur arrivé (fichiers)** *(Player Joined (Files))* | La demande de connexion d'un nouveau joueur est acceptée. `global.network_sender` / `global.network_player_name` l'identifient. |
+| **Manche terminée** *(Round Resolved)* | L'hôte a publié l'état d'un nouveau tour et cette machine l'a récupéré. |
+| **Joueur a passé la manche** *(Player Skipped Round)* | Le tour d'un joueur n'a pas été soumis avant la fin du délai d'attente. |
 | **Message réseau (échange de fichiers)** *(Network Message (File Exchange))* | Un **Envoyer un message réseau (échange de fichiers)** arrive — `global.network_event` / `global.network_data` / `global.network_sender`. |
-| **Session de fichiers perdue** *(File Session Lost)* | Le dossier partagé est devenu illisible (lecteur déconnecté, droits modifiés). |
+| **Session par fichiers perdue** *(File Session Lost)* | Le dossier partagé est devenu illisible (lecteur déconnecté, droits modifiés). |
 
 ---
 
@@ -175,7 +175,7 @@ Dans un objet contrôleur de salle :
 - Chaque tour où ce n'est *pas* votre tour, exécutez aussi `Terminer le
   tour (échange de fichiers)` sans rien préparer — un « passe » — pour
   que le tour avance immédiatement plutôt que d'attendre tout le délai.
-- **Tour résolu :** redessiner la grille à partir des variables partagées
+- **Manche terminée :** redessiner la grille à partir des variables partagées
   publiées (en se rappelant le test `!= 0` ci-dessus), et vérifier une
   victoire.
 

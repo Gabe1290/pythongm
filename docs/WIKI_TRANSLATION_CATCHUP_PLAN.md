@@ -60,7 +60,7 @@ technical identifiers stay English; never hand-edit generated pages
 Each is one unit per page, all seven languages in one commit if it fits, else per language.
 
 - [x] C1 Web-Editor (114 lines) (done 2026-12-25): all seven, in the web editor's own words (its catalogues, which `tests/test_wiki_web_editor_page.py` now checks in every language), linked from each Home page.
-- [ ] C2 FileExchange (202 lines)
+- [x] C2 FileExchange (202 lines) (done 2026-12-25): all seven; actions named as the IDE names them, events as Blockly's event block names them with the English name beside it (`tests/test_wiki_fileexchange_pages.py`). Home, Extensions and Network now link the page in their own language. Found on the way: French named five events differently from the IDE (aligned), and every Extensions page said "desktop export only" though the Kivy/Android export works too (corrected in all nine).
 - [ ] C3 Course-maze-3 + Course-maze-3-blockly (63 + 67 lines)
 - [ ] C4 Junior-Teacher-Guide (105), Junior-Student-Handout (138)
 - [ ] C5 Junior-Maze-Lesson-Student (123), Junior-Maze-Lesson-Teacher (148)

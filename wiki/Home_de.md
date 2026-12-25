@@ -40,7 +40,7 @@ Siehe den [Voreinstellungs-Leitfaden](Preset-Guide_de) für einen vollständigen
 | **2.5D- / First-Person-Ansicht** | Optionales Raycast-Rendering im Doom/Wolfenstein-Stil — siehe [3D-Ansicht](3D-View_de) |
 | **micro:bit-Simulator** | Ein simulierter BBC micro:bit in deinem Spiel — LED-Display, Tasten, Sensoren, Ton und Funk — siehe [micro:bit](Microbit_de) |
 | **LAN-Multiplayer** | Ein Spiel im lokalen Netzwerk hosten oder ihm beitreten, geteilte Variablen und vernetzte Avatare — siehe [Netzwerk](Network_de) |
-| **File-Exchange-Multiplayer** | Rundenbasierter Multiplayer über ein gemeinsames Laufwerk — funktioniert auch, wenn eine Schul-Firewall direkte Verbindungen blockiert, siehe [File Exchange Multiplayer](FileExchange) (englisch) |
+| **File-Exchange-Multiplayer** | Rundenbasierter Multiplayer über ein gemeinsames Laufwerk — funktioniert auch, wenn eine Schul-Firewall direkte Verbindungen blockiert, siehe [Multiplayer per Dateiaustausch](FileExchange_de) |
 | **Multi-Plattform-Export** | Windows EXE, macOS-App, HTML5, Linux, Kivy (mobil/Desktop) |
 | **Asset-Verwaltung** | Sprites, Sounds, Hintergründe, Schriften und Räume |
 | **Mehrsprachige UI** | Englisch, Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch, Slowenisch, Ukrainisch, Russisch |
@@ -190,7 +190,7 @@ projektname/
 - [3D-Ansicht](3D-View_de) - First-Person-Rendering im Doom-Stil (Raycast)
 - [Netzwerk](Network_de) - LAN-Multiplayer: hosten/beitreten, geteilte Variablen, vernetzte Avatare
 - [micro:bit](Microbit_de) - Ein simulierter BBC micro:bit: LED-Display, Tasten, Sensoren, Ton, Funk
-- [File Exchange Multiplayer](FileExchange) (englisch) - Rundenbasierter Multiplayer über ein gemeinsames Laufwerk, firewall-freundlich
+- [Multiplayer per Dateiaustausch](FileExchange_de) - Rundenbasierter Multiplayer über ein gemeinsames Laufwerk, firewall-freundlich
 - [Erweiterungen](Extensions_de) - Zusätzliche Aktionen und Renderer (wie 3D-Ansicht, Netzwerk, File Exchange Multiplayer und micro:bit ausgeliefert werden)
 
 ### Anleitungen

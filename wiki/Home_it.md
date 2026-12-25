@@ -40,7 +40,7 @@ Vedi la [Guida ai Preset](Preset-Guide_it) per una panoramica completa del siste
 | **Vista 2.5D / Prima persona** | Rendering raycast opzionale in stile Doom/Wolfenstein — vedi [Vista 3D](3D-View_it) |
 | **Simulatore micro:bit** | Una BBC micro:bit simulata nel tuo gioco — display LED, pulsanti, sensori, suono e radio — vedi [micro:bit](Microbit_it) |
 | **Multigiocatore LAN** | Ospita o unisciti a una partita sulla rete locale, variabili condivise e avatar in rete — vedi [Rete](Network_it) |
-| **Multigiocatore tramite scambio di file** | Multigiocatore a turni tramite un'unità condivisa — funziona anche quando un firewall scolastico blocca le connessioni dirette, vedi [File Exchange Multiplayer](FileExchange) (in inglese) |
+| **Multigiocatore tramite scambio di file** | Multigiocatore a turni tramite un'unità condivisa — funziona anche quando un firewall scolastico blocca le connessioni dirette, vedi [Multigiocatore tramite scambio di file](FileExchange_it) |
 | **Esportazione Multi-Piattaforma** | Windows EXE, app macOS, HTML5, Linux, Kivy (mobile/desktop) |
 | **Gestione Asset** | Sprite, suoni, sfondi, font e stanze |
 | **UI Multilingue** | Inglese, Francese, Tedesco, Italiano, Spagnolo, Portoghese, Sloveno, Ucraino, Russo |
@@ -186,7 +186,7 @@ nome_progetto/
 - [Vista 3D](3D-View_it) - Rendering in prima persona in stile Doom (raycast)
 - [Rete](Network_it) - Multigiocatore LAN: ospitare/unirsi, variabili condivise, avatar in rete
 - [micro:bit](Microbit_it) - Una BBC micro:bit simulata: display LED, pulsanti, sensori, suono, radio
-- [File Exchange Multiplayer](FileExchange) (in inglese) - Multigiocatore a turni tramite un'unità condivisa, compatibile con i firewall
+- [Multigiocatore tramite scambio di file](FileExchange_it) - Multigiocatore a turni tramite un'unità condivisa, compatibile con i firewall
 - [Estensioni](Extensions_it) - Azioni e renderer aggiuntivi (come vengono distribuiti Vista 3D, Rete, File Exchange Multiplayer e micro:bit)
 
 ### Guide

@@ -106,8 +106,8 @@ def test_links_resolve_and_point_at_the_same_language(lang):
     assert links
     for target in links:
         assert (WIKI / f"{target}.md").exists(), target
-        # FileExchange has no translation yet (queue item A3): the English page is linked, and says so.
-        assert target.endswith(f"_{lang}") or target == "FileExchange", target
+        # every linked page exists in the same language (FileExchange too, since C2)
+        assert target.endswith(f"_{lang}"), target
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -140,8 +140,8 @@ def test_home_and_extensions_link_to_network_micro_bit_and_file_exchange(lang):
         text = _read(f"{_target(lang, home_or_ext)}.md")
         for page in ("Network", "Microbit"):
             assert f"]({_target(lang, page)})" in text, f"{home_or_ext}: no link to {_target(lang, page)}"
-        # File Exchange has pages only in English and French; the others link the English one
-        fe = _target(lang, "FileExchange") if lang in (None, "fr") else "FileExchange"
+        # every language has its own File Exchange page (docs/WIKI_TRANSLATION_CATCHUP_PLAN.md, C2)
+        fe = _target(lang, "FileExchange")
         assert f"]({fe})" in text, f"{home_or_ext}: no link to {fe}"
 
 
@@ -150,7 +150,7 @@ def test_the_extensions_navigation_lists_every_extension_page(lang):
     nav = _read(f"{_target(lang, 'Extensions')}.md").splitlines()[2]
     for page in ("3D-View", "Network", "Microbit"):
         assert f"({_target(lang, page)})" in nav, f"{lang}: {page} missing from the navigation line"
-    assert "(FileExchange" in nav
+    assert f"({_target(lang, 'FileExchange')})" in nav
 
 
 @pytest.mark.parametrize("lang", ALL)
@@ -172,7 +172,7 @@ def test_home_lists_the_new_extensions_in_its_category_and_link_lists(lang):
 @pytest.mark.parametrize("lang", ALL)
 def test_extensions_mentions_each_page_in_its_navigation_text_and_see_also(lang):
     text = _read(f"{_target(lang, 'Extensions')}.md")
-    fe = _target(lang, "FileExchange") if lang in (None, "fr") else "FileExchange"
+    fe = _target(lang, "FileExchange")
     for target in (_target(lang, "Network"), _target(lang, "Microbit"), fe):
         assert text.count(f"]({target})") >= 3, f"{lang}: {target} should be linked from the navigation, the text and See also"
 

@@ -153,7 +153,7 @@ V dogodku Create predmeta igralca:
 
 ## Glejte tudi
 
-- [File Exchange Multiplayer](FileExchange) (v angleščini) — potezni sorodnik
+- [Večigralstvo z izmenjavo datotek](FileExchange_sl) — potezni sorodnik
   za učilnico, kjer požarni zid blokira neposredne povezave te razširitve
 - [Razširitve](Extensions_sl) — kako se LAN Multiplayer dobavlja in kako ga izklopiti
 - [Popolna referenca dejanj](Full-Action-Reference-Network-Actions_sl) — vsako dejanje in parameter

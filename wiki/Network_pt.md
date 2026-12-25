@@ -159,7 +159,7 @@ No evento Create do objeto jogador:
 
 ## Veja também
 
-- [File Exchange Multiplayer](FileExchange) (em inglês) — o irmão por turnos,
+- [Multijogador por troca de arquivos](FileExchange_pt) — o irmão por turnos,
   para uma sala de aula em que um firewall bloqueia as conexões diretas desta
   extensão
 - [Extensões](Extensions_pt) — como o LAN Multiplayer é fornecido e como desligá-lo

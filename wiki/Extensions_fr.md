@@ -26,7 +26,7 @@ tour par tour du Réseau (multijoueur LAN) : elle ajoute 7 actions
 « Réseau » et six événements, échangeant l'état du jeu via des fichiers
 sur un lecteur partagé plutôt que par une connexion en direct, pour une
 classe où un pare-feu bloque les connexions directes du Réseau
-(multijoueur LAN). Export ordinateur uniquement — voir la remarque
+(multijoueur LAN). Exports ordinateur et Kivy/Android — voir la section
 « Pourquoi pas tous les exports » de la page [Multijoueur par échange de
 fichiers](FileExchange_fr).
 L'extension intégrée **micro:bit** (la fonctionnalité [micro:bit](Microbit_fr))

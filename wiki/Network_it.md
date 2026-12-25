@@ -159,7 +159,7 @@ Nell'evento Create dell'oggetto giocatore:
 
 ## Vedi anche
 
-- [File Exchange Multiplayer](FileExchange) (in inglese) — il fratello a turni,
+- [Multigiocatore tramite scambio di file](FileExchange_it) — il fratello a turni,
   per un'aula in cui un firewall blocca le connessioni dirette di questa
   estensione
 - [Estensioni](Extensions_it) — come viene fornita LAN Multiplayer e come disattivarla
