@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-instance { background-color: #A65C81; }
+        .block-draw { background-color: #5BA58B; }
+        .block-game { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: プレイヤーと壁</h1>
+
+    <p>壁にかこまれたルームの中を、マス目に沿って歩くプレイヤーを作りましょう！</p>
+
+    <h2>先にルームを用意する</h2>
+    <div class="step">
+        <ol>
+            <li><strong>ルーム</strong> を右クリック &rarr; <strong>新しいルームを作成...</strong> を選び、名前を <code>room_sokoban</code> にします</li>
+            <li><code>room_sokoban</code> を選び、<strong>プロパティ</strong> のパネルで
+            <strong>幅</strong> と <strong>高さ</strong> を <code>320</code> にします (32 ピクセルのマスが 10&times;10 並ぶ大きさです)</li>
+            <li><strong>背景色</strong> をクリックし、<strong>明るい色</strong> (たとえば明るい灰色や、うすい黄色) を選びます。
+            こうすると、暗い色の壁と黒い文字が見やすくなります</li>
+        </ol>
+    </div>
+
+    <h2>スプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li>アセットツリーで <strong>スプライト</strong> を右クリック &rarr; <strong>新しいスプライトを作成...</strong></li>
+            <li>名前を <code>spr_player</code> にします (32&times;32 ピクセル)</li>
+            <li>かんたんなキャラクターを描きます</li>
+            <li><strong>Ctrl+S</strong> で保存します</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>もう 1 つスプライトを作ります: <code>spr_wall</code> (32&times;32 ピクセル)</li>
+            <li>暗い色で、レンガか石のもようを描きます</li>
+            <li><strong>Ctrl+S</strong> で保存します</li>
+        </ol>
+    </div>
+
+    <h2>オブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &rarr; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_wall</code> にし、スプライトを <code>spr_wall</code> にします</li>
+            <li><strong>ソリッド</strong> にチェックします</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>もう 1 つオブジェクトを作ります: <code>obj_player</code></li>
+            <li>スプライトを <code>spr_player</code> にします</li>
+        </ol>
+    </div>
+
+    <h2>プレイヤーをプログラムする (Blockly)</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> をダブルクリックして、オブジェクトエディタを開きます</li>
+            <li><strong>Blockly</strong> のタブをクリックします</li>
+        </ol>
+    </div>
+
+    <h2>右へ動く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: 右矢印</span><br>
+            <span class="block block-move block-indent">グリッドで移動 右 大きさ <span class="block-val">32</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>キーを押した</strong> を探し、<strong>右矢印</strong> を選びます。
+        そして <em>動き</em> から <strong>グリッドで移動</strong> を探し、向きを <strong>右</strong>、
+        大きさを <strong>32</strong> にします。</p>
+    </div>
+
+    <h2>左、上、下へ動く</h2>
+    <div class="step">
+        <p>ほかの 3 つの向きも同じようにします:</p>
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: 左矢印</span><br>
+            <span class="block block-move block-indent">グリッドで移動 左 大きさ <span class="block-val">32</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: 上矢印</span><br>
+            <span class="block block-move block-indent">グリッドで移動 上 大きさ <span class="block-val">32</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: 下矢印</span><br>
+            <span class="block block-move block-indent">グリッドで移動 下 大きさ <span class="block-val">32</span></span>
+        </div>
+        <p><strong>キーを押した</strong> のイベントは、キーを 1 回押すごとに 1 回だけ実行されます &mdash; マス目の移動にぴったりです！</p>
+    </div>
+
+    <h2>壁で止まる</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_wall</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> を探し、ドロップダウンで <code>obj_wall</code> を選びます。
+        中に <strong>移動を止める</strong> のブロックをはめます。これで、プレイヤーが壁を通りぬけなくなります。</p>
+    </div>
+
+    <div class="step">
+        <p><strong>5 つのイベントのブロック</strong> (キーボード 4 つ + 衝突 1 つ) ができているはずです。</p>
+    </div>
+
+    <h2>ルームを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_sokoban</code> を開きます (<strong>ルーム</strong> の下にあるのをダブルクリック)</li>
+            <li>グリッドへのスナップをオンにします: <strong>32&times;32</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>まわりの端にぐるりと <code>obj_wall</code> を置いて、とじたルームにします</li>
+            <li>中にもいくつか壁を置いて、通路や角を作ります</li>
+            <li><code>obj_player</code> をルームの中のどこかに置きます</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>しくみ:</strong> 矢印キーを押すと、プレイヤーはちょうど 32 ピクセル (1 マス) 動きます。
+        プレイヤーが壁にぶつかると、衝突のイベントが実行されて、移動が止まります。
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li><strong>矢印キー</strong> で歩き回ります</li>
+            <li>キーを 1 回押すと、プレイヤーはちょうど 1 マス動きます</li>
+            <li>壁があると進めません &mdash; 通りぬけることはできません</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、おせる箱を加えましょう！
+    </div>
+</body>
+</html>

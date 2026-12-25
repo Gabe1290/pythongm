@@ -51,6 +51,18 @@
         "06_more_bricks.html",
         "07_game_controller.html"
       ]
+    },
+    {
+      "title": "倉庫番: 箱をおすパズル",
+      "folder": "05_sokoban",
+      "description": "箱を目印の場所までおす、クラシックな倉庫番のパズルを作ります",
+      "thumbnail": "thumbnails/05_sokoban.png",
+      "pages": [
+        "01_introduction.html",
+        "02_player_and_walls.html",
+        "03_pushing_crates.html",
+        "04_targets_and_controller.html"
+      ]
     }
   ]
 }
