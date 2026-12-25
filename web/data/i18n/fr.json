@@ -302,7 +302,12 @@
   },
   "set_friction": {
    "display_name": "Définir le frottement",
-   "description": "Définir le frottement (décélération)"
+   "description": "Définir le frottement (décélération)",
+   "parameters": {
+    "friction": {
+     "display_name": "Frottement"
+    }
+   }
   },
   "reverse_horizontal": {
    "display_name": "Inverser horizontalement",
@@ -1742,6 +1747,7 @@
     "description": "Définir le frottement (décélération)",
     "parameters": {
      "friction": {
+      "label": "Frottement",
       "description": "Quantité de frottement (soustraite de la vitesse à chaque étape)"
      }
     }
@@ -3135,6 +3141,7 @@
     "description": "Définit l'étiquette de frise de cette instance et remet sa position à 0 (simple enregistrement — voir la note de la catégorie)",
     "parameters": {
      "timeline": {
+      "label": "Frise",
       "description": "Une étiquette pour votre propre usage ; ce n'est pas la recherche d'une ressource"
      }
     }

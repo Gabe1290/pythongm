@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "34b1a13e6627f9ea",
- "bytes": 5401488,
+ "version": "a3b3034661121778",
+ "bytes": 5401995,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -220,8 +220,8 @@
   },
   {
    "path": "data/i18n/de.json",
-   "size": 90258,
-   "sha256": "7c26b76ac57da4e65b1b29228a72f439865eaba657228e19e5430aaacae89ef8"
+   "size": 90507,
+   "sha256": "2d326a21964c3af8d106cd6cc56bae41745f9b2850d2dc0524e040bf87255cf9"
   },
   {
    "path": "data/i18n/es.json",
@@ -230,13 +230,13 @@
   },
   {
    "path": "data/i18n/fr.json",
-   "size": 90398,
-   "sha256": "d53bcfa9a0155ecb2007a78cc04fdfee468f4aa202ef1efd567077ea3af23915"
+   "size": 90534,
+   "sha256": "91377da97d40574ac643e0e10a27239ee3454917036d537d428ae6f7960aef47"
   },
   {
    "path": "data/i18n/it.json",
-   "size": 92469,
-   "sha256": "b534ac97a7554e065422a39c93d0261688016844ceaf8149557118e88be368f2"
+   "size": 92591,
+   "sha256": "4990978cf4319c1fea46d18c2e6c4b404b0fcf8e4ebef2bacd230173c7121721"
   },
   {
    "path": "data/i18n/pl.json",

@@ -283,11 +283,24 @@ entries across 4 tables**, not ~240.
       without this, selecting Polish in the IDE would silently leave the
       embedded Blockly workspace in English even with a fully-populated
       `BLOCK_MESSAGES['pl']`.
-- [ ] P2.4 — a real offscreen screenshot of the Blockly toolbox/workspace
-      with `pl` selected (deferred — Blockly runs inside a `QWebEngineView`
-      rendering real HTML/JS, a materially different and heavier
-      verification path than Phase 1's native-Qt-widget
-      `QWidget.grab()` technique; not attempted this session).
+- [x] P2.4 — a real offscreen screenshot of the Blockly toolbox/workspace
+      (done 2026-12-25, `docs/OPEN_WORK_2026-12-25.md` Q3). The real Object
+      Editor `BlocklyWidget` (development edition, full preset) was shown
+      offscreen in each of the 12 languages (en + the 11 of
+      `BLOCKLY_WORKSPACE_LANGUAGES`); each of the 9 toolbox categories was
+      opened and captured with Chromium's own `Page.captureScreenshot`
+      (a widget grab of a QWebEngineView is blank offscreen; same method as
+      `tools/maze_3_blockly_assets.py`), and every flyout block's text was
+      read back and compared with English. Looked at: category names
+      (all translated), clipping (none), ja/zh fonts (no missing glyphs).
+      Found and fixed: four parameter labels left as the English word
+      although the language translates it in every action built on it
+      (de "Sound" → "Klang", it "Timeline" → "Linea temporale", fr
+      "Timeline" → "Frise", fr "Friction" → "Frottement"); guard
+      `tests/test_param_label_consistency.py`. Left as is, by design:
+      default VALUES shown in English (`Continue?` in Ask Question,
+      `# code here`, `savegame.sav`, the `direction` expression), colour
+      codes, object names, true/false. The PNGs are not in git.
 
 **Verification method** (no Node.js in this environment, consistent with
 the repo's established "no JS engine in CI" tier): built via a one-off

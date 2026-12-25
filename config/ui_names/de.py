@@ -593,7 +593,7 @@ NAMES = {
         'Slot Size': 'Feldgröße',
         'Smoothing (ms)': 'Glättung (ms)',
         'Snapshots per second': 'Momentaufnahmen pro Sekunde',
-        'Sound': 'Sound',
+        'Sound': 'Klang',
         'Speed': 'Geschwindigkeit',
         'Speed (FPS)': 'Geschwindigkeit (FPS)',
         'Speed Max': 'Geschwindigkeit max.',

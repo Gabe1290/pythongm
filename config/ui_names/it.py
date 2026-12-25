@@ -609,7 +609,7 @@ NAMES = {
         'Tile Horizontally': 'Ripeti in orizzontale',
         'Tile Vertically': 'Ripeti in verticale',
         'Tiled': 'Ripetuto',
-        'Timeline': 'Timeline',
+        'Timeline': 'Linea temporale',
         'Times': 'Volte',
         'Tip Size': 'Dimensione della punta',
         'Top Texture': 'Texture superiore',

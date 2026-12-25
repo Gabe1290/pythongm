@@ -1152,6 +1152,9 @@
    "display_name": "Klangwiedergabe prüfen",
    "description": "Bedingung: wahr, wenn der angegebene Klang gerade abgespielt wird",
    "parameters": {
+    "sound": {
+     "display_name": "Klang"
+    },
     "not_flag": {
      "display_name": "Umkehren"
     }
@@ -1171,7 +1174,12 @@
   },
   "stop_sound": {
    "display_name": "Klang stoppen",
-   "description": "Einen laufenden Klang stoppen"
+   "description": "Einen laufenden Klang stoppen",
+   "parameters": {
+    "sound": {
+     "display_name": "Klang"
+    }
+   }
   },
   "move_towards_point": {
    "display_name": "Zu Punkt bewegen",
@@ -1387,6 +1395,9 @@
    "display_name": "Klang abspielen",
    "description": "Einen Soundeffekt einmal abspielen",
    "parameters": {
+    "sound": {
+     "display_name": "Klang"
+    },
     "volume": {
      "display_name": "Lautstärke"
     }
@@ -2912,6 +2923,7 @@
     "description": "Bedingung: wahr, wenn der angegebene Klang gerade abgespielt wird",
     "parameters": {
      "sound": {
+      "label": "Klang",
       "description": "Zu prüfender Klang"
      },
      "not_flag": {
@@ -2939,6 +2951,7 @@
     "description": "Einen laufenden Klang stoppen",
     "parameters": {
      "sound": {
+      "label": "Klang",
       "description": "Zu stoppender Klang"
      }
     }
@@ -3220,6 +3233,7 @@
     "description": "Einen Soundeffekt einmal abspielen",
     "parameters": {
      "sound": {
+      "label": "Klang",
       "description": "Abzuspielender Klang"
      },
      "volume": {
