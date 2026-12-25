@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.lines { border-collapse: collapse; margin: 8px 0; }
+        table.lines td, table.lines th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 4：获胜和再玩一局</h1>
+
+    <p>最后一部分：检查是否有三个标记连成一线，在两个屏幕上宣布获胜者，
+    并让两个玩家都能重新开始。</p>
+
+    <h2>检查一条线</h2>
+    <div class="step">
+        <ol>
+            <li>给 <code>obj_game</code> 加一个 <strong>回合结束</strong> 事件，
+            加入下面的积木，检查最上面一行
+            (<code>cell_0_0</code>、<code>cell_1_0</code>、<code>cell_2_0</code>)：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">回合结束</span><br>
+            <span class="block block-control block-indent">如果 <span class="block-text">global.cell_0_0 == global.cell_1_0 and global.cell_1_0 == global.cell_2_0 and global.cell_0_0 != 0</span> 那么</span><br>
+            <span class="block block-control block-indent2">设置变量 变量: winner 值: <span class="block-text">global.cell_0_0</span> 范围: 自己 相对: 关</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>它做了什么：</strong>如果这条线上的三个格子都是 <em>同一个</em> 标记，
+            而且那个共享变量真的被设置过 (记住，没动过的读出来是数字 <code>0</code>，
+            而不是空的)，那么就有人在这条线上赢了
+            &mdash; <code>winner</code> 就变成那个标记。
+        </div>
+    </div>
+
+    <h2>检查另外七条线</h2>
+    <div class="step">
+        <p>对下面每条线重复完全相同的模式 &mdash;
+        三个格子的名字，全部相等，并且不是 <code>0</code>：</p>
+        <table class="lines">
+            <tr><th>线</th><th>格子 A</th><th>格子 B</th><th>格子 C</th></tr>
+            <tr><td>中间一行</td><td>cell_0_1</td><td>cell_1_1</td><td>cell_2_1</td></tr>
+            <tr><td>最下面一行</td><td>cell_0_2</td><td>cell_1_2</td><td>cell_2_2</td></tr>
+            <tr><td>左边一列</td><td>cell_0_0</td><td>cell_0_1</td><td>cell_0_2</td></tr>
+            <tr><td>中间一列</td><td>cell_1_0</td><td>cell_1_1</td><td>cell_1_2</td></tr>
+            <tr><td>右边一列</td><td>cell_2_0</td><td>cell_2_1</td><td>cell_2_2</td></tr>
+            <tr><td>对角线 &#8598;&#8600;</td><td>cell_0_0</td><td>cell_1_1</td><td>cell_2_2</td></tr>
+            <tr><td>对角线 &#8599;&#8601;</td><td>cell_2_0</td><td>cell_1_1</td><td>cell_0_2</td></tr>
+        </table>
+        <p style="font-style: italic;"><strong>回合结束</strong> 事件里一共
+        八个 <strong>如果</strong> 积木 &mdash; 输入起来有点累，但每一个都和第一个形状相同
+        (而且和附带的 <code>fichier_1</code> 示例的棋盘布局完全一样，想比较的话可以对照)。</p>
+    </div>
+
+    <h2>显示获胜者</h2>
+    <div class="step">
+        <ol>
+            <li>在 <code>obj_game</code> 的 <strong>当被创建时</strong> 事件中加入：
+            把 <code>winner</code> 设为 <code>""</code> (这样不会留下上一局的获胜者)</li>
+            <li>在 <strong>当绘制时</strong> 事件中，阶段 1&ndash;3 的所有内容之后加入：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">如果 <span class="block-text">winner != ""</span> 那么</span><br>
+            <span class="block block-draw block-indent">绘制文本 <span class="block-text">winner + " wins! Press SPACE to play again."</span> 在 x:<span class="block-num">20</span> y:<span class="block-num">430</span></span>
+        </div>
+    </div>
+
+    <h2>再玩一局</h2>
+    <div class="step">
+        <p>有了获胜者之后，任何一个玩家都可以重新开始：</p>
+        <div class="blockly-group">
+            <span class="block block-event">按下按键：空格</span><br>
+            <span class="block block-control block-indent">如果 <span class="block-text">winner != ""</span> 那么</span><br>
+            <span class="block block-network block-indent2">离开游戏 (文件交换)</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>它做了什么：</strong><strong>离开游戏 (文件
+            交换)</strong> 干净地结束这次会话，不会碰另一个玩家的文件。
+            在两台电脑上再按一次 (阶段 2 的) <strong>H</strong> 或
+            <strong>J</strong>，就能开始新的一局 &mdash; 如果想不重启整个项目
+            就来一场真正干净的再赛，九个 <code>cell_*</code> 变量和 <code>winner</code>
+            也都需要重置 (留作下面的“接下来试试”)。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试完整的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>在两台电脑上按 F5！</strong></p>
+        <ul>
+            <li>像阶段 2 那样创建和加入</li>
+            <li>像阶段 3 那样轮流，先 X 后 O</li>
+            <li>三子连线 &rarr; 两个屏幕都会宣布获胜者</li>
+            <li>按 <strong>空格</strong>，然后再按 H/J，开始新的一局</li>
+        </ul>
+    </div>
+
+    <h2>你做出了一个文件交换的多人游戏！</h2>
+    <p>这是一个完整的回合制多人游戏循环，用的是几十年前
+    <strong>VGA Planets</strong> 这类游戏用过的同一个想法 &mdash; 没有直接连接，
+    没有防火墙问题，只有共享文件夹里的文件：</p>
+    <ul>
+        <li>通过共享文件夹而不是直接连接来创建和加入游戏</li>
+        <li>准备一步，并用 <strong>结束回合 (文件交换)</strong> 提交它</li>
+        <li>限制轮到谁，没轮到时就跳过</li>
+        <li>响应 <strong>回合结束</strong>，让各台电脑保持同步</li>
+        <li>完整的胜利检查和再玩一局的办法</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>接下来试试：</strong>在 <strong>离开游戏 (文件
+        交换)</strong> 时重置九个 <code>cell_*</code> 变量和 <code>winner</code>，
+        不用重启就能真正再赛一场；加一条“玩家跳过了回合”的消息，用于有人太久没走的时候；
+        或者用另一个共享变量记录几局下来的总比分。
+    </div>
+</body>
+</html>

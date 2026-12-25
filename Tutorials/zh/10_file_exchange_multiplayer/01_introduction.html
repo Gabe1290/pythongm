@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .history { background-color: #eef2fb; padding: 10px; border-left: 4px solid #5b67a5; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>回合制多人游戏：用文件交换玩井字棋</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/10_file_exchange_multiplayer.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128196;</p>
+        <p><strong>两个玩家，一个共享文件夹，没有直接连接。</strong></p>
+        <p>和另一台电脑上的朋友玩井字棋 &mdash; 你的每一步
+        不是通过直接的网络连接传过去，而是作为共享驱动器上的小文件来传递。</p>
+    </div>
+
+    <h2>我们要做什么</h2>
+    <p>一个双人井字棋游戏。一台电脑创建游戏，另一台加入，
+    每一步都写进 (并读自) 两台电脑都能访问的共享文件夹
+    &mdash; 两台机器之间完全没有直接连接。
+    每个阶段结束时游戏都可以玩，所以你随时可以停下来试一试。</p>
+
+    <div class="history">
+        <strong>这不是一个新想法。</strong>在大家还没有一直联网的年代，
+        很多种多人游戏正是这样运作的：一个玩家的回合写进一个文件，
+        交给 (或共享给) 下一个玩家，游戏再读取当前的那个文件。
+        像 <strong>VGA Planets</strong> (1992 年) 和 <strong>Stars!</strong>
+        (1995 年) 这样的经典策略游戏就是这样运作的，而这个想法本身还要更早
+        &mdash; 来自邮寄游戏：一位人类“裁判”收集每个玩家寄来的走法，
+        再把结果寄回去。我们要做的是同一个想法的一个小小的现代版本。
+    </div>
+
+    <h2>这个教程的步骤</h2>
+
+    <div class="phase">
+        <strong>阶段 1 &mdash; 棋盘</strong><br>
+        做一个 3&times;3 的格子，点击就能放一个 X。还没有网络
+        &mdash; 先完全自己一个人测试。
+    </div>
+
+    <div class="phase">
+        <strong>阶段 2 &mdash; 创建游戏 / 加入游戏</strong><br>
+        通过共享文件夹连接两台电脑，并弄清楚你是 X 还是 O。
+    </div>
+
+    <div class="phase">
+        <strong>阶段 3 &mdash; 真正地轮流</strong><br>
+        只让轮到的玩家点击、提交这一步，并在两台电脑
+        都同意发生了什么之后重画棋盘。
+    </div>
+
+    <div class="phase">
+        <strong>阶段 4 &mdash; 获胜和再玩一局</strong><br>
+        检查是否三子连线，宣布获胜者，并让两个玩家都能开始新的一局。
+    </div>
+
+    <h2>你将学到什么</h2>
+    <ul>
+        <li><strong>创建游戏 (文件交换)</strong> /
+        <strong>加入游戏 (文件交换)</strong> 动作，以及为什么这个
+        扩展使用共享文件夹而不是直接连接</li>
+        <li>读取 <code>global.player_id</code> 和
+        <code>global.round_number</code> 这样表示身份的全局变量</li>
+        <li>用 <strong>设置共享变量 (文件
+        交换)</strong> 准备一步，再用 <strong>结束回合 (文件
+        交换)</strong> 提交它</li>
+        <li>响应 <strong>回合结束</strong> 事件，在回合确认后重画棋盘</li>
+        <li>用 <strong>如果</strong> 动作来限制轮到谁</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>开始之前：</strong>这个教程使用 <em>File Exchange
+        Multiplayer</em> 扩展，在你打开它之前它是关闭的。
+        打开 <strong>工具</strong> &rarr; <strong>首选项...</strong> &rarr;
+        <strong>扩展</strong>，启用它并重启 IDE。然后在你的项目中，
+        打开 <strong>文件</strong> &rarr; <strong>项目设置...</strong>，
+        在 <strong>扩展</strong> 下勾选它。不这样做，创建/加入/结束回合 积木就不会出现。
+        打开后，完成的游戏会以 <strong>文件交换 — 井字棋</strong>
+        (<code>fichier_1</code> 示例) 出现在“欢迎”标签页上。
+    </div>
+
+    <div class="highlight">
+        <strong>大约需要:</strong> 25&ndash;30 分钟。
+        <strong>注意：</strong>阶段 1 和阶段 2 的大部分可以自己一个人做和测试；
+        要完整测试阶段 2&ndash;4，需要第二台电脑 (或一位朋友)，
+        以及两台电脑都能访问的共享文件夹。你也可以在一台电脑上运行两次，
+        自己按两个键，试一试两个角色 &mdash; 附带的 <code>fichier_1</code> 示例
+        (这个游戏的完成版) 也支持这样一个人测试。
+    </div>
+
+    <div class="info">
+        <strong>准备好了吗？</strong>点击“下一页 ＞”，开始动手吧。
+    </div>
+</body>
+</html>

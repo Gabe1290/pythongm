@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：真正地轮流</h1>
+
+    <p>现在点击格子只会改变 <em>你自己的</em> 屏幕。
+    这个阶段让点击通过共享文件夹传过去，使
+    <strong>两台</strong> 电脑的棋盘一致 &mdash; 并且确保
+    只有轮到的玩家才能点击。</p>
+
+    <h2>记录轮到谁</h2>
+    <div class="step">
+        <ol>
+            <li>在 <code>obj_game</code> 的 (阶段 1 的) <strong>当被创建时</strong> 事件中加入：
+            把 <code>last_round_acted</code> 设为 <code>0</code>，<code>my_turn</code> 设为 <code>0</code></li>
+            <li>加入一个 <strong>每一步</strong> 事件：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-control">如果 <span class="block-text">(global.round_number mod 2 == 1 and my_mark == "X") or (global.round_number mod 2 == 0 and my_mark == "O")</span> 那么</span><br>
+            <span class="block block-control block-indent">设置变量 变量: my_turn 值: <span class="block-text">1</span> 范围: 自己 相对: 关</span><br>
+            <span class="block block-control">否则</span><br>
+            <span class="block block-control block-indent">设置变量 变量: my_turn 值: <span class="block-text">0</span> 范围: 自己 相对: 关</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">第一个公布的回合是
+        第 <strong>1</strong> 回合，不是 0 &mdash; 所以 X (创建者) 在奇数回合下，
+        O 在偶数回合下。</p>
+        <p style="margin-top: 4px;">还是在同一个 <strong>每一步</strong> 事件里，
+        紧接着：<em>没</em> 轮到的玩家也要提交点东西，
+        否则每个回合都会一直等到期限结束：</p>
+        <div class="blockly-group">
+            <span class="block block-control">如果 <span class="block-text">my_turn == 0 and last_round_acted != global.round_number</span> 那么</span><br>
+            <span class="block block-network block-indent">结束回合 (文件交换)</span><br>
+            <span class="block block-control block-indent">设置变量 变量: last_round_acted 值: <span class="block-text">global.round_number</span> 范围: 自己 相对: 关</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>它做了什么：</strong>一次“跳过” &mdash; 什么都没准备就提交，
+            每个回合一次 (<code>last_round_acted</code> 让它不会每一帧都提交)。
+            轮到的玩家则会从下面的点击处理中提交真正的一步。
+        </div>
+    </div>
+
+    <h2>重写点击处理</h2>
+    <div class="step">
+        <p>给阶段 1 的九个点击检查都加上
+        <code>my_turn == 1</code> 的条件，并把本机的
+        <strong>设置变量</strong> 换成真正的网络写入 + 提交。
+        完整写出格子 (0,0)：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当使用鼠标时 按下左键（任意位置）</span><br>
+            <span class="block block-control block-indent">如果 <span class="block-text">cell_0_0 == "" and my_turn == 1 and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> 那么</span><br>
+            <span class="block block-network block-indent2">设置共享变量 (文件交换)
+            名称:<span class="block-text">cell_0_0</span>
+            值:<span class="block-text">my_mark</span></span><br>
+            <span class="block block-network block-indent2">结束回合 (文件交换)</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">其他八个是同样的形状
+        &mdash; 和阶段 1 的表一样的矩形，每个都写入自己格子的名字。</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>它做了什么：</strong>轮到的玩家把自己的标记写进那个格子的共享变量，
+            直接用它的名字 (这里的 <strong>名称</strong> 参数总是一个普通输入的名字，
+            从来不是计算出来的表达式)，然后用 <strong>结束回合
+            (文件交换)</strong> 提交。
+        </div>
+    </div>
+
+    <h2>按公布的棋盘来画，而不是按本机的猜测</h2>
+    <div class="step">
+        <p>替换阶段 1 中每个格子的绘制检查 &mdash; 读取 <em>共享</em> 的版本，
+        而不是本机的版本。还没有人设置过的共享变量，读出来是数字 <code>0</code>，
+        而不是空字符串。格子 (0,0)：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-control block-indent">如果 <span class="block-text">global.cell_0_0 != 0</span> 那么</span><br>
+            <span class="block block-draw block-indent2">绘制文本 <span class="block-text">global.cell_0_0</span> 在 x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">其他八个是同样的形状，位置和阶段 1 一样。</p>
+        <div class="info" style="margin-top: 8px;">
+            <strong>它做了什么：</strong>用 <strong>设置共享变量 (文件交换)</strong>
+            设置的变量，在 <em>任何地方</em>、任何一台电脑上都可以用
+            <code>global.&lt;名称&gt;</code> 读取 &mdash; 不需要额外的动作去取它，
+            只要名字像这里的 <code>cell_0_0</code> 一样是直接写出的
+            (运行时拼出来的名字，比如根据位置得出的名字，就需要用
+            <strong>读取共享变量 (文件交换)</strong>，因为这个动作的
+            <strong>共享名称</strong> 栏可以接受表达式)。
+            不过，这只有在创建者真正公布了一个回合之后才会生效
+            &mdash; 而不是你点击的那一刻。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试真正的轮流！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>在两台电脑上按 F5，像阶段 2 那样创建和加入！</strong></p>
+        <ul>
+            <li>只有轮到的玩家才能点击格子</li>
+            <li>回合结束后，标记会出现在 <strong>两个</strong> 屏幕上
+            &mdash; 在你自己的屏幕上也不会马上出现</li>
+            <li>轮流会自动进行：X，然后 O，然后 X&hellip;</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，检查获胜者，并让两个玩家再玩一局。
+    </div>
+</body>
+</html>

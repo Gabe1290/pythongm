@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.cells { border-collapse: collapse; margin: 8px 0; }
+        table.cells td, table.cells th { border: 1px solid #ccc; padding: 4px 10px; font-family: monospace; font-size: 11px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：棋盘</h1>
+
+    <p>在加入网络之前，先做一个可以点击的井字棋棋盘
+    &mdash; 完全在本机运行，马上就能自己测试。这个游戏的一切
+    都在 <strong>一个对象</strong> <code>obj_game</code> 里
+    &mdash; 它画出整个棋盘，(从阶段 2 起) 也负责创建或加入游戏，
+    所以没有别的东西需要知道棋盘的状态。</p>
+
+    <h2>新建一个项目</h2>
+    <div class="step">
+        <ol>
+            <li>选择 <code>文件 &gt; 新建项目...</code></li>
+            <li>把它命名为 <strong>TicTacToeFiles</strong></li>
+            <li>在 <strong>模板</strong> 中选择 <strong>“空白项目”</strong></li>
+        </ol>
+    </div>
+
+    <h2>做出游戏对象并准备房间</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_game</code>，不需要精灵 (让它保持看不见)</li>
+            <li>右键点击 <strong>房间</strong> &rarr; <strong>新建房间...</strong>，把它命名为 <code>room_board</code></li>
+            <li>选中 <code>room_board</code>，在 <strong>属性</strong> 面板中把
+            <strong>宽度</strong> 和 <strong>高度</strong> 设为 <code>480</code> (一个 480&times;480 的房间)</li>
+            <li>在 <code>room_board</code> 的任意位置放 <code>obj_game</code> 的
+            <strong>一个实例</strong></li>
+        </ol>
+    </div>
+
+    <h2>记录九个格子</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_game</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>加入一个 <strong>当被创建时</strong> 事件，把九个变量设为空
+            &mdash; <code>cell_0_0</code>、
+            <code>cell_1_0</code>、<code>cell_2_0</code>、
+            <code>cell_0_1</code>、<code>cell_1_1</code>、
+            <code>cell_2_1</code>、<code>cell_0_2</code>、
+            <code>cell_1_2</code>、<code>cell_2_2</code> (先列，后行)
+            &mdash; 每个用一个 <strong>设置变量</strong> 积木：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-control block-indent">设置变量 变量: cell_0_0 值: <span class="block-text">""</span> 范围: 自己 相对: 关</span><br>
+            <span class="block block-control block-indent">设置变量 变量: cell_1_0 值: <span class="block-text">""</span> 范围: 自己 相对: 关</span><br>
+            <span class="block block-control block-indent">... (全部九个)</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>为什么用九个普通变量，而不是九个对象？</strong>
+            在这个引擎里，两个不同的实例没有办法互相传递一个计算出来的名字来读写
+            &mdash; 只能用 <code>self</code>、<code>global</code>，以及 (碰撞时的)
+            <code>other</code>。把九个变量放在一个对象上，每个都有自己固定的名字，
+            就完全避开了这个问题：下面的每个动作都直接写出它指的那个格子。
+        </div>
+    </div>
+
+    <h2>画出格子</h2>
+    <div class="step">
+        <p>一个从 (90, 90) 开始的 300&times;300 棋盘 &mdash; 三个 100 像素的列，
+        三个 100 像素的行：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-draw block-indent">设置绘制颜色 颜色: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-draw block-indent">绘制直线 X1: <span class="block-num">190</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">190</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">绘制直线 X1: <span class="block-num">290</span> Y1: <span class="block-num">90</span> X2: <span class="block-num">290</span> Y2: <span class="block-num">390</span></span><br>
+            <span class="block block-draw block-indent">绘制直线 X1: <span class="block-num">90</span> Y1: <span class="block-num">190</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">190</span></span><br>
+            <span class="block block-draw block-indent">绘制直线 X1: <span class="block-num">90</span> Y1: <span class="block-num">290</span> X2: <span class="block-num">390</span> Y2: <span class="block-num">290</span></span>
+        </div>
+        <p><strong>先设置绘制颜色！</strong>如果你不另外指定，直线和文字都会用黑色绘制，而新房间也是黑色的 &mdash;
+        如果当绘制时事件的最上面没有白色的 <strong>设置绘制颜色</strong> 积木，你就只会看到一片空屏。
+        这个颜色会一直用于它后面的每个绘制积木，包括后面阶段加入的标记和消息。</p>
+    </div>
+
+    <h2>点击时标记格子</h2>
+    <div class="step">
+        <p>每个格子用一个 <strong>如果</strong>，检查鼠标位置是否在那个格子自己的
+        像素矩形里。鼠标事件要选择 <strong>按下左键（任意位置）</strong>：obj_game 没有精灵，
+        而普通的 <strong>按下左键</strong> 只在点击对象自己的精灵时才运行。
+        完整写出格子 (0,0)：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当使用鼠标时 按下左键（任意位置）</span><br>
+            <span class="block block-control block-indent">如果 <span class="block-text">cell_0_0 == "" and mouse_x &gt;= 90 and mouse_x &lt; 190 and mouse_y &gt;= 90 and mouse_y &lt; 190</span> 那么</span><br>
+            <span class="block block-control block-indent2">设置变量 变量: cell_0_0 值: <span class="block-text">"X"</span> 范围: 自己 相对: 关</span>
+        </div>
+        <p style="margin-top: 8px; font-style: italic;">其他八个格子重复完全相同的形状，
+        每个检查自己的变量和自己的矩形：</p>
+        <table class="cells">
+            <tr><th>格子</th><th>x 范围</th><th>y 范围</th></tr>
+            <tr><td>cell_1_0</td><td>190&ndash;290</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_2_0</td><td>290&ndash;390</td><td>90&ndash;190</td></tr>
+            <tr><td>cell_0_1</td><td>90&ndash;190</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_1_1</td><td>190&ndash;290</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_2_1</td><td>290&ndash;390</td><td>190&ndash;290</td></tr>
+            <tr><td>cell_0_2</td><td>90&ndash;190</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_1_2</td><td>190&ndash;290</td><td>290&ndash;390</td></tr>
+            <tr><td>cell_2_2</td><td>290&ndash;390</td><td>290&ndash;390</td></tr>
+        </table>
+        <p style="font-style: italic;">现在只有 X &mdash; 为两个真正的玩家
+        在 X 和 O 之间轮换，是阶段 3 要加的。</p>
+    </div>
+
+    <h2>画出每个标记</h2>
+    <div class="step">
+        <p>再完整写一次格子 (0,0) &mdash; 文字大致放在格子中央：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-control block-indent">如果 <span class="block-text">cell_0_0 != ""</span> 那么</span><br>
+            <span class="block block-draw block-indent2">绘制文本 <span class="block-text">cell_0_0</span> 在 x:<span class="block-num">125</span> y:<span class="block-num">115</span></span>
+        </div>
+        <p style="font-style: italic;">其他八个是同样的形状 (按照上面的表，
+        每往右一列 x 加 100，每往下一行 y 加 100)。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试棋盘！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>点击任意格子 &rarr; 出现一个 <strong>X</strong></li>
+            <li>再点一次 &rarr; 什么也不会发生 (已经标记过了)</li>
+            <li>还没有轮流，也没有对手 &mdash; 那是下一步</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，连接两台电脑。
+    </div>
+</body>
+</html>

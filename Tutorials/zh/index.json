@@ -113,6 +113,19 @@
         "04_catching_and_crashing.html",
         "05_winning.html"
       ]
+    },
+    {
+      "title": "回合制多人游戏：用文件交换玩井字棋",
+      "folder": "10_file_exchange_multiplayer",
+      "description": "通过共享文件夹里的文件交换走法，在两台电脑上玩井字棋",
+      "thumbnail": "thumbnails/10_file_exchange_multiplayer.png",
+      "pages": [
+        "01_introduction.html",
+        "02_the_board.html",
+        "03_host_and_join.html",
+        "04_taking_turns.html",
+        "05_winning_and_playing_again.html"
+      ]
     }
   ]
 }

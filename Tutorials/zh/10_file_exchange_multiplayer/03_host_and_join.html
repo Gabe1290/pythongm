@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-network { background-color: #16a085; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：创建游戏 / 加入游戏</h1>
+
+    <p>现在通过共享文件夹连接两台电脑。一台负责
+    <strong>创建</strong> (当裁判)，另一台 <strong>加入</strong>。
+    下面的所有内容仍然加在阶段 1 的同一个对象 <code>obj_game</code> 上。</p>
+
+    <div class="info">
+        <strong>开始之前：</strong>选一个两台电脑都能访问并写入的文件夹
+        &mdash; 一个共享的网络驱动器，或者 (想先自己一个人搭好并测试连线时)
+        只写一个普通的文件夹名，它会在游戏运行的位置旁边创建。
+        下面两个动作里我们都写 <code>tictactoe_files</code> &mdash; 真正用两台电脑
+        玩时，把它改成两台机器都能访问的路径 (映射的驱动器号，
+        或者像 <code>\\server\share\tictactoe</code> 这样的 UNC 路径)。
+    </div>
+
+    <h2>按 H 键创建，按 J 键加入</h2>
+    <div class="step">
+        <p>在两台电脑上运行完全相同的项目，在每台上按不同的键。
+        每个分支还会把这台机器的标记在 <code>my_mark</code> 中固定一次：</p>
+        <div class="blockly-group">
+            <span class="block block-event">按下按键：H</span><br>
+            <span class="block block-network block-indent">创建游戏 (文件交换)
+            共享文件夹:<span class="block-text">tictactoe_files</span>
+            最多玩家数:<span class="block-num">2</span>
+            玩家名:<span class="block-text">Player 1</span></span><br>
+            <span class="block block-control block-indent">设置变量 变量: my_mark 值: <span class="block-text">"X"</span> 范围: 自己 相对: 关</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">按下按键：J</span><br>
+            <span class="block block-network block-indent">加入游戏 (文件交换)
+            共享文件夹:<span class="block-text">tictactoe_files</span>
+            玩家名:<span class="block-text">Player 2</span></span><br>
+            <span class="block block-control block-indent">设置变量 变量: my_mark 值: <span class="block-text">"O"</span> 范围: 自己 相对: 关</span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>为什么用按键，而不是菜单？</strong>这是用同一个项目测试两个角色
+            最简单的办法 &mdash; 在一台电脑上按 H，另一台上按 J
+            (或者在一台电脑上开两个“测试游戏”窗口，两个都按，附带的
+            <code>fichier_1</code> 示例也支持这样快速地一个人检查)。
+            真正的课堂游戏也许会在标题画面上问“创建还是加入？”，
+            但那是界面的润色，不是这个教程要教的内容。
+        </div>
+    </div>
+
+    <h2>显示连接状态</h2>
+    <div class="step">
+        <ol>
+            <li>在 <code>obj_game</code> 的 <strong>当绘制时</strong> 事件中，
+            阶段 1 画格子的部分之前，加入：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-control block-indent">如果 <span class="block-text">global.waiting_for_players == 1</span> 那么</span><br>
+            <span class="block block-draw block-indent2">绘制文本 <span class="block-text">Waiting for opponent...</span> 在 x:<span class="block-num">90</span> y:<span class="block-num">40</span></span><br>
+            <span class="block block-draw block-indent2">退出事件</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-draw">绘制文本 <span class="block-text">"You are " + my_mark</span> 在 x:<span class="block-num">90</span> y:<span class="block-num">40</span></span>
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>它做了什么：</strong><code>global.waiting_for_players</code>
+            在游戏的玩家数达到 <strong>最多玩家数</strong> 设置 (这里是 2) 之前
+            是 <code>1</code>，之后是 <code>0</code>
+            &mdash; 不需要自己数玩家。
+            <strong>退出事件</strong> 让还在等待时完全不画格子，
+            附带的示例也是这样，在有人连接之前一直显示“按 H / 按 J”的画面。
+            <code>global.player_id</code> 是自动分配的：创建者
+            总是 <code>0</code>，每个加入的玩家从那里往上数
+            &mdash; 这里不直接使用它，因为 <code>my_mark</code> 已经包含了同样的信息。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试连接！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>在两台电脑上按 F5！</strong></p>
+        <ul>
+            <li>在一台上按 <strong>H</strong>，在另一台上按 <strong>J</strong></li>
+            <li>两边都应该不再显示“Waiting for opponent...”，
+            而是显示“You are X”/“You are O”，然后是棋盘</li>
+            <li>如果连不上创建者，游戏会继续以单人方式运行
+            &mdash; 它永远不会卡住或崩溃</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，让棋盘真正能在两台电脑上玩。
+    </div>
+</body>
+</html>
