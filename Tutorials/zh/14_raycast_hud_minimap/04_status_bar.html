@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：状态栏</h1>
+    <p>角落里的文字也不错，但经典的射击游戏会在底部放一条结实的状态栏。一共两步：<strong>腾出地方</strong>，然后 <strong>画出状态栏</strong>。</p>
+    <h2>第 1 步：腾出地方</h2>
+    <div class="step"><p>我们的房间高 320 像素，我们想要一条 64 像素的状态栏。所以 3D 画面得到 <strong>320 &minus; 64 = 256</strong> 像素。
+    在 <code>obj_player</code> 的 <strong>当被创建时</strong> 事件中，设置 <strong>启用 2.5D 视图</strong> 上的 <strong>视口高度</strong>：</p>
+        <div class="blockly-group"><span class="block block-event">当被创建时</span><br>
+        <span class="block block-view block-indent">启用 2.5D 视图 &mdash; &hellip; 视口高度 <span class="block-num">256</span></span><br>
+        </div>
+        <p style="font-style: italic;">如果保持 0，3D 画面会占满整个窗口，状态栏会盖住它的一部分。</p></div>
+    <h2>第 2 步：给玩家生命值</h2>
+    <div class="step"><p>在 <strong>游戏开始</strong> 中，在分数和生命之后加入 <strong>设置生命值</strong> = 100。状态栏会显示这个数字。</p></div>
+    <h2>第 3 步：画出状态栏</h2>
+    <div class="step"><p>在 <strong>当绘制时</strong> 事件中，把分数和生命换成一个动作：</p>
+        <div class="blockly-group"><span class="block block-event">当绘制时</span><br>
+        <span class="block block-view block-indent">绘制 DOOM HUD &mdash; X <span class="block-num">0</span> Y <span class="block-num">-1</span> 宽度 <span class="block-num">0</span> 高度 <span class="block-num">64</span> 生命值标签 <span class="block-text">HEALTH</span> 分数标签 <span class="block-text">SCORE </span></span><br>
+        <span class="block block-move block-indent">绘制小地图 &mdash; X <span class="block-num">230</span> Y <span class="block-num">10</span> 大小 <span class="block-num">80</span></span><br>
+        </div>
+        <ul><li><strong>Y = -1</strong> 的意思是“把状态栏放在窗口底部”</li>
+        <li><strong>宽度 = 0</strong> 的意思是“占满整个宽度”</li>
+        <li><strong>高度</strong> 必须和你留出的那一条 (64) 一样</li></ul></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试一下！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>按 F5！</strong></p>
+    <ul><li>3D 画面现在位于一条深色状态栏上方，栏里有带数字的绿色生命值条、你的分数和你的生命</li>
+        <li>小地图仍然在 3D 画面的角落里</li></ul></div>
+    <h2>挑战</h2>
+    <div class="step"><ul>
+        <li>让怪物扣掉 <strong>25 点生命值</strong> (<strong>设置生命值</strong> &minus;25，相对) 而不是一条生命，并在失去一条生命时把生命值补满 &mdash; 就像 <code>raycast_3</code></li>
+        <li>在状态栏里画一张 <strong>脸</strong>：一条有四张脸的精灵 (最健康的在前面)，设为 <strong>脸部精灵</strong>，并把 <strong>脸部帧数</strong> 设为 4。生命值下降时脸会变</li>
+        <li>状态栏有一个标着 <strong>目标标签</strong> (“Keys: ”) 的计数器：用一个实例变量数你的宝石，把它的名字交给 <strong>目标值</strong></li></ul></div>
+    <h2>你完成了整个系列！</h2>
+    <ul><li>“当绘制时”事件把 HUD 放在 3D 画面上面</li><li><strong>绘制小地图</strong> 和 <strong>绘制 DOOM HUD</strong> 承担了繁重的工作</li>
+        <li><strong>视口高度</strong> 为状态栏留出地方</li></ul>
+    <div class="highlight"><strong>接下来去哪里？</strong>从“欢迎”标签页打开 <code>raycast_1</code> 到 <code>raycast_4</code> 这四个示例：它们是这些课程中所有内容的完成版。而且同一个项目可以导出到网页和 Android。</div>
+</body>
+</html>

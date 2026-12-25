@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：小地图</h1>
+    <p>一个动作就能为你画出整张地图。</p>
+    <div class="step"><ol>
+        <li>在同一个 <strong>当绘制时</strong> 事件中，在其他动作之后加入 <strong>绘制小地图</strong>：</li></ol>
+        <div class="blockly-group"><span class="block block-event">当绘制时</span><br>
+        <span class="block block-move block-indent">&hellip; (分数和生命和之前一样)</span><br>
+        <span class="block block-move block-indent">绘制小地图 &mdash; X <span class="block-num">230</span> Y <span class="block-num">10</span> 大小 <span class="block-num">80</span></span><br>
+        </div>
+        <table class="t"><tr><th>设置</th><th>它做什么</th></tr>
+        <tr><td><strong>X、Y</strong></td><td>地图左上角放在哪里，以屏幕像素为单位</td></tr>
+        <tr><td><strong>大小</strong></td><td>地图是一个这么多像素宽的正方形</td></tr>
+        <tr><td><strong>背景颜色 / 墙壁颜色 / 玩家颜色</strong></td><td>三种颜色；默认的颜色已经很好看了</td></tr></table></div>
+    <div class="highlight"><strong>地图显示什么：</strong>墙壁，以及代表你的一个箭头。北方永远在上面 &mdash; 你转身时地图不会转，转的是箭头。
+    它故意 <em>不</em> 显示宝石和怪物：一张能看到所有宝石的地图，会让“全部收集”的游戏变得太简单。</div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试一下！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>按 F5！</strong></p>
+    <ul><li>右上角出现一张小地图，上面有房间的边墙和方块</li>
+        <li>你走动时箭头跟着移动，你转身时箭头跟着转</li></ul></div>
+    <div class="highlight"><strong>挑战：</strong>做一张可以打开和关闭的地图。在“当被创建时”里用 <strong>设置变量</strong> <code>map_on</code> = 0，加一个把它切换的 <strong>按下按键：M</strong> 事件，
+    再把 <strong>绘制小地图</strong> 包在 <strong>测试变量</strong> <code>map_on</code> = 1 里。<code>raycast_4</code> 正是这样做的。</div>
+    <div class="info">点击“下一页 ＞”，来做状态栏。</div>
+</body>
+</html>
