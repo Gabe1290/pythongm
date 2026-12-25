@@ -45,6 +45,18 @@ def _block(lang, key):
     return m.group(2).rstrip(" :")
 
 
+def _blockly_msg(lang, key):
+    """Blockly's own text (the context menu): the IDE's override table first, then Blockly's catalogue."""
+    i = I18N.index("const BLOCKLY_MSG_TRANSLATIONS")
+    body = I18N[i:I18N.index("\n};", i)]
+    section = re.search(r"\n    ['\"]?" + lang + r"['\"]?: \{(.*?)\n    \}", body, re.S)
+    m = section and re.search(r"['\"]" + key + r"['\"]\s*:\s*(['\"])(.*?)\1", section.group(1))
+    if m:
+        return m.group(2)
+    lib = (ROOT / "editors" / "object_editor" / "blockly" / "lib" / "msg" / f"{lang}.js").read_text(encoding="utf-8")
+    return re.search(key + r'"\] = "(.*?)"', lib).group(1)
+
+
 def _ts(lang):
     out = {}
     for f in sorted(glob.glob(str(ROOT / "translations" / f"pygm2_{lang}*.ts"))):
@@ -96,6 +108,8 @@ def _expected(lang, english):
     for en, source in WORDS.items():
         if en in english:
             out[en] = ts[source]
+    if "**Duplicate**" in english:
+        out["Duplicate"] = _blockly_msg(lang, "DUPLICATE_BLOCK")
     if re.search(r"\*\*Solid\*\*", english):
         out["Solid"] = ts["Solid"]
     return out
@@ -141,6 +155,8 @@ def test_the_expected_words_are_read_from_real_tables():
     assert exp["Keyboard: No key"] == "Tastatur: Keine Taste"
     assert exp["Assets > Create Sprite"] == "Ressourcen > Sprite erstellen"
     assert len(exp) >= 10
+    assert _blockly_msg("de", "DUPLICATE_BLOCK") == "Kopieren"
+    assert _blockly_msg("ru", "DUPLICATE_BLOCK") == "Дублировать"
 
 
 @pytest.mark.parametrize("src", SOURCES, ids=_ids)
