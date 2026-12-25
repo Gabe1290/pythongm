@@ -981,6 +981,14 @@ keyboard / mouse sub-events too, which exposed it. The Beginner preset now enabl
 
 ## Translations / i18n
 
+### Four sample titles are French in `examples/index.json` (found 2026-12-25)
+
+`reseau_1`–`reseau_4` are titled "Réseau — Salle partagée", "Réseau — Quiz de classe", "Réseau — Récolte en
+équipe" and "Réseau — Salle partagée (Test Game)": the Welcome tab shows that French text in every language,
+English included. Fix: English titles in the manifest plus a French (and other) translation under `WelcomeTab`;
+`tests/test_sample_titles_translated.py` then covers them (it skips the `Réseau` ones today). The other sample
+titles were completed in every language the same day.
+
 ### Thymio events panel / action list, and core action & event names, mostly untranslated (found 2026-11-22)
 
 Action and event names are data passed to `tr()`, which only works when the catalogue happens to hold

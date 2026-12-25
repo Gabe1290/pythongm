@@ -11077,6 +11077,11 @@ Voulez-vous quand même enregistrer ?</translation>
         <source>Examples...</source>
         <translation>Exemples...</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Sky Strike — Level 1</source>
+        <translation>Sky Strike — Niveau 1</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

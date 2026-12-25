@@ -509,6 +509,151 @@ Deseja salvar mesmo assim?</translation>
         <source>Examples...</source>
         <translation>Exemplos...</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 1</source>
+        <translation>Labirinto — Nível 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 2</source>
+        <translation>Labirinto — Nível 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 3</source>
+        <translation>Labirinto — Nível 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 4</source>
+        <translation>Labirinto — Nível 4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform — Level 1</source>
+        <translation>Plataforma — Nível 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform — Level 2</source>
+        <translation>Plataforma — Nível 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform — Level 3</source>
+        <translation>Plataforma — Nível 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Match-3 — Level 1</source>
+        <translation>Match-3 — Nível 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Match-3 — Level 2</source>
+        <translation>Match-3 — Nível 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Match-3 — Level 3</source>
+        <translation>Match-3 — Nível 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views — Level 1</source>
+        <translation>Vistas — Nível 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views — Level 2</source>
+        <translation>Vistas — Nível 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 1</source>
+        <translation>2.5 D — Nível 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 2</source>
+        <translation>2.5 D — Nível 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 3</source>
+        <translation>2.5 D — Nível 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 4</source>
+        <translation>2.5 D — Nível 4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 5</source>
+        <translation>2.5 D — Nível 5</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 6</source>
+        <translation>2.5 D — Nível 6</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 7</source>
+        <translation>2.5 D — Nível 7</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 8</source>
+        <translation>2.5 D — Nível 8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 9</source>
+        <translation>2.5 D — Nível 9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 10</source>
+        <translation>2.5 D — Nível 10</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 11</source>
+        <translation>2.5 D — Nível 11</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 12</source>
+        <translation>2.5 D — Nível 12</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Treasure</source>
+        <translation>Tesouro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: free arena</source>
+        <translation>Thymio — Atividades: arena livre</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: walls</source>
+        <translation>Thymio — Atividades: as paredes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: floor and tape</source>
+        <translation>Thymio — Atividades: o chão e a fita</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Sky Strike — Level 1</source>
+        <translation>Sky Strike — Nível 1</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

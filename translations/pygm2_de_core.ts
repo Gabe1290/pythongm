@@ -3791,6 +3791,26 @@ Sollen sie in einen Ordner „Old examples“ verschoben werden, damit Ihre Proj
         <source>Examples...</source>
         <translation>Beispiele...</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: free arena</source>
+        <translation>Thymio — Aufgaben: freie Arena</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: walls</source>
+        <translation>Thymio — Aufgaben: Wände</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: floor and tape</source>
+        <translation>Thymio — Aufgaben: Boden und Klebeband</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Sky Strike — Level 1</source>
+        <translation>Sky Strike — Level 1</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

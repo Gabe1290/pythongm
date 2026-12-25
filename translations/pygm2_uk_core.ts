@@ -3655,6 +3655,26 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Examples...</source>
         <translation>Приклади...</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: free arena</source>
+        <translation>Thymio — Завдання: вільна арена</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: walls</source>
+        <translation>Thymio — Завдання: стіни</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: floor and tape</source>
+        <translation>Thymio — Завдання: підлога й стрічка</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Sky Strike — Level 1</source>
+        <translation>Sky Strike — Рівень 1</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

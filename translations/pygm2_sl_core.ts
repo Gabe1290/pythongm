@@ -3791,6 +3791,26 @@ Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden
         <source>Examples...</source>
         <translation>Primeri...</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: free arena</source>
+        <translation>Thymio — Naloge: prosta arena</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: walls</source>
+        <translation>Thymio — Naloge: zidovi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: floor and tape</source>
+        <translation>Thymio — Naloge: tla in trak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Sky Strike — Level 1</source>
+        <translation>Sky Strike — Stopnja 1</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

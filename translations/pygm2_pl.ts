@@ -4294,6 +4294,151 @@ Błąd: {0}</translation>
         <source>Examples...</source>
         <translation>Przykłady...</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 1</source>
+        <translation>Labirynt — Poziom 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 2</source>
+        <translation>Labirynt — Poziom 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 3</source>
+        <translation>Labirynt — Poziom 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 4</source>
+        <translation>Labirynt — Poziom 4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform — Level 1</source>
+        <translation>Platformówka — Poziom 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform — Level 2</source>
+        <translation>Platformówka — Poziom 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform — Level 3</source>
+        <translation>Platformówka — Poziom 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Match-3 — Level 1</source>
+        <translation>Match-3 — Poziom 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Match-3 — Level 2</source>
+        <translation>Match-3 — Poziom 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Match-3 — Level 3</source>
+        <translation>Match-3 — Poziom 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views — Level 1</source>
+        <translation>Widoki — Poziom 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views — Level 2</source>
+        <translation>Widoki — Poziom 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 1</source>
+        <translation>2.5 D — Poziom 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 2</source>
+        <translation>2.5 D — Poziom 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 3</source>
+        <translation>2.5 D — Poziom 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 4</source>
+        <translation>2.5 D — Poziom 4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 5</source>
+        <translation>2.5 D — Poziom 5</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 6</source>
+        <translation>2.5 D — Poziom 6</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 7</source>
+        <translation>2.5 D — Poziom 7</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 8</source>
+        <translation>2.5 D — Poziom 8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 9</source>
+        <translation>2.5 D — Poziom 9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 10</source>
+        <translation>2.5 D — Poziom 10</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 11</source>
+        <translation>2.5 D — Poziom 11</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 12</source>
+        <translation>2.5 D — Poziom 12</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Treasure</source>
+        <translation>Skarb</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>File Exchange — Tic-Tac-Toe</source>
+        <translation>Wymiana plików — Kółko i krzyżyk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>micro:bit — Dice and Moods</source>
+        <translation>micro:bit — Kostka i nastroje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>My Blocks — Lesson 1</source>
+        <translation>Moje bloki — Lekcja 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Sky Strike — Level 1</source>
+        <translation>Sky Strike — Poziom 1</translation>
+    </message>
 </context>
 <context>
     <name>ActionConfigDialog</name>

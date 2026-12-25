@@ -2723,6 +2723,151 @@ Please use the Python operators instead (and / or / not), e.g. "vspeed &gt; 0 an
         <source>Examples...</source>
         <translation>例...</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 1</source>
+        <translation>迷路 — レベル 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 2</source>
+        <translation>迷路 — レベル 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 3</source>
+        <translation>迷路 — レベル 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Maze — Level 4</source>
+        <translation>迷路 — レベル 4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform — Level 1</source>
+        <translation>プラットフォーム — レベル 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform — Level 2</source>
+        <translation>プラットフォーム — レベル 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Platform — Level 3</source>
+        <translation>プラットフォーム — レベル 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Match-3 — Level 1</source>
+        <translation>マッチ3 — レベル 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Match-3 — Level 2</source>
+        <translation>マッチ3 — レベル 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Match-3 — Level 3</source>
+        <translation>マッチ3 — レベル 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views — Level 1</source>
+        <translation>ビュー — レベル 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Views — Level 2</source>
+        <translation>ビュー — レベル 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 1</source>
+        <translation>2.5 D — レベル 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 2</source>
+        <translation>2.5 D — レベル 2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 3</source>
+        <translation>2.5 D — レベル 3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 4</source>
+        <translation>2.5 D — レベル 4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 5</source>
+        <translation>2.5 D — レベル 5</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 6</source>
+        <translation>2.5 D — レベル 6</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 7</source>
+        <translation>2.5 D — レベル 7</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 8</source>
+        <translation>2.5 D — レベル 8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 9</source>
+        <translation>2.5 D — レベル 9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 10</source>
+        <translation>2.5 D — レベル 10</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 11</source>
+        <translation>2.5 D — レベル 11</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>2.5 D — Level 12</source>
+        <translation>2.5 D — レベル 12</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Treasure</source>
+        <translation>宝物</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: free arena</source>
+        <translation>Thymio — 活動: 自由なアリーナ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: walls</source>
+        <translation>Thymio — 活動: 壁</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: floor and tape</source>
+        <translation>Thymio — 活動: 床とテープ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Sky Strike — Level 1</source>
+        <translation>Sky Strike — レベル 1</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

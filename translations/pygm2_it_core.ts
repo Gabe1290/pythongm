@@ -3791,6 +3791,26 @@ Vuoi spostarle in una cartella chiamata «Old examples» per tenere in ordine l'
         <source>Examples...</source>
         <translation>Esempi...</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: free arena</source>
+        <translation>Thymio — Attività: arena libera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: walls</source>
+        <translation>Thymio — Attività: i muri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Thymio — Activities: floor and tape</source>
+        <translation>Thymio — Attività: il pavimento e il nastro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Sky Strike — Level 1</source>
+        <translation>Sky Strike — Livello 1</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

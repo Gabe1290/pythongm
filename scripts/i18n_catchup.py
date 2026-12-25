@@ -184,7 +184,18 @@ def code_usage():
                 out.setdefault((ctx, s), key[0])
     for k, rel in translate.items():
         out.setdefault(k, rel)
+    # widgets/examples_dialog.py shows each sample's title through
+    # QCoreApplication.translate("WelcomeTab", label), with the label read from examples/index.json
+    for title in example_titles():
+        out.setdefault(("WelcomeTab", title), "widgets/examples_dialog.py")
     return out
+
+
+def example_titles():
+    """Every sample title in examples/index.json (the labels the Welcome tab translates)."""
+    data = json.loads((ROOT / "examples" / "index.json").read_text(encoding="utf-8"))
+    entries = data if isinstance(data, list) else data.get("examples", [])
+    return [e["title"] for e in entries if isinstance(e, dict) and e.get("title")]
 
 
 
