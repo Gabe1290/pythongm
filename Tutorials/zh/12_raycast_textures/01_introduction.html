@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>2.5D：纹理、天空和地面</h1>
+    <div class="game-preview">
+        <img src="thumbnails/12_raycast_textures.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#129521;</p>
+        <p><strong>从平平的灰盒子，变成真正的砖砌地牢！</strong></p>
+        <p>给墙上色，加上一片随你转身而转动的天空，再铺上一层石砖地面。</p>
+    </div>
+    <h2>我们要做什么</h2>
+    <p>我们拿 <em>2.5D：第一步</em> 里的房间来装扮一下。游戏的玩法完全不变 &mdash;
+    变的只是它的样子。如果你手上已经没有那个项目了，先完成第 11 课 (大约 20 分钟)。</p>
+    <h2>这个教程的步骤</h2>
+    <div class="phase"><strong>阶段 1 &mdash; 带纹理的墙</strong><br>画一张砖块图，把每面墙都包起来。</div>
+    <div class="phase"><strong>阶段 2 &mdash; 天空和地面</strong><br>加上全景天空和铺砖的地面。</div>
+    <div class="phase"><strong>阶段 3 &mdash; 调整外观</strong><br>打开和关闭纹理，在细节和速度之间取舍。</div>
+    <h2>你将学到什么</h2>
+    <ul>
+        <li><strong>纹理</strong> 其实只是在 <strong>启用 2.5D 视图</strong> 中选择的一个精灵</li>
+        <li>转身时天空会怎样 (以及为什么它永远不会变近)</li>
+        <li>地面是怎么画出来的，<strong>地面细节</strong> 又换掉了什么</li>
+        <li>怎样退回到纯色</li>
+    </ul>
+    <div class="highlight"><strong>大约需要:</strong> 20&ndash;25 分钟。</div>
+    <div class="info"><strong>准备好了吗？</strong>点击“下一页 ＞”开始。</div>
+</body>
+</html>

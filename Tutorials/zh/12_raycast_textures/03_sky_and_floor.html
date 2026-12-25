@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：天空和地面</h1>
+    <h2>画天空</h2>
+    <div class="step"><ol>
+        <li>创建一个名为 <code>spr_sky</code> 的精灵，<strong>256&times;64</strong> 像素 &mdash; 又宽又矮，就像从全景图上剪下的一条</li>
+        <li>用天蓝色填满，加几朵白云、一个太阳，或者沿着下边画一排山。保存。</li></ol>
+        <div class="info" style="margin-top: 8px;"><strong>天空的表现：</strong>它会 <em>在你转身时横向移动</em> &mdash; 转满一圈 360&deg;，整条天空正好滑过一次 &mdash;
+        但你走动时它不会变大或变小。这正是遥远的地平线的样子，经典游戏就是这样假装出地平线的。</div></div>
+    <h2>画地面砖</h2>
+    <div class="step"><ol>
+        <li>创建一个名为 <code>spr_floor</code> 的精灵，<strong>32&times;32</strong> 像素 &mdash; 一个网格单元格的大小</li>
+        <li>画一个棋盘格、石板或者木板。保存。</li></ol>
+        <p style="font-style: italic;">地面砖在每个网格单元格中重复一次，并且和墙的底边对齐，所以地面永远不会显得在滑动。</p></div>
+    <h2>把两个都打开</h2>
+    <div class="step"><div class="blockly-group"><span class="block block-event">当被创建时</span><br>
+        <span class="block block-view block-indent">启用 2.5D 视图 &mdash; &hellip; 墙壁纹理 <span class="block-text">spr_wall_texture</span> 天空纹理 <span class="block-text">spr_sky</span> 地面纹理 <span class="block-text">spr_floor</span></span><br>
+        </div></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试一下！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>按 F5！</strong></p>
+    <ul><li>原地转身：墙不动，天空从旁边滑过</li>
+        <li>低头看地面：砖块朝着地平线越来越小，并且和墙整齐地相接</li></ul></div>
+    <div class="highlight"><strong>没有天空？用天花板吧。</strong>如果你让 <strong>天空纹理</strong> 保持空白，就可以改设 <strong>天花板纹理</strong>：
+    它贴到天花板上的方式，和地面贴到地上一样 &mdash; 很适合室内的房间。设置了天空时，总是天空优先。</div>
+    <div class="info">点击“下一页 ＞”，调整外观。</div>
+</body>
+</html>

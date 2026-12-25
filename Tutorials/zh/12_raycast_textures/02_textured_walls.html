@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：带纹理的墙</h1>
+    <p><strong>纹理</strong> 没什么特别的：它就是一个普通的精灵。2.5D 视图把它切成细细的竖条，
+    再把每一条拉伸贴到面前的墙上 &mdash; 墙近时就高，墙远时就矮。</p>
+    <h2>画砖块精灵</h2>
+    <div class="step"><ol>
+        <li>创建一个名为 <code>spr_wall_texture</code> 的精灵</li>
+        <li>在精灵编辑器中，把它设为 <strong>64&times;64</strong> 像素。用砖红色填满，再画上浅色的灰缝线：
+        每隔 16 像素画一条横线，砖块之间画短短的竖线，每隔一行错开半块砖。</li>
+        <li>用 <strong>Ctrl+S</strong> 保存</li></ol>
+        <p style="font-style: italic;">想用照片或者网上的图片？那就改用 <strong>导入图像...</strong>。任何图片都可以 &mdash;
+        正方形的 (比如 64&times;64) 看起来最好，因为纹理会以同样的方式在每面墙上重复。</p></div>
+    <h2>把它贴到墙上</h2>
+    <div class="step"><ol>
+        <li>打开 <code>obj_player</code> &rarr; Blockly 标签页 &rarr; 它的 <strong>当被创建时</strong> 事件</li>
+        <li>在 <strong>启用 2.5D 视图</strong> 上，把 <strong>墙壁纹理</strong> 设为 <code>spr_wall_texture</code></li></ol>
+        <div class="blockly-group"><span class="block block-event">当被创建时</span><br>
+        <span class="block block-view block-indent">启用 2.5D 视图 &mdash; 视野 <span class="block-num">66</span> 单元格大小 <span class="block-num">32</span> 渲染距离 <span class="block-num">20</span> 墙壁纹理 <span class="block-text">spr_wall_texture</span></span><br>
+        </div></div>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试一下！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>按 F5！</strong></p>
+    <ul><li>每面墙现在都盖满了砖块</li>
+        <li>背光的墙看起来 <strong>更暗</strong> &mdash; 游戏给两个方向涂上不同的明暗，这个简单的技巧让墙角显得很结实</li>
+        <li>走近一点：砖块变大；往后退：砖块变小</li></ul></div>
+    <div class="info">点击“下一页 ＞”，加上天空和地面。</div>
+</body>
+</html>

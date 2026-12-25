@@ -138,6 +138,18 @@
         "03_camera_and_controls.html",
         "04_test_and_tune.html"
       ]
+    },
+    {
+      "title": "2.5D：纹理、天空和地面",
+      "folder": "12_raycast_textures",
+      "description": "给墙铺上砖块，加上会移动的天空和铺砖的地面",
+      "thumbnail": "thumbnails/12_raycast_textures.png",
+      "pages": [
+        "01_introduction.html",
+        "02_textured_walls.html",
+        "03_sky_and_floor.html",
+        "04_tune_the_look.html"
+      ]
     }
   ]
 }
