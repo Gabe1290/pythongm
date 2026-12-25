@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: パドルとはねるボール</h1>
+
+    <p>遊べるポンに必要なものを、すべて作りましょう！</p>
+
+    <!-- ============= SPRITES ============= -->
+    <h2>スプライトを作る</h2>
+    <div class="step">
+        <p>次の 3 つのスプライトを作ります (描くか、画像をインポートします):</p>
+        <table>
+            <tr><th>スプライト</th><th>大きさ</th><th>説明</th></tr>
+            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>小さな白い円</td></tr>
+            <tr><td><code>spr_paddle</code></td><td>16&times;64</td><td>縦長の細い長方形</td></tr>
+            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>灰色のブロック</td></tr>
+        </table>
+    </div>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>オブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_wall</code> を作ります &mdash; スプライト: <code>spr_wall</code>、<strong>ソリッド</strong> にチェック</li>
+            <li><code>obj_paddle_left</code> を作ります &mdash; スプライト: <code>spr_paddle</code>、<strong>ソリッド</strong> にチェック</li>
+            <li><code>obj_paddle_right</code> を作ります &mdash; スプライト: <code>spr_paddle</code>、<strong>ソリッド</strong> にチェック</li>
+            <li><code>obj_ball</code> を作ります &mdash; スプライト: <code>spr_ball</code>、ソリッドは <strong>チェックしない</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= LEFT PADDLE ============= -->
+    <h2>左のパドルをプログラムする (プレイヤー 1: W/S)</h2>
+    <div class="step">
+        <p><code>obj_paddle_left</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ。</p>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: W (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: S (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: キーなし</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_wall</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+    </div>
+
+    <!-- ============= RIGHT PADDLE ============= -->
+    <h2>右のパドルをプログラムする (プレイヤー 2: 矢印キー)</h2>
+    <div class="step">
+        <p><code>obj_paddle_right</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ。同じ形で、キーだけがちがいます:</p>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 上矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 下矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: キーなし</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_wall</span><br>
+            <span class="block block-move block-indent">移動を止める</span>
+        </div>
+    </div>
+
+    <!-- ============= BALL ============= -->
+    <h2>ボールをプログラムする</h2>
+    <div class="step">
+        <p><code>obj_ball</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ。</p>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">移動 または角度 <span class="block-num">45</span> 速さ <span class="block-num">6</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_wall</span><br>
+            <span class="block block-move block-indent">跳ね返る</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_paddle_left</span><br>
+            <span class="block block-move block-indent">跳ね返る</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_paddle_right</span><br>
+            <span class="block block-move block-indent">跳ね返る</span>
+        </div>
+    </div>
+
+    <!-- ============= ROOM ============= -->
+    <h2>ルームを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_pong</code> という名前の新しいルーム (640&times;480) を作ります</li>
+            <li><code>obj_wall</code> を <strong>上と下</strong> の端に沿って並べます</li>
+            <li><code>obj_paddle_left</code> を左の端の近く、縦の真ん中に置きます</li>
+            <li><code>obj_paddle_right</code> を右の端の近く、縦の真ん中に置きます</li>
+            <li><code>obj_ball</code> をルームの中央に置きます</li>
+        </ol>
+    </div>
+
+    <pre>
++--[WALL WALL WALL WALL WALL WALL]--+
+|                                     |
+|  [P1]                        [P2]  |
+|  [  ]         (o)            [  ]  |
+|  [  ]                        [  ]  |
+|                                     |
++--[WALL WALL WALL WALL WALL WALL]--+</pre>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li><strong>プレイヤー 1:</strong> W (上) と S (下)</li>
+            <li><strong>プレイヤー 2:</strong> 上矢印と下矢印</li>
+            <li>ボールは壁とパドルではね返ります</li>
+            <li>ボールは左右から飛び出してしまいます &mdash; 次にゴールを加えます！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、ゴールと得点を加えましょう。
+    </div>
+</body>
+</html>

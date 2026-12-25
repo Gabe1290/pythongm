@@ -50,7 +50,7 @@ U0 [x] per-lesson English fallback in the Tutorials panel *(done: `widgets/_tuto
 |---|---|---|---|
 | 01_getting_started | see `Tutorials/index.json` | [x] | [x] |
 | 02_first_game | | [x] | [x] |
-| 03_pong | | [ ] | [ ] |
+| 03_pong | | [x] | [ ] |
 | 04_breakout | | [ ] | [ ] |
 | 05_sokoban | | [ ] | [ ] |
 | 06_maze | | [ ] | [ ] |

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: スコアの表示</h1>
+
+    <p>ゲームの管理役を加えて、スコアを初期化し、画面に表示しましょう。</p>
+
+    <!-- ============= SCORE CONTROLLER ============= -->
+    <h2>スコアの管理役を作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_score</code> という名前の新しいオブジェクトを作ります</li>
+            <li><strong>スプライトはいりません</strong></li>
+        </ol>
+    </div>
+
+    <h2>スコアを初期化する</h2>
+    <div class="step">
+        <p><code>obj_score</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ。</p>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-score block-indent">変数を設定 変数: p1score 値: <span class="block-num">0</span> 範囲: グローバル 相対: オフ</span><br>
+            <span class="block block-score block-indent">変数を設定 変数: p2score 値: <span class="block-num">0</span> 範囲: グローバル 相対: オフ</span>
+        </div>
+    </div>
+
+    <h2>スコアを画面に描く</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-score block-indent">描画色を設定 色: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-score block-indent">テキストを描画 "Player 1:" x: <span class="block-num">10</span> y: <span class="block-num">40</span></span><br>
+            <span class="block block-score block-indent">変数を描画 X: <span class="block-num">100</span> Y: <span class="block-num">40</span> 変数: global.p1score</span><br>
+            <span class="block block-score block-indent">テキストを描画 "Player 2:" x: <span class="block-num">10</span> y: <span class="block-num">60</span></span><br>
+            <span class="block block-score block-indent">変数を描画 X: <span class="block-num">100</span> Y: <span class="block-num">60</span> 変数: global.p2score</span>
+        </div>
+    </div>
+
+    <!-- ============= PLACE IN ROOM ============= -->
+    <h2>ルームに置く</h2>
+    <div class="step">
+        <p><code>room_pong</code> を開き、<code>obj_score</code> をどこかに置きます
+        (スプライトはなく、テキストを描くだけです)。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">おめでとうございます！ 完成したゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li><strong>プレイヤー 1:</strong> W (上) と S (下)</li>
+            <li><strong>プレイヤー 2:</strong> 上矢印と下矢印</li>
+            <li>スコアは左上に表示されます</li>
+            <li>ボールを取りのがすと、相手に 1 点が入ります！</li>
+        </ul>
+    </div>
+
+    <div class="challenge">
+        <strong>挑戦のアイデア:</strong>
+        <ul>
+            <li>ラリーのたびにボールを速くする</li>
+            <li>どちらかが 10 点になったらゲームを終える</li>
+            <li>見た目のために中央に線を引く</li>
+            <li>パドルのどこに当たったかで、ボールの角度を変える</li>
+        </ul>
+    </div>
+</body>
+</html>

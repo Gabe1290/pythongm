@@ -24,6 +24,18 @@
         "04_scoring.html",
         "05_finishing.html"
       ]
+    },
+    {
+      "title": "クラシック・ポン: 2 人で遊ぶゲーム",
+      "folder": "03_pong",
+      "description": "2 人で遊ぶ昔ながらのアーケードゲーム、ポンを作ります",
+      "thumbnail": "thumbnails/03_pong.png",
+      "pages": [
+        "01_introduction.html",
+        "02_paddles_and_ball.html",
+        "03_goals_and_scoring.html",
+        "04_score_display.html"
+      ]
     }
   ]
 }

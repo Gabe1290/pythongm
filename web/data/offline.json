@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "dc45aab22ae0e712",
- "bytes": 5608410,
+ "version": "c59716cb664df4b4",
+ "bytes": 5610504,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -695,8 +695,8 @@
   },
   {
    "path": "data/tutorials/index.json",
-   "size": 16686,
-   "sha256": "8a6b413862b1c2ea6c11c9118f54dfa732fd80be7752c5b5841c342f2a553d04"
+   "size": 16737,
+   "sha256": "af2250d63e131e8eb928eef37489478588d5cc9cdcf924bde7c9bce62b9a7260"
   },
   {
    "path": "data/tutorials/it/01_getting_started/01_welcome.html",
@@ -845,23 +845,23 @@
   },
   {
    "path": "data/tutorials/ja/03_pong/01_introduction.html",
-   "size": 2339,
-   "sha256": "6f8ca644c61b7778870c1da2c5db07d0aa49f46854b80c95401e63d03dd81d53"
+   "size": 2618,
+   "sha256": "08df8794a033f1a82fef2f41972bd0b063f5c7da2b2cdd6dccd8877dac27a204"
   },
   {
    "path": "data/tutorials/ja/03_pong/02_paddles_and_ball.html",
-   "size": 8074,
-   "sha256": "3b0f58fb908fac93b8efa217ddf9878c435e998558f27e411c5cdb0d62d110a5"
+   "size": 8844,
+   "sha256": "ae91c7b11ddb2debb5da1e66c906ae8e636bd5c97d41321ef5dd5f1e059e08c0"
   },
   {
    "path": "data/tutorials/ja/03_pong/03_goals_and_scoring.html",
-   "size": 4947,
-   "sha256": "e6ac4b1b06033c88bca85dd023da466168fa155d1fca016aa3ffd0278b4757f2"
+   "size": 5587,
+   "sha256": "738a3ab3fbdfdeb50854bc0c9255bc3e382bd137ab094c0feec38043009fc6cd"
   },
   {
    "path": "data/tutorials/ja/03_pong/04_score_display.html",
-   "size": 4818,
-   "sha256": "4dc75416ab0e6f4ea43e923b63d4a971871889d6508dad962065accebb0c2ea2"
+   "size": 5172,
+   "sha256": "3966f2c4978d3cf69c5c069f9555b0a3716302a08bbf12d97b37b750632f6df9"
   },
   {
    "path": "data/tutorials/ja/04_breakout/01_introduction.html",

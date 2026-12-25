@@ -23,66 +23,66 @@
     </style>
 </head>
 <body>
-    <h1>Phase 3: Score Display</h1>
+    <h1>段階 3: スコアの表示</h1>
 
-    <p>Let's add a game controller to initialize and display the scores on screen.</p>
+    <p>ゲームの管理役を加えて、スコアを初期化し、画面に表示しましょう。</p>
 
     <!-- ============= SCORE CONTROLLER ============= -->
-    <h2>Create the Score Controller</h2>
+    <h2>スコアの管理役を作る</h2>
     <div class="step">
         <ol>
-            <li>Create a new object named <code>obj_score</code></li>
-            <li><strong>No sprite needed</strong></li>
+            <li><code>obj_score</code> という名前の新しいオブジェクトを作ります</li>
+            <li><strong>スプライトはいりません</strong></li>
         </ol>
     </div>
 
-    <h2>Initialize Scores</h2>
+    <h2>スコアを初期化する</h2>
     <div class="step">
-        <p>Double-click <code>obj_score</code> &rarr; <strong>Blockly</strong> tab.</p>
+        <p><code>obj_score</code> をダブルクリック &rarr; <strong>🧩 Blockly</strong> のタブ。</p>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set Variable Variable: p1score Value: <span class="block-num">0</span> Scope: global Relative: off</span><br>
-            <span class="block block-score block-indent">Set Variable Variable: p2score Value: <span class="block-num">0</span> Scope: global Relative: off</span>
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-score block-indent">変数を設定 変数: p1score 値: <span class="block-num">0</span> 範囲: グローバル 相対: オフ</span><br>
+            <span class="block block-score block-indent">変数を設定 変数: p2score 値: <span class="block-num">0</span> 範囲: グローバル 相対: オフ</span>
         </div>
     </div>
 
-    <h2>Draw Scores on Screen</h2>
+    <h2>スコアを画面に描く</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Set Draw Color Color: <span class="block-text">#ffffff</span></span><br>
-            <span class="block block-score block-indent">Draw text "Player 1:" at x: <span class="block-num">10</span> y: <span class="block-num">40</span></span><br>
-            <span class="block block-score block-indent">Draw Variable X: <span class="block-num">100</span> Y: <span class="block-num">40</span> Variable: global.p1score</span><br>
-            <span class="block block-score block-indent">Draw text "Player 2:" at x: <span class="block-num">10</span> y: <span class="block-num">60</span></span><br>
-            <span class="block block-score block-indent">Draw Variable X: <span class="block-num">100</span> Y: <span class="block-num">60</span> Variable: global.p2score</span>
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-score block-indent">描画色を設定 色: <span class="block-text">#ffffff</span></span><br>
+            <span class="block block-score block-indent">テキストを描画 "Player 1:" x: <span class="block-num">10</span> y: <span class="block-num">40</span></span><br>
+            <span class="block block-score block-indent">変数を描画 X: <span class="block-num">100</span> Y: <span class="block-num">40</span> 変数: global.p1score</span><br>
+            <span class="block block-score block-indent">テキストを描画 "Player 2:" x: <span class="block-num">10</span> y: <span class="block-num">60</span></span><br>
+            <span class="block block-score block-indent">変数を描画 X: <span class="block-num">100</span> Y: <span class="block-num">60</span> 変数: global.p2score</span>
         </div>
     </div>
 
     <!-- ============= PLACE IN ROOM ============= -->
-    <h2>Place in the Room</h2>
+    <h2>ルームに置く</h2>
     <div class="step">
-        <p>Open <code>room_pong</code> and place <code>obj_score</code> anywhere
-        (it has no sprite, just draws text).</p>
+        <p><code>room_pong</code> を開き、<code>obj_score</code> をどこかに置きます
+        (スプライトはなく、テキストを描くだけです)。</p>
     </div>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Congratulations! Test Your Final Game!</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">おめでとうございます！ 完成したゲームをテストしよう！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
         <ul>
-            <li><strong>Player 1:</strong> W (up) and S (down)</li>
-            <li><strong>Player 2:</strong> Up Arrow and Down Arrow</li>
-            <li>Scores are displayed in the top-left corner</li>
-            <li>First to miss the ball gives the other player a point!</li>
+            <li><strong>プレイヤー 1:</strong> W (上) と S (下)</li>
+            <li><strong>プレイヤー 2:</strong> 上矢印と下矢印</li>
+            <li>スコアは左上に表示されます</li>
+            <li>ボールを取りのがすと、相手に 1 点が入ります！</li>
         </ul>
     </div>
 
     <div class="challenge">
-        <strong>Challenge Ideas:</strong>
+        <strong>挑戦のアイデア:</strong>
         <ul>
-            <li>Make the ball speed up after each rally</li>
-            <li>End the game when a player reaches 10 points</li>
-            <li>Add a center line for visual flair</li>
-            <li>Make the ball angle change based on where it hits the paddle</li>
+            <li>ラリーのたびにボールを速くする</li>
+            <li>どちらかが 10 点になったらゲームを終える</li>
+            <li>見た目のために中央に線を引く</li>
+            <li>パドルのどこに当たったかで、ボールの角度を変える</li>
         </ul>
     </div>
 </body>

@@ -285,8 +285,8 @@
    },
    {
     "folder": "03_pong",
-    "title": "Classic Pong: Two-Player Game",
-    "description": "Create the classic two-player Pong arcade game",
+    "title": "クラシック・ポン: 2 人で遊ぶゲーム",
+    "description": "2 人で遊ぶ昔ながらのアーケードゲーム、ポンを作ります",
     "pages": [
      "01_introduction.html",
      "02_paddles_and_ball.html",
