@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：移动的篮子</h1>
+
+    <p>我们先从一个用箭头键左右移动的篮子开始。</p>
+
+    <h2>新建一个项目</h2>
+    <div class="step">
+        <ol>
+            <li>选择 <code>文件 &gt; 新建项目...</code></li>
+            <li>把它命名为 <strong>FruitBasket</strong></li>
+        </ol>
+    </div>
+
+    <h2>创建篮子精灵</h2>
+    <div class="step">
+        <ol>
+            <li>在资源树中右键点击 <strong>精灵</strong> &rarr; <strong>新建精灵...</strong></li>
+            <li>把它命名为 <code>spr_basket</code></li>
+            <li>双击它打开精灵编辑器，把大小设为 <strong>56&times;40</strong></li>
+            <li>画一个简单的棕色碗形，上面宽一些</li>
+            <li>按 <strong>Ctrl+S</strong> 保存</li>
+        </ol>
+        <div class="info">
+            想用一张现成的图片而不是自己画？这个教程的最后
+            有一页附加内容讲这个 &mdash; 现在
+            先画个简单的东西，继续往下吧。
+        </div>
+    </div>
+
+    <h2>创建篮子对象</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_player</code></li>
+            <li>把精灵设为 <code>spr_basket</code></li>
+        </ol>
+    </div>
+
+    <h2>把篮子放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>房间</strong> &rarr; <strong>新建房间...</strong>，把它命名为 <code>room_main</code></li>
+            <li>打开房间 (双击它)。它已经是 <strong>640&times;480</strong>，正是这个游戏需要的大小</li>
+            <li>把 <code>obj_player</code> 放在 <strong>底部中间</strong> 附近</li>
+        </ol>
+    </div>
+
+    <h2>加入篮子的移动</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_player</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+        </ol>
+    </div>
+
+    <h2>向左移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：左箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">-5</span></span>
+        </div>
+    </div>
+
+    <h2>向右移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：右箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">5</span></span>
+        </div>
+    </div>
+
+    <h2>没有按键时停下</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+    </div>
+
+    <div class="step">
+        <p>你应该有 <strong>3 个事件积木</strong>。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>用 <strong>左</strong> 和 <strong>右</strong> 箭头键移动篮子</li>
+            <li>现在它可能会移出屏幕 &mdash; 下一步就是水果！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入水果和炸弹。
+    </div>
+</body>
+</html>

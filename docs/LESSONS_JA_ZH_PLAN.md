@@ -63,7 +63,7 @@ U0 [x] per-lesson English fallback in the Tutorials panel *(done: `widgets/_tuto
 | 13_raycast_goals_monsters | 4 | [x] | [x] |
 | 14_raycast_hud_minimap | 4 | [x] | [x] |
 | 15_fruit_fusion | 6 | [x] | [x] |
-| 16_fruit_basket | 6 | [x] | [ ] |
+| 16_fruit_basket | 6 | [x] | [x] |
 | 17_microbit_intro | 4 | [ ] | [ ] |
 
 Closing unit [ ]: `TODO.md` (the "Lessons 10-17 exist in every language that has a folder" note), the

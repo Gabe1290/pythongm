@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>水果篮！</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/16_fruit_basket.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#127815;</p>
+        <p><strong>收集每一个水果 &mdash; 小心炸弹！</strong></p>
+        <p>左右移动篮子，捡起所有水果就赢了；
+        离炸弹远一点，不然就得重新开始这个房间。</p>
+    </div>
+
+    <h2>我们要做什么</h2>
+    <p>一个完整的小游戏：移动、收集、躲避、获胜。每个阶段结束时
+    游戏都可以玩，所以你随时可以停下来试一试。</p>
+
+    <h2>这个教程的步骤</h2>
+
+    <div class="phase">
+        <strong>阶段 1 &mdash; 移动的篮子</strong><br>
+        做一个能左右移动的篮子。马上就测试！
+    </div>
+
+    <div class="phase">
+        <strong>阶段 2 &mdash; 水果和炸弹</strong><br>
+        加入要收集的水果和要躲开的炸弹，把它们放进房间。
+    </div>
+
+    <div class="phase">
+        <strong>阶段 3 &mdash; 接住和躲开</strong><br>
+        接住水果得分；碰到炸弹，房间就重新开始。
+    </div>
+
+    <div class="phase">
+        <strong>阶段 4 &mdash; 赢得游戏</strong><br>
+        加一个获胜画面，在所有水果都收集完后出现。
+    </div>
+
+    <h2>你将学到什么</h2>
+    <ul>
+        <li>创建精灵、对象和房间</li>
+        <li>用键盘事件控制玩家</li>
+        <li>检测对象之间的碰撞</li>
+        <li>记录并显示分数</li>
+        <li>重新开始房间，以及用房间切换来显示获胜画面</li>
+        <li>用 <strong>测试实例数量</strong> 积木检查还剩多少个对象</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>不需要变量！</strong>这个游戏里的每个积木都是
+        一个简单的一步动作 &mdash; 移动、收集、躲避、获胜。做这个游戏
+        你完全不需要创建、命名或记住任何变量。
+    </div>
+
+    <div class="highlight">
+        <strong>大约需要:</strong> 10&ndash;15 分钟
+    </div>
+
+    <div class="info">
+        <strong>准备好了吗？</strong>点击“下一页 ＞”，开始动手吧。
+    </div>
+</body>
+</html>

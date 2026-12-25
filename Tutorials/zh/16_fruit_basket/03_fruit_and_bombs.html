@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：水果和炸弹</h1>
+
+    <p>现在我们来加入要收集的水果和要躲开的炸弹。和
+    其他一些游戏不同，这里没有东西会掉落或自己移动 &mdash;
+    水果和炸弹只是待在房间里，等着篮子过来。</p>
+
+    <h2>创建水果精灵</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>精灵</strong> &rarr; <strong>新建精灵...</strong></li>
+            <li>把它命名为 <code>spr_fruit</code></li>
+            <li>打开精灵编辑器，画一个 26&times;26 的绿色圆。用 <strong>Ctrl+S</strong> 保存。</li>
+        </ol>
+    </div>
+
+    <h2>创建炸弹精灵</h2>
+    <div class="step">
+        <ol>
+            <li>重复上面的步骤，做一个叫 <code>spr_bomb</code> 的精灵</li>
+            <li>画一个 26&times;26 的深色圆，让炸弹一眼就能认出来</li>
+        </ol>
+    </div>
+
+    <h2>创建水果对象</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_fruit</code></li>
+            <li>把精灵设为 <code>spr_fruit</code></li>
+        </ol>
+        <p>就这样 &mdash; 暂时还不需要事件。一个只是待着不动的水果
+        不需要自己的积木；所有的行为都会在下一阶段放到篮子上。</p>
+    </div>
+
+    <h2>创建炸弹对象</h2>
+    <div class="step">
+        <ol>
+            <li>再创建一个叫 <code>obj_bomb</code> 的对象</li>
+            <li>把它的精灵设为 <code>spr_bomb</code></li>
+        </ol>
+        <p>和水果一样 &mdash; 这里也不需要事件。</p>
+    </div>
+
+    <h2>把它们放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_main</code></li>
+            <li>沿着房间底部放一排 <strong>5 个水果</strong>，
+            每个之间留出空隙 &mdash; 但不要正好放在
+            篮子出发的位置上</li>
+            <li>放 <strong>2 个炸弹</strong>，一个靠近左边，
+            一个靠近右边，离所有水果都远一些</li>
+            <li>确认 <code>obj_player</code> 仍然在底部中间附近，
+            周围留有一些空地</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>提示：</strong>因为没有东西会掉落或重新出现，
+            你把东西放在哪里，按 F5 时它们就正好在哪里
+            &mdash; 让炸弹离水果远一点，这样收集所有水果时
+            就永远不必冒险碰到炸弹。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>水果和炸弹应该静静地待在房间里</li>
+            <li>篮子可以在它们之间左右移动</li>
+            <li>碰到它们还什么都不会发生 &mdash; 那是下一阶段的事！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，接上收集和躲避的规则。
+    </div>
+</body>
+</html>

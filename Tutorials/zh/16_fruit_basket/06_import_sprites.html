@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+        th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; font-size: 11px; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>附加内容：导入现成的美术图</h1>
+
+    <p>你的游戏用你自己画的形状已经能玩了 &mdash; 这一页
+    完全是可选的。PyGameMaker 还附带了一套
+    为这个教程准备的现成图片，如果你更想用它们
+    代替 (或者搭配) 你自己的画，就可以用。</p>
+
+    <h2>可以替换的精灵</h2>
+    <div class="step">
+        <table>
+            <tr><th>精灵</th><th>用途</th></tr>
+            <tr><td><code>spr_basket</code></td><td>篮子</td></tr>
+            <tr><td><code>spr_fruit</code></td><td>要收集的水果</td></tr>
+            <tr><td><code>spr_bomb</code></td><td>要躲开的炸弹</td></tr>
+        </table>
+    </div>
+
+    <h2>怎样导入一个</h2>
+    <div class="step">
+        <ol>
+            <li>在资源树中右键点击你想替换的精灵 (比如 <code>spr_fruit</code>)</li>
+            <li>选择 <strong>导入图像...</strong></li>
+            <li>浏览到 <code>Tutorials/16_fruit_basket/assets/</code>，选出
+            对应的文件 &mdash; 它和精灵的名字完全一样
+            (比如 <code>spr_fruit.png</code>)</li>
+        </ol>
+        <p>三个精灵里你想换几个就换几个。游戏
+        不在乎精灵是画的还是导入的 &mdash; 两种情况下
+        它的运行完全一样。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>如果你看不到 assets 文件夹：</strong>有些学校的
+        电脑把 PyGameMaker 当作一个现成的单一程序来运行，
+        而不是从它自己的文件夹运行，这个程序可能没有把这个
+        教程的图片放在你能浏览到的地方。如果
+        <code>导入图像...</code> 找不到这个文件夹，原因就在这里 &mdash;
+        问问你的老师，或者就用你做的形状吧。手绘的水果
+        一点问题都没有！
+    </div>
+</body>
+</html>

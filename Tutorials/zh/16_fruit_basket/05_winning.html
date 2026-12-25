@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 4：赢得游戏</h1>
+
+    <p>现在你可以收集水果、躲开炸弹，但还没有办法
+    <em>获胜</em>。我们来解决这个问题：每一步都检查
+    <strong>“还有水果剩下吗？”</strong> &mdash; 如果没有，就前往一个
+    全新的获胜房间。</p>
+
+    <h2>创建获胜精灵 (可选)</h2>
+    <div class="step">
+        <p>如果你想要一种庆祝的样子，就创建一个叫 <code>spr_win_text</code> 的精灵。
+        这一步是可选的 &mdash; 下一步画出的文字不需要精灵也能显示。</p>
+    </div>
+
+    <h2>创建获胜文字对象</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_win_text</code></li>
+            <li>打开 <strong>Blockly</strong> 标签页，加入下面两个事件：</li>
+        </ol>
+
+        <p style="margin-top: 8px;"><strong>显示获胜消息：</strong></p>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-draw block-indent">绘制文本 <span class="block-text">YOU WIN!</span> 在 x:<span class="block-num">412</span> y:<span class="block-num">320</span></span><br>
+            <span class="block block-draw block-indent">绘制文本 <span class="block-text">Press SPACE to play again</span> 在 x:<span class="block-num">340</span> y:<span class="block-num">400</span></span>
+        </div>
+
+        <p style="margin-top: 8px;"><strong>按空格重新开始：</strong></p>
+        <div class="blockly-group">
+            <span class="block block-event">按下按键：空格</span><br>
+            <span class="block block-game block-indent">重新开始游戏</span>
+        </div>
+    </div>
+
+    <h2>创建获胜房间</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>房间</strong> &rarr; <strong>新建房间...</strong></li>
+            <li>把它命名为 <code>room_win</code></li>
+            <li>把背景颜色设为一种喜庆的颜色 (浅绿色或金色)</li>
+            <li>在房间里任意位置放一个 <code>obj_win_text</code> 实例 (它画的位置是固定的坐标)</li>
+        </ol>
+    </div>
+
+    <h2>获胜检查</h2>
+    <p>现在是重要的部分：每一步，篮子都检查是否还有水果
+    剩下。数量变成零时，我们就前往获胜房间。</p>
+
+    <div class="step">
+        <ol>
+            <li>打开 <code>obj_player</code></li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>加入这个 <strong>每一步</strong> 事件：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">每一步</span><br>
+            <span class="block block-control block-indent">测试实例数量 对象: <span class="block-text">obj_fruit</span> 数字: <span class="block-num">0</span> 比较: 等于</span><br>
+            <span class="block block-control block-indent">块开始</span><br>
+            <span class="block block-room block-indent">前往房间 <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">块结束</span>
+        </div>
+
+        <div class="info" style="margin-top: 10px;">
+            <strong>它做了什么：</strong><strong>测试实例数量</strong> 积木查看房间，
+            数出还有多少个 <code>obj_fruit</code> 实例存在。当你把它们
+            全部接住，数量就是零，<code>等于</code> <code>0</code> 这个比较就成立，
+            <strong>前往房间</strong> 动作就会运行。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试完整的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>接住所有水果 &rarr; <strong>YOU WIN!</strong> 画面出现</li>
+            <li>碰到炸弹 &rarr; 房间重新开始，什么都不会永远失去</li>
+            <li>在获胜画面上按 <strong>空格</strong> 再玩一次</li>
+        </ul>
+    </div>
+
+    <h2>你做出了一个完整的游戏！</h2>
+    <p>恭喜 &mdash; 这是一个完整的游戏循环，包括：</p>
+    <ul>
+        <li>玩家输入 (键盘移动)</li>
+        <li>两种碰撞 (好的和坏的)</li>
+        <li>玩家能看着它增长的分数</li>
+        <li>清楚的获胜状态，以及宽容的重来方式</li>
+        <li>任何地方都没有变量 &mdash; 每个积木都是一个现成的单一动作</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>接下来试试：</strong>多加一些水果，把炸弹放得
+        更近来增加难度，或者在精灵编辑器里改改颜色。每一处改动
+        都只是画一画或放一放 &mdash; 没有代码要改。
+    </div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：接住和躲开</h1>
+
+    <p>现在让水果和炸弹真正 <em>做</em> 点什么。我们要加三条规则：</p>
+    <ul>
+        <li>碰到水果：<strong>分数 +10</strong>，水果消失</li>
+        <li>碰到炸弹：<strong>房间重新开始</strong> &mdash; 什么都不会
+        永远失去，你只是再试一次</li>
+        <li>分数显示在屏幕上</li>
+    </ul>
+
+    <h2>打开篮子对象</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_player</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+        </ol>
+    </div>
+
+    <h2>游戏开始时把分数归零</h2>
+    <div class="step">
+        <p>加入这个事件，让分数每次都从零开始：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-score block-indent">将分数设为 <span class="block-num">0</span></span>
+        </div>
+    </div>
+
+    <h2>接住水果 (得分并销毁它)</h2>
+    <div class="step">
+        <p>加入一个与 <code>obj_fruit</code> 的 <strong>碰撞</strong> 事件：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_fruit</span><br>
+            <span class="block block-score block-indent">分数增加 <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent">销毁另一个实例</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>销毁另一个实例</strong> 的意思是“销毁我们刚碰到的
+        那个水果” &mdash; 而不是篮子。</p>
+    </div>
+
+    <h2>碰到炸弹 (重新开始)</h2>
+    <div class="step">
+        <p>再加一个 <strong>碰撞</strong> 事件，这次是与 <code>obj_bomb</code> 的：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_bomb</span><br>
+            <span class="block block-room block-indent">重新开始房间</span>
+        </div>
+        <p style="margin-top: 8px;"><strong>重新开始房间</strong> 会把
+        一切都恢复成刚开始的样子 &mdash; 篮子、每个
+        水果、每个炸弹。这不是惩罚，只是重新来一次。</p>
+    </div>
+
+    <h2>在屏幕上显示分数</h2>
+    <div class="step">
+        <p>加入一个 <strong>当绘制时</strong> 事件，让你玩的时候能看到分数：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-score block-indent">绘制分数 x:<span class="block-num">10</span> y:<span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <div class="step">
+        <p>你的 <code>obj_player</code> 现在有：
+        <strong>当被创建时</strong>、<strong>当绘制时</strong>、<strong>两个碰撞</strong>，
+        以及阶段 1 的 <strong>三个键盘事件</strong> &mdash; <strong>一共七个事件积木</strong>。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>接住水果 &rarr; <strong>分数上升</strong>，水果消失</li>
+            <li>碰到炸弹 &rarr; <strong>房间重新开始</strong>，分数回到零</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入获胜画面。
+    </div>
+</body>
+</html>
