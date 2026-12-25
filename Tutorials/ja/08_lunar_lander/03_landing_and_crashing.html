@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: 着陸と墜落</h1>
+
+    <p>次は、着陸台と衝突の判定を加えます。
+    着陸台におりれば勝ち &mdash; 地面にぶつかればやり直しです！</p>
+
+    <h2>着陸台のスプライトを作る</h2>
+    <div class="step">
+        <p><strong>spr_pad</strong> (32x32) &mdash; 平らな緑の着陸台</p>
+        <ol>
+            <li><strong>スプライト</strong> を右クリック &gt; <strong>新しいスプライトを作成...</strong></li>
+            <li>名前を <code>spr_pad</code> にします (32x32 ピクセル)</li>
+            <li>平らな緑の台 (明るい緑の長方形) を描くか、アセットからインポートします</li>
+        </ol>
+    </div>
+
+    <h2>着陸台のオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &gt; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_pad</code> にし、<code>spr_pad</code> を割り当てます</li>
+            <li><strong>ソリッド</strong> にチェックします</li>
+        </ol>
+    </div>
+
+    <h2>着陸船の衝突をプログラムする (Blockly)</h2>
+    <p><code>obj_lander</code> の Blockly エディタを開き、新しい衝突のイベントを 2 つ加えます。</p>
+
+    <h2>1. 着陸台におりる (成功！)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_pad</span><br>
+            <span class="block block-move block-indent">移動を止める</span><br>
+            <span class="block block-move block-indent">重力を設定 向き: 270 強さ: <span class="block-val">0</span></span><br>
+            <span class="block block-game block-indent">メッセージを表示 <span class="block-val">"Landing successful!"</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> を探し、<code>obj_pad</code> を選びます。
+        着陸船を止めるために <strong>移動を止める</strong> (<em>動き</em> から) を加えます。
+        <strong>重力を設定</strong> (<em>動き</em> から) を向き <strong>270</strong>、強さ <strong>0</strong> で加え、
+        そのあと <strong>メッセージを表示</strong> (<em>見た目</em> から) を勝ちの文字で加えます。</p>
+        <div class="highlight"><strong>なぜ重力を切るのですか？</strong> 重力は、止まっている着陸船を毎フレーム着陸台におしつけます。
+        そして、おしつけるたびに衝突がまた起こります &mdash; だから、メッセージが何度も出てしまいます。着陸したあとに
+        重力を切ると、メッセージは 1 回だけ出ます。</div>
+    </div>
+
+    <h2>2. 地面にぶつかる (失敗！)</h2>
+    <div class="danger">
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_ground</span><br>
+            <span class="block block-game block-indent">メッセージを表示 <span class="block-val">"Crashed!"</span></span><br>
+            <span class="block block-game block-indent">ルームをやり直す</span>
+        </div>
+        <p><em>イベント</em> から <strong>衝突したとき</strong> を探し、<code>obj_ground</code> を選びます。
+        <strong>メッセージを表示</strong> (<em>見た目</em> から) を墜落の文字で加え、
+        そのあと <strong>ルームをやり直す</strong> (<em>制御</em> から) を加えます。
+        岩の地面にぶつかると、レベルが最初からやり直しになります！</p>
+    </div>
+
+    <h2>ブロックを確かめる</h2>
+    <div class="step">
+        <ol>
+            <li>これで全部で <strong>7 つのイベントのブロック</strong> があるはずです (作成 + キーボード 3 つ + キーなし + 衝突 2 つ)</li>
+        </ol>
+    </div>
+
+    <h2>ルームを変える</h2>
+    <div class="step">
+        <p><code>room_game</code> を開き、地形を変えます:</p>
+        <ol>
+            <li>地面を <strong>でこぼこ</strong> にします &mdash; ところどころ <code>obj_ground</code> のブロックを高く積んで、丘を作ります</li>
+            <li>いちばん下の列から地面のブロックを 1 つか 2 つ取りのぞいて、すき間を作ります</li>
+            <li>そのすき間に <code>obj_pad</code> を置きます (着陸地点です！)</li>
+        </ol>
+    </div>
+
+    <h2>レベルの配置の例</h2>
+    <pre>
+        L                          &lt;- Lander starts here
+
+
+
+GG       GG
+GGG     GGGG    PP     GGGGG     GGG
+GGGGGGGGGGGG    PP     GGGGGGGGGGGGG
+
+G = Ground (crash!)    L = Lander    P = Landing Pad (safe!)</pre>
+
+    <div class="highlight">
+        <strong>ヒント:</strong> 着陸する場所は、挑戦になるくらい小さく、でも無理なほど小さくはしないこと！
+        着陸台のブロックを 1 つか 2 つ並べるくらいがちょうどよいです。
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li><strong>緑の着陸台</strong> に向かって飛びます</li>
+            <li>着陸台におりる &rarr;「Landing successful!」のメッセージが出ます</li>
+            <li>地面にぶつかる &rarr;「Crashed!」のメッセージのあと、ルームがやり直しになります</li>
+            <li>短くふかして (上を軽く押して) 降下をコントロールしましょう</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、画面表示 (HUD) の文字を出すゲームの管理役を加えましょう！
+    </div>
+</body>
+</html>

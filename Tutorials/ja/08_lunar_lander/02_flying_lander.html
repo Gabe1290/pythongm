@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: 飛ぶ着陸船</h1>
+
+    <p>この段階では、月の重力の中で着陸船を飛ばすための、スプライト、オブジェクト、操作を作ります。
+    終わるころには、飛び回れる着陸船ができあがります！</p>
+
+    <h2>スプライトを作る</h2>
+    <div class="step">
+        <p><strong>spr_lander</strong> (32x32) &mdash; 宇宙船</p>
+        <ol>
+            <li><strong>スプライト</strong> を右クリック &gt; <strong>新しいスプライトを作成...</strong></li>
+            <li>名前を <code>spr_lander</code> にします (32x32 ピクセル)</li>
+            <li>小さな宇宙船 (三角形や、昔ながらの着陸船の形) を描きます</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>spr_ground</strong> (32x32) &mdash; 岩の地面</p>
+        <ol>
+            <li><code>spr_ground</code> という名前の新しいスプライトを作ります (32x32 ピクセル)</li>
+            <li>灰色か茶色で岩の地面を描くか、アセットからインポートします</li>
+        </ol>
+    </div>
+
+    <h2>オブジェクトを作る</h2>
+    <div class="step">
+        <p><strong>obj_ground</strong></p>
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &gt; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_ground</code> にし、<code>spr_ground</code> を割り当てます</li>
+            <li><strong>ソリッド</strong> にチェックします</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <p><strong>obj_lander</strong></p>
+        <ol>
+            <li><code>obj_lander</code> という名前の新しいオブジェクトを作ります</li>
+            <li><code>spr_lander</code> を割り当てます</li>
+        </ol>
+    </div>
+
+    <h2>着陸船をプログラムする (Blockly)</h2>
+    <p><code>obj_lander</code> をダブルクリックし、<strong>Blockly</strong> のタブを開きます。</p>
+
+    <h2>1. 重力をオンにする (作成されたとき)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">重力を設定 向き: <span class="block-val">270</span> 強さ: <span class="block-val">0.05</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>作成されたとき</strong> を探します。
+        そして <em>動き</em> から <strong>重力を設定</strong> を探します。
+        向きを <strong>270</strong> (下)、強さを <strong>0.05</strong> にします。</p>
+    </div>
+
+    <div class="info">
+        <strong>なぜ 0.05 なのですか？</strong> 月の重力は、地球のおよそ 6 分の 1 です。
+        0.05 のようなとても小さな値にすると、着陸船がゆっくり、ふわふわと動きます &mdash; 本物の月面着陸のようです！
+    </div>
+
+    <h2>2. 上へふかす (上矢印を押している間)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 上矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-val">-2</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>キーボード (押している間)</strong> を探し、<strong>上矢印</strong> を選びます。
+        <strong>縦の速さを設定</strong> (<em>動き</em> から) を値 <strong>-2</strong> で加えます。
+        縦の速さをマイナスにすると、着陸船は上へ動きます (重力に逆らってふかします)。</p>
+    </div>
+
+    <h2>3. 左へ進む (左矢印を押している間)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 左矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-val">-2</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>キーボード (押している間)</strong> を探し、<strong>左矢印</strong> を選びます。
+        <strong>横の速さを設定</strong> (<em>動き</em> から) を値 <strong>-2</strong> で加えます。</p>
+    </div>
+
+    <h2>4. 右へ進む (右矢印を押している間)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: 右矢印 (押している間)</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-val">2</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>キーボード (押している間)</strong> を探し、<strong>右矢印</strong> を選びます。
+        <strong>横の速さを設定</strong> (<em>動き</em> から) を値 <strong>2</strong> で加えます。</p>
+    </div>
+
+    <h2>5. キーを押していないときは横の動きを止める</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">キーボード: キーなし</span><br>
+            <span class="block block-move block-indent">横の速さを設定 <span class="block-val">0</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>キーボード: キーなし</strong> を探します。
+        <strong>横の速さを設定</strong> を値 <strong>0</strong> で加えます。
+        矢印を押していないときに横の動きが止まりますが、重力は着陸船を引っぱり続けます！</p>
+    </div>
+
+    <div class="highlight">
+        <strong>大事なこと:</strong> 0 にもどすのは <code>hspeed</code> だけで、<code>vspeed</code> はもどしません。
+        こうすると、キーを押していないときも重力が着陸船にはたらき続けます &mdash; 着陸船は落ち続けます！
+    </div>
+
+    <div class="step">
+        <p><strong>5 つのイベントのブロック</strong> (作成 + キーボード 3 つ + キーなし) ができているはずです。</p>
+    </div>
+
+    <h2>ルームを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>ルーム</strong> を右クリック &gt; <strong>新しいルームを作成...</strong></li>
+            <li>名前を <code>room_game</code> にします</li>
+            <li>大きさを <strong>640 x 480</strong> にします</li>
+            <li>背景色を <strong>黒</strong> (宇宙！) にします</li>
+            <li>「グリッドにスナップ」をオンにします (32x32)</li>
+            <li>いちばん下の列全体に <code>obj_ground</code> のブロックを置きます</li>
+            <li><code>obj_lander</code> をルームの上のほうに置きます</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>着陸船は地面に向かってゆっくり落ちます (月の重力！)</li>
+            <li><strong>上矢印:</strong> 上へふかして重力に逆らいます</li>
+            <li><strong>左右の矢印:</strong> 横に進みます</li>
+            <li>キーを全部離して、着陸船がゆっくり落ちていくのを見ましょう</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、着陸と墜落を加えましょう！
+    </div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A6745C; }
+        .block-draw { background-color: #5BA58B; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: ゲームの管理役</h1>
+
+    <p>タイトルと説明を表示し、スコアを初期化する、ゲームの管理役のオブジェクトを加えましょう。</p>
+
+    <h2>管理役のオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &gt; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_game_controller</code> にします</li>
+            <li><strong>スプライトはいりません</strong> &mdash; 見えない管理役です</li>
+        </ol>
+    </div>
+
+    <h2>管理役をプログラムする (Blockly)</h2>
+    <p><code>obj_game_controller</code> をダブルクリックし、<strong>Blockly</strong> のタブを開きます。</p>
+
+    <h2>1. スコアの初期化 (作成されたとき)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-score block-indent">スコアを設定 <span class="block-val">0</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>作成されたとき</strong> を探します。
+        <strong>スコアを設定</strong> (<em>変数</em> から) を値 <strong>0</strong> で加えます。
+        これで、ルームが始まるたびにスコアが 0 にもどります。</p>
+    </div>
+
+    <h2>2. 画面表示 (HUD) の文字を描く (描画するとき)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-draw block-indent">描画色を設定 色: <span class="block-val">#ffffff</span></span><br>
+            <span class="block block-draw block-indent">テキストを描画 <span class="block-val">"Lunar Lander"</span> x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">テキストを描画 <span class="block-val">"Land on the green pad!"</span> x: <span class="block-val">10</span> y: <span class="block-val">30</span></span>
+        </div>
+        <p><em>イベント</em> から <strong>描画するとき</strong> を探します。
+        まず <strong>描画色を設定</strong> (白) を加えます &mdash; 文字はふつう黒で描かれるので、黒いルームでは見えません。
+        そのあと <strong>テキストを描画</strong> のブロック (<em>見た目</em> から) を 2 つ加えます &mdash;
+        1 つはゲームのタイトルで位置 (10, 10)、もう 1 つは説明で位置 (10, 30) です。</p>
+    </div>
+
+    <h2>ブロックを確かめる</h2>
+    <div class="step">
+        <ol>
+            <li><strong>2 つのイベントのブロック</strong> (作成 + 描画) ができているはずです</li>
+        </ol>
+    </div>
+
+    <h2>管理役をルームに置く</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_game</code> を開きます</li>
+            <li><code>obj_game_controller</code> のインスタンスを 1 つ、ルームのどこかに置きます (スプライトがないので、場所は関係ありません)</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>左上に「Lunar Lander」というタイトルが出ます</li>
+            <li>その下に「Land on the green pad!」という説明が出ます</li>
+            <li>着陸船を飛ばし、着陸台におりれば勝ち、ぶつかればやり直しです</li>
+            <li>これでゲームは完成です！</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>おめでとうございます！ 月面着陸ゲームができました！</strong>
+        </p>
+        <p>あなたのゲームには、月の重力、エンジンの操作、着陸台、墜落の判定、画面表示 (HUD) があります。よくできました！</p>
+    </div>
+
+    <h2>挑戦のアイデア</h2>
+    <div class="challenge">
+        <p>ゲームをもっとよくしたいですか？ 次の工夫をためしてみましょう:</p>
+        <ul>
+            <li><strong>燃料のしくみ:</strong> ふかすと減る燃料の変数を加えます。燃料が 0 になったら、ふかせなくなります！</li>
+            <li><strong>速さで墜落を判定:</strong> 着陸船の <code>vspeed</code> を使って、着陸のときの速さを調べます。着陸台にふれたときに速すぎたら、安全に着陸せずに墜落します！</li>
+            <li><strong>小さな着陸台:</strong> 着陸台を小さく (ブロックを少なく) して、むずかしくします</li>
+            <li><strong>いくつものレベル:</strong> 地形がちがい、着陸がもっとむずかしいルームを加えます</li>
+            <li><strong>残りの燃料でスコア:</strong> 燃料がたくさん残っているほど点数を多くします &mdash; むだなく飛ぶ工夫につながります！</li>
+        </ul>
+    </div>
+</body>
+</html>

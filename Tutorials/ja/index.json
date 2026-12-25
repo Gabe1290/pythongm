@@ -88,6 +88,18 @@
         "03_coins_and_hazards.html",
         "04_game_controller.html"
       ]
+    },
+    {
+      "title": "月面着陸: 月におりよう",
+      "folder": "08_lunar_lander",
+      "description": "月の重力の中で着陸船をあやつり、着陸台におりるゲームを作ります",
+      "thumbnail": "thumbnails/08_lunar_lander.png",
+      "pages": [
+        "01_introduction.html",
+        "02_flying_lander.html",
+        "03_landing_and_crashing.html",
+        "04_game_controller.html"
+      ]
     }
   ]
 }
