@@ -44,7 +44,7 @@ U0 also lets any other language grow lesson by lesson.
 
 ## Units
 
-U0 [ ] per-lesson English fallback in the Tutorials panel (or the decision to ship each language whole)
+U0 [x] per-lesson English fallback in the Tutorials panel *(done: `widgets/_tutorial_paths.merged_tutorial_index` lists the English index and takes each lesson from the language's folder when it has it; the panel AND the Tutorials dialog use it, each entry carrying its folder. A complete language lists exactly its own index as before. Guard `tests/test_tutorial_lesson_fallback.py`: one ja lesson → all 17 listed, each opens from its own folder, the beginner filter still applies. A language-only lesson not in the English index is no longer listed; none exists.)*
 
 | Lesson | Pages | ja | zh |
 |---|---|---|---|

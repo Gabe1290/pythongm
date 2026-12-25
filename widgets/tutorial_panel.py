@@ -17,7 +17,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QDesktopServices
 
 from core.logger import get_logger
-from widgets._tutorial_paths import localized_tutorials_path
+from widgets._tutorial_paths import ROOT_KEY, localized_tutorials_path, merged_tutorial_index
 logger = get_logger(__name__)
 
 
@@ -174,15 +174,13 @@ class TutorialPanel(QWidget):
             self.tutorial_list.addItem(self.tr("No tutorials folder found"))
             return
 
-        # Check for index.json
-        index_file = self.tutorials_path / "index.json"
-        if index_file.exists():
+        # The English index, merged lesson by lesson with the language's own lessons
+        # (_tutorial_paths.merged_tutorial_index): a part-translated folder hides nothing.
+        merged = merged_tutorial_index(getattr(self, 'base_tutorials_path', None))
+        if merged is not None:
             try:
-                with open(index_file, 'r', encoding='utf-8') as f:
-                    index_data = json.load(f)
-
                 from config.editions import filter_tutorials_for_edition
-                tutorials = filter_tutorials_for_edition(index_data.get('tutorials', []))
+                tutorials = filter_tutorials_for_edition(merged)
                 for tutorial in tutorials:
                     item = QListWidgetItem(tutorial.get('title', 'Untitled'))
                     item.setData(Qt.UserRole, tutorial)
@@ -251,8 +249,10 @@ class TutorialPanel(QWidget):
             title = tutorial_data.get('title', '')
             folder_name = title.lower().replace(' ', '_')
 
-        # Join with tutorials_path to get the full path
-        folder = self.tutorials_path / folder_name
+        # Join with the lesson's own folder (the language's, or English for a lesson that
+        # language does not have yet), else tutorials_path, to get the full path
+        root = tutorial_data.get(ROOT_KEY)
+        folder = (Path(root) if root else self.tutorials_path) / folder_name
         if not folder.exists():
             self.content_browser.setHtml(
                 f"<h3>{self.tr('Tutorial not found')}</h3>"

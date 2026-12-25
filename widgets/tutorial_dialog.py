@@ -11,7 +11,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 
 from core.logger import get_logger
-from widgets._tutorial_paths import localized_tutorials_path
+from widgets._tutorial_paths import localized_tutorials_path, merged_tutorial_index
 logger = get_logger(__name__)
 
 
@@ -127,15 +127,12 @@ class TutorialDialog(QDialog):
             self.tutorial_list.addItem(item)
             return
 
-        # Check for index.json
-        index_file = self.tutorials_path / "index.json"
-        if index_file.exists():
+        # The English index merged lesson by lesson with the language's own (as the panel lists it)
+        merged = merged_tutorial_index(self.base_tutorials_path)
+        if merged is not None:
             try:
-                with open(index_file, 'r', encoding='utf-8') as f:
-                    index_data = json.load(f)
-
                 from config.editions import filter_tutorials_for_edition
-                tutorials = filter_tutorials_for_edition(index_data.get('tutorials', []))
+                tutorials = filter_tutorials_for_edition(merged)
                 for tutorial in tutorials:
                     title = tutorial.get('title', 'Untitled')
                     item = QListWidgetItem(title)
