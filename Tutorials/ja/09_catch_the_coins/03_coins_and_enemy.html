@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: コインと敵</h1>
+
+    <p>次は、集めるコインと、よける敵を 1 つ加えます。どちらもまっすぐ下に落ちます。</p>
+
+    <h2>コインのスプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>スプライト</strong> を右クリック &rarr; <strong>新しいスプライトを作成...</strong></li>
+            <li>名前を <code>spr_coin</code> にします</li>
+            <li>スプライトエディタを開き、24&times;24 の黄色い円を描きます。<strong>Ctrl+S</strong> で保存します。</li>
+        </ol>
+    </div>
+
+    <h2>敵のスプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li>上と同じ手順で、<code>spr_enemy</code> というスプライトを作ります</li>
+            <li>敵がすぐわかるように、32&times;32 の赤い四角を描きます</li>
+        </ol>
+    </div>
+
+    <h2>コインのオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><strong>オブジェクト</strong> を右クリック &rarr; <strong>新しいオブジェクトを作成...</strong></li>
+            <li>名前を <code>obj_coin</code> にします</li>
+            <li>スプライトを <code>spr_coin</code> にします</li>
+            <li><strong>Blockly</strong> のタブを開き、次のものを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">3</span></span>
+        </div>
+    </div>
+
+    <h2>敵のオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_enemy</code> というオブジェクトをもう 1 つ作ります</li>
+            <li>スプライトを <code>spr_enemy</code> にします</li>
+            <li>敵も落ちるように、同じ <strong>作成されたとき</strong> のイベントを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">3</span></span>
+        </div>
+    </div>
+
+    <h2>取りのがしたコインを上にもどす</h2>
+    <div class="step">
+        <p>取りのがしたコインはルームの下から出ていきます &mdash; でも、まだなくなってはいないので、ゲームはいつまでも「コインが残っていない」と数えられません。
+        <code>obj_coin</code> と <code>obj_enemy</code> の <strong>両方</strong> に次のイベントを加えて、下から落ちたものが
+        上にもう一度現れるようにします:</p>
+        <div class="blockly-group">
+            <span class="block block-event">その他のイベント: ルームの外</span><br>
+            <span class="block block-move block-indent">変数を設定 変数: y 値: <span class="block-num">0</span> 範囲: 自分 相対: オフ</span>
+        </div>
+        <div class="info">
+            <strong>「ルームの外」の見つけ方:</strong> それだけのブロックはありません
+            &mdash; Blockly のツールボックスの <strong>イベント</strong> から
+            <strong>その他のイベント:</strong> のブロックを引き出し、そのドロップダウンで
+            「ルームの外」を選びます。
+        </div>
+        <div class="info" style="margin-top: 8px;">
+            <strong>なぜですか？</strong> こうすると、コインをなくす方法はキャッチすることだけになるので、「コインを全部キャッチ」がかならずはたらきます &mdash;
+            そして敵は何度ももどってくるので、よけ続けなければなりません。
+        </div>
+    </div>
+
+    <h2>ルームに置く</h2>
+    <div class="step">
+        <ol>
+            <li><code>room_main</code> を開きます</li>
+            <li>ルームの上のほうに、横に広げて <strong>コインを 5 つから 8 つ</strong> 置きます</li>
+            <li>上のほうの、コインのあいだのどこかに <strong>敵を 1 つ</strong> 置きます</li>
+            <li><code>obj_player</code> がまだ下の真ん中にあるか確かめます</li>
+        </ol>
+        <div class="info" style="margin-top: 8px;">
+            <strong>ヒント:</strong> コインの数が、勝つためにプレイヤーが取らなければならない点数になります。
+            すぐためせるように 5 つから始めましょう &mdash; あとでいつでも増やせます。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>コインと敵がルームの上から落ちてくるはずです</li>
+            <li>プレイヤーはその下で左右に動けます</li>
+            <li>ふれても、まだ何も起こりません &mdash; それは次の段階です！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、得点とゲームオーバーの衝突をつなぎましょう。
+    </div>
+</body>
+</html>
