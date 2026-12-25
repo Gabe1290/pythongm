@@ -25,8 +25,9 @@ TUTORIALS_ROOT = Path(__file__).resolve().parent.parent / "Tutorials"
 # Section L's scope: the six additive lesson-9 languages plus pt (built from
 # scratch). fr predates this registry but is included for free since it also
 # ships a Tutorials/fr/ folder and costs nothing extra to verify. pl (all 14
-# lessons, docs/POLISH_I18N_PLAN.md Phase 3) added the same way pt was.
-LOCALIZED_LANGUAGES = ["de", "es", "fr", "it", "pl", "pt", "ru", "sl", "uk"]
+# lessons, docs/POLISH_I18N_PLAN.md Phase 3) added the same way pt was. ja and zh (all 17 lessons,
+# docs/LESSONS_JA_ZH_PLAN.md, 2026-12-25) likewise.
+LOCALIZED_LANGUAGES = ["de", "es", "fr", "it", "ja", "pl", "pt", "ru", "sl", "uk", "zh"]
 
 _ERROR_MARKERS = (
     "Tutorial not found",
@@ -243,8 +244,7 @@ class TestTutorial06MazeBonusPage:
     def test_english_root_every_page_loads(self):
         """The English pages live directly under Tutorials/, not a
         Tutorials/<lang>/ subfolder -- forcing the language to one with no
-        dedicated folder (matching test_ja_zh_fall_back_to_english_root_cleanly's
-        own technique) is what makes the panel resolve tutorials_path to
+        dedicated folder ("en") is what makes the panel resolve tutorials_path to
         TUTORIALS_ROOT itself, so this walks the real English HTML files."""
         _make_app()
         from core.language_manager import get_language_manager
@@ -336,38 +336,3 @@ class TestTutorial17MicrobitIntro:
                 assert len(plain.strip()) > 100, f"page {page_index}: suspiciously short content"
         finally:
             manager.current_language = original
-
-
-@pytest.mark.parametrize("lang", ["ja", "zh"])
-def test_ja_zh_list_every_lesson_and_open_every_page(lang, monkeypatch):
-    """ja/zh are being translated lesson by lesson (docs/LESSONS_JA_ZH_PLAN.md): whether their
-    Tutorials/<lang>/ folder holds some lessons or does not exist yet, the panel lists all of the
-    English lessons (each from the language's folder when it has it) and every page of every
-    lesson opens without falling into an error branch. (Until 2026-12-25 this asserted they had no
-    folder and fell back to the English root as a whole.)"""
-    _make_app()
-    import config.editions as editions
-    from core.language_manager import get_language_manager
-    from widgets.tutorial_panel import TutorialPanel
-
-    monkeypatch.setattr(editions, "get_current_edition", lambda: editions.EDITIONS["development"])
-    monkeypatch.setattr(get_language_manager(), "current_language", lang)
-    english = json.loads((TUTORIALS_ROOT / "index.json").read_text(encoding="utf-8"))["tutorials"]
-
-    panel = TutorialPanel()
-    panel.set_tutorials_path(TUTORIALS_ROOT)
-    assert panel.tutorial_list.count() == len(english)
-    from PySide6.QtCore import Qt
-    for row, entry in enumerate(english):
-        data = panel.tutorial_list.item(row).data(Qt.UserRole)
-        assert data["folder"] == entry["folder"]
-        panel.open_tutorial_by_data(data)
-        assert panel.stack.currentIndex() == 1
-        assert len(panel.tutorial_pages) == len(entry["pages"]), (lang, entry["folder"])
-        for page_index in range(len(panel.tutorial_pages)):
-            panel.current_page_index = page_index
-            panel.load_current_page()
-            plain = panel.content_browser.toPlainText()
-            for marker in _ERROR_MARKERS:
-                assert marker not in plain, (lang, entry["folder"], page_index, marker)
-            assert len(plain.strip()) > 100, (lang, entry["folder"], page_index)

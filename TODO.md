@@ -1073,8 +1073,9 @@ A page-by-page count of block groups, block lines, pictures and headings against
 
 Lessons 10-17 exist in every language that has a `Tutorials/<lang>/` folder: en, fr, de, es, it, pt, uk,
 ru, sl and pl (all added 2026-12-24 except en / fr and Polish 10-14; `docs/LESSONS_10_17_DE_ES_PLAN.md`,
-`docs/LESSONS_10_17_MORE_LANGS_PLAN.md`). ja / zh have no lesson folder and fall back to English. No native
-speaker has read the new pages. The
+`docs/LESSONS_10_17_MORE_LANGS_PLAN.md`). ja and zh have all 17 lessons too (2026-12-25,
+`docs/LESSONS_JA_ZH_PLAN.md`); a lesson missing from a language folder falls back to English lesson by
+lesson. No native speaker has read the new pages (nor any ja / zh lesson). The
 parity test now covers every lesson a language has, not only 01-09.
 
 ### ~~Blockly generated blocks stay English where the workspace is translated~~ (DONE 2026-11-22)

@@ -962,11 +962,13 @@ each row names what used to be wrong so a regression is recognisable.
 - L [ ] M [ ] W [ ] Help menu accessible; About dialog shows the **right
   version**; website / GitHub / LICENSE links open the right targets.
 - L [ ] M [ ] W [ ] Documentation and Tutorials footer links open.
-- L [ ] M [ ] W [ ] Tutorial panel: open each of the 9 in-app lessons —
+- L [ ] M [ ] W [ ] Tutorial panel: open each of the 17 in-app lessons —
   no "Tutorial not found" / "No content" / "Error loading page"; every
   page renders substantial content. Repeat with the IDE set to each of
-  de/es/fr/it/pt/ru/sl/uk (their `Tutorials/<lang>/` folders); ja/zh fall
-  back cleanly to English.
+  de/es/fr/it/pl/pt/ru/sl/uk/ja/zh (their `Tutorials/<lang>/` folders).
+  In **Japanese and Chinese** (new 2026-12-25) check that the text fits
+  the panel (no clipped lines), the block pictures match the workspace's
+  block names, and ask a native speaker to read one lesson.
 
 ### 18a. Update notice (`docs/AUTO_UPDATE_PLAN.md` Level 1)
 

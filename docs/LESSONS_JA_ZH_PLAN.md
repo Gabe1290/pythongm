@@ -1,5 +1,9 @@
 # In-app lessons in Japanese and Chinese (written 2026-12-24)
 
+**Status: CLOSED 2026-12-25.** All 17 lessons exist in `Tutorials/ja/` and `Tutorials/zh/` (one commit per
+lesson and language, hashes in `git log --grep "in Japanese\|in Chinese" -- Tutorials`). No native speaker has
+read them; the release QA checklist asks for that.
+
 Japanese (ja) and Chinese (zh) have a fully translated interface and Blockly workspace, but no
 `Tutorials/ja/` or `Tutorials/zh/` folder, so ja / zh users see all 17 lessons in English. This plan adds
 them. It is several sessions of work (79 English pages per language), so the checkboxes below are the
@@ -66,7 +70,7 @@ U0 [x] per-lesson English fallback in the Tutorials panel *(done: `widgets/_tuto
 | 16_fruit_basket | 6 | [x] | [x] |
 | 17_microbit_intro | 4 | [x] | [x] |
 
-Closing unit [ ]: `TODO.md` (the "Lessons 10-17 exist in every language that has a folder" note), the
+Closing unit [x] (done 2026-12-25, the commit that closes this plan): `TODO.md` (the "Lessons 10-17 exist in every language that has a folder" note), the
 release QA checklist item for the newer languages, `tests/test_tutorial_panel_i18n_verification.py`'s
 ja / zh fallback test (it asserts they fall back to English today), then close this plan.
 
