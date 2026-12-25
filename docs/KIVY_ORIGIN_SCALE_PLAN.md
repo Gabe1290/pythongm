@@ -71,7 +71,7 @@ sides or compares only the steps before the first random call, and says so.
 
 ## Units
 
-- [ ] **K1 — the trace harness.** `tools/compare_kivy_desktop.py ROOM_PROJECT [--steps N]` printing the
+- [x] **K1 — the trace harness.** *(done: `tools/compare_kivy_desktop.py` + `tools/_kivy_trace_worker.py`, any project folder too; each row also carries the drawn picture's corner. `match3_1` draws its gems in a Draw event, so it agrees here and belongs to K6 (draw_sprite); the origin case is a synthetic centred-origin project instead. maze_1 agrees over 30 steps.)* `tools/compare_kivy_desktop.py ROOM_PROJECT [--steps N]` printing the
   first difference; the Kivy side as a worker in `tests/_real_kivy_game.py` style. Test
   `tests/test_kivy_desktop_trace.py`: `maze_1` agrees at step 0 and after N steps; the known differences
   of `plateforme_3`, `match3_1` and Breakout are pinned as *expected* failures, each naming the unit
