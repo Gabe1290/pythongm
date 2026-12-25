@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：会跳的玩家</h1>
+
+    <p>在这个阶段，我们做出玩家和地面，设置重力和移动，
+    并搭一个有平台的房间。做完后，你就能跑能跳了！</p>
+
+    <h2>做出精灵</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>精灵</strong> &gt; <strong>新建精灵...</strong></li>
+            <li>把它命名为 <code>spr_player</code>，大小 <strong>32x32</strong></li>
+            <li>画一个角色</li>
+            <li>再新建一个精灵：<code>spr_ground</code>，大小 <strong>32x32</strong></li>
+            <li>画一块地面图块 (上面绿色、下面棕色)，或者导入它</li>
+        </ol>
+    </div>
+
+    <h2>做出对象</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &gt; <strong>新建对象...</strong></li>
+            <li>创建 <code>obj_ground</code>，指定精灵 <code>spr_ground</code></li>
+            <li>为 <code>obj_ground</code> 勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_player</code>，指定精灵 <code>spr_player</code></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>为什么要设为实体？</strong>把 <code>obj_ground</code> 设为实体，就是告诉引擎
+        其他对象不能穿过它。这对平台来说非常重要！
+    </div>
+
+    <h2>用 Blockly 为 obj_player 编程</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_player</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+        </ol>
+    </div>
+
+    <h2>打开重力 (当被创建时)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">设置重力 方向: <span class="block-val">270</span> 强度: <span class="block-val">0.5</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当被创建时</strong>。
+        然后在 <em>运动</em> 中找到 <strong>设置重力</strong>。
+        把方向设为 <strong>270</strong> (向下)，强度设为 <strong>0.5</strong>。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>方向 270 = 向下。</strong>角度从 0 (向右) 开始，按逆时针方向增加：
+        90 = 向上，180 = 向左，270 = 向下。
+    </div>
+
+    <h2>向左移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：左箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-val">-4</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>键盘 (按住)</strong>，选择 <strong>左箭头</strong>。
+        然后放入 <em>运动</em> 中的 <strong>将水平速度设为</strong>，值为 <strong>-4</strong>
+        (负数 = 向左)。</p>
+    </div>
+
+    <h2>向右移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：右箭头 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-val">4</span></span>
+        </div>
+    </div>
+
+    <h2>不按键时停下</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-val">0</span></span>
+        </div>
+        <p>不按键时，水平移动会停下。
+        我们用 <strong>将水平速度设为 0</strong> (而 <strong>不是</strong>“停止移动”)，这样重力才能继续起作用！</p>
+    </div>
+
+    <div class="highlight">
+        <strong>重要：</strong>如果这里用“停止移动”，垂直速度也会被取消，
+        重力就停下了。只把水平速度设为 0，玩家仍然会正常下落。
+    </div>
+
+    <h2>跳跃</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">按下按键：上箭头</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-val">-10</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>按下按键</strong>，选择 <strong>上箭头</strong>。
+        把垂直速度设为 <strong>-10</strong> (负数 = 向上)。
+        <em>按下按键</em> 事件只运行一次，给出一次跳跃的冲力。</p>
+    </div>
+
+    <h2>和地面碰撞</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_ground</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当碰到</strong>，选择 <code>obj_ground</code>。
+        在里面放 <strong>停止移动</strong>。这样玩家就不会穿过地面掉下去，
+        撞到墙时也会停下。</p>
+    </div>
+
+    <div class="step">
+        <p>你的工作区里应该有 <strong>6 个事件积木</strong>
+        (创建 + 左 + 右 + 无按键 + 按上 + 碰撞)。</p>
+    </div>
+
+    <h2>做出房间</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>房间</strong> &gt; <strong>新建房间...</strong></li>
+            <li>把它命名为 <code>room_level1</code></li>
+            <li>把大小设为 <strong>800 x 480</strong></li>
+            <li>把背景颜色设为浅蓝色 (天空)</li>
+            <li>打开“吸附到网格”，把网格设为 <strong>32x32</strong></li>
+            <li>沿着最下面一行放 <code>obj_ground</code></li>
+            <li>在空中再放一些 <code>obj_ground</code> 方块，做出不同高度的平台</li>
+            <li>在左边的地面上放一个 <code>obj_player</code></li>
+        </ol>
+    </div>
+
+    <pre>
+                        ====
+            ====                  ====
+    P                 ====
+  ====  ====  ====          ====  ====  ====
+  GGGGGGGGGGGGGGGG    GGGGGGGGGGGGGGGGGGGGGG
+
+G = Ground (obj_ground)     P = Player (obj_player)
+==== = Platforms at different heights</pre>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>玩家受重力影响下落</li>
+            <li>左右方向键移动玩家</li>
+            <li>上方向键让玩家跳起来</li>
+            <li>玩家会落在平台和地面上</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入金币、尖刺和旗子！
+    </div>
+</body>
+</html>

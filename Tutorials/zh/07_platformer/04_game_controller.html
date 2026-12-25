@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-draw { background-color: #5BA58B; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：游戏控制器</h1>
+
+    <p>游戏控制器是一个看不见的对象，负责显示分数和生命。
+    我们还会把尖刺碰撞改成使用生命系统。</p>
+
+    <h2>做出控制器对象</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &gt; <strong>新建对象...</strong></li>
+            <li>把它命名为 <code>obj_game_controller</code></li>
+            <li><strong>不要</strong> 指定精灵 &mdash; 它保持看不见</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>什么是游戏控制器？</strong>它是一个在幕后运行的看不见的对象，
+        负责显示分数和管理生命等事情。它没有精灵，所以不会出现在游戏里
+        &mdash; 它只是在屏幕上画出信息。
+    </div>
+
+    <h2>用 Blockly 为 obj_game_controller 编程</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_game_controller</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+        </ol>
+    </div>
+
+    <h2>初始化分数和生命 (其他事件：游戏开始)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">其他事件：游戏开始</span><br>
+            <span class="block block-score block-indent">将分数设为 <span class="block-val">0</span></span><br>
+            <span class="block block-score block-indent">将生命设为 <span class="block-val">3</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>其他事件</strong>，选择 <strong>游戏开始</strong>。
+        从 <em>变量</em> 中放入 <strong>将分数设为</strong>，值为 <strong>0</strong>，
+        再放入 <strong>将生命设为</strong>，值为 <strong>3</strong>。</p>
+        <div class="highlight"><strong>为什么用“游戏开始”而不是“当被创建时”？</strong>每次房间重新开始时，“当被创建时”事件都会再运行一次
+        &mdash; 而尖刺会让房间重新开始。如果在“当被创建时”里把生命设为 3，每碰到一次尖刺，
+        生命就会恢复，永远用不完。<strong>游戏开始</strong> 只在游戏开始时运行一次。</div>
+    </div>
+
+    <h2>绘制分数和生命 (当绘制时)</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-draw block-indent">绘制分数 x: <span class="block-val">10</span> y: <span class="block-val">10</span></span><br>
+            <span class="block block-draw block-indent">绘制生命 x: <span class="block-val">200</span> y: <span class="block-val">10</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当绘制时</strong>。
+        从 <em>变量</em> 中放入 <strong>绘制分数</strong>，位置 (10, 10)，
+        再放入 <strong>绘制生命</strong>，位置 (200, 10)。
+        分数和生命会显示在屏幕的左上方。</p>
+    </div>
+
+    <h2>检查你的积木</h2>
+    <div class="step">
+        <ol>
+            <li>你应该有 <strong>2 个事件积木</strong> (游戏开始 + 绘制)</li>
+        </ol>
+    </div>
+
+    <h2>修改 obj_player &mdash; 使用生命的尖刺碰撞</h2>
+    <div class="step">
+        <p>现在打开 <code>obj_player</code> 的 Blockly 编辑器，修改尖刺碰撞。
+        找到已有的 <code>obj_spike</code> 碰撞积木，在重新开始之前加一个积木：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_spike</span><br>
+            <span class="block block-score block-indent">生命增加 <span class="block-val">-1</span></span><br>
+            <span class="block block-room block-indent">重新开始房间</span>
+        </div>
+        <p>在 <strong>重新开始房间</strong> 积木之前，加入 <strong>生命增加</strong> (来自 <em>变量</em>)，值为 <strong>-1</strong>。
+        现在每碰到一次尖刺，就会失去一条生命！</p>
+        <ol>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>原理：</strong>玩家碰到尖刺时，失去一条生命，房间重新开始。
+        游戏控制器每一帧都显示当前的分数和剩下的生命。
+    </div>
+
+    <h2>把控制器放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_level1</code></li>
+            <li>在房间里的任意位置放一个 <code>obj_game_controller</code></li>
+            <li>它没有精灵，所以看不见 &mdash; 放在哪里都没关系</li>
+        </ol>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>分数和生命显示在左上角</li>
+            <li>收集金币会增加分数</li>
+            <li>碰到尖刺会失去一条生命，房间重新开始</li>
+            <li>到达旗子会显示“You Win!”</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <p style="font-size: 14px; text-align: center;">
+            <strong>恭喜！</strong>你做出了一个完整的平台游戏，
+            有重力、跳跃、金币、陷阱、分数和生命！
+        </p>
+    </div>
+
+    <h2>挑战的点子</h2>
+    <div class="challenge">
+        <p>想更进一步吗？试试这些点子：</p>
+        <ul>
+            <li><strong>移动的平台：</strong>做一个会自动左右移动的对象</li>
+            <li><strong>敌人：</strong>加入在平台上巡逻、会伤害玩家的对象</li>
+            <li><strong>二段跳：</strong>用一个变量，让玩家在空中能再跳一次</li>
+            <li><strong>多个关卡：</strong>加入更多房间，在旗子上用“前往下一个房间”</li>
+            <li><strong>游戏结束：</strong>检查生命是否变成 0，并显示“Game Over”的消息</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -76,6 +76,18 @@
         "04_game_controller.html",
         "05_bonus_2_5d.html"
       ]
+    },
+    {
+      "title": "平台游戏：跑、跳、收集",
+      "folder": "07_platformer",
+      "description": "有重力、跳跃、金币和陷阱的经典平台游戏",
+      "thumbnail": "thumbnails/07_platformer.png",
+      "pages": [
+        "01_introduction.html",
+        "02_jumping_player.html",
+        "03_coins_and_hazards.html",
+        "04_game_controller.html"
+      ]
     }
   ]
 }

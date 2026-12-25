@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-room { background-color: #A6745C; }
+        .block-output { background-color: #745CA6; }
+        .block-indent { margin-left: 20px; }
+        .block-val { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .danger { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：金币和陷阱</h1>
+
+    <p>现在我们加入可以收集的金币、危险的尖刺，以及要到达的旗子。
+    所有东西都作为 <code>obj_player</code> 的新碰撞事件来编程。</p>
+
+    <h2>做出精灵</h2>
+    <div class="step">
+        <ol>
+            <li>新建精灵 <code>spr_coin</code>，大小 <strong>32x32</strong> &mdash; 画一个黄色或金色的圆</li>
+            <li>新建精灵 <code>spr_spike</code>，大小 <strong>32x32</strong> &mdash; 画朝上的三角形尖刺</li>
+            <li>新建精灵 <code>spr_flag</code>，大小 <strong>32x32</strong> &mdash; 画一面挂在旗杆上的旗子</li>
+        </ol>
+    </div>
+
+    <h2>做出对象</h2>
+    <div class="step">
+        <ol>
+            <li>创建 <code>obj_coin</code>，指定精灵 <code>spr_coin</code></li>
+            <li>创建 <code>obj_spike</code>，指定精灵 <code>spr_spike</code></li>
+            <li>创建 <code>obj_flag</code>，指定精灵 <code>spr_flag</code></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>这些对象不需要 Blockly！</strong>碰到金币、尖刺和旗子的是玩家，
+        所以我们把所有互动都作为 <code>obj_player</code> 的碰撞事件来编程。
+    </div>
+
+    <h2>为 obj_player 编程 &mdash; 加入碰撞事件</h2>
+    <div class="step">
+        <p>打开 <code>obj_player</code> 的 Blockly 编辑器 (阶段 1 的积木还在那里)。
+        加入下面这些新的事件积木：</p>
+    </div>
+
+    <h2>收集金币</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_coin</span><br>
+            <span class="block block-score block-indent">分数增加 <span class="block-val">10</span></span><br>
+            <span class="block block-instance block-indent">销毁另一个实例</span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当碰到</strong>，选择 <code>obj_coin</code>。
+        放入 <strong>分数增加</strong> (来自 <em>变量</em>)，值为 <strong>10</strong>。
+        再放入 <strong>销毁另一个实例</strong> (来自 <em>侦测</em>)，
+        这样金币被收集后就会消失。</p>
+    </div>
+
+    <h2>碰到尖刺</h2>
+    <div class="danger">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_spike</span><br>
+            <span class="block block-room block-indent">重新开始房间</span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当碰到</strong>，选择 <code>obj_spike</code>。
+        在里面放 <strong>重新开始房间</strong> (来自 <em>控制</em>)。
+        玩家碰到尖刺时，关卡就会重新开始！</p>
+    </div>
+
+    <h2>到达旗子</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_flag</span><br>
+            <span class="block block-output block-indent">显示消息 <span class="block-val">"You Win!"</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>当碰到</strong>，选择 <code>obj_flag</code>。
+        放入 <strong>显示消息</strong> (来自 <em>外观</em>)，输入 <strong>You Win!</strong>。
+        玩家到达旗子时，就会弹出消息！</p>
+    </div>
+
+    <h2>检查你的积木</h2>
+    <div class="step">
+        <ol>
+            <li>现在 <code>obj_player</code> 一共应该有 <strong>9 个事件积木</strong>
+            (阶段 1 的 6 个 + 3 个新的碰撞事件)</li>
+        </ol>
+    </div>
+
+    <h2>修改房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_level1</code></li>
+            <li>在平台上和难以到达的地方放 <code>obj_coin</code></li>
+            <li>在坑边或危险的平台上放 <code>obj_spike</code></li>
+            <li>在关卡的尽头 (右边) 放 <code>obj_flag</code></li>
+        </ol>
+    </div>
+
+    <pre>
+                                        F
+                                      ====
+                  C           C
+                ====        ====
+    C                               C
+  ====  X     X         X     ====
+    P               C
+  ====  ====  ====  ====  ====  ====  ====
+  GGGGGG      GGGG  GGGG       GGGGGGGGGG
+
+G = Ground    P = Player    F = Flag    C = Coin    X = Spike</pre>
+
+    <div class="highlight">
+        <strong>关卡设计小窍门：</strong>在缺口附近放尖刺，制造紧张感。
+        把金币放在高处的平台上，奖励跳得好的玩家。把旗子放在最远的地方，
+        让玩家必须走完整个关卡！
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>收集金币 &mdash; 每枚得 10 分，然后消失</li>
+            <li>碰到尖刺 &mdash; 房间重新开始！</li>
+            <li>到达旗子 &mdash; 出现“You Win!”的消息</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入显示分数和生命的游戏控制器！
+    </div>
+</body>
+</html>

@@ -54,7 +54,7 @@ U0 [x] per-lesson English fallback in the Tutorials panel *(done: `widgets/_tuto
 | 04_breakout | | [x] | [x] |
 | 05_sokoban | | [x] | [x] |
 | 06_maze | | [x] | [x] |
-| 07_platformer | | [x] | [ ] |
+| 07_platformer | | [x] | [x] |
 | 08_lunar_lander | | [ ] | [ ] |
 | 09_catch_the_coins | | [ ] | [ ] |
 | 10_file_exchange_multiplayer | 5 | [ ] | [ ] |
