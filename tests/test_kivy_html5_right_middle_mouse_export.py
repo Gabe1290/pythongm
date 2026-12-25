@@ -297,11 +297,11 @@ def test_kivy_stub_env_restores_repo_utils(exported):
 # established engine.js testing tier, e.g. test_draw_action_codegen.py)
 # ---------------------------------------------------------------------------
 
-def test_html5_defines_right_and_middle_key_arrays():
-    assert "RIGHT_PRESS_KEYS = ['mouse_right_press', 'mouse_right_button', 'mouse_right_down'," in ENGINE_JS
-    assert "RIGHT_RELEASE_KEYS = ['mouse_right_release'," in ENGINE_JS
-    assert "MIDDLE_PRESS_KEYS = ['mouse_middle_press', 'mouse_middle_button', 'mouse_middle_down'," in ENGINE_JS
-    assert "MIDDLE_RELEASE_KEYS = ['mouse_middle_release'," in ENGINE_JS
+def test_html5_maps_right_and_middle_keys():
+    # The full table is pinned against the desktop's by test_html5_mouse_rules.py.
+    for b in ("right", "middle"):
+        assert f'"mouse_{b}_press": ["press", "{b}", "local"]' in ENGINE_JS
+        assert f'"mouse_{b}_release": ["release", "{b}", "local"]' in ENGINE_JS
 
 
 def test_global_mouse_keys_are_dispatched_on_both_exports():
@@ -311,17 +311,16 @@ def test_global_mouse_keys_are_dispatched_on_both_exports():
     for b in ("left", "right", "middle"):
         for key in (f"mouse_{b}_global_press", f"mouse_global_{b}_press",
                     f"mouse_{b}_global_release", f"mouse_global_{b}_release"):
-            assert f"'{key}'" in ENGINE_JS, key
+            kind = "press" if "press" in key else "release"
+            assert f'"{key}": ["{kind}", "{b}", "global"]' in ENGINE_JS, key
             method = KivyExporter._get_event_method_name(None, {"event_type": key})
             assert method == f"on_mouse_{b}_{'press' if 'press' in key else 'release'}", (key, method)
 
 
-def test_html5_mousedown_mouseup_dispatch_by_button_code():
-    assert "if (e.button === 0) dispatch(e.clientX, e.clientY, PRESS_KEYS);" in ENGINE_JS
-    assert "else if (e.button === 2) dispatch(e.clientX, e.clientY, RIGHT_PRESS_KEYS);" in ENGINE_JS
-    assert "else if (e.button === 1) dispatch(e.clientX, e.clientY, MIDDLE_PRESS_KEYS);" in ENGINE_JS
-    assert "else if (e.button === 2) dispatch(e.clientX, e.clientY, RIGHT_RELEASE_KEYS);" in ENGINE_JS
-    assert "else if (e.button === 1) dispatch(e.clientX, e.clientY, MIDDLE_RELEASE_KEYS);" in ENGINE_JS
+def test_html5_mousedown_mouseup_dispatch_by_button_name():
+    assert "const BUTTON_NAME = {0: 'left', 1: 'middle', 2: 'right'};" in ENGINE_JS
+    assert "if (name) press(name, e.clientX, e.clientY);" in ENGINE_JS
+    assert "if (name) release(name, e.clientX, e.clientY);" in ENGINE_JS
 
 
 def test_html5_prevents_context_menu_on_canvas():

@@ -142,9 +142,11 @@ HTML5_EVENTS = {
     "game_start", "no_more_lives", "outside_room", "animation_end",
     "keyboard", "keyboard_press", "keyboard_release",
     "collision_with_*", "alarm_*",
-    "mouse_left_press", "mouse_left_button", "mouse_left_down",
-    "mouse_left_release",
 }
+# Every mouse event: engine.js carries the desktop's MOUSE_EVENT_KEYS table
+# (pinned equal by tests/test_html5_mouse_rules.py).
+from runtime.input_handler import MOUSE_EVENT_KEYS as _MOUSE_EVENT_KEYS  # noqa: E402
+HTML5_EVENTS |= set(_MOUSE_EVENT_KEYS)
 
 
 def kivy_supports_event(ev: str) -> bool:

@@ -95,7 +95,7 @@ def page(tmp_path_factory):
     data = json.loads(helper.read_text(encoding="utf-8"))
     # An authored click handler elsewhere in the room: it must see clicks that
     # miss the board and must NOT see the ones that land on it.
-    data.setdefault("events", {})["mouse_left_press"] = {"actions": [
+    data.setdefault("events", {})["mouse_left_global_press"] = {"actions": [
         {"action": "set_variable", "parameters": {"variable": "clicked", "value": "1"}}]}
     helper.write_text(json.dumps(data), encoding="utf-8")
     out = work / "out"

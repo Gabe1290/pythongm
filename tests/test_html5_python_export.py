@@ -64,11 +64,11 @@ def test_engine_has_python_bridge(match3_html):
 
 
 def test_engine_dispatches_mouse_and_touch(match3_html):
-    assert "'mouse_left_press', 'mouse_left_button', 'mouse_left_down'" in match3_html
-    assert "'mouse_left_release'" in match3_html
+    assert '"mouse_left_global_press": ["press", "left", "global"]' in match3_html
+    assert '"mouse_left_release": ["release", "left", "local"]' in match3_html
     assert "addEventListener('mousedown'" in match3_html
     assert "addEventListener('touchstart'" in match3_html
-    assert "inst.mouse_x = mx" in match3_html
+    assert "inst.mouse_x = rx" in match3_html
 
 
 def test_engine_renders_draw_queue(match3_html):

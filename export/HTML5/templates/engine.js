@@ -2011,14 +2011,11 @@ class GameObject {
                         if (check === 'Middle button pressed') return !!held.middle;
                         if (check === 'Right button pressed') return !!held.right;
                         if (check === 'Over object') {
-                            if (!this.sprite) return false;     // no sprite, no footprint
+                            // The mouse events' hit test (origin, scale, precise mask).
                             const p = game.pointer || { x: 0, y: 0 };
                             const r = game.currentRoom
                                 ? game.currentRoom.screenToRoom(p.x, p.y) : [p.x, p.y];
-                            const w = this.spriteInfo ? this.spriteInfo.width : 32;
-                            const h = this.spriteInfo ? this.spriteInfo.height : 32;
-                            return this.x <= r[0] && r[0] < this.x + w
-                                && this.y <= r[1] && r[1] < this.y + h;
+                            return pointOverInstance(this, r[0], r[1]);
                         }
                         return false;
                     }
@@ -4398,6 +4395,131 @@ function masksOverlap(m1, m2, dx, dy) {
     return false;
 }
 
+// ---- Mouse events (runtime/input_handler.py) ------------------------------
+// Event key -> [kind, button, scope]. Copied from the desktop's
+// MOUSE_EVENT_KEYS / _NESTED_MOUSE_NAMES; tests/test_html5_mouse_rules.py
+// fails if the two drift apart. A 'local' event runs only while the pointer
+// is over the instance's sprite, a 'global' one wherever the click lands.
+const MOUSE_EVENT_KEYS = {
+    "mouse_left_press": ["press", "left", "local"],
+    "mouse_left_release": ["release", "left", "local"],
+    "mouse_left_down": ["held", "left", "local"],
+    "mouse_left_button": ["held", "left", "local"],
+    "mouse_left_double_click": ["double", "left", "local"],
+    "mouse_left_global_press": ["press", "left", "global"],
+    "mouse_global_left_press": ["press", "left", "global"],
+    "mouse_left_global_release": ["release", "left", "global"],
+    "mouse_global_left_release": ["release", "left", "global"],
+    "mouse_left_global_button": ["held", "left", "global"],
+    "mouse_global_left_button": ["held", "left", "global"],
+    "mouse_left_global_down": ["held", "left", "global"],
+    "mouse_global_left_down": ["held", "left", "global"],
+    "mouse_right_press": ["press", "right", "local"],
+    "mouse_right_release": ["release", "right", "local"],
+    "mouse_right_down": ["held", "right", "local"],
+    "mouse_right_button": ["held", "right", "local"],
+    "mouse_right_double_click": ["double", "right", "local"],
+    "mouse_right_global_press": ["press", "right", "global"],
+    "mouse_global_right_press": ["press", "right", "global"],
+    "mouse_right_global_release": ["release", "right", "global"],
+    "mouse_global_right_release": ["release", "right", "global"],
+    "mouse_right_global_button": ["held", "right", "global"],
+    "mouse_global_right_button": ["held", "right", "global"],
+    "mouse_right_global_down": ["held", "right", "global"],
+    "mouse_global_right_down": ["held", "right", "global"],
+    "mouse_middle_press": ["press", "middle", "local"],
+    "mouse_middle_release": ["release", "middle", "local"],
+    "mouse_middle_down": ["held", "middle", "local"],
+    "mouse_middle_button": ["held", "middle", "local"],
+    "mouse_middle_double_click": ["double", "middle", "local"],
+    "mouse_middle_global_press": ["press", "middle", "global"],
+    "mouse_global_middle_press": ["press", "middle", "global"],
+    "mouse_middle_global_release": ["release", "middle", "global"],
+    "mouse_global_middle_release": ["release", "middle", "global"],
+    "mouse_middle_global_button": ["held", "middle", "global"],
+    "mouse_global_middle_button": ["held", "middle", "global"],
+    "mouse_middle_global_down": ["held", "middle", "global"],
+    "mouse_global_middle_down": ["held", "middle", "global"],
+    "mouse_enter": ["enter", null, "local"],
+    "mouse_leave": ["leave", null, "local"],
+    "mouse_hover": ["hover", null, "local"],
+    "mouse_no_button": ["nobutton", null, "local"],
+    "mouse_move": ["move", null, "global"],
+    "mouse_wheel_up": ["wheel_up", null, "global"],
+    "mouse_wheel_up_wheel": ["wheel_up", null, "global"],
+    "mouse_wheel_down": ["wheel_down", null, "global"],
+    "mouse_wheel_down_wheel": ["wheel_down", null, "global"],
+    "mouse_drag_start": ["drag_start", "left", "local"],
+    "mouse_drag": ["drag", "left", "local"],
+    "mouse_drag_end": ["drag_end", "left", "local"]
+};
+const NESTED_MOUSE_NAMES = {
+    "left_button": ["press", "left", "local"],
+    "right_button": ["press", "right", "local"],
+    "middle_button": ["press", "middle", "local"],
+    "left_button_released": ["release", "left", "local"],
+    "right_button_released": ["release", "right", "local"],
+    "middle_button_released": ["release", "middle", "local"],
+    "mouse_move": ["move", null, "global"]
+};
+const DOUBLE_CLICK_SECONDS = 0.5;
+const DOUBLE_CLICK_PIXELS = 6;
+const MOUSE_STEP_KINDS = ['held', 'enter', 'leave', 'hover', 'nobutton'];
+
+// [[kind, button, scope, actions]] for every mouse event of an events dict,
+// flat keys and the old nested events.mouse form alike (mouse_handlers).
+function mouseHandlers(events) {
+    const found = [];
+    if (!events || typeof events !== 'object') return found;
+    for (const key of Object.keys(events)) {
+        const spec = MOUSE_EVENT_KEYS[key], sub = events[key];
+        if (spec && sub && typeof sub === 'object' && sub.actions) found.push([...spec, sub.actions]);
+    }
+    const nested = events.mouse;
+    if (nested && typeof nested === 'object') {
+        for (const name of Object.keys(nested)) {
+            const spec = NESTED_MOUSE_NAMES[name], sub = nested[name];
+            if (spec && sub && typeof sub === 'object' && sub.actions) found.push([...spec, sub.actions]);
+        }
+    }
+    return found;
+}
+
+function instanceMouseHandlers(inst) {
+    const events = inst.events || {};
+    const cache = inst._mouseHandlersCache;
+    if (cache && cache[0] === events) return cache[1];
+    const handlers = mouseHandlers(events);
+    inst._mouseHandlersCache = [events, handlers];
+    return handlers;
+}
+
+// Is the room point (px, py) over the instance (point_over_instance)? The
+// collision box placed by the origin and scaled by the instance's scale; a
+// precise sprite also checks its mask when unscaled and unrotated. No sprite,
+// nothing to be over: a click-anywhere controller uses the Global events.
+function pointOverInstance(inst, px, py) {
+    if (!inst.sprite) return false;
+    const info = inst.spriteInfo || {};
+    const sx = inst.scale_x || 1, sy = inst.scale_y || 1;
+    const ox = info.origin_x || 0, oy = info.origin_y || 0;
+    const left = inst.bboxLeft(), top = inst.bboxTop();
+    const right = left + inst.collisionWidth(), bottom = top + inst.collisionHeight();
+    const xa = inst.x + (left - ox) * sx, xb = inst.x + (right - ox) * sx;
+    const ya = inst.y + (top - oy) * sy, yb = inst.y + (bottom - oy) * sy;
+    const x1 = Math.min(xa, xb), x2 = Math.max(xa, xb);
+    const y1 = Math.min(ya, yb), y2 = Math.max(ya, yb);
+    if (!(x1 <= px && px < x2 && y1 <= py && py < y2)) return false;
+    if (info.precise && sx === 1 && sy === 1 && !inst.rotation && !inst.image_angle) {
+        const mask = spriteFrameMask(inst.sprite, info, inst.image_index);
+        if (mask) {
+            const fx = Math.trunc(px - (inst.x - ox)), fy = Math.trunc(py - (inst.y - oy));
+            return fx >= 0 && fx < mask.w && fy >= 0 && fy < mask.h && !!mask.bits[fy * mask.w + fx];
+        }
+    }
+    return true;
+}
+
 class GameRoom {
     constructor(data) {
         this.name = data.name;
@@ -5131,24 +5253,18 @@ class Game {
     }
 
     setupMouse() {
-        // Dispatch clicks/taps as GameMaker mouse events, matching the IDE
-        // runtime (game_runner.handle_mouse_press): the event fires on EVERY
-        // instance that defines it (no hit-test), with mouse_x/mouse_y set
-        // in room coordinates. Canvas CSS scaling is inverted.
-        const PRESS_KEYS = ['mouse_left_press', 'mouse_left_button', 'mouse_left_down',
-            'mouse_left_global_press', 'mouse_global_left_press', 'mouse_global_left_button'];
-        const RELEASE_KEYS = ['mouse_left_release', 'mouse_left_global_release', 'mouse_global_left_release'];
-        const RIGHT_PRESS_KEYS = ['mouse_right_press', 'mouse_right_button', 'mouse_right_down',
-            'mouse_right_global_press', 'mouse_global_right_press', 'mouse_global_right_button'];
-        const RIGHT_RELEASE_KEYS = ['mouse_right_release', 'mouse_right_global_release', 'mouse_global_right_release'];
-        const MIDDLE_PRESS_KEYS = ['mouse_middle_press', 'mouse_middle_button', 'mouse_middle_down',
-            'mouse_middle_global_press', 'mouse_global_middle_press', 'mouse_global_middle_button'];
-        const MIDDLE_RELEASE_KEYS = ['mouse_middle_release', 'mouse_middle_global_release', 'mouse_global_middle_release'];
+        // GameMaker mouse events with the desktop's rules (runtime/input_handler.py):
+        // a button event runs only while the pointer is over the instance's sprite,
+        // its Global version wherever the click lands; held buttons, Enter, Leave,
+        // Hover and No Button are checked every step (processMouseStep). mouse_x /
+        // mouse_y are in room coordinates; canvas CSS scaling is inverted.
 
         // Canvas-space point for a client position (extension input hooks work
         // in screen space, like the desktop's), or null when it can't be mapped.
         const toCanvas = (clientX, clientY) => {
             const rect = this.canvas.getBoundingClientRect();
+            // clientWidth/clientLeft exclude the canvas border, which
+            // getBoundingClientRect includes.
             const cw = this.canvas.clientWidth, ch = this.canvas.clientHeight;
             if (!cw || !ch) return null;
             return {x: (clientX - rect.left - this.canvas.clientLeft) * this.canvas.width / cw,
@@ -5160,32 +5276,108 @@ class Game {
             return !!pt && runInputHandlers(kind, this, button, pt.x, pt.y);
         };
         const DOM_TO_PYGAME_BUTTON = {0: 1, 1: 2, 2: 3};
+        // DOM MouseEvent.button: 0=left, 1=middle, 2=right; a touch is the left button.
+        const BUTTON_NAME = {0: 'left', 1: 'middle', 2: 'right'};
         const trackPointer = (clientX, clientY) => {
             const pt = toCanvas(clientX, clientY);
-            if (pt) this.pointer = pt;
+            if (pt) {
+                this.pointer = pt;
+                this._mouse.screen = pt;
+            }
+            return pt;
         };
         this.pointer = {x: 0, y: 0};
-        // Which buttons are held right now (mouse_check): DOM button 0/1/2 = left/middle/right,
-        // a touch is the left button. A release anywhere, or losing focus, ends the hold.
+        // Buttons held for the mouse events (a press an extension swallowed is not
+        // one), the last pointer position, and each button's last press (double click).
+        this._mouse = {held: new Set(), screen: null, lastPress: {}};
+        // Which buttons are held right now (mouse_check). A release anywhere, or
+        // losing focus, ends the hold.
         this.mouseButtons = {left: false, middle: false, right: false};
-        const BUTTON_NAME = {0: 'left', 1: 'middle', 2: 'right'};
         window.addEventListener('mouseup', (e) => {
             const name = BUTTON_NAME[e.button];
             if (name) this.mouseButtons[name] = false;
         });
         window.addEventListener('blur', () => {
             this.mouseButtons.left = this.mouseButtons.middle = this.mouseButtons.right = false;
+            this.forgetMouseButtons();
         });
         window.addEventListener('touchend', () => { this.mouseButtons.left = false; });
         window.addEventListener('touchcancel', () => { this.mouseButtons.left = false; });
-        this.canvas.addEventListener('mousemove', (e) => trackPointer(e.clientX, e.clientY));
+
+        // Window pixels -> canvas pixels -> ROOM coordinates: in a views room the
+        // canvas shows a scrolled window onto the room (desktop: screen_to_room).
+        const toRoom = (pt) => this.currentRoom.screenToRoom(pt.x, pt.y);
+        const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
+
+        const press = (name, clientX, clientY) => {
+            const pt = trackPointer(clientX, clientY);
+            if (!this.currentRoom || this.paused || !pt) return;
+            const st = this._mouse;
+            st.held.add(name);
+            const t = now(), last = st.lastPress[name];
+            const double = !!last && t - last[0] <= DOUBLE_CLICK_SECONDS
+                && Math.abs(last[1] - pt.x) <= DOUBLE_CLICK_PIXELS
+                && Math.abs(last[2] - pt.y) <= DOUBLE_CLICK_PIXELS;
+            // A third click starts a new pair rather than double-clicking again.
+            if (double) delete st.lastPress[name];
+            else st.lastPress[name] = [t, pt.x, pt.y];
+            const [rx, ry] = toRoom(pt);
+            this.dispatchMouse(double ? ['press', 'double'] : ['press'], name, rx, ry, (inst, handlers) => {
+                // (Not if this click's own actions opened a dialog, which forgets the button.)
+                if (name === 'left' && st.held.has('left')
+                        && handlers.some(h => h[0].startsWith('drag'))
+                        && pointOverInstance(inst, rx, ry)) {
+                    inst._mouseDrag = {started: false};
+                }
+            });
+        };
+        const release = (name, clientX, clientY) => {
+            this._mouse.held.delete(name);
+            const pt = trackPointer(clientX, clientY);
+            if (!this.currentRoom || this.paused || !pt) return;
+            const [rx, ry] = toRoom(pt);
+            this.dispatchMouse(['release'], name, rx, ry, (inst, handlers) => {
+                const drag = inst._mouseDrag;
+                if (name !== 'left' || !drag) return;
+                inst._mouseDrag = null;
+                if (!drag.started) return;
+                for (const h of handlers) {
+                    if (h[0] === 'drag_end') this._runMouseActions(inst, h[3], rx, ry);
+                }
+            });
+        };
+        const move = (clientX, clientY) => {
+            const pt = trackPointer(clientX, clientY);
+            if (!this.currentRoom || this.paused || !pt) return;
+            const [rx, ry] = toRoom(pt);
+            this.dispatchMouse(['move'], null, rx, ry, (inst, handlers) => {
+                const drag = inst._mouseDrag;
+                if (!drag) return;
+                // A drag follows the pointer even after it leaves the instance.
+                if (!drag.started) {
+                    drag.started = true;
+                    for (const h of handlers) {
+                        if (h[0] === 'drag_start') this._runMouseActions(inst, h[3], rx, ry);
+                    }
+                }
+                for (const h of handlers) {
+                    if (h[0] === 'drag') this._runMouseActions(inst, h[3], rx, ry);
+                }
+            });
+        };
+
+        this.canvas.addEventListener('mousemove', (e) => move(e.clientX, e.clientY));
         this.canvas.addEventListener('touchmove', (e) => {
             const t = e.changedTouches[0];
-            if (t) trackPointer(t.clientX, t.clientY);
+            if (t) move(t.clientX, t.clientY);
         }, { passive: true });
         // A release outside the canvas still ends a press that began on it.
         window.addEventListener('mouseup', (e) => {
             hookMouse('mouse_up', DOM_TO_PYGAME_BUTTON[e.button], e.clientX, e.clientY);
+            const name = BUTTON_NAME[e.button];
+            if (name && e.target !== this.canvas && this._mouse.held.has(name)) {
+                release(name, e.clientX, e.clientY);
+            }
         });
         window.addEventListener('touchend', (e) => {
             const t = e.changedTouches[0];
@@ -5196,50 +5388,26 @@ class Game {
             if (t) hookMouse('mouse_up', 1, t.clientX, t.clientY);
         });
 
-        const dispatch = (clientX, clientY, eventKeys) => {
-            if (!this.currentRoom || this.paused) return;
-            const rect = this.canvas.getBoundingClientRect();
-            // clientWidth/clientLeft exclude the canvas border, which
-            // getBoundingClientRect includes.
-            const cw = this.canvas.clientWidth, ch = this.canvas.clientHeight;
-            if (!cw || !ch) return;
-            // Window pixels -> canvas pixels -> ROOM coordinates: in a views room the canvas
-            // shows a scrolled window onto the room, and authors compare mouse_x/mouse_y
-            // with instance positions (desktop: input_handler's screen_to_room). With no
-            // views this is the identity.
-            const [mx, my] = this.currentRoom.screenToRoom(
-                (clientX - rect.left - this.canvas.clientLeft) * this.canvas.width / cw,
-                (clientY - rect.top - this.canvas.clientTop) * this.canvas.height / ch);
-            [...this.currentRoom.instances].forEach(inst => {
-                if (inst.toDestroy || !inst.events) return;
-                for (const key of eventKeys) {
-                    const ev = inst.events[key];
-                    if (ev && ev.actions) {
-                        inst.mouse_x = mx;
-                        inst.mouse_y = my;
-                        inst.executeActions(ev.actions, this);
-                        break;  // aliases map to the same runtime event
-                    }
-                }
-            });
-        };
-
-        // DOM MouseEvent.button: 0=left, 1=middle, 2=right.
         this.canvas.addEventListener('mousedown', (e) => {
             trackPointer(e.clientX, e.clientY);
-            const heldName = BUTTON_NAME[e.button];
-            if (heldName) this.mouseButtons[heldName] = true;
+            const name = BUTTON_NAME[e.button];
+            if (name) this.mouseButtons[name] = true;
             if (hookMouse('mouse_down', DOM_TO_PYGAME_BUTTON[e.button], e.clientX, e.clientY)) return;
-            if (e.button === 0) dispatch(e.clientX, e.clientY, PRESS_KEYS);
-            else if (e.button === 2) dispatch(e.clientX, e.clientY, RIGHT_PRESS_KEYS);
-            else if (e.button === 1) dispatch(e.clientX, e.clientY, MIDDLE_PRESS_KEYS);
+            if (name) press(name, e.clientX, e.clientY);
         });
         this.canvas.addEventListener('mouseup', (e) => {
             if (hookMouse('mouse_up', DOM_TO_PYGAME_BUTTON[e.button], e.clientX, e.clientY)) return;
-            if (e.button === 0) dispatch(e.clientX, e.clientY, RELEASE_KEYS);
-            else if (e.button === 2) dispatch(e.clientX, e.clientY, RIGHT_RELEASE_KEYS);
-            else if (e.button === 1) dispatch(e.clientX, e.clientY, MIDDLE_RELEASE_KEYS);
+            const name = BUTTON_NAME[e.button];
+            if (name) release(name, e.clientX, e.clientY);
         });
+        this.canvas.addEventListener('wheel', (e) => {
+            const kind = e.deltaY < 0 ? 'wheel_up' : (e.deltaY > 0 ? 'wheel_down' : null);
+            const pt = trackPointer(e.clientX, e.clientY);
+            if (!kind || !pt || !this.currentRoom || this.paused) return;
+            const [rx, ry] = toRoom(pt);
+            // Only keep the page from scrolling when the game used the wheel.
+            if (this.dispatchMouse([kind], null, rx, ry)) e.preventDefault();
+        }, { passive: false });
         // Without this, a right-click opens the browser's context menu
         // instead of (or as well as) reaching mouse_right_press.
         this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -5249,14 +5417,80 @@ class Game {
             if (t) trackPointer(t.clientX, t.clientY);
             this.mouseButtons.left = true;
             if (t && hookMouse('mouse_down', 1, t.clientX, t.clientY)) return;
-            if (t) dispatch(t.clientX, t.clientY, PRESS_KEYS);
+            if (t) press('left', t.clientX, t.clientY);
         }, { passive: false });
         this.canvas.addEventListener('touchend', (e) => {
             e.preventDefault();
             const t = e.changedTouches[0];
             if (t && hookMouse('mouse_up', 1, t.clientX, t.clientY)) return;
-            if (t) dispatch(t.clientX, t.clientY, RELEASE_KEYS);
+            if (t) release('left', t.clientX, t.clientY);
         }, { passive: false });
+    }
+
+    _runMouseActions(inst, actions, rx, ry) {
+        inst.mouse_x = rx;
+        inst.mouse_y = ry;
+        inst.executeActions(actions, this);
+    }
+
+    // Run every handler whose kind is in `kinds` and whose button matches, on
+    // every instance: Global ones always, local ones only over the instance.
+    // extra(inst, handlers) may run more. Returns how many handlers ran.
+    dispatchMouse(kinds, button, rx, ry, extra) {
+        let ran = 0;
+        for (const inst of [...this.currentRoom.instances]) {
+            if (inst.toDestroy || !inst.events) continue;
+            const handlers = instanceMouseHandlers(inst);
+            if (!handlers.length && !extra) continue;
+            let over = null;
+            for (const [kind, b, scope, actions] of handlers) {
+                if (!kinds.includes(kind) || (b !== null && b !== button)) continue;
+                if (scope === 'local') {
+                    if (over === null) over = pointOverInstance(inst, rx, ry);
+                    if (!over) continue;
+                }
+                this._runMouseActions(inst, actions, rx, ry);
+                ran++;
+            }
+            if (extra) extra(inst, handlers);
+        }
+        return ran;
+    }
+
+    // Per-step mouse events: held buttons, Hover / No Button, and Enter / Leave
+    // (checked every step, so an instance moving under a still pointer enters
+    // and leaves too). Nothing runs before the pointer has been seen.
+    processMouseStep() {
+        const st = this._mouse;
+        if (!st || !st.screen || !this.currentRoom) return;
+        const [rx, ry] = this.currentRoom.screenToRoom(st.screen.x, st.screen.y);
+        for (const inst of [...this.currentRoom.instances]) {
+            if (inst.toDestroy || !inst.events) continue;
+            const handlers = instanceMouseHandlers(inst);
+            if (!handlers.some(h => MOUSE_STEP_KINDS.includes(h[0]))) continue;
+            const over = pointOverInstance(inst, rx, ry);
+            const was = !!inst._mouseWasOver;
+            inst._mouseWasOver = over;
+            for (const [kind, b, scope, actions] of handlers) {
+                let fire = false;
+                if (kind === 'enter') fire = over && !was;
+                else if (kind === 'leave') fire = was && !over;
+                else if (kind === 'hover') fire = over;
+                else if (kind === 'nobutton') fire = over && st.held.size === 0;
+                else if (kind === 'held') fire = st.held.has(b) && (scope === 'global' || over);
+                if (fire) this._runMouseActions(inst, actions, rx, ry);
+            }
+        }
+    }
+
+    // A modal dialog's own loop swallows the release, which would leave the
+    // button held (and a drag running) for ever: drop both, silently.
+    forgetMouseButtons() {
+        if (!this._mouse) return;
+        this._mouse.held.clear();
+        if (this.currentRoom) {
+            for (const inst of this.currentRoom.instances) inst._mouseDrag = null;
+        }
     }
 
     // Get translated text for the current language
@@ -5281,11 +5515,13 @@ class Game {
     modalAlert(message) {
         alert(expandHashNewlines(message));
         this.releaseHeldKeys();
+        this.forgetMouseButtons();
     }
 
     modalConfirm(message) {
         const answer = confirm(expandHashNewlines(message));
         this.releaseHeldKeys();
+        this.forgetMouseButtons();
         return answer;
     }
 
@@ -5560,6 +5796,7 @@ class Game {
         if (!this.paused && Date.now() >= this._sleepUntil) {
             this.processKeyboard();
             this.processKeyboardRelease();
+            this.processMouseStep();
             runExtensionFrameUpdates(this);
             if (this.currentRoom) {
                 this.currentRoom.step(this);

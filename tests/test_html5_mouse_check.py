@@ -175,7 +175,7 @@ def test_mouse_events_carry_room_coordinates_not_canvas_pixels(browser):
         const room = window.game.currentRoom, v = room.views[0];
         v.follow = null; v.view_x = 400; v.view_y = 100;          // a scrolled camera, held still
         const probe = room.instances[0];
-        probe.events = Object.assign({}, probe.events, {mouse_left_press: {actions: []}});
+        probe.events = Object.assign({}, probe.events, {mouse_left_global_press: {actions: []}});   // a click anywhere
         const c = window.game.canvas, r = c.getBoundingClientRect();
         const client = (cx, cy) => [r.left + c.clientLeft + cx * c.clientWidth / c.width,
                                     r.top + c.clientTop + cy * c.clientHeight / c.height];
