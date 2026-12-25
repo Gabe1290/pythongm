@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>阶段 4：获胜</h1>
+
+    <p>再来一种水果，再来一次合成 &mdash; 这一次，一路合成到底
+    就能赢下游戏。</p>
+
+    <h2>创建橙子精灵和对象</h2>
+    <div class="step">
+        <ol>
+            <li>创建一个精灵 <code>spr_fruit_orange</code>，32&times;32，一个橙色的圆</li>
+            <li>用这个精灵创建一个对象 <code>obj_fruit_orange</code></li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">其他事件：在房间外</span><br>
+            <span class="block block-instance block-indent">销毁这个实例</span>
+        </div>
+        <div class="info">
+            还是 <strong>其他事件：</strong> 积木 (事件类别)
+            &mdash; 从它的下拉菜单里选“在房间外”。
+        </div>
+    </div>
+
+    <h2>创建橙子生成器</h2>
+    <div class="step">
+        <ol>
+            <li>创建一个对象 <code>obj_spawn_orange</code> (没有精灵)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-control block-indent">将闹钟 <span class="block-num">0</span> 设为 <span class="block-num">150</span> 步</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">当闹钟 0 响起时</span><br>
+            <span class="block block-instance block-indent">创建 <span class="block-num">obj_fruit_orange</span> 在 x: <span class="block-num">在 0 和 608 之间取随机整数</span> y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">将闹钟 <span class="block-num">0</span> 设为 <span class="block-num">150</span> 步</span>
+        </div>
+        <p>用 <strong>608</strong>，是因为橙子宽 <strong>32</strong>：
+        640&minus;32 = 608 &mdash; 和樱桃、草莓一样的算法，
+        只是换成这种水果的大小。</p>
+        <ol>
+            <li>打开 <code>room_main</code>，在任意位置放一个 <code>obj_spawn_orange</code></li>
+        </ol>
+        <p><strong>没有“掉落的西瓜”</strong> 精灵或生成器 &mdash;
+        西瓜只是篮子会变成的东西，永远不会从天上掉下来。
+        它是目标，不是原料。</p>
+    </div>
+
+    <h2>搭建获胜房间</h2>
+    <div class="step">
+        <ol>
+            <li>创建一个对象 <code>obj_win_text</code> &mdash; 不需要精灵</li>
+            <li>打开它的 Blockly 标签页，加入下面两个事件：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-draw block-indent">绘制文本 <span class="block-text">YOU WIN! You made a watermelon!</span> 在 x: <span class="block-num">120</span> y: <span class="block-num">220</span></span><br>
+            <span class="block block-draw block-indent">绘制文本 <span class="block-text">Press SPACE to play again</span> 在 x: <span class="block-num">190</span> y: <span class="block-num">260</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">按下按键：空格</span><br>
+            <span class="block block-game block-indent">重新开始游戏</span>
+        </div>
+        <ol>
+            <li>创建一个名为 <code>room_win</code> 的新房间</li>
+            <li>把它的背景颜色设为一种明亮、喜庆的颜色 (浅绿色或金色)</li>
+            <li>在里面任意位置放一个 <code>obj_win_text</code> 实例</li>
+        </ol>
+    </div>
+
+    <h2>篮子装着西瓜</h2>
+    <div class="step">
+        <ol>
+            <li>创建一个新精灵 <code>spr_basket_watermelon</code></li>
+            <li>把大小设为 <strong>56&times;40</strong>，画和之前一样的碗形，
+            再在里面加一个带西瓜条纹的绿色圆</li>
+        </ol>
+    </div>
+
+    <h2>接住一个橙子</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>obj_player</code> 的 Blockly 标签页，加入最后一个碰撞事件：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_fruit_orange</span><br>
+            <span class="block block-control block-indent">如果变量 <span class="block-num">held_level</span> == <span class="block-num">3</span> 那么</span><br>
+            <span class="block block-instance block-indent2">设置变量 变量: held_level 值: <span class="block-num">4</span> 范围: 自己 相对: 关</span><br>
+            <span class="block block-score block-indent2">分数增加 <span class="block-num">50</span></span><br>
+            <span class="block block-instance block-indent2">将精灵设为 <span class="block-num">spr_basket_watermelon</span></span><br>
+            <span class="block block-room block-indent2">前往房间 <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">否则</span><br>
+            <span class="block block-score block-indent2">分数增加 <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">销毁另一个实例</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>它做了什么：</strong>和前两次合成是同样的模式，
+            只多了新的一行：合成成功的那一刻 (橙子
+            接住了橙子)，<strong>前往房间 room_win</strong> 就在那里、
+            在 <em>如果</em> 分支里面运行。别的地方都没有单独的“检查我赢了没有”的步骤
+            &mdash; 第四次合成发生的那一刻，就是获胜的那一刻。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试完整的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>接住樱桃 &rarr; 草莓 (+10)</li>
+            <li>接住草莓 &rarr; 橙子 (+20)</li>
+            <li>接住橙子 &rarr; <strong>西瓜 &mdash; YOU WIN!</strong> (+50)</li>
+            <li>在获胜画面上按 <strong>空格</strong> 再玩一次</li>
+        </ul>
+    </div>
+
+    <h2>你做出了一个完整的游戏！</h2>
+    <p>恭喜 &mdash; 这是一个完整的合成游戏，包括：</p>
+    <ul>
+        <li>玩家输入 (键盘移动)</li>
+        <li>三种碰撞，每种都用同样的方式处理</li>
+        <li>一个记住手里拿着什么的变量</li>
+        <li>一个在两种结果之间做决定的 如果 / 否则 积木</li>
+        <li>游戏运行时会改变的对象精灵</li>
+        <li>不断增长的分数，以及清楚的获胜画面</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>接下来试试：</strong>让水果掉得更快 (调低
+        生成器的闹钟数字)，在西瓜之前多加一种水果并给它第四个生成器，
+        或者加入生命，连续接错太多次就减少 &mdash; 每一处改动都只是
+        改一个数字或加一个积木，马上就能测试。
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，看一页可选的附加内容：把你画的图
+        换成现成的美术图。
+    </div>
+</body>
+</html>

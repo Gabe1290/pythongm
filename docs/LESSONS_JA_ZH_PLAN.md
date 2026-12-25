@@ -62,7 +62,7 @@ U0 [x] per-lesson English fallback in the Tutorials panel *(done: `widgets/_tuto
 | 12_raycast_textures | 4 | [x] | [x] |
 | 13_raycast_goals_monsters | 4 | [x] | [x] |
 | 14_raycast_hud_minimap | 4 | [x] | [x] |
-| 15_fruit_fusion | 6 | [x] | [ ] |
+| 15_fruit_fusion | 6 | [x] | [x] |
 | 16_fruit_basket | 6 | [ ] | [ ] |
 | 17_microbit_intro | 4 | [ ] | [ ] |
 

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：第二次合成</h1>
+
+    <div class="highlight">
+        <strong>注意到了吗：</strong>这整个阶段和阶段 2 是 <em>完全相同的
+        四个步骤</em>，只是把“樱桃”换成了“草莓”，
+        数字从 1/2 换成了 2/3。做出了一层水果，
+        你就已经知道怎么做下一层了。
+    </div>
+
+    <h2>创建草莓精灵和对象</h2>
+    <div class="step">
+        <ol>
+            <li>创建一个精灵 <code>spr_fruit_strawberry</code>，26&times;26，一个粉红色的
+            圆</li>
+            <li>用这个精灵创建一个对象 <code>obj_fruit_strawberry</code></li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">其他事件：在房间外</span><br>
+            <span class="block block-instance block-indent">销毁这个实例</span>
+        </div>
+        <div class="info">
+            还是 <strong>其他事件：</strong> 积木 (事件类别)
+            &mdash; 从它的下拉菜单里选“在房间外”。
+        </div>
+    </div>
+
+    <h2>创建草莓生成器</h2>
+    <div class="step">
+        <ol>
+            <li>创建一个对象 <code>obj_spawn_strawberry</code> (没有精灵)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-control block-indent">将闹钟 <span class="block-num">0</span> 设为 <span class="block-num">120</span> 步</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">当闹钟 0 响起时</span><br>
+            <span class="block block-instance block-indent">创建 <span class="block-num">obj_fruit_strawberry</span> 在 x: <span class="block-num">在 0 和 614 之间取随机整数</span> y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">将闹钟 <span class="block-num">0</span> 设为 <span class="block-num">120</span> 步</span>
+        </div>
+        <p>比樱桃生成器等得稍久一点 (<strong>120</strong> 步，2 秒)
+        &mdash; 两种水果用同样的速度掉下来，一下子要看的东西就太多了。
+        用 <strong>614</strong> (而不是 620)，是因为草莓宽 <strong>26</strong>
+        而不是 20：640&minus;26 = 614。</p>
+        <ol>
+            <li>打开 <code>room_main</code>，在任意位置放一个 <code>obj_spawn_strawberry</code></li>
+        </ol>
+    </div>
+
+    <h2>篮子装着草莓</h2>
+    <div class="step">
+        <ol>
+            <li>创建一个新精灵 <code>spr_basket_orange</code></li>
+            <li>把大小设为 <strong>56&times;40</strong>，画和之前一样的碗形，
+            再在里面加一个橙色的圆</li>
+        </ol>
+    </div>
+
+    <h2>接住一颗草莓</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>obj_player</code> 的 Blockly 标签页，再加一个碰撞事件：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_fruit_strawberry</span><br>
+            <span class="block block-control block-indent">如果变量 <span class="block-num">held_level</span> == <span class="block-num">2</span> 那么</span><br>
+            <span class="block block-instance block-indent2">设置变量 变量: held_level 值: <span class="block-num">3</span> 范围: 自己 相对: 关</span><br>
+            <span class="block block-score block-indent2">分数增加 <span class="block-num">20</span></span><br>
+            <span class="block block-instance block-indent2">将精灵设为 <span class="block-num">spr_basket_orange</span></span><br>
+            <span class="block block-control block-indent">否则</span><br>
+            <span class="block block-score block-indent2">分数增加 <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">销毁另一个实例</span>
+        </div>
+        <p>这和上一阶段是同样的模式：相符的接法 (装着
+        草莓、2 级，又接住草莓) 会合成到橙子 (3 级)，
+        得分也更多，因为走到这一步用了更多的步骤。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>接住一颗樱桃，再接住一颗草莓 &rarr; 篮子最后变成
+            <strong>橙子</strong>，共得 <strong>10 + 20 = 30</strong> 分</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，进行最后一次合成 &mdash; 这一次就能赢下游戏。
+    </div>
+</body>
+</html>

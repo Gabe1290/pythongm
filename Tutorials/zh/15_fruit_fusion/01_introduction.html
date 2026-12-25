@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>水果合成！</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/15_fruit_fusion.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#127815;&#127829;&#127828;&#127817;</p>
+        <p><strong>接住相同的水果让它变大 &mdash; 合成出西瓜就赢了！</strong></p>
+        <p>左右移动你的篮子。接住和你手里相同的水果，它就会合成为更大的东西。
+        接错了也只会得到一点点分 &mdash; 什么都不会失去！</p>
+    </div>
+
+    <h2>我们要做什么</h2>
+    <p>一个总是装着一个水果的篮子，一开始装的是樱桃。樱桃、
+    草莓和橙子从天上掉下来。接住相同的水果，它就会合成为下一个、
+    更大的水果。一路合成到 <strong>西瓜</strong>，你就赢了！
+    每个阶段结束时游戏都可以玩，所以你随时可以停下来试一试。</p>
+
+    <h2>这个教程的步骤</h2>
+
+    <div class="phase">
+        <strong>阶段 1 &mdash; 移动的篮子</strong><br>
+        做出篮子，让它左右移动。马上就测试！
+    </div>
+
+    <div class="phase">
+        <strong>阶段 2 &mdash; 第一次合成</strong><br>
+        加入掉落的樱桃。接住相同的一个，你的篮子就变成草莓。
+    </div>
+
+    <div class="phase">
+        <strong>阶段 3 &mdash; 第二次合成</strong><br>
+        用完全相同的方法加入掉落的草莓，合成到橙子。
+    </div>
+
+    <div class="phase">
+        <strong>阶段 4 &mdash; 获胜</strong><br>
+        加入掉落的橙子。把一个合成成西瓜，YOU WIN! 画面就会出现。
+    </div>
+
+    <div class="info">
+        <strong>附加内容 (可选)：</strong>游戏能玩之后，最后一页会告诉你
+        怎样把自己画的图换成这个教程附带的现成像素画。
+    </div>
+
+    <h2>你将学到什么</h2>
+    <ul>
+        <li>创建精灵、对象和房间</li>
+        <li>用键盘事件控制玩家</li>
+        <li>检测对象之间的碰撞</li>
+        <li>用一个变量记住你手里拿着什么</li>
+        <li>一个 <strong>如果 / 否则</strong> 积木：相符时做一件事，
+        不相符时做另一件事</li>
+        <li>在游戏运行时改变对象的精灵</li>
+        <li>记录分数，并用获胜画面结束游戏</li>
+    </ul>
+
+    <div class="info">
+        <strong>开始之前：</strong>这个教程不需要之前任何教程里的东西
+        &mdash; 很适合当作第一个项目。把这个教程开在屏幕的一边，
+        PyGameMaker 窗口开在另一边。
+    </div>
+</body>
+</html>
