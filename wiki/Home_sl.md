@@ -194,6 +194,7 @@ ime_projekta/
 - [Labirint 3, stopnja za stopnjo](Course-maze-3_sl) in [Labirint 3 z Blocklyjem](Course-maze-3-blockly_sl) - Tečaj v sedmih lekcijah na primeru »Labirint — Stopnja 3« (lekcije so v angleščini in francoščini)
 - [Izdaja Junior: list za učence](Junior-Student-Handout_sl) in [vodnik za učitelje](Junior-Teacher-Guide_sl) - Uporaba poenostavljene izdaje Junior z učenci, starimi 8 do 9 let
 - [Lekcija Junior: Moj prvi labirint](Junior-Maze-Lesson-Student_sl) in [vodnik za učitelje](Junior-Maze-Lesson-Teacher_sl) - 90-minutna lekcija, ki se konča z igro, izvoženo v eno datoteko HTML
+- [Lekcija Junior: Labirint z zakladom](Junior-Treasure-Lesson-Student_sl) in [vodnik za učitelje](Junior-Treasure-Lesson-Teacher_sl) - Druga 90-minutna lekcija o labirintu: vrata, ključi, dragulji in bombe, izvoz v eno datoteko HTML
 - [Urejevalnik Objektov](Urejevalnik_Objektov_sl) - Delo z igralnimi objekti
 - [Urejevalnik Sob](Urejevalnik_Sob_sl) - Oblikovanje nivojev
 - [Urejevalnik Sprite-ov](Sprite-Editor_sl) - Risanje in animiranje sprite-ov
