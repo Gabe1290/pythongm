@@ -20,50 +20,49 @@
     </style>
 </head>
 <body>
-    <h1>Phase 3: More Brick Rows</h1>
+    <h1>阶段 3：更多排砖块</h1>
 
-    <p>Let's add three more rows of colorful bricks! Thanks to the parent object,
-    we don't need to change the ball's code at all &mdash; each new brick color
-    automatically inherits the collision behavior.</p>
+    <p>再加入 3 排五颜六色的砖块！多亏了父对象，球的代码完全不用改 &mdash;
+    新颜色的砖块会自动继承碰撞行为。</p>
 
     <!-- ============= SPRITES ============= -->
-    <h2>Create the New Brick Sprites</h2>
-    <p>Create three new sprites. For each one, draw a solid rectangle or import the sample image:</p>
+    <h2>做出新的砖块精灵</h2>
+    <p>新建 3 个精灵。每个都画一个填满的长方形，或者导入示例图像：</p>
 
     <div class="step">
         <table>
-            <tr><th>Sprite</th><th>Size</th><th>Color</th><th>Sample file</th></tr>
-            <tr><td><code>spr_brick_orange</code></td><td>32&times;16</td><td>Orange</td><td><code>spr_brick_orange.png</code></td></tr>
-            <tr><td><code>spr_brick_yellow</code></td><td>32&times;16</td><td>Yellow</td><td><code>spr_brick_yellow.png</code></td></tr>
-            <tr><td><code>spr_brick_green</code></td><td>32&times;16</td><td>Green</td><td><code>spr_brick_green.png</code></td></tr>
+            <tr><th>精灵</th><th>大小</th><th>颜色</th><th>示例文件</th></tr>
+            <tr><td><code>spr_brick_orange</code></td><td>32&times;16</td><td>橙色</td><td><code>spr_brick_orange.png</code></td></tr>
+            <tr><td><code>spr_brick_yellow</code></td><td>32&times;16</td><td>黄色</td><td><code>spr_brick_yellow.png</code></td></tr>
+            <tr><td><code>spr_brick_green</code></td><td>32&times;16</td><td>绿色</td><td><code>spr_brick_green.png</code></td></tr>
         </table>
 
-        <h3>Option A &mdash; Draw them yourself</h3>
+        <h3>方法 A &mdash; 自己画</h3>
         <div class="option-box">
-            <p>For each sprite, open the Sprite Editor and draw a solid rectangle
-            in the matching color. Size: <strong>32&times;16 pixels</strong>.</p>
+            <p>为每个精灵打开精灵编辑器，用对应的颜色画一个填满的长方形。
+            大小：<strong>32&times;16 像素</strong>。</p>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprites</h3>
+        <h3>方法 B &mdash; 载入示例精灵</h3>
         <div class="option-box">
-            <p>For each sprite, right-click &rarr; <strong>Import Image...</strong> and select
-            the matching file from <code>Tutorials/04_breakout/assets/</code>.</p>
+            <p>右键点击每个精灵 &rarr; 选择 <strong>导入图像...</strong>，
+            然后从 <code>Tutorials/04_breakout/assets/</code> 中选择对应的文件。</p>
         </div>
     </div>
 
     <!-- ============= OBJECTS ============= -->
-    <h2>Create the New Brick Objects</h2>
-    <p>Each brick uses the same parent, so the ball's collision code works for all of them.</p>
+    <h2>做出新的砖块对象</h2>
+    <p>所有砖块都用同一个父对象，所以球的碰撞代码对所有砖块都有效。</p>
 
     <div class="step">
-        <p>For each new brick color:</p>
+        <p>为每种新颜色的砖块：</p>
         <ol>
-            <li>Create the object with the name and sprite below</li>
-            <li>Set <strong>Parent</strong> to <code>obj_brick_parent</code></li>
-            <li>Check <strong>Solid</strong></li>
+            <li>用下面的名字和精灵创建对象</li>
+            <li>把 <strong>父对象</strong> 设为 <code>obj_brick_parent</code></li>
+            <li>勾选 <strong>实体</strong></li>
         </ol>
         <table>
-            <tr><th>Object</th><th>Sprite</th><th>Parent</th></tr>
+            <tr><th>对象</th><th>精灵</th><th>父对象</th></tr>
             <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
             <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
             <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
@@ -71,17 +70,16 @@
     </div>
 
     <div class="highlight">
-        <strong>No programming needed!</strong> Because all bricks share the same parent
-        (<code>obj_brick_parent</code>), the ball already knows how to bounce off them
-        and destroy them. That's the power of parent objects!
+        <strong>不需要编程！</strong>所有砖块都有同一个父对象 (<code>obj_brick_parent</code>)，
+        所以球已经知道怎样在它们上面弹回并打掉它们。这就是父对象的力量！
     </div>
 
     <!-- ============= UPDATE ROOM ============= -->
-    <h2>Add Brick Rows to the Room</h2>
+    <h2>把几排砖块放进房间</h2>
     <div class="step">
         <ol>
-            <li>Open <code>room_breakout</code></li>
-            <li>Arrange the bricks in 4 rows near the top of the room:</li>
+            <li>打开 <code>room_breakout</code></li>
+            <li>在房间上方排出 4 排砖块：</li>
         </ol>
     </div>
 
@@ -103,38 +101,37 @@ R = Red   O = Orange   Y = Yellow   G = Green</pre>
 
     <div class="step">
         <ul>
-            <li><strong>Top row:</strong> Red bricks (<code>obj_brick_red</code>)</li>
-            <li><strong>Second row:</strong> Orange bricks (<code>obj_brick_orange</code>)</li>
-            <li><strong>Third row:</strong> Yellow bricks (<code>obj_brick_yellow</code>)</li>
-            <li><strong>Fourth row:</strong> Green bricks (<code>obj_brick_green</code>)</li>
+            <li><strong>第 1 排：</strong>红砖块 (<code>obj_brick_red</code>)</li>
+            <li><strong>第 2 排：</strong>橙砖块 (<code>obj_brick_orange</code>)</li>
+            <li><strong>第 3 排：</strong>黄砖块 (<code>obj_brick_yellow</code>)</li>
+            <li><strong>第 4 排：</strong>绿砖块 (<code>obj_brick_green</code>)</li>
         </ul>
-        <p>Use <strong>Snap to Grid</strong> (32&times;16) for easy alignment.</p>
+        <p>用 <strong>吸附到网格</strong> (32&times;16) 来对齐。</p>
     </div>
 
     <div class="highlight">
-        <strong>Tip:</strong> Keep brick sizes consistent (32&times;16) so they line up nicely in rows!
+        <strong>小窍门：</strong>砖块大小一样 (32&times;16)，就能整齐地排成一排！
     </div>
 
     <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Test Your Game!</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
         <ul>
-            <li>All four colors of bricks should break when the ball hits them</li>
-            <li>Each brick gives 10 points</li>
-            <li>Try to clear all the rows!</li>
+            <li>4 种颜色的砖块被球碰到时都应该会被打掉</li>
+            <li>每块砖块 10 分</li>
+            <li>试着清掉所有的砖块排！</li>
         </ul>
     </div>
 
     <div class="info">
-        <strong>Challenge:</strong> Right now all bricks give 10 points. In a classic Breakout game,
-        the top rows are worth more because they're harder to reach. We could give different
-        point values to each color &mdash; but first, let's add a proper game controller
-        to manage lives and display the score!
+        <strong>挑战：</strong>现在每块砖块都是 10 分。在经典的打砖块里，越上面的排越难打到，
+        所以分数也越高。你可以为每种颜色设定不同的分数 &mdash; 不过在那之前，
+        先加入一个管理生命并显示分数的游戏控制器吧！
     </div>
 
     <div class="info">
-        Click "Next" to add the game controller.
+        点击“下一页 ＞”，加入游戏控制器。
     </div>
 </body>
 </html>

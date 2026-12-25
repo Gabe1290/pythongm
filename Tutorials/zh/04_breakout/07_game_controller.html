@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-game { background-color: #A65CA6; }
+        .block-output { background-color: #A6745C; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 4：游戏控制器</h1>
+
+    <p>最后一步！加入一个看不见的游戏控制器，它管理生命、在屏幕上显示分数，
+    并在球掉下去时减少一条生命。</p>
+
+    <!-- ============= CREATE OBJECT ============= -->
+    <h2>做出游戏控制器对象</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>obj_game_controller</code> 的对象</li>
+            <li><strong>不需要精灵</strong> (保持空白)</li>
+            <li>实体保持 <strong>不勾选</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>什么是游戏控制器？</strong>它是一个管理分数和生命等的看不见的对象。
+        它没有精灵，所以不会出现在游戏里 &mdash; 只在幕后工作。
+    </div>
+
+    <!-- ============= INITIALIZE ============= -->
+    <h2>初始化生命和分数</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_game_controller</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>搭出下面的积木：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-score block-indent">将生命设为 <span class="block-num">3</span></span><br>
+            <span class="block block-score block-indent">将分数设为 <span class="block-num">0</span></span>
+        </div>
+        <p><strong>当被创建时</strong> 事件在游戏开始时只运行一次。
+        它给玩家 3 条生命，并把分数归零。</p>
+    </div>
+
+    <!-- ============= DRAW ============= -->
+    <h2>显示分数和生命</h2>
+    <div class="step">
+        <p>加入第二个事件积木，在屏幕上显示分数和生命：</p>
+        <div class="blockly-group">
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-score block-indent">绘制分数 x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
+            <span class="block block-score block-indent">绘制生命 x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
+        </div>
+        <p><strong>当绘制时</strong> 事件每一帧都会运行，在屏幕上画出分数和生命的文字。</p>
+    </div>
+
+    <div class="step">
+        <p>你现在应该有 <strong>2 个事件积木</strong>。</p>
+    </div>
+
+    <!-- ============= UPDATE BALL ============= -->
+    <h2>修改球：减少生命</h2>
+    <p>现在球掉下去时只是重新出现。让它也减少一条生命吧。</p>
+
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_ball</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>找到 <strong>碰到 obj_death_zone</strong> 的事件积木</li>
+            <li>在跳转积木 <strong>之前</strong> 加入一个新积木：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_death_zone</span><br>
+            <span class="block block-score block-indent">生命增加 <span class="block-num">-1</span></span><br>
+            <span class="block block-move block-indent">跳到 x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+        </div>
+        <p><strong>生命增加 -1</strong> (来自 <em>变量</em>) 每当球掉到球拍下面时，
+        就减少一条生命。</p>
+    </div>
+
+    <div class="step">
+    </div>
+
+    <!-- ============= PLACE IN ROOM ============= -->
+    <h2>把游戏控制器放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_breakout</code></li>
+            <li>把 <code>obj_game_controller</code> 放在房间里的任意位置
+            (它没有精灵，所以放在哪里都可以)</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <strong>别忘了！</strong>游戏控制器必须在房间里，生命和分数才会起作用。
+        即使看不见，它也必须在房间里。
+    </div>
+
+    <!-- ============= GAME OVER ============= -->
+    <h2>游戏结束和最高分</h2>
+    <p>现在生命用完后，球还会一直出现。让我们显示一条 <strong>游戏结束</strong> 的消息，
+    显示最高分表，然后关闭游戏。</p>
+
+    <div class="info">
+        <strong><code>没有生命了</code> 事件</strong> 会在玩家的生命变成 0 的那一刻自动运行。
+        你不需要自己检查 &mdash; 只要加入这个事件，引擎就会运行它。
+    </div>
+
+    <div class="step">
+        <ol>
+            <li>在对象编辑器中打开 <code>obj_game_controller</code></li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>加入第三个事件积木。在 <em>事件</em> 中选择 <strong>其他事件</strong>，
+                然后选择 <strong>没有生命了</strong></li>
+            <li>在里面按顺序放入这 3 个积木：</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">其他事件：没有生命了</span><br>
+            <span class="block block-output block-indent">显示消息 "Game Over!"</span><br>
+            <span class="block block-game block-indent">显示最高分</span><br>
+            <span class="block block-game block-indent">结束游戏</span>
+        </div>
+        <ul>
+            <li><strong>显示消息</strong> (来自 <em>外观</em>) &mdash; 显示“Game Over!”的画面</li>
+            <li><strong>显示最高分</strong> (来自 <em>变量</em>) &mdash; 显示最高分表，
+                如果玩家进了前几名，就询问名字</li>
+            <li><strong>结束游戏</strong> (来自 <em>控制</em>) &mdash; 关闭游戏窗口</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>顺序很重要！</strong>把 <em>显示最高分</em> 放在 <em>结束游戏</em> <strong>之前</strong>。
+        如果先结束游戏，最高分画面就来不及出现。
+    </div>
+
+    <div class="step">
+        <p>现在游戏控制器应该有 <strong>3 个事件积木</strong> (创建、绘制、没有生命了)。</p>
+    </div>
+
+    <!-- ============= FINAL TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">恭喜！测试你完成的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>用 <strong>左</strong> 和 <strong>右</strong> 方向键移动球拍</li>
+            <li>打掉所有的砖块就赢了！</li>
+            <li>别让球掉到球拍下面 &mdash; 你只有 3 条生命！</li>
+            <li>分数和生命显示在左上角</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>挑战的点子：</strong>
+        <ul>
+            <li>每种颜色的砖块分数不同 (红 = 40、橙 = 30、黄 = 20、绿 = 10)</li>
+            <li>砖块越少，球越快</li>
+            <li>加入第二关，砖块的排法不同</li>
+            <li>游戏结束时播放声音 (加到 <em>没有生命了</em> 事件里)</li>
+        </ul>
+    </div>
+</body>
+</html>

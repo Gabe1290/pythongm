@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 2：第一排砖块</h1>
+
+    <p>加入一些让球打掉的砖块！我们会用一个叫 <strong>父对象</strong> 的好办法，
+    这样以后加入更多颜色的砖块时，就不用重写碰撞代码。</p>
+
+    <!-- ============= SPRITE ============= -->
+    <h2>做出砖块精灵</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>spr_brick_red</code> 的精灵</li>
+        </ol>
+
+        <h3>方法 A &mdash; 自己画</h3>
+        <div class="option-box">
+            <ol>
+                <li>打开精灵编辑器，用 <strong>红色</strong> 画一个填满的长方形</li>
+                <li>大小：<strong>32&times;16 像素</strong></li>
+            </ol>
+        </div>
+
+        <h3>方法 B &mdash; 载入示例精灵</h3>
+        <div class="option-box">
+            <ol>
+                <li>右键点击 <code>spr_brick_red</code> &rarr; <strong>导入图像...</strong></li>
+                <li>选择 <code>Tutorials/04_breakout/assets/spr_brick_red.png</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ============= PARENT OBJECT ============= -->
+    <h2>做出父砖块对象</h2>
+    <p>父对象是一个模板。把它设为父对象的对象，会自动继承它的碰撞行为。
+    这样，“球碰到砖块”的代码只需要写 <strong>一次</strong>。</p>
+
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>obj_brick_parent</code> 的对象</li>
+            <li><strong>不需要精灵</strong> &mdash; 它是模板，不会出现在游戏里</li>
+            <li>勾选 <strong>实体</strong></li>
+        </ol>
+    </div>
+
+    <!-- ============= RED BRICK ============= -->
+    <h2>做出红砖块对象</h2>
+    <div class="step">
+        <ol>
+            <li>新建一个名为 <code>obj_brick_red</code> 的对象</li>
+            <li>把精灵设为 <code>spr_brick_red</code></li>
+            <li>把 <strong>父对象</strong> 设为 <code>obj_brick_parent</code></li>
+            <li>勾选 <strong>实体</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>设置父对象会怎样？</strong>球检查和 <code>obj_brick_parent</code> 的碰撞时，
+        也会发现和 <code>obj_brick_red</code> 以及以后加入的子砖块的碰撞。
+        一个碰撞事件就能处理所有颜色的砖块！
+    </div>
+
+    <!-- ============= BALL COLLISION ============= -->
+    <h2>给球加上和砖块的碰撞</h2>
+    <p>告诉球碰到砖块时该怎么做。</p>
+
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_ball</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页 &mdash; 你应该能看到已有的 5 个积木</li>
+            <li>加入这个新的事件积木：</li>
+        </ol>
+
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_brick_parent</span><br>
+            <span class="block block-move block-indent">垂直反向</span><br>
+            <span class="block block-instance block-indent">销毁另一个实例</span><br>
+            <span class="block block-score block-indent">分数增加 <span class="block-num">10</span></span>
+        </div>
+
+        <p>在里面放 3 个积木：</p>
+        <ul>
+            <li><strong>垂直反向</strong> (来自 <em>运动</em>) &mdash; 球会弹回</li>
+            <li><strong>销毁另一个实例</strong> (来自 <em>侦测</em>) &mdash; 销毁的是砖块，不是球！</li>
+            <li><strong>分数增加 10</strong> (来自 <em>变量</em>) &mdash; 得分</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <p>现在球应该有 <strong>6 个事件积木</strong>。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>要点：</strong>碰撞的对象是 <code>obj_brick_parent</code>，不是
+        <code>obj_brick_red</code>。所以以后加入的任何颜色的砖块都会自动起作用！
+    </div>
+
+    <!-- ============= UPDATE ROOM ============= -->
+    <h2>把砖块放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_breakout</code></li>
+            <li>在上方、两面侧墙之间，放一排 <code>obj_brick_red</code></li>
+            <li>打开 <strong>吸附到网格</strong> (32&times;16)，方便对齐</li>
+            <li>用红砖块填满整排</li>
+        </ol>
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>球应该会在砖块上弹回，并把砖块打掉</li>
+            <li>每块砖块让分数增加 10 分</li>
+            <li>试着打掉所有的砖块！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入几排五颜六色的砖块。
+    </div>
+</body>
+</html>

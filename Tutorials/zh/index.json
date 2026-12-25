@@ -36,6 +36,21 @@
         "03_goals_and_scoring.html",
         "04_score_display.html"
       ]
+    },
+    {
+      "title": "打砖块：砖块破坏游戏",
+      "folder": "04_breakout",
+      "description": "用球和球拍打掉砖块，做出经典的打砖块游戏",
+      "thumbnail": "thumbnails/04_breakout.png",
+      "pages": [
+        "01_introduction.html",
+        "02_sprites_basic.html",
+        "03_paddle_and_ball.html",
+        "04_first_room.html",
+        "05_first_bricks.html",
+        "06_more_bricks.html",
+        "07_game_controller.html"
+      ]
     }
   ]
 }

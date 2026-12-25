@@ -17,21 +17,20 @@
     </style>
 </head>
 <body>
-    <h1>Phase 1: Create the Room &mdash; Let's Play!</h1>
+    <h1>阶段 1：做出房间 &mdash; 来玩吧！</h1>
 
-    <p>Time to build the room and test your game! We'll place walls around the edges,
-    a death zone at the bottom, a paddle, and the ball.</p>
+    <p>做出房间，测试你的游戏！在四周放墙，在下面放死亡区，再放上球拍和球。</p>
 
-    <h2>Create the Room</h2>
+    <h2>做出房间</h2>
     <div class="step">
         <ol>
-            <li>Right-click on <strong>Rooms</strong> and select <strong>Create New Room</strong></li>
-            <li>Name it <code>room_breakout</code></li>
-            <li>Set size to <strong>640&times;480</strong> pixels</li>
+            <li>右键点击 <strong>房间</strong>，选择 <strong>新建房间...</strong></li>
+            <li>把它命名为 <code>room_breakout</code></li>
+            <li>把大小设为 <strong>640&times;480</strong> 像素</li>
         </ol>
     </div>
 
-    <h2>Room Layout</h2>
+    <h2>房间的布局</h2>
     <pre>
 S T T T T T T T T T T T T T T T T T T S
 S                                     S
@@ -50,61 +49,60 @@ T = Top Wall (obj_wall_top)
 D = Death Zone (obj_death_zone, invisible)
 (o) = Ball</pre>
 
-    <h2>Place the Objects</h2>
+    <h2>放置对象</h2>
 
-    <h3>1. Side Walls</h3>
+    <h3>1. 侧墙</h3>
     <div class="step">
-        <p>Place <code>obj_wall_side</code> along the <strong>left and right</strong> edges,
-        from top to bottom. Stack them vertically to form solid columns.</p>
+        <p>沿着 <strong>左边和右边</strong>，从上到下放 <code>obj_wall_side</code>。
+        竖着叠起来，做成没有空隙的柱子。</p>
     </div>
 
-    <h3>2. Top Wall</h3>
+    <h3>2. 顶墙</h3>
     <div class="step">
-        <p>Place <code>obj_wall_top</code> along the <strong>top</strong> edge,
-        between the side walls.</p>
+        <p>沿着 <strong>上边</strong>，在两面侧墙之间放 <code>obj_wall_top</code>。</p>
     </div>
 
-    <h3>3. Death Zone</h3>
+    <h3>3. 死亡区</h3>
     <div class="step">
-        <p>Place <code>obj_death_zone</code> along the <strong>bottom</strong> edge.
-        It will be invisible during gameplay &mdash; it catches the ball when it falls.</p>
+        <p>沿着 <strong>下边</strong> 放 <code>obj_death_zone</code>。
+        游戏中看不见它 &mdash; 它负责接住掉下来的球。</p>
     </div>
 
     <div class="highlight">
-        <strong>Important:</strong> There is NO wall at the bottom! The open bottom is where
-        the ball can escape. The invisible death zone detects when that happens.
+        <strong>重要：</strong>下面不要放墙！下面是空的，所以球可能会从那里掉下去。
+        看不见的死亡区会发现这一点。
     </div>
 
-    <h3>4. Paddle</h3>
+    <h3>4. 球拍</h3>
     <div class="step">
-        <p>Place <code>obj_paddle</code> near the bottom of the room, centered horizontally.</p>
+        <p>把 <code>obj_paddle</code> 放在房间的下方，水平居中。</p>
     </div>
 
-    <h3>5. Ball</h3>
+    <h3>5. 球</h3>
     <div class="step">
-        <p>Place <code>obj_ball</code> just above the paddle, near the center of the room.</p>
+        <p>把 <code>obj_ball</code> 放在球拍上方，靠近房间中央。</p>
     </div>
 
     <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Test Your Game!</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
         <ul>
-            <li>Use <strong>Left</strong> and <strong>Right</strong> arrow keys to move the paddle</li>
-            <li>The ball should bounce off the walls and the paddle</li>
-            <li>When the ball falls past the paddle, it respawns in the center</li>
+            <li>用 <strong>左</strong> 和 <strong>右</strong> 方向键移动球拍</li>
+            <li>球应该会在墙和球拍上弹回</li>
+            <li>球掉到球拍下面时，会重新出现在中央</li>
         </ul>
-        <p>If something isn't working, go back and check your Blockly blocks.
-        Your changes are saved automatically as you edit, so the paddle and ball blocks are already live.</p>
+        <p>如果有什么不对，回去检查 Blockly 积木。修改一编辑就会马上保存，
+        所以球拍和球的积木已经在工作了。</p>
     </div>
 
     <div class="highlight">
-        <strong>Well done!</strong> You already have a playable game with a bouncing ball.
-        Now let's make it more interesting by adding bricks to break!
+        <strong>做得好！</strong>你已经有了一个能玩的弹跳球游戏。
+        接下来加入要打掉的砖块，让它更好玩！
     </div>
 
     <div class="info">
-        Click "Next" to add your first row of bricks.
+        点击“下一页 ＞”，加入第一排砖块。
     </div>
 </body>
 </html>

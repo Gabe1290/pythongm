@@ -19,44 +19,44 @@
     </style>
 </head>
 <body>
-    <h1>Phase 1: Create the Sprites</h1>
+    <h1>阶段 1：做出精灵</h1>
 
-    <p>We'll start with just what we need for a bouncing ball game &mdash; no bricks yet!
-    For each sprite you can <strong>draw it yourself</strong> or <strong>load a sample image</strong>.</p>
+    <p>先只做弹跳球游戏需要的东西 &mdash; 还不做砖块！
+    每个精灵都可以 <strong>自己画</strong>，也可以 <strong>载入示例图像</strong>。</p>
 
     <table>
-        <tr><th>Sprite</th><th>Size</th><th>Description</th></tr>
-        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Small yellow circle</td></tr>
-        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>Wide blue rectangle</td></tr>
-        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Gray brick pattern</td></tr>
-        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>Dark rectangle (invisible in game)</td></tr>
+        <tr><th>精灵</th><th>大小</th><th>说明</th></tr>
+        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>黄色的小圆</td></tr>
+        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>蓝色的扁长方形</td></tr>
+        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>灰色的砖墙图案</td></tr>
+        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>深色的长方形 (游戏中看不见)</td></tr>
     </table>
 
     <!-- ================================================== -->
     <h2>spr_ball (16&times;16)</h2>
     <div class="step">
         <ol>
-            <li>In the Asset Tree, right-click on <strong>Sprites</strong> and select <strong>Create New Sprite</strong></li>
-            <li>Name it <code>spr_ball</code></li>
+            <li>在资源树中右键点击 <strong>精灵</strong>，选择 <strong>新建精灵...</strong></li>
+            <li>把它命名为 <code>spr_ball</code></li>
         </ol>
 
-        <h3>Option A &mdash; Draw it yourself</h3>
+        <h3>方法 A &mdash; 自己画</h3>
         <div class="option-box">
             <ol>
-                <li>Double-click <code>spr_ball</code> to open the Sprite Editor</li>
-                <li>Draw a small circle in a bright color like <strong>yellow</strong> or white</li>
-                <li>Keep the size at <strong>16&times;16 pixels</strong></li>
-                <li>Save your work with <strong>Ctrl+S</strong></li>
+                <li>双击 <code>spr_ball</code>，打开精灵编辑器</li>
+                <li>用 <strong>黄色</strong> 或白色等明亮的颜色画一个小圆</li>
+                <li>大小保持 <strong>16&times;16 像素</strong></li>
+                <li>按 <strong>Ctrl+S</strong> 保存</li>
             </ol>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprite</h3>
+        <h3>方法 B &mdash; 载入示例精灵</h3>
         <div class="option-box">
             <ol>
-                <li>Right-click on <code>spr_ball</code> in the Asset Tree</li>
-                <li>Select <strong>Import Image...</strong></li>
-                <li>Browse to <code>Tutorials/04_breakout/assets/</code> inside the PyGameMaker folder</li>
-                <li>Select <code>spr_ball.png</code> and click Open</li>
+                <li>在资源树中右键点击 <code>spr_ball</code></li>
+                <li>选择 <strong>导入图像...</strong></li>
+                <li>打开 PyGameMaker 文件夹中的 <code>Tutorials/04_breakout/assets/</code></li>
+                <li>选择 <code>spr_ball.png</code>，点击“打开”</li>
             </ol>
         </div>
     </div>
@@ -65,23 +65,23 @@
     <h2>spr_paddle (64&times;16)</h2>
     <div class="step">
         <ol>
-            <li>Create a new sprite named <code>spr_paddle</code></li>
+            <li>新建一个名为 <code>spr_paddle</code> 的精灵</li>
         </ol>
 
-        <h3>Option A &mdash; Draw it yourself</h3>
+        <h3>方法 A &mdash; 自己画</h3>
         <div class="option-box">
             <ol>
-                <li>Open the Sprite Editor and draw a wide, flat rectangle</li>
-                <li>Use a bright color like <strong>blue</strong></li>
-                <li>Size: <strong>64&times;16 pixels</strong></li>
+                <li>打开精灵编辑器，画一个又扁又长的长方形</li>
+                <li>用 <strong>蓝色</strong> 等明亮的颜色</li>
+                <li>大小：<strong>64&times;16 像素</strong></li>
             </ol>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprite</h3>
+        <h3>方法 B &mdash; 载入示例精灵</h3>
         <div class="option-box">
             <ol>
-                <li>Right-click <code>spr_paddle</code> &rarr; <strong>Import Image...</strong></li>
-                <li>Select <code>Tutorials/04_breakout/assets/spr_paddle.png</code></li>
+                <li>右键点击 <code>spr_paddle</code> &rarr; <strong>导入图像...</strong></li>
+                <li>选择 <code>Tutorials/04_breakout/assets/spr_paddle.png</code></li>
             </ol>
         </div>
     </div>
@@ -90,22 +90,22 @@
     <h2>spr_wall (32&times;32)</h2>
     <div class="step">
         <ol>
-            <li>Create a new sprite named <code>spr_wall</code></li>
+            <li>新建一个名为 <code>spr_wall</code> 的精灵</li>
         </ol>
 
-        <h3>Option A &mdash; Draw it yourself</h3>
+        <h3>方法 A &mdash; 自己画</h3>
         <div class="option-box">
             <ol>
-                <li>Draw a brick or stone pattern using <strong>gray</strong> colors</li>
-                <li>Size: <strong>32&times;32 pixels</strong></li>
+                <li>用 <strong>灰色</strong> 画砖块或石头的图案</li>
+                <li>大小：<strong>32&times;32 像素</strong></li>
             </ol>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprite</h3>
+        <h3>方法 B &mdash; 载入示例精灵</h3>
         <div class="option-box">
             <ol>
-                <li>Right-click <code>spr_wall</code> &rarr; <strong>Import Image...</strong></li>
-                <li>Select <code>Tutorials/04_breakout/assets/spr_wall.png</code></li>
+                <li>右键点击 <code>spr_wall</code> &rarr; <strong>导入图像...</strong></li>
+                <li>选择 <code>Tutorials/04_breakout/assets/spr_wall.png</code></li>
             </ol>
         </div>
     </div>
@@ -114,39 +114,37 @@
     <h2>spr_death_zone (32&times;32)</h2>
     <div class="step">
         <ol>
-            <li>Create a new sprite named <code>spr_death_zone</code></li>
+            <li>新建一个名为 <code>spr_death_zone</code> 的精灵</li>
         </ol>
 
-        <h3>Option A &mdash; Draw it yourself</h3>
+        <h3>方法 A &mdash; 自己画</h3>
         <div class="option-box">
             <ol>
-                <li>Draw a solid rectangle in any color (e.g. dark red)</li>
-                <li>Size: <strong>32&times;32 pixels</strong></li>
+                <li>用任意颜色 (例如深红色) 画一个填满的长方形</li>
+                <li>大小：<strong>32&times;32 像素</strong></li>
             </ol>
         </div>
 
-        <h3>Option B &mdash; Load the sample sprite</h3>
+        <h3>方法 B &mdash; 载入示例精灵</h3>
         <div class="option-box">
             <ol>
-                <li>Right-click <code>spr_death_zone</code> &rarr; <strong>Import Image...</strong></li>
-                <li>Select <code>Tutorials/04_breakout/assets/spr_death_zone.png</code></li>
+                <li>右键点击 <code>spr_death_zone</code> &rarr; <strong>导入图像...</strong></li>
+                <li>选择 <code>Tutorials/04_breakout/assets/spr_death_zone.png</code></li>
             </ol>
         </div>
     </div>
 
     <div class="info">
-        <strong>Learning point:</strong> The <strong>Import Image</strong> feature lets you load any PNG, GIF
-        or BMP file as a sprite. This is useful when you have artwork created in an external program
-        or sample assets provided with a tutorial.
+        <strong>提示：</strong>用 <strong>导入图像</strong> 可以把 PNG、GIF 或 BMP 文件载入为精灵。
+        想用在其他程序里画的图，或者用教程附带的示例时，这很方便。
     </div>
 
     <div class="highlight">
-        <strong>That's it for now!</strong> We only need 4 sprites to get started.
-        We'll add the brick sprites later when we need them.
+        <strong>现在这样就够了！</strong>开始只需要 4 个精灵。砖块的精灵等需要时再加。
     </div>
 
     <div class="info">
-        Click "Next" to create the objects and program the paddle and ball.
+        点击“下一页 ＞”，做出对象，并为球拍和球编程。
     </div>
 </body>
 </html>

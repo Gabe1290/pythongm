@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+        table { border-collapse: collapse; margin: 8px 0; }
+        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+    <h1>阶段 3：更多排砖块</h1>
+
+    <p>再加入 3 排五颜六色的砖块！多亏了父对象，球的代码完全不用改 &mdash;
+    新颜色的砖块会自动继承碰撞行为。</p>
+
+    <!-- ============= SPRITES ============= -->
+    <h2>做出新的砖块精灵</h2>
+    <p>新建 3 个精灵。每个都画一个填满的长方形，或者导入示例图像：</p>
+
+    <div class="step">
+        <table>
+            <tr><th>精灵</th><th>大小</th><th>颜色</th><th>示例文件</th></tr>
+            <tr><td><code>spr_brick_orange</code></td><td>32&times;16</td><td>橙色</td><td><code>spr_brick_orange.png</code></td></tr>
+            <tr><td><code>spr_brick_yellow</code></td><td>32&times;16</td><td>黄色</td><td><code>spr_brick_yellow.png</code></td></tr>
+            <tr><td><code>spr_brick_green</code></td><td>32&times;16</td><td>绿色</td><td><code>spr_brick_green.png</code></td></tr>
+        </table>
+
+        <h3>方法 A &mdash; 自己画</h3>
+        <div class="option-box">
+            <p>为每个精灵打开精灵编辑器，用对应的颜色画一个填满的长方形。
+            大小：<strong>32&times;16 像素</strong>。</p>
+        </div>
+
+        <h3>方法 B &mdash; 载入示例精灵</h3>
+        <div class="option-box">
+            <p>右键点击每个精灵 &rarr; 选择 <strong>导入图像...</strong>，
+            然后从 <code>Tutorials/04_breakout/assets/</code> 中选择对应的文件。</p>
+        </div>
+    </div>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>做出新的砖块对象</h2>
+    <p>所有砖块都用同一个父对象，所以球的碰撞代码对所有砖块都有效。</p>
+
+    <div class="step">
+        <p>为每种新颜色的砖块：</p>
+        <ol>
+            <li>用下面的名字和精灵创建对象</li>
+            <li>把 <strong>父对象</strong> 设为 <code>obj_brick_parent</code></li>
+            <li>勾选 <strong>实体</strong></li>
+        </ol>
+        <table>
+            <tr><th>对象</th><th>精灵</th><th>父对象</th></tr>
+            <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        <strong>不需要编程！</strong>所有砖块都有同一个父对象 (<code>obj_brick_parent</code>)，
+        所以球已经知道怎样在它们上面弹回并打掉它们。这就是父对象的力量！
+    </div>
+
+    <!-- ============= UPDATE ROOM ============= -->
+    <h2>把几排砖块放进房间</h2>
+    <div class="step">
+        <ol>
+            <li>打开 <code>room_breakout</code></li>
+            <li>在房间上方排出 4 排砖块：</li>
+        </ol>
+    </div>
+
+    <pre>
+S T T T T T T T T T T T T T T T T T T S
+S                                     S
+S   [R][R][R][R][R][R][R][R][R][R]    S
+S   [O][O][O][O][O][O][O][O][O][O]    S
+S   [Y][Y][Y][Y][Y][Y][Y][Y][Y][Y]    S
+S   [G][G][G][G][G][G][G][G][G][G]    S
+S                                     S
+S                                     S
+S                (o)                  S
+S                                     S
+S            [==PADDLE==]             S
+D D D D D D D D D D D D D D D D D D D D
+
+R = Red   O = Orange   Y = Yellow   G = Green</pre>
+
+    <div class="step">
+        <ul>
+            <li><strong>第 1 排：</strong>红砖块 (<code>obj_brick_red</code>)</li>
+            <li><strong>第 2 排：</strong>橙砖块 (<code>obj_brick_orange</code>)</li>
+            <li><strong>第 3 排：</strong>黄砖块 (<code>obj_brick_yellow</code>)</li>
+            <li><strong>第 4 排：</strong>绿砖块 (<code>obj_brick_green</code>)</li>
+        </ul>
+        <p>用 <strong>吸附到网格</strong> (32&times;16) 来对齐。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>小窍门：</strong>砖块大小一样 (32&times;16)，就能整齐地排成一排！
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>4 种颜色的砖块被球碰到时都应该会被打掉</li>
+            <li>每块砖块 10 分</li>
+            <li>试着清掉所有的砖块排！</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>挑战：</strong>现在每块砖块都是 10 分。在经典的打砖块里，越上面的排越难打到，
+        所以分数也越高。你可以为每种颜色设定不同的分数 &mdash; 不过在那之前，
+        先加入一个管理生命并显示分数的游戏控制器吧！
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入游戏控制器。
+    </div>
+</body>
+</html>

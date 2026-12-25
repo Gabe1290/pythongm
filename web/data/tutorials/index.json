@@ -596,8 +596,8 @@
    },
    {
     "folder": "04_breakout",
-    "title": "Breakout: Brick Breaker",
-    "description": "Build a classic brick-breaking arcade game",
+    "title": "打砖块：砖块破坏游戏",
+    "description": "用球和球拍打掉砖块，做出经典的打砖块游戏",
     "pages": [
      "01_introduction.html",
      "02_sprites_basic.html",

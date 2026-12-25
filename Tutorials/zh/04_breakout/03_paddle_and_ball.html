@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        /* Blockly block styles */
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：对象、球拍和球</h1>
+
+    <p>做出游戏的对象并为它们编程，这样马上就能测试游戏！</p>
+
+    <!-- ============= OBJECTS ============= -->
+    <h2>做出对象</h2>
+    <p>我们需要两种墙，这样球才知道该往哪个方向弹回。</p>
+
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>创建 <code>obj_wall_side</code> &mdash; 精灵：<code>spr_wall</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_wall_top</code> &mdash; 精灵：<code>spr_wall</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_paddle</code> &mdash; 精灵：<code>spr_paddle</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_ball</code> &mdash; 精灵：<code>spr_ball</code>，实体 <strong>不要勾选</strong></li>
+            <li>创建 <code>obj_death_zone</code> &mdash; 精灵：<code>spr_death_zone</code>，取消勾选 <strong>可见</strong></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>为什么要两种墙？</strong>球碰到侧墙时，反转水平方向；碰到顶墙时，反转垂直方向。
+        分成两个对象，就能分别编写弹回的方式！
+    </div>
+
+    <!-- ============= PADDLE ============= -->
+    <h2>为球拍编程</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_paddle</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>怎样使用 Blockly：</strong>把积木从左边的工具箱拖到工作区。
+        把动作积木放进事件积木里，决定会发生什么。积木一编辑就会马上保存到事件面板。
+    </div>
+
+    <h2>向左移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：左方向键 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">-8</span></span>
+        </div>
+        <p>在 <em>事件</em> 中找到 <strong>键盘 (按住)</strong>，选择 <strong>左方向键</strong>。
+        然后从 <em>运动</em> 中把 <strong>将水平速度设为</strong> 放进去，输入 <strong>-8</strong> (负数 = 向左)。</p>
+    </div>
+
+    <h2>向右移动</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：右方向键 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">8</span></span>
+        </div>
+        <p>和上面一样，但选择 <strong>右方向键</strong>，输入 <strong>8</strong> (正数 = 向右)。</p>
+    </div>
+
+    <h2>不按键时停下</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+        <p>这样松开按键时，球拍就不会一直滑下去。</p>
+    </div>
+
+    <h2>在侧墙处停下</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_wall_side</span><br>
+            <span class="block block-move block-indent">停止移动</span>
+        </div>
+        <p>球拍会留在游戏区域里。</p>
+    </div>
+
+    <div class="step">
+        <p>你现在应该有 <strong>4 个事件积木</strong>。</p>
+    </div>
+
+    <!-- ============= BALL ============= -->
+    <h2>为球编程</h2>
+    <div class="step">
+        <ol>
+            <li>双击 <code>obj_ball</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+        </ol>
+    </div>
+
+    <h2>让球动起来</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">3</span></span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">-3</span></span>
+        </div>
+        <p><strong>当被创建时</strong> 事件在游戏开始时只运行一次。
+        设定两个速度后，球会斜着向上移动。</p>
+    </div>
+
+    <div class="info">
+        <strong>为什么要两个速度？</strong>水平速度 (3) 让球横着移动，垂直速度 (-3) 让球向上移动
+        (负数 = 向上)。两个合在一起，球就会斜着移动！
+    </div>
+
+    <h2>在侧墙弹回</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_wall_side</span><br>
+            <span class="block block-move block-indent">水平反向</span>
+        </div>
+        <p>球碰到侧墙时，会反转左右方向。</p>
+    </div>
+
+    <h2>在顶墙弹回</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_wall_top</span><br>
+            <span class="block block-move block-indent">垂直反向</span>
+        </div>
+        <p>球碰到顶墙时，会向下弹回。</p>
+    </div>
+
+    <h2>在球拍上弹回</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_paddle</span><br>
+            <span class="block block-move block-indent">垂直反向</span>
+        </div>
+        <p>和顶墙一样 &mdash; 球会向上弹回。</p>
+    </div>
+
+    <h2>球掉出屏幕</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block block-event">当碰到 obj_death_zone</span><br>
+            <span class="block block-move block-indent">跳到 x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+        </div>
+        <p>球碰到下面的“死亡区”时，会重新出现在球拍上方。
+        生命以后再加 &mdash; 现在球只是回来而已！</p>
+    </div>
+
+    <div class="step">
+        <p>你现在应该有 <strong>5 个事件积木</strong>。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>弹回的原理：</strong>球总是斜着移动。碰到竖直的面 (侧墙) 时，反转水平移动；
+        碰到水平的面 (顶墙、球拍) 时，反转垂直移动。这样就能逼真地弹回！
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，做出房间，玩你的游戏！
+    </div>
+</body>
+</html>

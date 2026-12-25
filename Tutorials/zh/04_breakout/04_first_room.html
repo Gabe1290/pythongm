@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        h3 { color: #7f8c8d; font-size: 13px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+        ol li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>阶段 1：做出房间 &mdash; 来玩吧！</h1>
+
+    <p>做出房间，测试你的游戏！在四周放墙，在下面放死亡区，再放上球拍和球。</p>
+
+    <h2>做出房间</h2>
+    <div class="step">
+        <ol>
+            <li>右键点击 <strong>房间</strong>，选择 <strong>新建房间...</strong></li>
+            <li>把它命名为 <code>room_breakout</code></li>
+            <li>把大小设为 <strong>640&times;480</strong> 像素</li>
+        </ol>
+    </div>
+
+    <h2>房间的布局</h2>
+    <pre>
+S T T T T T T T T T T T T T T T T T T S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                                     S
+S                (o)                  S
+S                                     S
+S            [==PADDLE==]             S
+D D D D D D D D D D D D D D D D D D D D
+
+S = Side Wall (obj_wall_side)
+T = Top Wall (obj_wall_top)
+D = Death Zone (obj_death_zone, invisible)
+(o) = Ball</pre>
+
+    <h2>放置对象</h2>
+
+    <h3>1. 侧墙</h3>
+    <div class="step">
+        <p>沿着 <strong>左边和右边</strong>，从上到下放 <code>obj_wall_side</code>。
+        竖着叠起来，做成没有空隙的柱子。</p>
+    </div>
+
+    <h3>2. 顶墙</h3>
+    <div class="step">
+        <p>沿着 <strong>上边</strong>，在两面侧墙之间放 <code>obj_wall_top</code>。</p>
+    </div>
+
+    <h3>3. 死亡区</h3>
+    <div class="step">
+        <p>沿着 <strong>下边</strong> 放 <code>obj_death_zone</code>。
+        游戏中看不见它 &mdash; 它负责接住掉下来的球。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>重要：</strong>下面不要放墙！下面是空的，所以球可能会从那里掉下去。
+        看不见的死亡区会发现这一点。
+    </div>
+
+    <h3>4. 球拍</h3>
+    <div class="step">
+        <p>把 <code>obj_paddle</code> 放在房间的下方，水平居中。</p>
+    </div>
+
+    <h3>5. 球</h3>
+    <div class="step">
+        <p>把 <code>obj_ball</code> 放在球拍上方，靠近房间中央。</p>
+    </div>
+
+    <!-- ============= TEST ============= -->
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">测试你的游戏！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
+        <ul>
+            <li>用 <strong>左</strong> 和 <strong>右</strong> 方向键移动球拍</li>
+            <li>球应该会在墙和球拍上弹回</li>
+            <li>球掉到球拍下面时，会重新出现在中央</li>
+        </ul>
+        <p>如果有什么不对，回去检查 Blockly 积木。修改一编辑就会马上保存，
+        所以球拍和球的积木已经在工作了。</p>
+    </div>
+
+    <div class="highlight">
+        <strong>做得好！</strong>你已经有了一个能玩的弹跳球游戏。
+        接下来加入要打掉的砖块，让它更好玩！
+    </div>
+
+    <div class="info">
+        点击“下一页 ＞”，加入第一排砖块。
+    </div>
+</body>
+</html>

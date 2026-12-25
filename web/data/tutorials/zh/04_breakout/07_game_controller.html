@@ -26,162 +26,157 @@
     </style>
 </head>
 <body>
-    <h1>Phase 4: Game Controller</h1>
+    <h1>阶段 4：游戏控制器</h1>
 
-    <p>The final step! We'll add an invisible game controller that manages lives,
-    displays the score on screen, and makes the ball lose a life when it falls.</p>
+    <p>最后一步！加入一个看不见的游戏控制器，它管理生命、在屏幕上显示分数，
+    并在球掉下去时减少一条生命。</p>
 
     <!-- ============= CREATE OBJECT ============= -->
-    <h2>Create the Game Controller Object</h2>
+    <h2>做出游戏控制器对象</h2>
     <div class="step">
         <ol>
-            <li>Create a new object named <code>obj_game_controller</code></li>
-            <li><strong>No sprite needed</strong> (leave it empty)</li>
-            <li>Leave Solid <strong>unchecked</strong></li>
+            <li>新建一个名为 <code>obj_game_controller</code> 的对象</li>
+            <li><strong>不需要精灵</strong> (保持空白)</li>
+            <li>实体保持 <strong>不勾选</strong></li>
         </ol>
     </div>
 
     <div class="info">
-        <strong>What is a game controller?</strong> It's an invisible object that manages
-        things like score and lives. Since it has no sprite, it doesn't appear
-        in the game &mdash; it just works in the background.
+        <strong>什么是游戏控制器？</strong>它是一个管理分数和生命等的看不见的对象。
+        它没有精灵，所以不会出现在游戏里 &mdash; 只在幕后工作。
     </div>
 
     <!-- ============= INITIALIZE ============= -->
-    <h2>Initialize Lives and Score</h2>
+    <h2>初始化生命和分数</h2>
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_game_controller</code> to open the Object Editor</li>
-            <li>Click the <strong>Blockly</strong> tab</li>
-            <li>Build these blocks:</li>
+            <li>双击 <code>obj_game_controller</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>搭出下面的积木：</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-score block-indent">Set lives to <span class="block-num">3</span></span><br>
-            <span class="block block-score block-indent">Set score to <span class="block-num">0</span></span>
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-score block-indent">将生命设为 <span class="block-num">3</span></span><br>
+            <span class="block block-score block-indent">将分数设为 <span class="block-num">0</span></span>
         </div>
-        <p>The <strong>When created</strong> event runs once when the game starts.
-        It gives the player 3 lives and resets the score to zero.</p>
+        <p><strong>当被创建时</strong> 事件在游戏开始时只运行一次。
+        它给玩家 3 条生命，并把分数归零。</p>
     </div>
 
     <!-- ============= DRAW ============= -->
-    <h2>Display Score and Lives</h2>
+    <h2>显示分数和生命</h2>
     <div class="step">
-        <p>Add a second event block to show the score and lives on screen:</p>
+        <p>加入第二个事件积木，在屏幕上显示分数和生命：</p>
         <div class="blockly-group">
-            <span class="block block-event">When drawing</span><br>
-            <span class="block block-score block-indent">Draw score at x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
-            <span class="block block-score block-indent">Draw lives at x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
+            <span class="block block-event">当绘制时</span><br>
+            <span class="block block-score block-indent">绘制分数 x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
+            <span class="block block-score block-indent">绘制生命 x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
         </div>
-        <p>The <strong>When drawing</strong> event runs every frame. It paints the score and lives text on screen.</p>
+        <p><strong>当绘制时</strong> 事件每一帧都会运行，在屏幕上画出分数和生命的文字。</p>
     </div>
 
     <div class="step">
-        <p>You should have <strong>2 event blocks</strong>.</p>
+        <p>你现在应该有 <strong>2 个事件积木</strong>。</p>
     </div>
 
     <!-- ============= UPDATE BALL ============= -->
-    <h2>Update the Ball: Lose a Life</h2>
-    <p>Currently, the ball just respawns when it falls. Let's make it subtract a life too.</p>
+    <h2>修改球：减少生命</h2>
+    <p>现在球掉下去时只是重新出现。让它也减少一条生命吧。</p>
 
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_ball</code> to open the Object Editor</li>
-            <li>Click the <strong>Blockly</strong> tab</li>
-            <li>Find the <strong>collision with obj_death_zone</strong> event block</li>
-            <li>Add a new block <strong>before</strong> the jump block:</li>
+            <li>双击 <code>obj_ball</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>找到 <strong>碰到 obj_death_zone</strong> 的事件积木</li>
+            <li>在跳转积木 <strong>之前</strong> 加入一个新积木：</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_death_zone</span><br>
-            <span class="block block-score block-indent">Add to lives <span class="block-num">-1</span></span><br>
-            <span class="block block-move block-indent">Jump to x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+            <span class="block block-event">当碰到 obj_death_zone</span><br>
+            <span class="block block-score block-indent">生命增加 <span class="block-num">-1</span></span><br>
+            <span class="block block-move block-indent">跳到 x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
         </div>
-        <p><strong>Add to lives -1</strong> (from <em>Variables</em>) subtracts one life
-        each time the ball falls past the paddle.</p>
+        <p><strong>生命增加 -1</strong> (来自 <em>变量</em>) 每当球掉到球拍下面时，
+        就减少一条生命。</p>
     </div>
 
     <div class="step">
     </div>
 
     <!-- ============= PLACE IN ROOM ============= -->
-    <h2>Place the Game Controller in the Room</h2>
+    <h2>把游戏控制器放进房间</h2>
     <div class="step">
         <ol>
-            <li>Open <code>room_breakout</code></li>
-            <li>Place <code>obj_game_controller</code> anywhere in the room
-            (it has no sprite, so location doesn't matter)</li>
+            <li>打开 <code>room_breakout</code></li>
+            <li>把 <code>obj_game_controller</code> 放在房间里的任意位置
+            (它没有精灵，所以放在哪里都可以)</li>
         </ol>
     </div>
 
     <div class="highlight">
-        <strong>Don't forget!</strong> The game controller must be in the room for lives and score to work.
-        Even though it's invisible, it needs to exist in the room.
+        <strong>别忘了！</strong>游戏控制器必须在房间里，生命和分数才会起作用。
+        即使看不见，它也必须在房间里。
     </div>
 
     <!-- ============= GAME OVER ============= -->
-    <h2>Game Over and Highscore</h2>
-    <p>Right now, when the player runs out of lives the ball just keeps respawning
-    forever. Let's make the game show a <strong>Game Over</strong> message, display
-    the highscore table, and then close.</p>
+    <h2>游戏结束和最高分</h2>
+    <p>现在生命用完后，球还会一直出现。让我们显示一条 <strong>游戏结束</strong> 的消息，
+    显示最高分表，然后关闭游戏。</p>
 
     <div class="info">
-        <strong>The <code>No More Lives</code> event</strong> runs automatically the
-        moment the player's lives drop to zero. You don't have to check for it yourself
-        &mdash; just add the event and the engine will trigger it.
+        <strong><code>没有生命了</code> 事件</strong> 会在玩家的生命变成 0 的那一刻自动运行。
+        你不需要自己检查 &mdash; 只要加入这个事件，引擎就会运行它。
     </div>
 
     <div class="step">
         <ol>
-            <li>Open <code>obj_game_controller</code> in the Object Editor</li>
-            <li>Click the <strong>Blockly</strong> tab</li>
-            <li>Add a third event block. From <em>Events</em>, pick <strong>Other event</strong>
-                and choose <strong>No More Lives</strong></li>
-            <li>Snap these three blocks inside it, in order:</li>
+            <li>在对象编辑器中打开 <code>obj_game_controller</code></li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
+            <li>加入第三个事件积木。在 <em>事件</em> 中选择 <strong>其他事件</strong>，
+                然后选择 <strong>没有生命了</strong></li>
+            <li>在里面按顺序放入这 3 个积木：</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Other event: No More Lives</span><br>
-            <span class="block block-output block-indent">Show message "Game Over!"</span><br>
-            <span class="block block-game block-indent">Show High-Score Table</span><br>
-            <span class="block block-game block-indent">End Game</span>
+            <span class="block block-event">其他事件：没有生命了</span><br>
+            <span class="block block-output block-indent">显示消息 "Game Over!"</span><br>
+            <span class="block block-game block-indent">显示最高分</span><br>
+            <span class="block block-game block-indent">结束游戏</span>
         </div>
         <ul>
-            <li><strong>Show message</strong> (from <em>Looks</em>) &mdash; pops a "Game Over!" dialog</li>
-            <li><strong>Show High-Score Table</strong> (from <em>Variables</em>) &mdash; displays the highscore table
-                and, if the player made the top list, asks for their name</li>
-            <li><strong>End Game</strong> (from <em>Control</em>) &mdash; closes the game window</li>
+            <li><strong>显示消息</strong> (来自 <em>外观</em>) &mdash; 显示“Game Over!”的画面</li>
+            <li><strong>显示最高分</strong> (来自 <em>变量</em>) &mdash; 显示最高分表，
+                如果玩家进了前几名，就询问名字</li>
+            <li><strong>结束游戏</strong> (来自 <em>控制</em>) &mdash; 关闭游戏窗口</li>
         </ul>
     </div>
 
     <div class="highlight">
-        <strong>Order matters!</strong> Put <em>Show High-Score Table</em> <strong>before</strong>
-        <em>End Game</em>. If you end the game first, the highscore dialog never gets a
-        chance to appear.
+        <strong>顺序很重要！</strong>把 <em>显示最高分</em> 放在 <em>结束游戏</em> <strong>之前</strong>。
+        如果先结束游戏，最高分画面就来不及出现。
     </div>
 
     <div class="step">
-        <p>You should now have <strong>3 event blocks</strong> on the game controller
-        (Create, Draw, No More Lives).</p>
+        <p>现在游戏控制器应该有 <strong>3 个事件积木</strong> (创建、绘制、没有生命了)。</p>
     </div>
 
     <!-- ============= FINAL TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Congratulations! Test Your Final Game!</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">恭喜！测试你完成的游戏！</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Press F5 to play!</strong></p>
+        <p style="font-size: 16px; text-align: center;"><strong>按 F5 来玩！</strong></p>
         <ul>
-            <li>Use <strong>Left</strong> and <strong>Right</strong> arrow keys to move the paddle</li>
-            <li>Break all the bricks to win!</li>
-            <li>Don't let the ball fall past the paddle &mdash; you only have 3 lives!</li>
-            <li>Watch your score and lives in the top-left corner</li>
+            <li>用 <strong>左</strong> 和 <strong>右</strong> 方向键移动球拍</li>
+            <li>打掉所有的砖块就赢了！</li>
+            <li>别让球掉到球拍下面 &mdash; 你只有 3 条生命！</li>
+            <li>分数和生命显示在左上角</li>
         </ul>
     </div>
 
     <div class="highlight">
-        <strong>Challenge Ideas:</strong>
+        <strong>挑战的点子：</strong>
         <ul>
-            <li>Give different colored bricks different point values (red = 40, orange = 30, yellow = 20, green = 10)</li>
-            <li>Make the ball speed up as bricks are destroyed</li>
-            <li>Add a second level with a different brick layout</li>
-            <li>Play a sound when the game ends (add it to the <em>No More Lives</em> event)</li>
+            <li>每种颜色的砖块分数不同 (红 = 40、橙 = 30、黄 = 20、绿 = 10)</li>
+            <li>砖块越少，球越快</li>
+            <li>加入第二关，砖块的排法不同</li>
+            <li>游戏结束时播放声音 (加到 <em>没有生命了</em> 事件里)</li>
         </ul>
     </div>
 </body>

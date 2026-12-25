@@ -22,162 +22,158 @@
     </style>
 </head>
 <body>
-    <h1>Phase 1: Objects, Paddle and Ball</h1>
+    <h1>阶段 1：对象、球拍和球</h1>
 
-    <p>Let's create the game objects and program them so we can test the game quickly!</p>
+    <p>做出游戏的对象并为它们编程，这样马上就能测试游戏！</p>
 
     <!-- ============= OBJECTS ============= -->
-    <h2>Create the Objects</h2>
-    <p>We need two different wall types so the ball knows which direction to bounce.</p>
+    <h2>做出对象</h2>
+    <p>我们需要两种墙，这样球才知道该往哪个方向弹回。</p>
 
     <div class="step">
         <ol>
-            <li>Right-click on <strong>Objects</strong> &rarr; <strong>Create New Object</strong></li>
-            <li>Create <code>obj_wall_side</code> &mdash; sprite: <code>spr_wall</code>, check <strong>Solid</strong></li>
-            <li>Create <code>obj_wall_top</code> &mdash; sprite: <code>spr_wall</code>, check <strong>Solid</strong></li>
-            <li>Create <code>obj_paddle</code> &mdash; sprite: <code>spr_paddle</code>, check <strong>Solid</strong></li>
-            <li>Create <code>obj_ball</code> &mdash; sprite: <code>spr_ball</code>, leave Solid <strong>unchecked</strong></li>
-            <li>Create <code>obj_death_zone</code> &mdash; sprite: <code>spr_death_zone</code>, uncheck <strong>Visible</strong></li>
+            <li>右键点击 <strong>对象</strong> &rarr; <strong>新建对象...</strong></li>
+            <li>创建 <code>obj_wall_side</code> &mdash; 精灵：<code>spr_wall</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_wall_top</code> &mdash; 精灵：<code>spr_wall</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_paddle</code> &mdash; 精灵：<code>spr_paddle</code>，勾选 <strong>实体</strong></li>
+            <li>创建 <code>obj_ball</code> &mdash; 精灵：<code>spr_ball</code>，实体 <strong>不要勾选</strong></li>
+            <li>创建 <code>obj_death_zone</code> &mdash; 精灵：<code>spr_death_zone</code>，取消勾选 <strong>可见</strong></li>
         </ol>
     </div>
 
     <div class="info">
-        <strong>Why two wall types?</strong> When the ball hits a side wall, it reverses its
-        horizontal direction. When it hits the top wall, it reverses its vertical direction.
-        Using two objects lets us program different bounce behaviors!
+        <strong>为什么要两种墙？</strong>球碰到侧墙时，反转水平方向；碰到顶墙时，反转垂直方向。
+        分成两个对象，就能分别编写弹回的方式！
     </div>
 
     <!-- ============= PADDLE ============= -->
-    <h2>Program the Paddle</h2>
+    <h2>为球拍编程</h2>
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_paddle</code> to open the Object Editor</li>
-            <li>Click the <strong>Blockly</strong> tab</li>
+            <li>双击 <code>obj_paddle</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
         </ol>
     </div>
 
     <div class="info">
-        <strong>How Blockly works:</strong> Drag blocks from the toolbox on the left into the workspace.
-        Snap action blocks inside event blocks to define what happens.
-        Your blocks are saved to the events panel automatically as you edit.
+        <strong>怎样使用 Blockly：</strong>把积木从左边的工具箱拖到工作区。
+        把动作积木放进事件积木里，决定会发生什么。积木一编辑就会马上保存到事件面板。
     </div>
 
-    <h2>Move Left</h2>
+    <h2>向左移动</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Left Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set horizontal speed to <span class="block-num">-8</span></span>
+            <span class="block block-event">键盘：左方向键 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">-8</span></span>
         </div>
-        <p>Find <strong>Keyboard (held)</strong> in <em>Events</em>, select <strong>Left Arrow</strong>.
-        Then snap <strong>Set Horizontal Speed</strong> from <em>Motion</em> inside.
-        Type <strong>-8</strong> (negative = left).</p>
+        <p>在 <em>事件</em> 中找到 <strong>键盘 (按住)</strong>，选择 <strong>左方向键</strong>。
+        然后从 <em>运动</em> 中把 <strong>将水平速度设为</strong> 放进去，输入 <strong>-8</strong> (负数 = 向左)。</p>
     </div>
 
-    <h2>Move Right</h2>
+    <h2>向右移动</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: Right Arrow (held)</span><br>
-            <span class="block block-move block-indent">Set horizontal speed to <span class="block-num">8</span></span>
+            <span class="block block-event">键盘：右方向键 (按住)</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">8</span></span>
         </div>
-        <p>Same as above, but choose <strong>Right Arrow</strong> and type <strong>8</strong> (positive = right).</p>
+        <p>和上面一样，但选择 <strong>右方向键</strong>，输入 <strong>8</strong> (正数 = 向右)。</p>
     </div>
 
-    <h2>Stop When No Key Pressed</h2>
+    <h2>不按键时停下</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Keyboard: No key</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">键盘：无按键</span><br>
+            <span class="block block-move block-indent">停止移动</span>
         </div>
-        <p>This prevents the paddle from sliding forever when you release the key.</p>
+        <p>这样松开按键时，球拍就不会一直滑下去。</p>
     </div>
 
-    <h2>Stop at Side Walls</h2>
+    <h2>在侧墙处停下</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall_side</span><br>
-            <span class="block block-move block-indent">Stop movement</span>
+            <span class="block block-event">当碰到 obj_wall_side</span><br>
+            <span class="block block-move block-indent">停止移动</span>
         </div>
-        <p>This keeps the paddle inside the play area.</p>
+        <p>球拍会留在游戏区域里。</p>
     </div>
 
     <div class="step">
-        <p>You should have <strong>4 event blocks</strong>.</p>
+        <p>你现在应该有 <strong>4 个事件积木</strong>。</p>
     </div>
 
     <!-- ============= BALL ============= -->
-    <h2>Program the Ball</h2>
+    <h2>为球编程</h2>
     <div class="step">
         <ol>
-            <li>Double-click <code>obj_ball</code> to open the Object Editor</li>
-            <li>Click the <strong>Blockly</strong> tab</li>
+            <li>双击 <code>obj_ball</code>，打开对象编辑器</li>
+            <li>点击 <strong>Blockly</strong> 标签页</li>
         </ol>
     </div>
 
-    <h2>Start the Ball Moving</h2>
+    <h2>让球动起来</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When created</span><br>
-            <span class="block block-move block-indent">Set horizontal speed to <span class="block-num">3</span></span><br>
-            <span class="block block-move block-indent">Set vertical speed to <span class="block-num">-3</span></span>
+            <span class="block block-event">当被创建时</span><br>
+            <span class="block block-move block-indent">将水平速度设为 <span class="block-num">3</span></span><br>
+            <span class="block block-move block-indent">将垂直速度设为 <span class="block-num">-3</span></span>
         </div>
-        <p>The <strong>When created</strong> event runs once when the game starts.
-        Setting both speeds makes the ball move diagonally upward.</p>
+        <p><strong>当被创建时</strong> 事件在游戏开始时只运行一次。
+        设定两个速度后，球会斜着向上移动。</p>
     </div>
 
     <div class="info">
-        <strong>Why two speeds?</strong> Horizontal speed (3) moves the ball sideways.
-        Vertical speed (-3) moves it upward (negative = up). Together, the ball moves diagonally!
+        <strong>为什么要两个速度？</strong>水平速度 (3) 让球横着移动，垂直速度 (-3) 让球向上移动
+        (负数 = 向上)。两个合在一起，球就会斜着移动！
     </div>
 
-    <h2>Bounce Off Side Walls</h2>
+    <h2>在侧墙弹回</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall_side</span><br>
-            <span class="block block-move block-indent">Reverse horizontal movement</span>
+            <span class="block block-event">当碰到 obj_wall_side</span><br>
+            <span class="block block-move block-indent">水平反向</span>
         </div>
-        <p>The ball reverses its left/right direction when hitting a side wall.</p>
+        <p>球碰到侧墙时，会反转左右方向。</p>
     </div>
 
-    <h2>Bounce Off Top Wall</h2>
+    <h2>在顶墙弹回</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_wall_top</span><br>
-            <span class="block block-move block-indent">Reverse vertical movement</span>
+            <span class="block block-event">当碰到 obj_wall_top</span><br>
+            <span class="block block-move block-indent">垂直反向</span>
         </div>
-        <p>The ball bounces downward when hitting the top wall.</p>
+        <p>球碰到顶墙时，会向下弹回。</p>
     </div>
 
-    <h2>Bounce Off Paddle</h2>
+    <h2>在球拍上弹回</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_paddle</span><br>
-            <span class="block block-move block-indent">Reverse vertical movement</span>
+            <span class="block block-event">当碰到 obj_paddle</span><br>
+            <span class="block block-move block-indent">垂直反向</span>
         </div>
-        <p>Same as the top wall &mdash; the ball bounces back upward.</p>
+        <p>和顶墙一样 &mdash; 球会向上弹回。</p>
     </div>
 
-    <h2>Ball Falls Off Screen</h2>
+    <h2>球掉出屏幕</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">When colliding with obj_death_zone</span><br>
-            <span class="block block-move block-indent">Jump to x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+            <span class="block block-event">当碰到 obj_death_zone</span><br>
+            <span class="block block-move block-indent">跳到 x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
         </div>
-        <p>When the ball hits the death zone at the bottom, it respawns above the paddle.
-        We'll add lives later &mdash; for now, the ball just comes back!</p>
+        <p>球碰到下面的“死亡区”时，会重新出现在球拍上方。
+        生命以后再加 &mdash; 现在球只是回来而已！</p>
     </div>
 
     <div class="step">
-        <p>You should have <strong>5 event blocks</strong>.</p>
+        <p>你现在应该有 <strong>5 个事件积木</strong>。</p>
     </div>
 
     <div class="highlight">
-        <strong>How bouncing works:</strong> The ball always moves diagonally. When it hits a
-        vertical surface (side wall), we reverse horizontal movement. When it hits a horizontal
-        surface (top wall, paddle), we reverse vertical movement. This creates realistic bouncing!
+        <strong>弹回的原理：</strong>球总是斜着移动。碰到竖直的面 (侧墙) 时，反转水平移动；
+        碰到水平的面 (顶墙、球拍) 时，反转垂直移动。这样就能逼真地弹回！
     </div>
 
     <div class="info">
-        Click "Next" to create the room and play your game!
+        点击“下一页 ＞”，做出房间，玩你的游戏！
     </div>
 </body>
 </html>
