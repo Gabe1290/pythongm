@@ -32,9 +32,9 @@ not as a standalone sweep.
 
 ## Currently open work
 
-> **Working queues:** `docs/OPEN_WORK_2026-11-22.md` is the current code/translation
-> queue (U3–U14 open: Blockly workspace in ru/sl/es/pt/ja/zh, in-app lessons 02–08 in
-> it/uk/ru/sl, the es/pt lesson block pictures). `docs/OPEN_WORK_2026-10-29.md` has only
+> **Working queues:** `docs/OPEN_WORK_2026-12-25.md` is the current queue (TODO sweep,
+> Kivy `bg_stretch`, Blockly screenshot pass, Kivy sprite origin/scale, ja/zh in-app
+> lessons). `docs/OPEN_WORK_2026-11-22.md` is fully ticked. `docs/OPEN_WORK_2026-10-29.md` has only
 > hardware/device items left (C1–C5). The numbered items below are the larger
 > initiatives; the "Plan index" after them lists every plan doc and its state.
 
