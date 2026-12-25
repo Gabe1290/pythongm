@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: テストと調整</h1>
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success"><p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+    <ul>
+        <li>ルームが <strong>一人称</strong> で出ます &mdash; 灰色の壁、空色の天井、暗い床です</li>
+        <li><strong>左</strong> と <strong>右</strong> の矢印で向きが変わり、<strong>上</strong> と <strong>下</strong> で歩きます</li>
+        <li>まわりの壁や真ん中の 3 つのブロックを通りぬけずに、ぶつかって止まります</li></ul></div>
+    <h2>何かおかしく見えたら</h2>
+    <table class="t"><tr><th>見えるもの</th><th>考えられる原因</th></tr>
+    <tr><td>いつもの上から見たルーム</td><td><strong>2.5D 表示を有効化</strong> の入った「作成されたとき」のイベントがないか、ルームにないオブジェクトにある</td></tr>
+    <tr><td>壁を通りぬけてしまう</td><td><strong>衝突したとき: obj_wall</strong> のイベントがないか、<code>obj_wall</code> が <strong>ソリッド</strong> でない</td></tr>
+    <tr><td>壁がおかしく見える、すき間が出る</td><td>壁のブロックが 32 ピクセルのグリッドからずれているか、<strong>セルのサイズ</strong> が 32 でない</td></tr>
+    <tr><td>反対の方へ回る</td><td>向きを変える 2 つのイベントの <code>3</code> と <code>-3</code> を入れかえる</td></tr></table>
+    <h2>ためしてみよう</h2>
+    <div class="step"><p><strong>2.5D 表示を有効化</strong> で一度に 1 つずつ変えて、もう一度 F5 を押します:</p><ul>
+        <li><strong>視野角</strong> &mdash; 40 (望遠鏡のよう) と 100 (とても広く、少し魚眼レンズのよう) をためす</li>
+        <li><strong>描画距離</strong> &mdash; 3 をためす: 遠くの壁は背景にとけて消えてしまいます</li>
+        <li><strong>壁の色</strong>、<strong>床の色</strong>、<strong>天井の色</strong> &mdash; ダンジョンや火星の基地を作る</li>
+        <li><strong>列数</strong> &mdash; 列を少なくすると速く描けますが、あらく見えます</li></ul></div>
+    <h2>はじめての 2.5D の世界ができました！</h2>
+    <ul><li>32 ピクセルのグリッドの上のソリッドなブロックが壁になる</li><li>プレイヤーのオブジェクトがカメラ</li>
+        <li>1 つの向きの角度が、見えるものと歩く方向の両方を決める</li></ul>
+    <div class="highlight"><strong>次のレッスン:</strong> 壁はただの灰色です。<em>テクスチャ、空と床</em> では、壁をレンガでぬり、動く空と石の床を加えます。</div>
+</body>
+</html>

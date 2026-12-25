@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>2.5D: はじめの一歩</h1>
+    <div class="game-preview">
+        <img src="thumbnails/11_raycast_first_steps.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#128377;</p>
+        <p><strong>自分で作った Doom 風の部屋の中を歩き回ろう！</strong></p>
+        <p>矢印キーで向きを変え、前に歩き、本物の壁にぶつかります &mdash; 全部、自分の目から見た一人称の画面です。</p>
+    </div>
+    <h2>作るもの</h2>
+    <p>いくつかのブロックで作る、小さな一人称の部屋です。それを
+    <strong>2.5D (レイキャスト) 表示</strong> で見ます。Wolfenstein&nbsp;3D のようなクラシックなゲームが使ったのと同じしかけです:
+    ゲームはふつうの 2D のルームのままですが、画面の絵は、まるでその中に立っているかのように描かれます。</p>
+    <div class="info"><strong>3D ではなく 2.5D です。</strong> オブジェクトは、いつもどおりの 2D の位置 (<code>x</code>、<code>y</code>) を持ち、
+    壁はほかのどのゲームとも同じように壁として働きます。変わるのは <em>絵</em> だけです &mdash; だから、もう知っていることがすべてそのまま使えます。</div>
+    <h2>このチュートリアルの進め方</h2>
+    <div class="phase"><strong>段階 1 &mdash; ルームと壁</strong><br>ブロックを描き、ソリッドにして、壁でかこまれた小さなルームを作ります。</div>
+    <div class="phase"><strong>段階 2 &mdash; カメラと操作</strong><br>プレイヤーのオブジェクトをカメラにして、向きを変えたり歩いたりできるようにします。</div>
+    <div class="phase"><strong>段階 3 &mdash; テストと調整</strong><br>遊んでみて、視野角と色を変えます。</div>
+    <h2>学ぶこと</h2>
+    <ul>
+        <li><strong>レイキャスト</strong> (2.5D) 表示とは何か、3D とどうちがうのか</li>
+        <li><strong>2.5D 表示を有効化</strong> のアクションと <em>カメラのオブジェクト</em></li>
+        <li><strong>向きの角度を設定</strong> で向きを変え、<strong>方向と速さを設定</strong> で歩くこと</li>
+        <li>ソリッドなオブジェクトが壁になるしくみ</li>
+    </ul>
+    <div class="highlight"><strong>かかる時間:</strong> 20&ndash;25 分ほど。スプライト、オブジェクト、ルームの作り方は、もう知っているものとします (チュートリアル 2 を見てください)。</div>
+    <div class="info"><strong>準備はいいですか？</strong>「次へ ＞」をクリックして、作り始めましょう。</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 1: ルームと壁</h1>
+    <p>2.5D のルームでは、すべてが 32&times;32 ピクセルのマスの <strong>グリッド</strong> の上にあります。横 10 マス、縦 10 マス
+    (320&times;320 ピクセル) のルームを作り、まわりのすべてのマスに壁のブロックを置きます。</p>
+    <h2>新しいプロジェクトを作る</h2>
+    <div class="step"><ol>
+        <li><code>ファイル &gt; 新しいプロジェクト...</code> を選びます</li>
+        <li>名前を <strong>FirstPerson</strong> にして、<strong>「空のプロジェクト」</strong> のテンプレートを選びます</li></ol></div>
+    <h2>スプライトを作る</h2>
+    <div class="step"><ol>
+        <li><code>spr_wall</code> という名前のスプライトを作ります。明るい灰色かレンガの模様でぬった <strong>32&times;32</strong> の正方形を描きます。</li>
+        <li><code>spr_player</code> という名前のスプライトを作ります。<strong>16&times;16</strong> の正方形を (何色でもよいので) 描きます &mdash; これが見えることは決してありません。
+        プレイヤーそのものがカメラ <em>だ</em> からです。でも、どのオブジェクトにもスプライトが必要です。</li></ol>
+        <p style="font-style: italic;">壁のスプライトは、マスとちょうど同じ大きさ (32&times;32) でなければなりません。だいたい正方形の壁のスプライトは、そのマスの 4 つの辺を全部ふさぎます。</p></div>
+    <h2>壁のオブジェクトを作る</h2>
+    <div class="step"><ol>
+        <li><code>obj_wall</code> という名前のオブジェクトを作り、スプライト <code>spr_wall</code> をつけます</li>
+        <li><strong>ソリッド</strong> のプロパティにチェックを入れます &mdash; これが 2.5D 表示に「これは壁です」と教えるものです</li></ol></div>
+    <h2>プレイヤーのオブジェクトを作る</h2>
+    <div class="step"><ol>
+        <li>スプライト <code>spr_player</code> をつけた <code>obj_player</code> という名前のオブジェクトを作ります。ソリッドにはしません。動きは段階 2 で加えます。</li></ol></div>
+    <h2>ルームを作る</h2>
+    <div class="step"><ol>
+        <li><code>room_main</code> という名前のルームを作ります。そのプロパティで <strong>幅と高さを 320</strong> にします。</li>
+        <li>ルームエディタのツールバーの <strong>グリッド</strong> のボタンをクリックして、グリッドを表示します。はじめから <strong>32</strong> ピクセルなので、ブロックはちょうど正しいマスにぴったり合います。</li>
+        <li><code>obj_wall</code> を次の位置に置きます:
+        <table class="t"><tr><th>位置 (x, y)</th><th>ブロック</th></tr><tr><td><code>(0, 0) &hellip; (288, 0)</code></td><td>上の行: 32 ピクセルごとに 1 つ、10 ブロック</td></tr><tr><td><code>(0, 288) &hellip; (288, 288)</code></td><td>下の行: 10 ブロック</td></tr><tr><td><code>(0, 32) &hellip; (0, 256)</code></td><td>左の列、すみとすみのあいだ: 8 ブロック</td></tr><tr><td><code>(288, 32) &hellip; (288, 256)</code></td><td>右の列: 8 ブロック</td></tr><tr><td><code>(128, 128), (160, 128), (128, 160)</code></td><td>中の 3 ブロック。見るものがあるように置きます</td></tr></table></li>
+        <li><code>obj_player</code> を <strong>1 つだけ</strong>、<code>(48, 48)</code> に置きます &mdash; ルームの中で、壁からはなれたところです。</li></ol></div>
+    <div class="info"><strong>ルームが小さい理由:</strong> ゲームのウィンドウはルームの大きさになるので、320&times;320 のルームなら 320&times;320 の画面になります。
+    あとで、もっと大きなルームも作れます &mdash; どの壁も 32 ピクセルのグリッドの上に置きさえすればいいのです。</div>
+    <div class="info">「次へ ＞」をクリックして、ルームに命をふきこみましょう。</div>
+</body>
+</html>

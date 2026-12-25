@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        table.t { border-collapse: collapse; margin: 8px 0; }
+        table.t td, table.t th { border: 1px solid #ccc; padding: 4px 10px; font-size: 11px; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-view { background-color: #16a085; }
+        .block-indent { margin-left: 20px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: カメラと操作</h1>
+    <p>2.5D のゲームでは、<strong>プレイヤーのオブジェクトがカメラ</strong> です: 画面は、それが立っている場所から、それが向いている方へ見たように描かれます。
+    <code>obj_player</code> を開き、<strong>Blockly</strong> のタブをクリックして、次のイベントを加えます。</p>
+    <h2>2.5D 表示をオンにする</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">作成されたとき</span><br>
+        <span class="block block-view block-indent">2.5D 表示を有効化 &mdash; 視野角 <span class="block-num">66</span> セルのサイズ <span class="block-num">32</span> 描画距離 <span class="block-num">20</span></span><br>
+    </div>
+    <div class="info" style="margin-top: 8px;"><strong>何をしているのか:</strong> これからは、このルームが一人称で描かれます。
+    <em>セルのサイズ</em> は、壁のグリッド (32) と合わせなければなりません。<em>描画距離</em> は、カメラが何マス先まで見えるかです。
+    <em>カメラのオブジェクト</em> は空のままにします &mdash; それは「このアクションを実行しているオブジェクト」、つまりプレイヤーという意味です。</div></div>
+    <h2>左右に向きを変える</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">キーボード: 左矢印 (押している間)</span><br>
+        <span class="block block-view block-indent">向きの角度を設定 <span class="block-num">3</span> &nbsp;相対: オン</span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">キーボード: 右矢印 (押している間)</span><br>
+        <span class="block block-view block-indent">向きの角度を設定 <span class="block-num">-3</span> &nbsp;相対: オン</span><br>
+    </div>
+    <p style="font-style: italic;"><strong>向きの角度</strong> は、見ている方向を度で表したものです (0 = 右、90 = 上、180 = 左、270 = 下)。
+    <em>相対</em> は「いまの角度に足す」という意味です &mdash; だから、キーを押している間、3 度ずつ回り続けます。</p></div>
+    <h2>前と後ろに歩く</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">キーボード: 上矢印 (押している間)</span><br>
+        <span class="block block-move block-indent">方向と速さを設定 &mdash; 方向 <span class="block-text">facing_angle</span> 速さ <span class="block-num">3</span></span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">キーボード: 下矢印 (押している間)</span><br>
+        <span class="block block-move block-indent">方向と速さを設定 &mdash; 方向 <span class="block-text">facing_angle+180</span> 速さ <span class="block-num">3</span></span><br>
+    </div>
+    <div class="blockly-group">
+        <span class="block block-event">キーボード: キーなし</span><br>
+        <span class="block block-move block-indent">方向と速さを設定 &mdash; 方向 <span class="block-num">0</span> 速さ <span class="block-num">0</span></span><br>
+    </div>
+    <p style="font-style: italic;">歩くのにも、カメラと <em>同じ</em> 向きの角度を使います。だから「前」は、いつも見ている方向です。</p></div>
+    <h2>壁をプレイヤーにとってソリッドにする</h2>
+    <div class="step"><div class="blockly-group">
+        <span class="block block-event">衝突したとき: obj_wall</span><br>
+        <span class="block block-move block-indent">(アクションなし &mdash; 空のままにします)</span><br>
+    </div>
+    <div class="highlight"><strong>これをとばさないで！</strong> 空の衝突イベントは意味がないように見えますが、これがないと、プレイヤーはどの壁も
+    まっすぐ通りぬけてしまいます。ソリッドなオブジェクトが止めるのは、それとの衝突イベントを持っているほかのオブジェクトだけです &mdash; イベントは空でかまいません。</div></div>
+    <div class="info">「次へ ＞」をクリックして、ルームで遊びましょう。</div>
+</body>
+</html>
