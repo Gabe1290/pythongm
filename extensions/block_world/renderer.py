@@ -28,6 +28,7 @@ reached through ``state.py``).
 """
 
 import math
+import weakref
 
 import pygame
 
@@ -1002,6 +1003,23 @@ def _horizontal_face_scratch(samples):
     return _HORIZONTAL_FACE_SCRATCH.subsurface((0, 0, 1, samples))
 
 
+_TEXEL_TABLES = weakref.WeakKeyDictionary()
+
+
+def _texel_table(texture, tw, th):
+    """Every pixel of a face texture as a flat list (row by row, ``ty * tw + tx``), built once per
+    texture. _draw_horizontal_face_textured reads a texel per sampled row, thousands a frame; a
+    list index is several times cheaper than Surface.get_at. Same Color objects get_at returns,
+    so the drawn pixels are identical. Safe to keep: a texture is loaded once (_load_texture) and
+    never drawn into. Weakly keyed, so a texture nobody holds is not kept alive."""
+    table = _TEXEL_TABLES.get(texture)
+    if table is None:
+        at = texture.get_at
+        table = [at((tx, ty)) for ty in range(th) for tx in range(tw)]
+        _TEXEL_TABLES[texture] = table
+    return table
+
+
 def _draw_horizontal_face_textured(screen, x0, strip_w, y_a, y_b, texture,
                                    cam_x, cam_y, dir_x, dir_y, cos_off,
                                    plane_z, eye_z, horizon, cell_size,
@@ -1056,13 +1074,20 @@ def _draw_horizontal_face_textured(screen, x0, strip_w, y_a, y_b, texture,
     samples = (span + res - 1) // res
     if samples < 1:
         samples = 1
-    tex_at = texture.get_at
+    table = _texel_table(texture, tw, th)
     floor = math.floor
     inv_cell = 1.0 / cell_size
     tw1, th1 = tw - 1, th - 1
 
-    def _texel(y):
-        denom = y + 0.5 - horizon
+    # The texel for screen row y, written out where it is used (it runs once per sampled row,
+    # thousands of times a frame, so the call itself cost as much as the work). The arithmetic is
+    # exactly the old _texel helper's, term for term, so the pixels are identical.
+    if samples == 1:
+        # Most faces are a handful of rows -- a distant deck is hundreds of
+        # one-sample slivers. Allocating a Surface and scaling it to fill a
+        # span this short costs far more than the fill it replaces, and per
+        # face per column that overhead was the dominant cost.
+        denom = y0 + 0.5 - horizon
         if -1e-6 < denom < 1e-6:
             denom = 1e-6 if denom >= 0 else -1e-6
         ray_dist = (k / denom) / cos_off
@@ -1070,14 +1095,7 @@ def _draw_horizontal_face_textured(screen, x0, strip_w, y_a, y_b, texture,
         gy = (cam_y + dir_y * ray_dist) * inv_cell
         tx = int(tw * (gx - floor(gx)))
         ty = int(th * (gy - floor(gy)))
-        return tex_at((tx if tx < tw1 else tw1, ty if ty < th1 else th1))
-
-    if samples == 1:
-        # Most faces are a handful of rows -- a distant deck is hundreds of
-        # one-sample slivers. Allocating a Surface and scaling it to fill a
-        # span this short costs far more than the fill it replaces, and per
-        # face per column that overhead was the dominant cost.
-        color = _texel(y0)
+        color = table[(ty if ty < th1 else th1) * tw + (tx if tx < tw1 else tw1)]
         if shade < 1.0:
             color = tuple(int(c * shade) for c in color[:3])
         if fogging:
@@ -1089,7 +1107,15 @@ def _draw_horizontal_face_textured(screen, x0, strip_w, y_a, y_b, texture,
     put = column.set_at
 
     for i in range(samples):
-        put((0, i), _texel(y0 + i * res))
+        denom = (y0 + i * res) + 0.5 - horizon
+        if -1e-6 < denom < 1e-6:
+            denom = 1e-6 if denom >= 0 else -1e-6
+        ray_dist = (k / denom) / cos_off
+        gx = (cam_x + dir_x * ray_dist) * inv_cell
+        gy = (cam_y + dir_y * ray_dist) * inv_cell
+        tx = int(tw * (gx - floor(gx)))
+        ty = int(th * (gy - floor(gy)))
+        put((0, i), table[(ty if ty < th1 else th1) * tw + (tx if tx < tw1 else tw1)])
 
     if shade < 1.0:
         # Same swap as _draw_wall_strip, and the same proof: shade the sampled

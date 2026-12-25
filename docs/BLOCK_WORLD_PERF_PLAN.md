@@ -204,17 +204,33 @@ wide, mostly short):
 | reused destination + `blits()` | 6.4 | 1.63× |
 | `fill` only, no scaling (floor for any strip approach) | 2.9 | 3.55× |
 
-- [ ] **2.1 Scale into a cached destination surface per strip height.**
+- [x] **2.1 Scale into a cached destination surface per strip height.** *(Tried 2026-11-22 and
+      REJECTED: no gain in the real renderer -- see "Measured and rejected" below. Box ticked 2026-12-25.)*
       `pygame.transform.scale` accepts a destination surface, which skips the
       per-strip allocation. Confirmed available in pygame 2.6.1. **1.38× on the
       surface ops**, and the ops are ~10 ms of a 65 ms frame — so perhaps +5%
       overall. Modest, and worth doing only if the target is still out of reach.
-- [ ] **2.2 The Python bodies, not the pygame calls, are the larger half.**
+- [x] **2.2 The Python bodies, not the pygame calls, are the larger half.** *(Done 2026-12-25 for
+      the textured top/bottom faces; see the note after this list.)*
       Drawing costs 51 ms; the pygame ops in it are ~10 ms. The other ~41 ms is
       the Python inside `_draw_wall_strip` and `_draw_horizontal_face_textured`
       (whose `_texel` closure runs per sampled row). Cutting that means calling
       them less often, which is Phase 1, or making them do less per call — the
       A3.3 passes already took the easy 15%.
+
+**2026-12-25 -- 2.2 for the textured top/bottom faces.** Measured first (Linux dev box, 60 frames,
+the samples' own settings): every case already over 30 fps (block_world_1 34.6/48.5,
+block_world_2 34.6/32.6, block_world_3 41.7/32.3 static/walking). `_draw_horizontal_face_textured`
+called a `_texel` helper and `Surface.get_at` per sampled row; it now reads a per-texture list
+(`_texel_table`, weakly keyed, built once; textures are never drawn into) with the helper's
+arithmetic written in place, term for term. **1.20x on the function** over 146,586 real calls
+recorded from the three samples and replayed through the old and new code (about 1 ms of a
+~30 ms frame); whole-game A/B against a worktree in the same sitting was within the noise
+(single runs moved by up to 25%). Pixel-identical: 1,062 frames over 18 scripted camera paths
+(static, walk, strafe, turn, pitch, walk+turn on all three samples) hash the same as before, the
+baseline itself deterministic over two runs; `tests/test_block_world_texel_table.py` compares the
+real function with the old code over 1,200 random faces. `_draw_wall_strip` was left alone: its
+earlier passes already took the per-call overhead, and nothing cheap and pixel-identical was left.
 
 ---
 

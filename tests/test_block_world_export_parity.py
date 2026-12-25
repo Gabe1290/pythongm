@@ -294,11 +294,35 @@ def test_desktop_and_kivy_horizontal_face_texel_grid_matches():
     y_a, y_b = 60.0, 100.0   # a clean 40px span, evenly divisible by res
 
     desktop_tex = _FakeDesktopTex(tw, th)
-    _draw_horizontal_face_textured(
-        screen, 10, 5, y_a, y_b, desktop_tex,
-        cam_x, cam_y, dir_x, dir_y, cos_off, plane_z, eye_z, horizon,
-        cell_size, shade, res)
-    desktop_calls = desktop_tex.calls
+    # Since 2026-12-25 the renderer reads texels from a per-texture table (_texel_table, built
+    # once with get_at for every pixel), so record the TABLE lookups: index ty * tw + tx.
+    from extensions.block_world import renderer as _renderer
+
+    class _RecordingTable(list):
+        def __init__(self, *a):
+            super().__init__(*a)
+            self.calls = []
+
+        def __getitem__(self, i):
+            self.calls.append((i % tw, i // tw))
+            return super().__getitem__(i)
+
+    real_table = _renderer._texel_table
+    tables = []
+
+    def _recording(texture, w, h):
+        tables.append(_RecordingTable(real_table(texture, w, h)))
+        return tables[-1]
+
+    _renderer._texel_table = _recording
+    try:
+        _draw_horizontal_face_textured(
+            screen, 10, 5, y_a, y_b, desktop_tex,
+            cam_x, cam_y, dir_x, dir_y, cos_off, plane_z, eye_z, horizon,
+            cell_size, shade, res)
+    finally:
+        _renderer._texel_table = real_table
+    desktop_calls = tables[0].calls
     assert len(desktop_calls) == 10   # span/res
 
     # Export BEFORE entering the stub: inside it, sys.path starts with the exported game, whose
