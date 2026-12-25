@@ -413,24 +413,23 @@ class AssetTreeWidget(QTreeWidget):
             # Category menu - show create and import options
             logger.debug(f"Showing category menu for: {item.asset_type}")
 
-            # Get singular form for display (remove trailing 's')
-            singular_type = item.asset_type.rstrip('s')
-
-            # Create new asset action
-            create_action = QAction(self.tr("➕ Create New {0}...").format(singular_type.title()), self)
+            # Create new asset action (one whole string per type: the type's
+            # gender changes the rest of the sentence in most languages)
+            create_action = QAction(self._create_new_text(item.asset_type), self)
             create_action.triggered.connect(lambda: self.trigger_create_for_category(item.asset_type))
             context_menu.addAction(create_action)
 
             # Import asset action (only for sprites, sounds, backgrounds - not rooms/objects/playgrounds)
             if item.asset_type not in self._non_importable_categories():
-                import_action = QAction(self.tr("📥 Import {0}...").format(item.asset_type.title()), self)
+                import_action = QAction(self._import_text(item.asset_type), self)
                 import_action.triggered.connect(lambda: self.trigger_import_for_category(item.asset_type))
                 context_menu.addAction(import_action)
 
             # Import Package action for rooms and objects
             if item.asset_type in ["rooms", "objects"]:
-                singular = "Room" if item.asset_type == "rooms" else "Object"
-                import_pkg_action = QAction(self.tr("📦 Import {0} Package...").format(singular), self)
+                import_pkg_action = QAction(
+                    self.tr("📦 Import Room Package...") if item.asset_type == "rooms"
+                    else self.tr("📦 Import Object Package..."), self)
                 import_pkg_action.triggered.connect(lambda checked=False, at=item.asset_type: self.import_package(at))
                 context_menu.addAction(import_pkg_action)
 
@@ -793,7 +792,7 @@ class AssetTreeWidget(QTreeWidget):
         # Ask user for file to import
         file_path, _ = QFileDialog.getOpenFileName(
             self,
-            self.tr("Import {0} Package").format(singular.title()),
+            self.tr("Import Room Package") if singular == "room" else self.tr("Import Object Package"),
             str(Path.home()),
             file_filter
         )
@@ -976,6 +975,39 @@ class AssetTreeWidget(QTreeWidget):
             from .asset_utils import create_asset_data_template
             asset_data = create_asset_data_template(name, asset_type)
             self.add_asset(asset_type, name, asset_data)
+
+    def _create_new_text(self, asset_type: str) -> str:
+        """The category menu's "Create New ..." item, a whole sentence per type (it used to put
+        the English type into a translated sentence: "Créer un nouveau Object...")."""
+        texts = {
+            "sprites": self.tr("➕ Create New Sprite..."),
+            "sounds": self.tr("➕ Create New Sound..."),
+            "backgrounds": self.tr("➕ Create New Background..."),
+            "objects": self.tr("➕ Create New Object..."),
+            "rooms": self.tr("➕ Create New Room..."),
+            "scripts": self.tr("➕ Create New Script..."),
+            "fonts": self.tr("➕ Create New Font..."),
+        }
+        if asset_type in texts:
+            return texts[asset_type]
+        # An extension's category (Thymio's playgrounds): its own label.
+        category = next((c for c in get_asset_tree_categories() if c.plural == asset_type), None)
+        name = category.singular if category else asset_type.rstrip('s')
+        return self.tr("➕ Create New {0}...").format(name.title())
+
+    def _import_text(self, asset_type: str) -> str:
+        """The category menu's "Import ..." item, a whole sentence per type."""
+        texts = {
+            "sprites": self.tr("📥 Import Sprites..."),
+            "sounds": self.tr("📥 Import Sounds..."),
+            "backgrounds": self.tr("📥 Import Backgrounds..."),
+            "scripts": self.tr("📥 Import Scripts..."),
+            "fonts": self.tr("📥 Import Fonts..."),
+        }
+        if asset_type in texts:
+            return texts[asset_type]
+        category = next((c for c in get_asset_tree_categories() if c.plural == asset_type), None)
+        return self.tr("📥 Import {0}...").format(category.label if category else asset_type.title())
 
     # Tree management methods
     @staticmethod

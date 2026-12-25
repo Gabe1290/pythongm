@@ -475,6 +475,86 @@ They will be moved to the project&apos;s trash and can be restored later.</sourc
         <source>🗑️ Delete {0} Selected</source>
         <translation>🗑️ Удалить выбранные ({0})</translation>
     </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Sprite...</source>
+        <translation>➕ Создать новый спрайт...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Sound...</source>
+        <translation>➕ Создать новый звук...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Background...</source>
+        <translation>➕ Создать новый фон...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Object...</source>
+        <translation>➕ Создать новый объект...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Room...</source>
+        <translation>➕ Создать новую комнату...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Script...</source>
+        <translation>➕ Создать новый скрипт...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Font...</source>
+        <translation>➕ Создать новый шрифт...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Sprites...</source>
+        <translation>📥 Импортировать спрайты...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Sounds...</source>
+        <translation>📥 Импортировать звуки...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Backgrounds...</source>
+        <translation>📥 Импортировать фоны...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Scripts...</source>
+        <translation>📥 Импортировать скрипты...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Fonts...</source>
+        <translation>📥 Импортировать шрифты...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📦 Import Room Package...</source>
+        <translation>📦 Импортировать пакет комнаты...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📦 Import Object Package...</source>
+        <translation>📦 Импортировать пакет объекта...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>Import Room Package</source>
+        <translation>Импортировать пакет комнаты</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>Import Object Package</source>
+        <translation>Импортировать пакет объекта</translation>
+    </message>
 </context>
 <context>
     <name>AutoSaveSettingsDialog</name>

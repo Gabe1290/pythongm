@@ -5063,6 +5063,86 @@ They will be moved to the project&apos;s trash and can be restored later.</sourc
         <source>🗑️ Delete {0} Selected</source>
         <translation>🗑️ 删除所选的 {0} 项</translation>
     </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Sprite...</source>
+        <translation>➕ 新建精灵...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Sound...</source>
+        <translation>➕ 新建声音...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Background...</source>
+        <translation>➕ 新建背景...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Object...</source>
+        <translation>➕ 新建对象...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Room...</source>
+        <translation>➕ 新建房间...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Script...</source>
+        <translation>➕ 新建脚本...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Font...</source>
+        <translation>➕ 新建字体...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Sprites...</source>
+        <translation>📥 导入精灵...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Sounds...</source>
+        <translation>📥 导入声音...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Backgrounds...</source>
+        <translation>📥 导入背景...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Scripts...</source>
+        <translation>📥 导入脚本...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Fonts...</source>
+        <translation>📥 导入字体...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📦 Import Room Package...</source>
+        <translation>📦 导入房间包...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📦 Import Object Package...</source>
+        <translation>📦 导入对象包...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>Import Room Package</source>
+        <translation>导入房间包</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>Import Object Package</source>
+        <translation>导入对象包</translation>
+    </message>
 </context>
 <context>
     <name>EnhancedPropertiesPanel</name>

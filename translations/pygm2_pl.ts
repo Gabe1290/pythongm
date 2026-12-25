@@ -6009,6 +6009,86 @@ They will be moved to the project&apos;s trash and can be restored later.</sourc
 
 Zostaną przeniesione do kosza projektu i będzie je można później przywrócić.</translation>
     </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Sprite...</source>
+        <translation>➕ Utwórz nowy sprite...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Sound...</source>
+        <translation>➕ Utwórz nowy dźwięk...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Background...</source>
+        <translation>➕ Utwórz nowe tło...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Object...</source>
+        <translation>➕ Utwórz nowy obiekt...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Room...</source>
+        <translation>➕ Utwórz nową salę...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Script...</source>
+        <translation>➕ Utwórz nowy skrypt...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Font...</source>
+        <translation>➕ Utwórz nową czcionkę...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Sprites...</source>
+        <translation>📥 Importuj sprite'y...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Sounds...</source>
+        <translation>📥 Importuj dźwięki...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Backgrounds...</source>
+        <translation>📥 Importuj tła...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Scripts...</source>
+        <translation>📥 Importuj skrypty...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Fonts...</source>
+        <translation>📥 Importuj czcionki...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📦 Import Room Package...</source>
+        <translation>📦 Importuj pakiet sali...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📦 Import Object Package...</source>
+        <translation>📦 Importuj pakiet obiektu...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>Import Room Package</source>
+        <translation>Importuj pakiet sali</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>Import Object Package</source>
+        <translation>Importuj pakiet obiektu</translation>
+    </message>
 </context>
 <context>
     <name>SpriteEditor</name>

@@ -475,6 +475,86 @@ Premaknjeni bodo v koš projekta in jih bo mogoče pozneje obnoviti.</translatio
         <source>🗑️ Delete {0} Selected</source>
         <translation>🗑️ Izbriši izbrane ({0})</translation>
     </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Sprite...</source>
+        <translation>➕ Ustvari nov sprite...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Sound...</source>
+        <translation>➕ Ustvari nov zvok...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Background...</source>
+        <translation>➕ Ustvari novo ozadje...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Object...</source>
+        <translation>➕ Ustvari nov objekt...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Room...</source>
+        <translation>➕ Ustvari novo sobo...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Script...</source>
+        <translation>➕ Ustvari nov skript...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>➕ Create New Font...</source>
+        <translation>➕ Ustvari novo pisavo...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Sprites...</source>
+        <translation>📥 Uvozi sprite-e...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Sounds...</source>
+        <translation>📥 Uvozi zvoke...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Backgrounds...</source>
+        <translation>📥 Uvozi ozadja...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Scripts...</source>
+        <translation>📥 Uvozi skripte...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📥 Import Fonts...</source>
+        <translation>📥 Uvozi pisave...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📦 Import Room Package...</source>
+        <translation>📦 Uvozi paket sobe...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>📦 Import Object Package...</source>
+        <translation>📦 Uvozi paket objekta...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>Import Room Package</source>
+        <translation>Uvozi paket sobe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/asset_tree/asset_tree_widget.py" line="0"/>
+        <source>Import Object Package</source>
+        <translation>Uvozi paket objekta</translation>
+    </message>
 </context>
 <context>
     <name>AutoSaveSettingsDialog</name>

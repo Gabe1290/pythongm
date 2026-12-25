@@ -947,9 +947,10 @@ Two translation gaps found the same day, same area:
   `core.mouse_category`, keyed by event key) in all eleven tables, and the events tree translates a
   mouse event's stored English name too. Guard: `tests/test_mouse_picker_i18n.py`. No native speaker
   has read them.
-- **The asset tree's "➕ Create New {0}..." fills {0} with the ENGLISH type** (`singular_type.title()`
-  in `widgets/asset_tree/asset_tree_widget.py`), so French reads "Créer un nouveau Object...". Needs one
-  whole string per type (gender differs: un nouvel objet, une nouvelle salle) in all ten languages.
+- ~~**The asset tree's "➕ Create New {0}..." fills {0} with the ENGLISH type**~~ (DONE 2026-12-25):
+  "Create New", "Import" and "Import ... Package" are one whole string per type in all eleven
+  catalogues (un nouvel objet, une nouvelle salle). An extension's category (Thymio's playgrounds)
+  still uses the generic string with its own name. Guard: `tests/test_asset_tree_create_new_i18n.py`.
 
 ## ~~Export dialog: the "Include Assets" check box does nothing~~ (DONE 2026-12-25; found 2026-12-24)
 
