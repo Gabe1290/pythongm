@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .game-preview { background-color: #2c3e50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .phase { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 8px 0; }
+        .phase strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>フルーツフュージョン！</h1>
+
+    <div class="game-preview">
+        <img src="thumbnails/15_fruit_fusion.png" width="280" height="210" style="border-radius: 5px;">
+        <p style="font-size: 24px;">&#127815;&#127829;&#127828;&#127817;</p>
+        <p><strong>同じフルーツを受けとめて大きくしよう &mdash; スイカまで育てたら勝ち！</strong></p>
+        <p>かごを左右に動かします。いま持っているのと同じフルーツを受けとめると、
+        合体してもっと大きなものになります。ちがうフルーツを受けとめても、
+        ちょっぴり点が入るだけ &mdash; 何かを失うことは決してありません！</p>
+    </div>
+
+    <h2>作るもの</h2>
+    <p>いつもフルーツを 1 つ持っているかごで、はじめはサクランボを持っています。サクランボ、
+    イチゴ、オレンジが空から落ちてきます。同じフルーツを受けとめると、それが合体して
+    次の、もっと大きなフルーツになります。<strong>スイカ</strong> まで合体させたら
+    勝ちです！ どの段階の終わりにもゲームを遊べるので、いつでも手を止めて
+    ためしてみることができます。</p>
+
+    <h2>このチュートリアルの進め方</h2>
+
+    <div class="phase">
+        <strong>段階 1 &mdash; 動くかご</strong><br>
+        かごを作って、左右に動かします。すぐにテストしましょう！
+    </div>
+
+    <div class="phase">
+        <strong>段階 2 &mdash; はじめての合体</strong><br>
+        落ちてくるサクランボを加えます。同じものを受けとめると、かごがイチゴになります。
+    </div>
+
+    <div class="phase">
+        <strong>段階 3 &mdash; 2 回目の合体</strong><br>
+        まったく同じ作り方で落ちてくるイチゴを加え、オレンジまで合体させます。
+    </div>
+
+    <div class="phase">
+        <strong>段階 4 &mdash; 勝ち</strong><br>
+        落ちてくるオレンジを加えます。1 つ合体させてスイカにすると、YOU WIN! の画面が出ます。
+    </div>
+
+    <div class="info">
+        <strong>おまけ (やってもやらなくてもよい):</strong> ゲームが動くようになったら、最後のページで、
+        自分で描いた絵を、このチュートリアルについてくるできあいのピクセルアートに
+        取りかえる方法を紹介します。
+    </div>
+
+    <h2>学ぶこと</h2>
+    <ul>
+        <li>スプライト、オブジェクト、ルームを作ること</li>
+        <li>キーボードのイベントでプレイヤーを動かすこと</li>
+        <li>オブジェクトどうしの衝突を見つけること</li>
+        <li>変数を使って、持っているものをおぼえておくこと</li>
+        <li>何かが合っているときは 1 つのことを、合っていないときは別のことをする
+        <strong>もし / でなければ</strong> のブロック</li>
+        <li>ゲームの最中にオブジェクトのスプライトを変えること</li>
+        <li>スコアをつけ、勝ちの画面でゲームを終わらせること</li>
+    </ul>
+
+    <div class="info">
+        <strong>始める前に:</strong> このチュートリアルには、前のチュートリアルのものは何もいりません
+        &mdash; はじめてのプロジェクトにちょうどいいです。このチュートリアルを画面の
+        片側に、PyGameMaker のウィンドウをもう片側に開いておきましょう。
+    </div>
+</body>
+</html>

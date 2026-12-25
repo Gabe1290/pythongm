@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 2: はじめての合体</h1>
+
+    <p>では、空からサクランボを落とし、1 つ入ってきたときにどうするかを、
+    かごに教えましょう。</p>
+
+    <h2>サクランボのスプライトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>spr_fruit_cherry</code> という名前の新しいスプライトを作ります</li>
+            <li>大きさを <strong>20&times;20</strong> にして、小さな赤い丸を描きます</li>
+        </ol>
+    </div>
+
+    <h2>サクランボのオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_fruit_cherry</code> という名前の新しいオブジェクトを作ります</li>
+            <li>スプライトを <code>spr_fruit_cherry</code> にします</li>
+            <li><strong>Blockly</strong> のタブをクリックして、次の 2 つのイベントを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">その他のイベント: ルームの外</span><br>
+            <span class="block block-instance block-indent">このインスタンスを消す</span>
+        </div>
+        <p>1 つ目のイベントで落ちるようになります。2 つ目は、受けとめられないまま
+        ルームの下まで来てしまったら、こっそり消します &mdash; 何もたまらず、
+        いつでも新しいのが向かってきます。</p>
+        <div class="info">
+            <strong>「ルームの外」の見つけ方:</strong> それだけのブロックはありません
+            &mdash; Blockly のツールボックスの <strong>イベント</strong> のカテゴリで、
+            <strong>その他のイベント:</strong> のブロックをさがしてドラッグし、
+            ドロップダウンから「ルームの外」を選びます。
+        </div>
+    </div>
+
+    <h2>サクランボを出すオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_spawn_cherry</code> という名前の新しいオブジェクトを作ります &mdash;
+            <strong>スプライトはいりません</strong>。見えないオブジェクトで、サクランボを出すだけです</li>
+            <li><strong>Blockly</strong> のタブをクリックして、次の 2 つのイベントを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-control block-indent">アラーム <span class="block-num">0</span> を <span class="block-num">90</span> ステップに設定</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">アラーム 0 が鳴ったとき</span><br>
+            <span class="block block-instance block-indent">作成 <span class="block-num">obj_fruit_cherry</span> x: <span class="block-num">0 から 620 までの乱数</span> y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">アラーム <span class="block-num">0</span> を <span class="block-num">90</span> ステップに設定</span>
+        </div>
+        <p>アラームは鳴るたびに自分をセットし直すので、新しいサクランボが
+        だいたい <strong>1.5 秒</strong> ごとに出続けます。<strong>x</strong> には、
+        <strong>... から ... までの乱数</strong> のブロック (<em>演算</em> の
+        カテゴリ) を x の場所にドラッグし、<strong>0</strong> と
+        <strong>620</strong> を入れます &mdash; ルームの幅は <strong>640</strong>、
+        サクランボは <strong>20</strong> なので、620 (640&minus;20) が、ルームに
+        すっぽり入ったまま出せるいちばん右の位置です。</p>
+        <ol>
+            <li><code>room_main</code> を開き、<code>obj_spawn_cherry</code> を 1 つ
+            どこかに置きます &mdash; 遊ぶときには見えません。</li>
+        </ol>
+    </div>
+
+    <h2>かごははじめサクランボを持っている</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> を開き、スプライトの欄をダブルクリックして、
+            <code>spr_basket_empty</code> から新しいスプライト <code>spr_basket_cherry</code> に変えます</li>
+            <li>大きさを <strong>56&times;40</strong> にして、前と同じおわんの形を描き、
+            その中にサクランボの小さな赤い丸を加えます</li>
+        </ol>
+        <p>これからは、かごの絵はいつも、いま持っているものを表します。
+        はじめはサクランボを持っているので、「からっぽのかご」のことを
+        心配する必要はありません。</p>
+    </div>
+
+    <h2>スコアと持っているものをおぼえる</h2>
+    <div class="step">
+        <ol>
+            <li>そのまま <code>obj_player</code> の Blockly のタブで、次のイベントを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-score block-indent">スコアを設定 <span class="block-num">0</span></span><br>
+            <span class="block block-instance block-indent">変数を設定 変数: held_level 値: <span class="block-num">1</span> 範囲: 自分 相対: オフ</span>
+        </div>
+        <p><code>held_level</code> は、自分で決めた数です: <strong>1</strong>
+        は「サクランボを持っている」、<strong>2</strong> は「イチゴを持っている」、
+        というように決めます。かごは、これで持っているものをおぼえます。</p>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-score block-indent">スコアを描画 x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+        </div>
+    </div>
+
+    <h2>サクランボを受けとめる</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_fruit_cherry</code> との <strong>衝突</strong> のイベントを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_fruit_cherry</span><br>
+            <span class="block block-control block-indent">もし変数 <span class="block-num">held_level</span> == <span class="block-num">1</span> なら</span><br>
+            <span class="block block-instance block-indent2">変数を設定 変数: held_level 値: <span class="block-num">2</span> 範囲: 自分 相対: オフ</span><br>
+            <span class="block block-score block-indent2">スコアに加える <span class="block-num">10</span></span><br>
+            <span class="block block-instance block-indent2">スプライトを設定 <span class="block-num">spr_basket_strawberry</span></span><br>
+            <span class="block block-control block-indent">でなければ</span><br>
+            <span class="block block-score block-indent2">スコアに加える <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">相手のインスタンスを消す</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>何をしているのか:</strong> <code>held_level</code> は <strong>1</strong>
+            (サクランボ) から始まり、落ちてくるサクランボも「レベル 1」です &mdash; 2 つは
+            <strong>合っている</strong> ので、<em>もし</em> の分かれ道が実行されます: かごは
+            レベル 2 (イチゴ) になり、<strong>10</strong> 点入って、かごの
+            絵が変わります。もっと大きなものを持っているときにサクランボを受けとめると、
+            合わないので、かわりに <em>でなければ</em> の分かれ道が実行されます:
+            <strong>1</strong> 点だけで、ほかは何も変わりません。どちらにしても、
+            受けとめたサクランボ (衝突の <em>相手</em> のインスタンス &mdash; かごそのもの
+            ではありません) は消えます。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>落ちてくるサクランボを受けとめる &rarr; かごが <strong>イチゴ</strong> になり、
+            スコアが <strong>10</strong> 上がります</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、イチゴを加えてオレンジまで合体させましょう &mdash;
+        まったく同じ作り方のくり返しです。
+    </div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-room { background-color: #A6745C; }
+        .block-game { background-color: #B36BAA; }
+        .block-draw { background-color: #9B59B6; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .block-text { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>段階 4: 勝ち</h1>
+
+    <p>フルーツをもう 1 つ、合体をもう 1 回 &mdash; そして今度は、最後まで
+    合体させるとゲームに勝ちます。</p>
+
+    <h2>オレンジのスプライトとオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li>スプライト <code>spr_fruit_orange</code> を作ります。32&times;32 で、オレンジ色の丸です</li>
+            <li>そのスプライトをつけたオブジェクト <code>obj_fruit_orange</code> を作ります</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">その他のイベント: ルームの外</span><br>
+            <span class="block block-instance block-indent">このインスタンスを消す</span>
+        </div>
+        <div class="info">
+            これも <strong>その他のイベント:</strong> のブロック (イベントのカテゴリ) です
+            &mdash; ドロップダウンから「ルームの外」を選びます。
+        </div>
+    </div>
+
+    <h2>オレンジを出すオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li>オブジェクト <code>obj_spawn_orange</code> を作ります (スプライトなし)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-control block-indent">アラーム <span class="block-num">0</span> を <span class="block-num">150</span> ステップに設定</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">アラーム 0 が鳴ったとき</span><br>
+            <span class="block block-instance block-indent">作成 <span class="block-num">obj_fruit_orange</span> x: <span class="block-num">0 から 608 までの乱数</span> y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">アラーム <span class="block-num">0</span> を <span class="block-num">150</span> ステップに設定</span>
+        </div>
+        <p><strong>608</strong> なのは、オレンジの幅が <strong>32</strong> だからです:
+        640&minus;32 = 608 &mdash; サクランボやイチゴと同じ計算を、このフルーツの
+        大きさでしただけです。</p>
+        <ol>
+            <li><code>room_main</code> を開き、<code>obj_spawn_orange</code> を 1 つどこかに置きます</li>
+        </ol>
+        <p><strong>「落ちてくるスイカ」</strong> のスプライトや、それを出すオブジェクトは <strong>ありません</strong> &mdash;
+        スイカは、かごがなるものであって、空から落ちてくるものでは
+        決してありません。材料ではなく、ゴールなのです。</p>
+    </div>
+
+    <h2>勝ちのルームを作る</h2>
+    <div class="step">
+        <ol>
+            <li>オブジェクト <code>obj_win_text</code> を作ります &mdash; スプライトはいりません</li>
+            <li>その Blockly のタブを開き、次の 2 つのイベントを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">描画するとき</span><br>
+            <span class="block block-draw block-indent">テキストを描画 <span class="block-text">YOU WIN! You made a watermelon!</span> x: <span class="block-num">120</span> y: <span class="block-num">220</span></span><br>
+            <span class="block block-draw block-indent">テキストを描画 <span class="block-text">Press SPACE to play again</span> x: <span class="block-num">190</span> y: <span class="block-num">260</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">キーを押した: スペース</span><br>
+            <span class="block block-game block-indent">ゲームをやり直す</span>
+        </div>
+        <ol>
+            <li><code>room_win</code> という名前の新しいルームを作ります</li>
+            <li>その背景色を、明るくてお祝いらしい色 (明るい緑か金色) にします</li>
+            <li><code>obj_win_text</code> のインスタンスを 1 つ、どこかに置きます</li>
+        </ol>
+    </div>
+
+    <h2>かごがスイカを持つ</h2>
+    <div class="step">
+        <ol>
+            <li>新しいスプライト <code>spr_basket_watermelon</code> を作ります</li>
+            <li>大きさを <strong>56&times;40</strong> にして、前と同じおわんの形を描き、
+            その中に、スイカのしまのある緑の丸を加えます</li>
+        </ol>
+    </div>
+
+    <h2>オレンジを受けとめる</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> の Blockly のタブを開き、最後の衝突のイベントを加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_fruit_orange</span><br>
+            <span class="block block-control block-indent">もし変数 <span class="block-num">held_level</span> == <span class="block-num">3</span> なら</span><br>
+            <span class="block block-instance block-indent2">変数を設定 変数: held_level 値: <span class="block-num">4</span> 範囲: 自分 相対: オフ</span><br>
+            <span class="block block-score block-indent2">スコアに加える <span class="block-num">50</span></span><br>
+            <span class="block block-instance block-indent2">スプライトを設定 <span class="block-num">spr_basket_watermelon</span></span><br>
+            <span class="block block-room block-indent2">ルームへ行く <span class="block-text">room_win</span></span><br>
+            <span class="block block-control block-indent">でなければ</span><br>
+            <span class="block block-score block-indent2">スコアに加える <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">相手のインスタンスを消す</span>
+        </div>
+        <div class="info" style="margin-top: 10px;">
+            <strong>何をしているのか:</strong> はじめの 2 回の合体と同じ形に、
+            新しい行が 1 つ加わっています: 合体が成功したしゅんかん (オレンジが
+            オレンジを受けとめたとき)、<strong>ルームへ行く room_win</strong> がその場で、
+            <em>もし</em> の分かれ道の中で実行されます。ほかのどこにも「勝ったかを調べる」
+            手順はありません &mdash; 4 回目の合体が起きたまさにそのときに、勝ちになるのです。
+        </div>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">完成したゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>サクランボを受けとめる &rarr; イチゴ (+10)</li>
+            <li>イチゴを受けとめる &rarr; オレンジ (+20)</li>
+            <li>オレンジを受けとめる &rarr; <strong>スイカ &mdash; YOU WIN!</strong> (+50)</li>
+            <li>勝ちの画面で <strong>スペース</strong> を押すと、もう一度遊べます</li>
+        </ul>
+    </div>
+
+    <h2>ゲームがまるごと完成しました！</h2>
+    <p>おめでとうございます &mdash; これで、次のものがそろった合体ゲームのできあがりです:</p>
+    <ul>
+        <li>プレイヤーの入力 (キーボードでの移動)</li>
+        <li>3 種類の衝突。どれも同じやり方で処理します</li>
+        <li>持っているものをおぼえておく変数</li>
+        <li>2 つの結果のどちらかを決める もし / でなければ のブロック</li>
+        <li>ゲームの最中に変わるオブジェクトのスプライト</li>
+        <li>ふえていくスコアと、はっきりした勝ちの画面</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>次はこれをためしてみよう:</strong> フルーツをもっと速く落とす (フルーツを出す
+        オブジェクトのアラームの数を小さくする)、スイカの前にもう 1 種類フルーツを加えて
+        4 つ目のフルーツを出すオブジェクトを作る、または、何回も続けて合わなかったときに
+        へる残機を加える &mdash; どの変更も、数を 1 つ変えるかブロックを 1 つ加えるだけで、
+        すぐにテストできます。
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックすると、自分の絵をできあいの絵に取りかえる、
+        やってもやらなくてもよいおまけのページがあります。
+    </div>
+</body>
+</html>

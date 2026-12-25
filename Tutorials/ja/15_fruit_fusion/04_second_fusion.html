@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
+        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
+
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .block-event { background-color: #FFD500; color: #333; }
+        .block-move { background-color: #5C81A6; }
+        .block-score { background-color: #5CA65C; }
+        .block-instance { background-color: #A65C81; }
+        .block-control { background-color: #FFAB19; color: #333; }
+        .block-indent { margin-left: 20px; }
+        .block-indent2 { margin-left: 40px; }
+        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>段階 3: 2 回目の合体</h1>
+
+    <div class="highlight">
+        <strong>気がつきましたか:</strong> この段階はまるごと、段階 2 と <em>まったく同じ
+        4 つの手順</em> で、「サクランボ」が「イチゴ」に、数が 1/2 から 2/3 に
+        変わっただけです。フルーツを 1 段作れたら、次の段の作り方も
+        もうわかっています。
+    </div>
+
+    <h2>イチゴのスプライトとオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li>スプライト <code>spr_fruit_strawberry</code> を作ります。26&times;26 で、ピンクがかった赤い
+            丸です</li>
+            <li>そのスプライトをつけたオブジェクト <code>obj_fruit_strawberry</code> を作ります</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-move block-indent">縦の速さを設定 <span class="block-num">3</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">その他のイベント: ルームの外</span><br>
+            <span class="block block-instance block-indent">このインスタンスを消す</span>
+        </div>
+        <div class="info">
+            これも <strong>その他のイベント:</strong> のブロック (イベントのカテゴリ) です
+            &mdash; ドロップダウンから「ルームの外」を選びます。
+        </div>
+    </div>
+
+    <h2>イチゴを出すオブジェクトを作る</h2>
+    <div class="step">
+        <ol>
+            <li>オブジェクト <code>obj_spawn_strawberry</code> を作ります (スプライトなし)</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">作成されたとき</span><br>
+            <span class="block block-control block-indent">アラーム <span class="block-num">0</span> を <span class="block-num">120</span> ステップに設定</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block block-event">アラーム 0 が鳴ったとき</span><br>
+            <span class="block block-instance block-indent">作成 <span class="block-num">obj_fruit_strawberry</span> x: <span class="block-num">0 から 614 までの乱数</span> y: <span class="block-num">0</span></span><br>
+            <span class="block block-control block-indent">アラーム <span class="block-num">0</span> を <span class="block-num">120</span> ステップに設定</span>
+        </div>
+        <p>サクランボのときより少し長く待ちます (<strong>120</strong> ステップ、2 秒)
+        &mdash; 2 種類のフルーツが同じ速さで落ちてきたら、一度に見るのが
+        たいへんです。(620 ではなく) <strong>614</strong> なのは、イチゴの幅が
+        20 ではなく <strong>26</strong> だからです: 640&minus;26 = 614。</p>
+        <ol>
+            <li><code>room_main</code> を開き、<code>obj_spawn_strawberry</code> を 1 つどこかに置きます</li>
+        </ol>
+    </div>
+
+    <h2>かごがイチゴを持つ</h2>
+    <div class="step">
+        <ol>
+            <li>新しいスプライト <code>spr_basket_orange</code> を作ります</li>
+            <li>大きさを <strong>56&times;40</strong> にして、前と同じおわんの形を描き、
+            その中にオレンジ色の丸を加えます</li>
+        </ol>
+    </div>
+
+    <h2>イチゴを受けとめる</h2>
+    <div class="step">
+        <ol>
+            <li><code>obj_player</code> の Blockly のタブを開き、衝突のイベントをもう 1 つ加えます:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block block-event">衝突したとき: obj_fruit_strawberry</span><br>
+            <span class="block block-control block-indent">もし変数 <span class="block-num">held_level</span> == <span class="block-num">2</span> なら</span><br>
+            <span class="block block-instance block-indent2">変数を設定 変数: held_level 値: <span class="block-num">3</span> 範囲: 自分 相対: オフ</span><br>
+            <span class="block block-score block-indent2">スコアに加える <span class="block-num">20</span></span><br>
+            <span class="block block-instance block-indent2">スプライトを設定 <span class="block-num">spr_basket_orange</span></span><br>
+            <span class="block block-control block-indent">でなければ</span><br>
+            <span class="block block-score block-indent2">スコアに加える <span class="block-num">1</span></span><br>
+            <span class="block block-instance block-indent">相手のインスタンスを消す</span>
+        </div>
+        <p>前の段階と同じ形です: 合っている受けとめ方 (イチゴ、レベル 2 を
+        持っていて、イチゴを受けとめる) はオレンジ (レベル 3) に合体し、点も
+        多くなります。そこまで来るのに、手順が多くかかったからです。</p>
+    </div>
+
+    <h1 style="color: #28a745; border-bottom-color: #28a745;">ゲームをテストしよう！</h1>
+    <div class="success">
+        <p style="font-size: 16px; text-align: center;"><strong>F5 を押して遊びましょう！</strong></p>
+        <ul>
+            <li>サクランボを受けとめ、次にイチゴを受けとめる &rarr; かごは最後に
+            <strong>オレンジ</strong> になり、<strong>10 + 20 = 30</strong> 点になっています</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        「次へ ＞」をクリックして、最後の合体に進みましょう &mdash; これでゲームに勝ちます。
+    </div>
+</body>
+</html>
