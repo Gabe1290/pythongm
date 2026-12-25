@@ -4903,12 +4903,22 @@ class GameObject(Widget):
         if not self.has_sprite or not other.has_sprite:
             return False
 
-        return (
-            self.x < other.x + other.size[0] and
-            self.x + self.size[0] > other.x and
-            self.y < other.y + other.size[1] and
-            self.y + self.size[1] > other.y
-        )
+        ax1, ay1, ax2, ay2 = GameObject._collision_box(self)
+        bx1, by1, bx2, by2 = GameObject._collision_box(other)
+        return ax1 < bx2 and ax2 > bx1 and ay1 < by2 and ay2 > by1
+
+    def _collision_box(self):
+        """(x1, y1, x2, y2), Kivy's y up, half-open: the sprite's collision box where the picture is
+        drawn -- its own bbox_* or the opaque part of frame 0 (SPRITE_META 'bbox', the same box the
+        desktop collides with and clicks: runtime/sprite.py _compute_collision_bbox), else the whole
+        frame. A plain function of the object's attributes, so a probe box with only x/y/size (the
+        push action's) works too. The box is measured down from the picture's top."""
+        w, h = self.size
+        box = getattr(self, '_click_box', None)
+        if box:
+            left, top, right, bottom = box
+            return self.x + left, self.y + h - bottom, self.x + right, self.y + h - top
+        return self.x, self.y, self.x + w, self.y + h
 
     def _precise_overlap(self, other):
         """After a box hit: do the two pictures really touch? Only when BOTH sprites are set to

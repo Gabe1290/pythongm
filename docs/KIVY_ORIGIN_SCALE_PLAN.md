@@ -87,7 +87,7 @@ sides or compares only the steps before the first random call, and says so.
   sites that mean the author's x (absolute positions, expression names, snap tests, Move towards, Jump
   to, Create at) — relative offsets left alone. Each site listed in the commit. Trace: `match3_1` and
   Breakout agree over N steps.
-- [ ] **K5 — collisions use the sprite's collision box.** `check_collision` (and so `check_collision_at`
+- [x] **K5 — collisions use the sprite's collision box.** *(done: `GameObject._collision_box` (the meta `bbox` the click box already used, measured down from the picture's top; a probe with only x/y/size falls back to its size) behind `check_collision`, so collision events, If Collision, Check Empty and solid blocking all use it. Proof: a mover with a 16x16 opaque centre stops where the desktop stops it, and one with an opaque band near its top does not touch a wall just below it; mutations to the whole frame or a flipped y each fail.)* `check_collision` (and so `check_collision_at`
   and the collision-event loop) on `bbox` rather than the whole frame; `bbox` written for every sprite
   whose box is smaller than the frame (already so for the click box). Trace: `plateforme_3` agrees over
   N steps (events included).

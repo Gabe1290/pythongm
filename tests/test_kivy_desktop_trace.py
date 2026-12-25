@@ -86,6 +86,37 @@ def test_generated_code_reads_and_writes_the_authors_x(tmp_path):
     assert _compare(_reads_its_own_x_project(tmp_path / "p"), 20) is None
 
 
+def _collision_box_project(root):
+    """A 32x32 sprite whose opaque part is the middle 16x16 moves right at 2 px a step and stops
+    (Set Horizontal Speed 0) in its collision event with a wall: the desktop collides on the opaque
+    box, so it gets 8 px closer than a whole-frame test would let it."""
+    from PIL import Image
+    p = Project(root, "collision_box", 320, 240)
+    dot = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    dot.paste((240, 200, 40, 255), (8, 8, 24, 24))
+    p.sprite_from_image("spr_dot", dot, 32, 32)
+    # opaque only in rows 4..12: its box is near the TOP of the frame, so a box measured from the
+    # wrong end (rows 20..28) would touch the second wall, placed just below the real box
+    band = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    band.paste((40, 200, 240, 255), (8, 4, 24, 12))
+    p.sprite_from_image("spr_band", band, 32, 32)
+    p.sprite("spr_wall", "rect", 32, 32, (90, 90, 90))
+    stop = {"create": {"actions": [act("set_hspeed", speed=2)]},
+            "collision_with_obj_wall": {"actions": [act("set_hspeed", speed=0)]}}
+    p.obj("obj_mover", "spr_dot", stop)
+    p.obj("obj_band", "spr_band", stop)
+    p.obj("obj_wall", "spr_wall")
+    p.room("room0", 320, 240, [("obj_mover", 40, 96), ("obj_wall", 120, 96),
+                               ("obj_band", 40, 160), ("obj_wall", 120, 174)])
+    p.save()
+    return root
+
+
+def test_collisions_use_the_sprites_collision_box(tmp_path):
+    """K5: Kivy collided on the whole frame, stopping the mover 8 px short."""
+    assert _compare(_collision_box_project(tmp_path / "p"), 40) is None
+
+
 def test_first_difference_finds_a_moved_picture():
     desktop = [[["a", 1.0, 2.0, 1.0, 2.0]]]
     assert trace.first_difference(desktop, [[["a", 1.0, 2.0, 1.0, 2.0]]]) is None
