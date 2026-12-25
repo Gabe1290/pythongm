@@ -53,15 +53,22 @@ Teclas disponíveis: letras (A-Z), números (0-9), teclas de seta, barra de espa
 
 | Evento | Quando |
 |-----------|-------|
-| **Left Button** | Clique com o botão esquerdo na instância |
-| **Right Button** | Clique com o botão direito na instância |
-| **Middle Button** | Clique com o botão do meio na instância |
-| **Left Press** | Botão esquerdo pressionado (uma vez) |
-| **Left Release** | Botão esquerdo solto (uma vez) |
-| **Mouse Enter** | O cursor entra na instância |
-| **Mouse Leave** | O cursor sai da instância |
-| **Global Left Button** | Clique esquerdo em qualquer lugar |
-| **Global Right Button** | Clique direito em qualquer lugar |
+| **Mouse <Left Button>** (Right, Middle) | Quando esse botão é pressionado com o ponteiro sobre a instância |
+| **Mouse <Left Released>** (Right, Middle) | Quando esse botão é solto sobre a instância |
+| **Mouse <Left Down>** (Right) | A cada passo enquanto esse botão é mantido sobre a instância |
+| **Mouse <Left Double Click>** (Right) | Dois cliques na instância em menos de meio segundo |
+| **Mouse <Enter>** / **Mouse <Leave>** | Uma vez, quando o ponteiro chega à instância / sai dela |
+| **Mouse <Hover>** | A cada passo enquanto o ponteiro está sobre a instância |
+| **Mouse <Move>** | Quando o mouse se move, em qualquer lugar |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Quando a roda gira, em qualquer lugar |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Um arrasto com o botão esquerdo começado na instância: no primeiro movimento, a cada movimento, ao soltar |
+| **Global Mouse <Left Button>** (Right; também **<Left Released>**, **<Right Released>**) | O mesmo, mas em qualquer lugar da janela |
+
+"Sobre a instância" quer dizer sobre o seu sprite (o seu retângulo de colisão; para um
+sprite preciso, os seus pixels visíveis). Um objeto sem sprite nunca está sob o ponteiro: um
+objeto que deve reagir a um clique em qualquer lugar -- um tabuleiro, um menu -- usa os eventos
+Global. Numa tela sensível ao toque, um toque conta como o botão esquerdo. No editor Blockly, as
+opções do bloco do mouse marcadas "(em qualquer lugar)" são os eventos Global.
 
 ### Eventos de Colisão
 

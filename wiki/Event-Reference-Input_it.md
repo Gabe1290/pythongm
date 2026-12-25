@@ -89,13 +89,22 @@
 
 | Tipo | Descrizione |
 |------|-------------|
-| Pulsante Sinistro | Clic con il pulsante sinistro del mouse |
-| Pulsante Destro | Clic con il pulsante destro del mouse |
-| Pulsante Centrale | Clic con il pulsante centrale/rotella |
-| Entrata Mouse | Il cursore entra nei confini dell'istanza |
-| Uscita Mouse | Il cursore esce dai confini dell'istanza |
-| Pulsante Sinistro Globale | Clic sinistro ovunque |
-| Pulsante Destro Globale | Clic destro ovunque |
+| **Mouse <Left Button>** (Right, Middle) | Quando si preme quel pulsante con il puntatore sopra l'istanza |
+| **Mouse <Left Released>** (Right, Middle) | Quando si rilascia quel pulsante sopra l'istanza |
+| **Mouse <Left Down>** (Right) | A ogni step finché quel pulsante è tenuto premuto sopra l'istanza |
+| **Mouse <Left Double Click>** (Right) | Due clic sull'istanza entro mezzo secondo |
+| **Mouse <Enter>** / **Mouse <Leave>** | Una volta, quando il puntatore arriva sull'istanza / la lascia |
+| **Mouse <Hover>** | A ogni step finché il puntatore è sopra l'istanza |
+| **Mouse <Move>** | Quando il mouse si muove, ovunque |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Quando la rotellina gira, ovunque |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Un trascinamento con il pulsante sinistro iniziato sull'istanza: al primo movimento, a ogni movimento, al rilascio |
+| **Global Mouse <Left Button>** (Right; anche **<Left Released>**, **<Right Released>**) | Lo stesso, ma ovunque nella finestra |
+
+«Sopra l'istanza» vuol dire sopra il suo sprite (il suo rettangolo di collisione; per uno
+sprite preciso, i suoi pixel visibili). Un oggetto senza sprite non è mai sotto il puntatore: un
+oggetto che deve reagire a un clic ovunque -- un tabellone di gioco, un menu -- usa gli eventi
+Global. Su uno schermo tattile, un tocco vale come pulsante sinistro. Nell'editor Blockly, le
+scelte del blocco del mouse segnate «(ovunque)» sono gli eventi Global.
 
 ---
 

@@ -82,12 +82,22 @@ La liste des événements souris est en anglais :
 
 | Événement | Quand il se déclenche |
 |-----------|----------------------|
-| **Mouse <Left Button>** (Right, Middle) | Quand ce bouton est enfoncé -- n'importe où dans la fenêtre |
-| **Mouse <Left Released>** (Right, Middle) | Quand ce bouton est relâché |
-| **Mouse <Move>** | Quand la souris bouge |
+| **Mouse <Left Button>** (Right, Middle) | Quand ce bouton est enfoncé alors que le pointeur est sur l'instance |
+| **Mouse <Left Released>** (Right, Middle) | Quand ce bouton est relâché sur l'instance |
+| **Mouse <Left Down>** (Right) | À chaque pas tant que ce bouton est maintenu sur l'instance |
+| **Mouse <Left Double Click>** (Right) | Deux clics sur l'instance en moins d'une demi-seconde |
+| **Mouse <Enter>** / **Mouse <Leave>** | Une fois, quand le pointeur arrive sur l'instance / la quitte |
+| **Mouse <Hover>** | À chaque pas tant que le pointeur est sur l'instance |
+| **Mouse <Move>** | Quand la souris bouge, n'importe où |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Quand la molette tourne, n'importe où |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Un glisser commencé sur l'instance avec le bouton gauche : au premier mouvement, à chaque mouvement, au relâchement |
+| **Global Mouse <Left Button>** (Right ; aussi **<Left Released>**, **<Right Released>**) | Pareil, mais n'importe où dans la fenêtre |
 
-La liste propose d'autres événements (molette, entrée/sortie, glisser, double-clic...), mais le
-jeu ne les exécute pas encore.
+« Sur l'instance » veut dire sur son sprite (son rectangle de collision ; pour un sprite
+précis, ses pixels visibles). Un objet sans sprite n'est jamais sous le pointeur : un objet qui
+doit réagir à un clic n'importe où -- un plateau de jeu, un menu -- utilise les événements
+Global. Sur un écran tactile, un toucher compte comme le bouton gauche. Dans l'éditeur Blockly,
+les choix du bloc souris marqués « (n'importe où) » sont les événements Global.
 
 ### Événements de collision
 

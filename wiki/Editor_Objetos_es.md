@@ -83,12 +83,22 @@ La lista de eventos de ratón está en inglés:
 
 | Evento | Cuándo se dispara |
 |--------|-------------------|
-| **Mouse <Left Button>** (Right, Middle) | Cuando se pulsa ese botón -- en cualquier lugar de la ventana |
-| **Mouse <Left Released>** (Right, Middle) | Cuando se suelta ese botón |
-| **Mouse <Move>** | Cuando el ratón se mueve |
+| **Mouse <Left Button>** (Right, Middle) | Cuando se pulsa ese botón con el puntero sobre la instancia |
+| **Mouse <Left Released>** (Right, Middle) | Cuando se suelta ese botón sobre la instancia |
+| **Mouse <Left Down>** (Right) | En cada paso mientras ese botón se mantiene sobre la instancia |
+| **Mouse <Left Double Click>** (Right) | Dos clics sobre la instancia en menos de medio segundo |
+| **Mouse <Enter>** / **Mouse <Leave>** | Una vez, cuando el puntero llega a la instancia / la deja |
+| **Mouse <Hover>** | En cada paso mientras el puntero está sobre la instancia |
+| **Mouse <Move>** | Cuando el ratón se mueve, en cualquier lugar |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Cuando la rueda gira, en cualquier lugar |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Un arrastre con el botón izquierdo empezado sobre la instancia: al primer movimiento, en cada movimiento, al soltar |
+| **Global Mouse <Left Button>** (Right; también **<Left Released>**, **<Right Released>**) | Lo mismo, pero en cualquier lugar de la ventana |
 
-La lista ofrece más eventos (rueda, entrar/salir, arrastrar, doble clic...), pero el juego
-todavía no los ejecuta.
+«Sobre la instancia» quiere decir sobre su sprite (su rectángulo de colisión; para un sprite
+preciso, sus píxeles visibles). Un objeto sin sprite nunca está bajo el puntero: un objeto que
+debe reaccionar a un clic en cualquier lugar -- un tablero de juego, un menú -- usa los eventos
+Global. En una pantalla táctil, un toque cuenta como el botón izquierdo. En el editor Blockly,
+las opciones del bloque del ratón marcadas «(en cualquier lugar)» son los eventos Global.
 
 ### Eventos de colisión
 

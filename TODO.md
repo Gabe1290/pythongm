@@ -932,26 +932,13 @@ Other:
     top of the newly switched scene, and that `next_room`/`restart_room`
     are unaffected). Full suite: 6305 passed, 0 failed.
 
-## Mouse events the editor offers but the game never fires (found 2026-12-24)
+## Mouse picker and asset tree: two translation gaps (found 2026-12-24)
 
-The events panel's mouse picker (`events/mouse_events_complete.py`) offers ~23 mouse events,
-but the desktop runtime (`runtime/input_handler.py`, `_FLAT_MOUSE_KEY_ALIASES`) fires only:
-Left / Right / Middle Button (and the Left / Right Down variants, which fire once on the
-press, not every step while held), Left / Right / Middle Released, and
-Mouse Move. Also:
-
-- **The button events fire for a click ANYWHERE in the window**, for every instance that has
-  one -- there is no check that the cursor is over the instance, so "Mouse Left Button" is
-  really GameMaker's *Global* Left Button.
-- **Never fire:** Mouse Wheel Up/Down, Global Left/Right Button and Released, Mouse Leave,
-  Mouse Hover, double clicks, Drag Start / Drag / Drag End.
-- **Mouse Enter** is aliased to Mouse Move, so it runs on every mouse movement, not once on
-  entering.
-
-Fix: an over-the-instance check (bounding box, or the precise mask) for the button events;
-real Global events; Enter/Leave/Hover tracked per instance; wheel from `MOUSEWHEEL`. Then
-HTML5 and Kivy parity. Until then the wiki (Object-Editor page) lists only the events that
-work. Until fixed, consider hiding the dead ones from the picker rather than offering them.
+The mouse events themselves were fixed on 2026-12-25 (desktop `6a4a806b`, HTML5 `7b92303d`,
+Kivy `143b55d7`): button events run over the instance, Global ones anywhere, and every event
+the picker offers now fires. Still open on Kivy: the hit box is the whole picture (Kivy applies
+no origin, collision box or scale anywhere), and nobody has turned a real wheel or dragged on a
+real phone in an export.
 
 Two translation gaps found the same day, same area:
 

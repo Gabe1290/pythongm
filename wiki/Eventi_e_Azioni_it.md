@@ -53,15 +53,22 @@ Tasti disponibili: lettere (A-Z), numeri (0-9), tasti freccia, barra spaziatrice
 
 | Evento | Quando |
 |-----------|-------|
-| **Left Button** | Clic sinistro sull'istanza |
-| **Right Button** | Clic destro sull'istanza |
-| **Middle Button** | Clic col tasto centrale sull'istanza |
-| **Left Press** | Tasto sinistro premuto (una volta) |
-| **Left Release** | Tasto sinistro rilasciato (una volta) |
-| **Mouse Enter** | Il cursore entra nell'istanza |
-| **Mouse Leave** | Il cursore lascia l'istanza |
-| **Global Left Button** | Clic sinistro ovunque |
-| **Global Right Button** | Clic destro ovunque |
+| **Mouse <Left Button>** (Right, Middle) | Quando si preme quel pulsante con il puntatore sopra l'istanza |
+| **Mouse <Left Released>** (Right, Middle) | Quando si rilascia quel pulsante sopra l'istanza |
+| **Mouse <Left Down>** (Right) | A ogni step finché quel pulsante è tenuto premuto sopra l'istanza |
+| **Mouse <Left Double Click>** (Right) | Due clic sull'istanza entro mezzo secondo |
+| **Mouse <Enter>** / **Mouse <Leave>** | Una volta, quando il puntatore arriva sull'istanza / la lascia |
+| **Mouse <Hover>** | A ogni step finché il puntatore è sopra l'istanza |
+| **Mouse <Move>** | Quando il mouse si muove, ovunque |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Quando la rotellina gira, ovunque |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Un trascinamento con il pulsante sinistro iniziato sull'istanza: al primo movimento, a ogni movimento, al rilascio |
+| **Global Mouse <Left Button>** (Right; anche **<Left Released>**, **<Right Released>**) | Lo stesso, ma ovunque nella finestra |
+
+«Sopra l'istanza» vuol dire sopra il suo sprite (il suo rettangolo di collisione; per uno
+sprite preciso, i suoi pixel visibili). Un oggetto senza sprite non è mai sotto il puntatore: un
+oggetto che deve reagire a un clic ovunque -- un tabellone di gioco, un menu -- usa gli eventi
+Global. Su uno schermo tattile, un tocco vale come pulsante sinistro. Nell'editor Blockly, le
+scelte del blocco del mouse segnate «(ovunque)» sono gli eventi Global.
 
 ### Eventi di Collisione
 

@@ -78,12 +78,22 @@ Events are triggers that cause actions to execute. Click **+ Add Event** to add 
 
 | Event | When It Triggers |
 |-------|------------------|
-| **Mouse <Left Button>** (Right, Middle) | When that button is pressed -- anywhere in the window |
-| **Mouse <Left Released>** (Right, Middle) | When that button is released |
-| **Mouse <Move>** | When the mouse moves |
+| **Mouse <Left Button>** (Right, Middle) | When that button is pressed while the pointer is over the instance |
+| **Mouse <Left Released>** (Right, Middle) | When that button is released over the instance |
+| **Mouse <Left Down>** (Right) | Every step while that button is held over the instance |
+| **Mouse <Left Double Click>** (Right) | Two clicks on the instance within half a second |
+| **Mouse <Enter>** / **Mouse <Leave>** | Once, when the pointer comes onto the instance / goes off it |
+| **Mouse <Hover>** | Every step while the pointer is over the instance |
+| **Mouse <Move>** | When the mouse moves, anywhere |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | When the wheel turns, anywhere |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | A left-button drag begun on the instance: at the first movement, at each movement, at the release |
+| **Global Mouse <Left Button>** (Right; also **<Left Released>**, **<Right Released>**) | The same, but anywhere in the window |
 
-The mouse list offers more events (wheel, enter/leave, drag, double click...), but the game
-does not run them yet.
+"Over the instance" means over its sprite (its collision box; for a precise sprite, its
+visible pixels). An object without a sprite is never under the pointer: an object that must
+react to a click anywhere -- a game board, a menu -- uses the Global events. On a touch screen,
+a touch is the left button. In the Blockly editor, the mouse block's choices marked
+"(anywhere)" are the Global events.
 
 ### Collision Events
 

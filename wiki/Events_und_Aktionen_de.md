@@ -53,15 +53,23 @@ Verfügbare Tasten: Buchstaben (A-Z), Zahlen (0-9), Pfeiltasten, Leertaste, Ente
 
 | Event | Wann |
 |-----------|-------|
-| **Left Button** | Linksklick auf die Instanz |
-| **Right Button** | Rechtsklick auf die Instanz |
-| **Middle Button** | Klick mit mittlerer Maustaste auf die Instanz |
-| **Left Press** | Linke Maustaste gedrückt (einmal) |
-| **Left Release** | Linke Maustaste losgelassen (einmal) |
-| **Mouse Enter** | Der Cursor betritt die Instanz |
-| **Mouse Leave** | Der Cursor verlässt die Instanz |
-| **Global Left Button** | Linksklick irgendwo |
-| **Global Right Button** | Rechtsklick irgendwo |
+| **Mouse <Left Button>** (Right, Middle) | Wenn diese Taste gedrückt wird, während der Zeiger über der Instanz ist |
+| **Mouse <Left Released>** (Right, Middle) | Wenn diese Taste über der Instanz losgelassen wird |
+| **Mouse <Left Down>** (Right) | In jedem Schritt, solange diese Taste über der Instanz gehalten wird |
+| **Mouse <Left Double Click>** (Right) | Zwei Klicks auf die Instanz innerhalb einer halben Sekunde |
+| **Mouse <Enter>** / **Mouse <Leave>** | Einmal, wenn der Zeiger auf die Instanz kommt / sie verlässt |
+| **Mouse <Hover>** | In jedem Schritt, solange der Zeiger über der Instanz ist |
+| **Mouse <Move>** | Wenn sich die Maus bewegt, irgendwo |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Wenn sich das Mausrad dreht, irgendwo |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Ein Ziehen mit der linken Taste, das auf der Instanz beginnt: bei der ersten Bewegung, bei jeder Bewegung, beim Loslassen |
+| **Global Mouse <Left Button>** (Right; auch **<Left Released>**, **<Right Released>**) | Dasselbe, aber irgendwo im Fenster |
+
+„Über der Instanz" heißt über ihrem Sprite (ihrem Kollisionsrechteck; bei einem präzisen
+Sprite über seinen sichtbaren Pixeln). Ein Objekt ohne Sprite ist nie unter dem Zeiger: Ein
+Objekt, das auf einen Klick irgendwo reagieren soll -- ein Spielbrett, ein Menü --, verwendet
+die Global-Ereignisse. Auf einem Touchscreen zählt eine Berührung als linke Taste. Im
+Blockly-Editor sind die mit „(überall)" markierten Auswahlen des Mausblocks die
+Global-Ereignisse.
 
 ### Kollisions-Events
 

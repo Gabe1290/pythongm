@@ -89,13 +89,22 @@
 
 | Tipo | Descrição |
 |------|-----------|
-| Botão Esquerdo | Clique com botão esquerdo do mouse |
-| Botão Direito | Clique com botão direito do mouse |
-| Botão do Meio | Clique com botão do meio/scroll |
-| Entrada do Mouse | Cursor entra nos limites da instância |
-| Saída do Mouse | Cursor sai dos limites da instância |
-| Botão Esquerdo Global | Clique esquerdo em qualquer lugar |
-| Botão Direito Global | Clique direito em qualquer lugar |
+| **Mouse <Left Button>** (Right, Middle) | Quando esse botão é pressionado com o ponteiro sobre a instância |
+| **Mouse <Left Released>** (Right, Middle) | Quando esse botão é solto sobre a instância |
+| **Mouse <Left Down>** (Right) | A cada passo enquanto esse botão é mantido sobre a instância |
+| **Mouse <Left Double Click>** (Right) | Dois cliques na instância em menos de meio segundo |
+| **Mouse <Enter>** / **Mouse <Leave>** | Uma vez, quando o ponteiro chega à instância / sai dela |
+| **Mouse <Hover>** | A cada passo enquanto o ponteiro está sobre a instância |
+| **Mouse <Move>** | Quando o mouse se move, em qualquer lugar |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Quando a roda gira, em qualquer lugar |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Um arrasto com o botão esquerdo começado na instância: no primeiro movimento, a cada movimento, ao soltar |
+| **Global Mouse <Left Button>** (Right; também **<Left Released>**, **<Right Released>**) | O mesmo, mas em qualquer lugar da janela |
+
+"Sobre a instância" quer dizer sobre o seu sprite (o seu retângulo de colisão; para um
+sprite preciso, os seus pixels visíveis). Um objeto sem sprite nunca está sob o ponteiro: um
+objeto que deve reagir a um clique em qualquer lugar -- um tabuleiro, um menu -- usa os eventos
+Global. Numa tela sensível ao toque, um toque conta como o botão esquerdo. No editor Blockly, as
+opções do bloco do mouse marcadas "(em qualquer lugar)" são os eventos Global.
 
 ---
 

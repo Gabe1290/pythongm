@@ -53,15 +53,22 @@ Touches disponibles : Lettres (A-Z), Chiffres (0-9), Flèches, Espace, Entrée, 
 
 | Événement | Quand |
 |-----------|-------|
-| **Bouton gauche** | Clic gauche sur l'instance |
-| **Bouton droit** | Clic droit sur l'instance |
-| **Bouton central** | Clic central sur l'instance |
-| **Pression gauche** | Bouton gauche pressé (une fois) |
-| **Relâchement gauche** | Bouton gauche relâché (une fois) |
-| **Entrée souris** | Le curseur entre dans l'instance |
-| **Sortie souris** | Le curseur quitte l'instance |
-| **Bouton gauche global** | Clic gauche n'importe où |
-| **Bouton droit global** | Clic droit n'importe où |
+| **Mouse <Left Button>** (Right, Middle) | Quand ce bouton est enfoncé alors que le pointeur est sur l'instance |
+| **Mouse <Left Released>** (Right, Middle) | Quand ce bouton est relâché sur l'instance |
+| **Mouse <Left Down>** (Right) | À chaque pas tant que ce bouton est maintenu sur l'instance |
+| **Mouse <Left Double Click>** (Right) | Deux clics sur l'instance en moins d'une demi-seconde |
+| **Mouse <Enter>** / **Mouse <Leave>** | Une fois, quand le pointeur arrive sur l'instance / la quitte |
+| **Mouse <Hover>** | À chaque pas tant que le pointeur est sur l'instance |
+| **Mouse <Move>** | Quand la souris bouge, n'importe où |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Quand la molette tourne, n'importe où |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Un glisser commencé sur l'instance avec le bouton gauche : au premier mouvement, à chaque mouvement, au relâchement |
+| **Global Mouse <Left Button>** (Right ; aussi **<Left Released>**, **<Right Released>**) | Pareil, mais n'importe où dans la fenêtre |
+
+« Sur l'instance » veut dire sur son sprite (son rectangle de collision ; pour un sprite
+précis, ses pixels visibles). Un objet sans sprite n'est jamais sous le pointeur : un objet qui
+doit réagir à un clic n'importe où -- un plateau de jeu, un menu -- utilise les événements
+Global. Sur un écran tactile, un toucher compte comme le bouton gauche. Dans l'éditeur Blockly,
+les choix du bloc souris marqués « (n'importe où) » sont les événements Global.
 
 ### Événements de collision
 

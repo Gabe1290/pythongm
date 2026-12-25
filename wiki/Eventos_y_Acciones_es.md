@@ -53,15 +53,22 @@ Teclas disponibles: letras (A-Z), números (0-9), teclas de flecha, barra espaci
 
 | Evento | Cuándo |
 |-----------|-------|
-| **Left Button** | Clic con el botón izquierdo sobre la instancia |
-| **Right Button** | Clic con el botón derecho sobre la instancia |
-| **Middle Button** | Clic con el botón central sobre la instancia |
-| **Left Press** | Botón izquierdo presionado (una vez) |
-| **Left Release** | Botón izquierdo soltado (una vez) |
-| **Mouse Enter** | El cursor entra en la instancia |
-| **Mouse Leave** | El cursor sale de la instancia |
-| **Global Left Button** | Clic izquierdo en cualquier lugar |
-| **Global Right Button** | Clic derecho en cualquier lugar |
+| **Mouse <Left Button>** (Right, Middle) | Cuando se pulsa ese botón con el puntero sobre la instancia |
+| **Mouse <Left Released>** (Right, Middle) | Cuando se suelta ese botón sobre la instancia |
+| **Mouse <Left Down>** (Right) | En cada paso mientras ese botón se mantiene sobre la instancia |
+| **Mouse <Left Double Click>** (Right) | Dos clics sobre la instancia en menos de medio segundo |
+| **Mouse <Enter>** / **Mouse <Leave>** | Una vez, cuando el puntero llega a la instancia / la deja |
+| **Mouse <Hover>** | En cada paso mientras el puntero está sobre la instancia |
+| **Mouse <Move>** | Cuando el ratón se mueve, en cualquier lugar |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Cuando la rueda gira, en cualquier lugar |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Un arrastre con el botón izquierdo empezado sobre la instancia: al primer movimiento, en cada movimiento, al soltar |
+| **Global Mouse <Left Button>** (Right; también **<Left Released>**, **<Right Released>**) | Lo mismo, pero en cualquier lugar de la ventana |
+
+«Sobre la instancia» quiere decir sobre su sprite (su rectángulo de colisión; para un sprite
+preciso, sus píxeles visibles). Un objeto sin sprite nunca está bajo el puntero: un objeto que
+debe reaccionar a un clic en cualquier lugar -- un tablero de juego, un menú -- usa los eventos
+Global. En una pantalla táctil, un toque cuenta como el botón izquierdo. En el editor Blockly,
+las opciones del bloque del ratón marcadas «(en cualquier lugar)» son los eventos Global.
 
 ### Eventos de Colisión
 

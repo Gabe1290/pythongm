@@ -89,13 +89,22 @@
 
 | Tipo | Descripción |
 |------|-------------|
-| Botón Izquierdo | Clic con botón izquierdo del ratón |
-| Botón Derecho | Clic con botón derecho del ratón |
-| Botón Central | Clic con botón central/rueda |
-| Entrada de Ratón | El cursor entra en los límites de la instancia |
-| Salida de Ratón | El cursor sale de los límites de la instancia |
-| Botón Izquierdo Global | Clic izquierdo en cualquier lugar |
-| Botón Derecho Global | Clic derecho en cualquier lugar |
+| **Mouse <Left Button>** (Right, Middle) | Cuando se pulsa ese botón con el puntero sobre la instancia |
+| **Mouse <Left Released>** (Right, Middle) | Cuando se suelta ese botón sobre la instancia |
+| **Mouse <Left Down>** (Right) | En cada paso mientras ese botón se mantiene sobre la instancia |
+| **Mouse <Left Double Click>** (Right) | Dos clics sobre la instancia en menos de medio segundo |
+| **Mouse <Enter>** / **Mouse <Leave>** | Una vez, cuando el puntero llega a la instancia / la deja |
+| **Mouse <Hover>** | En cada paso mientras el puntero está sobre la instancia |
+| **Mouse <Move>** | Cuando el ratón se mueve, en cualquier lugar |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Cuando la rueda gira, en cualquier lugar |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Un arrastre con el botón izquierdo empezado sobre la instancia: al primer movimiento, en cada movimiento, al soltar |
+| **Global Mouse <Left Button>** (Right; también **<Left Released>**, **<Right Released>**) | Lo mismo, pero en cualquier lugar de la ventana |
+
+«Sobre la instancia» quiere decir sobre su sprite (su rectángulo de colisión; para un sprite
+preciso, sus píxeles visibles). Un objeto sin sprite nunca está bajo el puntero: un objeto que
+debe reaccionar a un clic en cualquier lugar -- un tablero de juego, un menú -- usa los eventos
+Global. En una pantalla táctil, un toque cuenta como el botón izquierdo. En el editor Blockly,
+las opciones del bloque del ratón marcadas «(en cualquier lugar)» son los eventos Global.
 
 ---
 

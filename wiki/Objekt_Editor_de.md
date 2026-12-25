@@ -82,12 +82,23 @@ Die Liste der Maus-Ereignisse ist auf Englisch:
 
 | Ereignis | Wann es ausgelöst wird |
 |----------|------------------------|
-| **Mouse <Left Button>** (Right, Middle) | Wenn diese Taste gedrückt wird -- irgendwo im Fenster |
-| **Mouse <Left Released>** (Right, Middle) | Wenn diese Taste losgelassen wird |
-| **Mouse <Move>** | Wenn sich die Maus bewegt |
+| **Mouse <Left Button>** (Right, Middle) | Wenn diese Taste gedrückt wird, während der Zeiger über der Instanz ist |
+| **Mouse <Left Released>** (Right, Middle) | Wenn diese Taste über der Instanz losgelassen wird |
+| **Mouse <Left Down>** (Right) | In jedem Schritt, solange diese Taste über der Instanz gehalten wird |
+| **Mouse <Left Double Click>** (Right) | Zwei Klicks auf die Instanz innerhalb einer halben Sekunde |
+| **Mouse <Enter>** / **Mouse <Leave>** | Einmal, wenn der Zeiger auf die Instanz kommt / sie verlässt |
+| **Mouse <Hover>** | In jedem Schritt, solange der Zeiger über der Instanz ist |
+| **Mouse <Move>** | Wenn sich die Maus bewegt, irgendwo |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Wenn sich das Mausrad dreht, irgendwo |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Ein Ziehen mit der linken Taste, das auf der Instanz beginnt: bei der ersten Bewegung, bei jeder Bewegung, beim Loslassen |
+| **Global Mouse <Left Button>** (Right; auch **<Left Released>**, **<Right Released>**) | Dasselbe, aber irgendwo im Fenster |
 
-Die Liste bietet weitere Ereignisse an (Mausrad, Betreten/Verlassen, Ziehen, Doppelklick...),
-aber das Spiel führt sie noch nicht aus.
+„Über der Instanz" heißt über ihrem Sprite (ihrem Kollisionsrechteck; bei einem präzisen
+Sprite über seinen sichtbaren Pixeln). Ein Objekt ohne Sprite ist nie unter dem Zeiger: Ein
+Objekt, das auf einen Klick irgendwo reagieren soll -- ein Spielbrett, ein Menü --, verwendet
+die Global-Ereignisse. Auf einem Touchscreen zählt eine Berührung als linke Taste. Im
+Blockly-Editor sind die mit „(überall)" markierten Auswahlen des Mausblocks die
+Global-Ereignisse.
 
 ### Kollisions-Ereignisse
 

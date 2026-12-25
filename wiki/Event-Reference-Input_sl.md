@@ -89,13 +89,22 @@
 
 | Vrsta | Opis |
 |-------|------|
-| Levi Gumb | Klik z levim gumbom miške |
-| Desni Gumb | Klik z desnim gumbom miške |
-| Srednji Gumb | Klik s srednjim/koleščkom |
-| Vstop Miške | Kazalec vstopi v meje instance |
-| Izstop Miške | Kazalec izstopi iz mej instance |
-| Globalni Levi Gumb | Levi klik kjerkoli |
-| Globalni Desni Gumb | Desni klik kjerkoli |
+| **Mouse <Left Button>** (Right, Middle) | Ko je ta gumb pritisnjen, medtem ko je kazalec nad primerkom |
+| **Mouse <Left Released>** (Right, Middle) | Ko je ta gumb spuščen nad primerkom |
+| **Mouse <Left Down>** (Right) | V vsakem koraku, dokler je ta gumb pridržan nad primerkom |
+| **Mouse <Left Double Click>** (Right) | Dva klika na primerek v pol sekunde |
+| **Mouse <Enter>** / **Mouse <Leave>** | Enkrat, ko kazalec pride na primerek / ga zapusti |
+| **Mouse <Hover>** | V vsakem koraku, dokler je kazalec nad primerkom |
+| **Mouse <Move>** | Ko se miška premakne, kjer koli |
+| **Mouse <Wheel Up>** / **Mouse <Wheel Down>** | Ko se kolešček zavrti, kjer koli |
+| **Mouse <Drag Start>** / **<Drag>** / **<Drag End>** | Vlečenje z levim gumbom, začeto na primerku: ob prvem premiku, ob vsakem premiku, ob spustu |
+| **Global Mouse <Left Button>** (Right; tudi **<Left Released>**, **<Right Released>**) | Enako, vendar kjer koli v oknu |
+
+»Nad primerkom« pomeni nad njegovim spritom (njegovim pravokotnikom trkov; pri natančnem
+spritu nad njegovimi vidnimi slikovnimi pikami). Objekt brez sprita nikoli ni pod kazalcem:
+objekt, ki se mora odzvati na klik kjer koli -- igralna plošča, meni --, uporablja dogodke
+Global. Na zaslonu na dotik dotik šteje kot levi gumb. V urejevalniku Blockly so izbire bloka
+miške z oznako »(kjer koli)« dogodki Global.
 
 ---
 
