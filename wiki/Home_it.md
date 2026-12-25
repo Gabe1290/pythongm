@@ -194,6 +194,7 @@ nome_progetto/
 - [Labirinto 3, livello per livello](Course-maze-3_it) e [Labirinto 3 con Blockly](Course-maze-3-blockly_it) - Un corso in sette lezioni sull'esempio «Labirinto — Livello 3» (le lezioni esistono in inglese e in francese)
 - [Edizione Junior: scheda dell'alunno](Junior-Student-Handout_it) e [guida per l'insegnante](Junior-Teacher-Guide_it) - Usare l'edizione Junior semplificata con alunni di 8-9 anni
 - [Lezione Junior: Il mio primo labirinto](Junior-Maze-Lesson-Student_it) e [guida per l'insegnante](Junior-Maze-Lesson-Teacher_it) - Una lezione di 90 minuti che si conclude con un gioco esportato in un unico file HTML
+- [Lezione Junior: Labirinto del tesoro](Junior-Treasure-Lesson-Student_it) e [guida per l'insegnante](Junior-Treasure-Lesson-Teacher_it) - Una seconda lezione sul labirinto di 90 minuti: porte, chiavi, gemme e bombe, esportata in un unico file HTML
 - [Editor Oggetti](Editor_Oggetti_it) - Lavorare con oggetti di gioco
 - [Editor Stanze](Editor_Stanze_it) - Progettare livelli
 - [Editor Sprite](Sprite-Editor_it) - Disegnare e animare sprite
