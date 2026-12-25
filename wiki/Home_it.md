@@ -191,6 +191,7 @@ nome_progetto/
 
 ### Guide
 - [Editor web](Web-Editor_it) - PyGameMaker in un browser web, niente da installare (livelli Junior e Principiante)
+- [Labirinto 3, livello per livello](Course-maze-3_it) e [Labirinto 3 con Blockly](Course-maze-3-blockly_it) - Un corso in sette lezioni sull'esempio «Labirinto — Livello 3» (le lezioni esistono in inglese e in francese)
 - [Editor Oggetti](Editor_Oggetti_it) - Lavorare con oggetti di gioco
 - [Editor Stanze](Editor_Stanze_it) - Progettare livelli
 - [Editor Sprite](Sprite-Editor_it) - Disegnare e animare sprite

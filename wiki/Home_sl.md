@@ -191,6 +191,7 @@ ime_projekta/
 
 ### Vodniki
 - [Spletni urejevalnik](Web-Editor_sl) - PyGameMaker v spletnem brskalniku, nič za namestiti (stopnji Junior in Začetnik)
+- [Labirint 3, stopnja za stopnjo](Course-maze-3_sl) in [Labirint 3 z Blocklyjem](Course-maze-3-blockly_sl) - Tečaj v sedmih lekcijah na primeru »Labirint — Stopnja 3« (lekcije so v angleščini in francoščini)
 - [Urejevalnik Objektov](Urejevalnik_Objektov_sl) - Delo z igralnimi objekti
 - [Urejevalnik Sob](Urejevalnik_Sob_sl) - Oblikovanje nivojev
 - [Urejevalnik Sprite-ov](Sprite-Editor_sl) - Risanje in animiranje sprite-ov

@@ -6,7 +6,8 @@ Source of truth: docs/handouts/<NN_slug>/{student,teacher,worksheet}.<en|fr>.md
 overview docs/handouts/course_overview.<lang>.md. Courses built on a sample
 (docs/handouts/courses/<course>/<NN_slug>/, see scripts/handout_dirs.py) are
 published the same way, with the lesson id "<course>_<NN_slug>", plus one page
-per course (Course-<course>[_fr].md, from its overview.<lang>.md) and a
+per course (Course-<course>[_fr].md, from its overview.<lang>.md; also
+Course-<course>_<lang>.md for each OVERVIEW_ONLY language with an overview) and a
 section on the landing page. answer_key.<lang>.md is
 ALSO generated (by scripts/extract_worksheet_answer_keys.py, called below) --
 it is a slice of teacher.<lang>.md's own "Worksheet Answer Key" section, not
@@ -53,6 +54,39 @@ LANGS = {"en": "", "fr": "_fr"}
 HOME = {"en": ("Home", "Home", "Teacher-Resources", "Teacher resources"),
         "fr": ("Home_fr", "Accueil", "Teacher-Resources_fr", "Ressources pour enseignants")}
 DL_LABEL = {"en": "Download:", "fr": "Télécharger :"}
+# A course overview can exist in more languages than its lessons (docs/WIKI_TRANSLATION_CATCHUP_PLAN.md, C3):
+# write docs/handouts/courses/<course>/overview.<lang>.md and the course page is built in that language too.
+# Its lesson table and banner then link the English pages and say so.
+OVERVIEW_ONLY = {
+    "de": {"home": ("Home_de", "Startseite"), "res": "Lehrmaterial", "english": "(englisch)",
+           "published": "Veröffentlichte Lektionen",
+           "note": "Die Lektionen gibt es auf Englisch und Französisch; die Links führen zu den englischen Seiten.",
+           "cols": ("Lektion", "Schülerblatt", "Arbeitsblatt", "Lösungen", "Lehrerhandbuch")},
+    "it": {"home": ("Home_it", "Home"), "res": "Risorse per insegnanti", "english": "(in inglese)",
+           "published": "Lezioni pubblicate",
+           "note": "Le lezioni esistono in inglese e in francese; i link portano alle pagine in inglese.",
+           "cols": ("Lezione", "Scheda studente", "Foglio di esercizi", "Soluzioni", "Guida per l'insegnante")},
+    "es": {"home": ("Home_es", "Inicio"), "res": "Recursos para docentes", "english": "(en inglés)",
+           "published": "Lecciones publicadas",
+           "note": "Las lecciones existen en inglés y en francés; los enlaces llevan a las páginas en inglés.",
+           "cols": ("Lección", "Ficha del alumno", "Hoja de ejercicios", "Solucionario", "Guía del profesor")},
+    "pt": {"home": ("Home_pt", "Início"), "res": "Recursos para professores", "english": "(em inglês)",
+           "published": "Lições publicadas",
+           "note": "As lições existem em inglês e em francês; os links levam às páginas em inglês.",
+           "cols": ("Lição", "Ficha do aluno", "Folha de exercícios", "Gabarito", "Guia do professor")},
+    "ru": {"home": ("Home_ru", "Главная"), "res": "Материалы для учителей", "english": "(на английском)",
+           "published": "Опубликованные уроки",
+           "note": "Уроки есть на английском и французском; ссылки ведут на английские страницы.",
+           "cols": ("Урок", "Памятка ученика", "Рабочий лист", "Ответы", "Руководство для учителя")},
+    "uk": {"home": ("Home_uk", "Головна"), "res": "Матеріали для вчителів", "english": "(англійською)",
+           "published": "Опубліковані уроки",
+           "note": "Уроки є англійською та французькою; посилання ведуть на англійські сторінки.",
+           "cols": ("Урок", "Пам’ятка учня", "Робочий аркуш", "Відповіді", "Посібник для вчителя")},
+    "sl": {"home": ("Home_sl", "Domov"), "res": "Gradivo za učitelje", "english": "(v angleščini)",
+           "published": "Objavljene lekcije",
+           "note": "Lekcije so v angleščini in francoščini; povezave vodijo na angleške strani.",
+           "cols": ("Lekcija", "Učni list", "Delovni list", "Rešitve", "Priročnik za učitelja")},
+}
 SOLUTIONS_LABEL = {"en": "Reference projects (ZIP)", "fr": "Projets de référence (ZIP)"}
 ANSWER_KEY_POINTER = {"en": "For teachers:", "fr": "Pour les enseignant·e·s :"}
 NOTES = {"en": "My notes", "fr": "Mes notes"}
@@ -65,7 +99,13 @@ def stem(kind, nn_slug, lang):
 
 
 def course_stem(course, lang):
-    return f"Course-{course.replace('_', '-')}{LANGS[lang]}"
+    return f"Course-{course.replace('_', '-')}{LANGS.get(lang, f'_{lang}')}"
+
+
+def course_langs(path):
+    """en and fr, plus every OVERVIEW_ONLY language this course has an overview in."""
+    return list(LANGS) + [lang for lang in OVERVIEW_ONLY
+                          if os.path.exists(os.path.join(path, f"overview.{lang}.md"))]
 
 
 def convert(md, lang, img_dir_rel):
@@ -240,24 +280,29 @@ def build(make_pdf=True):
             open(os.path.join(WIKI, name + ".md"), "w", encoding="utf-8", newline="\n").write(
                 f"{first}\n\n{banner}\n{dl}{ak_link}\n---\n{rest}")
             catalogue.setdefault(nn_slug, {}).setdefault(lang, {})[kind] = (name, title_of(md))
-    for lang in LANGS:
-        for course, path in course_dirs(SRC):
+    for course, path in course_dirs(SRC):
+        for lang in course_langs(path):
             write_course_page(lang, course, path, catalogue)
+    for lang in LANGS:
         write_landing(lang, catalogue)
     return catalogue
 
 
 def _lesson_rows(lang, ids, catalogue, label_of):
-    hdr = ["Lesson" if label_of else "Tutorial", "Student handout", "Worksheet", "Answer key", "Teacher guide"] \
-        if lang == "en" else \
-        ["Leçon" if label_of else "Tutoriel", "Fiche élève", "Feuille d'exercices", "Corrigé", "Guide de l'enseignant"]
+    if lang in OVERVIEW_ONLY:            # this language has no lessons: list the English ones in its words
+        hdr, cell_labels, lang = list(OVERVIEW_ONLY[lang]["cols"]), OVERVIEW_ONLY[lang]["cols"][1:], "en"
+    else:
+        hdr = ["Lesson" if label_of else "Tutorial", "Student handout", "Worksheet", "Answer key", "Teacher guide"] \
+            if lang == "en" else \
+            ["Leçon" if label_of else "Tutoriel", "Fiche élève", "Feuille d'exercices", "Corrigé", "Guide de l'enseignant"]
+        cell_labels = [KINDS[k][1 if lang == "en" else 2] for k in ("student", "worksheet", "answer_key", "teacher")]
     rows = [f"| {' | '.join(hdr)} |", "|---|---|---|---|---|"]
     for nn_slug in ids:
         kinds = catalogue.get(nn_slug, {}).get(lang, {})
         if not kinds:
             continue
-        cells = [f"[{KINDS[k][1 if lang == 'en' else 2]}]({kinds[k][0]})" if k in kinds else "—"
-                 for k in ("student", "worksheet", "answer_key", "teacher")]
+        cells = [f"[{label}]({kinds[k][0]})" if k in kinds else "—"
+                 for k, label in zip(("student", "worksheet", "answer_key", "teacher"), cell_labels)]
         label = label_of(nn_slug, kinds) if label_of else nn_slug.replace('_', ' ', 1).replace('_', ' ')
         rows.append(f"| {label} | " + " | ".join(cells) + " |")
     return rows
@@ -291,12 +336,20 @@ def course_page_text(lang, course, path, catalogue):
         f"# {meta.get('title', {}).get(lang, course)}\n"
     body = convert(head, lang, f"images/handouts/{course}")
     title, _, rest = body.partition("\n")
-    home, home_l, res, res_l = HOME[lang]
     ids = [lid for lid, _ in course_lesson_dirs(course, path)]
     rows = _lesson_rows(lang, ids, catalogue, _course_lesson_label)
-    text = f"{title}\n\n*[{home_l}]({home}) | [{res_l}]({res})*\n\n---\n{rest}"
+    if lang in OVERVIEW_ONLY:
+        words = OVERVIEW_ONLY[lang]
+        (home, home_l), res = words["home"], HOME["en"][2]
+        banner = f"*[{home_l}]({home}) | [{words['res']}]({res}) {words['english']}*"
+        published = f"{words['published']}\n\n{words['note']}"
+    else:
+        home, home_l, res, res_l = HOME[lang]
+        banner = f"*[{home_l}]({home}) | [{res_l}]({res})*"
+        published = "Published lessons" if lang == "en" else "Leçons publiées"
+    text = f"{title}\n\n{banner}\n\n---\n{rest}"
     if len(rows) > 2:
-        text += "\n## " + ("Published lessons" if lang == "en" else "Leçons publiées") + "\n\n" + "\n".join(rows) + "\n"
+        text += f"\n## {published}\n\n" + "\n".join(rows) + "\n"
     return text
 
 

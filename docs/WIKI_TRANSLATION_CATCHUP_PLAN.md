@@ -61,7 +61,7 @@ Each is one unit per page, all seven languages in one commit if it fits, else pe
 
 - [x] C1 Web-Editor (114 lines) (done 2026-12-25): all seven, in the web editor's own words (its catalogues, which `tests/test_wiki_web_editor_page.py` now checks in every language), linked from each Home page.
 - [x] C2 FileExchange (202 lines) (done 2026-12-25): all seven; actions named as the IDE names them, events as Blockly's event block names them with the English name beside it (`tests/test_wiki_fileexchange_pages.py`). Home, Extensions and Network now link the page in their own language. Found on the way: French named five events differently from the IDE (aligned), and every Extensions page said "desktop export only" though the Kivy/Android export works too (corrected in all nine).
-- [ ] C3 Course-maze-3 + Course-maze-3-blockly (63 + 67 lines)
+- [x] C3 Course-maze-3 + Course-maze-3-blockly (63 + 67 lines) (done 2026-12-25): these pages are GENERATED (`scripts/build_teacher_wiki.py`), so the translations are sources, `docs/handouts/courses/<course>/overview.<lang>.md`; the generator's new `OVERVIEW_ONLY` table builds a course page in every language that has an overview, its lesson table and banner linking the English lessons and saying so (the lessons themselves stay EN + FR). Each Home links both courses. Interface words are checked against the IDE's own tables (`tests/test_course_overview_translations.py`). Found on the way: most sample titles had no Portuguese, Polish, Japanese or Chinese translation (fixed in `ec48ef00`).
 - [ ] C4 Junior-Teacher-Guide (105), Junior-Student-Handout (138)
 - [ ] C5 Junior-Maze-Lesson-Student (123), Junior-Maze-Lesson-Teacher (148)
 - [ ] C6 Junior-Treasure-Lesson-Student (226), Junior-Treasure-Lesson-Teacher (203)
