@@ -44,7 +44,8 @@ def picture(inst):
     rect = getattr(inst, "rect", None)
     if rect is None or not getattr(inst, "visible", True):
         return []
-    return [float(rect.pos[0]), float(inst.scene.room_height - rect.pos[1] - rect.size[1])]
+    return [float(rect.pos[0]), float(inst.scene.room_height - rect.pos[1] - rect.size[1]),
+            float(rect.size[0]), float(rect.size[1])]
 
 
 try:

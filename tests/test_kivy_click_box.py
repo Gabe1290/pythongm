@@ -168,6 +168,41 @@ def test_every_point_answers_as_on_the_desktop(exported, tmp_path):
                 assert kivy._point_over(px, py) == point_over_instance(Desk, px, py), (opaque, px, py)
 
 
+def test_a_scaled_instance_with_an_origin_answers_as_on_the_desktop(exported, tmp_path):
+    """K8 (docs/KIVY_ORIGIN_SCALE_PLAN.md): the desktop scales the box about the origin (the
+    author's point). Kivy ignored the scale; a centred button drawn twice as big did not answer a
+    click on its outer half."""
+    import pygame
+    from runtime.input_handler import point_over_instance
+    from runtime.sprite import GameSprite
+
+    pygame.init()
+    if pygame.display.get_surface() is None:
+        pygame.display.set_mode((1, 1))
+    Inst = _point_over(exported)
+    path = _png(tmp_path / "round.png", (32, 32), (8, 8, 24, 24))
+    for (ox, oy), (sx, sy) in (((16, 16), (2.0, 0.5)), ((0, 0), (1.5, 3.0)), ((4, 28), (0.5, 2.0)),
+                               ((16, 16), (-1.0, 1.0))):
+        desktop_sprite = GameSprite(str(path), {"width": 32, "height": 32,
+                                                "origin_x": ox, "origin_y": oy})
+
+        class Desk:
+            sprite = desktop_sprite
+            x, y = 120, 110
+            scale_x, scale_y = sx, sy
+        # Kivy keeps the unscaled picture's corner: author (120, 110) minus the origin.
+        kivy = _inst(Inst, _sprite_collision_box(path, {}, 32, 32), x=120 - ox, gm_y=110 - oy)
+        kivy._xorigin, kivy._yorigin = float(ox), float(oy)
+        kivy.scale_x, kivy.scale_y = sx, sy
+        hits = 0
+        for px in range(40, 200, 2):
+            for py in range(20, 200, 3):
+                want = point_over_instance(Desk, px, py)
+                hits += want
+                assert kivy._point_over(px, py) == want, ((ox, oy), (sx, sy), px, py)
+        assert hits, "the sweep never touched the box"
+
+
 def test_set_sprite_reads_the_box_from_sprite_meta(exported):
     src = (exported / "objects" / "base_object.py").read_text(encoding="utf-8")
     cls = next(n for n in ast.parse(src).body if isinstance(n, ast.ClassDef) and n.name == "GameObject")

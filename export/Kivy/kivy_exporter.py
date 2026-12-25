@@ -2387,6 +2387,14 @@ if __name__ == '__main__':
                 )
                 instance_code.append(f"        inst_{i}._set_gm_x({x})")
                 instance_code.append(f"        inst_{i}._set_gm_y({y_gamemaker})")
+                # The room entry's scale (the room editor's Scale X / Y), as the desktop reads it.
+                for _axis in ('scale_x', 'scale_y'):
+                    try:
+                        _scale = float(instance.get(_axis, 1.0))
+                    except (TypeError, ValueError):
+                        _scale = 1.0
+                    if _scale != 1.0:
+                        instance_code.append(f"        inst_{i}.{_axis} = {_scale!r}")
                 instance_code.append(f"        inst_{i}.xstart, inst_{i}.ystart = inst_{i}.x, inst_{i}.y")
                 instance_code.append(f"        inst_{i}._update_position()   # the first frame draws it there too")
                 # Room-entry flags an extension reads off its instances (INSTANCE_ATTRS,
@@ -3408,7 +3416,7 @@ class {class_name}(Widget):
         # instance where it is at the end of the step.
         for instance in _live:
             rect = getattr(instance, 'rect', None)
-            if rect is not None and (rect.pos[0] != instance.x or rect.pos[1] != instance.y):
+            if rect is not None and tuple(rect.pos) != instance._rect_pos():
                 instance._update_position()
 
         # 7c. CAMERA - follow/clamp every visible view, then re-blit each view's
@@ -4407,6 +4415,10 @@ class GameObject(Widget):
         # tuple -- same instance-attribute shape the desktop runtime uses.
         # Read by _redraw_frame's Color() call below.
         self.image_alpha = 1.0
+        # The room entry's scale. As on the desktop it scales the drawn picture (anchored at the
+        # unscaled x - origin) and the mouse box (about the origin), not the collision box.
+        self.scale_x = 1.0
+        self.scale_y = 1.0
         self.image_blend = (255, 255, 255)
         self._sprite_frames = 1
         self._frame_w = 0
@@ -4671,8 +4683,24 @@ class GameObject(Widget):
         with self.canvas:
             br, bg, bb = self.image_blend
             Color(br / 255.0, bg / 255.0, bb / 255.0, self.image_alpha)
-            self.rect = Rectangle(texture=texture, pos=self.pos, size=self.size)
+            self.rect = Rectangle(texture=texture, pos=self._rect_pos(), size=self._rect_size())
         self._last_frame_drawn = frame
+
+    def _rect_size(self):
+        """The drawn picture's size: the frame scaled by scale_x / scale_y, truncated as the
+        desktop's render() does (int(width * scale_x))."""
+        w, h = self.size
+        sx, sy = getattr(self, 'scale_x', 1.0), getattr(self, 'scale_y', 1.0)
+        if sx == 1.0 and sy == 1.0:
+            return (w, h)
+        return (int(w * sx), int(h * sy))
+
+    def _rect_pos(self):
+        """The drawn picture's bottom-left (Kivy y-up). The desktop blits a scaled picture with its
+        TOP-left at the unscaled x - origin, y - origin, so the top edge stays put and a taller or
+        shorter picture grows or shrinks downward."""
+        sh = self._rect_size()[1]
+        return (float(self.x), float(self.y) + self.size[1] - sh)
 
     def _advance_animation(self, dt):
         """Advance the sprite animation; redraw only when the frame changes.
@@ -4910,7 +4938,8 @@ class GameObject(Widget):
         # PERFORMANCE FIX: Keep float precision for smooth movement
         self.pos = (float(self.x), float(self.y))
         if self.rect is not None:
-            self.rect.pos = self.pos
+            self.rect.pos = self._rect_pos()
+            self.rect.size = self._rect_size()
             # PERFORMANCE FIX: Removed canvas.ask_update() - Kivy auto-updates on property changes
             # Calling ask_update() every frame for every object was causing major slowdowns
 
@@ -5380,11 +5409,20 @@ class GameObject(Widget):
         height = float(self.image_height or self.grid_size)
         top = scene.room_height - self.y - height      # the author's y: down from the top
         box = getattr(self, '_click_box', None)
-        if box:
-            left, btop, right, bottom = box
+        if not box:
+            box = (0.0, 0.0, width, height)
+        left, btop, right, bottom = box
+        sx = getattr(self, 'scale_x', 1.0) or 1.0
+        sy = getattr(self, 'scale_y', 1.0) or 1.0
+        if sx == 1.0 and sy == 1.0:
             return (self.x + left <= mx < self.x + right
                     and top + btop <= my < top + bottom)
-        return self.x <= mx < self.x + width and top <= my < top + height
+        # Scaled about the origin (the author's point), as the desktop's hit test.
+        ox, oy = getattr(self, '_xorigin', 0.0), getattr(self, '_yorigin', 0.0)
+        ax, ay = self.x + ox, top + oy
+        x1, x2 = sorted((ax + (left - ox) * sx, ax + (right - ox) * sx))
+        y1, y2 = sorted((ay + (btop - oy) * sy, ay + (bottom - oy) * sy))
+        return x1 <= mx < x2 and y1 <= my < y2
 
     def _mouse_check(self, check):
         """if_condition mouse_check, as the desktop runtime answers it: which

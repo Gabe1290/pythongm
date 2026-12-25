@@ -213,6 +213,35 @@ def test_raycast_climbing_stops_a_centred_camera_where_the_desktop_does(tmp_path
     assert _compare(_raycast_centred_camera_project(tmp_path / "p"), 60) is None
 
 
+def _scaled_instances_project(root):
+    """K8: room entries with Scale X / Y. The desktop draws a scaled picture with its top-left at the
+    unscaled x - origin (only the size changes) and keeps the collision box unscaled. A centred
+    20x20 ball drawn 3 x 1.5 times as big moves right and stops at a non-solid post when its
+    UNSCALED box reaches it (drawn, it already overlaps it); a band drawn at half size stands still."""
+    p = Project(root, "scaled", 320, 160)
+    p.sprite("spr_ball", "circle", 20, 20, (220, 40, 40))
+    p.data["assets"]["sprites"]["spr_ball"].update(origin_x=10, origin_y=10)
+    p.sprite("spr_band", "rect", 16, 48, (40, 40, 220))
+    p.data["assets"]["sprites"]["spr_band"].update(origin_x=8, origin_y=40)
+    p.sprite("spr_post", "rect", 8, 64, (200, 200, 200))
+    p.obj("obj_ball", "spr_ball", {
+        "create": {"actions": [act("set_hspeed", speed=2)]},
+        "collision_with_obj_post": {"actions": [act("set_hspeed", speed=0)]}})
+    p.obj("obj_band", "spr_band", {})
+    p.obj("obj_post", "spr_post", {})
+    p.room("room0", 320, 160, [("obj_ball", 40, 60), ("obj_band", 200, 120), ("obj_post", 120, 40)])
+    entries = p.data["assets"]["rooms"]["room0"]["instances"]
+    entries[0].update(scale_x=3.0, scale_y=1.5)
+    entries[1].update(scale_x=0.5, scale_y=0.5)
+    p.save()
+    return root
+
+
+def test_scaled_instances_draw_and_collide_as_on_the_desktop(tmp_path):
+    """K8: Kivy ignored the room entry's scale altogether."""
+    assert _compare(_scaled_instances_project(tmp_path / "p"), 50) is None
+
+
 def test_first_difference_finds_a_moved_picture():
     desktop = [[["a", 1.0, 2.0, 1.0, 2.0]]]
     assert trace.first_difference(desktop, [[["a", 1.0, 2.0, 1.0, 2.0]]]) is None

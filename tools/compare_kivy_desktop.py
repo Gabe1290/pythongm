@@ -3,7 +3,7 @@
 instance is, step by step (docs/KIVY_ORIGIN_SCALE_PLAN.md, K1).
 
 Both sides run the project's first room with no input. Each step records every live instance as
-(object, author x, author y[, picture left, picture top]) -- the author's coordinates (x/y of the
+(object, author x, author y[, picture left, picture top, drawn width, drawn height]) -- the author's coordinates (x/y of the
 sprite's origin, y down) and, for an instance that draws a sprite, where the picture's top-left corner
 is drawn (the desktop draws it at x - origin_x, y - origin_y). In a views room, each visible view
 adds a row ("<viewN>", view x, view y) -- where the camera is. The desktop
@@ -71,7 +71,11 @@ def desktop_trace(example, steps, seed=0):
                 continue
             row = [i.object_name, float(i.x), float(i.y)]
             if i.sprite is not None and i.visible:          # the drawn picture's corner (render())
-                row += [float(i.x - i.sprite.origin_x), float(i.y - i.sprite.origin_y)]
+                sx, sy = i.scale_x, i.scale_y                 # and its drawn size (render() scales it)
+                w, h = i.sprite.width, i.sprite.height
+                if sx != 1.0 or sy != 1.0:
+                    w, h = int(w * sx), int(h * sy)
+                row += [float(i.x - i.sprite.origin_x), float(i.y - i.sprite.origin_y), float(w), float(h)]
             out.append(row)
         room = runner.current_room
         if getattr(room, "views_enabled", False):              # each visible view's position
