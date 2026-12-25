@@ -212,6 +212,14 @@ class KivyExporter:
                 'frame_height': _fh,
                 'speed': float(_data.get('speed', 1.0) or 1.0),
             }
+            # The origin: the point x/y stand for (runtime/sprite.py origin_x/origin_y). Only when
+            # non-zero, so a top-left sprite's meta is unchanged.
+            try:
+                _origin = [float(_data.get('origin_x', 0) or 0), float(_data.get('origin_y', 0) or 0)]
+            except (TypeError, ValueError):
+                _origin = [0.0, 0.0]
+            if _origin != [0.0, 0.0]:
+                _meta['origin'] = _origin
             # The click box: the desktop clicks the collision box, not the whole picture.
             _box = _sprite_collision_box(self.project_path / _fp, _data, _fw, _fh)
             if _box is not None:
@@ -2374,6 +2382,7 @@ if __name__ == '__main__':
                 instance_code.append(
                     f"        inst_{i} = {class_name_obj}(self, {x}, {y})"
                 )
+                instance_code.append(f"        inst_{i}._set_gm_x({x})")
                 instance_code.append(f"        inst_{i}._set_gm_y({y_gamemaker})")
                 instance_code.append(f"        inst_{i}.xstart, inst_{i}.ystart = inst_{i}.x, inst_{i}.y")
                 instance_code.append(f"        inst_{i}._update_position()   # the first frame draws it there too")
@@ -4329,6 +4338,10 @@ class GameObject(Widget):
         self.image = None
         self.image_width = 0
         self.image_height = 0
+        # The sprite's origin (set_sprite): x/y in the author's space are this point of the picture;
+        # the widget's own x/y stay the picture's bottom-left corner (docs/KIVY_ORIGIN_SCALE_PLAN.md).
+        self._xorigin = 0.0
+        self._yorigin = 0.0
 
         # Collision tracking
         self._collision_other = None
@@ -4574,6 +4587,9 @@ class GameObject(Widget):
         img = load_image(sprite_path)
 
         if img:
+            # A sprite CHANGE keeps the author's x/y (the origin point) where it is, as the desktop
+            # does; the first sprite (at construction) has no author point yet to keep.
+            keep = (self._gm_x(), self._gm_y()) if (self.has_sprite and self.scene is not None) else None
             self.image = img
             meta = SPRITE_META.get(sprite_path, {{}})
             frames = max(1, int(meta.get('frames', 1) or 1))
@@ -4590,8 +4606,13 @@ class GameObject(Widget):
             self.image_height = fh
             self._click_box = meta.get('bbox')    # None: the whole frame
             self._precise_masks = meta.get('masks')  # None: not a Precise sprite
+            self._xorigin, self._yorigin = meta.get('origin') or (0.0, 0.0)
             self.size = (fw, fh)
             self.has_sprite = True  # Object has a sprite, can collide
+            if keep is not None:
+                self._set_gm_x(keep[0])
+                self._set_gm_y(keep[1])
+                self.pos = (float(self.x), float(self.y))
             if self.image_index >= frames:
                 self.image_index = 0.0
 
@@ -5229,14 +5250,23 @@ class GameObject(Widget):
         except Exception:
             return False
 
+    def _gm_x(self):
+        """This instance's x in the author's space: the sprite's ORIGIN point, as the desktop runtime
+        and the editor's expressions see it; self.x is the picture's left edge."""
+        return self.x + getattr(self, '_xorigin', 0.0)
+
+    def _set_gm_x(self, gm_x):
+        """Place this instance at the author's x (its origin point): the inverse of _gm_x()."""
+        self.x = gm_x - getattr(self, '_xorigin', 0.0)
+
     def _gm_y(self):
-        """This instance's y in the author's space (down from the sprite's TOP), as the
-        desktop runtime and the editor's expressions see it; self.y is Kivy's (up from the
-        BOTTOM)."""
+        """This instance's y in the author's space (down from the top, at the sprite's ORIGIN point),
+        as the desktop runtime and the editor's expressions see it; self.y is Kivy's (up from the
+        picture's BOTTOM)."""
         scene = self.scene
         if scene is None:
             return self.y
-        return scene.room_height - self.y - (self.image_height or self.grid_size)
+        return scene.room_height - self.y - (self.image_height or self.grid_size) + getattr(self, '_yorigin', 0.0)
 
     def _create_gm(self, name, x, gm_y):
         """Create an instance of `name` at the AUTHOR's position (y down from the sprite's TOP),
@@ -5246,8 +5276,12 @@ class GameObject(Widget):
             return None
         inst = self.scene.create_instance(name, x, 0)
         if inst is not None:
+            inst._set_gm_x(x)
             inst._set_gm_y(gm_y)
             inst.xstart, inst.ystart = inst.x, inst.y
+            sync = getattr(inst, '_update_position', None)
+            if sync is not None:
+                sync()                         # draw it there from the next frame, not where it was built
         return inst
 
     def _set_gm_y(self, gm_y):
@@ -5257,7 +5291,7 @@ class GameObject(Widget):
         if scene is None:
             self.y = gm_y
         else:
-            self.y = scene.room_height - gm_y - (self.image_height or self.grid_size)
+            self.y = scene.room_height - gm_y - (self.image_height or self.grid_size) + getattr(self, '_yorigin', 0.0)
 
     # Mouse event key -> (kind, button, scope): the desktop's MOUSE_EVENT_KEYS
     # (runtime/input_handler.py), written in at export time. A key's handler is

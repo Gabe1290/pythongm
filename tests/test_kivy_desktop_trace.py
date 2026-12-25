@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import compare_kivy_desktop as trace  # noqa: E402
-from tutorial_reference_projects import Project  # noqa: E402
+from tutorial_reference_projects import Project, act  # noqa: E402
 
 
 def _compare(example, steps):
@@ -38,6 +38,30 @@ def _centred_origin_project(root):
     p.room("room0", 320, 240, [("obj_ball", 100, 100)])
     p.save()
     return root
+
+
+def _origin_paths_project(root):
+    """The two other ways an instance gets a position: created at run time (a sprite-less spawner's
+    Create event makes a centred ball at (200, 150)), and a sprite CHANGE (obj_swap starts as a 16x8
+    sprite with origin (8, 4) and switches to the 32x32 centred one in its Create event: the desktop
+    keeps x/y, the picture moves)."""
+    p = Project(root, "origin_paths", 320, 240)
+    p.sprite("spr_ball", "circle", 32, 32, (220, 40, 40))
+    p.data["assets"]["sprites"]["spr_ball"].update(origin_x=16, origin_y=16)
+    p.sprite("spr_small", "rect", 16, 8, (40, 220, 40))
+    p.data["assets"]["sprites"]["spr_small"].update(origin_x=8, origin_y=4)
+    p.obj("obj_ball", "spr_ball")
+    p.obj("obj_spawner", "", {"create": {"actions": [act("create_instance", object="obj_ball", x=200, y=150)]}})
+    p.obj("obj_swap", "spr_small", {"create": {"actions": [act("set_sprite", sprite="spr_ball", subimage=-1, speed=-1)]}})
+    p.room("room0", 320, 240, [("obj_spawner", 0, 0), ("obj_swap", 60, 60)])
+    p.save()
+    return root
+
+
+def test_created_and_resprited_instances_keep_the_authors_point(tmp_path):
+    """K3: _create_gm placed by the author's y only, and a sprite change kept the picture's
+    bottom-left corner instead of the origin point."""
+    assert _compare(_origin_paths_project(tmp_path / "p"), 3) is None
 
 
 def test_first_difference_finds_a_moved_picture():
@@ -62,6 +86,6 @@ def test_plateforme_3_places_every_instance_where_the_desktop_does():
     assert _compare("plateforme_3", 0) is None
 
 
-@pytest.mark.xfail(strict=True, reason="K3: Kivy ignores the sprite origin")
 def test_a_centred_origin_is_drawn_where_the_desktop_draws_it(tmp_path):
+    """K3: the origin was never read, so the picture was drawn with its top-left corner at x/y."""
     assert _compare(_centred_origin_project(tmp_path / "p"), 3) is None

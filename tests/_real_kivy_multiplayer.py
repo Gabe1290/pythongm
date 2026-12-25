@@ -52,7 +52,7 @@ try:
     ghosts = [i for i in scene.instances if getattr(i, "_net_ghost", None) is not None]
     avatar = ghosts[0]
     result["promoted"] = bool(glue._local) and avatar._net_owner == 1
-    result["ghosts"] = [{"object": g.object_name, "x": float(g.x), "y": float(g.y),
+    result["ghosts"] = [{"object": g.object_name, "x": float(g._gm_x()), "y": float(g.y), "gm_y": float(g._gm_y()),
                          "image_height": float(g.image_height), "room_height": float(scene.room_height)}
                         for g in ghosts]                  # where the host put it, before the player moves it
     x0 = float(avatar.x)

@@ -51,8 +51,8 @@ try:
     caller = scene.instances[0] if scene.instances else scene.create_instance('obj_ctrl', 0, 0)   # a real widget to act as the caller
     spawned = glue.network_spawn(caller, "obj_person", 96, 64, 1)
     result["spawned"] = None if spawned is None else {
-        "object": spawned.object_name, "x": float(spawned.x),
-        "gm_y": float(scene.room_height) - float(spawned.y) - float(spawned.image_height),
+        "object": spawned.object_name, "x": float(spawned._gm_x()),     # the author's point (origin)
+        "gm_y": float(spawned._gm_y()),
         "owner": spawned._net_owner, "has_sprite": bool(spawned.has_sprite)}
     creates, end = [], time.monotonic() + 3
     while time.monotonic() < end and not creates:

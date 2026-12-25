@@ -469,11 +469,28 @@ def _safe_var_key(inst, key):
 
 
 def _place(scene, inst, gx, gy):
-    """Wire coordinates are room coordinates (y down); Kivy's are y-up and
-    anchored at the sprite's bottom-left."""
+    """Wire coordinates are the author's room coordinates (the sprite's origin point, y down), as
+    the desktop sends them; Kivy's are y-up and anchored at the picture's bottom-left. The instance's
+    own _set_gm_x/_set_gm_y apply its origin (docs/KIVY_ORIGIN_SCALE_PLAN.md); a bare stand-in
+    without them is placed by the picture corner."""
+    set_x, set_y = getattr(inst, "_set_gm_x", None), getattr(inst, "_set_gm_y", None)
+    if set_x is not None and set_y is not None:
+        set_x(_finite(gx, getattr(inst, "_gm_x", lambda: inst.x)()))
+        set_y(_finite(gy, 0.0))
+        return
     height = _finite(getattr(inst, "image_height", 0), 0.0)
     inst.x = _finite(gx, inst.x)
     inst.y = scene.room_height - _finite(gy, 0.0) - height
+
+
+def _room_xy(scene, inst):
+    """(x, y) of an instance in the author's room coordinates -- what goes on the wire; the inverse
+    of _place."""
+    gm_x, gm_y = getattr(inst, "_gm_x", None), getattr(inst, "_gm_y", None)
+    if gm_x is not None and gm_y is not None:
+        return _finite(gm_x(), 0.0), _finite(gm_y(), 0.0)
+    height = _finite(getattr(inst, "image_height", 0), 0.0)
+    return _finite(inst.x, 0.0), scene.room_height - _finite(inst.y, 0.0) - height
 
 
 def _spawn(scene, nid, obj):
@@ -502,10 +519,9 @@ def _finite(value, default):
 
 def _own_row(scene, nid, inst):
     """The row reporting an instance this player owns, in room coordinates (y down)."""
-    height = _finite(getattr(inst, "image_height", 0), 0.0)
+    x, y = _room_xy(scene, inst)
     row = {
-        "nid": nid, "x": _finite(inst.x, 0.0),
-        "y": scene.room_height - _finite(inst.y, 0.0) - height,
+        "nid": nid, "x": x, "y": y,
         "r": 0, "f": _finite(getattr(inst, "image_index", 0.0), 0.0),
         "v": bool(getattr(inst, "visible", True)),
     }
@@ -841,10 +857,10 @@ def remote_input(player, name):
 
 
 def _host_row(scene, nid, inst):
-    height = _finite(getattr(inst, "image_height", 0), 0.0)
+    x, y = _room_xy(scene, inst)
     row = {
         "nid": nid, "o": str(getattr(inst, "object_name", "") or inst.__class__.__name__),
-        "x": _finite(inst.x, 0.0), "y": scene.room_height - _finite(inst.y, 0.0) - height,
+        "x": x, "y": y,
         "r": 0, "f": _finite(getattr(inst, "image_index", 0.0), 0.0),
         "v": bool(getattr(inst, "visible", True)),
         "own": getattr(inst, "_net_owner", 0) or 0,
@@ -887,9 +903,7 @@ def _apply_host_own_state(scene, s):
         inst = _host_synced.get(nid)
         if inst is None or getattr(inst, "_net_owner", 0) != row.get("_from"):
             continue                              # a client cannot take an instance it does not own
-        height = _finite(getattr(inst, "image_height", 0), 0.0)
-        inst.x = _finite(row.get("x"), inst.x)
-        inst.y = scene.room_height - _finite(row.get("y"), 0.0) - height
+        _place(scene, inst, row.get("x"), row.get("y"))
         inst.image_index = _finite(row.get("f"), getattr(inst, "image_index", 0.0))
         inst.visible = bool(row.get("v", getattr(inst, "visible", True)))
         allowed = getattr(inst, "_net_sync_vars", None) or ()
@@ -941,8 +955,8 @@ def _update_v1(scene):
             sid = getattr(inst, "_sync_id", None)
             if sid is None:
                 continue
-            height = _finite(getattr(inst, "image_height", 0), 0.0)
-            rows.append((sid, _finite(inst.x, 0.0), scene.room_height - _finite(inst.y, 0.0) - height,
+            x, y = _room_xy(scene, inst)
+            rows.append((sid, x, y,
                          0, _finite(getattr(inst, "image_index", 0.0), 0.0),
                          bool(getattr(inst, "visible", True))))
         v1["net"].broadcast_snapshot(rows)

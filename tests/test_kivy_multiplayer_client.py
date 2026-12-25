@@ -448,8 +448,9 @@ def test_under_real_kivy_the_scene_hook_joins_and_spawns_a_real_ghost(tmp_path):
     assert data["player_id"] == 1
     assert len(data["ghosts"]) == 1
     g = data["ghosts"][0]
+    # the author's point (reseau_1's avatar has a centred origin): where the host put it
     assert g["object"] == "obj_person" and g["x"] == pytest.approx(128, abs=2)
-    assert g["y"] == pytest.approx(g["room_height"] - 96 - g["image_height"], abs=2)
+    assert g["gm_y"] == pytest.approx(96, abs=2)
     # ...and it is THIS player's avatar: promoted, driven by the real generated step event
     # (is_instance_owner + key_pressed) with the right arrow held, reported up to the host.
     assert data["promoted"] is True

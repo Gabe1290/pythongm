@@ -79,7 +79,7 @@ sides or compares only the steps before the first random call, and says so.
 - [x] **K2 — room placement uses the sprite's height.** *(done: built at the grid guess, then `_set_gm_y` + start point + `_update_position` so the first frame draws it there; `plateforme_3` agrees at room entry. From step 1 it differs for a gravity reason outside this plan (TODO.md Export); the test pins room entry only.)* Instances are built at the author's position and
   placed with `_set_gm_y` (as `_create_gm` already does); `xstart`/`ystart` follow. Trace: `plateforme_3`
   and Breakout agree at step 0.
-- [ ] **K3 — the origin.** `origin_x`/`origin_y` written into `SPRITE_META` (only when non-zero),
+- [x] **K3 — the origin.** *(done: `SPRITE_META['origin']`, `_gm_x`/`_set_gm_x`, origin in `_gm_y`/`_set_gm_y` (read with a 0 default, so a bare stand-in still works), room placement + `_create_gm` by the author's x too and synced to the picture at once, a sprite change keeps the author's point. Pulled forward from K7: the LAN multiplayer glue (`kivy_glue.py` `_place`/`_room_xy`) sends and applies the author's point, or reseau_1's centred avatars would be 16 px off across a desktop host and a phone. Until K4 lands, generated code that reads `self.x` as the author's x is off by the origin for centred sprites.)* `origin_x`/`origin_y` written into `SPRITE_META` (only when non-zero),
   `set_sprite` stores them, `_gm_x`/`_set_gm_x` added and `_gm_y`/`_set_gm_y` take the origin; room
   placement and `_create_gm` place by them; Set Sprite keeps the author's point fixed when the origin
   changes (the desktop keeps `x`/`y`). Trace: `match3_1` agrees at step 0.
