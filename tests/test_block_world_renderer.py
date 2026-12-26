@@ -30,6 +30,17 @@ pygame.init()
 # under the dummy driver -- matches tests/test_background_scroll.py's setup.
 pygame.display.set_mode((1, 1))
 
+
+@pytest.fixture(autouse=True)
+def _video_mode():
+    """Set at import above, the mode is gone once an earlier test has run a real game (its
+    cleanup calls pygame.quit()), and the texture test then fails with "No video mode has been
+    set". Make sure one exists before every test here, whatever ran first."""
+    if pygame.display.get_surface() is None:
+        pygame.display.set_mode((1, 1))
+    yield
+
+
 from runtime.game_runner import GameRoom, GameInstance  # noqa: E402
 from runtime.action_executor import ActionExecutor  # noqa: E402
 from events.plugin_loader import load_all_plugins  # noqa: E402
