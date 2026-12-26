@@ -139,7 +139,7 @@ change Kivy instead.
 
 Units:
 
-- [ ] **C0 — Find the cause.** Trace one landing step by step on both engines (the harness prints the
+- [x] **C0 — Find the cause.** (2026-12-26; result below) Trace one landing step by step on both engines (the harness prints the
   first differing step). Read the desktop order in `runtime/input_handler.py` `update` (gravity at
   ~706, then the per-axis movement with `check_movement_collision_with_blocker`) against Kivy's
   `_process_movement`. Write the cause and the planned fix here. No code change.
@@ -147,6 +147,28 @@ Units:
   floor rests with its box exactly touching the floor's top, on the step the harness shows. Re-run
   `tools/compare_kivy_desktop.py plateforme_3`: no differing step. Run the platformer examples'
   existing tests and `tools/smoke_run_samples.py` for `plateforme_*`.
+
+  **C0 result (2026-12-26).** The TODO note was right that something is off, but wrong about what:
+  - **Desktop and Kivy now agree** on `obj_pingus` (the K work made Kivy copy the desktop's slide). Both
+    go 576 → 576.5 → 577.5 and stop there.
+  - **It does not sink into the floor. It hangs 0.5 px above it.** `spr_pingus_dr` has `bbox_top` 1 /
+    `bbox_bottom` 30, and the desktop's box (`_bbox_in_world`) runs from `y + 1` to `y + 30`, so with
+    the floor's top at 608 the player touches the floor at y 578. The "1.5 px into the floor" reading
+    measured the 32-px picture, not the box.
+  - **Cause: `_slide_axis_to_contact` moves in whole pixels only** (desktop `runtime/collision.py`,
+    Kivy's port in `kivy_exporter.py`). It stops one pixel before the first colliding position, so a
+    mover that starts at a fractional y keeps the fraction as a gap. Its own docstring accepts "a
+    sub-pixel residual gap". At 577.5 a 1-px step to 578.5 overlaps, so the slide stops.
+  - **HTML5 has no slide at all**: a blocked vertical move is cancelled whole (`processMovement`), so
+    a fast faller can stop up to its full `vspeed` above the floor. That is the bug the desktop's slide
+    was written to fix (the comment at `input_handler.py` ~775).
+  - **Fix (C1 desktop + Kivy, C2 HTML5):** after the whole-pixel steps, finish the move. Try the
+    remaining fraction; if that is blocked, place the box exactly against the blocker's edge, computed
+    from the two boxes, and keep it only if that spot is free. So a mover lands touching (box edge ==
+    blocker edge; touching is not overlapping). Vertical only, as today's slide; horizontal stays
+    all-or-nothing.
+  - **Also found, separate, not part of C:** at step 12 one `obj_monstre` is 8 px apart (desktop 264,
+    Kivy 256). It is added to `TODO.md`.
 - [ ] **C2 — HTML5.** Check the same landing in the browser and fix it if it differs.
 - [ ] **C3 — Docs.** Strike the `TODO.md` entry. Add a `CHANGELOG.md` line.
 
