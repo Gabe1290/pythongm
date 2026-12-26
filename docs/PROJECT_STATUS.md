@@ -32,7 +32,10 @@ not as a standalone sweep.
 
 ## Currently open work
 
-> **Working queues:** `docs/OPEN_WORK_2026-12-25.md` is the current queue (TODO sweep,
+> **Working queues:** `docs/FOLLOWUPS_2026-12-26_PLAN.md` is the newest plan (instance scale,
+> Intersect Boundary, the 1.5-px landing difference, LAN sample `reseau_5`; A-C wait for the owner's
+> decisions). `docs/OPEN_WORK_2026-12-25.md` is done apart from its optional §4, which is now that plan's D.
+> It was the queue (TODO sweep,
 > Kivy `bg_stretch`, Blockly screenshot pass, Kivy sprite origin/scale, ja/zh in-app
 > lessons). `docs/OPEN_WORK_2026-11-22.md` is fully ticked. `docs/OPEN_WORK_2026-10-29.md` has only
 > hardware/device items left (C1–C5). The numbered items below are the larger
