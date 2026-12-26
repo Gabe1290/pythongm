@@ -2005,10 +2005,16 @@ lines rather than matching their text.
   tests the box at `inst.x`, while the desktop and Kivy use `x - origin_x`. So a centred sprite's Outside
   Room fires half a sprite late on one side and early on the other in a browser. Not fixed yet: a
   one-line change, but it moves when existing HTML5 games wrap or destroy objects.
-- **A falling instance hangs up to a pixel above the floor** (found 2026-12-25 as "Kivy vs desktop lands 1.5 px
-  differently"; re-diagnosed 2026-12-26, `docs/FOLLOWUPS_2026-12-26_PLAN.md` C0). Desktop and Kivy now agree;
-  both leave `obj_pingus` 0.5 px above the floor because the blocked-move slide steps in whole pixels.
-  HTML5 has no slide and can stop a fast faller up to its whole vspeed above. Being fixed in that plan (C1-C3).
+- ~~**A falling instance hangs up to a pixel above the floor**~~ **DONE 2026-12-26** (`docs/FOLLOWUPS_2026-12-26_PLAN.md`
+  C0-C3): the blocked-move slide now finishes the last fraction on the desktop, Kivy and HTML5 (which had no slide at
+  all), so the collision box rests exactly on the floor; `tests/test_landing_flush.py`. Found with it and fixed: the
+  Kivy export dropped EMPTY collision events, so a solid never blocked such a pair on Android/iOS (all twelve raycast
+  examples' player has empty wall events).
+- **An instance resting on a floor with gravity still on falls through it after a while** (found 2026-12-26, older
+  behaviour, not changed): a blocked move does not reset vspeed, so gravity keeps adding to it, and once vspeed is larger
+  than the floor is thick the move tests only the far side and jumps past. Platformers avoid it by setting gravity 0 /
+  vspeed 0 when grounded (plateforme_3 does). GameMaker leaves vspeed to the author too; a cap or a swept test would
+  change every game, so decide first.
 - **Kivy vs desktop: one `obj_monstre` in `plateforme_3` turns 8 px apart** (found 2026-12-26 by
   `tools/compare_kivy_desktop.py plateforme_3 --steps 200`, first difference at step 12: desktop x 264, Kivy 256;
   the other two monsters agree). Not investigated yet.

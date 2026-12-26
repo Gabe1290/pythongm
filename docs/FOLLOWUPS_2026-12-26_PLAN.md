@@ -169,8 +169,8 @@ Units:
     all-or-nothing.
   - **Also found, separate, not part of C:** at step 12 one `obj_monstre` is 8 px apart (desktop 264,
     Kivy 256). It is added to `TODO.md`.
-- [x] **C2 — HTML5.** (this commit: HTML5 had no slide at all; it now slides and finishes like the desktop) Check the same landing in the browser and fix it if it differs.
-- [ ] **C3 — Docs.** Strike the `TODO.md` entry. Add a `CHANGELOG.md` line.
+- [x] **C2 — HTML5.** (`1ed30554`: HTML5 had no slide at all; it now slides and finishes like the desktop) Check the same landing in the browser and fix it if it differs.
+- [x] **C3 — Docs.** (2026-12-26: TODO.md, CHANGELOG.md) Strike the `TODO.md` entry. Add a `CHANGELOG.md` line.
 
 ## D. LAN sample "Dessine ensemble" (draw together)
 
