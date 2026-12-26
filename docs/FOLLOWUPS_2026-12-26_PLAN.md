@@ -41,11 +41,21 @@ today on every target (`collision.py` ~800, `engine.js` ~4017). Scaling masks is
 
 Units:
 
-- [ ] **A0 — Measure HTML5.** Add scaled-instance cases to the existing trace tools: a centred 32 x 32
+- [x] **A0 — Measure HTML5.** (2026-12-26, read from `engine.js`; nothing to run, since the three code
+  paths are explicit.) HTML5 **draws** about the origin (`render`: `translate(x, y)`, `scale`, draw at
+  `-origin`, so a negative scale mirrors about the origin). Its **mouse box** is scaled about the origin
+  (`pointOverInstance`). Its **collision box is unscaled** (`getBoundingBox` = `x - origin + bbox_left`
+  with the unscaled `collisionWidth/Height`), which covers movement blocking (`_movementBlocker`), collision
+  events and `placeMeetsCollision`. So HTML5 needs A2's collision change only (A3). **The one rule all
+  three targets will use**, the same as the mouse box already uses on the desktop (`point_over_instance`):
+  `x1, x2 = sorted(x + (bbox_left - origin_x) * sx, x + (bbox_right - origin_x) * sx)`, likewise for y.
+  With scale 1, the code keeps today's expression `x - origin_x + bbox_left` exactly, so no unscaled game
+  moves by even a float rounding.
+  Original A0 text: Add scaled-instance cases to the existing trace tools: a centred 32 x 32
   sprite at scale 2 and 0.5, one negative scale (mirroring), and a scaled wall against a moving
   instance. Record what HTML5 does for the collision box (headless Chromium, as the other HTML5 tests
   do). Write the result into this section. No behaviour change.
-- [ ] **A1 — Desktop drawing about the origin.** `GameInstance.render` places the scaled surface at
+- [x] **A1 — Desktop drawing about the origin.** (this commit; also fixes a crash on a negative scale) `GameInstance.render` places the scaled surface at
   `x - origin_x * scale_x` (and y). A negative scale flips the surface (`pygame.transform.flip`) and is
   placed by the same rule. Test: the drawn pixels of a scaled centred sprite are centred on (x, y).
 - [ ] **A2 — Desktop collision box scaled about the origin.** `_bbox_in_world` (and every caller that

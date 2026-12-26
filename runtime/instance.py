@@ -475,11 +475,23 @@ class GameInstance:
                 cache_key = (frame_idx, self.scale_x, self.scale_y)
                 scaled_surface = self._scaled_cache.get(cache_key)
                 if scaled_surface is None:
-                    scaled_width = int(self.sprite.width * self.scale_x)
-                    scaled_height = int(self.sprite.height * self.scale_y)
+                    # A negative scale mirrors: scale by its size, then flip.
+                    scaled_width = int(self.sprite.width * abs(self.scale_x))
+                    scaled_height = int(self.sprite.height * abs(self.scale_y))
                     scaled_surface = pygame.transform.scale(current_frame, (scaled_width, scaled_height))
+                    if self.scale_x < 0 or self.scale_y < 0:
+                        scaled_surface = pygame.transform.flip(
+                            scaled_surface, self.scale_x < 0, self.scale_y < 0)
                     self._scaled_cache[cache_key] = scaled_surface
-                screen.blit(scaled_surface, (render_x, render_y))
+                # Scaled about the ORIGIN, as GameMaker (and the HTML5 export) does: the origin
+                # stays on (x, y). It used to keep the top-left at x - origin, so a centred sprite
+                # grew right and down (docs/FOLLOWUPS_2026-12-26_PLAN.md A1).
+                ox, oy = self.sprite.origin_x, self.sprite.origin_y
+                w, h = self.sprite.width, self.sprite.height
+                left = min(-ox * self.scale_x, (w - ox) * self.scale_x)
+                top = min(-oy * self.scale_y, (h - oy) * self.scale_y)
+                screen.blit(scaled_surface, (int(self.x + left + view_offset[0]),
+                                             int(self.y + top + view_offset[1])))
             else:
                 screen.blit(current_frame, (render_x, render_y))
 
