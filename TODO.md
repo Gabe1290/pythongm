@@ -2015,9 +2015,14 @@ lines rather than matching their text.
   than the floor is thick the move tests only the far side and jumps past. Platformers avoid it by setting gravity 0 /
   vspeed 0 when grounded (plateforme_3 does). GameMaker leaves vspeed to the author too; a cap or a swept test would
   change every game, so decide first.
-- **Kivy vs desktop: one `obj_monstre` in `plateforme_3` turns 8 px apart** (found 2026-12-26 by
-  `tools/compare_kivy_desktop.py plateforme_3 --steps 200`, first difference at step 12: desktop x 264, Kivy 256;
-  the other two monsters agree). Not investigated yet.
+- ~~**Kivy vs desktop: one `obj_monstre` in `plateforme_3` turns 8 px apart**~~ **DONE 2026-12-27**: the Kivy export
+  ignored parents entirely. A collision event aimed at a parent never fired for its children (the monster walked through
+  the invisible `obj_marqueur`, a child of `obj_brique`, that turns it), and a child with no events of its own did nothing.
+  Each object is now generated from `resolve_parent_inheritance` (the desktop's own function), and the scene looks for a
+  handler by the other object's name and then its parents', most specific first. Affects `maze_2`-`4`,
+  `plateforme_2`/`3` and `treasure`; `tests/test_kivy_desktop_trace.py::test_parents_collide_and_inherit_as_on_the_desktop`.
+  Found with it, not fixed: in `treasure` the Kivy export draws `bonus` at its room position for the first frame before
+  its Create event's jump takes effect, and its `monster`s differ from step 1 (not investigated).
 - ~~**HTML5 and Kivy: 60 game steps a second whatever the room speed.**~~ **DONE 2026-12-24**: the desktop's
   clock ticks `settings.room_speed` times a second; both exports stepped 60 times and rescaled only movement, so
   alarms, Step-event counters and gravity timing ran 60/room_speed too fast (raycast_8's lift twice as fast at

@@ -242,6 +242,48 @@ def test_scaled_instances_draw_and_collide_as_on_the_desktop(tmp_path):
     assert _compare(_scaled_instances_project(tmp_path / "p"), 50) is None
 
 
+def _parent_project(root):
+    """Parents, the three ways they matter (found 2026-12-27: the Kivy export ignored parents).
+
+    * obj_walker moves right and turns back on "collision with obj_wall"; the thing in its way is
+      obj_marker, an invisible CHILD of obj_wall (plateforme_3's obj_marqueur / obj_brique).
+    * obj_runner moves left with the same event, but also has "collision with obj_post", a
+      do-nothing event for the obj_wall child in ITS way: only the most specific event runs, so it
+      passes straight through.
+    * obj_kid has no events of its own; its parent obj_patrol's Create event moves it down.
+    """
+    p = Project(root, "parents", 320, 240)
+    p.sprite("spr_box", "rect", 16, 16, (220, 40, 40))
+    p.sprite("spr_dot", "rect", 8, 8, (240, 240, 240))
+    turn = {"actions": [act("reverse_horizontal")], "target_object": "obj_wall"}
+    p.obj("obj_wall", "spr_dot", visible=False)
+    p.obj("obj_marker", "spr_dot", visible=False)
+    p.data["assets"]["objects"]["obj_marker"]["parent"] = "obj_wall"
+    p.obj("obj_post", "spr_dot", visible=False)
+    p.data["assets"]["objects"]["obj_post"]["parent"] = "obj_wall"
+    p.obj("obj_walker", "spr_box", {"create": {"actions": [act("set_hspeed", speed=4)]},
+                                    "collision_with_obj_wall": turn})
+    p.obj("obj_runner", "spr_box", {"create": {"actions": [act("set_hspeed", speed=-4)]},
+                                    "collision_with_obj_wall": turn,
+                                    "collision_with_obj_post": {"actions": [act("comment", text="pass")],
+                                                                "target_object": "obj_post"}})
+    p.obj("obj_patrol", "spr_box", {"create": {"actions": [act("set_vspeed", speed=2)]}})
+    p.obj("obj_kid", "spr_box")
+    p.data["assets"]["objects"]["obj_kid"]["parent"] = "obj_patrol"
+    p.room("room0", 320, 240, [("obj_walker", 40, 40), ("obj_marker", 80, 44),
+                               ("obj_runner", 240, 120), ("obj_post", 196, 124),
+                               ("obj_kid", 160, 20)])
+    p.save()
+    return root
+
+
+def test_parents_collide_and_inherit_as_on_the_desktop(tmp_path):
+    """A collision event aimed at a parent fires for its children, the most specific event wins,
+    and a child inherits its parent's events. The export used to dispatch by the other object's own
+    name only and generate each object from its own events only."""
+    assert _compare(_parent_project(tmp_path / "p"), 30) is None
+
+
 def test_first_difference_finds_a_moved_picture():
     desktop = [[["a", 1.0, 2.0, 1.0, 2.0]]]
     assert trace.first_difference(desktop, [[["a", 1.0, 2.0, 1.0, 2.0]]]) is None
@@ -258,10 +300,10 @@ def test_maze_1_agrees_step_by_step():
 
 def test_plateforme_3_places_every_instance_where_the_desktop_does():
     """Sprites of three sizes on a 16 px grid (K2: room placement used the grid size, not the sprite's
-    height, so every 32x16 piece was drawn 16 px low). Room entry only: from step 1 the two engines'
-    gravity differs (the desktop lets the falling player sink 1.5 px into the floor, Kivy stops it on
-    top; TODO.md), which has nothing to do with where things are placed."""
-    assert _compare("plateforme_3", 0) is None
+    height, so every 32x16 piece was drawn 16 px low), then 40 steps of play: the landing difference
+    was fixed 2026-12-26 (plan C), and from step 12 a monster walked through the invisible marker that
+    turns it, a child of obj_brique, until the export honoured parents (2026-12-27)."""
+    assert _compare("plateforme_3", 40) is None
 
 
 def test_a_centred_origin_is_drawn_where_the_desktop_draws_it(tmp_path):

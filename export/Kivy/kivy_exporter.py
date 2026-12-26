@@ -50,6 +50,20 @@ def _bg_color_to_rgb(value) -> tuple:
     return (0.5, 0.5, 0.5)
 
 
+def _object_ancestry(name, objects):
+    """(name, parent, grandparent, ...) lower-cased, as collision handlers are
+    named (`on_collision_<target.lower()>`); at most 10 levels, no loops."""
+    chain = []
+    current = name
+    for _ in range(11):
+        if not current or current.lower() in chain:
+            break
+        chain.append(current.lower())
+        data = objects.get(current)
+        current = data.get('parent', '') if isinstance(data, dict) else ''
+    return tuple(chain)
+
+
 def _exported_asset_filename(asset_name: str, file_path) -> str:
     """The filename an asset is copied to under the flat export dir.
 
@@ -3064,6 +3078,15 @@ class {class_name}(Widget):
 
     # __PYGM_EXTENSION_SCENE_CODE__
 
+    def _collision_names(self, instance):
+        """The names a collision event can target this instance by: its class's
+        snake_case name (the old rule), then its object's parent chain."""
+        names = [self._class_name_to_snake_case(instance.__class__.__name__)]
+        for _name in getattr(instance, 'object_ancestry', ()):
+            if _name not in names:
+                names.append(_name)
+        return names
+
     def _class_name_to_snake_case(self, name):
         """Convert PascalCase class name to snake_case for collision events"""
         # ObjWall -> obj_wall, ObjPlayer -> obj_player
@@ -3349,21 +3372,28 @@ class {class_name}(Widget):
                     instance._collision_other = other
                     other._collision_other = instance
 
-                    # Track collision types for negated collision detection
-                    other_class_snake = self._class_name_to_snake_case(other.__class__.__name__)
-                    instance_class_snake = self._class_name_to_snake_case(instance.__class__.__name__)
-                    colliding_with.setdefault(id(instance), set()).add(other_class_snake)
-                    colliding_with.setdefault(id(other), set()).add(instance_class_snake)
+                    # Each side's names: its own, then its parent chain, so a
+                    # "collision with obj_brique" event fires for a child of
+                    # obj_brique too, and only the MOST specific matching handler
+                    # runs -- the desktop's rule (runtime/collision.py).
+                    other_names = self._collision_names(other)
+                    instance_names = self._collision_names(instance)
+                    colliding_with.setdefault(id(instance), set()).update(other_names)
+                    colliding_with.setdefault(id(other), set()).update(instance_names)
 
                     # Call collision event on BOTH objects (reciprocal events)
-                    instance_event = f"on_collision_{{other_class_snake}}"
-                    if hasattr(instance, instance_event):
-                        getattr(instance, instance_event)(other)
+                    for _name in other_names:
+                        instance_event = "on_collision_" + _name
+                        if hasattr(instance, instance_event):
+                            getattr(instance, instance_event)(other)
+                            break
 
                     # Also notify the other object
-                    other_event = f"on_collision_{{instance_class_snake}}"
-                    if hasattr(other, other_event):
-                        getattr(other, other_event)(instance)
+                    for _name in instance_names:
+                        other_event = "on_collision_" + _name
+                        if hasattr(other, other_event):
+                            getattr(other, other_event)(instance)
+                            break
 
         # 6b. NEGATED COLLISION EVENTS
         # Fire on_not_collision_* events when an instance is NOT colliding with a target type
@@ -3970,6 +4000,15 @@ class {class_name}(Widget):
         if not objects:
             logger.warning("  No objects found in project data")
             return
+
+        # A child object inherits the events (and unset properties) of its parent chain, by
+        # the desktop's own rule (runtime/game_runner.resolve_parent_inheritance); the export
+        # used to ignore parents entirely, so a child with no events of its own did nothing.
+        from runtime.game_runner import resolve_parent_inheritance
+        raw_objects = objects
+        objects = {name: (resolve_parent_inheritance(data, raw_objects) if isinstance(data, dict) else data)
+                   for name, data in raw_objects.items()}
+        self._object_ancestry = {name: _object_ancestry(name, raw_objects) for name in raw_objects}
 
         # Scan all collision events to detect which objects are pushable
         # An object is pushable if another object has an if_can_push collision event targeting it
@@ -6294,6 +6333,7 @@ class {class_name}(GameObject):
         self.pushable = {pushable}
         self.depth = {depth}
         self.object_name = "{obj_name}"
+        self.object_ancestry = {object_ancestry}
 {extension_attrs}
         # Set sprite
         {sprite_line}
@@ -6313,6 +6353,8 @@ class {class_name}(GameObject):
             depth=depth,
             sprite_line=sprite_line,
             extension_attrs=extension_attrs,
+            object_ancestry=repr(tuple(getattr(self, '_object_ancestry', {}).get(
+                obj_name, (obj_name.lower(),)))),
             event_methods=event_methods
         )
 
