@@ -2,7 +2,7 @@
 
 Four pieces of work, the leftovers of `docs/KIVY_ORIGIN_SCALE_PLAN.md` (items A-C, recorded in
 `TODO.md` "Export") and the optional LAN sample 8.4 of `docs/MULTIPLAYER_LAN_V2_PLAN.md` (item D).
-**This file is the resume state**: tick each box with its commit hash.
+**This file is the resume state**: tick each box with its commit hash. **CLOSED 2026-12-26: every unit is done.** What still needs a person is in `docs/RELEASE_QA_CHECKLIST.md` (two real machines for `reseau_5`, a phone for the Kivy halves of A-C).
 
 Rules, as for every queue: one unit = one commit pushed to `main` at once; every code change gets a
 regression test that fails when the change is reverted (mutation-checked); targeted local tests only
@@ -62,12 +62,12 @@ Units:
   reads `_cached_width/height` for solids: movement blocking, `place_free`/`place_meeting`, Outside
   Room, push-back) uses the scaled box. Test: a scale-2 wall blocks a mover at its drawn edge; a
   scale-0.5 wall lets it pass where the unscaled box would not.
-- [x] **A3 — HTML5 to match** (this commit: one `boxAt(x, y)` builds every collision box — movement blocker, Check Collision, object-at, bounding box, place-meeting) whatever A0 found missing (likely the collision box). Same test cases, in
+- [x] **A3 — HTML5 to match** (`e64dc72b`: one `boxAt(x, y)` builds every collision box — movement blocker, Check Collision, object-at, bounding box, place-meeting) whatever A0 found missing (likely the collision box). Same test cases, in
   the browser.
 - [x] **A4 — Kivy to match.** (`dc8e39ff`, done before A3; mirroring through the texture coordinates) Change the K8 copy of the desktop rules to the new ones. Check it with
   `tools/compare_kivy_desktop.py` on a synthetic scaled project (`tests/test_kivy_desktop_trace.py`
   pattern): no differing step.
-- [x] **A5 — Room editor and docs.** (this commit: it scaled about the picture's top-left corner; it now
+- [x] **A5 — Room editor and docs.** (`1b9b388b`: it scaled about the picture's top-left corner; it now
   draws, rotates, selects and hit-tests about the origin, `tests/test_room_editor_scale_origin.py`) The room editor already draws scaled instances; check that it
   scales about the origin too, or fix it to match. Strike the `TODO.md` entry. Add a `CHANGELOG.md`
   line under "Changed", saying that projects which scaled an instance in the room editor now collide at
@@ -208,7 +208,7 @@ Units:
   stroke (x, y, colour) and that the receiving `network_message` event can read it; confirm the mouse
   position and held-button events the stroke needs. Write any gap here. If a gap needs a core change,
   stop and record it rather than widening the sample.
-- [x] **D1 — The sample.** (done) `examples/reseau_5/` built by a committed generator
+- [x] **D1 — The sample.** (done, `b33f2dcb`, whose message is wrong; `22c124bb` describes it) `examples/reseau_5/` built by a committed generator
   (`tools/gen_reseau_5.py`, like the raycast generators), with an `examples/index.json` entry (hidden
   from the beginner edition like the other `reseau` samples), and `README.md` + `README.fr.md` with
   proper accents.
