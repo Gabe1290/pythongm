@@ -115,9 +115,10 @@ class CollisionMixin:
         Called from the blocked branch of the hspeed/vspeed movement step, so
         the full move has already been found to collide. ``axis`` is 'x' or
         'y'. Steps at most ``floor(|speed|)`` whole pixels toward the intended
-        position, stopping one pixel before the first colliding cell; this
-        leaves at most a sub-pixel residual gap, well within the 1px ground
-        probe platformer logic relies on. Leaves intended_x/intended_y equal to
+        position, stopping one pixel before the first colliding cell, then
+        finishes the last fraction (``_finish_slide``) so the collision box ends
+        exactly on the blocker's edge. (Before 2026-12-26 that fraction was left
+        as a gap: a mover at y 577.5 hung 0.5 px above the floor.) Leaves intended_x/intended_y equal to
         the resting position so the post-move bookkeeping (and
         _process_held_keys) sees no pending move.
 
@@ -144,8 +145,49 @@ class CollisionMixin:
             else:
                 instance.y = instance.intended_y
             moved += 1.0
+        # Finish the last fraction of a pixel, so a mover that started at a
+        # fractional position lands touching the blocker instead of hanging
+        # up to a pixel short (docs/FOLLOWUPS_2026-12-26_PLAN.md C0).
+        rest = min(remaining - moved, 1.0)
+        if rest > 0:
+            self._finish_slide(instance, axis, step * rest, objects_data)
         instance.intended_x = instance.x
         instance.intended_y = instance.y
+
+    def _finish_slide(self, instance, axis, delta, objects_data):
+        """Move ``delta`` (under a pixel) along ``axis`` if that is free; if not,
+        place the collision box exactly against the blocker's edge (touching is
+        not overlapping), when that spot lies within ``delta`` and is free."""
+        def free_at(offset):
+            if axis == 'x':
+                instance.intended_x, instance.intended_y = instance.x + offset, instance.y
+            else:
+                instance.intended_x, instance.intended_y = instance.x, instance.y + offset
+            return self.check_movement_collision_with_blocker(instance, objects_data)
+
+        can, blocker = free_at(delta)
+        if not can:
+            if getattr(instance, 'sprite', None) is None or getattr(blocker, 'sprite', None) is None:
+                return          # no boxes to measure: stay where the whole-pixel steps left it
+            mine = self._bbox_in_world(instance)
+            theirs = self._bbox_in_world(blocker)
+            if mine is None or theirs is None:
+                return
+            i = 0 if axis == 'x' else 1
+            if delta > 0:       # my far edge meets their near edge
+                offset = theirs[i] - (mine[i] + mine[i + 2])
+            else:               # my near edge meets their far edge
+                offset = (theirs[i] + theirs[i + 2]) - mine[i]
+            if offset == 0 or (offset > 0) != (delta > 0) or abs(offset) > abs(delta):
+                return
+            can, _ = free_at(offset)
+            if not can:
+                return
+            delta = offset
+        if axis == 'x':
+            instance.x += delta
+        else:
+            instance.y += delta
 
     def check_movement_collision_with_blocker(self, moving_instance, objects_data: dict):
         """Check if intended movement would be blocked by another instance.

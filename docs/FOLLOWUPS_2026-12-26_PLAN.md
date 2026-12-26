@@ -143,7 +143,7 @@ Units:
   first differing step). Read the desktop order in `runtime/input_handler.py` `update` (gravity at
   ~706, then the per-axis movement with `check_movement_collision_with_blocker`) against Kivy's
   `_process_movement`. Write the cause and the planned fix here. No code change.
-- [ ] **C1 — Fix the engine C0 names.** Regression test: a gravity-0.5 instance dropped on a solid
+- [x] **C1 — Fix the engine C0 names.** (this commit; desktop + Kivy, plus the Kivy empty-collision-event fix it needed) Regression test: a gravity-0.5 instance dropped on a solid
   floor rests with its box exactly touching the floor's top, on the step the harness shows. Re-run
   `tools/compare_kivy_desktop.py plateforme_3`: no differing step. Run the platformer examples'
   existing tests and `tools/smoke_run_samples.py` for `plateforme_*`.

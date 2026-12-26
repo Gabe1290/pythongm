@@ -4933,6 +4933,38 @@ class GameObject(Widget):
                     break
                 self._x += step
             moved += 1.0
+        # Finish the last fraction, so the box lands touching the blocker instead of up to a pixel
+        # short -- the desktop's _finish_slide (docs/FOLLOWUPS_2026-12-26_PLAN.md C0).
+        rest = min(remaining - moved, 1.0)
+        if rest > 0:
+            self._finish_slide(axis, step * rest)
+
+    def _finish_slide(self, axis, delta):
+        """Move delta (under a pixel) along axis if free; if not, put the collision box exactly
+        against the blocker's edge (touching is not overlapping), when that spot lies within
+        delta and is free. Kivy's y is up, so a fall is a negative delta here."""
+        def at(offset):
+            if axis == 'y':
+                return self._movement_blocker(self._x, self._y + offset)
+            return self._movement_blocker(self._x + offset, self._y)
+
+        blocker = at(delta)
+        if blocker is not None:
+            mine, theirs = self._collision_box(), blocker._collision_box()
+            i = 1 if axis == 'y' else 0
+            if delta > 0:       # my far edge meets their near edge
+                offset = theirs[i] - mine[i + 2]
+            else:               # my near edge meets their far edge
+                offset = theirs[i + 2] - mine[i]
+            if offset == 0 or (offset > 0) != (delta > 0) or abs(offset) > abs(delta):
+                return
+            if at(offset) is not None:
+                return
+            delta = offset
+        if axis == 'y':
+            self._y += delta
+        else:
+            self._x += delta
 
     def _fire_blocked_collision(self, other):
         """Run the pair's collision handlers after a blocked move."""
@@ -6327,7 +6359,11 @@ class {class_name}(GameObject):
             event_type = event.get('event_type', '')
             actions = event.get('actions', [])
 
-            if not actions:
+            # An EMPTY collision event still matters: it is what makes a solid block the pair
+            # (_collision_event_exists_with looks for the method), as on the desktop and in HTML5.
+            # Skipping it let the raycast examples' player, whose wall events are deliberately
+            # empty, walk through walls on Android/iOS (found 2026-12-26).
+            if not actions and not (event_type == 'collision' or event_type.startswith('collision_with_')):
                 continue
 
             # Map event types to method names
