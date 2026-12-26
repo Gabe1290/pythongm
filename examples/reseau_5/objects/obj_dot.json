@@ -1,0 +1,66 @@
+{
+  "name": "obj_dot",
+  "asset_type": "object",
+  "sprite": "spr_dot",
+  "visible": true,
+  "solid": false,
+  "persistent": false,
+  "depth": 0,
+  "events": {
+    "create": {
+      "actions": [
+        {
+          "action": "set_image_speed",
+          "parameters": {
+            "speed": "0"
+          }
+        },
+        {
+          "action": "set_variable",
+          "parameters": {
+            "variable": "image_index",
+            "value": "global.dot_colour",
+            "scope": "self",
+            "relative": false
+          }
+        },
+        {
+          "action": "set_variable",
+          "parameters": {
+            "variable": "dot_count",
+            "value": "1",
+            "scope": "global",
+            "relative": true
+          }
+        },
+        {
+          "action": "set_variable",
+          "parameters": {
+            "variable": "n",
+            "value": "global.dot_count",
+            "scope": "self",
+            "relative": false
+          }
+        }
+      ]
+    },
+    "step": {
+      "actions": [
+        {
+          "action": "if_condition",
+          "parameters": {
+            "condition_type": "expression",
+            "expression": "global.dot_count - n >= 1500",
+            "then_actions": [
+              {
+                "action": "destroy_instance",
+                "parameters": {}
+              }
+            ],
+            "else_actions": []
+          }
+        }
+      ]
+    }
+  }
+}

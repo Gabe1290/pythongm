@@ -27,7 +27,7 @@ def test_every_shipped_example_is_listed_or_deliberately_not():
 def test_welcome_tab_lists_what_the_manifest_lists():
     from widgets.welcome_tab import SAMPLE_PROJECTS
     assert SAMPLE_PROJECTS == examples.sample_projects()
-    assert len(SAMPLE_PROJECTS) == 37
+    assert len(SAMPLE_PROJECTS) == 38   # +reseau_5 (2026-12-26)
 
 
 def test_tutorials_and_examples_never_mix():

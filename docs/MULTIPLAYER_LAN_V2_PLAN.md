@@ -1136,7 +1136,10 @@ each phase self-contained.
   host-only by firing it directly on a client's ghost copy and checking
   it doesn't move). Visually verified via a rendered HUD frame — accents
   render correctly. Full suite 4178 → 4192 passed, 0 failed.
-- [ ] 8.4 `reseau_4` (draw-together) — optional.
+- [x] 8.4 draw-together — **DONE 2026-12-26 as `reseau_5`** (`reseau_4` had
+  become the Test-Game "Salle partagée"). Message passing only, built by
+  `tools/gen_reseau_5.py`, tested by `tests/test_reseau_5_sample.py`
+  (two GameRunners over loopback); `docs/FOLLOWUPS_2026-12-26_PLAN.md` D0-D3.
 - [x] 8.5 `tools/smoke_run_multiplayer.py` + CI wiring. **DONE
   2026-09-02.** Launches a real host subprocess + a real client
   subprocess over a real `127.0.0.1` socket via `runtime/run_game.py`

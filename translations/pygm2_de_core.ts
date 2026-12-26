@@ -3831,6 +3831,11 @@ Sollen sie in einen Ordner „Old examples“ verschoben werden, damit Ihre Proj
         <source>Network — Shared Room (Test Game)</source>
         <translation>Netzwerk — Gemeinsamer Raum (Spiel testen)</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Draw Together</source>
+        <translation>Netzwerk — Gemeinsam zeichnen</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

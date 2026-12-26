@@ -2888,6 +2888,11 @@ Please use the Python operators instead (and / or / not), e.g. "vspeed &gt; 0 an
         <source>Network — Shared Room (Test Game)</source>
         <translation>ネットワーク — 共有ルーム (ゲームをテスト)</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Draw Together</source>
+        <translation>ネットワーク — みんなでお絵かき</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

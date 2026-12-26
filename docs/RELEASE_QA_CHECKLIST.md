@@ -636,6 +636,11 @@ loopback tests prove the protocol converges, not that it feels right.
   clients**; answers register; the host's composed strings display.
 - [ ] **`reseau_3`** — "Récolte en équipe": Tier B gems + shared score;
   monster patrol; instances spawn only after players join (not before).
+- [ ] **`reseau_5`** — "Dessine ensemble": two real machines, H / J, draw
+  with the left button; each stroke appears on the other screen in the
+  drawer's colour (host red, next player blue); **C** clears both boards; a
+  fast stroke leaves gaps (expected); a third machine joining late sees only
+  new strokes (expected, the guide's teaching point).
 - [ ] Host quits mid-game → clients get `connection_lost`, ghosts are
   destroyed, but each client keeps its own avatar and continues
   single-player.

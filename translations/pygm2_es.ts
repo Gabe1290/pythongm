@@ -10581,6 +10581,11 @@ Do you want to save anyway?</source>
         <source>Network — Shared Room (Test Game)</source>
         <translation>Red — Sala compartida (Probar juego)</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Draw Together</source>
+        <translation>Red — Dibujar juntos</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

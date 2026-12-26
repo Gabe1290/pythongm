@@ -4459,6 +4459,11 @@ Błąd: {0}</translation>
         <source>Network — Shared Room (Test Game)</source>
         <translation>Sieć — Wspólny pokój (Testuj grę)</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Draw Together</source>
+        <translation>Sieć — Rysujmy razem</translation>
+    </message>
 </context>
 <context>
     <name>ActionConfigDialog</name>

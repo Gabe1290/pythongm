@@ -11102,6 +11102,11 @@ Voulez-vous quand même enregistrer ?</translation>
         <source>Network — Shared Room (Test Game)</source>
         <translation>Réseau — Salle partagée (Tester le jeu)</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Draw Together</source>
+        <translation>Réseau — Dessine ensemble</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

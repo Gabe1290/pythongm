@@ -1,0 +1,470 @@
+{
+  "name": "reseau_5",
+  "version": "1.0",
+  "created": "2026-12-26T00:00:00.000000",
+  "modified": "2026-12-26T00:00:00.000000",
+  "settings": {
+    "window_title": "Dessine ensemble (reseau_5)",
+    "window_width": 640,
+    "window_height": 480,
+    "room_speed": 30,
+    "fullscreen": false,
+    "starting_lives": 3,
+    "show_lives_in_caption": false,
+    "starting_score": 0,
+    "show_score_in_caption": false,
+    "starting_health": 100,
+    "show_health_in_caption": false,
+    "blockly_preset": "full"
+  },
+  "assets": {
+    "sprites": {
+      "spr_dot": {
+        "name": "spr_dot",
+        "asset_type": "sprite",
+        "file_path": "sprites/spr_dot.png",
+        "width": 32,
+        "height": 8,
+        "origin_x": 4,
+        "origin_y": 4,
+        "precise": false,
+        "frames": 4,
+        "frame_width": 8,
+        "frame_height": 8,
+        "animation_type": "strip_h",
+        "speed": 0.0,
+        "imported": false,
+        "created": "2026-12-26T00:00:00.000000",
+        "modified": "2026-12-26T00:00:00.000000"
+      }
+    },
+    "sounds": {},
+    "backgrounds": {},
+    "objects": {
+      "obj_ctrl": {
+        "name": "obj_ctrl",
+        "asset_type": "object",
+        "sprite": "",
+        "visible": true,
+        "solid": false,
+        "persistent": false,
+        "depth": -100,
+        "events": {
+          "create": {
+            "actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "dot_count",
+                  "value": "0",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "last_point",
+                  "value": "-1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "point",
+                  "value": "-1",
+                  "scope": "global",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "dot_colour",
+                  "value": "0",
+                  "scope": "global",
+                  "relative": false
+                }
+              }
+            ]
+          },
+          "draw": {
+            "actions": [
+              {
+                "action": "if_condition",
+                "parameters": {
+                  "condition_type": "expression",
+                  "expression": "global.network_connected != 1",
+                  "then_actions": [
+                    {
+                      "action": "draw_text",
+                      "parameters": {
+                        "text": "\"Dessine ensemble\"",
+                        "x": "245",
+                        "y": "150",
+                        "color": "#222222"
+                      }
+                    },
+                    {
+                      "action": "draw_text",
+                      "parameters": {
+                        "text": "\"H = héberger une partie\"",
+                        "x": "210",
+                        "y": "210",
+                        "color": "#666666"
+                      }
+                    },
+                    {
+                      "action": "draw_text",
+                      "parameters": {
+                        "text": "\"J = rejoindre une partie\"",
+                        "x": "210",
+                        "y": "240",
+                        "color": "#666666"
+                      }
+                    },
+                    {
+                      "action": "draw_text",
+                      "parameters": {
+                        "text": "\"(H sur une machine, J sur les autres)\"",
+                        "x": "165",
+                        "y": "290",
+                        "color": "#666666"
+                      }
+                    },
+                    {
+                      "action": "exit_event",
+                      "parameters": {}
+                    }
+                  ],
+                  "else_actions": []
+                }
+              },
+              {
+                "action": "draw_text",
+                "parameters": {
+                  "text": "\"Dessine avec le bouton gauche de la souris. C efface tout.\"",
+                  "x": "20",
+                  "y": "12",
+                  "color": "#222222"
+                }
+              }
+            ]
+          },
+          "mouse_left_global_down": {
+            "actions": [
+              {
+                "action": "if_condition",
+                "parameters": {
+                  "condition_type": "expression",
+                  "expression": "global.network_connected == 1",
+                  "then_actions": [
+                    {
+                      "action": "set_variable",
+                      "parameters": {
+                        "variable": "point",
+                        "value": "mouse_x * 1000 + mouse_y",
+                        "scope": "global",
+                        "relative": false
+                      }
+                    },
+                    {
+                      "action": "if_condition",
+                      "parameters": {
+                        "condition_type": "expression",
+                        "expression": "global.point != global.last_point",
+                        "then_actions": [
+                          {
+                            "action": "set_variable",
+                            "parameters": {
+                              "variable": "last_point",
+                              "value": "global.point",
+                              "scope": "global",
+                              "relative": false
+                            }
+                          },
+                          {
+                            "action": "set_variable",
+                            "parameters": {
+                              "variable": "dot_colour",
+                              "value": "global.player_id % 4",
+                              "scope": "global",
+                              "relative": false
+                            }
+                          },
+                          {
+                            "action": "create_instance",
+                            "parameters": {
+                              "object": "obj_dot",
+                              "x": "mouse_x",
+                              "y": "mouse_y",
+                              "relative": false
+                            }
+                          },
+                          {
+                            "action": "send_network_message",
+                            "parameters": {
+                              "event": "dot",
+                              "data": "global.point",
+                              "target": "all"
+                            }
+                          }
+                        ],
+                        "else_actions": []
+                      }
+                    }
+                  ],
+                  "else_actions": []
+                }
+              }
+            ]
+          },
+          "mouse_left_global_release": {
+            "actions": [
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "last_point",
+                  "value": "-1",
+                  "scope": "global",
+                  "relative": false
+                }
+              }
+            ]
+          },
+          "network_message": {
+            "actions": [
+              {
+                "action": "if_condition",
+                "parameters": {
+                  "condition_type": "expression",
+                  "expression": "global.network_sender != global.player_id",
+                  "then_actions": [
+                    {
+                      "action": "if_condition",
+                      "parameters": {
+                        "condition_type": "expression",
+                        "expression": "global.network_event == \"dot\"",
+                        "then_actions": [
+                          {
+                            "action": "set_variable",
+                            "parameters": {
+                              "variable": "dot_colour",
+                              "value": "global.network_sender % 4",
+                              "scope": "global",
+                              "relative": false
+                            }
+                          },
+                          {
+                            "action": "create_instance",
+                            "parameters": {
+                              "object": "obj_dot",
+                              "x": "(global.network_data - global.network_data % 1000) / 1000",
+                              "y": "global.network_data % 1000",
+                              "relative": false
+                            }
+                          }
+                        ],
+                        "else_actions": []
+                      }
+                    },
+                    {
+                      "action": "if_condition",
+                      "parameters": {
+                        "condition_type": "expression",
+                        "expression": "global.network_event == \"clear\"",
+                        "then_actions": [
+                          {
+                            "action": "destroy_instance",
+                            "parameters": {
+                              "target": "object",
+                              "target_object": "obj_dot"
+                            }
+                          }
+                        ],
+                        "else_actions": []
+                      }
+                    }
+                  ],
+                  "else_actions": []
+                }
+              }
+            ]
+          },
+          "keyboard_press": {
+            "h": {
+              "actions": [
+                {
+                  "action": "if_condition",
+                  "parameters": {
+                    "condition_type": "expression",
+                    "expression": "global.network_connected != 1",
+                    "then_actions": [
+                      {
+                        "action": "host_game",
+                        "parameters": {
+                          "game_name": "Dessine ensemble",
+                          "max_players": "4",
+                          "show_lobby": true
+                        }
+                      }
+                    ],
+                    "else_actions": []
+                  }
+                }
+              ]
+            },
+            "j": {
+              "actions": [
+                {
+                  "action": "if_condition",
+                  "parameters": {
+                    "condition_type": "expression",
+                    "expression": "global.network_connected != 1",
+                    "then_actions": [
+                      {
+                        "action": "join_game",
+                        "parameters": {
+                          "host": "auto"
+                        }
+                      }
+                    ],
+                    "else_actions": []
+                  }
+                }
+              ]
+            },
+            "c": {
+              "actions": [
+                {
+                  "action": "if_condition",
+                  "parameters": {
+                    "condition_type": "expression",
+                    "expression": "global.network_connected == 1",
+                    "then_actions": [
+                      {
+                        "action": "destroy_instance",
+                        "parameters": {
+                          "target": "object",
+                          "target_object": "obj_dot"
+                        }
+                      },
+                      {
+                        "action": "send_network_message",
+                        "parameters": {
+                          "event": "clear",
+                          "data": "",
+                          "target": "all"
+                        }
+                      }
+                    ],
+                    "else_actions": []
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "obj_dot": {
+        "name": "obj_dot",
+        "asset_type": "object",
+        "sprite": "spr_dot",
+        "visible": true,
+        "solid": false,
+        "persistent": false,
+        "depth": 0,
+        "events": {
+          "create": {
+            "actions": [
+              {
+                "action": "set_image_speed",
+                "parameters": {
+                  "speed": "0"
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "image_index",
+                  "value": "global.dot_colour",
+                  "scope": "self",
+                  "relative": false
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "dot_count",
+                  "value": "1",
+                  "scope": "global",
+                  "relative": true
+                }
+              },
+              {
+                "action": "set_variable",
+                "parameters": {
+                  "variable": "n",
+                  "value": "global.dot_count",
+                  "scope": "self",
+                  "relative": false
+                }
+              }
+            ]
+          },
+          "step": {
+            "actions": [
+              {
+                "action": "if_condition",
+                "parameters": {
+                  "condition_type": "expression",
+                  "expression": "global.dot_count - n >= 1500",
+                  "then_actions": [
+                    {
+                      "action": "destroy_instance",
+                      "parameters": {}
+                    }
+                  ],
+                  "else_actions": []
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "rooms": {
+      "room0": {
+        "name": "room0",
+        "asset_type": "room",
+        "width": 640,
+        "height": 480,
+        "background_color": "#f7f3e8",
+        "background_image": "",
+        "tile_horizontal": false,
+        "tile_vertical": false,
+        "instance_count": 1,
+        "instances": [
+          {
+            "object_name": "obj_ctrl",
+            "rotation": 0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "visible": true,
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "created": "2026-12-26T00:00:00.000000",
+        "modified": "2026-12-26T00:00:00.000000",
+        "imported": false,
+        "tiles": []
+      }
+    },
+    "scripts": {},
+    "fonts": {},
+    "data": {}
+  }
+}
