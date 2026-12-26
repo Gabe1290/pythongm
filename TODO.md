@@ -1038,9 +1038,11 @@ workspace shows: German Blockly labels in German (the German workspace is transl
 block and toolbox names in Spanish (the Spanish workspace is not). Index page lists updated, old page
 files removed.
 
-**Still open:** `Tutorials/it`, `Tutorials/ru`, `Tutorials/sl` and `Tutorials/uk` lessons 02-08 are the
+~~**Still open:**~~ **(No longer open: done 2026-12-24, see the DONE paragraph at the top of this section;
+checked again 2026-12-26 -- every it/ru/sl/uk lesson 02-08 has the English lesson's page count.)**
+`Tutorials/it`, `Tutorials/ru`, `Tutorials/sl` and `Tutorials/uk` lessons 02-08 were the
 same older curriculum (seven or eight pages with GameMaker-style steps, some describing actions that no
-longer exist). They also still name actions in English: the U8 conversion of
+longer exist). They also named actions in English: the U8 conversion of
 `docs/CORE_NAMES_I18N_PLAN.md` only covered the de/es/fr in-app folders (a later check found the other
 four). Re-translating them from the current English is the real fix -- the same way, about 1,100
 segments per language; the Italian and Ukrainian workspaces are translated (mock blocks then follow
