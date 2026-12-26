@@ -55,10 +55,10 @@ Units:
   sprite at scale 2 and 0.5, one negative scale (mirroring), and a scaled wall against a moving
   instance. Record what HTML5 does for the collision box (headless Chromium, as the other HTML5 tests
   do). Write the result into this section. No behaviour change.
-- [x] **A1 — Desktop drawing about the origin.** (this commit; also fixes a crash on a negative scale) `GameInstance.render` places the scaled surface at
+- [x] **A1 — Desktop drawing about the origin.** (`68558ad9`; also fixes a crash on a negative scale) `GameInstance.render` places the scaled surface at
   `x - origin_x * scale_x` (and y). A negative scale flips the surface (`pygame.transform.flip`) and is
   placed by the same rule. Test: the drawn pixels of a scaled centred sprite are centred on (x, y).
-- [ ] **A2 — Desktop collision box scaled about the origin.** `_bbox_in_world` (and every caller that
+- [x] **A2 — Desktop collision box scaled about the origin.** (this commit; `runtime/scale_box.py`, plus the spatial grid) `_bbox_in_world` (and every caller that
   reads `_cached_width/height` for solids: movement blocking, `place_free`/`place_meeting`, Outside
   Room, push-back) uses the scaled box. Test: a scale-2 wall blocks a mover at its drawn edge; a
   scale-0.5 wall lets it pass where the unscaled box would not.

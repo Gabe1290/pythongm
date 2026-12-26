@@ -36,6 +36,7 @@ Do not simplify either without re-reading why they're phrased the way
 they are.
 """
 
+from runtime.scale_box import box_at, grid_extent
 import math
 
 from core.logger import get_logger
@@ -232,7 +233,8 @@ class CollisionMixin:
             return (True, None)
 
         # Use spatial grid for faster collision detection
-        nearby_instances = self.current_room.get_nearby_instances(intended_x, intended_y, w1, h1)
+        nearby_instances = self.current_room.get_nearby_instances(
+            *grid_extent(moving_instance, intended_x, intended_y))
 
         for other_instance in nearby_instances:
             if other_instance == moving_instance:
@@ -313,24 +315,16 @@ class CollisionMixin:
             s2 = other_instance.sprite
             if s1 is None or s2 is None:
                 continue
-            bw1 = s1.bbox_right - s1.bbox_left
-            bh1 = s1.bbox_bottom - s1.bbox_top
-            bw2 = s2.bbox_right - s2.bbox_left
-            bh2 = s2.bbox_bottom - s2.bbox_top
-            # Move-target world position uses intended_*; offsets shift by the
-            # sprite origin and bbox_left/top so we compare collision-bbox
-            # corners, not whole-sprite corners.
-            mx = intended_x - s1.origin_x + s1.bbox_left
-            my = intended_y - s1.origin_y + s1.bbox_top
-            ox = other_instance.x - s2.origin_x + s2.bbox_left
-            oy = other_instance.y - s2.origin_y + s2.bbox_top
+            # Move-target world position uses intended_*; the box is the
+            # sprite's collision bbox placed by its origin (and scaled about it).
+            mx, my, bw1, bh1 = self._box_at(moving_instance, intended_x, intended_y)
+            ox, oy, bw2, bh2 = self._box_at(other_instance, other_instance.x, other_instance.y)
 
             if self.rectangles_overlap(mx, my, bw1, bh1, ox, oy, bw2, bh2):
                 # If the mover already overlaps the blocker at its current
                 # position, let it escape: blocking every direction would
                 # trap it in an oscillation freeze on the next bounce.
-                cur_mx = moving_instance.x - s1.origin_x + s1.bbox_left
-                cur_my = moving_instance.y - s1.origin_y + s1.bbox_top
+                cur_mx, cur_my, _, _ = self._box_at(moving_instance, moving_instance.x, moving_instance.y)
                 if self.rectangles_overlap(cur_mx, cur_my, bw1, bh1, ox, oy, bw2, bh2):
                     continue
                 return (False, other_instance)
@@ -357,7 +351,8 @@ class CollisionMixin:
             h1 = instance._cached_height
 
             # Use spatial grid for faster collision detection
-            nearby_instances = self.current_room.get_nearby_instances(instance.x, instance.y, w1, h1)
+            nearby_instances = self.current_room.get_nearby_instances(
+                *grid_extent(instance, instance.x, instance.y))
 
             for other_instance in nearby_instances:
                 if other_instance == instance:
@@ -395,14 +390,8 @@ class CollisionMixin:
                 s2 = other_instance.sprite
                 if s1 is None or s2 is None:
                     continue
-                bw1 = s1.bbox_right - s1.bbox_left
-                bh1 = s1.bbox_bottom - s1.bbox_top
-                bw2 = s2.bbox_right - s2.bbox_left
-                bh2 = s2.bbox_bottom - s2.bbox_top
-                ix = instance.x - s1.origin_x + s1.bbox_left
-                iy = instance.y - s1.origin_y + s1.bbox_top
-                ox = other_instance.x - s2.origin_x + s2.bbox_left
-                oy = other_instance.y - s2.origin_y + s2.bbox_top
+                ix, iy, bw1, bh1 = self._box_at(instance, instance.x, instance.y)
+                ox, oy, bw2, bh2 = self._box_at(other_instance, other_instance.x, other_instance.y)
 
                 if self.rectangles_overlap(ix, iy, bw1, bh1, ox, oy, bw2, bh2):
                     # They're overlapping - push the moving instance back
@@ -573,7 +562,8 @@ class CollisionMixin:
         # Use cached dimensions instead of sprite lookup
         w1 = instance._cached_width
         h1 = instance._cached_height
-        nearby_instances = self.current_room.get_nearby_instances(instance.x, instance.y, w1, h1)
+        nearby_instances = self.current_room.get_nearby_instances(
+            *grid_extent(instance, instance.x, instance.y))
 
         # Cache instance speeds (avoid repeated getattr)
         inst_hspeed = instance.hspeed
@@ -742,10 +732,7 @@ class CollisionMixin:
                 s1 = instance.sprite
                 if s1 is None:
                     continue
-                bw1 = s1.bbox_right - s1.bbox_left
-                bh1 = s1.bbox_bottom - s1.bbox_top
-                ix = instance.x - s1.origin_x + s1.bbox_left
-                iy = instance.y - s1.origin_y + s1.bbox_top
+                ix, iy, bw1, bh1 = self._box_at(instance, instance.x, instance.y)
 
                 for other_instance in self.current_room.instances:
                     if other_instance == instance:
@@ -756,10 +743,7 @@ class CollisionMixin:
                     s2 = other_instance.sprite
                     if s2 is None:
                         continue
-                    bw2 = s2.bbox_right - s2.bbox_left
-                    bh2 = s2.bbox_bottom - s2.bbox_top
-                    ox = other_instance.x - s2.origin_x + s2.bbox_left
-                    oy = other_instance.y - s2.origin_y + s2.bbox_top
+                    ox, oy, bw2, bh2 = self._box_at(other_instance, other_instance.x, other_instance.y)
 
                     if self.rectangles_overlap(ix, iy, bw1, bh1, ox, oy, bw2, bh2):
                         is_colliding = True
@@ -844,14 +828,15 @@ class CollisionMixin:
         """Return (x, y, w, h) of the instance's collision bbox in world coords,
         or None if it has no sprite. World x/y is the bbox top-left after
         applying sprite origin and the sprite's bbox_left/top offsets."""
-        s = instance.sprite
-        if s is None:
+        if instance.sprite is None:
             return None
-        x = instance.x - s.origin_x + s.bbox_left
-        y = instance.y - s.origin_y + s.bbox_top
-        w = s.bbox_right - s.bbox_left
-        h = s.bbox_bottom - s.bbox_top
-        return (x, y, w, h)
+        return CollisionMixin._box_at(instance, instance.x, instance.y)
+
+    @staticmethod
+    def _box_at(instance, x, y):
+        """The instance's collision box with its origin at (x, y), scaled about the origin
+        (runtime/scale_box.box_at)."""
+        return box_at(instance, x, y)
 
     def rectangles_overlap(self, x1, y1, w1, h1, x2, y2, w2, h2) -> bool:
         """Check if two rectangles overlap"""
@@ -925,7 +910,8 @@ class CollisionMixin:
         h1 = instance._cached_height
 
         # Use spatial grid for faster collision detection
-        nearby_instances = self.current_room.get_nearby_instances(check_x, check_y, w1, h1)
+        nearby_instances = self.current_room.get_nearby_instances(
+            *grid_extent(instance, check_x, check_y))
 
         # Cache instance's collision targets for checking stop_movement
         instance_collision_targets = instance._collision_targets
@@ -943,16 +929,9 @@ class CollisionMixin:
             s2 = other_instance.sprite
             if s1 is None or s2 is None:
                 continue
-            bw1 = s1.bbox_right - s1.bbox_left
-            bh1 = s1.bbox_bottom - s1.bbox_top
-            bw2 = s2.bbox_right - s2.bbox_left
-            bh2 = s2.bbox_bottom - s2.bbox_top
-            # check_x/y is the candidate top-left of `instance`; the bbox
-            # is offset within the sprite by origin + bbox_left/top.
-            ix = check_x - s1.origin_x + s1.bbox_left
-            iy = check_y - s1.origin_y + s1.bbox_top
-            ox = other_instance.x - s2.origin_x + s2.bbox_left
-            oy = other_instance.y - s2.origin_y + s2.bbox_top
+            # check_x/y is the candidate position of `instance`'s origin.
+            ix, iy, bw1, bh1 = self._box_at(instance, check_x, check_y)
+            ox, oy, bw2, bh2 = self._box_at(other_instance, other_instance.x, other_instance.y)
 
             # Check if collision bboxes overlap
             if self.rectangles_overlap(ix, iy, bw1, bh1, ox, oy, bw2, bh2):

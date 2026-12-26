@@ -46,6 +46,7 @@ such ordering constraint.
 unchanged.
 """
 
+from runtime.scale_box import grid_extent
 import pygame
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -274,10 +275,7 @@ class GameRoom:
 
     def _add_to_grid(self, instance: 'GameInstance'):
         """Add an instance to the spatial grid"""
-        # Use cached dimensions for performance
-        w = instance._cached_width
-        h = instance._cached_height
-        cells = self._get_grid_cells(instance.x, instance.y, w, h)
+        cells = self._get_grid_cells(*grid_extent(instance, instance.x, instance.y))
         instance_id = id(instance)
 
         # Track which cells this instance occupies
