@@ -13,6 +13,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 
 import pygame  # noqa: E402
+import pytest  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
@@ -108,3 +109,73 @@ def test_the_box_is_placed_by_the_origin(tmp_path):
         act("set_variable", variable="hits", value=1, scope="global", relative=True)]}}
     trace = run(ball_project(tmp_path / "p", x=5, origin=(10, 10), events=events), 5)
     assert trace[-1][2] == 1, trace
+
+
+# --------------------------------------------------------------------------- HTML5 (plan B2)
+
+def _browser_ok():
+    try:
+        sys.path.insert(0, str(Path(__file__).parent))
+        from test_web_app_browser import _browser_ok as ok
+        return ok()
+    except Exception:
+        return False
+
+
+_HTML5_RUN = """([x, steps]) => {
+  const g = window.game;
+  g.running = false;                                   // stop the page's own loop; step by hand
+  const ball = g.currentRoom.instances.find(i => i.name === 'obj_ball');
+  ball.x = x; ball._crossingBoundary = false;
+  g.globalVariables.hits = 0;
+  const trace = [];
+  for (let i = 0; i < steps; i++) {
+    g._logicStep();
+    trace.push([ball.x, g.globalVariables.hits || 0]);
+  }
+  return trace;
+}"""
+
+
+def _html5_trace(project_root, out, x, steps):
+    from playwright.sync_api import sync_playwright
+    sys.path.insert(0, str(REPO))
+    from export.HTML5.html5_exporter import HTML5Exporter
+    assert HTML5Exporter().export(project_root, out, {"language": "en"})
+    page_file = next(out.glob("*.html"))
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.goto(page_file.as_uri())
+        page.wait_for_function("window.game && window.game.currentRoom", timeout=30000)
+        trace = page.evaluate(_HTML5_RUN, [x, steps])
+        browser.close()
+    return trace
+
+
+@pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Chromium")
+def test_html5_bounces_between_both_walls_one_hit_each(tmp_path):
+    trace = _html5_trace(ball_project(tmp_path / "p"), tmp_path / "out", 150, 70)
+    hits = [h for _, h in trace]
+    assert hits[-1] == 2, trace
+    assert sum(1 for a, b in zip(hits, hits[1:]) if b != a) == 2, trace
+    assert min(x for x, _ in trace) < 0 and max(x for x, _ in trace) > 180, trace
+
+
+@pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Chromium")
+def test_html5_the_box_is_placed_by_the_origin(tmp_path):
+    events = {"intersect_boundary": {"actions": [
+        act("set_variable", variable="hits", value=1, scope="global", relative=True)]}}
+    trace = _html5_trace(ball_project(tmp_path / "p", x=5, origin=(10, 10), events=events),
+                         tmp_path / "out", 5, 5)
+    assert trace[-1][1] == 1, trace
+
+
+def test_html5_engine_has_the_check_next_to_outside_room():
+    """CI has no browser: pin the HTML5 check's shape in the source."""
+    engine = (REPO / "export" / "HTML5" / "templates" / "engine.js").read_text(encoding="utf-8")
+    start = engine.index("// 5a. intersect_boundary")
+    block = engine[start:engine.index("// 5b. outside_room", start)]
+    assert "inst.events.intersect_boundary" in block
+    assert "crossing && !wasCrossing" in block          # once per crossing
+    assert "origin_x" in block and "origin_y" in block  # the box is placed by the origin

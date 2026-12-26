@@ -4793,6 +4793,27 @@ class GameRoom {
             if (!inst.toDestroy) inst.processMovement(game);
         });
 
+        // 5a. intersect_boundary — fires on the step the picture (x - origin,
+        // the sprite's size) starts crossing a room edge, once per crossing:
+        // not again until it has been wholly inside or wholly outside, so a
+        // Reverse/Bounce handler does not re-fire while still on the edge.
+        // Same rule as the desktop (docs/FOLLOWUPS_2026-12-26_PLAN.md B0).
+        this.instances.forEach(inst => {
+            if (inst.toDestroy || !inst.events || !inst.events.intersect_boundary) return;
+            const w = inst.spriteInfo ? inst.spriteInfo.width : 32;
+            const h = inst.spriteInfo ? inst.spriteInfo.height : 32;
+            const left = inst.x - (inst.spriteInfo ? (inst.spriteInfo.origin_x || 0) : 0);
+            const top = inst.y - (inst.spriteInfo ? (inst.spriteInfo.origin_y || 0) : 0);
+            const inside = left >= 0 && top >= 0 && left + w <= this.width && top + h <= this.height;
+            const outside = left + w < 0 || left > this.width || top + h < 0 || top > this.height;
+            const crossing = !inside && !outside;
+            const wasCrossing = !!inst._crossingBoundary;
+            inst._crossingBoundary = crossing;
+            if (crossing && !wasCrossing) {
+                inst.executeActions(inst.events.intersect_boundary.actions || [], game);
+            }
+        });
+
         // 5b. outside_room events — fires while the instance's box is
         // entirely outside the room (GM behaviour; e.g. plateforme_5
         // despawns off-screen projectiles with it)

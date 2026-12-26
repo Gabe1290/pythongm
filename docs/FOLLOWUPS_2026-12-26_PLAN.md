@@ -113,11 +113,11 @@ Units:
   **Also noted, not changed here:** HTML5's Outside Room places the box at `x`, not `x - origin_x`
   (the desktop and Kivy subtract the origin). The new event uses the origin on all three. The Outside
   Room difference is added to `TODO.md`.
-- [ ] **B1 — Desktop.** `check_intersect_boundary_events` beside `check_outside_room_events`, with the
+- [x] **B1 — Desktop.** (`05f1e92b`) `check_intersect_boundary_events` beside `check_outside_room_events`, with the
   "already crossing" state kept per instance. Tests: fires once on touching the edge; does not fire
   while the instance is fully inside or fully outside; the Bounce handler sends the ball back without
   sticking; an instance with no such event costs nothing (same early-out as Outside Room).
-- [ ] **B2 — HTML5.** The same check next to step 5b. Browser test with the B0 project.
+- [x] **B2 — HTML5.** (this commit; the next one records its hash) The same check next to step 5b. Browser test with the B0 project.
 - [ ] **B3 — Kivy.** Generate `on_intersect_boundary` calls next to `on_outside_room`; check with
   `tools/compare_kivy_desktop.py` (same step on which it fires).
 - [ ] **B4 — Docs.** Strike the `TODO.md` entry. Update the wiki `Event-Reference` page *source* in
