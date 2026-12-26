@@ -992,7 +992,8 @@ class InputMixin:
         # This is much faster than rebuilding the entire grid every frame
         self.current_room.update_dirty_instances()
 
-        # Check for outside_room events
+        # Intersect Boundary (once per crossing), then Outside Room
+        self.check_intersect_boundary_events()
         self.check_outside_room_events()
 
         # Re-sync intended_x/y to the post-collision position. Without this,

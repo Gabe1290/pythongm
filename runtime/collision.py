@@ -410,6 +410,44 @@ class CollisionMixin:
         elif min_overlap == overlap_bottom and overlap_bottom > 0:
             moving_inst.y = (sby + sbh) + off_y
 
+    def check_intersect_boundary_events(self):
+        """Fire intersect_boundary on the step an instance's picture starts
+        crossing a room edge (part inside, part outside the room).
+
+        It fires once per crossing: not again until the picture has been
+        wholly inside or wholly outside for a step, so a Bounce or Reverse
+        handler cannot re-fire while the instance is still on the edge
+        (docs/FOLLOWUPS_2026-12-26_PLAN.md B0). The box is Outside Room's:
+        x - origin_x, y - origin_y and the sprite's size.
+        """
+        if not self.current_room:
+            return
+
+        room_width = self.current_room.width
+        room_height = self.current_room.height
+
+        for instance in list(self.current_room.instances):
+            if not instance.object_data or "events" not in instance.object_data:
+                continue
+            events = instance.object_data["events"]
+            if "intersect_boundary" not in events:
+                continue
+
+            w = instance._cached_width
+            h = instance._cached_height
+            sprite = getattr(instance, 'sprite', None)
+            left = instance.x - (getattr(sprite, 'origin_x', 0) if sprite else 0)
+            top = instance.y - (getattr(sprite, 'origin_y', 0) if sprite else 0)
+
+            inside = left >= 0 and top >= 0 and left + w <= room_width and top + h <= room_height
+            outside = left + w < 0 or left > room_width or top + h < 0 or top > room_height
+            crossing = not inside and not outside
+
+            was_crossing = getattr(instance, '_crossing_boundary', False)
+            instance._crossing_boundary = crossing
+            if crossing and not was_crossing:
+                instance.action_executor.execute_event(instance, "intersect_boundary", events)
+
     def check_outside_room_events(self):
         """Check for instances that have moved outside the room boundaries.
 
