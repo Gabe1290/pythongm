@@ -3380,6 +3380,25 @@ class {class_name}(Widget):
                     if target_type not in instance_collisions:
                         getattr(instance, attr_name)()
 
+        # 6b1. INTERSECT BOUNDARY - on the step an instance's picture starts crossing a room edge,
+        # once per crossing (not again until it has been wholly inside or wholly outside), as the
+        # desktop's check_intersect_boundary_events, just before Outside Room
+        # (docs/FOLLOWUPS_2026-12-26_PLAN.md B0). The picture's box is Outside Room's below.
+        for instance in _live:
+            handler = getattr(instance, 'on_intersect_boundary', None)
+            if handler is None or instance in self.instances_to_destroy:
+                continue
+            w, h = instance.size
+            left = instance.x
+            top = self.room_height - instance.y - h         # the picture's top, y down
+            inside = left >= 0 and top >= 0 and left + w <= self.room_width and top + h <= self.room_height
+            outside = left + w < 0 or left > self.room_width or top + h < 0 or top > self.room_height
+            crossing = not inside and not outside
+            was_crossing = getattr(instance, '_crossing_boundary', False)
+            instance._crossing_boundary = crossing
+            if crossing and not was_crossing:
+                handler()
+
         # 6b2. OUTSIDE ROOM - every step an instance's picture is wholly outside the room, as the
         # desktop's check_outside_room_events (after the collision passes). The scene never fired
         # it before 2026-12-25: a bullet or a falling star that left the room was never destroyed

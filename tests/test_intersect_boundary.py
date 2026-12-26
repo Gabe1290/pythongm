@@ -179,3 +179,43 @@ def test_html5_engine_has_the_check_next_to_outside_room():
     assert "inst.events.intersect_boundary" in block
     assert "crossing && !wasCrossing" in block          # once per crossing
     assert "origin_x" in block and "origin_y" in block  # the box is placed by the origin
+
+
+# --------------------------------------------------------------------------- Kivy (plan B3)
+
+def _kivy_compare(project_root, steps):
+    pytest.importorskip("kivy")
+    import compare_kivy_desktop as trace
+    try:
+        return trace.compare(str(project_root), steps)
+    except trace.KivyUnavailable as exc:
+        pytest.skip(f"real Kivy cannot run here: {exc}")
+
+
+def test_kivy_bounces_on_the_same_steps_as_the_desktop(tmp_path):
+    # Two walls, 70 steps: any missing, late or repeated bounce changes the ball's x on some step.
+    assert _kivy_compare(ball_project(tmp_path / "p"), 70) is None
+
+
+def test_kivy_places_the_box_by_the_origin_like_the_desktop(tmp_path):
+    # Centred ball starting just inside the right wall: the bounce happens one step earlier
+    # with the origin than without it.
+    assert _kivy_compare(ball_project(tmp_path / "p", x=176, origin=(10, 10)), 40) is None
+
+
+def test_kivy_fires_once_per_crossing_like_the_desktop(tmp_path):
+    # No reverse: the ball crosses the right edge over several steps, and each firing nudges it
+    # 1 px back. Firing on every crossing step (instead of once) shows up as a different x.
+    events = {"create": {"actions": [act("set_hspeed", speed=4)]},
+              "intersect_boundary": {"actions": [
+                  act("set_variable", variable="x", value=-1, scope="self", relative=True)]}}
+    assert _kivy_compare(ball_project(tmp_path / "p", x=170, events=events), 20) is None
+
+
+def test_kivy_scene_has_the_check_before_outside_room():
+    """Pin the generated check's shape (runs without Kivy)."""
+    src = (REPO / "export" / "Kivy" / "kivy_exporter.py").read_text(encoding="utf-8")
+    start = src.index("# 6b1. INTERSECT BOUNDARY")
+    block = src[start:src.index("# 6b2. OUTSIDE ROOM", start)]
+    assert "on_intersect_boundary" in block
+    assert "crossing and not was_crossing" in block
