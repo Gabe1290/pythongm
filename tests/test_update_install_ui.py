@@ -105,12 +105,26 @@ def setup(ide, base, tmp_path, monkeypatch):
     yield {"route": route, "dir": tmp_path, "warnings": warnings}
     if ide._update_worker is not None:
         ide._update_worker.cancel()
-        _wait(ide, lambda: not ide._update_worker.is_running())
-        _wait(ide, lambda: ide._update_progress is None)    # its last signal handled
+        # Fail HERE if a download outlives its test: left running, it makes
+        # the next test's Install click a silent no-op (a second click while
+        # downloading is ignored) and that test fails for the wrong reason.
+        assert _wait(ide, lambda: not ide._update_worker.is_running()), "download thread still running"
+        assert _wait(ide, lambda: ide._update_progress is None), "its finished signal was never handled"
     ide._update_downloaded_path = None
 
 
-def _wait(ide, done, timeout=10.0):
+def _state(ide):
+    """What the IDE's download looked like, for a failure message."""
+    worker = ide._update_worker
+    return (f"worker running={worker.is_running() if worker else None}, "
+            f"progress dialog={ide._update_progress is not None}, "
+            f"install button enabled={ide.update_notice_bar.install_button.isEnabled()}")
+
+
+# 30 s, not 10: a loaded CI runner (four pytest processes at once) once took
+# longer than 10 s to deliver a damaged download's warning (2026-12-25). A
+# passing wait returns as soon as its condition holds, so this costs nothing.
+def _wait(ide, done, timeout=30.0):
     end = time.monotonic() + timeout
     while not done() and time.monotonic() < end:
         ide._test_app.processEvents()
@@ -199,8 +213,10 @@ def test_second_click_while_downloading_is_ignored(ide, setup):
 def test_errors_are_explained_and_leave_nothing(ide, setup, route, needle):
     setup["route"]["name"] = route
     _offer(ide)
+    before = ide._update_worker
     ide.update_notice_bar.install_button.click()
-    assert _wait(ide, lambda: setup["warnings"])
+    assert ide._update_worker is not before, "the Install click started no download: " + _state(ide)
+    assert _wait(ide, lambda: setup["warnings"]), "no warning shown: " + _state(ide)
     assert needle in setup["warnings"][0]
     assert ide._update_downloaded_path is None and ide._update_progress is None
     assert list(setup["dir"].iterdir()) == []
