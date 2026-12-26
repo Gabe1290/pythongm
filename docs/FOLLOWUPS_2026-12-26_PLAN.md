@@ -9,9 +9,8 @@ regression test that fails when the change is reverted (mutation-checked); targe
 (CI is the full-suite gate on this box); edits through Write/Edit or script files. Nothing here
 publishes anything (wiki push, Pages, release): that still needs the owner's approval each time.
 
-**Decisions.** Each section opens with the decision it needs. The recommendation is written down;
-**A, B and C must not start until the owner has confirmed or changed their decision**, because each
-changes how existing games behave. D changes no existing behaviour and can start at once.
+**Decisions.** Each section opens with the decision it needs. **The owner accepted every
+recommendation on 2026-12-26** (A1, A2, B1, B2, C1 as written below) and asked for the work to start.
 
 ---
 
@@ -85,8 +84,35 @@ GameMaker 8 actually does and, if it differs, records why we chose otherwise. Ou
 
 Units:
 
-- [ ] **B0 — Pin the rule.** Write the exact condition and timing into this section, plus a small
+- [x] **B0 — Pin the rule.** (done 2026-12-26) Write the exact condition and timing into this section, plus a small
   synthetic project (a ball moving right with Bounce in Intersect Boundary) used by B1-B3. No code.
+
+  **The rule, as built.** The box is the same picture rectangle Outside Room uses on that target:
+  `left = x - origin_x`, `top = y - origin_y`, the sprite's width and height (32 x 32 with no sprite,
+  as HTML5's Outside Room). Room `W x H`.
+  - *fully inside*: `left >= 0 and top >= 0 and left + w <= W and top + h <= H`;
+  - *fully outside*: Outside Room's own test (`left + w < 0 or left > W or top + h < 0 or top > H`);
+  - *crossing*: neither of the two.
+  - **Fires on the step an instance becomes crossing** (it was inside or outside, or it was just
+    created, on the step before). It does not fire again until the instance has been inside or outside
+    for a step. The flag lives on the instance, so a room restart (new instances) starts clean.
+  - **Checked once per step, right before Outside Room** on each target: the desktop after the
+    collision passes (`input_handler.update`, next to `check_outside_room_events`); HTML5 at step 5b;
+    Kivy at step 6b2.
+  - **GameMaker:** not checked, because no GameMaker is available here. GameMaker 8 is generally
+    described as firing it every step while the instance touches the edge. We fire once, for the
+    reason in B2: a Bounce or Reverse handler must not re-fire on the next step while the instance is
+    still on the edge.
+
+  **Test project** (built in each test with `Project`/`act` from `tools/tutorial_reference_projects.py`):
+  a 200 x 100 room; `obj_ball`, a 20 x 20 sprite with origin (0, 0), placed at (150, 40) with
+  `hspeed` 4. Its Intersect Boundary event reverses the horizontal direction and adds 1 to a
+  `global.hits` counter. Expected: one hit when its right edge passes 200, then the ball travels left
+  and makes one more hit at the left wall, and no hit on any step in between.
+
+  **Also noted, not changed here:** HTML5's Outside Room places the box at `x`, not `x - origin_x`
+  (the desktop and Kivy subtract the origin). The new event uses the origin on all three. The Outside
+  Room difference is added to `TODO.md`.
 - [ ] **B1 — Desktop.** `check_intersect_boundary_events` beside `check_outside_room_events`, with the
   "already crossing" state kept per instance. Tests: fires once on touching the edge; does not fire
   while the instance is fully inside or fully outside; the Bounce handler sends the ball back without
