@@ -214,10 +214,10 @@ def test_raycast_climbing_stops_a_centred_camera_where_the_desktop_does(tmp_path
 
 
 def _scaled_instances_project(root):
-    """K8: room entries with Scale X / Y. The desktop draws a scaled picture with its top-left at the
-    unscaled x - origin (only the size changes) and keeps the collision box unscaled. A centred
-    20x20 ball drawn 3 x 1.5 times as big moves right and stops at a non-solid post when its
-    UNSCALED box reaches it (drawn, it already overlaps it); a band drawn at half size stands still."""
+    """K8: room entries with Scale X / Y. Since docs/FOLLOWUPS_2026-12-26_PLAN.md A1-A4 every target
+    draws and collides a scaled instance about its origin (GameMaker's rule). A centred 20x20 ball
+    drawn 3 x 1.5 times as big moves right and stops at a non-solid post when its SCALED box reaches
+    it; a band drawn at half size stands still."""
     p = Project(root, "scaled", 320, 160)
     p.sprite("spr_ball", "circle", 20, 20, (220, 40, 40))
     p.data["assets"]["sprites"]["spr_ball"].update(origin_x=10, origin_y=10)

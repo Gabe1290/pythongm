@@ -176,3 +176,37 @@ def test_a_scaled_pickup_fires_its_collision_event_where_it_is_drawn(tmp_path):
 def test_an_unscaled_wall_blocks_where_it_always_did(tmp_path):
     xs, _ = mover_xs(mover_project(tmp_path / "p", (100, 100), 1.0, mover_y=95), 60)
     assert xs[-1] == 80, xs
+
+
+# --------------------------------------------------------------------------- A4: Kivy (Android/iOS)
+
+def _kivy_compare(project_root, steps):
+    pytest.importorskip("kivy")
+    import compare_kivy_desktop as trace
+    try:
+        return trace.compare(str(project_root), steps)
+    except trace.KivyUnavailable as exc:
+        pytest.skip(f"real Kivy cannot run here: {exc}")
+
+
+@pytest.mark.parametrize("scale, mover_y", [(2.0, 95), (0.5, 85)])
+def test_kivy_collides_a_scaled_wall_like_the_desktop(tmp_path, scale, mover_y):
+    assert _kivy_compare(mover_project(tmp_path / "p", (100, 100), scale, mover_y=mover_y), 70) is None
+
+
+@pytest.mark.parametrize("sx, sy, origin", [(2.0, 2.0, (10, 10)), (0.5, 0.5, (10, 10)),
+                                            (-1.0, 1.0, (0, 0)), (2.0, -1.5, (4, 6))])
+def test_kivy_draws_a_scaled_sprite_where_the_desktop_draws_it(tmp_path, sx, sy, origin):
+    root = scaled_project(tmp_path / "p", [("obj_box", 100, 100, sx, sy)], origin=origin)
+    assert _kivy_compare(root, 3) is None
+
+
+def test_kivy_mirrors_a_negative_scale_through_the_texture():
+    """The trace compares where the picture is drawn, not which way round, so pin the mirroring:
+    Kivy has no negative sizes, the texture coordinates are swapped instead."""
+    src = (REPO / "export" / "Kivy" / "kivy_exporter.py").read_text(encoding="utf-8")
+    assert "tex_coords=self._rect_tex_coords(texture)" in src
+    body = src[src.index("    def _rect_tex_coords(self, texture):"):]
+    body = body[:body.index("\n    def ")]
+    assert "if getattr(self, 'scale_x', 1.0) < 0:" in body
+    assert "if getattr(self, 'scale_y', 1.0) < 0:" in body

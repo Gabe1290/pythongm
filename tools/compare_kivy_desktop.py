@@ -73,9 +73,14 @@ def desktop_trace(example, steps, seed=0):
             if i.sprite is not None and i.visible:          # the drawn picture's corner (render())
                 sx, sy = i.scale_x, i.scale_y                 # and its drawn size (render() scales it)
                 w, h = i.sprite.width, i.sprite.height
-                if sx != 1.0 or sy != 1.0:
-                    w, h = int(w * sx), int(h * sy)
-                row += [float(i.x - i.sprite.origin_x), float(i.y - i.sprite.origin_y), float(w), float(h)]
+                ox, oy = i.sprite.origin_x, i.sprite.origin_y
+                if sx != 1.0 or sy != 1.0:                    # about the origin (render(), plan A1)
+                    left = i.x + min(-ox * sx, (w - ox) * sx)
+                    top = i.y + min(-oy * sy, (h - oy) * sy)
+                    w, h = int(w * abs(sx)), int(h * abs(sy))
+                    row += [float(left), float(top), float(w), float(h)]
+                else:
+                    row += [float(i.x - ox), float(i.y - oy), float(w), float(h)]
             out.append(row)
         room = runner.current_room
         if getattr(room, "views_enabled", False):              # each visible view's position

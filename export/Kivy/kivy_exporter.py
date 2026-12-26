@@ -4702,24 +4702,42 @@ class GameObject(Widget):
         with self.canvas:
             br, bg, bb = self.image_blend
             Color(br / 255.0, bg / 255.0, bb / 255.0, self.image_alpha)
-            self.rect = Rectangle(texture=texture, pos=self._rect_pos(), size=self._rect_size())
+            self.rect = Rectangle(texture=texture, pos=self._rect_pos(), size=self._rect_size(),
+                                  tex_coords=self._rect_tex_coords(texture))
         self._last_frame_drawn = frame
 
     def _rect_size(self):
-        """The drawn picture's size: the frame scaled by scale_x / scale_y, truncated as the
-        desktop's render() does (int(width * scale_x))."""
+        """The drawn picture's size: the frame scaled by |scale_x| / |scale_y|, truncated as the
+        desktop's render() does (int(width * |scale_x|)); a negative scale mirrors instead
+        (_rect_tex_coords)."""
         w, h = self.size
         sx, sy = getattr(self, 'scale_x', 1.0), getattr(self, 'scale_y', 1.0)
         if sx == 1.0 and sy == 1.0:
             return (w, h)
-        return (int(w * sx), int(h * sy))
+        return (int(w * abs(sx)), int(h * abs(sy)))
 
     def _rect_pos(self):
-        """The drawn picture's bottom-left (Kivy y-up). The desktop blits a scaled picture with its
-        TOP-left at the unscaled x - origin, y - origin, so the top edge stays put and a taller or
-        shorter picture grows or shrinks downward."""
-        sh = self._rect_size()[1]
-        return (float(self.x), float(self.y) + self.size[1] - sh)
+        """The drawn picture's bottom-left (Kivy y-up). Scaled about the ORIGIN, as the desktop
+        (since 2026-12-26) and GameMaker do: the origin stays on the author's point, and the picture
+        spans origin + (0 - origin) * scale .. origin + (size - origin) * scale on each axis
+        (docs/FOLLOWUPS_2026-12-26_PLAN.md A4)."""
+        sx, sy = getattr(self, 'scale_x', 1.0), getattr(self, 'scale_y', 1.0)
+        if sx == 1.0 and sy == 1.0:
+            return (float(self.x), float(self.y))
+        w, h = self.size
+        ox, oy = getattr(self, '_xorigin', 0.0), getattr(self, '_yorigin', 0.0)
+        left = self.x + ox + min(-ox * sx, (w - ox) * sx)
+        origin_up = self.y + h - oy                          # the origin, y up
+        return (float(left), float(origin_up - max(-oy * sy, (h - oy) * sy)))
+
+    def _rect_tex_coords(self, texture):
+        """The texture's coordinates, mirrored for a negative scale (Kivy has no negative sizes)."""
+        tc = list(texture.tex_coords)
+        if getattr(self, 'scale_x', 1.0) < 0:
+            tc = [tc[2], tc[3], tc[0], tc[1], tc[6], tc[7], tc[4], tc[5]]
+        if getattr(self, 'scale_y', 1.0) < 0:
+            tc = [tc[6], tc[7], tc[4], tc[5], tc[2], tc[3], tc[0], tc[1]]
+        return tc
 
     def _advance_animation(self, dt):
         """Advance the sprite animation; redraw only when the frame changes.
@@ -5020,10 +5038,20 @@ class GameObject(Widget):
         push action's) works too. The box is measured down from the picture's top."""
         w, h = self.size
         box = getattr(self, '_click_box', None)
-        if box:
-            left, top, right, bottom = box
-            return self.x + left, self.y + h - bottom, self.x + right, self.y + h - top
-        return self.x, self.y, self.x + w, self.y + h
+        sx = getattr(self, 'scale_x', 1.0) or 1.0
+        sy = getattr(self, 'scale_y', 1.0) or 1.0
+        if sx == 1.0 and sy == 1.0:
+            if box:
+                left, top, right, bottom = box
+                return self.x + left, self.y + h - bottom, self.x + right, self.y + h - top
+            return self.x, self.y, self.x + w, self.y + h
+        # Scaled about the origin, as the desktop's runtime/scale_box.box_at (plan A4).
+        left, top, right, bottom = box if box else (0.0, 0.0, w, h)
+        ox, oy = getattr(self, '_xorigin', 0.0), getattr(self, '_yorigin', 0.0)
+        ax, ay_up = self.x + ox, self.y + h - oy
+        x1, x2 = sorted((ax + (left - ox) * sx, ax + (right - ox) * sx))
+        y1, y2 = sorted((ay_up - (bottom - oy) * sy, ay_up - (top - oy) * sy))
+        return x1, y1, x2, y2
 
     def _precise_overlap(self, other):
         """After a box hit: do the two pictures really touch? Only when BOTH sprites are set to
