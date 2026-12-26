@@ -1998,8 +1998,13 @@ lines rather than matching their text.
   (`runtime/input_handler.py` `point_over_instance`). So a sprite drawn twice as big collides at its old
   size and is clickable where it is not drawn. Kivy now copies all three rules exactly (K8); HTML5 not
   checked. GameMaker scales all three about the origin. Changing it would move existing games -- decide first.
-- **No target runs Intersect Boundary.** The event is offered in the editor; the desktop runtime has no
-  implementation, nor does HTML5 (`engine.js` never names it); Kivy only had a method name. Found 2026-12-25 (K6b).
+- ~~**No target runs Intersect Boundary.**~~ **DONE 2026-12-26** on all three targets
+  (`docs/FOLLOWUPS_2026-12-26_PLAN.md` B0-B4): fires once on the step the picture starts crossing a room
+  edge, just before Outside Room; `tests/test_intersect_boundary.py`. Found 2026-12-25 (K6b).
+- **HTML5's Outside Room ignores the sprite origin** (found 2026-12-26, plan B0): `engine.js` step 5b
+  tests the box at `inst.x`, while the desktop and Kivy use `x - origin_x`. So a centred sprite's Outside
+  Room fires half a sprite late on one side and early on the other in a browser. Not fixed yet: a
+  one-line change, but it moves when existing HTML5 games wrap or destroy objects.
 - **Kivy vs desktop: a falling instance lands 1.5 px differently** (found 2026-12-25 by the K1 trace harness,
   `tools/compare_kivy_desktop.py plateforme_3`). Both start in the same place; from step 1 the desktop lets
   `obj_pingus` (gravity 0.5) sink 1.5 px into the floor and rest at y 577.5, while the Kivy export stops it

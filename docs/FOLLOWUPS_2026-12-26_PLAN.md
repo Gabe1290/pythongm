@@ -118,9 +118,9 @@ Units:
   while the instance is fully inside or fully outside; the Bounce handler sends the ball back without
   sticking; an instance with no such event costs nothing (same early-out as Outside Room).
 - [x] **B2 — HTML5.** (`0753b6d7`) The same check next to step 5b. Browser test with the B0 project.
-- [x] **B3 — Kivy.** (this commit; the next one records its hash) Generate `on_intersect_boundary` calls next to `on_outside_room`; check with
+- [x] **B3 — Kivy.** (`a35528bf`) Generate `on_intersect_boundary` calls next to `on_outside_room`; check with
   `tools/compare_kivy_desktop.py` (same step on which it fires).
-- [ ] **B4 — Docs.** Strike the `TODO.md` entry. Update the wiki `Event-Reference` page *source* in
+- [x] **B4 — Docs.** (2026-12-26: wiki source in all nine languages, TODO, CHANGELOG; wiki not pushed) Strike the `TODO.md` entry. Update the wiki `Event-Reference` page *source* in
   `wiki/` (English and French, plus the other languages if the page already lists the event). Do not
   push the wiki.
 

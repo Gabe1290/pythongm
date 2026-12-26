@@ -27,7 +27,7 @@
 | **Category** | Other |
 | **Preset** | Beginner |
 
-**Description:** Fires when instance touches the room boundary.
+**Description:** Fires when instance touches the room boundary. It fires once, on the step the sprite starts to cross an edge (part inside the room, part outside), and not again until the sprite has been wholly inside or wholly outside the room.
 
 **Common uses:**
 - Keep player in bounds

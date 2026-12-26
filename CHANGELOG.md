@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The toolbar can no longer be hidden by accident.** Students right-clicked the menu bar, unticked the toolbar, and it then stayed hidden at every start. It is no longer offered in that menu; whether it shows is now the **Show toolbar** checkbox in Preferences > Appearance (on by default), and a toolbar hidden by an older version comes back at the next start.
 
 ### Fixed
+- **The Intersect Boundary event now runs**, on the desktop, in HTML5 and in Android/iOS exports. It was offered in the event list but never fired. It fires once, when the sprite starts to cross an edge of the room, and not again until the sprite has been wholly inside or wholly outside the room.
 - **The French and Polish Lunar Lander lesson sends students to the real toolbox drawers** (Variables / Apparence, Zmienne / Wygląd), not to categories the toolbox no longer has.
 - **The asset tree's right-click menu reads correctly in every language.** "Create New...", "Import..." and "Import ... Package" put the English type into a translated sentence ("Créer un nouveau Object..."); each type now has its own sentence, with the right gender.
 - **The mouse event picker speaks the interface language.** Its tabs, event names and descriptions were English in every language, and so was a mouse event's name in the object's event list. The descriptions now also say what the events really do ("over the instance", "anywhere").

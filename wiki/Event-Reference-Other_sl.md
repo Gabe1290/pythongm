@@ -27,7 +27,7 @@
 | **Kategorija** | Drugo |
 | **Preset** | Začetnik |
 
-**Opis:** Sproži se, ko instanca dotakne mejo sobe.
+**Opis:** Sproži se, ko instanca dotakne mejo sobe. Sproži se enkrat, v koraku, ko sprite začne prečkati rob (deloma v sobi, deloma zunaj), in ne znova, dokler sprite ni bil v celoti v sobi ali v celoti zunaj nje.
 
 **Pogoste uporabe:**
 - Ohranitev igralca znotraj meja

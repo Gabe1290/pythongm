@@ -27,7 +27,7 @@
 | **Catégorie** | Autre |
 | **Préréglage** | Débutant |
 
-**Description :** Se déclenche quand l'instance touche la limite de la salle.
+**Description :** Se déclenche quand l'instance touche la limite de la salle. Il se déclenche une seule fois, à l'étape où le sprite commence à franchir un bord (en partie dans la salle, en partie dehors), et pas à nouveau avant que le sprite soit revenu entièrement dans la salle ou en soit entièrement sorti.
 
 **Utilisations courantes :**
 - Garder le joueur dans les limites

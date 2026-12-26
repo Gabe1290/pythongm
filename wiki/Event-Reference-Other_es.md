@@ -27,7 +27,7 @@
 | **Categoría** | Otro |
 | **Preset** | Principiante |
 
-**Descripción:** Se dispara cuando la instancia toca el límite de la sala.
+**Descripción:** Se dispara cuando la instancia toca el límite de la sala. Se dispara una sola vez, en el paso en que el sprite empieza a cruzar un borde (en parte dentro de la sala y en parte fuera), y no vuelve a dispararse hasta que el sprite haya estado del todo dentro o del todo fuera de la sala.
 
 **Usos comunes:**
 - Mantener al jugador dentro de los límites

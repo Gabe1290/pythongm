@@ -27,7 +27,7 @@
 | **Kategorie** | Andere |
 | **Preset** | Anfänger |
 
-**Beschreibung:** Löst aus, wenn die Instanz die Raumgrenze berührt.
+**Beschreibung:** Löst aus, wenn die Instanz die Raumgrenze berührt. Es löst einmal aus, in dem Schritt, in dem das Sprite beginnt, einen Rand zu überqueren (teils im Raum, teils außerhalb), und erst wieder, wenn das Sprite ganz im Raum oder ganz außerhalb war.
 
 **Häufige Verwendungen:**
 - Spieler in Grenzen halten

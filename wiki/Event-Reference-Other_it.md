@@ -27,7 +27,7 @@
 | **Categoria** | Altro |
 | **Preset** | Principiante |
 
-**Descrizione:** Si attiva quando l'istanza tocca il confine della stanza.
+**Descrizione:** Si attiva quando l'istanza tocca il confine della stanza. Si attiva una sola volta, nel passo in cui lo sprite inizia ad attraversare un bordo (in parte dentro la stanza, in parte fuori), e non di nuovo finché lo sprite non è stato completamente dentro o completamente fuori dalla stanza.
 
 **Usi comuni:**
 - Mantenere il giocatore nei confini

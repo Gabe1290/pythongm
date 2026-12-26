@@ -27,7 +27,7 @@
 | **Categoria** | Outro |
 | **Preset** | Iniciante |
 
-**Descrição:** Dispara quando a instância toca o limite da sala.
+**Descrição:** Dispara quando a instância toca o limite da sala. Dispara uma única vez, no passo em que o sprite começa a cruzar uma borda (em parte dentro da sala, em parte fora), e só volta a disparar depois de o sprite ter estado totalmente dentro ou totalmente fora da sala.
 
 **Usos comuns:**
 - Manter o jogador nos limites
