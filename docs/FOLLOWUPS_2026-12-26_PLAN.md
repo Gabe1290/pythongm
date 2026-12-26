@@ -204,18 +204,18 @@ passing (Tier A) and no instance sync, which makes it the gentlest introduction 
 
 Units:
 
-- [ ] **D0 — Check the building blocks.** Confirm in code that `send_network_message` can carry the
+- [x] **D0 — Check the building blocks.** (done: a message carries one value, so a point is `x * 1000 + y`; the host gets its own messages back but a client never does, so each machine draws its own dot and ignores its own message; a client is limited to 60 frames a second, so the room runs at 30 steps; `set_image_index` takes no expression, so the colour is set through `image_index` with Set Variable. No core change.) Confirm in code that `send_network_message` can carry the
   stroke (x, y, colour) and that the receiving `network_message` event can read it; confirm the mouse
   position and held-button events the stroke needs. Write any gap here. If a gap needs a core change,
   stop and record it rather than widening the sample.
-- [ ] **D1 — The sample.** `examples/reseau_5/` built by a committed generator
+- [x] **D1 — The sample.** (done) `examples/reseau_5/` built by a committed generator
   (`tools/gen_reseau_5.py`, like the raycast generators), with an `examples/index.json` entry (hidden
   from the beginner edition like the other `reseau` samples), and `README.md` + `README.fr.md` with
   proper accents.
-- [ ] **D2 — Tests.** `tests/test_reseau_5_sample.py`: two real `GameRunner`s over `127.0.0.1` (the
+- [x] **D2 — Tests.** (done; the four rules mutation-checked) `tests/test_reseau_5_sample.py`: two real `GameRunner`s over `127.0.0.1` (the
   `test_reseau_1_sample.py` pattern). A stroke drawn on the host appears as dots on the client and the
   other way round; the dot cap holds; the visible-text guard passes. Add it to the smoke list.
-- [ ] **D3 — Docs.** Tick 8.4 in `docs/MULTIPLAYER_LAN_V2_PLAN.md` and add a QA checklist line
+- [x] **D3 — Docs.** (done) Tick 8.4 in `docs/MULTIPLAYER_LAN_V2_PLAN.md` and add a QA checklist line
   (two real machines). Translate the Welcome-tab title in the `.ts` catalogues that list the other
   `reseau` titles.
 

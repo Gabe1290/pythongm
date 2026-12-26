@@ -3831,6 +3831,11 @@ Vuoi spostarle in una cartella chiamata «Old examples» per tenere in ordine l'
         <source>Network — Shared Room (Test Game)</source>
         <translation>Rete — Stanza condivisa (Testa gioco)</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Draw Together</source>
+        <translation>Rete — Disegnare insieme</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

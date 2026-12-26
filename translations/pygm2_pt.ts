@@ -674,6 +674,11 @@ Deseja salvar mesmo assim?</translation>
         <source>Network — Shared Room (Test Game)</source>
         <translation>Rede — Sala partilhada (Testar Jogo)</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Draw Together</source>
+        <translation>Rede — Desenhar juntos</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

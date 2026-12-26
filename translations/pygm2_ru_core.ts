@@ -3831,6 +3831,11 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Network — Shared Room (Test Game)</source>
         <translation>Сеть — Общая комната (Тест игры)</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Draw Together</source>
+        <translation>Сеть — Рисуем вместе</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>

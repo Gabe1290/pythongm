@@ -1,0 +1,18 @@
+{
+  "name": "spr_dot",
+  "asset_type": "sprite",
+  "file_path": "sprites/spr_dot.png",
+  "width": 32,
+  "height": 8,
+  "origin_x": 4,
+  "origin_y": 4,
+  "precise": false,
+  "frames": 4,
+  "frame_width": 8,
+  "frame_height": 8,
+  "animation_type": "strip_h",
+  "speed": 0.0,
+  "imported": false,
+  "created": "2026-12-26T00:00:00.000000",
+  "modified": "2026-12-26T00:00:00.000000"
+}

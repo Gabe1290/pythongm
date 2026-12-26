@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **A new network example, "Network — Draw Together" (`reseau_5`).** Players on the same network draw on a shared board with the mouse, each in their own colour, and C wipes every board. It uses network messages only, so it is the gentlest start to the network actions; its guide (English and French) explains why a player who joins late sees only new strokes.
+
 ### Changed
 - **A resized instance now collides at the size it is drawn.** An instance given a scale (in the room editor's instance properties, or by an action) was drawn bigger or smaller but still bumped into things at its original size. It is now drawn, collides and is clicked at its drawn size, grown or shrunk about its origin point, on the desktop, in HTML5 and Android/iOS exports and in the room editor; a negative scale mirrors it. Projects that scaled an instance may play differently.
 - **The Export dialog no longer shows an "Include Assets" check box.** It did nothing: every export always includes the game's pictures, sounds and other assets, which it needs to run.

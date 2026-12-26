@@ -3831,6 +3831,11 @@ Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden
         <source>Network — Shared Room (Test Game)</source>
         <translation>Omrežje — Skupna soba (Testiraj igro)</translation>
     </message>
+    <message>
+        <location filename="../widgets/examples_dialog.py" line="0"/>
+        <source>Network — Draw Together</source>
+        <translation>Omrežje — Rišimo skupaj</translation>
+    </message>
 </context>
 <context>
     <name>SampleDocsDialog</name>
