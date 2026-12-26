@@ -145,35 +145,44 @@ class RoomPreviewGenerator:
             width = 32
             height = 32
 
-        # Apply transformations
+        # The origin sits at (x, y), as in the game and the room editor
+        # (docs/FOLLOWUPS_2026-12-26_PLAN.md A5): the picture's top-left is at
+        # -origin from it, and a turn or a scale happens about it.
+        ox, oy = self._sprite_origin(object_name)
+
         painter.save()
 
         if rotation != 0 or scale_x != 1.0 or scale_y != 1.0:
-            # Move origin to instance center
-            center_x = x + (width * scale_x) / 2
-            center_y = y + (height * scale_y) / 2
-            painter.translate(center_x, center_y)
-
+            painter.translate(x, y)
             if rotation != 0:
                 painter.rotate(rotation)
-
             if scale_x != 1.0 or scale_y != 1.0:
                 painter.scale(scale_x, scale_y)
-
-            # Draw at offset position (centered)
             if sprite and not sprite.isNull():
-                painter.drawPixmap(int(-width / 2), int(-height / 2), sprite)
+                painter.drawPixmap(int(-ox), int(-oy), sprite)
             else:
                 self._draw_placeholder(painter, object_name,
-                                       int(-width / 2), int(-height / 2), width, height)
+                                       int(-ox), int(-oy), width, height)
         else:
-            # No transformation needed - draw normally
             if sprite and not sprite.isNull():
-                painter.drawPixmap(x, y, sprite)
+                painter.drawPixmap(int(x - ox), int(y - oy), sprite)
             else:
-                self._draw_placeholder(painter, object_name, x, y, width, height)
+                self._draw_placeholder(painter, object_name,
+                                       int(x - ox), int(y - oy), width, height)
 
         painter.restore()
+
+    def _sprite_origin(self, object_name: str):
+        """(origin_x, origin_y) of an object's sprite, (0, 0) if unknown --
+        the same lookup as the room editor's ``get_sprite_origin``."""
+        assets = self.project_data.get('assets', {}) or {}
+        obj = (assets.get('objects', {}) or {}).get(object_name) or {}
+        sprite = (assets.get('sprites', {}) or {}).get(obj.get('sprite', '')) or {}
+        try:
+            return (int(sprite.get('origin_x', 0) or 0),
+                    int(sprite.get('origin_y', 0) or 0))
+        except (TypeError, ValueError):
+            return (0, 0)
 
     def _draw_placeholder(self, painter: QPainter, object_name: str,
                           x: int, y: int, width: int, height: int):
