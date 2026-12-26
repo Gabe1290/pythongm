@@ -143,7 +143,7 @@ Units:
   first differing step). Read the desktop order in `runtime/input_handler.py` `update` (gravity at
   ~706, then the per-axis movement with `check_movement_collision_with_blocker`) against Kivy's
   `_process_movement`. Write the cause and the planned fix here. No code change.
-- [x] **C1 — Fix the engine C0 names.** (this commit; desktop + Kivy, plus the Kivy empty-collision-event fix it needed) Regression test: a gravity-0.5 instance dropped on a solid
+- [x] **C1 — Fix the engine C0 names.** (`c267086e`; desktop + Kivy, plus the Kivy empty-collision-event fix it needed) Regression test: a gravity-0.5 instance dropped on a solid
   floor rests with its box exactly touching the floor's top, on the step the harness shows. Re-run
   `tools/compare_kivy_desktop.py plateforme_3`: no differing step. Run the platformer examples'
   existing tests and `tools/smoke_run_samples.py` for `plateforme_*`.
@@ -169,7 +169,7 @@ Units:
     all-or-nothing.
   - **Also found, separate, not part of C:** at step 12 one `obj_monstre` is 8 px apart (desktop 264,
     Kivy 256). It is added to `TODO.md`.
-- [ ] **C2 — HTML5.** Check the same landing in the browser and fix it if it differs.
+- [x] **C2 — HTML5.** (this commit: HTML5 had no slide at all; it now slides and finishes like the desktop) Check the same landing in the browser and fix it if it differs.
 - [ ] **C3 — Docs.** Strike the `TODO.md` entry. Add a `CHANGELOG.md` line.
 
 ## D. LAN sample "Dessine ensemble" (draw together)

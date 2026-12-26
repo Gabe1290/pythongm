@@ -135,3 +135,65 @@ def test_kivy_keeps_an_empty_collision_event(tmp_path):
     game, _ = trace.export_kivy(str(root))
     src = (Path(game) / "objects" / "obj_player.py").read_text(encoding="utf-8")
     assert "def on_collision_obj_floor" in src, src
+
+
+# --------------------------------------------------------------------------- HTML5 (plan C2)
+
+def _browser_ok():
+    try:
+        sys.path.insert(0, str(Path(__file__).parent))
+        from test_web_app_browser import _browser_ok as ok
+        return ok()
+    except Exception:
+        return False
+
+
+_HTML5_RUN = """([steps, y]) => {
+  const g = window.game;
+  g.running = false;                                   // stop the page's own loop; step by hand
+  const p = g.currentRoom.instances.find(i => i.name === 'obj_player');
+  p.y = y; p._vspeed = 0; p._hspeed = 0;               // undo the steps the page ran before we stopped it
+  const ys = [];
+  for (let i = 0; i < steps; i++) { g._logicStep(); ys.push(p.y); }
+  return ys;
+}"""
+
+
+def _html5_ys(root, out, steps, start_y):
+    from playwright.sync_api import sync_playwright
+    sys.path.insert(0, str(REPO))
+    from export.HTML5.html5_exporter import HTML5Exporter
+    assert HTML5Exporter().export(root, out, {"language": "en"})
+    page_file = next(out.glob("*.html"))
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.goto(page_file.as_uri())
+        page.wait_for_function("window.game && window.game.currentRoom", timeout=30000)
+        ys = page.evaluate(_HTML5_RUN, [steps, start_y])
+        browser.close()
+    return ys
+
+
+@pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Chromium")
+@pytest.mark.parametrize("start_y", [96.25, 127.5])
+def test_html5_the_box_rests_exactly_on_the_floor(tmp_path, start_y):
+    ys = _html5_ys(landing_project(tmp_path / "p", start_y=start_y), tmp_path / "out", 60, start_y)
+    assert ys[-1] == FLOOR_TOP - 30, ys
+    assert max(ys) <= FLOOR_TOP - 30, ys
+
+
+@pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Chromium")
+def test_html5_a_fast_fall_lands_touching_not_short(tmp_path):
+    # All-or-nothing used to stop this faller up to its whole vspeed above the floor.
+    ys = _html5_ys(landing_project(tmp_path / "p", start_y=10.5, gravity=3), tmp_path / "out", 16, 10.5)
+    assert ys[-1] == FLOOR_TOP - 30, ys
+
+
+def test_html5_engine_slides_a_blocked_vertical_move():
+    """CI has no browser: pin the slide in the source."""
+    engine = (REPO / "export" / "HTML5" / "templates" / "engine.js").read_text(encoding="utf-8")
+    assert "this._slideYToContact(newY - this.y, game);" in engine
+    body = engine[engine.index("    _slideYToContact(delta, game) {"):]
+    body = body[:body.index("\n    }\n")]
+    assert "theirs.y - (mine.y + mine.height)" in body      # lands touching, not a pixel short

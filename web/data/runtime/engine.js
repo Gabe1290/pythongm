@@ -1688,6 +1688,11 @@ class GameObject {
                         this.y = newY;
                     } else {
                         blockers.push(blocker);
+                        // Slide down (or up) to touch the blocker instead of
+                        // cancelling the whole move, as the desktop and Kivy do:
+                        // all-or-nothing left a fast faller up to |vspeed| px
+                        // above the floor.
+                        this._slideYToContact(newY - this.y, game);
                     }
                 }
 
@@ -1706,6 +1711,32 @@ class GameObject {
                 }
             }
         }
+    }
+
+    // A blocked vertical move: step whole pixels toward the target while free,
+    // then finish the last fraction -- or put the collision box exactly
+    // against the blocker's edge (touching is not overlapping). The desktop's
+    // _slide_axis_to_contact + _finish_slide (docs/FOLLOWUPS_2026-12-26_PLAN.md C0).
+    _slideYToContact(delta, game) {
+        const step = delta > 0 ? 1.0 : -1.0;
+        const remaining = Math.abs(delta);
+        let moved = 0.0;
+        while (moved + 1.0 <= remaining) {
+            if (this._movementBlocker(this.x, this.y + step, game) !== null) break;
+            this.y += step;
+            moved += 1.0;
+        }
+        const rest = Math.min(remaining - moved, 1.0);
+        if (!(rest > 0)) return;
+        const d = step * rest;
+        const b = this._movementBlocker(this.x, this.y + d, game);
+        if (b === null) { this.y += d; return; }
+        const mine = this.getBoundingBox();
+        const theirs = b.getBoundingBox();
+        const off = d > 0 ? theirs.y - (mine.y + mine.height) : (theirs.y + theirs.height) - mine.y;
+        if (off === 0 || (off > 0) !== (d > 0) || Math.abs(off) > Math.abs(d)) return;
+        if (this._movementBlocker(this.x, this.y + off, game) !== null) return;
+        this.y += off;
     }
 
     // The first instance that would stop this one occupying (x, y).
@@ -4791,6 +4822,27 @@ class GameRoom {
         // 5. Movement
         this.instances.forEach(inst => {
             if (!inst.toDestroy) inst.processMovement(game);
+        });
+
+        // 5a. intersect_boundary — fires on the step the picture (x - origin,
+        // the sprite's size) starts crossing a room edge, once per crossing:
+        // not again until it has been wholly inside or wholly outside, so a
+        // Reverse/Bounce handler does not re-fire while still on the edge.
+        // Same rule as the desktop (docs/FOLLOWUPS_2026-12-26_PLAN.md B0).
+        this.instances.forEach(inst => {
+            if (inst.toDestroy || !inst.events || !inst.events.intersect_boundary) return;
+            const w = inst.spriteInfo ? inst.spriteInfo.width : 32;
+            const h = inst.spriteInfo ? inst.spriteInfo.height : 32;
+            const left = inst.x - (inst.spriteInfo ? (inst.spriteInfo.origin_x || 0) : 0);
+            const top = inst.y - (inst.spriteInfo ? (inst.spriteInfo.origin_y || 0) : 0);
+            const inside = left >= 0 && top >= 0 && left + w <= this.width && top + h <= this.height;
+            const outside = left + w < 0 || left > this.width || top + h < 0 || top > this.height;
+            const crossing = !inside && !outside;
+            const wasCrossing = !!inst._crossingBoundary;
+            inst._crossingBoundary = crossing;
+            if (crossing && !wasCrossing) {
+                inst.executeActions(inst.events.intersect_boundary.actions || [], game);
+            }
         });
 
         // 5b. outside_room events — fires while the instance's box is
