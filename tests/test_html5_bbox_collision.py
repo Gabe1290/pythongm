@@ -91,8 +91,10 @@ def test_collision_box_helpers_exist_and_default_to_full_frame():
     assert "return this.boxHeight();" in ch_body
 
 
-def test_get_bounding_box_uses_collision_box_not_frame_box():
-    body = _method_body("getBoundingBox")
+def test_box_at_uses_collision_box_not_frame_box():
+    """Every collision box is built by boxAt (it also scales about the origin,
+    docs/FOLLOWUPS_2026-12-26_PLAN.md A3), so the collision-box rule lives there."""
+    body = _method_body("boxAt")
     assert "this.collisionWidth()" in body
     assert "this.collisionHeight()" in body
     assert "this.bboxLeft()" in body
@@ -101,29 +103,24 @@ def test_get_bounding_box_uses_collision_box_not_frame_box():
     assert "this.boxHeight()" not in body
 
 
+def test_get_bounding_box_uses_collision_box_not_frame_box():
+    body = _method_body("getBoundingBox")
+    assert "this.boxAt(this.x, this.y)" in body
+    assert "this.boxWidth()" not in body
+    assert "this.boxHeight()" not in body
+
+
 def test_movement_blocker_test_rect_uses_collision_box():
-    body = _method_body("_movementBlocker")
-    assert "this.collisionWidth()" in body
-    assert "this.collisionHeight()" in body
-    assert "this.bboxLeft()" in body
-    assert "this.bboxTop()" in body
+    assert "this.boxAt(x, y)" in _method_body("_movementBlocker")
 
 
 def test_place_meets_collision_uses_collision_box():
-    body = _method_body("placeMeetsCollision")
-    assert "this.collisionWidth()" in body
-    assert "this.collisionHeight()" in body
-    assert "this.bboxLeft()" in body
-    assert "this.bboxTop()" in body
+    assert "this.boxAt(atX, atY)" in _method_body("placeMeetsCollision")
 
 
 def test_check_collision_at_and_get_object_at_use_collision_box():
     for name in ("checkCollisionAt", "getObjectAt"):
-        body = _method_body(name)
-        assert "this.collisionWidth()" in body, name
-        assert "this.collisionHeight()" in body, name
-        assert "this.bboxLeft()" in body, name
-        assert "this.bboxTop()" in body, name
+        assert "this.boxAt(x, y)" in _method_body(name), name
 
 
 if __name__ == "__main__":

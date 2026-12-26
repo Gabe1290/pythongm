@@ -1751,10 +1751,7 @@ class GameObject {
         if (!game || !game.currentRoom) return null;
         const originX = this.spriteInfo ? this.spriteInfo.origin_x : 0;
         const originY = this.spriteInfo ? this.spriteInfo.origin_y : 0;
-        const testRect = {
-            x: x - originX + this.bboxLeft(), y: y - originY + this.bboxTop(),
-            width: this.collisionWidth(), height: this.collisionHeight()
-        };
+        const testRect = this.boxAt(x, y);
         const curRect = this.getBoundingBox();
 
         for (const other of game.currentRoom.instances) {
@@ -3987,10 +3984,7 @@ class GameObject {
         const originX = this.spriteInfo ? this.spriteInfo.origin_x : 0;
         const originY = this.spriteInfo ? this.spriteInfo.origin_y : 0;
         // Test rect at position (x, y) accounting for origin + bbox offset
-        const testRect = {
-            x: x - originX + this.bboxLeft(), y: y - originY + this.bboxTop(),
-            width: myW, height: myH
-        };
+        const testRect = this.boxAt(x, y);
         if (!game.currentRoom) return false;
 
         for (const other of game.currentRoom.instances) {
@@ -4012,10 +4006,7 @@ class GameObject {
         const originX = this.spriteInfo ? this.spriteInfo.origin_x : 0;
         const originY = this.spriteInfo ? this.spriteInfo.origin_y : 0;
         // Test rect at position (x, y) accounting for origin + bbox offset
-        const testRect = {
-            x: x - originX + this.bboxLeft(), y: y - originY + this.bboxTop(),
-            width: myW, height: myH
-        };
+        const testRect = this.boxAt(x, y);
         const colliding = [];
 
         for (const other of game.currentRoom.instances) {
@@ -4120,14 +4111,31 @@ class GameObject {
     }
 
     getBoundingBox() {
+        return this.boxAt(this.x, this.y);
+    }
+
+    // The collision box with the origin at (x, y): the sprite's bbox placed by
+    // its origin and scaled about it (a negative scale mirrors), as the desktop
+    // (runtime/scale_box.box_at) and the Android/iOS export do. With scale 1
+    // it is exactly the old arithmetic (docs/FOLLOWUPS_2026-12-26_PLAN.md A3).
+    boxAt(x, y) {
         const originX = this.spriteInfo ? this.spriteInfo.origin_x : 0;
         const originY = this.spriteInfo ? this.spriteInfo.origin_y : 0;
-        return {
-            x: this.x - originX + this.bboxLeft(),
-            y: this.y - originY + this.bboxTop(),
-            width: this.collisionWidth(),
-            height: this.collisionHeight()
-        };
+        const sx = this.scale_x || 1, sy = this.scale_y || 1;
+        if (sx === 1 && sy === 1) {
+            return {
+                x: x - originX + this.bboxLeft(),
+                y: y - originY + this.bboxTop(),
+                width: this.collisionWidth(),
+                height: this.collisionHeight()
+            };
+        }
+        const l = this.bboxLeft(), t = this.bboxTop();
+        const r = l + this.collisionWidth(), b = t + this.collisionHeight();
+        const xa = x + (l - originX) * sx, xb = x + (r - originX) * sx;
+        const ya = y + (t - originY) * sy, yb = y + (b - originY) * sy;
+        return { x: Math.min(xa, xb), y: Math.min(ya, yb),
+                 width: Math.abs(xb - xa), height: Math.abs(yb - ya) };
     }
 
     // Would my bounding box, placed with my ORIGIN at (atX, atY), overlap a
@@ -4140,8 +4148,8 @@ class GameObject {
         const PLACE_EPS = 1e-6;
         const originX = this.spriteInfo ? this.spriteInfo.origin_x : 0;
         const originY = this.spriteInfo ? this.spriteInfo.origin_y : 0;
-        const left = atX - originX + this.bboxLeft(), top = atY - originY + this.bboxTop();
-        const w = this.collisionWidth(), h = this.collisionHeight();
+        const probe = this.boxAt(atX, atY);
+        const left = probe.x, top = probe.y, w = probe.width, h = probe.height;
         const exclude = excludePartner ? (this._collision_other || null) : null;
         const insts = game.currentRoom ? game.currentRoom.instances : [];
         for (const inst of insts) {

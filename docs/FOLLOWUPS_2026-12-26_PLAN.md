@@ -62,9 +62,9 @@ Units:
   reads `_cached_width/height` for solids: movement blocking, `place_free`/`place_meeting`, Outside
   Room, push-back) uses the scaled box. Test: a scale-2 wall blocks a mover at its drawn edge; a
   scale-0.5 wall lets it pass where the unscaled box would not.
-- [ ] **A3 — HTML5 to match** whatever A0 found missing (likely the collision box). Same test cases, in
+- [x] **A3 — HTML5 to match** (this commit: one `boxAt(x, y)` builds every collision box — movement blocker, Check Collision, object-at, bounding box, place-meeting) whatever A0 found missing (likely the collision box). Same test cases, in
   the browser.
-- [x] **A4 — Kivy to match.** (this commit, done before A3; mirroring through the texture coordinates) Change the K8 copy of the desktop rules to the new ones. Check it with
+- [x] **A4 — Kivy to match.** (`dc8e39ff`, done before A3; mirroring through the texture coordinates) Change the K8 copy of the desktop rules to the new ones. Check it with
   `tools/compare_kivy_desktop.py` on a synthetic scaled project (`tests/test_kivy_desktop_trace.py`
   pattern): no differing step.
 - [ ] **A5 — Room editor and docs.** The room editor already draws scaled instances; check that it

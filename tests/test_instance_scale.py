@@ -210,3 +210,76 @@ def test_kivy_mirrors_a_negative_scale_through_the_texture():
     body = body[:body.index("\n    def ")]
     assert "if getattr(self, 'scale_x', 1.0) < 0:" in body
     assert "if getattr(self, 'scale_y', 1.0) < 0:" in body
+
+
+# --------------------------------------------------------------------------- A3: HTML5
+
+def _browser_ok():
+    try:
+        sys.path.insert(0, str(Path(__file__).parent))
+        from test_web_app_browser import _browser_ok as ok
+        return ok()
+    except Exception:
+        return False
+
+
+_HTML5_RUN = """([steps, startX]) => {
+  const g = window.game;
+  g.running = false;                                   // stop the page's own loop; step by hand
+  const m = g.currentRoom.instances.find(i => i.name === 'obj_mover');
+  m.x = startX; m._hspeed = 2; g.globalVariables.hits = 0;   // undo the steps the page already ran
+  for (let i = 0; i < steps; i++) g._logicStep();
+  return [m.x, g.globalVariables.hits || 0];
+}"""
+
+
+def _html5_mover(root, out, steps, start_x):
+    from playwright.sync_api import sync_playwright
+    sys.path.insert(0, str(REPO))
+    from export.HTML5.html5_exporter import HTML5Exporter
+    assert HTML5Exporter().export(root, out, {"language": "en"})
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.goto(next(out.glob("*.html")).as_uri())
+        page.wait_for_function("window.game && window.game.currentRoom", timeout=30000)
+        result = page.evaluate(_HTML5_RUN, [steps, start_x])
+        browser.close()
+    return result
+
+
+needs_browser = pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Chromium")
+
+
+@needs_browser
+def test_html5_a_scaled_up_wall_blocks_at_its_drawn_edge(tmp_path):
+    x, _ = _html5_mover(mover_project(tmp_path / "p", (100, 100), 2.0, mover_y=95), tmp_path / "o", 60, 20)
+    assert x == 70
+
+
+@needs_browser
+def test_html5_a_scaled_down_wall_lets_a_mover_pass(tmp_path):
+    x, _ = _html5_mover(mover_project(tmp_path / "p", (100, 100), 0.5, mover_y=85), tmp_path / "o", 80, 20)
+    assert x > 120
+
+
+@needs_browser
+def test_html5_a_scaled_pickup_fires_its_collision_event(tmp_path):
+    root = mover_project(tmp_path / "p", (100, 100), 2.0, mover_y=80, wall_solid=False,
+                         event_actions=[act("set_variable", variable="hits", value=1, scope="global", relative=True)])
+    _, hits = _html5_mover(root, tmp_path / "o", 40, 20)
+    assert hits >= 1
+
+
+@needs_browser
+def test_html5_an_unscaled_wall_blocks_where_it_always_did(tmp_path):
+    x, _ = _html5_mover(mover_project(tmp_path / "p", (100, 100), 1.0, mover_y=95), tmp_path / "o", 60, 20)
+    assert x == 80
+
+
+def test_html5_engine_has_one_scaled_box():
+    """CI has no browser: every box in engine.js goes through boxAt."""
+    engine = (REPO / "export" / "HTML5" / "templates" / "engine.js").read_text(encoding="utf-8")
+    assert engine.count("x - originX + this.bboxLeft()") == 1     # only inside boxAt's scale-1 branch
+    assert "return this.boxAt(this.x, this.y);" in engine
+    assert engine.count("const testRect = this.boxAt(x, y);") == 3
