@@ -75,8 +75,11 @@ def test_scaled_and_offset_origin_footprints_are_respected():
     inst._origin_y = 16
     inst.scale_x = 2.0
     canvas = _canvas(inst)
-    assert canvas.hover_tooltip_at(QPoint(140, 90))[0] == "obj_big"   # right half, from the scale
-    assert canvas.hover_tooltip_at(QPoint(150, 120)) is None          # below the footprint
+    # Scaled about the origin (100, 100), as the game draws it: x 68..132
+    # (docs/FOLLOWUPS_2026-12-26_PLAN.md A5; it used to grow right, to 148).
+    assert canvas.hover_tooltip_at(QPoint(75, 90))[0] == "obj_big"    # left part, from the scale
+    assert canvas.hover_tooltip_at(QPoint(140, 90)) is None           # right of the footprint
+    assert canvas.hover_tooltip_at(QPoint(110, 120)) is None          # below the footprint
 
 
 def test_no_tooltip_during_a_gesture():

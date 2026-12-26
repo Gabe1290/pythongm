@@ -67,7 +67,8 @@ Units:
 - [x] **A4 — Kivy to match.** (`dc8e39ff`, done before A3; mirroring through the texture coordinates) Change the K8 copy of the desktop rules to the new ones. Check it with
   `tools/compare_kivy_desktop.py` on a synthetic scaled project (`tests/test_kivy_desktop_trace.py`
   pattern): no differing step.
-- [ ] **A5 — Room editor and docs.** The room editor already draws scaled instances; check that it
+- [x] **A5 — Room editor and docs.** (this commit: it scaled about the picture's top-left corner; it now
+  draws, rotates, selects and hit-tests about the origin, `tests/test_room_editor_scale_origin.py`) The room editor already draws scaled instances; check that it
   scales about the origin too, or fix it to match. Strike the `TODO.md` entry. Add a `CHANGELOG.md`
   line under "Changed", saying that projects which scaled an instance in the room editor now collide at
   the drawn size.

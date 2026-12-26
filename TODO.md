@@ -1991,7 +1991,7 @@ lines rather than matching their text.
 
 ## Export
 
-- **The desktop applies an instance's scale inconsistently** (found 2026-12-25 while porting it to Kivy,
+- ~~**The desktop applies an instance's scale inconsistently**~~ **DONE 2026-12-26** (`docs/FOLLOWUPS_2026-12-26_PLAN.md` A0-A5): the desktop, HTML5, Android/iOS and the room editor now draw, collide and click a scaled instance about its origin, and a negative scale mirrors. Left over: the room preview thumbnail (`utils/room_preview_generator.py` `_draw_instance`) still ignores the origin, even unscaled. Original note: (found 2026-12-25 while porting it to Kivy,
   K8): `render()` draws the scaled picture with its TOP-LEFT at the unscaled x - origin (so a centred
   sprite scaled up grows right and down, not about its origin); collisions use the UNSCALED box
   (`runtime/collision.py` `_bbox_in_world`); the mouse box IS scaled, about the origin

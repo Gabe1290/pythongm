@@ -421,11 +421,11 @@ class RoomCanvas(QWidget):
     def _instance_footprint(self, instance):
         """The instance's drawn footprint as a QRect, accounting for scale.
 
-        draw_instance scales the sprite about its center, so the visible
-        footprint spans width*scale_x x height*scale_y from (x-origin, y-origin).
-        Hit-testing/selection previously used the unscaled size, leaving scaled
-        instances clickable only over their top-left quarter (L12). Rotation is
-        still approximated by the axis-aligned box.
+        draw_instance scales the sprite about its origin, as the game does
+        (runtime/instance.py render), so the footprint is the scaled picture
+        placed about (x, y). Hit-testing/selection previously used the unscaled
+        size, leaving scaled instances clickable only over their top-left
+        quarter (L12). Rotation is still approximated by the axis-aligned box.
         """
         width = getattr(instance, '_sprite_width', 32)
         height = getattr(instance, '_sprite_height', 32)
@@ -437,7 +437,14 @@ class RoomCanvas(QWidget):
         # normalized positive-extent rect; a negative-width QRect breaks
         # contains()/intersects() and the selection highlight, leaving flipped
         # instances unclickable (L12).
-        return QRect(instance.x - ox, instance.y - oy,
+        if scale_x == 1.0 and scale_y == 1.0:
+            return QRect(instance.x - ox, instance.y - oy, width, height)
+        # The scaled picture about the origin (docs/FOLLOWUPS_2026-12-26_PLAN.md
+        # A5), the same extent the game draws: a negative scale mirrors it to
+        # the other side of the origin.
+        left = min(-ox * scale_x, (width - ox) * scale_x)
+        top = min(-oy * scale_y, (height - oy) * scale_y)
+        return QRect(int(instance.x + left), int(instance.y + top),
                      round(width * abs(scale_x)), round(height * abs(scale_y)))
 
     def hover_tooltip_at(self, pos):
@@ -828,10 +835,9 @@ class RoomCanvas(QWidget):
 
         # Only apply transformations if needed (optimization)
         if rotation != 0 or scale_x != 1.0 or scale_y != 1.0:
-            # Move origin to instance center
-            center_x = draw_x + (width * scale_x) / 2
-            center_y = draw_y + (height * scale_y) / 2
-            painter.translate(center_x, center_y)
+            # Turn and scale about the instance's origin, as the game draws it
+            # (docs/FOLLOWUPS_2026-12-26_PLAN.md A5); a negative scale mirrors.
+            painter.translate(instance.x, instance.y)
 
             # Apply rotation
             if rotation != 0:
@@ -841,11 +847,11 @@ class RoomCanvas(QWidget):
             if scale_x != 1.0 or scale_y != 1.0:
                 painter.scale(scale_x, scale_y)
 
-            # Draw at offset position (centered)
+            # The picture's top-left sits at -origin from the origin.
             if sprite and not sprite.isNull():
-                painter.drawPixmap(-width / 2, -height / 2, sprite)
+                painter.drawPixmap(-ox, -oy, sprite)
             else:
-                draw_object_placeholder(painter, instance.object_name, -width / 2, -height / 2, width, height)
+                draw_object_placeholder(painter, instance.object_name, -ox, -oy, width, height)
         else:
             # No transformation needed - draw normally
             if sprite and not sprite.isNull():
