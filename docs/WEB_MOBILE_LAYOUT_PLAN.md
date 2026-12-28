@@ -89,13 +89,16 @@ arrows, and the PWA install.
 
 ## Units (one commit each, pushed; targeted web + browser tests after each, CI as the full gate)
 
-- [ ] **U0 Survey tool and baseline.**
+- [x] **U0 Survey tool and baseline.**
   - Commit the survey used for the table above as `tools/survey_web_mobile.py`. It opens maze_1 on iPhone
     SE, Pixel 5 (both ways up) and iPad Mini, visits Welcome / object / tree drawer / room / sprite /
     lessons, and saves screenshots plus measurements to a folder you name (not the repo).
   - Add `tests/test_web_mobile_layout.py` with a **desktop-unchanged** guard: at 1500 x 900 with a mouse,
     the toolbar is one row, the pane widths are as today, the Blockly frame is 576 px, and so on. Every
     later unit adds its phone tests to this file.
+  *Done 2026-12-28:* the guard pins a one-row 47 px toolbar with the title and every button, tree 250 /
+  properties 300 / lesson 448 px (the widths come from `web/src/panes.js` DEFAULTS, not the CSS), the
+  Blockly frame at 578 px with its border, the paint tool column at 184 px. Mutation-checked.
 - [ ] **U1 Viewport and touch basics.**
   - `100dvh` (with a `100vh` fallback).
   - Under `pointer: coarse`: fields at 16 px (no iOS zoom), 44 px buttons and tree rows, a bigger tab close
