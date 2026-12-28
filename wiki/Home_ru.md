@@ -194,7 +194,7 @@ PyGameMaker интегрирует Google Blockly для визуального 
 - [Расширения](Extensions_ru) - Дополнительные действия и движки рендеринга (как поставляются 3D-вид, Сеть, File Exchange Multiplayer и micro:bit)
 
 ### Руководства
-- [Веб-редактор](Web-Editor_ru) - PyGameMaker в веб-браузере, ничего не нужно устанавливать (уровни Junior и Начинающий)
+- [Веб-редактор](Web-Editor_ru) - PyGameMaker в веб-браузере, ничего не нужно устанавливать (уровни Junior и Начинающий): **[gabe1290.github.io/pythongm](https://gabe1290.github.io/pythongm/)**
 - [Лабиринт 3, уровень за уровнем](Course-maze-3_ru) и [Лабиринт 3 с Blockly](Course-maze-3-blockly_ru) - Курс из семи уроков по примеру «Лабиринт — Уровень 3» (уроки есть на английском и французском)
 - [Редакция Junior: лист ученика](Junior-Student-Handout_ru) и [руководство для учителя](Junior-Teacher-Guide_ru) - Упрощённая редакция Junior для учеников 8–9 лет
 - [Урок Junior: Мой первый лабиринт](Junior-Maze-Lesson-Student_ru) и [руководство для учителя](Junior-Maze-Lesson-Teacher_ru) - Урок на 90 минут, который заканчивается игрой, экспортированной в один HTML-файл

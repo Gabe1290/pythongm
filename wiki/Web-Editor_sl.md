@@ -11,7 +11,7 @@ Projekti prosto prehajajo med spletnim urejevalnikom in namiznim PyGameMakerjem.
 
 ## Kako ga odpreti
 
-Uporabite naslov, ki vam ga da učitelj. Učitelji, ki želijo urejevalnik postaviti na splet, na šolsko spletno mesto ali
+Spletni urejevalnik je na voljo na naslovu **[gabe1290.github.io/pythongm](https://gabe1290.github.io/pythongm/)**. Če vam učitelj da drug naslov (lastno kopijo šole), uporabite tega. Učitelji, ki želijo urejevalnik postaviti na splet, na šolsko spletno mesto ali
 na ključek USB, najdejo podrobnosti v
 [docs/WEB_HOSTING.md](https://github.com/Gabe1290/pythongm/blob/main/docs/WEB_HOSTING.md).
 

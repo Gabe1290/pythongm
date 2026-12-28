@@ -29,6 +29,10 @@ QUOTED = ["newProject", "open", "save", "importFiles", "edit", "tabBlocks", "tab
           "offlineMark", "offlineKeep", "updateReady", "updateReload", "pythonOfflineKept"]
 
 
+
+# The published editor (GitHub Pages, .github/workflows/web-pages.yml; docs/WEB_HOSTING.md).
+WEB_EDITOR_URL = "https://gabe1290.github.io/pythongm/"
+
 def _catalogue(lang):
     """{key: text} from web/src/i18n/<lang>.js, read without a JS engine (one `key: 'text'` per entry)."""
     text = (ROOT / "web" / "src" / "i18n" / f"{lang}.js").read_text(encoding="utf-8")
@@ -82,12 +86,26 @@ def test_links_resolve(lang):
     links = re.findall(r"\]\(([^)#\s]+)\)", _page(lang))
     assert links
     for target in links:
+        if target == WEB_EDITOR_URL:
+            continue
         if target.startswith("https://github.com/Gabe1290/pythongm/blob/main/"):
             assert (ROOT / target.split("/blob/main/", 1)[1]).is_file(), target
         else:
             assert (WIKI / f"{target}.md").is_file(), target
             if lang != "en":
                 assert target.endswith(f"_{lang}"), target
+
+
+@pytest.mark.parametrize("lang", PAGES)
+def test_the_page_and_home_give_the_editors_address(lang):
+    """Students reach the published editor from its wiki page and from Home (2026-12-28)."""
+    link = f"]({WEB_EDITOR_URL})"
+    assert link in _page(lang)
+    assert link in HOMES[lang].read_text(encoding="utf-8")
+
+
+def test_the_readme_gives_the_editors_address():
+    assert f"]({WEB_EDITOR_URL})" in (ROOT / "README.md").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("lang", PAGES)

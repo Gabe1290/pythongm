@@ -20,6 +20,8 @@ A GameMaker-style visual game development IDE for creating 2D games with Python.
 
 See **[all releases & release notes](https://github.com/Gabe1290/pythongm/releases)**, or read the **[Getting Started guide](https://github.com/Gabe1290/pythongm/wiki)** in the wiki. Prefer to run from source? See [Installation](#installation) below.
 
+**No download at all?** The **[PyGameMaker web editor](https://gabe1290.github.io/pythongm/)** runs in any browser, a school Chromebook included (junior and beginner levels; projects open in the desktop PyGameMaker too).
+
 > **First launch:** on Windows, SmartScreen → *More info → Run anyway*; on macOS, right-click the app → *Open* to get past Gatekeeper.
 
 ![PyGameMaker — the room editor with a live preview](docs/screenshot.png)

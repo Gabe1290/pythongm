@@ -11,7 +11,7 @@ Los proyectos pasan libremente entre el editor web y el PyGameMaker de escritori
 
 ## Abrirlo
 
-Usa la dirección que te dé tu profesor o profesora. El profesorado que quiera poner el editor en línea, en un sitio
+El editor web está en línea en **[gabe1290.github.io/pythongm](https://gabe1290.github.io/pythongm/)**. Si tu profesor o profesora te da otra dirección (una copia propia de la escuela), usa esa. El profesorado que quiera poner el editor en línea, en un sitio
 del colegio o en una memoria USB, encontrará los detalles en
 [docs/WEB_HOSTING.md](https://github.com/Gabe1290/pythongm/blob/main/docs/WEB_HOSTING.md).
 

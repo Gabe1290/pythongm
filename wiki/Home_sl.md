@@ -190,7 +190,7 @@ ime_projekta/
 - [Razširitve](Extensions_sl) - Dodatne akcije in izrisovalniki (kako se distribuirajo Pogled 3D, Omrežje, File Exchange Multiplayer in micro:bit)
 
 ### Vodniki
-- [Spletni urejevalnik](Web-Editor_sl) - PyGameMaker v spletnem brskalniku, nič za namestiti (stopnji Junior in Začetnik)
+- [Spletni urejevalnik](Web-Editor_sl) - PyGameMaker v spletnem brskalniku, nič za namestiti (stopnji Junior in Začetnik): **[gabe1290.github.io/pythongm](https://gabe1290.github.io/pythongm/)**
 - [Labirint 3, stopnja za stopnjo](Course-maze-3_sl) in [Labirint 3 z Blocklyjem](Course-maze-3-blockly_sl) - Tečaj v sedmih lekcijah na primeru »Labirint — Stopnja 3« (lekcije so v angleščini in francoščini)
 - [Izdaja Junior: list za učence](Junior-Student-Handout_sl) in [vodnik za učitelje](Junior-Teacher-Guide_sl) - Uporaba poenostavljene izdaje Junior z učenci, starimi 8 do 9 let
 - [Lekcija Junior: Moj prvi labirint](Junior-Maze-Lesson-Student_sl) in [vodnik za učitelje](Junior-Maze-Lesson-Teacher_sl) - 90-minutna lekcija, ki se konča z igro, izvoženo v eno datoteko HTML

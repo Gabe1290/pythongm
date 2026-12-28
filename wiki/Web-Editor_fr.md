@@ -11,7 +11,7 @@ leçons. Les projets passent librement de l’éditeur web au PyGameMaker de bur
 
 ## L’ouvrir
 
-Utilisez l’adresse que votre enseignant vous donne. Les enseignants qui veulent mettre l’éditeur en ligne,
+L’éditeur web est en ligne à l’adresse **[gabe1290.github.io/pythongm](https://gabe1290.github.io/pythongm/)**. Si votre enseignant vous donne une autre adresse (une copie propre à l’école), utilisez celle-là. Les enseignants qui veulent mettre l’éditeur en ligne,
 sur le site de l’école ou sur une clé USB, trouveront les détails (en anglais) dans
 [docs/WEB_HOSTING.md](https://github.com/Gabe1290/pythongm/blob/main/docs/WEB_HOSTING.md).
 

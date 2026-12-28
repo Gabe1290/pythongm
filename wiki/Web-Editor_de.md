@@ -11,7 +11,7 @@ Sounds und die ersten vier Lektionen. Projekte wechseln frei zwischen dem Web-Ed
 
 ## Öffnen
 
-Verwenden Sie die Adresse, die Ihre Lehrkraft Ihnen gibt. Lehrkräfte, die den Editor online stellen möchten, auf
+Der Web-Editor ist online unter **[gabe1290.github.io/pythongm](https://gabe1290.github.io/pythongm/)**. Wenn Ihre Lehrkraft Ihnen eine andere Adresse gibt (eine eigene Kopie der Schule), verwenden Sie diese. Lehrkräfte, die den Editor online stellen möchten, auf
 einer Schulwebsite oder auf einem USB-Stick, finden die Einzelheiten in
 [docs/WEB_HOSTING.md](https://github.com/Gabe1290/pythongm/blob/main/docs/WEB_HOSTING.md).
 

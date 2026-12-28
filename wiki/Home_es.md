@@ -190,7 +190,7 @@ nombre_proyecto/
 - [Extensiones](Extensions_es) - Acciones y renderizadores adicionales (cómo se distribuyen la Vista 3D, la Red, File Exchange Multiplayer y micro:bit)
 
 ### Guías
-- [Editor web](Web-Editor_es) - PyGameMaker en un navegador web, nada que instalar (niveles Junior y Principiante)
+- [Editor web](Web-Editor_es) - PyGameMaker en un navegador web, nada que instalar (niveles Junior y Principiante): **[gabe1290.github.io/pythongm](https://gabe1290.github.io/pythongm/)**
 - [Laberinto 3, nivel a nivel](Course-maze-3_es) y [Laberinto 3 con Blockly](Course-maze-3-blockly_es) - Un curso de siete lecciones sobre el ejemplo «Laberinto — Nivel 3» (las lecciones existen en inglés y en francés)
 - [Edición Junior: ficha del alumno](Junior-Student-Handout_es) y [guía para docentes](Junior-Teacher-Guide_es) - Usar la edición Junior simplificada con alumnos de 8 a 9 años
 - [Lección Junior: Mi primer laberinto](Junior-Maze-Lesson-Student_es) y [guía para docentes](Junior-Maze-Lesson-Teacher_es) - Una lección de 90 minutos que termina con un juego exportado en un único archivo HTML
