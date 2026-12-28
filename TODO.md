@@ -2021,8 +2021,16 @@ lines rather than matching their text.
   Each object is now generated from `resolve_parent_inheritance` (the desktop's own function), and the scene looks for a
   handler by the other object's name and then its parents', most specific first. Affects `maze_2`-`4`,
   `plateforme_2`/`3` and `treasure`; `tests/test_kivy_desktop_trace.py::test_parents_collide_and_inherit_as_on_the_desktop`.
-  Found with it, not fixed: in `treasure` the Kivy export draws `bonus` at its room position for the first frame before
-  its Create event's jump takes effect, and its `monster`s differ from step 1 (not investigated).
+  Found with it: in `treasure` the Kivy export drew `bonus` at its room position for the first frame, and its
+  `monster`s differed from step 1 -- both **DONE 2026-12-28**: the picture now follows a Create event's move at once;
+  and the monsters' `adapt_direction` script failed `hspeed == 0` (Kivy left cos 90 deg = 6e-17, the desktop rounds it
+  to 0), asked `game.check_collision_at_position` at a mirrored height with `"any"`/`"all"` swapped, and read/wrote
+  `self.x` at the picture's edge, not the origin. `treasure` now agrees over 300 steps at several seeds;
+  `tests/test_kivy_desktop_trace.py::test_scripts_see_the_world_as_on_the_desktop`.
+- **Kivy vs desktop: two older differences** (found 2026-12-28 running `tools/compare_kivy_desktop.py` over every
+  example, the same with and without that day's fixes; not investigated): in `sky_strike_1` an `obj_enemy_plane` the
+  desktop still has at y -17 is already gone in Kivy at step 40; in `views_2` the second view starts at y 158 instead
+  of 0. Every other example agrees over 100 steps.
 - ~~**HTML5 and Kivy: 60 game steps a second whatever the room speed.**~~ **DONE 2026-12-24**: the desktop's
   clock ticks `settings.room_speed` times a second; both exports stepped 60 times and rescaled only movement, so
   alarms, Step-event counters and gravity timing ran 60/room_speed too fast (raycast_8's lift twice as fast at

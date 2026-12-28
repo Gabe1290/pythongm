@@ -677,8 +677,23 @@ class _ScriptGameProxy:
         if _game_app:
             _game_app.health = value
 
-    def check_collision_at_position(self, inst, x, y, obj=None):
-        return inst.check_collision_at(x, y, obj)
+    def check_collision_at_position(self, inst, x, y, obj="any", exclude_instance=None):
+        """The desktop's game.check_collision_at_position (runtime/collision.py): would `inst`
+        hit something with ITS position at the author's (x, y) -- the origin point, y down?
+        "any" (the default) means solid objects only and "all" means every object, the other
+        way round from check_collision_at's own names. It used to pass the author's y as
+        Kivy's y (up from the bottom), so every test was made at a mirrored height."""
+        if inst is None:
+            return False
+        try:
+            real = object.__getattribute__(inst, '_o')   # the script's view of the instance
+        except AttributeError:
+            real = inst
+        if obj in (None, '', 'any'):
+            obj = 'solid'
+        elif obj == 'all':
+            obj = None
+        return real.check_collision_at(real._kivy_x(x), real._kivy_y(y), obj)
 
 # Whether any object listens to keyboard events. A game with no keyboard
 # input (e.g. touch/mouse-driven puzzles) gets no virtual D-pad overlay,
@@ -3099,10 +3114,14 @@ class {class_name}(Widget):
     def create_instances(self):
         """Create all instances in the room"""
 {instances_init}
-        # Call on_create for all room-placed instances after they are all added
+        # Call on_create for all room-placed instances after they are all added.
+        # The picture follows at once: a Create event that moves the instance (treasure's
+        # bonus jumps off-screen) otherwise showed it at its room spot for the first frame.
         for inst in self.instances:
             if hasattr(inst, 'on_create'):
                 inst.on_create()
+                if hasattr(inst, '_update_position'):
+                    inst._update_position()
 
     def add_instance(self, instance):
         """Add an instance to the room.
@@ -3554,6 +3573,8 @@ class {class_name}(Widget):
             for instance in pending:
                 if hasattr(instance, 'on_create') and not getattr(instance, '_destroyed', False):
                     instance.on_create()
+                    if hasattr(instance, '_update_position'):
+                        instance._update_position()   # drawn where its Create event put it
 
     def destroy_instance(self, instance):
         """Mark instance for destruction"""
@@ -4353,9 +4374,10 @@ _KIVY_KEY_NAME_TO_CODE = dict({key_map_items})
 
 class _GmView(object):
     """An instance as the AUTHOR's Python sees it (execute_code / execute_script). The editor and
-    the desktop runtime give `self.y` as down from the sprite's TOP and `self.vspeed` as positive
-    DOWN; a Kivy instance keeps y up from its bottom and vspeed positive UP. Everything else
-    passes straight through, and a write to y / vspeed converts back."""
+    the desktop runtime give `self.x` / `self.y` at the sprite's ORIGIN point, y down from the top,
+    and `self.vspeed` as positive DOWN; a Kivy instance keeps x/y at its picture's bottom-left, y
+    up, and vspeed positive UP. Everything else passes straight through, and a write to x / y /
+    vspeed converts back."""
     __slots__ = ('_o',)
 
     def __init__(self, target):
@@ -4363,6 +4385,8 @@ class _GmView(object):
 
     def __getattr__(self, name):
         target = object.__getattribute__(self, '_o')
+        if name == 'x':
+            return target._gm_x()
         if name == 'y':
             return target._gm_y()
         if name == 'vspeed':
@@ -4382,7 +4406,9 @@ class _GmView(object):
 
     def __setattr__(self, name, value):
         target = object.__getattribute__(self, '_o')
-        if name == 'y':
+        if name == 'x':
+            target._set_gm_x(value)
+        elif name == 'y':
             target._set_gm_y(value)
         elif name == 'vspeed':
             target.vspeed = -value
@@ -4621,6 +4647,14 @@ class GameObject(Widget):
             rad = math.radians(self._direction)
             self._hspeed = self._speed * math.cos(rad)
             self._vspeed = self._speed * math.sin(rad)
+            # Floating-point noise near zero becomes exactly zero, as the desktop's
+            # start_moving_direction does (runtime/action_movement.py): cos(90 deg) is
+            # 6e-17, not 0, so a monster moving up failed a script's `hspeed == 0`
+            # test and turned the wrong way (treasure's adapt_direction).
+            if abs(self._hspeed) < 1e-9:
+                self._hspeed = 0.0
+            if abs(self._vspeed) < 1e-9:
+                self._vspeed = 0.0
         else:
             self._hspeed = 0
             self._vspeed = 0

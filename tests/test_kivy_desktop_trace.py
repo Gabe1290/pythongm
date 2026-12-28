@@ -284,6 +284,56 @@ def test_parents_collide_and_inherit_as_on_the_desktop(tmp_path):
     assert _compare(_parent_project(tmp_path / "p"), 30) is None
 
 
+def _script_world_project(root):
+    """The author's Python on Kivy, the way treasure's adapt_direction script uses it (found
+    2026-12-28, treasure's monsters):
+
+    * obj_lifter moves UP by start_moving_direction, and its Step code turns right when
+      `self.hspeed == 0` and a solid is 4 px above -- `game.check_collision_at_position`, in the
+      author's coordinates; "any" means solid objects only, so the non-solid obj_ghost on the way
+      does not count. Kivy left hspeed at 1e-16 (cos 90 deg), and asked the collision
+      question at a mirrored height (the author's y passed as Kivy's y-up).
+    * obj_jumper jumps off-screen in its Create event: Kivy drew it at its room spot until the
+      first step.
+    * obj_centred (origin in the middle) is placed at x 210 by its Create code and stops at 214
+      by its Step code: Kivy's script view of `self.x` was the picture's left edge, not the
+      origin, for reading and for writing.
+    """
+    p = Project(root, "script_world", 320, 240)
+    p.sprite("spr_box", "rect", 16, 16, (220, 40, 40))
+    p.sprite("spr_ball", "circle", 16, 16, (40, 200, 40))
+    p.data["assets"]["sprites"]["spr_ball"].update(origin_x=8, origin_y=8)
+    p.obj("obj_wall", "spr_box", solid=True)
+    p.obj("obj_ghost", "spr_ball")
+    p.obj("obj_lifter", "spr_box", {
+        "create": {"actions": [act("start_moving_direction", directions=["up"], speed=2)]},
+        "step": {"actions": [act("execute_code", code=(
+            "if self.hspeed == 0 and game.check_collision_at_position(self, self.x, self.y - 4, 'any'):\n"
+            "    self.vspeed = 0\n"
+            "    self.hspeed = 3"))]}})
+    p.obj("obj_jumper", "spr_box", {"create": {"actions": [act("jump_to_position", x=-100, y=0)]}})
+    p.obj("obj_centred", "spr_ball", {
+        "create": {"actions": [act("execute_code", code="self.x = 210\nself.hspeed = 1")]},
+        "step": {"actions": [act("execute_code", code="if self.x >= 214:\n    self.hspeed = 0")]}})
+    p.room("room0", 320, 240, [("obj_wall", 100, 40), ("obj_ghost", 108, 70), ("obj_lifter", 100, 100),
+                               ("obj_jumper", 40, 200), ("obj_centred", 160, 160)])
+    p.save()
+    return root
+
+
+def test_scripts_see_the_world_as_on_the_desktop(tmp_path):
+    """Script x/y, the collision question and direction speeds agree with the desktop, and a
+    Create event's move is drawn from the first frame."""
+    assert _compare(_script_world_project(tmp_path / "p"), 40) is None
+
+
+def test_treasure_agrees_step_by_step():
+    """Random directions at every crossing (the adapt_direction script, which tests
+    `hspeed == 0` and asks check_collision_at_position) and a bonus that jumps off-screen in its
+    Create event."""
+    assert _compare("treasure", 120) is None
+
+
 def test_first_difference_finds_a_moved_picture():
     desktop = [[["a", 1.0, 2.0, 1.0, 2.0]]]
     assert trace.first_difference(desktop, [[["a", 1.0, 2.0, 1.0, 2.0]]]) is None
