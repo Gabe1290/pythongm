@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Block World renderer -- Phases 2a-2c of docs/VOXEL_WORLD_PLAN.md: a
+"""Block World renderer -- Phases 2a-2c of the voxel-world plan (docs/VOXEL_WORLD_PLAN.md, deleted
+2026-09-02 once done; read it with `git show 0fc511da^:docs/VOXEL_WORLD_PLAN.md`): a
 first-person view of a world whose blocks STACK, which you can look up and
 down in.
 
@@ -1207,7 +1208,7 @@ def render_block_world_view(room, screen: pygame.Surface):
     through this code -- the compatibility proof this renderer was checked
     against. It is not a claim about what any real game looks like: the
     shipped default is DEFAULT_EYE_HEIGHT = 1.5 (a two-block-tall camera,
-    needed for stacking -- see docs/VOXEL_WORLD_PLAN.md), under which even a
+    needed for stacking -- see the voxel-world plan named at the top), under which even a
     single-layer world draws a top face 2a never had reason to draw. Nothing
     exposes eye_height as low as 0.5 through the action system; the geometry
     tests pin it there deliberately, to keep their closed-form numbers simple.
@@ -1301,7 +1302,8 @@ def render_block_world_view(room, screen: pygame.Surface):
     num_columns = max(1, int(cfg.get("columns", min(w, DEFAULT_COLUMNS))))
     col_width = w / num_columns
 
-    # Tier 7e Phase 2 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md): generate
+    # Tier 7e Phase 2 of the infinite-terrain plan (deleted; `git show
+    # 0fc511da^:docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md`): generate
     # chunks around the camera before marching rays through them, so a
     # chunk exists by the time a ray reaches it rather than reading as
     # empty air for one frame. No-ops entirely for a room with no seed

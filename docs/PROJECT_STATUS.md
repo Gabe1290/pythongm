@@ -26,7 +26,11 @@ no longer exists on disk (still recoverable via `git log -- docs/
 cleanup — the comments' own surrounding prose still explains the *why*
 inline in the vast majority of cases; only the "go read more" pointer is
 stale. Fix a given one in passing if you're already editing that file,
-not as a standalone sweep.
+not as a standalone sweep. The usual fix: keep the name, say it was deleted, and give
+the command that prints it -- `git show 0fc511da^:docs/<name>.md` for the 57
+deleted on 2026-09-02 (a doc deleted later: `git log --diff-filter=D -1 --
+docs/<name>.md` gives its commit). First done that way in
+`extensions/block_world/renderer.py` (2026-12-28).
 
 ---
 
