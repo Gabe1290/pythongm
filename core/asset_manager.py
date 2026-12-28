@@ -16,6 +16,11 @@ from core.logger import get_logger
 from core.room_defaults import DEFAULT_ROOM_WIDTH, DEFAULT_ROOM_HEIGHT
 logger = get_logger(__name__)
 
+# What a new script holds. The runtime runs every script as Python (execute_script exec()s its code and
+# ignores "language"), so a new one starts as a Python comment: "// ..." with language "gml" stopped the
+# game with a SyntaxError as soon as the script ran unedited (found 2026-12-29).
+NEW_SCRIPT_FIELDS = {"code": "# Script code goes here\n", "language": "python"}
+
 
 class AssetManager(QObject):
 
@@ -350,10 +355,7 @@ class AssetManager(QObject):
                 "creation_code": ""
             })
         elif asset_type == "scripts":
-            asset_data.update({
-                "code": "// Script code goes here\n",
-                "language": "gml"
-            })
+            asset_data.update(NEW_SCRIPT_FIELDS)
         elif asset_type == "fonts":
             asset_data.update({
                 "font_name": "Arial",

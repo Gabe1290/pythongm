@@ -1585,10 +1585,8 @@ class ProjectManager(QObject):
                         "speed": 1.0
                     })
                 elif asset_type_singular == "script":
-                    new_asset_data.update({
-                        "code": "// Script code here\n",
-                        "language": "gml"
-                    })
+                    from core.asset_manager import NEW_SCRIPT_FIELDS
+                    new_asset_data.update(NEW_SCRIPT_FIELDS)
                 elif asset_type_singular == "font":
                     new_asset_data.update({
                         "font_name": "Arial",
