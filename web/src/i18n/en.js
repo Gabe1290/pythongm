@@ -84,6 +84,8 @@ export default {
   projectName: 'Name of the new project:',
   lessons: 'Tutorials',
   lesson: 'Lesson',
+  lessonToEditor: 'Back to the editor', lessonShow: 'Show the lesson',
+  lessonPhoneTip: 'On a phone, the buttons that are not on the toolbar are in the ☰ menu.',
   language: 'Language',
   previous: 'Previous',
   next: 'Next',

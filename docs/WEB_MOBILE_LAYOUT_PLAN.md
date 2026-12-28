@@ -133,10 +133,15 @@ arrows, and the PWA install.
   *Done 2026-12-28:* the fold is a **Properties ▸** button (the existing word `paneTitle`, no new word) at
   the end of the Blocks / List bar, which stays one line in all ten languages on an iPhone SE (tested).
   The iPhone SE's blocks went from 238 to 375 px.
-- [ ] **U5 Lesson sheet (D4).** Tests:
+- [x] **U5 Lesson sheet (D4).** Tests:
   - on a phone the lesson covers the editor and the switch brings it back on the same page;
   - on a tablet and a computer it is unchanged.
   Includes the lesson tip from D10, in every lesson language.
+  *Done 2026-12-28:* **Back to the editor** sits in the panel and **📖 Show the lesson** in the status bar;
+  opening the tree, the properties or Test Game also puts the lesson away. The D10 tip is a line of the
+  panel itself, in the interface language, shown only on a phone, so no lesson page had to change. Three
+  new words in all ten catalogs. The panel's "written for the desktop" note now has its own class
+  (`desktopNote`): `test_web_tutorials` found it as the first `p.muted`, which the tip had become.
 - [ ] **U6 Drawing editors (D7)**, sprite and background. Tests:
   - the canvas is at least 90 % of the width on a phone;
   - every tool can be reached;

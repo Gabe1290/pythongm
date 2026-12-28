@@ -618,9 +618,16 @@ async function createProject() {
   }
 }
 
+/** On a phone the lesson covers the editor; these put it away and bring it back (mobile U5). */
+function showLesson(show) {
+  document.body.classList.toggle('lessonAway', !show);
+  $('lessonShow').hidden = show;
+}
+
 function closeTutorial() {
   state.tutorial?.close();
   state.tutorial = null;
+  showLesson(true);
   $('tutorial').hidden = true;
   $('lessons').setAttribute('aria-pressed', 'false');
 }
@@ -632,7 +639,9 @@ async function toggleTutorial() {
     if (state.tutorial) return;
     $('tutorial').hidden = false;
     $('lessons').setAttribute('aria-pressed', 'true');
-    state.tutorial = openTutorialPanel($('tutorial'), index, { language: getLanguage(), addPictures, onClose: closeTutorial });
+    showLesson(true);
+    state.tutorial = openTutorialPanel($('tutorial'), index, { language: getLanguage(), addPictures, onClose: closeTutorial,
+      onHide: () => showLesson(false) });
   } catch (e) {
     say(describeError(e), 'error');
   }
@@ -906,6 +915,7 @@ function applyTexts() {
   $('welcomeTitle').textContent = t('welcome');
   $('welcomeNew').textContent = t('newProject'); $('welcomeOpen').textContent = t('open');
   $('welcomeLessons').textContent = t('lessons');
+  $('lessonShow').textContent = `📖 ${t('lessonShow')}`;
   $('tabBlocks').textContent = t('tabBlocks'); $('tabList').textContent = t('tabList');
   $('console').setAttribute('aria-label', t('gameMessages'));
   $('language').setAttribute('aria-label', t('language'));
@@ -1005,6 +1015,10 @@ async function init() {
   $('paneDelete').addEventListener('click', () => { const s = state.tree.selected; if (s) deleteAsset(s.kind, s.name); });
   $('assetFilter').addEventListener('input', () => { state.tree.filter = $('assetFilter').value; renderAssets(); });
   $('menuButton').addEventListener('click', () => setMenu($('mainMenu').hidden));
+  $('lessonShow').addEventListener('click', () => showLesson(true));
+  for (const id of ['treeToggle', 'propertiesToggle', 'play']) {     // what they open would be under the lesson
+    $(id).addEventListener('click', () => { if (state.tutorial && state.phoneToolbar?.phone()) showLesson(false); });
+  }
   $('propsToggle').addEventListener('click', () => setPropsOpen(!$('objectProps').hasAttribute('data-open')));
   $('menuTools').addEventListener('click', (e) => { if (e.target.closest('.tool')) setMenu(false); });   // a moved button
   document.addEventListener('click', (e) => { if (!e.target.closest?.('.menuWrap')) setMenu(false); });

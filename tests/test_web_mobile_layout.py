@@ -372,3 +372,88 @@ def test_a_computer_shows_the_settings_and_no_fold_button(open_on):
     assert page.is_hidden("#propsToggle") and page.is_visible("#objectProps select[data-prop=sprite]")
     survey.open_asset(page, "sprites")
     assert page.is_hidden("#editorArea .editorBar")                     # no empty bar over a picture editor
+
+
+# ---- U5: the lesson is a sheet over the editor on a phone -------------------------------------------
+
+def _open_lesson(page):
+    page.evaluate("document.querySelector('#lessons').click()")
+    page.wait_for_selector("#tutorial iframe")
+    page.wait_for_function("document.querySelector('#tutorial .where')?.textContent.trim().length > 0")
+
+
+def _where(page):
+    return page.text_content("#tutorial .where").strip()
+
+
+@browser
+@pytest.mark.parametrize("device,orientation", [("Pixel 5", "portrait"), ("iPhone SE", "portrait"), ("Pixel 5", "landscape")])
+def test_on_a_phone_the_lesson_covers_the_editor_and_comes_back_on_the_same_page(open_on, device, orientation):
+    page = open_on(device, orientation)
+    _open_lesson(page)
+    m = survey.measure(page)
+    panes = page.locator(".panes").bounding_box()
+    assert m["tutorial"]["width"] == round(panes["width"]) and m["tutorial"]["left"] == 0, (m["tutorial"], panes)
+    assert m["tutorial"]["height"] == round(panes["height"]), (m["tutorial"], panes)
+    assert page.is_visible("#tutorial .toEditor") and page.is_visible("#tutorial .phoneTip")
+    assert page.is_hidden("#lessonShow")
+    page.click("#tutorial button:has-text('Next')")
+    page.wait_for_function("document.querySelector('#tutorial .where').textContent.includes('2')")
+    here = _where(page)
+    page.click("#tutorial .toEditor")
+    assert page.is_hidden("#tutorial") and page.is_visible("#lessonShow")
+    assert page.is_visible("#centre")
+    page.click("#lessonShow")
+    assert page.is_visible("#tutorial") and page.is_hidden("#lessonShow")
+    assert _where(page) == here                                           # the same page
+    assert page.get_attribute("#lessons", "aria-pressed") == "true"
+    assert not page.errors, page.errors
+
+
+@browser
+def test_opening_the_asset_tree_puts_the_lesson_away(open_on):
+    page = open_on("Pixel 5", "portrait")
+    _open_lesson(page)
+    page.click("#treeToggle")
+    assert page.is_visible("#treePane") and page.is_hidden("#tutorial") and page.is_visible("#lessonShow")
+    page.evaluate("document.querySelector('#assets section[data-kind=rooms] li').click()")
+    page.wait_for_timeout(600)
+    page.click("#lessonShow")
+    assert page.is_visible("#tutorial")
+
+
+@browser
+def test_closing_the_lesson_leaves_no_show_button(open_on):
+    page = open_on("Pixel 5", "portrait")
+    _open_lesson(page)
+    page.click("#tutorial button:has-text('Close')")
+    assert page.is_hidden("#tutorial") and page.is_hidden("#lessonShow")
+    _open_lesson(page)
+    page.click("#tutorial .toEditor")                                     # put away, then closed from the menu
+    page.click("#menuButton")
+    page.click("#menuTools #lessons")
+    assert page.is_hidden("#tutorial") and page.is_hidden("#lessonShow")
+    _open_lesson(page)                                                    # it opens as a sheet again
+    assert page.is_visible("#tutorial") and page.is_hidden("#lessonShow")
+
+
+@browser
+@pytest.mark.parametrize("device,orientation", [(None, "computer"), ("iPad Mini", "portrait")])
+def test_a_computer_and_a_tablet_keep_the_lesson_beside_the_editor(open_on, device, orientation):
+    page = open_on(device, orientation)
+    _open_lesson(page)
+    m = survey.measure(page)
+    assert m["centre"]["width"] > 300 and m["tutorial"]["left"] >= m["centre"]["right"] - 1, m
+    assert page.is_hidden("#tutorial .toEditor") and page.is_hidden("#tutorial .phoneTip")
+    assert page.is_hidden("#lessonShow")
+
+
+def test_the_lesson_words_exist_in_every_language():
+    import re
+    for f in sorted((ROOT / "web" / "src" / "i18n").glob("*.js")):
+        text = f.read_text(encoding="utf-8")
+        for key in ("lessonToEditor", "lessonShow", "lessonPhoneTip"):
+            assert re.search(rf"\b{key}: '[^']+'", text), (f.name, key)
+        assert "☰" in re.search(r"lessonPhoneTip: '([^']+)'", text).group(1), f.name
+    fr = (ROOT / "web" / "src" / "i18n" / "fr.js").read_text(encoding="utf-8")
+    assert "lessonToEditor: 'Retour à l’éditeur'" in fr and "Afficher la leçon" in fr

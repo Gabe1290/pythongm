@@ -185,7 +185,7 @@ def test_the_desktop_note_only_shows_on_desktop_lessons(site, browser_page):
     page.goto(site + "?lang=en")
     page.click("#lessons")
     page.wait_for_selector("#tutorial iframe")
-    note = page.locator("#tutorial p.muted").first
+    note = page.locator("#tutorial p.desktopNote")
     lessons = json.loads((DATA / "index.json").read_text(encoding="utf-8"))["languages"]
     for lang in ("en", "de"):
         page.select_option("#tutorial .language", lang)

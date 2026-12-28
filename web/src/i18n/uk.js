@@ -84,6 +84,8 @@ export default {
   projectName: "Ім'я нового проєкту:",
   lessons: 'Посібники',
   lesson: 'Урок',
+  lessonToEditor: 'Назад до редактора', lessonShow: 'Показати урок',
+  lessonPhoneTip: 'На телефоні кнопки, яких немає на панелі інструментів, є в меню ☰.',
   language: 'Мова',
   previous: 'Назад',
   next: 'Далі',

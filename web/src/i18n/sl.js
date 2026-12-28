@@ -84,6 +84,8 @@ export default {
   projectName: 'Ime novega projekta:',
   lessons: 'Vodniki',
   lesson: 'Lekcija',
+  lessonToEditor: 'Nazaj v urejevalnik', lessonShow: 'Pokaži lekcijo',
+  lessonPhoneTip: 'Na telefonu so gumbi, ki jih ni v orodni vrstici, v meniju ☰.',
   language: 'Jezik',
   previous: 'Nazaj',
   next: 'Naprej',

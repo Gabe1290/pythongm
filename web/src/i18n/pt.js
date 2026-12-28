@@ -83,6 +83,8 @@ export default {
   projectName: 'Nome do novo projeto:',
   lessons: 'Tutoriais',
   lesson: 'Lição',
+  lessonToEditor: 'Voltar ao editor', lessonShow: 'Mostrar a lição',
+  lessonPhoneTip: 'Num celular, os botões que não estão na barra de ferramentas ficam no menu ☰.',
   language: 'Idioma',
   previous: 'Anterior',
   next: 'Próxima',

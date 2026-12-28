@@ -267,6 +267,17 @@
     body.phone #editorArea .editorBar { margin-bottom: .4rem; gap: .3rem; flex-wrap: nowrap; }
     body.phone #editorArea .editorBar button { padding: .4rem .5rem; white-space: nowrap; }
     body.phone #objectProps { margin: 0 0 .5rem; gap: .4rem .75rem; }
+    /* Mobile U5 (D4): on a phone the lesson is a sheet over the editor. "Back to the editor" (in the panel)
+       puts it away and "Show the lesson" (in the status bar) brings it back on the same page. */
+    #tutorial .toEditor, #tutorial .phoneTip, #tutorial .row:has(> .toEditor:only-child) { display: none; }
+    body.phone #tutorial .row:has(> .toEditor:only-child), body.phone #tutorial .phoneTip { display: flex; }
+    body.phone #tutorial .toEditor { display: inline-block; flex: 1; }
+    body.phone #tutorial { position: absolute; inset: 0; z-index: 16; width: auto !important; border-left: 0; }
+    body.phone.lessonAway #tutorial { display: none !important; }
+    body:not(.phone) #lessonShow, body:not(.lessonAway) #lessonShow { display: none; }
+    #lessonShow { padding: .25rem .7rem; font-size: .9rem; margin: .1rem 0; }
+    body.phone #statusbar { align-items: center; }
+    body.phone.lessonAway #statusbar #summary { display: none; }
     @media (pointer: coarse) {
       #toolbar .tool { width: 2.75rem; height: 2.75rem; }
       #toolbar h1 { display: none; }
@@ -358,6 +369,7 @@
   <aside id="tutorial" class="pane" hidden></aside>
 </div>
 <footer id="statusbar">
+  <button id="lessonShow" type="button" hidden></button>
   <span id="status" role="status" aria-live="polite"></span>
   <span id="dirty" class="muted"></span>
   <span id="summary" aria-live="polite"></span>

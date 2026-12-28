@@ -84,6 +84,8 @@ export default {
   projectName: 'Nazwa nowego projektu:',
   lessons: 'Samouczki',
   lesson: 'Lekcja',
+  lessonToEditor: 'Wróć do edytora', lessonShow: 'Pokaż lekcję',
+  lessonPhoneTip: 'Na telefonie przyciski, których nie ma na pasku narzędzi, są w menu ☰.',
   language: 'Język',
   previous: 'Wstecz',
   next: 'Dalej',

@@ -47,8 +47,10 @@ function saveZoom(percent) {
 /**
  * Opens the panel in `container`. index: data/tutorials/index.json.
  * addPictures(files) imports [{name, url}] into the open project. onClose() when the panel is closed.
+ * onHide(): "Back to the editor" on a phone, where the lesson covers the editor (mobile U5); the button and the
+ * phone tip only show there (index.html's CSS).
  */
-export function openTutorialPanel(container, index, { language, base = document.baseURI, addPictures, onClose }) {
+export function openTutorialPanel(container, index, { language, base = document.baseURI, addPictures, onClose, onHide = () => {} }) {
   const root = new URL('data/tutorials/', base).href;
   let lang = tutorialLanguage(language, Object.keys(index.languages));
   let lesson = 0;
@@ -61,7 +63,9 @@ export function openTutorialPanel(container, index, { language, base = document.
   const lessonSelect = el('select', { className: 'lesson', ariaLabel: t('lesson') });
   const langSelect = el('select', { className: 'language', ariaLabel: t('language') });
   const close = el('button', { type: 'button', textContent: t('close') });
-  const note = el('p', { className: 'muted', textContent: t('tutorialNote') });
+  const note = el('p', { className: 'muted desktopNote', textContent: t('tutorialNote') });
+  const toEditor = el('button', { type: 'button', className: 'toEditor', textContent: t('lessonToEditor') });
+  const phoneTip = el('p', { className: 'muted phoneTip', textContent: t('lessonPhoneTip') });
   const pictures = el('button', { type: 'button', className: 'pictures', textContent: t('addPictures') });
   const frame = el('iframe', { title: t('lesson') });
   frame.setAttribute('sandbox', '');
@@ -74,7 +78,7 @@ export function openTutorialPanel(container, index, { language, base = document.
   const next = el('button', { type: 'button', textContent: t('next') });
   const where = el('span', { className: 'where' });
   const row = (...items) => { const d = el('div', { className: 'row' }); d.append(...items); return d; };
-  container.replaceChildren(row(lessonSelect, langSelect, close), note, pictures, row(smaller, zoomLabel, larger), frame, row(prev, where, next));
+  container.replaceChildren(row(lessonSelect, langSelect, close), row(toEditor), phoneTip, note, pictures, row(smaller, zoomLabel, larger), frame, row(prev, where, next));
 
   for (const code of Object.keys(index.languages)) langSelect.append(el('option', { value: code, textContent: code.toUpperCase() }));
   langSelect.value = lang;
@@ -128,6 +132,7 @@ export function openTutorialPanel(container, index, { language, base = document.
   prev.addEventListener('click', () => { page--; show(); });
   next.addEventListener('click', () => { page++; show(); });
   close.addEventListener('click', () => onClose());
+  toEditor.addEventListener('click', () => onHide());
   pictures.addEventListener('click', () => {
     const { folder } = lessons()[lesson];
     addPictures((index.pictures[folder] || []).map((name) => ({ name, url: `${root}pictures/${folder}/${name}` })));
