@@ -12,6 +12,7 @@ import { openListEditor } from './list_editor.js';
 import { openRoomEditor } from './room_editor.js';
 import { openSpriteEditor } from './sprite_editor.js';
 import { openBackgroundEditor } from './background_editor.js';
+import { openFontEditor } from './font_editor.js';
 import { ACCEPT, IMAGE_TYPES, drawNewBackground, drawNewSprite, importFile, kindOfFile } from './asset_import.js';
 import { browserProbe, browserThumbnail } from './image_probe.js';
 import { newProject } from './new_project.js';
@@ -32,7 +33,7 @@ import { pythonOfflineState, downloadPython } from './python_offline.js';
 const $ = (id) => document.getElementById(id);
 const state = { theme: null, drawers: null, tabs: [], activeTab: null, unsaved: new Set(), tree: { selected: null, collapsed: new Set(), filter: '' }, pictures: new Map(), panes: null, project: null, store: null, autosaver: null, actions: [], actionsReady: null, game: null, editions: null, events: null, editor: null, editTicket: 0, tutorial: null, overlay: null, picturesAs: 'sprites' };
 const LANGUAGE_KEY = 'pygm-web-language';
-const CREATABLE = ['objects', 'rooms'];
+const CREATABLE = ['objects', 'rooms', 'fonts'];
 
 function say(text, kind = 'info') {
   const el = $('status');
@@ -80,7 +81,7 @@ function renderAssets() {
   $('assetFilter').disabled = !p;
   if (!p) { box.replaceChildren(); return; }
   const assets = assetsOf(p);
-  const OPENERS = { objects: editObject, rooms: editRoom, sprites: editSprite, backgrounds: editBackground };
+  const OPENERS = { objects: editObject, rooms: editRoom, sprites: editSprite, backgrounds: editBackground, fonts: editFont };
   renderTree(box, {
     kinds: TREE_ORDER,
     names: (kind) => assets.names(kind),
@@ -95,7 +96,7 @@ function renderAssets() {
     onAdd: (kind) => {
       if (!CREATABLE.includes(kind)) { pickFiles(); return; }        // sounds come from files
       assetAction(() => {
-        const name = window.prompt(t(`newName_${kind}`), assets.uniqueName(kind, kind === 'rooms' ? 'room' : 'obj_'));
+        const name = window.prompt(t(`newName_${kind}`), assets.uniqueName(kind, { rooms: 'room', fonts: 'font_' }[kind] || 'obj_'));
         if (name !== null) assets.create(kind, name);
       });
     },
@@ -190,6 +191,9 @@ function renderProperties() {
       if (body.parent) rows.push(['paneParent', body.parent]);
     } else if (sel.kind === 'sounds') {
       rows = [['paneFile', body.file_path || '']];
+    } else if (sel.kind === 'fonts') {
+      rows = [['fontFamily', body.font_name || 'Arial'], ['fontSize', body.size ?? 12],
+        ['paneBold', yesNo(body.bold)], ['paneItalic', yesNo(body.italic)]];
     }
   }
   list($('paneFields'), rows);
@@ -232,7 +236,7 @@ function button(text, onClick) {
 // switching rebuilds it from the project, which the editors keep up to date as they change.
 
 const OPEN_TAB = { objects: (tab) => editObject(tab.name, tab.mode || 'blocks'), rooms: (tab) => editRoom(tab.name), sprites: (tab) => editSprite(tab.name),
-  backgrounds: (tab) => editBackground(tab.name) };
+  backgrounds: (tab) => editBackground(tab.name), fonts: (tab) => editFont(tab.name) };
 
 function addTab(kind, name, mode) {
   const key = `${kind}/${name}`;
@@ -460,6 +464,26 @@ async function editBackground(name) {
     const editor = await openBackgroundEditor(p, assetsOf(p), name, $('blocks'), { onChange: () => changed('backgrounds', name), thumbnail: browserThumbnail });
     if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }
     state.editor = Object.assign(editor, { mode: 'background' });
+    say('');
+  } catch (e) {
+    closeEditor();
+    say(t('editorFailed', { detail: e.message }), 'error');
+  }
+}
+
+/** A font tab (font_editor.js): family, size, bold, italic and a sample line, as the desktop's font editor. */
+function editFont(name) {
+  const p = state.project;
+  closeEditor();
+  $('editorArea').hidden = false;
+  $('editorTitle').textContent = t('editingFont', { name });
+  select('fonts', name);
+  addTab('fonts', name);
+  $('tabBlocks').hidden = $('tabList').hidden = true;
+  ++state.editTicket;
+  try {
+    const editor = openFontEditor(p, assetsOf(p), name, $('blocks'), { onChange: () => changed('fonts', name) });
+    state.editor = Object.assign(editor, { mode: 'font' });
     say('');
   } catch (e) {
     closeEditor();

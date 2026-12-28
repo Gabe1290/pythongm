@@ -14,6 +14,7 @@ const NESTED = ['then_actions', 'else_actions', 'sub_actions', 'actions'];
 const KEYS_BY_KIND = {
   sprites: ['sprite'], sounds: ['sound', 'music'], rooms: ['room'],
   objects: ['object', 'target_object', 'object_type'], backgrounds: [],
+  fonts: ['font'],                                    // Set Draw Font (its parameter is declared as plain text)
 };
 // the declared parameter type that means "a name of this kind"
 const TYPE_BY_KIND = { sprites: 'sprite', sounds: 'sound', rooms: 'room', objects: 'object' };

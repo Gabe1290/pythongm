@@ -215,6 +215,13 @@
     .paintSide label > span { overflow-wrap: break-word; }
     .bgSettings { margin: .6rem 0; padding: .1rem .5rem .4rem; border: 1px solid var(--border); border-radius: .3rem; min-width: 0; }
     .bgSettings legend { padding: 0 .3rem; }
+    .fontEditor { padding: .75rem; display: flex; flex-direction: column; gap: .5rem; max-width: 36rem; }
+    .fontRow { display: flex; align-items: center; gap: .5rem; }
+    .fontRow > span:first-child { min-width: 9rem; }
+    .fontRow .fontFamily { flex: 1; min-width: 0; }
+    .fontRow .fontSize { width: 5rem; }
+    .fontSample { margin: .5rem 0 0; padding: 1rem; min-height: 4rem; border: 1px solid var(--border); border-radius: .3rem;
+      background: var(--input); color: var(--text); overflow-wrap: anywhere; text-align: center; }
     .bgLarge { display: flex; gap: .75rem; align-items: flex-start; }
     .repeatDialog { background: var(--surface); color: inherit; border: 1px solid var(--border-strong); border-radius: .4rem; max-width: 95vw; max-height: 95vh; }
     .repeatDialog h2 { margin: 0 0 .4rem; font-size: 1.1rem; }

@@ -1,4 +1,4 @@
-// The asset list of an open project: objects, sprites, rooms, sounds, backgrounds -- list, create, rename, delete.
+// The asset list of an open project: objects, sprites, rooms, sounds, backgrounds, fonts -- list, create, rename, delete.
 //
 // A project stores an asset twice: a summary in project.json and (for rooms, objects, sprites) the full body in
 // <kind>/<name>.json. This model works on the MERGED body (what the engine and the desktop see, via the kernels in
@@ -11,11 +11,11 @@ import { validateNewAssetName, uniqueAssetName } from './asset_name.js';
 import { KNOWN_FILE_KEYS, MERGERS } from './project_merge.js';
 import { findReferences, paramTypesFrom, renameReferences } from './references.js';
 
-export const KINDS = ['objects', 'sprites', 'rooms', 'sounds', 'backgrounds'];
+export const KINDS = ['objects', 'sprites', 'rooms', 'sounds', 'backgrounds', 'fonts'];
 const SIDE_KINDS = ['objects', 'rooms', 'sprites'];
 // The HTML5 game keeps both in one table, so a sprite and a background may not share a name.
 const PICTURES = ['sprites', 'backgrounds'];
-const SINGULAR = { objects: 'object', rooms: 'room', sprites: 'sprite', sounds: 'sound', backgrounds: 'background' };
+const SINGULAR = { objects: 'object', rooms: 'room', sprites: 'sprite', sounds: 'sound', backgrounds: 'background', fonts: 'font' };
 
 const te = new TextEncoder();
 const td = new TextDecoder();
@@ -30,6 +30,8 @@ export class AssetError extends Error {
 const TEMPLATES = {
   objects: (name) => ({ name, sprite: '', visible: true, solid: false, persistent: false, asset_type: 'object', imported: true, events: {} }),
   rooms: (name) => ({ name, width: 640, height: 480, background_color: '#87CEEB', views_enabled: false, instances: [], asset_type: 'room', imported: true }),
+  // core/asset_manager.py create_asset("fonts"): a reference to an installed font, kept in project.json only
+  fonts: (name) => ({ name, asset_type: 'font', imported: true, font_name: 'Arial', size: 12, bold: false, italic: false, charset: 'ascii' }),
 };
 
 export class Assets {
@@ -125,11 +127,16 @@ export class Assets {
     return findReferences(this._context(), kind, name).map(({ holderKind, holder, where }) => ({ holderKind, holder, where }));
   }
 
-  /** New object or room (pictures and sounds: asset_import.js). Returns the name used. */
+  /** New object, room or font (pictures and sounds: asset_import.js). Returns the name used. */
   create(kind, rawName) {
     if (!TEMPLATES[kind]) throw new AssetError('kind', `cannot create a ${kind} asset here`);
     const v = this.validateNewName(kind, rawName);
     if (!v.valid) throw new AssetError(v.code, v.message);
+    if (!SIDE_KINDS.includes(kind)) {             // a font: its project.json entry is the whole asset
+      this._bucket(kind)[v.name] = { ...TEMPLATES[kind](v.name), created: this.now(), modified: this.now() };
+      this.project.touch();
+      return v.name;
+    }
     this._bucket(kind)[v.name] = {};              // reserves the position; commit() writes the real entry
     this._loaded(kind).set(v.name, TEMPLATES[kind](v.name));
     this.touched.add(`${kind}/${v.name}`);
