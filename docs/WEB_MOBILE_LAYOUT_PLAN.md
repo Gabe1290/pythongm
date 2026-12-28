@@ -107,11 +107,16 @@ arrows, and the PWA install.
   *Done 2026-12-28:* the touch rules sit at the END of the style sheet (an id rule later in the sheet,
   such as `#assetFilter`, otherwise wins). The 44 px toolbar buttons moved to U2: alone they wrapped the
   iPhone SE toolbar onto more rows and pushed Test Game's arrows off the screen.
-- [ ] **U2 One-row toolbar (D3).** It moves the buttons into ☰ on a phone and back when the screen grows
+- [x] **U2 One-row toolbar (D3).** It moves the buttons into ☰ on a phone and back when the screen grows
   (rotating the phone), with no lost handlers. Tests:
   - toolbar height ≤ 56 px on all three phones;
   - every moved button still works from ☰;
   - the Test Game frame on an iPhone SE gets at least 250 px, against about 72 px today.
+  *Done 2026-12-28:* `web/src/phone_toolbar.js` moves the five buttons into `#menuTools` at the top of the
+  ☰ menu (placeholders keep each button's own place) and adds `body.phone`. On a phone the toolbar is
+  51 px; the menu scrolls inside the screen. The title also hides on any touch screen, so an iPad Mini
+  keeps every button on one row of 44 px buttons. The iPhone SE's Test Game picture went from about 72 to
+  165 px (the frame is about 480 px; the picture is shrunk to leave the arrows on screen).
 - [ ] **U3 Block editor fills the pane (D5).** Flex height, page scroll locked behind it, the shared page's
   compact mode behind a flag. Tests:
   - the frame's bottom is on screen on every phone;

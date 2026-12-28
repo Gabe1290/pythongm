@@ -157,3 +157,86 @@ def test_the_page_reaches_under_a_notch_and_pads_for_it():
     assert "100dvh" in html
     for side in ("top", "left", "right", "bottom"):
         assert f"env(safe-area-inset-{side})" in html, side
+
+
+# ---- U2: a one-row toolbar on a phone ---------------------------------------------------------
+
+MOVED = ["newProject", "open", "exportGame", "import", "lessons"]
+STAYS = ["treeToggle", "save", "play", "propertiesToggle", "menuButton"]
+_WHERE = """(ids) => Object.fromEntries(ids.map(id => { const e = document.getElementById(id);
+  return [id, e.closest('#menuTools') ? 'menu' : (e.closest('#toolbar') ? 'toolbar' : 'elsewhere')]; }))"""
+_TOOLBAR_ORDER = """() => [...document.querySelectorAll('#toolbar > button.tool')].map(b => b.id)"""
+
+
+@browser
+@pytest.mark.parametrize("device,orientation", PHONES + [("iPhone SE", "landscape")])
+def test_a_phone_has_a_one_row_toolbar_with_the_rest_in_the_menu(open_on, device, orientation):
+    page = open_on(device, orientation)
+    m = survey.measure(page)
+    assert m["toolbar"]["height"] <= 56, m["toolbar"]
+    assert m["title"] is None                                             # no room for the title
+    where = page.evaluate(_WHERE, MOVED + STAYS)
+    assert all(where[i] == "menu" for i in MOVED), where
+    assert all(where[i] == "toolbar" for i in STAYS), where
+    for bid in STAYS:
+        box = page.locator(f"#{bid}").bounding_box()
+        assert box["width"] >= 44 and box["height"] >= 44, (bid, box)
+        assert box["x"] >= 0 and box["x"] + box["width"] <= m["innerW"], (bid, box)
+    page.click("#menuButton")
+    names = page.eval_on_selector_all("#menuTools .tool", "bs => bs.map(b => [b.id, b.innerText.trim()])")
+    assert [n[0] for n in names] == MOVED and all(n[1] for n in names), names    # names shown beside icons
+    menu = page.locator("#mainMenu").bounding_box()
+    assert menu["y"] + menu["height"] <= m["innerH"] + 0.5, menu          # the menu scrolls, not the page
+    assert menu["x"] >= 0, menu
+    assert not page.errors, page.errors
+
+
+@browser
+def test_a_button_in_the_menu_works_and_closes_the_menu(open_on):
+    page = open_on("Pixel 5", "portrait")
+    page.click("#menuButton")
+    page.click("#menuTools #lessons")
+    page.wait_for_selector("#tutorial:not([hidden])")
+    assert page.is_hidden("#mainMenu")
+    assert page.get_attribute("#lessons", "aria-pressed") == "true"
+    assert not page.errors, page.errors
+
+
+@browser
+def test_the_buttons_go_back_when_the_screen_grows(open_on):
+    page = open_on("Pixel 5", "portrait")
+    page.set_viewport_size({"width": 1300, "height": 900})                # a tablet-sized window
+    page.wait_for_timeout(200)
+    where = page.evaluate(_WHERE, MOVED)
+    assert all(v == "toolbar" for v in where.values()), where
+    assert page.evaluate(_TOOLBAR_ORDER) == ["newProject", "open", "save", "play", "stop", "exportGame",
+                                             "import", "lessons", "treeToggle", "propertiesToggle"]
+    assert page.is_hidden("#menuTools")
+    page.set_viewport_size({"width": 393, "height": 727})                 # and come back on a phone
+    page.wait_for_timeout(200)
+    assert all(v == "menu" for v in page.evaluate(_WHERE, MOVED).values())
+
+
+@browser
+def test_a_tablet_keeps_every_button_on_a_one_row_toolbar(open_on):
+    page = open_on("iPad Mini", "portrait")
+    m = survey.measure(page)
+    assert m["toolbar"]["height"] <= 60, m["toolbar"]
+    assert all(v == "toolbar" for v in page.evaluate(_WHERE, MOVED).values())
+
+
+@browser
+def test_test_game_gets_room_on_the_smallest_phone(open_on):
+    page = open_on("iPhone SE", "portrait")
+    page.evaluate("document.querySelector('#play').click()")
+    page.wait_for_selector("#game iframe")
+    frame = next(f for f in page.frames if f != page.main_frame)
+    frame.wait_for_function("window.game && game.currentRoom", timeout=20000)
+    page.wait_for_timeout(500)
+    canvas = frame.evaluate("document.getElementById('gameCanvas').getBoundingClientRect().height")
+    assert canvas >= 150, canvas                                          # was ~72 px with a 3-row toolbar
+
+
+def test_the_phone_query_is_the_plans():
+    js = (ROOT / "web" / "src" / "phone_toolbar.js").read_text(encoding="utf-8")
+    assert "export const PHONE_QUERY = '(max-width: 640px), (max-height: 500px) and (pointer: coarse)';" in js

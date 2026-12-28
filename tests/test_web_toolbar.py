@@ -29,7 +29,7 @@ def test_groups_follow_the_desktop_toolbar():
 def test_every_tool_has_an_icon_and_the_language_lives_in_the_menu():
     for tool in TOOLS:
         assert re.search(rf"^\s*{tool}: svg\(", ICONS, re.M), tool
-    menu = re.search(r'<div id="mainMenu".*?</div>', INDEX, re.S).group(0)
+    menu = re.search(r'<div id="mainMenu".*?</header>', INDEX, re.S).group(0)   # it holds #menuTools first
     assert 'id="language"' in menu and 'id="autosave"' in menu
     footer = re.search(r"<footer.*?</footer>", INDEX, re.S).group(0)
     assert "autosave" not in footer

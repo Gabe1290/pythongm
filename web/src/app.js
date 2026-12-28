@@ -19,6 +19,7 @@ import { openTutorialPanel } from './tutorial_panel.js';
 import { setupPanes } from './panes.js';
 import { setupTheme, THEMES } from './theme.js';
 import { setupDrawers } from './drawers.js';
+import { setupPhoneToolbar } from './phone_toolbar.js';
 import { ICONS } from './icons.js';
 import { renderTree, TREE_ORDER } from './asset_tree.js';
 import { validateNewAssetName } from './asset_name.js';
@@ -960,6 +961,7 @@ async function init() {
     panes: { tree: $('treePane'), properties: $('properties') },
     keepOpenInside: () => [$('treeMenu')],           // the tree's context menu belongs to the drawer
   });
+  state.phoneToolbar = setupPhoneToolbar({ holder: $('menuTools') });
   applyTexts();
   render();                                        // the page is usable text before the storage backend answers
   state.languageReady = loadLanguageData(getLanguage());
@@ -992,6 +994,7 @@ async function init() {
   $('paneDelete').addEventListener('click', () => { const s = state.tree.selected; if (s) deleteAsset(s.kind, s.name); });
   $('assetFilter').addEventListener('input', () => { state.tree.filter = $('assetFilter').value; renderAssets(); });
   $('menuButton').addEventListener('click', () => setMenu($('mainMenu').hidden));
+  $('menuTools').addEventListener('click', (e) => { if (e.target.closest('.tool')) setMenu(false); });   // a moved button
   document.addEventListener('click', (e) => { if (!e.target.closest?.('.menuWrap')) setMenu(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('mainMenu').hidden) { setMenu(false); $('menuButton').focus(); return; }

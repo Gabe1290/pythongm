@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "420239b886a8f1c8",
- "bytes": 5624926,
+ "version": "10d7e20c3de114a7",
+ "bytes": 5628253,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -1615,8 +1615,8 @@
   },
   {
    "path": "index.html",
-   "size": 24873,
-   "sha256": "a839807ecd90b1c9b7b43db839b2439dc8ba007733be4dfcb839cf8857335271"
+   "size": 26082,
+   "sha256": "1d974a824cfc5d7ab7bed94257530dcbb3b5cc633ec033034ab68aeb082a844d"
   },
   {
    "path": "manifest.webmanifest",
@@ -1625,8 +1625,8 @@
   },
   {
    "path": "src/app.js",
-   "size": 47643,
-   "sha256": "975aece136ccc37d0dcd801a17c7d2cc1aefef8dcb30b1c3ec8e1d3a94f74117"
+   "size": 47892,
+   "sha256": "e92de9a4037633b2d1d44423f3de1b27558d1a5f6d8a75b9e5557d27d5db0c39"
   },
   {
    "path": "src/asset_import.js",
@@ -1807,6 +1807,11 @@
    "path": "src/panes.js",
    "size": 3970,
    "sha256": "5494e5d59347e143611c8d1461a1d5b945bb17891261f25a8ad0fad8fc533d10"
+  },
+  {
+   "path": "src/phone_toolbar.js",
+   "size": 1869,
+   "sha256": "729e70c600a5459506e94a69fc69cbd4d34080ad19bf1a1eace1e497b45b070d"
   },
   {
    "path": "src/picture_file.js",

@@ -242,6 +242,20 @@
       #tabs .tabClose { min-width: 2.5rem; min-height: 2.5rem; padding: 0 .6rem; font-size: 1.25rem; }
       #treeMenu [role=menuitem] { padding: .7rem 1rem; font-size: 1rem; }
     }
+    /* Mobile U2 (D3): a one-row toolbar on a phone (src/phone_toolbar.js adds body.phone and moves New, Open,
+       Export, Import and Lessons into the ☰ menu, where they show their names). */
+    body.phone #toolbar { flex-wrap: nowrap; gap: .25rem; padding-top: max(.2rem, env(safe-area-inset-top)); padding-bottom: .2rem; }
+    body.phone #toolbar h1, body.phone #toolbar .sep, body.phone #offlineMark { display: none; }
+    body.phone #treeToggle { order: -1; }
+    body.phone #mainMenu { max-height: calc(100dvh - 4.5rem); overflow-y: auto; box-sizing: border-box; max-width: calc(100vw - 1rem); }
+    #menuTools { display: flex; flex-direction: column; gap: .1rem; margin: 0 -.4rem .5rem; padding-bottom: .4rem; border-bottom: 1px solid var(--border); }
+    #menuTools[hidden] { display: none; }
+    #toolbar #menuTools .tool { width: 100%; height: 2.75rem; justify-content: flex-start; gap: .7rem; padding: 0 .5rem; }
+    #menuTools .tool .label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+    @media (pointer: coarse) {
+      #toolbar .tool { width: 2.75rem; height: 2.75rem; }
+      #toolbar h1 { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -269,6 +283,7 @@
   <div class="menuWrap">
     <button id="menuButton" class="tool" type="button" aria-expanded="false" aria-controls="mainMenu"></button>
     <div id="mainMenu" hidden>
+      <div id="menuTools" hidden></div>
       <label><span id="languageLabel"></span><select id="language"></select></label>
       <label><span id="themeLabel"></span><select id="theme"></select></label>
       <p id="autosave" class="muted"></p>
