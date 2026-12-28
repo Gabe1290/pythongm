@@ -245,6 +245,7 @@ export default {
   paintHint_rectangle: 'Dessiner un rectangle (R)',
   paintHint_ellipse: 'Dessiner une ellipse (O)',
   paintHint_select: 'Sélection rectangulaire (S)',
+  paintMore: 'Plus de réglages',
   paintSize: 'Taille',
   paintSizeHint: 'Largeur du pinceau en pixels',
   paintFilled: 'Plein',

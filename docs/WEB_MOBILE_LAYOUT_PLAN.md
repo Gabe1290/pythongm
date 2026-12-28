@@ -142,10 +142,16 @@ arrows, and the PWA install.
   panel itself, in the interface language, shown only on a phone, so no lesson page had to change. Three
   new words in all ten catalogs. The panel's "written for the desktop" note now has its own class
   (`desktopNote`): `test_web_tutorials` found it as the first `p.muted`, which the tip had become.
-- [ ] **U6 Drawing editors (D7)**, sprite and background. Tests:
+- [x] **U6 Drawing editors (D7)**, sprite and background. Tests:
   - the canvas is at least 90 % of the width on a phone;
   - every tool can be reached;
   - a stroke still draws (the existing paint tests, run at phone size).
+  *Done 2026-12-28:* tools and colours are two strips that scroll sideways, with **More ▸** (one new word) at
+  the end of the colours; it unfolds the settings and the frames. The computer's column order is kept
+  (the phone order uses CSS `order`). The drawing went from 162 to about 290 px on an iPhone SE. Also
+  fixed: since U4, a picture editor opened after an object kept an empty Blocks/List bar (on a phone a
+  stray **Properties ▸**, on a computer 12 px of margin). The U4 test had missed it because Playwright's
+  `is_hidden()` accepts a 0-px element; it now checks the computed `display`.
 - [ ] **U7 Room editor (D8).** Tests:
   - the button row is one line;
   - with Move on, a finger drag scrolls and adds no instance;

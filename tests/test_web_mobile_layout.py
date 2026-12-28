@@ -371,7 +371,9 @@ def test_a_computer_shows_the_settings_and_no_fold_button(open_on):
     _open_person(page)
     assert page.is_hidden("#propsToggle") and page.is_visible("#objectProps select[data-prop=sprite]")
     survey.open_asset(page, "sprites")
-    assert page.is_hidden("#editorArea .editorBar")                     # no empty bar over a picture editor
+    # no empty bar over a picture editor: is_hidden() would also accept a 0-px bar whose margin still pushes
+    # the editor down (a regression U4 shipped and U6 fixed)
+    assert page.evaluate("getComputedStyle(document.querySelector('#editorArea .editorBar')).display") == "none"
 
 
 # ---- U5: the lesson is a sheet over the editor on a phone -------------------------------------------
@@ -457,3 +459,85 @@ def test_the_lesson_words_exist_in_every_language():
         assert "☰" in re.search(r"lessonPhoneTip: '([^']+)'", text).group(1), f.name
     fr = (ROOT / "web" / "src" / "i18n" / "fr.js").read_text(encoding="utf-8")
     assert "lessonToEditor: 'Retour à l’éditeur'" in fr and "Afficher la leçon" in fr
+
+
+# ---- U6: the drawing editors on a phone ------------------------------------------------------------
+
+_PAINT = """() => { const box = (s) => { const e = document.querySelector(s); const r = e.getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height,
+             shown: getComputedStyle(e).display !== 'none' && r.height > 0 }; };
+  return { view: box('.paintView'), tools: box('.paintTools'), swatches: box('.paintSwatches'),
+           more: box('.paintMore'), size: box('.paintSize'), below: box('.paintBelow'),
+           centre: box('#centre'), propsToggle: getComputedStyle(document.getElementById('propsToggle')).display }; }"""
+
+
+def _stroke(page):
+    """Draws a line across the middle of the drawing; True when Undo became possible."""
+    page.click(".paintTools button >> nth=0")                            # the pencil
+    box = page.locator(".paintView canvas").bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    page.mouse.move(x - 20, y)
+    page.mouse.down()
+    for i in range(10):
+        page.mouse.move(x - 20 + 4 * i, y + 2 * i)
+    page.mouse.up()
+    page.wait_for_timeout(200)
+    return page.is_enabled(".paintBar [data-command=undo]")
+
+
+@browser
+@pytest.mark.parametrize("device,orientation", PHONES)
+def test_on_a_phone_the_sprite_editor_gives_the_drawing_the_width(open_on, device, orientation):
+    page = open_on(device, orientation)
+    survey.open_asset(page, "objects", 2500)                             # an object first: its bar must not stay
+    survey.open_asset(page, "sprites")
+    m = page.evaluate(_PAINT)
+    assert m["propsToggle"] == "none", m                                 # no object Properties button here
+    assert m["view"]["width"] >= 0.9 * (m["centre"]["width"] - 32), m     # the full width of the pane
+    assert m["tools"]["height"] <= 50 and m["swatches"]["height"] <= 40, m     # one strip each
+    assert m["more"]["shown"] and not m["size"]["shown"] and not m["below"]["shown"], m
+    if orientation == "portrait":
+        assert m["view"]["height"] >= 250, m
+        assert m["centre"]["bottom"] - m["view"]["bottom"] < 30, m       # reaches the bottom of the pane
+    tools = page.locator(".paintTools button")
+    for i in range(tools.count()):                                       # every tool can be reached (the strip scrolls)
+        tools.nth(i).click()
+        assert tools.nth(i).get_attribute("aria-pressed") == "true", i
+    assert _stroke(page)
+    page.click(".paintMore")
+    m = page.evaluate(_PAINT)
+    assert m["size"]["shown"] and m["below"]["shown"], m                 # settings and frames come back
+    assert page.get_attribute(".paintMore", "aria-expanded") == "true"
+    assert not page.errors, page.errors
+
+
+@browser
+def test_on_a_phone_the_background_editor_folds_its_settings_too(open_on):
+    page = open_on("Pixel 5", "portrait")
+    page.click("#treeToggle")
+    page.once("dialog", lambda d: d.accept("bg_sky"))
+    page.click("#assets section[data-kind=backgrounds] h2 button")
+    page.get_by_role("menuitem", name="Draw a new background").click()
+    page.wait_for_selector(".backgroundEditor .paintView canvas")
+    page.wait_for_timeout(300)
+    m = page.evaluate(_PAINT)
+    assert m["view"]["width"] >= 0.9 * (m["centre"]["width"] - 32) and m["view"]["height"] >= 250, m
+    assert page.is_hidden(".backgroundEditor .bgSettings >> nth=0")
+    page.click(".paintMore")
+    assert page.is_visible(".backgroundEditor .bgSettings >> nth=0")
+    assert not page.errors, page.errors
+
+
+@browser
+def test_a_computer_keeps_the_tool_column(open_on):
+    page = open_on(None, "computer")
+    survey.open_asset(page, "sprites")
+    m = page.evaluate(_PAINT)
+    assert not m["more"]["shown"] and m["size"]["shown"] and m["below"]["shown"], m
+    assert m["tools"]["width"] < 190 and m["view"]["left"] > m["tools"]["right"], m
+
+
+def test_the_more_word_exists_in_every_language():
+    import re
+    for f in sorted((ROOT / "web" / "src" / "i18n").glob("*.js")):
+        assert re.search(r"\bpaintMore: '[^']+'", f.read_text(encoding="utf-8")), f.name

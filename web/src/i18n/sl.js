@@ -246,6 +246,7 @@ export default {
   paintHint_rectangle: 'Nariši pravokotnik (R)',
   paintHint_ellipse: 'Nariši elipso (O)',
   paintHint_select: 'Pravokotna izbira (S)',
+  paintMore: 'Več',
   paintSize: 'Velikost',
   paintSizeHint: 'Širina čopiča v pikslih',
   paintFilled: 'Zapolnjeno',

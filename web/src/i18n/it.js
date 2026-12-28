@@ -245,6 +245,7 @@ export default {
   paintHint_rectangle: 'Disegna rettangolo (R)',
   paintHint_ellipse: 'Disegna ellisse (O)',
   paintHint_select: 'Selezione rettangolare (S)',
+  paintMore: 'Altro',
   paintSize: 'Dimensione',
   paintSizeHint: 'Larghezza del pennello in pixel',
   paintFilled: 'Pieno',

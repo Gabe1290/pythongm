@@ -278,6 +278,26 @@
     #lessonShow { padding: .25rem .7rem; font-size: .9rem; margin: .1rem 0; }
     body.phone #statusbar { align-items: center; }
     body.phone.lessonAway #statusbar #summary { display: none; }
+    /* Mobile U6 (D7): on a phone the drawing editors put the tools and the colours in two strips above the
+       drawing (they scroll sideways), fold the settings behind "More", and give the drawing the full width. */
+    .paintMore { display: none; }
+    body.phone #blocks > .spriteEditor, body.phone #blocks > .backgroundEditor { height: 100%; display: flex; flex-direction: column; }
+    body.phone #blocks > .spriteEditor > .paintEditor, body.phone #blocks > .backgroundEditor > .paintEditor { flex: 1; min-height: 0; height: auto; }
+    body.phone .paintEditor, body.phone .bgLarge { flex-direction: column; height: 100%; min-height: 18rem; gap: .4rem; }
+    body.phone .paintSide { width: auto; flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; overflow: visible; }
+    body.phone .paintSide[data-more] { max-height: 40vh; overflow-y: auto; }
+    body.phone .paintSide > * { order: 3; flex: 1 1 100%; }
+    body.phone .paintSide > .paintTools { order: 0; }
+    body.phone .paintSide > .paintSwatches { order: 1; flex: 1 1 0; min-width: 0; }
+    body.phone .paintSide > .paintMore { order: 2; flex: none; display: block; padding: .35rem .6rem; white-space: nowrap; }
+    body.phone .paintEditor:not(:has(> .paintSide[data-more])) .paintBelow { display: none; }
+    body.phone .paintSide:not([data-more]) > :not(.paintTools):not(.paintSwatches):not(.paintMore) { display: none; }
+    body.phone .paintTools, body.phone .paintSwatches { display: flex; overflow-x: auto; gap: 3px; flex: none; }
+    body.phone .paintTools > *, body.phone .paintSwatches > * { flex: none; }
+    body.phone .paintSwatch { width: 36px; height: 30px; }
+    body.phone .paintMain { min-height: 0; }
+    body.phone .paintBar { flex-wrap: nowrap; overflow-x: auto; flex: none; }
+    body.phone .paintGroup { flex-wrap: nowrap; flex: none; }
     @media (pointer: coarse) {
       #toolbar .tool { width: 2.75rem; height: 2.75rem; }
       #toolbar h1 { display: none; }

@@ -246,6 +246,7 @@ export default {
   paintHint_rectangle: 'Намалювати прямокутник (R)',
   paintHint_ellipse: 'Намалювати еліпс (O)',
   paintHint_select: 'Прямокутне виділення (S)',
+  paintMore: 'Ще',
   paintSize: 'Розмір',
   paintSizeHint: 'Ширина пензля в пікселях',
   paintFilled: 'Заповнений',

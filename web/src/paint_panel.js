@@ -81,11 +81,21 @@ export function createPaintEditor({ picture, onChange = () => {}, overlay = null
   const labelled = (text, input) => el('label', {}, el('span', { textContent: text }), input);
   const bar = el('div', { className: 'paintBar' }, group(undo, redo), group(copy, cut, paste, remove, all),
     group(mirrorH, mirrorV), group(grid, smaller, zoom, larger));
+  // On a phone (docs/WEB_MOBILE_LAYOUT_PLAN.md D7) the tools and the colours are two strips above the drawing,
+  // and the settings fold behind "More" (index.html's CSS; the button only shows there).
+  const more = el('button', { type: 'button', className: 'paintMore' });
+  more.setAttribute('aria-expanded', 'false');
+  const showMore = (open) => {
+    if (open) side.dataset.more = ''; else delete side.dataset.more;
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = `${t('paintMore')} ${open ? '▾' : '▸'}`;
+  };
+  more.addEventListener('click', () => showMore(!('more' in side.dataset)));
   const side = el('div', { className: 'paintSide' },
     el('div', { className: 'paintTools' }, ...toolButtons.values()),
     labelled(t('paintSize'), size), labelled(t('paintFilled'), filled),
     el('div', { className: 'paintSwatches' }, ...swatches),
-    labelled(t('paintColor'), color), labelled(t('paintOpacity'), opacity), share);
+    labelled(t('paintColor'), color), labelled(t('paintOpacity'), opacity), share, more);
   const below = el('div', { className: 'paintBelow' });
   const element = el('div', { className: 'paintEditor' }, side, el('div', { className: 'paintMain' }, bar, canvas.element, below));
 
@@ -98,6 +108,7 @@ export function createPaintEditor({ picture, onChange = () => {}, overlay = null
     zoom.textContent = `${canvas.zoom}x`;
   }
   useColor();
+  showMore(false);
   ready = true;
   update();
   /** One more button in the bar, for what only one of the editors can do. */

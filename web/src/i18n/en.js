@@ -246,6 +246,7 @@ export default {
   paintHint_rectangle: 'Draw rectangle (R)',
   paintHint_ellipse: 'Draw ellipse (O)',
   paintHint_select: 'Rectangle selection (S)',
+  paintMore: 'More',
   paintSize: 'Size',
   paintSizeHint: 'Brush width in pixels',
   paintFilled: 'Filled',

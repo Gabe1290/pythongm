@@ -246,6 +246,7 @@ export default {
   paintHint_rectangle: 'Нарисовать прямоугольник (R)',
   paintHint_ellipse: 'Нарисовать эллипс (O)',
   paintHint_select: 'Прямоугольное выделение (S)',
+  paintMore: 'Ещё',
   paintSize: 'Размер',
   paintSizeHint: 'Ширина кисти в пикселях',
   paintFilled: 'Заполненный',

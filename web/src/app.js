@@ -357,6 +357,7 @@ function closeEditor() {
   state.editor = null;
   $('editorArea').hidden = true;
   $('objectProps').replaceChildren();
+  $('propsToggle').hidden = true;                  // a picture or room editor has no object settings
   renderProperties();
 }
 

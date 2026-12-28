@@ -245,6 +245,7 @@ export default {
   paintHint_rectangle: 'Rechteck zeichnen (R)',
   paintHint_ellipse: 'Ellipse zeichnen (O)',
   paintHint_select: 'Rechteckauswahl (S)',
+  paintMore: 'Mehr',
   paintSize: 'Größe',
   paintSizeHint: 'Pinselbreite in Pixeln',
   paintFilled: 'Gefüllt',

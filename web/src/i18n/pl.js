@@ -246,6 +246,7 @@ export default {
   paintHint_rectangle: 'Rysuj prostokąt (R)',
   paintHint_ellipse: 'Rysuj elipsę (O)',
   paintHint_select: 'Zaznaczenie prostokątne (S)',
+  paintMore: 'Więcej',
   paintSize: 'Rozmiar',
   paintSizeHint: 'Szerokość pędzla w pikselach',
   paintFilled: 'Wypełnione',
