@@ -99,11 +99,14 @@ arrows, and the PWA install.
   *Done 2026-12-28:* the guard pins a one-row 47 px toolbar with the title and every button, tree 250 /
   properties 300 / lesson 448 px (the widths come from `web/src/panes.js` DEFAULTS, not the CSS), the
   Blockly frame at 578 px with its border, the paint tool column at 184 px. Mutation-checked.
-- [ ] **U1 Viewport and touch basics.**
+- [x] **U1 Viewport and touch basics.**
   - `100dvh` (with a `100vh` fallback).
   - Under `pointer: coarse`: fields at 16 px (no iOS zoom), 44 px buttons and tree rows, a bigger tab close
     button.
   - `env(safe-area-inset-*)` padding so a notched iPhone does not cover the toolbar or the status bar.
+  *Done 2026-12-28:* the touch rules sit at the END of the style sheet (an id rule later in the sheet,
+  such as `#assetFilter`, otherwise wins). The 44 px toolbar buttons moved to U2: alone they wrapped the
+  iPhone SE toolbar onto more rows and pushed Test Game's arrows off the screen.
 - [ ] **U2 One-row toolbar (D3).** It moves the buttons into ☰ on a phone and back when the screen grows
   (rotating the phone), with no lost handlers. Tests:
   - toolbar height ≤ 56 px on all three phones;

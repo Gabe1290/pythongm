@@ -105,3 +105,55 @@ def test_a_computer_keeps_todays_layout(open_on):
     assert m["tutorial"]["width"] == 448 and m["tutorial"]["right"] == 1500, m["tutorial"]
     assert m["centre"]["width"] > 400, m["centre"]                        # the editor stays beside the lesson
     assert not page.errors, page.errors
+
+
+# ---- U1: viewport and touch basics -------------------------------------------------------------
+
+PHONES = [("iPhone SE", "portrait"), ("Pixel 5", "portrait"), ("Pixel 5", "landscape")]
+
+_TOUCH_SIZES = """() => {
+  const h = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect() : null; };
+  const fs = (sel) => parseFloat(getComputedStyle(document.querySelector(sel)).fontSize);
+  return { coarse: matchMedia('(pointer: coarse)').matches,
+           shellH: h('#shell').height, innerH: innerHeight,
+           filterFont: fs('#assetFilter'), tool: h('#save').height, toolW: h('#save').width,
+           treeRow: h('#assets section[data-kind=objects] li').height,
+           cat: h('#assets section[data-kind=objects] h2').height,
+           close: h('#tabs .tabClose'), tab: h('#tabs [role=tab]').height };
+}"""
+
+
+@browser
+@pytest.mark.parametrize("device,orientation", PHONES)
+def test_a_phone_gets_touch_sized_targets_and_16px_fields(open_on, device, orientation):
+    page = open_on(device, orientation)
+    survey.open_asset(page, "objects", 2500)
+    page.evaluate("document.querySelector('#treeToggle').click()")         # the tree is a drawer on a phone
+    page.wait_for_timeout(200)
+    m = page.evaluate(_TOUCH_SIZES)
+    assert m["coarse"], m
+    assert abs(m["shellH"] - m["innerH"]) < 1, m                          # the frame is the visible height
+    assert m["filterFont"] >= 16, m                                       # iOS does not zoom on focus
+    assert m["treeRow"] >= 44 and m["cat"] >= 44, m
+    assert m["close"]["width"] >= 40 and m["close"]["height"] >= 40, m
+    for sel in ("#objectProps select", "#paneEditorFields input, #paneEditorFields select"):
+        for size in page.eval_on_selector_all(sel, "els => els.map(e => parseFloat(getComputedStyle(e).fontSize))"):
+            assert size >= 16, (sel, size)
+    assert not page.errors, page.errors
+
+
+@browser
+def test_a_mouse_keeps_the_small_sizes(open_on):
+    page = open_on(None, "computer")
+    survey.open_asset(page, "objects", 2500)
+    m = page.evaluate(_TOUCH_SIZES)
+    assert not m["coarse"]
+    assert m["tool"] < 36 and m["treeRow"] < 30 and m["filterFont"] < 16, m
+
+
+def test_the_page_reaches_under_a_notch_and_pads_for_it():
+    html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    assert "viewport-fit=cover" in html
+    assert "100dvh" in html
+    for side in ("top", "left", "right", "bottom"):
+        assert f"env(safe-area-inset-{side})" in html, side
