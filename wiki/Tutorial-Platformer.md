@@ -410,6 +410,7 @@ Game**.
 | Player falls through ground | Check that `obj_ground` has "Solid" checked |
 | Player can't jump | Verify the Key Press → Up Arrow event exists and Set Vertical Speed is negative |
 | Player keeps rising after landing | Make sure Collision with obj_ground has a Stop Movement action |
+| Player lands, then drops through the ground a moment later | Gravity keeps adding to the vertical speed while the player stands on the ground, and once it is larger than the ground is thick the player jumps past it. Keep the Stop Movement action in Collision with obj_ground (or use Set Vertical Speed 0 there), and don't leave that event empty |
 | Jump feels floaty | Increase Set Gravity's Gravity value, or make Set Vertical Speed's jump value more negative |
 | Jump feels too weak | Decrease Set Gravity's Gravity value, or make Set Vertical Speed's jump value more negative |
 

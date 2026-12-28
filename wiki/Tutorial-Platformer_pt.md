@@ -412,6 +412,7 @@ Lives** → **Output** → **Mostrar mensagem** (`Game Over!`) → **Jogo** →
 | O jogador cai através do chão | Verifique se `obj_ground` tem "Solid" marcado |
 | O jogador não consegue saltar | Verifique se o evento Key Press → Up Arrow existe e se Definir velocidade vertical é negativo |
 | O jogador continua subindo após a aterrissagem | Certifique-se de que Collision with obj_ground tem uma ação Parar movimento |
+| O jogador aterrissa e, pouco depois, atravessa o chão | A gravidade continua aumentando a velocidade vertical enquanto o jogador está parado no chão; quando ela passa da espessura do chão, o jogador o atravessa. Mantenha a ação Parar movimento em Collision with obj_ground (ou use ali Definir velocidade vertical como 0) e não deixe esse evento vazio |
 | O salto parece flutuante | Aumente o valor Gravity de Definir gravidade, ou torne o valor de salto de Definir velocidade vertical mais negativo |
 | O salto parece fraco demais | Diminua o valor Gravity de Definir gravidade, ou torne o valor de salto de Definir velocidade vertical mais negativo |
 

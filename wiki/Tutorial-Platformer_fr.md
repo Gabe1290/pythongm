@@ -413,6 +413,7 @@ fois que les vies atteignent réellement 0. Ajoutez cet événement à
 | Le joueur tombe à travers le sol | Vérifiez que `obj_ground` a "Solide" coché |
 | Le joueur ne peut pas sauter | Vérifiez que l'événement Key Press → Up Arrow existe et que Définir la vitesse verticale est négatif |
 | Le joueur continue de monter après l'atterrissage | Assurez-vous que Collision avec obj_ground a une action Arrêter le mouvement |
+| Le joueur atterrit, puis traverse le sol un peu plus tard | La gravité continue d'augmenter la vitesse verticale pendant que le joueur est posé sur le sol ; dès qu'elle dépasse l'épaisseur du sol, le joueur passe au travers. Gardez l'action Arrêter le mouvement dans Collision avec obj_ground (ou mettez-y Définir la vitesse verticale à 0) et ne laissez pas cet événement vide |
 | Le saut paraît flottant | Augmentez la valeur Gravity de Définir la gravité, ou rendez la valeur de saut de Définir la vitesse verticale plus négative |
 | Le saut paraît trop faible | Diminuez la valeur Gravity de Définir la gravité, ou rendez la valeur de saut de Définir la vitesse verticale plus négative |
 

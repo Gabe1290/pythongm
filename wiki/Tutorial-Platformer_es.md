@@ -412,6 +412,7 @@ que las vidas llegan realmente a 0. Añade ese evento a
 | El jugador cae a través del suelo | Comprueba que `obj_ground` tiene "Solid" marcado |
 | El jugador no puede saltar | Verifica que el evento Key Press → Up Arrow existe y que Establecer velocidad vertical es negativo |
 | El jugador sigue subiendo tras aterrizar | Asegúrate de que Collision with obj_ground tiene una acción Detener movimiento |
+| El jugador aterriza y poco después atraviesa el suelo | La gravedad sigue aumentando la velocidad vertical mientras el jugador está sobre el suelo; cuando supera el grosor del suelo, el jugador lo atraviesa. Mantén la acción Detener movimiento en Collision with obj_ground (o usa ahí Establecer velocidad vertical a 0) y no dejes ese evento vacío |
 | El salto se siente flotante | Aumenta el valor Gravity de Establecer gravedad, o haz el valor de salto de Establecer velocidad vertical más negativo |
 | El salto se siente demasiado débil | Disminuye el valor Gravity de Establecer gravedad, o haz el valor de salto de Establecer velocidad vertical más negativo |
 

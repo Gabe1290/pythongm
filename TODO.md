@@ -2001,17 +2001,20 @@ lines rather than matching their text.
 - ~~**No target runs Intersect Boundary.**~~ **DONE 2026-12-26** on all three targets
   (`docs/FOLLOWUPS_2026-12-26_PLAN.md` B0-B4): fires once on the step the picture starts crossing a room
   edge, just before Outside Room; `tests/test_intersect_boundary.py`. Found 2026-12-25 (K6b).
-- **HTML5's Outside Room ignores the sprite origin** (found 2026-12-26, plan B0): `engine.js` step 5b
-  tests the box at `inst.x`, while the desktop and Kivy use `x - origin_x`. So a centred sprite's Outside
-  Room fires half a sprite late on one side and early on the other in a browser. Not fixed yet: a
-  one-line change, but it moves when existing HTML5 games wrap or destroy objects.
+- ~~**HTML5's Outside Room ignores the sprite origin**~~ **DONE 2026-12-28** (found 2026-12-26, plan B0):
+  `engine.js` step 5b now tests the picture at `x - origin_x` / `y - origin_y`, as the desktop and Kivy do,
+  so a centred sprite's Outside Room no longer fires half a sprite late on one side and early on the other
+  in a browser; `tests/test_html5_outside_room_origin.py` (cases checked against the desktop's own answer).
 - ~~**A falling instance hangs up to a pixel above the floor**~~ **DONE 2026-12-26** (`docs/FOLLOWUPS_2026-12-26_PLAN.md`
   C0-C3): the blocked-move slide now finishes the last fraction on the desktop, Kivy and HTML5 (which had no slide at
   all), so the collision box rests exactly on the floor; `tests/test_landing_flush.py`. Found with it and fixed: the
   Kivy export dropped EMPTY collision events, so a solid never blocked such a pair on Android/iOS (all twelve raycast
   examples' player has empty wall events).
-- **An instance resting on a floor with gravity still on falls through it after a while** (found 2026-12-26, older
-  behaviour, not changed): a blocked move does not reset vspeed, so gravity keeps adding to it, and once vspeed is larger
+- ~~**An instance resting on a floor with gravity still on falls through it after a while**~~ **DOCUMENTED, not
+  changed, 2026-12-28** (wiki Tutorial-Platformer "Troubleshooting", all nine languages: keep Stop Movement or Set
+  Vertical Speed 0 in the collision with the ground, never an empty event; `tests/test_gravity_resting_on_floor.py`
+  pins it, and also that a solid floor stops a mover only if the mover has a collision event for it). Original note
+  (found 2026-12-26, older behaviour, not changed): a blocked move does not reset vspeed, so gravity keeps adding to it, and once vspeed is larger
   than the floor is thick the move tests only the far side and jumps past. Platformers avoid it by setting gravity 0 /
   vspeed 0 when grounded (plateforme_3 does). GameMaker leaves vspeed to the author too; a cap or a swept test would
   change every game, so decide first.

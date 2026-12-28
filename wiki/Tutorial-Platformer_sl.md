@@ -409,6 +409,7 @@ Lives** sproži šele, ko življenja dejansko dosežejo 0. Dodaj ta dogodek na
 | Igralec pade skozi tla | Preveri, da ima `obj_ground` označeno "Solid" |
 | Igralec ne more skočiti | Preveri, da dogodek Key Press → Up Arrow obstaja in da je Nastavi navpično hitrost negativen |
 | Igralec se po pristanku še naprej vzpenja | Poskrbi, da ima Collision with obj_ground dejanje Ustavi gibanje |
+| Igralec pristane, nato pa malo kasneje pade skozi tla | Gravitacija še naprej povečuje navpično hitrost, medtem ko igralec stoji na tleh; ko ta preseže debelino tal, igralec pade skoznje. Obdrži dejanje Ustavi gibanje v Collision with obj_ground (ali tam uporabi Nastavi navpično hitrost na 0) in tega dogodka ne puščaj praznega |
 | Skok se zdi "lebdeč" | Povečaj vrednost Gravity v Nastavi gravitacijo ali naredi vrednost skoka v Nastavi navpično hitrost bolj negativno |
 | Skok se zdi prešibek | Zmanjšaj vrednost Gravity v Nastavi gravitacijo ali naredi vrednost skoka v Nastavi navpično hitrost bolj negativno |
 

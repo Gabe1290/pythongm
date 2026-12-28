@@ -413,6 +413,7 @@ vite raggiungono effettivamente 0. Aggiungi quell'evento a
 | Il giocatore cade attraverso il terreno | Controlla che `obj_ground` abbia "Solid" selezionato |
 | Il giocatore non può saltare | Verifica che l'evento Key Press → Up Arrow esista e che Imposta velocità verticale sia negativo |
 | Il giocatore continua a salire dopo l'atterraggio | Assicurati che Collision with obj_ground abbia un'azione Ferma il movimento |
+| Il giocatore atterra e poco dopo attraversa il terreno | La gravità continua ad aumentare la velocità verticale mentre il giocatore è fermo sul terreno; quando supera lo spessore del terreno, il giocatore lo attraversa. Mantieni l'azione Ferma il movimento in Collision with obj_ground (oppure usa lì Imposta velocità verticale a 0) e non lasciare vuoto quell'evento |
 | Il salto sembra fluttuante | Aumenta il valore Gravity di Imposta gravità, o rendi il valore di salto di Imposta velocità verticale più negativo |
 | Il salto sembra troppo debole | Diminuisci il valore Gravity di Imposta gravità, o rendi il valore di salto di Imposta velocità verticale più negativo |
 

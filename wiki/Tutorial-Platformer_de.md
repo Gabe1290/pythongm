@@ -416,6 +416,7 @@ Game**.
 | Der Spieler fällt durch den Boden | Prüfen Sie, ob `obj_ground` "Solid" aktiviert hat |
 | Der Spieler kann nicht springen | Prüfen Sie, ob das Event Key Press → Up Arrow existiert und Vertikale Geschwindigkeit setzen negativ ist |
 | Der Spieler steigt nach der Landung weiter | Stellen Sie sicher, dass Collision with obj_ground eine Stop-Movement-Aktion hat |
+| Der Spieler landet und fällt kurz danach durch den Boden | Die Schwerkraft erhöht die vertikale Geschwindigkeit weiter, während der Spieler auf dem Boden steht; sobald sie größer ist als der Boden dick, springt der Spieler hindurch. Behalten Sie die Aktion Bewegung stoppen in Collision with obj_ground (oder setzen Sie dort Vertikale Geschwindigkeit setzen auf 0) und lassen Sie dieses Event nicht leer |
 | Der Sprung fühlt sich schwebend an | Erhöhen Sie den Gravity-Wert von Schwerkraft setzen, oder machen Sie den Sprungwert von Vertikale Geschwindigkeit setzen negativer |
 | Der Sprung fühlt sich zu schwach an | Verringern Sie den Gravity-Wert von Schwerkraft setzen, oder machen Sie den Sprungwert von Vertikale Geschwindigkeit setzen negativer |
 
