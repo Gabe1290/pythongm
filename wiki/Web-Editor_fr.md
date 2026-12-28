@@ -34,6 +34,18 @@ On peut changer la largeur des volets en faisant glisser les traits qui les sép
 (une tablette, moins d’environ 1100 pixels de large), la liste et le volet Propriétés sont repliés et
 s’ouvrent par-dessus l’éditeur avec deux boutons de plus dans la barre d’outils.
 
+## Sur un téléphone ou une tablette
+
+Sur un téléphone, l’éditeur se réorganise pour que chaque écran tienne :
+
+- la barre d’outils garde la liste du projet, *Enregistrer le projet*, *Tester le jeu*, Propriétés et ☰ **Menu** ; *Nouveau projet*, *Ouvrir un projet*, *Exporter en HTML5…*, *Importer des images ou des sons* et *Tutoriels* passent dans le menu ;
+- dans un objet, Sprite, Parent et les cases à cocher se replient derrière un bouton **Propriétés ▸**, pour laisser l’écran aux blocs ;
+- une leçon couvre l’éditeur : **Retour à l’éditeur** la range, et **📖 Afficher la leçon** en bas la rouvre à la même page ;
+- dans les éditeurs de dessin, les outils et les couleurs forment des bandes au-dessus du dessin (une colonne à côté quand le téléphone est tenu en largeur) ; les autres réglages et les images de l’animation sont derrière **Plus de réglages ▸** ;
+- dans une salle, un doigt place des objets ; activez **✋ Défiler** pour vous déplacer dans la salle avec un doigt, ou utilisez deux doigts.
+
+Une tablette garde la disposition de l’ordinateur, avec des boutons plus grands. Construire un jeu entier est plus confortable sur une tablette ou un ordinateur ; un téléphone convient pour de petites modifications, les leçons et pour jouer.
+
 ## Ce que vous pouvez faire
 
 | | |

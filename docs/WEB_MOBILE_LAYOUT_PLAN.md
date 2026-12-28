@@ -170,11 +170,20 @@ arrows, and the PWA install.
   the room drops its instance count; the drawing tools go back to a narrow column on the left. Pixel 5
   sideways: blocks 200 → 257 px. Tighter tab and bar paddings were tried and dropped: the 40 px tab close
   button (U1) sets the tab height, and the rest changed nothing a test could pin.
-- [ ] **U9 Docs and checklist.**
+- [x] **U9 Docs and checklist.**
   - The `Web-Editor` wiki page in all nine languages gets an "On a phone or tablet" section.
   - `docs/WEB_EDITOR_TEST_CHECKLIST.md` and `docs/RELEASE_QA_CHECKLIST.md` get the items only a real phone
     can check: real touch, the on-screen keyboard covering fields, iOS Safari, an installed PWA, sound.
   - Publishing the site and the wiki needs the owner's approval, as always.
+  *Done 2026-12-28:* "On a phone or tablet" in all nine `Web-Editor` pages (interface words read from the
+  catalogues; a test pins the phone buttons with their symbols), a "On a phone" section in
+  `docs/WEB_EDITOR_TEST_CHECKLIST.md`, a line in `docs/RELEASE_QA_CHECKLIST.md` §13, a CHANGELOG entry.
+  **Not published:** the site and the wiki wait for the owner.
+
+## Status
+
+All units done 2026-12-28 (`237c13da` … U9). Every unit kept the computer layout identical (the U0 guard).
+What only a real phone can tell is in the web checklist's "On a phone" section.
 
 ## Risks and limits
 

@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **A new network example, "Network — Draw Together" (`reseau_5`).** Players on the same network draw on a shared board with the mouse, each in their own colour, and C wipes every board. It uses network messages only, so it is the gentlest start to the network actions; its guide (English and French) explains why a player who joins late sees only new strokes.
 
+- **The web editor works on a phone.** On a phone the toolbar is one row, with the other buttons in ☰; the blocks, drawings and rooms fill the screen; an object's settings fold behind **Properties ▸**; a lesson covers the editor, with **Back to the editor** / **Show the lesson**; the drawing tools scroll sideways, with **More ▸** for the settings; a room scrolls with two fingers or with **✋ Scroll**; a phone held sideways gets a layout of its own. Tablets keep the computer's layout with bigger touch targets, and a computer sees no change. Plan: `docs/WEB_MOBILE_LAYOUT_PLAN.md`.
+
 ### Changed
 - **A resized instance now collides at the size it is drawn.** An instance given a scale (in the room editor's instance properties, or by an action) was drawn bigger or smaller but still bumped into things at its original size. It is now drawn, collides and is clicked at its drawn size, grown or shrunk about its origin point, on the desktop, in HTML5 and Android/iOS exports and in the room editor; a negative scale mirrors it. Projects that scaled an instance may play differently.
 - **The Export dialog no longer shows an "Include Assets" check box.** It did nothing: every export always includes the game's pictures, sounds and other assets, which it needs to run.

@@ -34,6 +34,18 @@ Os painéis podem ser redimensionados arrastando as linhas entre eles. Em uma te
 1100 pixels de largura) a lista e o painel Propriedades ficam recolhidos e abrem sobre o editor por dois botões a mais
 na barra de ferramentas.
 
+## Num celular ou tablet
+
+Num celular o editor se reorganiza para que cada tela caiba:
+
+- a barra de ferramentas mantém a lista do projeto, *Salvar Projeto*, *Testar Jogo*, Propriedades e ☰ **Menu**; *Novo Projeto*, *Abrir Projeto*, *Exportar como HTML5…*, *Importar imagens ou sons* e *Tutoriais* vão para o menu;
+- num objeto, Sprite, Pai e as caixas de seleção se recolhem atrás de um botão **Propriedades ▸**, para deixar a tela para os blocos;
+- uma lição cobre o editor: **Voltar ao editor** a guarda, e **📖 Mostrar a lição** embaixo a traz de volta na mesma página;
+- nos editores de desenho as ferramentas e as cores são faixas acima do desenho (uma coluna ao lado quando o celular está deitado); as outras configurações e os quadros ficam atrás de **Mais ▸**;
+- numa sala um dedo coloca objetos; ative **✋ Rolar** para se mover pela sala com um dedo, ou use dois dedos.
+
+Um tablet mantém o layout do computador, com botões maiores. Construir um jogo inteiro é mais confortável num tablet ou computador; um celular serve para pequenas mudanças, as lições e para jogar.
+
 ## O que você pode fazer
 
 | | |

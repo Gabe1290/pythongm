@@ -816,6 +816,9 @@ not yet on a real junior setup.
 - L [ ] M [ ] W [ ] PWA export: installable; the mobile responsive layout
   + on-screen d-pad / action buttons appear on a narrow viewport.
 - [ ] Real **mobile browser** (phone/tablet): touch controls work.
+- [ ] On a real phone the on-screen arrows sit **under the game, on screen without scrolling**, upright and
+  sideways (the game shrinks to fit; fixed 2026-12-28). The web editor's own phone pass is in
+  `docs/WEB_EDITOR_TEST_CHECKLIST.md` ("On a phone").
 
 ---
 

@@ -34,6 +34,18 @@ The panes can be resized by dragging the lines between them. On a narrow screen 
 1100 pixels wide) the list and the Properties pane are folded away and open over the editor from two extra
 buttons in the toolbar.
 
+## On a phone or tablet
+
+On a phone the editor rearranges itself so that each screen fits:
+
+- the toolbar keeps the project list, *Save Project*, *Test Game*, Properties and ☰ **Menu**; *New Project*, *Open Project*, *Export as HTML5…*, *Import pictures or sounds* and *Tutorials* move into the menu;
+- in an object, the Sprite, Parent and check boxes fold behind a **Properties ▸** button, so the blocks get the screen;
+- a lesson covers the editor: **Back to the editor** puts it away, and **📖 Show the lesson** at the bottom brings it back on the same page;
+- in the drawing editors the tools and the colours are strips above the drawing (a column beside it when the phone is held sideways); the other settings and the frames are behind **More ▸**;
+- in a room one finger places objects; turn on **✋ Scroll** to move around the room with one finger, or use two fingers.
+
+A tablet keeps the computer's layout, with bigger buttons. A whole game is most comfortable to build on a tablet or a computer; a phone is fine for small changes, the lessons and playing.
+
 ## What you can do
 
 | | |

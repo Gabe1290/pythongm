@@ -35,6 +35,18 @@ Die Bereiche lassen sich durch Ziehen der Linien zwischen ihnen in der Größe �
 (einem Tablet, unter etwa 1100 Pixel Breite) werden die Liste und der Bereich Eigenschaften eingeklappt und öffnen
 sich über dem Editor über zwei zusätzliche Schaltflächen in der Werkzeugleiste.
 
+## Auf einem Handy oder Tablet
+
+Auf einem Handy ordnet sich der Editor so um, dass jeder Bildschirm passt:
+
+- die Werkzeugleiste behält die Projektliste, *Projekt speichern*, *Spiel testen*, Eigenschaften und ☰ **Menü**; *Neues Projekt*, *Projekt öffnen*, *Als HTML5 exportieren…*, *Bilder oder Sounds importieren* und *Tutorials* wandern ins Menü;
+- in einem Objekt klappen Sprite, Übergeordnet und die Kontrollkästchen hinter eine Schaltfläche **Eigenschaften ▸**, damit die Blöcke den Bildschirm bekommen;
+- eine Lektion deckt den Editor ab: **Zurück zum Editor** legt sie weg, und **📖 Lektion zeigen** unten holt sie auf derselben Seite zurück;
+- in den Zeichen-Editoren stehen Werkzeuge und Farben als Streifen über der Zeichnung (als Spalte daneben, wenn das Handy quer gehalten wird); die übrigen Einstellungen und die Einzelbilder liegen hinter **Mehr ▸**;
+- in einem Raum setzt ein Finger Objekte; schalte **✋ Verschieben** ein, um dich mit einem Finger im Raum zu bewegen, oder nimm zwei Finger.
+
+Ein Tablet behält das Layout des Computers, mit größeren Schaltflächen. Ein ganzes Spiel baut man am bequemsten auf einem Tablet oder Computer; ein Handy reicht für kleine Änderungen, die Lektionen und zum Spielen.
+
 ## Was Sie tun können
 
 | | |

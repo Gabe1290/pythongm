@@ -34,6 +34,18 @@ I riquadri si ridimensionano trascinando le linee tra di loro. Su uno schermo st
 di larghezza circa) l’elenco e il riquadro Proprietà vengono ripiegati e si aprono sopra l’editor con due pulsanti in
 più nella barra degli strumenti.
 
+## Su un telefono o un tablet
+
+Su un telefono l’editor si riorganizza perché ogni schermata ci stia:
+
+- la barra degli strumenti tiene l’elenco del progetto, *Salva progetto*, *Testa gioco*, Proprietà e ☰ **Menu**; *Nuovo progetto*, *Apri progetto*, *Esporta come HTML5…*, *Importa immagini o suoni* e *Tutorial* passano nel menu;
+- in un oggetto, Sprite, Genitore e le caselle si ripiegano dietro un pulsante **Proprietà ▸**, così i blocchi hanno lo schermo;
+- una lezione copre l’editor: **Torna all’editor** la mette via, e **📖 Mostra la lezione** in basso la riporta alla stessa pagina;
+- negli editor di disegno gli strumenti e i colori sono strisce sopra il disegno (una colonna accanto quando il telefono è in orizzontale); le altre impostazioni e i fotogrammi sono dietro **Altro ▸**;
+- in una stanza un dito piazza gli oggetti; attiva **✋ Scorri** per muoverti nella stanza con un dito, oppure usa due dita.
+
+Un tablet mantiene la disposizione del computer, con pulsanti più grandi. Costruire un gioco intero è più comodo su un tablet o un computer; un telefono va bene per piccole modifiche, le lezioni e per giocare.
+
 ## Che cosa puoi fare
 
 | | |

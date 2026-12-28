@@ -34,6 +34,18 @@ Velikost podoken spremenite tako, da povlečete črte med njimi. Na ozkem zaslon
 slikovnimi pikami širine) se seznam in podokno Lastnosti zložita in odpreta nad urejevalnikom z dvema dodatnima
 gumboma v orodni vrstici.
 
+## Na telefonu ali tablici
+
+Na telefonu se urejevalnik preuredi tako, da gre vsak zaslon na ekran:
+
+- orodna vrstica obdrži seznam projekta, *Shrani projekt*, *Testiraj igro*, Lastnosti in ☰ **Meni**; *Nov projekt*, *Odpri projekt*, *Izvozi kot HTML5…*, *Uvozi slike ali zvoke* in *Vodniki* se preselijo v meni;
+- v objektu se Sprite, Starš in potrditvena polja zložijo za gumb **Lastnosti ▸**, da bloki dobijo zaslon;
+- lekcija prekrije urejevalnik: **Nazaj v urejevalnik** jo pospravi, **📖 Pokaži lekcijo** spodaj pa jo vrne na isti strani;
+- v urejevalnikih risb so orodja in barve trakovi nad risbo (stolpec ob njej, ko telefon držite vodoravno); ostale nastavitve in sličice so za **Več ▸**;
+- v sobi en prst postavlja objekte; vklopite **✋ Premikanje**, da se po sobi premikate z enim prstom, ali uporabite dva prsta.
+
+Tablica obdrži postavitev računalnika, z večjimi gumbi. Celo igro je najudobneje graditi na tablici ali računalniku; telefon je dober za manjše spremembe, lekcije in igranje.
+
 ## Kaj lahko počnete
 
 | | |

@@ -42,6 +42,18 @@ then repeat the starred (★) items in a second browser and on a tablet or phone
 - [ ] ★ Install the editor (browser's install button) → it opens as an app
 - [X] After a new publish: "A new version of the editor is ready" → **Reload** keeps the draft
 
+## On a phone (a real one: emulation cannot show these)
+- [ ] The toolbar is one row; ☰ holds **New Project**, **Open Project**, **Export as HTML5…**, **Import pictures or sounds**, **Tutorials**, and each works from there
+- [ ] Turning the phone sideways and back keeps everything usable; nothing hides under a notch or the address bar
+- [ ] Tapping a text field does not zoom the page (iPhone Safari)
+- [ ] The on-screen keyboard does not hide the field being typed in (a room's width, a sprite's name)
+- [ ] Object: **Properties ▸** opens the settings; dragging a block moves the block, not the page
+- [ ] Tutorials cover the editor; **Back to the editor** / **📖 Show the lesson** return to the same page
+- [ ] Sprite: tools and colours scroll sideways, **More ▸** opens the settings and frames; drawing with a finger works
+- [ ] Room: one finger places objects; **✋ Scroll** or two fingers move the view
+- [ ] **Test Game**: the arrows are on screen under the game; the game sound plays
+- [ ] The installed editor (home-screen app) does the same
+
 ## Notes
 Problems found (what, where, browser):
 

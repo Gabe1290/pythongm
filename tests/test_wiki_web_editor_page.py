@@ -26,7 +26,9 @@ QUOTED = ["newProject", "open", "save", "importFiles", "edit", "tabBlocks", "tab
           "theme_dark", "paneTitle", "welcome", "rename", "delete", "propParent", "addPictures",
           "drawSprite", "drawBackground", "importPicture", "bg_tileH", "bg_tileV", "backgroundRepeated",
           # OF7 (docs/WEB_OFFLINE_PLAN.md): working without internet
-          "offlineMark", "offlineKeep", "updateReady", "updateReload", "pythonOfflineKept"]
+          "offlineMark", "offlineKeep", "updateReady", "updateReload", "pythonOfflineKept",
+          # docs/WEB_MOBILE_LAYOUT_PLAN.md U9: on a phone
+          "lessonToEditor", "lessonShow", "paintMore", "roomPan"]
 
 
 
@@ -146,3 +148,13 @@ def test_the_web_folder_size_quoted_in_the_guide_is_about_right():
     size_mb = sum((ROOT / f).stat().st_size for f in files) / 1e6
     quoted = float(re.search(r"about ([\d.]+) MB", HOSTING.read_text(encoding="utf-8")).group(1))
     assert abs(size_mb - quoted) / quoted < 0.3, f"web/ is {size_mb:.1f} MB, the guide says {quoted} MB"
+
+
+@pytest.mark.parametrize("lang", PAGES)
+def test_the_phone_section_names_the_phone_buttons_as_they_look(lang):
+    """docs/WEB_MOBILE_LAYOUT_PLAN.md U9: the buttons only a phone shows, with their symbols, so a word that
+    also appears elsewhere on the page (German "Verschieben") cannot hide a renamed button."""
+    cat, page = _catalogue(lang), _plain(_page(lang))
+    for shown in (f"✋ {cat['roomPan']}", f"📖 {cat['lessonShow']}", f"{cat['paintMore']} ▸", f"{cat['paneTitle']} ▸",
+                  cat["lessonToEditor"]):
+        assert shown in page, (lang, shown)

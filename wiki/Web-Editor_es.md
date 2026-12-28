@@ -34,6 +34,18 @@ Los paneles se redimensionan arrastrando las líneas que los separan. En una pan
 debajo de unos 1100 píxeles de ancho) la lista y el panel Propiedades se pliegan y se abren sobre el editor con dos
 botones más en la barra de herramientas.
 
+## En un teléfono o una tableta
+
+En un teléfono el editor se reorganiza para que cada pantalla quepa:
+
+- la barra de herramientas conserva la lista del proyecto, *Guardar proyecto*, *Probar juego*, Propiedades y ☰ **Menú**; *Nuevo proyecto*, *Abrir proyecto*, *Exportar como HTML5…*, *Importar imágenes o sonidos* y *Tutoriales* pasan al menú;
+- en un objeto, Sprite, Padre y las casillas se pliegan detrás de un botón **Propiedades ▸**, para dejar la pantalla a los bloques;
+- una lección cubre el editor: **Volver al editor** la guarda, y **📖 Mostrar la lección** abajo la trae de vuelta en la misma página;
+- en los editores de dibujo las herramientas y los colores son franjas encima del dibujo (una columna al lado cuando el teléfono está en horizontal); los demás ajustes y los fotogramas están detrás de **Más ▸**;
+- en una sala un dedo coloca objetos; activa **✋ Desplazar** para moverte por la sala con un dedo, o usa dos dedos.
+
+Una tableta conserva la disposición del ordenador, con botones más grandes. Construir un juego entero es más cómodo en una tableta o un ordenador; un teléfono sirve para cambios pequeños, las lecciones y para jugar.
+
 ## Lo que puedes hacer
 
 | | |
