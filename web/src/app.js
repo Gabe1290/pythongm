@@ -558,6 +558,7 @@ async function editObject(name, mode = 'blocks') {
         language: getLanguage(),
         preset: state.editions?.blockly_presets?.[preset],
         junior: Boolean(info?.simplify_blockly_chrome),
+        compact: Boolean(state.phoneToolbar?.phone()),
         onChange: () => changed('objects', name),
       });
     if (state.project !== p || ticket !== state.editTicket) { editor.close(); return; }    // closed or switched meanwhile

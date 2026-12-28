@@ -117,12 +117,17 @@ arrows, and the PWA install.
   51 px; the menu scrolls inside the screen. The title also hides on any touch screen, so an iPad Mini
   keeps every button on one row of 44 px buttons. The iPhone SE's Test Game picture went from about 72 to
   165 px (the frame is about 480 px; the picture is shrunk to leave the arrows on screen).
-- [ ] **U3 Block editor fills the pane (D5).** Flex height, page scroll locked behind it, the shared page's
+- [x] **U3 Block editor fills the pane (D5).** Flex height, page scroll locked behind it, the shared page's
   compact mode behind a flag. Tests:
   - the frame's bottom is on screen on every phone;
   - dragging a block on a phone moves the block and does not scroll the page;
   - the desktop app's page is unchanged (the existing offscreen Blockly tests, plus a check that the flag is
     absent there).
+  *Done 2026-12-28:* on a phone the frame fills the pane (Pixel 5: 432 px, iPhone SE: 238 px until U4 folds
+  the settings); `?compact=1` gives a category list of about 93 px instead of 180+ and a starting zoom of
+  0.8 instead of 1.2. A tablet keeps the full editor. When even 12 rem does not fit (a small phone held
+  sideways), the pane scrolls; U8 deals with that case. Landmine: a Playwright `wait_for_function` whose
+  expression returns a *function* never counts as true (it cannot be sent back); wrap it in `!!(...)`.
 - [ ] **U4 Object settings fold (D6).** Tests: folded by default on a phone and open on a computer; every
   field still saves.
 - [ ] **U5 Lesson sheet (D4).** Tests:

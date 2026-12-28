@@ -240,3 +240,89 @@ def test_test_game_gets_room_on_the_smallest_phone(open_on):
 def test_the_phone_query_is_the_plans():
     js = (ROOT / "web" / "src" / "phone_toolbar.js").read_text(encoding="utf-8")
     assert "export const PHONE_QUERY = '(max-width: 640px), (max-height: 500px) and (pointer: coarse)';" in js
+
+
+# ---- U3: the block editor fills the pane --------------------------------------------------------
+
+def _blocks_frame(page):
+    page.wait_for_function("!!document.querySelector('#blocks iframe')?.contentWindow?.blocklyApi?.loadEvents")
+    return next(f for f in page.frames if "blockly_workspace" in f.url)
+
+
+def _open_person(page):
+    page.evaluate("[...document.querySelectorAll('#assets section[data-kind=objects] li')]"
+                  ".find(li => li.textContent.includes('obj_person')).click()")
+    frame = _blocks_frame(page)
+    frame.wait_for_function("Blockly.getMainWorkspace().getTopBlocks().length > 0")
+    page.wait_for_timeout(500)
+    return frame
+
+
+_FIT = """() => { const c = document.getElementById('centre'), f = document.querySelector('#blocks iframe');
+  const cr = c.getBoundingClientRect(), fr = f.getBoundingClientRect();
+  return { frameTop: fr.top, frameBottom: fr.bottom, frameH: fr.height, centreBottom: cr.bottom,
+           scrolls: c.scrollHeight > c.clientHeight + 1, src: f.src }; }"""
+_BLOCKLY = """() => ({ scale: Blockly.getMainWorkspace().scale,
+  toolbox: document.querySelector('.blocklyToolbox').getBoundingClientRect().width,
+  compact: document.documentElement.classList.contains('compact') })"""
+
+
+@browser
+@pytest.mark.parametrize("device", ["iPhone SE", "Pixel 5", "iPhone 13"])
+def test_on_a_phone_the_blocks_fill_the_pane_and_the_pane_does_not_scroll(open_on, device):
+    page = open_on(device, "portrait")
+    frame = _open_person(page)
+    m = page.evaluate(_FIT)
+    assert "compact=1" in m["src"], m
+    assert m["frameBottom"] <= m["centreBottom"] + 0.5, m                # the whole frame is on screen
+    assert m["centreBottom"] - m["frameBottom"] < 40, m                  # and it reaches the bottom
+    assert not m["scrolls"], m                                           # nothing behind it to scroll
+    b = frame.evaluate(_BLOCKLY)
+    assert b["compact"] and b["scale"] == pytest.approx(0.8) and b["toolbox"] < 120, b
+    assert not page.errors, page.errors
+
+
+@browser
+@pytest.mark.parametrize("device,orientation", [(None, "computer"), ("iPad Mini", "portrait")])
+def test_a_computer_and_a_tablet_keep_the_full_block_editor(open_on, device, orientation):
+    page = open_on(device, orientation)
+    frame = _open_person(page)
+    m = page.evaluate(_FIT)
+    assert "compact" not in m["src"] and m["frameH"] == 578, m
+    b = frame.evaluate(_BLOCKLY)
+    assert not b["compact"] and b["scale"] == pytest.approx(1.2) and b["toolbox"] >= 180, b
+
+
+@browser
+def test_a_finger_drags_a_block_not_the_page(open_on):
+    page = open_on("Pixel 5", "portrait")
+    frame = _open_person(page)
+    start = frame.evaluate("""() => { const b = Blockly.getMainWorkspace().getTopBlocks(true)[0];
+        const r = b.getSvgRoot().getBoundingClientRect(); const xy = b.getRelativeToSurfaceXY();
+        return { id: b.id, x: r.left + 12, y: r.top + 8, bx: xy.x, by: xy.y }; }""")
+    off = page.locator("#blocks iframe").bounding_box()
+    x, y = off["x"] + start["x"], off["y"] + start["y"]
+    cdp = page.context.new_cdp_session(page)
+
+    def touch(kind, px, py):
+        pts = [] if kind == "touchEnd" else [{"x": px, "y": py}]
+        cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": pts})
+    touch("touchStart", x, y)
+    for i in range(1, 11):
+        touch("touchMove", x + 6 * i, y + 9 * i)
+        page.wait_for_timeout(16)
+    touch("touchEnd", 0, 0)
+    page.wait_for_timeout(300)
+    moved = frame.evaluate("""(id) => { const xy = Blockly.getMainWorkspace().getBlockById(id).getRelativeToSurfaceXY();
+                                        return { bx: xy.x, by: xy.y }; }""", start["id"])
+    assert (moved["bx"], moved["by"]) != (start["bx"], start["by"]), (start, moved)
+    assert page.evaluate("document.getElementById('centre').scrollTop") == 0
+    assert page.evaluate("document.scrollingElement.scrollTop") == 0
+
+
+def test_the_desktop_never_asks_for_the_compact_page():
+    page = (ROOT / "editors" / "object_editor" / "blockly" / "blockly_workspace.html").read_text(encoding="utf-8")
+    assert "get('compact') === '1'" in page
+    assert "classList.contains('compact') ? 0.8 : 1.2" in page
+    for py in (ROOT / "editors").rglob("*.py"):
+        assert "compact=1" not in py.read_text(encoding="utf-8"), py

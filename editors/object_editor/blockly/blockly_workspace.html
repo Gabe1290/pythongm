@@ -7,6 +7,9 @@
          schemes (http/https/ws/wss/file) and would block qrc:. -->
     <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob: qrc:;">
     <title>PyGameMaker Visual Programming</title>
+    <!-- docs/WEB_MOBILE_LAYOUT_PLAN.md D5: ?compact=1 (sent only by the web editor on a phone) gives a
+         narrower category list and a smaller starting zoom. The desktop app never sends it. -->
+    <script>if (new URLSearchParams(window.location.search).get('compact') === '1') document.documentElement.classList.add('compact');</script>
     <style>
         html, body {
             margin: 0;
@@ -105,6 +108,10 @@
         .blocklyFlyout {
             background-color: #252526 !important;
         }
+        .compact .blocklyToolbox { min-width: 0 !important; }
+        .compact .blocklyToolboxCategory { padding: 3px 2px !important; }
+        .compact .blocklyToolboxCategoryLabel { font-size: 12px !important; }
+        .compact .blocklyToolboxCategoryIcon { margin-right: 4px !important; }
         /* Ensure SVG content is visible */
         .blocklySvg {
             background-color: #1e1e1e !important;
@@ -2136,7 +2143,7 @@
             zoom: {
                 controls: true,
                 wheel: true,
-                startScale: 1.2,
+                startScale: document.documentElement.classList.contains('compact') ? 0.8 : 1.2,
                 maxScale: 3,
                 minScale: 0.3,
                 scaleSpeed: 1.2

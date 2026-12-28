@@ -252,6 +252,13 @@
     #menuTools[hidden] { display: none; }
     #toolbar #menuTools .tool { width: 100%; height: 2.75rem; justify-content: flex-start; gap: .7rem; padding: 0 .5rem; }
     #menuTools .tool .label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+    /* Mobile U3 (D5): on a phone the open editor fills what is left of the centre pane, which stops
+       scrolling behind it, so a finger on the blocks moves blocks, never the page. Only when even 12rem
+       does not fit (a small phone held sideways) does the pane scroll. */
+    body.phone #centre:has(> #editorArea:not([hidden])) { display: flex; flex-direction: column; }
+    body.phone #centre > #editorArea:not([hidden]) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    body.phone #editorArea > #blocks { flex: 1; min-height: 0; }
+    body.phone #blocks > iframe { height: 100% !important; min-height: 12rem; box-sizing: border-box; }
     @media (pointer: coarse) {
       #toolbar .tool { width: 2.75rem; height: 2.75rem; }
       #toolbar h1 { display: none; }

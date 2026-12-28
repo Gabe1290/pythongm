@@ -65,13 +65,13 @@ export function assetLists(assets) {
  * Opens object `name` in `container`. config: { actions (actions.json list), preset (toolbox preset), junior, base }.
  * onChange() runs after the object was changed. Returns { locked, frame, refreshAssets(), close() }.
  */
-export async function openObjectEditor(project, assets, name, container, { actions, preset, junior = false, language = 'en', base = document.baseURI, onChange = () => {} }) {
+export async function openObjectEditor(project, assets, name, container, { actions, preset, junior = false, compact = false, language = 'en', base = document.baseURI, onChange = () => {} }) {
   const body = assets.get('objects', name);
   if (!body) throw new Error(`no object called ${name}`);
   const frame = document.createElement('iframe');
   frame.title = t('blocksOf', { name });
   frame.style.cssText = 'width:100%;height:36rem;border:1px solid var(--border-strong);border-radius:.4rem;background:var(--surface)';
-  frame.src = new URL(`data/blockly/blockly_workspace.html?lang=${encodeURIComponent(language)}${junior ? '&junior=1' : ''}`, base).href;
+  frame.src = new URL(`data/blockly/blockly_workspace.html?lang=${encodeURIComponent(language)}${junior ? '&junior=1' : ''}${compact ? '&compact=1' : ''}`, base).href;   // compact: a phone (D5)
   container.replaceChildren(frame);
   const win = frame.contentWindow && await waitFor(() => (frame.contentWindow.blocklyApi?.loadEvents ? frame.contentWindow : null));
   const api = win.blocklyApi;
