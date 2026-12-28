@@ -50,6 +50,7 @@ def open_on(site, tmp_path):
         page.on("pageerror", lambda e: errors.append(str(e)))
         survey.open_maze(page, site, zp)
         page.errors = errors
+        page.context.tmp = str(tmp_path)
         return page
     yield _open
     b.close()
@@ -326,3 +327,48 @@ def test_the_desktop_never_asks_for_the_compact_page():
     assert "classList.contains('compact') ? 0.8 : 1.2" in page
     for py in (ROOT / "editors").rglob("*.py"):
         assert "compact=1" not in py.read_text(encoding="utf-8"), py
+
+
+# ---- U4: the object's settings fold away on a phone -----------------------------------------------
+
+LANGS = ["en", "fr", "de", "es", "it", "pl", "pt", "ru", "sl", "uk"]
+
+
+@browser
+def test_on_a_phone_the_settings_are_folded_and_still_save(open_on):
+    page = open_on("iPhone SE", "portrait")
+    _open_person(page)
+    assert page.is_visible("#propsToggle") and page.is_hidden("#objectProps")
+    assert page.get_attribute("#propsToggle", "aria-expanded") == "false"
+    assert page.locator("#blocks iframe").bounding_box()["height"] >= 300   # was 238 with the settings open
+    page.click("#propsToggle")
+    assert page.is_visible("#objectProps select[data-prop=sprite]")
+    assert page.get_attribute("#propsToggle", "aria-expanded") == "true"
+    page.click("#objectProps input[data-prop=persistent]")
+    page.wait_for_function("window.pygmWeb.project.assets().get('objects', 'obj_person').persistent === true")
+    page.click("#propsToggle")
+    assert page.is_hidden("#objectProps")
+    assert not page.errors, page.errors
+
+
+@browser
+@pytest.mark.parametrize("lang", LANGS)
+def test_the_blocks_list_properties_bar_fits_a_small_phone_in_every_language(open_on, lang):
+    page = open_on("iPhone SE", "portrait")
+    page.goto(page.url.replace("lang=en", f"lang={lang}"))
+    survey.open_maze(page, page.url, survey.maze_zip(Path(page.context.tmp)))
+    _open_person(page)
+    bar = page.evaluate("""() => { const b = document.querySelector('#editorArea .editorBar');
+        return { sw: b.scrollWidth, cw: b.clientWidth, h: b.getBoundingClientRect().height,
+                 text: document.getElementById('propsToggle').textContent }; }""")
+    assert bar["sw"] <= bar["cw"] + 1 and bar["h"] < 56, bar                       # one line, nothing cut off
+    assert bar["text"].strip(" ▸") and bar["text"].strip(" ▸") != "Properties" or lang == "en", bar
+
+
+@browser
+def test_a_computer_shows_the_settings_and_no_fold_button(open_on):
+    page = open_on(None, "computer")
+    _open_person(page)
+    assert page.is_hidden("#propsToggle") and page.is_visible("#objectProps select[data-prop=sprite]")
+    survey.open_asset(page, "sprites")
+    assert page.is_hidden("#editorArea .editorBar")                     # no empty bar over a picture editor

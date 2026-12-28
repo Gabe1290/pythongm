@@ -259,6 +259,14 @@
     body.phone #centre > #editorArea:not([hidden]) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
     body.phone #editorArea > #blocks { flex: 1; min-height: 0; }
     body.phone #blocks > iframe { height: 100% !important; min-height: 12rem; box-sizing: border-box; }
+    /* Mobile U4 (D6): on a phone the object's Sprite / Parent / Visible / Solid / Persistent row is folded
+       behind a Properties button in the Blocks / List bar, so the blocks get the height. */
+    #propsToggle { display: none; }
+    body.phone #propsToggle:not([hidden]) { display: inline-block; margin-left: auto; }
+    body.phone #objectProps:not([data-open]) { display: none; }
+    body.phone #editorArea .editorBar { margin-bottom: .4rem; gap: .3rem; flex-wrap: nowrap; }
+    body.phone #editorArea .editorBar button { padding: .4rem .5rem; white-space: nowrap; }
+    body.phone #objectProps { margin: 0 0 .5rem; gap: .4rem .75rem; }
     @media (pointer: coarse) {
       #toolbar .tool { width: 2.75rem; height: 2.75rem; }
       #toolbar h1 { display: none; }
@@ -319,7 +327,7 @@
       <ul id="console"></ul>
     </section>
     <section id="editorArea" hidden>
-      <div class="row editorBar"><h2 id="editorTitle" class="label"></h2><button id="tabBlocks" type="button"></button><button id="tabList" type="button"></button></div>
+      <div class="row editorBar"><h2 id="editorTitle" class="label"></h2><button id="tabBlocks" type="button"></button><button id="tabList" type="button"></button><button id="propsToggle" type="button" aria-expanded="false" aria-controls="objectProps" hidden></button></div>
       <div id="objectProps" class="row"></div>
       <div id="blocks"></div>
     </section>

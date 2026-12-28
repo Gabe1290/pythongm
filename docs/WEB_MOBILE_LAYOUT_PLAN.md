@@ -128,8 +128,11 @@ arrows, and the PWA install.
   0.8 instead of 1.2. A tablet keeps the full editor. When even 12 rem does not fit (a small phone held
   sideways), the pane scrolls; U8 deals with that case. Landmine: a Playwright `wait_for_function` whose
   expression returns a *function* never counts as true (it cannot be sent back); wrap it in `!!(...)`.
-- [ ] **U4 Object settings fold (D6).** Tests: folded by default on a phone and open on a computer; every
+- [x] **U4 Object settings fold (D6).** Tests: folded by default on a phone and open on a computer; every
   field still saves.
+  *Done 2026-12-28:* the fold is a **Properties ▸** button (the existing word `paneTitle`, no new word) at
+  the end of the Blocks / List bar, which stays one line in all ten languages on an iPhone SE (tested).
+  The iPhone SE's blocks went from 238 to 375 px.
 - [ ] **U5 Lesson sheet (D4).** Tests:
   - on a phone the lesson covers the editor and the switch brings it back on the same page;
   - on a tablet and a computer it is unchanged.

@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "eed8eaf8628ecebd",
- "bytes": 5629750,
+ "version": "9a879ef2c62f9023",
+ "bytes": 5631097,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -1615,8 +1615,8 @@
   },
   {
    "path": "index.html",
-   "size": 26749,
-   "sha256": "b8894e92c4f2fd90d8a8dae28f8706476aa1a3df25c78433506ce2324e36184f"
+   "size": 27500,
+   "sha256": "58dd54c7d839690a5935005eaf20fd64f775cae6e65639cde90165f944c7bf0e"
   },
   {
    "path": "manifest.webmanifest",
@@ -1625,8 +1625,8 @@
   },
   {
    "path": "src/app.js",
-   "size": 47947,
-   "sha256": "5c0598f9d4966692e55487e20e08ab331d43752d952599351753e08086359644"
+   "size": 48543,
+   "sha256": "5e59fe2a2bef42526d4ef9224a6010dea740b7231cfe068669ff5014ac9c73a8"
   },
   {
    "path": "src/asset_import.js",

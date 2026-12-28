@@ -360,12 +360,22 @@ function closeEditor() {
   renderProperties();
 }
 
+/** On a phone the object's settings are folded behind a Properties button (mobile U4); elsewhere always shown. */
+function setPropsOpen(open) {
+  const box = $('objectProps'), b = $('propsToggle');
+  if (open) box.dataset.open = ''; else delete box.dataset.open;
+  b.setAttribute('aria-expanded', String(open));
+  b.textContent = `${t('paneTitle')} ${open ? '▾' : '▸'}`;
+}
+
 /** Sprite and flags of the object being edited (the blocks cover its events only). */
 function renderObjectProps() {
   const box = $('objectProps');
   const name = state.editor && (state.editor.mode === 'blocks' || state.editor.mode === 'list') ? state.editor.name : null;
   const assets = state.project && name !== null ? assetsOf(state.project) : null;
+  $('propsToggle').hidden = !assets?.has('objects', name);
   if (!assets?.has('objects', name)) { box.replaceChildren(); return; }
+  setPropsOpen(box.hasAttribute('data-open'));
   const focused = box.contains(document.activeElement) ? document.activeElement.dataset.prop : null;
   const body = assets.get('objects', name);
   const set = (key, value) => { body[key] = value; state.unsaved.add(`objects/${name}`); assets.touch('objects', name); };
@@ -995,6 +1005,7 @@ async function init() {
   $('paneDelete').addEventListener('click', () => { const s = state.tree.selected; if (s) deleteAsset(s.kind, s.name); });
   $('assetFilter').addEventListener('input', () => { state.tree.filter = $('assetFilter').value; renderAssets(); });
   $('menuButton').addEventListener('click', () => setMenu($('mainMenu').hidden));
+  $('propsToggle').addEventListener('click', () => setPropsOpen(!$('objectProps').hasAttribute('data-open')));
   $('menuTools').addEventListener('click', (e) => { if (e.target.closest('.tool')) setMenu(false); });   // a moved button
   document.addEventListener('click', (e) => { if (!e.target.closest?.('.menuWrap')) setMenu(false); });
   document.addEventListener('keydown', (e) => {
