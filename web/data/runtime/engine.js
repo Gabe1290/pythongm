@@ -5629,6 +5629,11 @@ class Game {
         const isTouchDevice = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
         if (isTouchDevice) {
             panel.style.display = 'flex';
+            // game_template.html lays the page out for a phone under this class,
+            // and _fitTouchLayout() shrinks the game until the buttons fit too.
+            document.body.classList.add('touch');
+            this._touchLayout = true;
+            window.addEventListener('resize', () => this._fitTouchLayout());
         }
 
         const CANONICAL_TO_JS_KEY = {
@@ -5849,6 +5854,29 @@ class Game {
                 const el = document.getElementById(id);
                 if (el && el.style) el.style.maxWidth = w + 'px';
             }
+        }
+        this._fitTouchLayout();
+    }
+
+    // On a touchscreen, make the game, the on-screen buttons and Pause/Restart
+    // fit the window together: a phone held upright is short, and buttons below
+    // the bottom of the screen cannot be pressed. The game keeps its shape and is
+    // only ever made smaller, never bigger than the room.
+    _fitTouchLayout() {
+        if (!this._touchLayout || typeof document === 'undefined' || !this.canvas) return;
+        const wrap = document.getElementById('gameWrapper');
+        if (!wrap || !wrap.style || !this.canvas.getBoundingClientRect) return;
+        const w = this.canvas.width;
+        const h = this.canvas.height;
+        wrap.style.maxWidth = w + 'px';
+        // Measured again after each change: a narrower game can make the score
+        // bar above it wrap onto another line, which takes more height.
+        for (let i = 0; i < 3; i++) {
+            const canvasH = this.canvas.getBoundingClientRect().height;
+            const rest = document.documentElement.scrollHeight - canvasH;
+            const room = window.innerHeight - rest;
+            if (canvasH <= room + 0.5 || h <= 0) break;
+            wrap.style.maxWidth = Math.floor(Math.max(60, room) * w / h) + 'px';
         }
     }
 

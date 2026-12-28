@@ -77,12 +77,35 @@ export async function play(project, container, { onConsole = () => {}, onStop = 
   window.addEventListener('message', listener);
   frame.srcdoc = html;
   container.append(frame);
+  fitFrameToScreen(frame);
   frame.addEventListener('load', () => frame.focus());
   for (const w of bundle.warnings) onConsole({ level: 'warn', text: w });
   return {
     frame, bundle, python: python.state,
     stop() { window.removeEventListener('message', listener); frame.remove(); },
   };
+}
+
+/** On a touchscreen (the game page shows its on-screen buttons there), the game is made only as tall as the part of
+ * the editor that shows it, and scrolled to its top, so the arrows under the game are on the screen: on a phone the
+ * room's own height plus the buttons is far taller than what is left under the toolbar. The game page then shrinks
+ * the picture to fit (engine.js _fitTouchLayout). Elsewhere the frame keeps the room's height. */
+export function fitFrameToScreen(frame, win = window) {
+  const touch = ('ontouchstart' in win) || (win.navigator && win.navigator.maxTouchPoints > 0);
+  if (!touch) return false;
+  let pane = frame.parentElement;
+  while (pane && !/(auto|scroll)/.test(win.getComputedStyle(pane).overflowY)) pane = pane.parentElement;
+  if (!pane) return false;
+  // What the pane pins over its own top while it scrolls (the editor tabs) hides that much of it.
+  let covered = 0;
+  for (const child of pane.children) {
+    if (child !== frame && win.getComputedStyle(child).position === 'sticky') covered += child.getBoundingClientRect().height;
+  }
+  const natural = parseFloat(frame.style.height) || 0;
+  const visible = pane.clientHeight - covered - 8;
+  if (visible > 0 && (!natural || visible < natural)) frame.style.height = `${Math.max(240, visible)}px`;
+  pane.scrollTop += frame.getBoundingClientRect().top - pane.getBoundingClientRect().top - covered - 4;
+  return true;
 }
 
 /** The desktop exporter's file name rule (_sanitize_filename): characters a Windows file name cannot hold become

@@ -165,6 +165,47 @@
             margin-top: 4px;
         }
 
+        /* On a touchscreen (setupTouchControls() adds body.touch) the
+           buttons come straight under the game, ahead of Pause/Restart,
+           and the title and the keyboard hint are left out, so the
+           buttons stay on a phone's screen instead of below it. */
+        body.touch {
+            justify-content: flex-start;
+        }
+
+        body.touch #gameContainer {
+            padding: 8px;
+            gap: 6px;
+        }
+
+        body.touch .title,
+        body.touch .instructions {
+            display: none;
+        }
+
+        body.touch #controls {
+            order: 1;
+        }
+
+        body.touch #touchControls {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* The narrowest phones (320-360 px): slightly smaller buttons, so the
+           arrows and the round buttons still share one row. */
+        @media (max-width: 360px) {
+            body.touch #dpad {
+                grid-template-columns: repeat(3, 48px);
+                grid-template-rows: repeat(3, 48px);
+            }
+
+            body.touch .action-btn {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
         #dpad {
             display: grid;
             grid-template-columns: repeat(3, 56px);
