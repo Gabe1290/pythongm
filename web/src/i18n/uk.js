@@ -14,6 +14,9 @@ export default {
   kind_objects: "Об'єкти", kind_sprites: 'Спрайти', kind_rooms: 'Кімнати', kind_sounds: 'Звуки', kind_backgrounds: 'Фони',
   count_objects: "об'єкти: {n}", count_sprites: 'спрайти: {n}', count_rooms: 'кімнати: {n}', count_sounds: 'звуки: {n}',
   count_backgrounds: 'фони: {n}', count_fonts: 'шрифти: {n}', count_scripts: 'скрипти: {n}', count_timelines: 'часові шкали: {n}',
+  // One of a kind (Intl.PluralRules 'one'); tn() falls back to the key above for every other number.
+  count_objects_one: "об'єкти: {n}", count_sprites_one: 'спрайти: {n}', count_rooms_one: 'кімнати: {n}', count_sounds_one: 'звуки: {n}',
+  count_backgrounds_one: 'фони: {n}', count_fonts_one: 'шрифти: {n}', count_scripts_one: 'скрипти: {n}', count_timelines_one: 'часові шкали: {n}',
   play: 'Тестувати гру', stop: 'Стоп', playFailed: 'Не вдалося запустити гру: {detail}',
   exportGame: 'Експорт у HTML5…', exported: 'Гру експортовано як {file}: відкрийте її в будь-якому браузері, щоб грати, або поділіться нею.',
   exportFailed: 'Не вдалося експортувати гру: {detail}',

@@ -37,6 +37,14 @@ export function setLanguage(code) {
 
 export function getLanguage() { return current; }
 
+// A count: `${key}_one` where the language's plural rules call this number "one" (1 in English; 0 and 1 in
+// French), `key` for every other number. Languages whose catalogue writes counts as "label: n" give both keys
+// the same text, so their few/many forms need no keys of their own.
+export function tn(key, n, vars = {}) {
+  const one = new Intl.PluralRules(current).select(n) === 'one' && `${key}_one` in CATALOGS[current];
+  return t(one ? `${key}_one` : key, { ...vars, n });
+}
+
 export function t(key, vars = {}) {
   const text = CATALOGS[current][key] ?? en[key] ?? key;
   return text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));

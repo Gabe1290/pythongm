@@ -14,6 +14,9 @@ export default {
   kind_objects: 'Objekti', kind_sprites: 'Sprite-i', kind_rooms: 'Sobe', kind_sounds: 'Zvoki', kind_backgrounds: 'Ozadja',
   count_objects: 'objekti: {n}', count_sprites: 'sprite-i: {n}', count_rooms: 'sobe: {n}', count_sounds: 'zvoki: {n}',
   count_backgrounds: 'ozadja: {n}', count_fonts: 'pisave: {n}', count_scripts: 'skripti: {n}', count_timelines: 'časovnice: {n}',
+  // One of a kind (Intl.PluralRules 'one'); tn() falls back to the key above for every other number.
+  count_objects_one: 'objekti: {n}', count_sprites_one: 'sprite-i: {n}', count_rooms_one: 'sobe: {n}', count_sounds_one: 'zvoki: {n}',
+  count_backgrounds_one: 'ozadja: {n}', count_fonts_one: 'pisave: {n}', count_scripts_one: 'skripti: {n}', count_timelines_one: 'časovnice: {n}',
   play: 'Testiraj igro', stop: 'Ustavi', playFailed: 'Igre ni bilo mogoče zagnati: {detail}',
   exportGame: 'Izvozi kot HTML5…', exported: 'Igra je izvožena kot {file}: odprite jo v katerem koli brskalniku za igranje ali jo delite.',
   exportFailed: 'Igre ni bilo mogoče izvoziti: {detail}',

@@ -25,7 +25,7 @@ import { ICONS } from './icons.js';
 import { renderTree, TREE_ORDER } from './asset_tree.js';
 import { validateNewAssetName } from './asset_name.js';
 import { parentChoices } from './object_parent.js';
-import { t, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
+import { t, tn, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
 import { registerWorker, watchForUpdate, applyUpdate, offlineStatus, watchOffline } from './offline.js';
 import { pythonOfflineState, downloadPython } from './python_offline.js';
@@ -71,7 +71,7 @@ function assetsOf(p) { return p.assets({ actions: state.actions }); }
 /** "3 objects" in the interface language; a kind without a translation keeps its key. */
 function countText(kind, n) {
   const key = `count_${kind}`;
-  const text = t(key, { n });
+  const text = tn(key, n);
   return text === key ? `${n} ${kind}` : text;
 }
 

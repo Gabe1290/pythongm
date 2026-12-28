@@ -14,6 +14,9 @@ export default {
   kind_objects: 'Obiekty', kind_sprites: "Sprite'y", kind_rooms: 'Sale', kind_sounds: 'Dźwięki', kind_backgrounds: 'Tła',
   count_objects: 'obiekty: {n}', count_sprites: "sprite'y: {n}", count_rooms: 'sale: {n}', count_sounds: 'dźwięki: {n}',
   count_backgrounds: 'tła: {n}', count_fonts: 'czcionki: {n}', count_scripts: 'skrypty: {n}', count_timelines: 'osie czasu: {n}',
+  // One of a kind (Intl.PluralRules 'one'); tn() falls back to the key above for every other number.
+  count_objects_one: 'obiekty: {n}', count_sprites_one: "sprite'y: {n}", count_rooms_one: 'sale: {n}', count_sounds_one: 'dźwięki: {n}',
+  count_backgrounds_one: 'tła: {n}', count_fonts_one: 'czcionki: {n}', count_scripts_one: 'skrypty: {n}', count_timelines_one: 'osie czasu: {n}',
   play: 'Testuj grę', stop: 'Stop', playFailed: 'Nie udało się uruchomić gry: {detail}',
   exportGame: 'Eksportuj jako HTML5…', exported: 'Wyeksportowano grę jako {file}: otwórz ją w dowolnej przeglądarce, aby zagrać, albo udostępnij.',
   exportFailed: 'Nie udało się wyeksportować gry: {detail}',

@@ -13,6 +13,9 @@ export default {
   kind_objects: 'Objets', kind_sprites: 'Sprites', kind_rooms: 'Salles', kind_sounds: 'Sons', kind_backgrounds: 'Arrière-plans',
   count_objects: '{n} objets', count_sprites: '{n} sprites', count_rooms: '{n} salles', count_sounds: '{n} sons',
   count_backgrounds: '{n} arrière-plans', count_fonts: '{n} polices', count_scripts: '{n} scripts', count_timelines: '{n} chronologies',
+  // One of a kind (Intl.PluralRules 'one'); tn() falls back to the key above for every other number.
+  count_objects_one: '{n} objet', count_sprites_one: '{n} sprite', count_rooms_one: '{n} salle', count_sounds_one: '{n} son',
+  count_backgrounds_one: '{n} arrière-plan', count_fonts_one: '{n} police', count_scripts_one: '{n} script', count_timelines_one: '{n} chronologie',
   play: 'Tester le jeu', stop: 'Arrêter', playFailed: 'Le jeu n’a pas pu démarrer : {detail}',
   exportGame: 'Exporter en HTML5…', exported: 'Jeu exporté sous le nom {file} : ouvrez-le dans n’importe quel navigateur pour jouer, ou partagez-le.',
   exportFailed: 'Le jeu n’a pas pu être exporté : {detail}',

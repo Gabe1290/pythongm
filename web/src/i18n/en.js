@@ -14,6 +14,9 @@ export default {
   kind_objects: 'Objects', kind_sprites: 'Sprites', kind_rooms: 'Rooms', kind_sounds: 'Sounds', kind_backgrounds: 'Backgrounds',
   count_objects: '{n} objects', count_sprites: '{n} sprites', count_rooms: '{n} rooms', count_sounds: '{n} sounds',
   count_backgrounds: '{n} backgrounds', count_fonts: '{n} fonts', count_scripts: '{n} scripts', count_timelines: '{n} timelines',
+  // One of a kind (Intl.PluralRules 'one'); tn() falls back to the key above for every other number.
+  count_objects_one: '{n} object', count_sprites_one: '{n} sprite', count_rooms_one: '{n} room', count_sounds_one: '{n} sound',
+  count_backgrounds_one: '{n} background', count_fonts_one: '{n} font', count_scripts_one: '{n} script', count_timelines_one: '{n} timeline',
   play: 'Test Game', stop: 'Stop', playFailed: 'The game could not be started: {detail}',
   exportGame: 'Export as HTML5…', exported: 'Game exported as {file}: open it in any web browser to play, or share it.',
   exportFailed: 'The game could not be exported: {detail}',

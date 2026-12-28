@@ -14,6 +14,9 @@ export default {
   kind_objects: 'Объекты', kind_sprites: 'Спрайты', kind_rooms: 'Комнаты', kind_sounds: 'Звуки', kind_backgrounds: 'Фоны',
   count_objects: 'объекты: {n}', count_sprites: 'спрайты: {n}', count_rooms: 'комнаты: {n}', count_sounds: 'звуки: {n}',
   count_backgrounds: 'фоны: {n}', count_fonts: 'шрифты: {n}', count_scripts: 'скрипты: {n}', count_timelines: 'временные шкалы: {n}',
+  // One of a kind (Intl.PluralRules 'one'); tn() falls back to the key above for every other number.
+  count_objects_one: 'объекты: {n}', count_sprites_one: 'спрайты: {n}', count_rooms_one: 'комнаты: {n}', count_sounds_one: 'звуки: {n}',
+  count_backgrounds_one: 'фоны: {n}', count_fonts_one: 'шрифты: {n}', count_scripts_one: 'скрипты: {n}', count_timelines_one: 'временные шкалы: {n}',
   play: 'Тест игры', stop: 'Стоп', playFailed: 'Не удалось запустить игру: {detail}',
   exportGame: 'Экспорт в HTML5…', exported: 'Игра экспортирована как {file}: откройте её в любом браузере, чтобы играть, или поделитесь ею.',
   exportFailed: 'Не удалось экспортировать игру: {detail}',
