@@ -139,6 +139,7 @@ export default {
   // Urejevalnik sobe
   undo: 'Razveljavi', redo: 'Uveljavi', erase: 'Radirka',
   eraseHint: 'Kliknite ali povlecite za brisanje (ali z desnim gumbom miške)',
+  roomPan: 'Premikanje', roomPanHint: 'Povlecite z enim prstom, da premaknete pogled na sobo (z dvema prstoma vedno)',
   toFront: 'V ospredje', toBack: 'V ozadje',
   roomObject: 'Objekt', roomGrid: 'Mreža', roomSnap: 'Pripni', roomStretch: 'Raztegni',
   roomInfo: 'primerki: {n}',

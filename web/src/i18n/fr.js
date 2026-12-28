@@ -138,6 +138,7 @@ export default {
   // éditeur de salle
   undo: 'Annuler', redo: 'Rétablir', erase: 'Gomme',
   eraseHint: 'Retirer en cliquant ou en glissant (ou avec le bouton droit)',
+  roomPan: 'Défiler', roomPanHint: 'Glissez un doigt pour faire défiler la salle (deux doigts la font toujours défiler)',
   toFront: 'Au premier plan', toBack: 'À l’arrière-plan',
   roomObject: 'Objet', roomGrid: 'Grille', roomSnap: 'Aimanter', roomStretch: 'Étirer',
   roomInfo: '{n} instance(s)',

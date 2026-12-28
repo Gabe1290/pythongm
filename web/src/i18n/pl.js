@@ -139,6 +139,7 @@ export default {
   // Edytor sali
   undo: 'Cofnij', redo: 'Ponów', erase: 'Gumka',
   eraseHint: 'Kliknij lub przeciągnij, aby usunąć (albo prawym przyciskiem myszy)',
+  roomPan: 'Przewiń', roomPanHint: 'Przeciągnij jednym palcem, aby przewinąć salę (dwoma palcami przewija się zawsze)',
   toFront: 'Na wierzch', toBack: 'Na spód',
   roomObject: 'Obiekt', roomGrid: 'Siatka', roomSnap: 'Przyciąganie', roomStretch: 'Rozciągnij',
   roomInfo: 'instancje: {n}',

@@ -152,11 +152,16 @@ arrows, and the PWA install.
   fixed: since U4, a picture editor opened after an object kept an empty Blocks/List bar (on a phone a
   stray **Properties ▸**, on a computer 12 px of margin). The U4 test had missed it because Playwright's
   `is_hidden()` accepts a 0-px element; it now checks the computed `display`.
-- [ ] **U7 Room editor (D8).** Tests:
+- [x] **U7 Room editor (D8).** Tests:
   - the button row is one line;
   - with Move on, a finger drag scrolls and adds no instance;
   - a two-finger drag scrolls;
   - a one-finger tap still places an instance.
+  *Done 2026-12-28:* **✋ Scroll** (two new words) shows on any touch screen. On a phone the buttons are one
+  row that scrolls sideways (no "⋯" menu was needed) and the room fills the pane. A second finger undoes
+  what the first one painted, then scrolls. The room editor has no zoom, so there is no pinch zoom.
+  `test_web_paint_roundtrip[firefox]` times out now and then when 4 test processes run at once; it passes
+  alone (seen before this plan too).
 - [ ] **U8 Sideways phone pass.** Re-measure at 568 x 320 and 727 x 393 after U2–U7, and fix what is left:
   the status bar hides under 420 px of height; tabs and the Blocks/List bar share a row. Test: at least
   220 px for blocks at 727 x 393.

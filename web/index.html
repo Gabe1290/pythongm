@@ -298,7 +298,17 @@
     body.phone .paintMain { min-height: 0; }
     body.phone .paintBar { flex-wrap: nowrap; overflow-x: auto; flex: none; }
     body.phone .paintGroup { flex-wrap: nowrap; flex: none; }
+    /* Mobile U7 (D8): the room editor. "Scroll" shows on a touch screen; on a phone its buttons are one row that
+       scrolls sideways and the room fills the rest of the pane. */
+    .roomPan { display: none; }
+    body.phone #blocks > .roomEditor { height: 100%; display: flex; flex-direction: column; }
+    body.phone .roomEditor .row { margin: 0 0 .4rem; flex-wrap: nowrap; overflow-x: auto; flex: none; gap: .4rem; }
+    body.phone .roomEditor .row > * { flex: none; }
+    body.phone .roomEditor .row button { padding: .4rem .6rem; white-space: nowrap; }
+    body.phone .roomEditor .roomScroll { flex: 1; min-height: 8rem; max-height: none; }
+    body.phone .roomEditor .roomInfo { margin: .2rem 0 0; flex: none; }
     @media (pointer: coarse) {
+      .roomPan { display: inline-block; }
       #toolbar .tool { width: 2.75rem; height: 2.75rem; }
       #toolbar h1 { display: none; }
     }

@@ -541,3 +541,106 @@ def test_the_more_word_exists_in_every_language():
     import re
     for f in sorted((ROOT / "web" / "src" / "i18n").glob("*.js")):
         assert re.search(r"\bpaintMore: '[^']+'", f.read_text(encoding="utf-8")), f.name
+
+
+# ---- U7: the room editor on a phone ----------------------------------------------------------------
+
+_ROOM = """() => { const r = window.pygmWeb.project.assets().get('rooms', 'room0');
+  const s = document.querySelector('.roomScroll'), c = document.querySelector('.roomCanvas').getBoundingClientRect();
+  return { count: r.instances.length, left: s.scrollLeft, top: s.scrollTop, canvasW: c.width, canvasX: c.left, canvasY: c.top,
+           sw: s.scrollWidth, cw: s.clientWidth }; }"""
+_FREE_CELL = """() => { const r = window.pygmWeb.project.assets().get('rooms', 'room0');
+  const used = new Set(r.instances.map(i => `${Math.floor(i.x / 32)},${Math.floor(i.y / 32)}`));
+  for (let y = 1; y < 6; y++) for (let x = 1; x < 6; x++) if (!used.has(`${x},${y}`)) return [x * 32 + 16, y * 32 + 16];
+  return null; }"""
+
+
+def _touch(page):
+    cdp = page.context.new_cdp_session(page)
+
+    def send(kind, *points):
+        cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [
+            {"x": x, "y": y, "id": i} for i, (x, y) in enumerate(points)]})
+    return send
+
+
+def _open_room(page):
+    survey.open_asset(page, "rooms")
+    page.wait_for_selector(".roomCanvas")
+    page.wait_for_timeout(300)
+    return page.evaluate(_ROOM)
+
+
+@browser
+def test_on_a_phone_the_room_buttons_are_one_row_and_the_room_fills_the_pane(open_on):
+    page = open_on("Pixel 5", "portrait")
+    _open_room(page)
+    row = page.evaluate("""() => { const r = document.querySelector('.roomTools').getBoundingClientRect();
+        const s = document.querySelector('.roomScroll').getBoundingClientRect(), c = document.getElementById('centre').getBoundingClientRect();
+        return { rowH: r.height, scrollBottom: s.bottom, centreBottom: c.bottom }; }""")
+    assert row["rowH"] < 56, row
+    assert row["centreBottom"] - row["scrollBottom"] < 60, row           # only the instance count below
+    assert page.is_visible(".roomPan")
+    assert not page.errors, page.errors
+
+
+@browser
+def test_with_scroll_on_a_finger_moves_the_view_and_adds_nothing(open_on):
+    page = open_on("Pixel 5", "portrait")
+    before = _open_room(page)
+    assert before["sw"] > before["cw"], before                           # the 640 px room is wider than the phone
+    page.click(".roomPan")
+    assert page.get_attribute(".roomPan", "aria-pressed") == "true"
+    x, y = before["canvasX"] + 200, before["canvasY"] + 150
+    send = _touch(page)
+    send("touchStart", (x, y))
+    for i in range(1, 11):
+        send("touchMove", (x - 15 * i, y))
+    send("touchEnd")
+    after = page.evaluate(_ROOM)
+    assert after["left"] > before["left"] + 100, (before, after)
+    assert after["count"] == before["count"], (before, after)
+
+
+@browser
+def test_two_fingers_scroll_and_undo_what_the_first_finger_painted(open_on):
+    page = open_on("Pixel 5", "portrait")
+    before = _open_room(page)
+    cell = page.evaluate(_FREE_CELL)
+    x, y = before["canvasX"] + cell[0], before["canvasY"] + cell[1]
+    send = _touch(page)
+    send("touchStart", (x, y))                                           # paints one instance...
+    page.wait_for_timeout(50)
+    assert page.evaluate(_ROOM)["count"] == before["count"] + 1
+    send("touchStart", (x, y), (x + 60, y + 10))                         # ...which the second finger takes back
+    for i in range(1, 11):
+        send("touchMove", (x - 15 * i, y), (x + 60 - 15 * i, y + 10))
+    send("touchEnd")
+    after = page.evaluate(_ROOM)
+    assert after["count"] == before["count"], (before, after)
+    assert after["left"] > before["left"] + 100, (before, after)
+    assert not page.errors, page.errors
+
+
+@browser
+def test_a_tap_still_places_an_instance(open_on):
+    page = open_on("Pixel 5", "portrait")
+    before = _open_room(page)
+    cell = page.evaluate(_FREE_CELL)
+    page.touchscreen.tap(before["canvasX"] + cell[0], before["canvasY"] + cell[1])
+    page.wait_for_timeout(100)
+    assert page.evaluate(_ROOM)["count"] == before["count"] + 1
+
+
+@browser
+def test_a_computer_has_no_scroll_button(open_on):
+    page = open_on(None, "computer")
+    _open_room(page)
+    assert page.is_hidden(".roomPan")
+
+
+def test_the_scroll_words_exist_in_every_language():
+    import re
+    for f in sorted((ROOT / "web" / "src" / "i18n").glob("*.js")):
+        text = f.read_text(encoding="utf-8")
+        assert re.search(r"\broomPan: '[^']+', roomPanHint: '[^']+'", text), f.name

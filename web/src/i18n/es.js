@@ -138,6 +138,7 @@ export default {
   // editor de salas
   undo: 'Deshacer', redo: 'Rehacer', erase: 'Borrar',
   eraseHint: 'Quitar haciendo clic o arrastrando (o con el botón derecho)',
+  roomPan: 'Desplazar', roomPanHint: 'Arrastra con un dedo para desplazar la sala (con dos dedos siempre se desplaza)',
   toFront: 'Al frente', toBack: 'Al fondo',
   roomObject: 'Objeto', roomGrid: 'Cuadrícula', roomSnap: 'Alinear', roomStretch: 'Estirar',
   roomInfo: '{n} instancia(s)',

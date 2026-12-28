@@ -139,6 +139,7 @@ export default {
   // room editor
   undo: 'Undo', redo: 'Redo', erase: 'Erase',
   eraseHint: 'Remove by clicking or dragging (or use the right button)',
+  roomPan: 'Scroll', roomPanHint: 'Drag with one finger to scroll the room (two fingers always scroll)',
   toFront: 'To front', toBack: 'To back',
   roomObject: 'Object', roomGrid: 'Grid', roomSnap: 'Snap', roomStretch: 'Stretch',
   roomInfo: '{n} instance(s)',

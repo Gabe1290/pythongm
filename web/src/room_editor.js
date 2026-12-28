@@ -55,15 +55,20 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   const del = button(t('delete'), () => removeSelected());
   const front = button(t('toFront'), () => reorder(true));
   const back = button(t('toBack'), () => reorder(false));
+  // Touch screens (docs/WEB_MOBILE_LAYOUT_PLAN.md D8): one finger paints, so "Scroll" lets it move the view
+  // instead; two fingers always scroll. The button only shows on a touch screen (index.html's CSS).
+  const pan = button(`✋ ${t('roomPan')}`, () => { tool = tool === 'pan' ? 'place' : 'pan'; draw(); }, t('roomPanHint'));
+  pan.classList.add('roomPan');
   const labelled = (text, input) => el('label', {}, `${text.replace(/ :$/, '\u00a0:')} `, input);     // French: never a colon on a line of its own
   const properties = [labelled(t('paneWidth'), width), labelled(t('paneHeight'), height), labelled(t('paneBackgroundColor'), color),
     labelled(t('paneBackground'), picture), labelled(t('bg_tileH'), flags.tile_h), labelled(t('bg_tileV'), flags.tile_v),
     labelled(t('roomStretch'), flags.stretch)];
+  const scroller = el('div', { className: 'roomScroll' }, canvas);
   const root = el('div', { className: 'roomEditor' },
-    el('div', { className: 'row' }, labelled(t('roomObject'), palette), erase, undo, redo, del, front, back),
+    el('div', { className: 'row roomTools' }, labelled(t('roomObject'), palette), pan, erase, undo, redo, del, front, back),
     el('div', { className: 'row' }, labelled(t('roomGrid'), grid), labelled(t('roomSnap'), snapBox),
       ...(fields ? [] : properties)),
-    el('div', { className: 'roomScroll' }, canvas), info);
+    scroller, info);
 
   const infoOf = (object) => looks.get(object) || plain;
   const gridSize = () => Math.max(1, Math.trunc(Number(grid.value)) || 32);
@@ -177,6 +182,7 @@ export async function openRoomEditor(project, assets, name, container, { onChang
     undo.disabled = !history.canUndo; redo.disabled = !history.canRedo;
     del.disabled = front.disabled = back.disabled = !selected;
     erase.setAttribute('aria-pressed', String(tool === 'erase'));
+    pan.setAttribute('aria-pressed', String(tool === 'pan'));
     const n = (room.instances || []).length;
     info.textContent = selected ? t('roomInfoSelected', { n, object: objectOf(selected), x: selected.x, y: selected.y }) : t('roomInfo', { n });
   }
@@ -222,7 +228,26 @@ export async function openRoomEditor(project, assets, name, container, { onChang
     gesture.removed.push(command);
   }
 
+  // The fingers on the canvas; with two, or with "Scroll" on, a drag moves the view instead of editing.
+  const fingers = new Map();
+  const middle = () => { const ps = [...fingers.values()]; return [ps.reduce((s, p) => s + p[0], 0) / ps.length, ps.reduce((s, p) => s + p[1], 0) / ps.length]; };
+  const startPan = () => { gesture = { kind: 'pan', from: middle(), scroll: [scroller.scrollLeft, scroller.scrollTop] }; };
+
   canvas.addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType === 'touch' || tool === 'pan') fingers.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    if (fingers.size >= 2) {                         // a second finger: what the first one did is undone, the view moves
+      ev.preventDefault();
+      canvas.setPointerCapture(ev.pointerId);
+      if (gesture && gesture.kind !== 'pan') end(true);
+      startPan();
+      return;
+    }
+    if (tool === 'pan' && !gesture) {
+      ev.preventDefault();
+      canvas.setPointerCapture(ev.pointerId);
+      startPan();
+      return;
+    }
     if (gesture || (ev.button !== 0 && ev.button !== 2)) return;
     ev.preventDefault();
     canvas.focus({ preventScroll: true });
@@ -249,7 +274,14 @@ export async function openRoomEditor(project, assets, name, container, { onChang
   });
 
   canvas.addEventListener('pointermove', (ev) => {
+    if (fingers.has(ev.pointerId)) fingers.set(ev.pointerId, [ev.clientX, ev.clientY]);
     if (!gesture) return;
+    if (gesture.kind === 'pan') {
+      const [mx, my] = middle();
+      scroller.scrollLeft = gesture.scroll[0] - (mx - gesture.from[0]);
+      scroller.scrollTop = gesture.scroll[1] - (my - gesture.from[1]);
+      return;
+    }
     const [px, py] = point(ev);
     if (gesture.kind === 'paint') paintAlong(px, py);
     else if (gesture.kind === 'erase') eraseAt(px, py);
@@ -285,8 +317,16 @@ export async function openRoomEditor(project, assets, name, container, { onChang
     }
     draw();
   }
-  canvas.addEventListener('pointerup', () => end(false));
-  canvas.addEventListener('pointercancel', () => end(true));
+  function lift(ev, cancelled) {
+    fingers.delete(ev.pointerId);
+    if (gesture?.kind === 'pan') {
+      if (fingers.size) startPan(); else gesture = null;    // one finger left: it goes on scrolling from here
+      return;
+    }
+    end(cancelled);
+  }
+  canvas.addEventListener('pointerup', (ev) => lift(ev, false));
+  canvas.addEventListener('pointercancel', (ev) => lift(ev, true));
   canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
 
   canvas.addEventListener('keydown', (ev) => {

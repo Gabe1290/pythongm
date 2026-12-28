@@ -138,6 +138,7 @@ export default {
   // Raum-Editor
   undo: 'Rückgängig', redo: 'Wiederholen', erase: 'Radierer',
   eraseHint: 'Durch Klicken oder Ziehen entfernen (oder mit der rechten Maustaste)',
+  roomPan: 'Verschieben', roomPanHint: 'Mit einem Finger ziehen, um den Raum zu verschieben (zwei Finger verschieben immer)',
   toFront: 'Nach vorne', toBack: 'Nach hinten',
   roomObject: 'Objekt', roomGrid: 'Raster', roomSnap: 'Einrasten', roomStretch: 'Strecken',
   roomInfo: '{n} Instanz(en)',
