@@ -493,8 +493,11 @@ def test_on_a_phone_the_sprite_editor_gives_the_drawing_the_width(open_on, devic
     survey.open_asset(page, "sprites")
     m = page.evaluate(_PAINT)
     assert m["propsToggle"] == "none", m                                 # no object Properties button here
-    assert m["view"]["width"] >= 0.9 * (m["centre"]["width"] - 32), m     # the full width of the pane
-    assert m["tools"]["height"] <= 50 and m["swatches"]["height"] <= 40, m     # one strip each
+    if orientation == "portrait":
+        assert m["view"]["width"] >= 0.9 * (m["centre"]["width"] - 32), m     # the full width of the pane
+        assert m["tools"]["height"] <= 50 and m["swatches"]["height"] <= 40, m     # one strip each
+    else:
+        assert m["tools"]["right"] < m["view"]["left"], m                 # sideways: a column (U8)
     assert m["more"]["shown"] and not m["size"]["shown"] and not m["below"]["shown"], m
     if orientation == "portrait":
         assert m["view"]["height"] >= 250, m
@@ -644,3 +647,61 @@ def test_the_scroll_words_exist_in_every_language():
     for f in sorted((ROOT / "web" / "src" / "i18n").glob("*.js")):
         text = f.read_text(encoding="utf-8")
         assert re.search(r"\broomPan: '[^']+', roomPanHint: '[^']+'", text), f.name
+
+
+# ---- U8: a phone held sideways ---------------------------------------------------------------------
+
+_SCROLLS = """() => { const c = document.getElementById('centre');
+  return { centre: c.scrollHeight > c.clientHeight + 1, page: document.documentElement.scrollHeight > innerHeight + 1 }; }"""
+
+
+@browser
+@pytest.mark.parametrize("device", ["Pixel 5", "iPhone SE"])
+def test_sideways_the_blocks_fit_without_scrolling(open_on, device):
+    page = open_on(device, "landscape")
+    _open_person(page)
+    m = survey.measure(page)
+    assert m["blocks"]["bottom"] <= m["innerH"] + 0.5, m
+    assert page.evaluate(_SCROLLS) == {"centre": False, "page": False}
+    if device == "Pixel 5":
+        assert m["blocks"]["height"] >= 220, m["blocks"]                 # 200 before U8
+    assert m["status"] is None, m["status"]                              # nothing to say: no status bar
+
+
+@browser
+def test_sideways_the_drawing_tools_are_a_column_beside_the_drawing(open_on):
+    page = open_on("iPhone SE", "landscape")
+    survey.open_asset(page, "sprites")
+    m = page.evaluate(_PAINT)
+    assert m["tools"]["right"] < m["view"]["left"], m
+    assert m["view"]["height"] >= 150 and m["view"]["width"] >= 350, m
+    assert m["view"]["bottom"] <= page.evaluate("innerHeight") + 0.5, m
+    assert _stroke(page)
+
+
+@browser
+def test_sideways_the_status_bar_comes_back_when_it_has_something(open_on):
+    page = open_on("Pixel 5", "landscape")
+    assert survey.measure(page)["status"] is None
+    _open_lesson(page)
+    page.click("#tutorial .toEditor")
+    assert page.is_visible("#lessonShow")                                # the way back to the lesson stays
+    page.click("#lessonShow")
+    page.evaluate("document.getElementById('status').textContent = 'Saved'")
+    assert survey.measure(page)["status"] is not None
+
+
+@browser
+def test_upright_the_status_bar_stays(open_on):
+    page = open_on("Pixel 5", "portrait")
+    m = survey.measure(page)
+    assert m["status"] is not None and m["status"]["bottom"] == m["innerH"], m["status"]
+
+
+@browser
+def test_sideways_the_room_drops_its_instance_count(open_on):
+    page = open_on("iPhone SE", "landscape")
+    _open_room(page)
+    assert page.is_hidden(".roomInfo")
+    box = page.locator(".roomScroll").bounding_box()
+    assert box["height"] >= 120 and box["y"] + box["height"] <= 320.5, box

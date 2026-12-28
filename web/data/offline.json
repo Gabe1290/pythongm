@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "17b05dcf2ed9258a",
- "bytes": 5642065,
+ "version": "94ff1c74420c3a3b",
+ "bytes": 5643305,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -1615,8 +1615,8 @@
   },
   {
    "path": "index.html",
-   "size": 31124,
-   "sha256": "64f4d08706df5e8ca2c637aa6c4d4885f0eae17a3752439593d34365b4d65899"
+   "size": 32364,
+   "sha256": "de27f97325cfaf77092bbaea7f7c1907c650f82039938a3280e4c1c358766cfb"
   },
   {
    "path": "manifest.webmanifest",

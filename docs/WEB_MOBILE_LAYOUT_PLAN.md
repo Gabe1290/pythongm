@@ -162,9 +162,14 @@ arrows, and the PWA install.
   what the first one painted, then scrolls. The room editor has no zoom, so there is no pinch zoom.
   `test_web_paint_roundtrip[firefox]` times out now and then when 4 test processes run at once; it passes
   alone (seen before this plan too).
-- [ ] **U8 Sideways phone pass.** Re-measure at 568 x 320 and 727 x 393 after U2–U7, and fix what is left:
+- [x] **U8 Sideways phone pass.** Re-measure at 568 x 320 and 727 x 393 after U2–U7, and fix what is left:
   the status bar hides under 420 px of height; tabs and the Blocks/List bar share a row. Test: at least
   220 px for blocks at 727 x 393.
+  *Done 2026-12-28:* under 500 px of height the status bar shows only while it has a message or the Show the
+  lesson button; the blocks may shrink to 9 rem, so an iPhone SE held sideways (320 px) no longer scrolls;
+  the room drops its instance count; the drawing tools go back to a narrow column on the left. Pixel 5
+  sideways: blocks 200 → 257 px. Tighter tab and bar paddings were tried and dropped: the 40 px tab close
+  button (U1) sets the tab height, and the rest changed nothing a test could pin.
 - [ ] **U9 Docs and checklist.**
   - The `Web-Editor` wiki page in all nine languages gets an "On a phone or tablet" section.
   - `docs/WEB_EDITOR_TEST_CHECKLIST.md` and `docs/RELEASE_QA_CHECKLIST.md` get the items only a real phone

@@ -307,6 +307,22 @@
     body.phone .roomEditor .row button { padding: .4rem .6rem; white-space: nowrap; }
     body.phone .roomEditor .roomScroll { flex: 1; min-height: 8rem; max-height: none; }
     body.phone .roomEditor .roomInfo { margin: .2rem 0 0; flex: none; }
+    /* Mobile U8: a phone held sideways (under 500 px high). The status bar shows only while it has a message
+       or the Show the lesson button; the room's instance count goes; the drawing tools become a column. */
+    @media (max-height: 500px) {
+      body.phone #statusbar #summary, body.phone #statusbar #dirty { display: none; }
+      body.phone #statusbar:has(#status:empty):has(#lessonShow[hidden]) { display: none; }
+      body.phone #blocks > iframe { min-height: 9rem; }
+      body.phone .roomEditor .roomInfo { display: none; }
+      /* the drawing tools go back to a narrow column on the left: a sideways phone has width, not height */
+      body.phone .paintEditor { flex-direction: row; min-height: 0; }
+      body.phone .paintSide { width: 7.4rem; flex-wrap: wrap; align-content: flex-start; overflow-y: auto; max-height: 100%; }
+      body.phone .paintSide[data-more] { max-height: 100%; }
+      body.phone .paintTools, body.phone .paintSwatches { flex-wrap: wrap; overflow-x: visible; }
+      body.phone .paintSide > .paintTools, body.phone .paintSide > .paintSwatches { flex: 1 1 100%; min-width: 0; }
+      body.phone .paintSwatch { width: 26px; height: 24px; }
+      body.phone .paintView { min-height: 6rem; }
+    }
     @media (pointer: coarse) {
       .roomPan { display: inline-block; }
       #toolbar .tool { width: 2.75rem; height: 2.75rem; }
