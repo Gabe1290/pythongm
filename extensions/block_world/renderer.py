@@ -704,7 +704,10 @@ def _stack_opaque_spans(stack, eye_z, horizon, px_per_cell, screen_h):
     they let farther geometry show through, so they can never be claimed as
     occluding it).
 
-    Used by the column loop's cumulative-coverage tracking below: a farther
+    The column loop now uses `_stack_draw_flags`, which also counts opaque
+    top faces as cover and looks at transparent blocks (2026-12-28); this is
+    kept for its tests and as the plain statement of the wall-only rule.
+    What it was for: a farther
     cell whose entire span already falls inside nearer, already-collected
     coverage is guaranteed to be painted over (painting runs far-to-near,
     see the loop's own comment) and can be dropped without ever touching a
@@ -735,6 +738,58 @@ def _stack_opaque_spans(stack, eye_z, horizon, px_per_cell, screen_h):
         if y1 > y0:
             spans.append((y0, y1))
     return spans
+
+
+def _stack_draw_flags(stack, eye_z, horizon, px_per_cell, px_per_cell_far, screen_h, covered):
+    """What of this cell still needs painting, and what it hides from farther cells.
+
+    Returns ``(flags, spans)``. ``flags`` holds one ``(draw_wall, draw_face)`` pair per block of the
+    stack, False where nearer geometry (``covered``) already hides every row of it or where it is entirely
+    off screen. ``draw_face`` is about the one horizontal face the paint loop would draw for that block --
+    its top (eye above it, nothing stacked on it) or its underside (eye below it, nothing under it) -- and is
+    False when neither applies. ``spans`` are the screen rows the cell's OPAQUE blocks paint over
+    completely, walls and horizontal faces both, for the caller to add to ``covered``.
+
+    Two things this replaced, both found on 2026-12-28 by rendering random worlds with and without the
+    culling. The cell used to be dropped once its opaque WALLS were covered, ignoring its transparent
+    blocks (glass, water, grass): one standing on a hidden stone block vanished and the sky showed through
+    (15 of 300 scenes lost 2 to 156 pixels). And only walls counted as cover, so the tops of nearer blocks
+    -- most of what open terrain seen from above shows -- never hid anything behind them."""
+    flags = []
+    spans = []
+    n = len(stack)
+    for i, (z, block_type) in enumerate(stack):
+        y0 = horizon + (eye_z - (z + 1)) * px_per_cell
+        y1 = y0 + px_per_cell
+        if y0 < 0.0:
+            y0 = 0.0
+        if y1 > screen_h:
+            y1 = screen_h
+        opaque = not is_transparent(block_type)
+        wall = y1 > y0 and not (covered and _is_covered(covered, y0, y1))
+        if opaque and y1 > y0:
+            spans.append((y0, y1))
+        face = False
+        if eye_z > z + 1 and not (i + 1 < n and stack[i + 1][0] == z + 1):
+            f0 = horizon + (eye_z - (z + 1)) * px_per_cell_far
+            f1 = horizon + (eye_z - (z + 1)) * px_per_cell
+        elif eye_z < z and not (i > 0 and stack[i - 1][0] == z - 1):
+            f0 = horizon + (eye_z - z) * px_per_cell
+            f1 = horizon + (eye_z - z) * px_per_cell_far
+        else:
+            f0 = f1 = None
+        if f0 is not None:
+            if f0 > f1:
+                f0, f1 = f1, f0
+            if f0 < 0.0:
+                f0 = 0.0
+            if f1 > screen_h:
+                f1 = screen_h
+            face = f1 > f0 and not (covered and _is_covered(covered, f0, f1))
+            if opaque and f1 > f0:
+                spans.append((f0, f1))
+        flags.append((wall, face))
+    return flags, spans
 
 
 def _merge_covered(covered, y0, y1):
@@ -1325,21 +1380,13 @@ def render_block_world_view(room, screen: pygame.Surface):
             # recomputed in the paint loop below -- one division per non-air
             # cell the ray enters, every column, every frame otherwise.
             px_per_cell = h * cell_size / near
-            # Nothing can be covered yet on this column's first hit -- skip
-            # the bookkeeping entirely rather than computing spans just to
-            # find `covered` empty every single time.
-            if covered:
-                spans = _stack_opaque_spans(stack, eye_z, horizon, px_per_cell, h)
-                fully_hidden = bool(spans)
-                for y0, y1 in spans:
-                    if not _is_covered(covered, y0, y1):
-                        fully_hidden = False
-                        break
-                if fully_hidden:
-                    continue
-            else:
-                spans = _stack_opaque_spans(stack, eye_z, horizon, px_per_cell, h)
-            hits.append((near, far, side, tex_u, stack, px_per_cell))
+            # Which walls and faces of this cell nearer geometry has not hidden yet. A cell with nothing
+            # left is dropped; in a cell that is drawn, the hidden walls and faces are skipped one by one.
+            flags, spans = _stack_draw_flags(stack, eye_z, horizon, px_per_cell, h * cell_size / far, h,
+                                             covered)
+            if not any(wall or face for wall, face in flags):
+                continue
+            hits.append((near, far, side, tex_u, stack, px_per_cell, flags))
             for y0, y1 in spans:
                 _merge_covered(covered, y0, y1)
             if covered and _is_covered(covered, 0.0, float(h)):
@@ -1350,7 +1397,7 @@ def render_block_world_view(room, screen: pygame.Surface):
         # face sits directly above its own vertical face, and the next block
         # up starts exactly where this one ends), so the ordering only has to
         # be right BETWEEN cells.
-        for near, far, side, tex_u, stack, px_per_cell in reversed(hits):
+        for near, far, side, tex_u, stack, px_per_cell, flags in reversed(hits):
             px_per_cell_far = h * cell_size / far
             shade = wall_shade(side, near, max_dist)
             mid = (near + far) / 2.0
@@ -1363,12 +1410,18 @@ def render_block_world_view(room, screen: pygame.Surface):
                 face_add = fog_add_for(face_fog, fog_color, _fog_cache)
             stack_len = len(stack)
             for i, (z, block_type) in enumerate(stack):
+                draw_wall, draw_face = flags[i]
+                if not (draw_wall or draw_face):
+                    continue
                 faces = block_face_textures(block_type) if textured else None
-                _draw_wall_strip(
-                    screen, x0, strip_w,
-                    horizon + (eye_z - (z + 1)) * px_per_cell, px_per_cell,
-                    shade, faces["side"] if faces else None, tex_u, wall_color,
-                    h, wall_fog, fog_color, wall_add)
+                if draw_wall:
+                    _draw_wall_strip(
+                        screen, x0, strip_w,
+                        horizon + (eye_z - (z + 1)) * px_per_cell, px_per_cell,
+                        shade, faces["side"] if faces else None, tex_u, wall_color,
+                        h, wall_fog, fog_color, wall_add)
+                if not draw_face:
+                    continue
 
                 # Top/bottom face visibility: visible only from the
                 # corresponding side, and only when nothing sits against it.

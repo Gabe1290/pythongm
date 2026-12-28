@@ -1496,7 +1496,16 @@ rough order of value:
   runtime), fixed separately. Full writeup, per-language notes, and the
   regression-test registry (removed 2026-09-02, closed).
 
-### Block World renderer — occlusion culling for the first-person view (DONE 2026-08-21, partial)
+### Block World renderer — occlusion culling for the first-person view (DONE 2026-08-21, finished 2026-12-28)
+**2026-12-28: finished, and a drawing bug fixed.** Rendering 600 random worlds with and without the
+culling showed it was not pixel-identical after all: a cell was dropped once its opaque walls were
+hidden, so a transparent block in it (glass, water, grass) vanished and the sky showed through (15 of
+300 scenes, 2-156 pixels). Now `_stack_draw_flags` decides per block, walls and top/bottom faces, and
+the tops of opaque blocks count as cover too; all 600 scenes match the renderer with no culling.
+Speed is unchanged within the noise on all three samples (the far cells of open terrain sit nearer
+the horizon than the near ones, so little is hidden there). Tests:
+`TestOcclusionCullingSkipsHiddenCells` (glass case, top-face cover).
+
 **2026-11-22: block_world_1 WALKING now meets 30 fps** (13-14 -> ~32.7 fps on this machine,
 pixel-identical; `docs/BLOCK_WORLD_PERF_PLAN.md` top section): a wall right in front of the
 camera was scaled to ~133,000 px for a 480 px window. **All three samples now meet 30 fps**

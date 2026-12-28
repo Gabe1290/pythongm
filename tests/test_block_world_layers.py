@@ -369,6 +369,48 @@ class TestOcclusionCullingSkipsHiddenCells:
         assert calls == 2
 
 
+    def _render_without_culling(self, monkeypatch, room):
+        with monkeypatch.context() as m:
+            m.setattr(bw_renderer, "_is_covered", lambda *a, **k: False)
+            return pygame.image.tobytes(_render(room), "RGB")
+
+    def test_a_glass_block_on_a_hidden_stone_block_still_shows(self, monkeypatch):
+        """Found by rendering random worlds with and without the culling (2026-12-28): a cell was dropped
+        once its OPAQUE walls were hidden, so the glass block on top of its hidden stone block vanished and
+        the sky showed through (rows 155-185 here)."""
+        def build(glass=True):
+            room = _room()
+            _camera(room)
+            set_block(room, 4, 0, 1, "stone")   # nearer, floating: hides the far stone block
+            if glass:
+                set_block(room, 6, 0, 0, "glass")   # ...but not the glass block under it
+            set_block(room, 6, 0, 1, "stone")
+            _configure(room, eye_height=1.5)
+            return room
+        culled = pygame.image.tobytes(_render(build()), "RGB")
+        assert culled != pygame.image.tobytes(_render(build(glass=False)), "RGB"), \
+            "the glass block must show"
+        assert culled == self._render_without_culling(monkeypatch, build())
+
+    def test_a_nearer_top_face_hides_the_wall_behind_it(self, monkeypatch):
+        """Seen from above, the top of a nearer block covers the wall of the block behind it. Only walls
+        counted as cover before, so that wall was still drawn (and then painted over)."""
+        def build(far_block):
+            room = _room()
+            _camera(room)
+            set_block(room, 6, 0, 0, "stone")
+            if far_block:
+                set_block(room, 7, 0, 0, "stone")
+            _configure(room, eye_height=3.5)
+            return room
+        # The far block adds its top face, but not its wall.
+        assert (self._wall_strip_call_count(monkeypatch, build(True))
+                == self._wall_strip_call_count(monkeypatch, build(False)))
+        monkeypatch.undo()
+        culled = pygame.image.tobytes(_render(build(True)), "RGB")
+        assert culled == self._render_without_culling(monkeypatch, build(True))
+
+
 # ---------------------------------------------------------------------------
 # projection -- rendered geometry against the closed form
 # ---------------------------------------------------------------------------
