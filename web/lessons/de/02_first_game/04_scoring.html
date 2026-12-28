@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3: Fangen und Punkte</h1>
+
+    <p>Jetzt fängt der Spieler Sterne, bekommt Punkte, und wir zeigen den Punktestand an!</p>
+
+    <h2>Sterne bei einer Kollision fangen</h2>
+    <div class="step">
+        Klicke links in der Liste auf <code>obj_player</code> und füge diesen neuen Ereignisblock hinzu
+        (deine Bewegungsblöcke bleiben):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Wenn Kollision mit obj_star</span><br>
+            <span class="block b-variables indent" data-block="score_add">Zu Punkten hinzufügen <span class="num">10</span></span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Zerstöre andere Instanz</span>
+        </div>
+        Wenn der Spieler einen Stern berührt:
+        <ul>
+            <li><strong>Wenn Kollision mit</strong> (aus <span class="cat">Ereignisse</span>): Wähle darin
+                <code>obj_star</code></li>
+            <li><strong>Zu Punkten hinzufügen 10</strong> (aus <span class="cat">Variablen</span>) &mdash; 10 Punkte dazu</li>
+            <li><strong>Zerstöre andere Instanz</strong> (aus <span class="cat">Fühlen</span>) &mdash;
+                der Stern verschwindet, nicht der Spieler</li>
+        </ul>
+    </div>
+
+    <h2>Den Punktestand anzeigen</h2>
+    <p>Wir brauchen einen Spielleiter, der den Punktestand auf dem Bildschirm zeigt.</p>
+    <div class="step">
+        <ol>
+            <li>Klicke auf das <strong>+</strong> neben <strong>Objekte</strong> und nenne es <code>obj_game_controller</code></li>
+            <li>Es braucht kein Sprite</li>
+            <li>Klicke links in der Liste darauf und füge diese Blöcke hinzu:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Wenn erstellt</span><br>
+            <span class="block b-variables indent" data-block="score_set">Setze Punkte auf <span class="num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Beim Zeichnen</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Zeige Punkte bei x: <span class="num">10</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Setze Punkte</strong> und <strong>Zeige Punkte</strong> sind in <span class="cat">Variablen</span>.
+    </div>
+
+    <h2>Verpasste Sterne aufräumen</h2>
+    <div class="step">
+        Klicke links in der Liste auf <code>obj_star</code> und füge dieses Ereignis hinzu (das Ereignis
+        <strong>Wenn erstellt</strong> bleibt):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Anderes Ereignis: Außerhalb des Raums</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy">Zerstöre diese Instanz</span>
+        </div>
+        <div class="highlight">
+            <strong>Wo ist „Außerhalb des Raums“?</strong> Es ist kein eigener Block. Ziehe den Block
+            <strong>Anderes Ereignis</strong> aus <span class="cat">Ereignisse</span> und wähle darin
+            <strong>Außerhalb des Raums</strong>.
+        </div>
+        Sterne, die unten aus dem Bildschirm fallen, werden zerstört, damit sie sich nicht ansammeln.
+    </div>
+
+    <h2>Den Spielleiter platzieren</h2>
+    <div class="step">
+        Öffne <code>room_game</code> (klicke links in der Liste darauf) und platziere
+        <code>obj_game_controller</code> irgendwo im Raum.
+    </div>
+
+    <h2>Teste dein Spiel!</h2>
+    <div class="success">
+        Klicke auf ▶ <span class="ui">Spiel testen</span>!
+        <ul>
+            <li>Fange fallende Sterne, um Punkte zu bekommen</li>
+            <li>Der Punktestand steht in der oberen linken Ecke</li>
+            <li>Sterne, die du verpasst, fallen aus dem Bildschirm und verschwinden</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Klicke auf <span class="ui">Weiter</span> für den letzten Schliff und Herausforderungen.
+    </div>
+</body>
+</html>

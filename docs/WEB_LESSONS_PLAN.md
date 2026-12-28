@@ -113,6 +113,15 @@ U7 rewrites lessons 1-2 for the new layout; L3 resumes after it.
   French (desktop text + note elsewhere) and names the *Parent* setting; its guard test quotes `propParent` and
   `addPictures` from the catalogues. **Plan closed. Published 2026-12-16** with the owner's go-ahead (Pages run 49920592155, live wiki `02bf32f`).
 
+## Follow-up: German (2026-12-28)
+
+`web/lessons/de/` holds all four lessons in German, translated from the English pages (same pages and steps;
+each page's `<head>` is the English one). Words are the German editor's own: buttons from `web/src/i18n/de.js`,
+drawer and block names from the German block editor (`web/lessons/toolbox.json` now records `de` too,
+`tools/dump_web_toolbox.py`). `tests/test_web_lessons.py` runs every check on German as well, plus
+`test_german_keeps_its_umlauts`; the wiki `Web-Editor` page (nine languages) says English, French and German.
+No native speaker has read it.
+
 ## Not in scope
 
 Other languages (they keep the desktop text + note); lessons 15/16; screenshots; changing the

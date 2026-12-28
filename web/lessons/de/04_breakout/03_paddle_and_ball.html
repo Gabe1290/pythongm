@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1: Objekte, Schläger und Ball</h1>
+
+    <p>Wir erstellen die Objekte des Spiels und programmieren sie, damit wir das Spiel schnell testen können!</p>
+
+    <h2>Die Objekte erstellen</h2>
+    <p>Wir brauchen zwei verschiedene Arten von Wänden, damit der Ball weiß, in welche Richtung er abprallt.</p>
+    <div class="step">
+        Klicke fünfmal auf das <strong>+</strong> neben <strong>Objekte</strong>, um diese Objekte zu erstellen.
+        Klicke dann jedes links in der Liste an und richte es über seinen Blöcken ein:
+        <ol>
+            <li><code>obj_wall_side</code> &mdash; Sprite <code>spr_wall</code>, setze ein Häkchen bei <span class="ui">Fest</span></li>
+            <li><code>obj_wall_top</code> &mdash; Sprite <code>spr_wall</code>, setze ein Häkchen bei <span class="ui">Fest</span></li>
+            <li><code>obj_paddle</code> &mdash; Sprite <code>spr_paddle</code>, setze ein Häkchen bei <span class="ui">Fest</span></li>
+            <li><code>obj_ball</code> &mdash; Sprite <code>spr_ball</code>, lass <span class="ui">Fest</span> <strong>ohne Häkchen</strong></li>
+            <li><code>obj_death_zone</code> &mdash; Sprite <code>spr_death_zone</code>, nimm das Häkchen bei <span class="ui">Sichtbar</span> weg</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Warum zwei Arten von Wänden?</strong> Trifft der Ball eine Seitenwand, kehrt er seine
+        waagerechte Richtung um. Trifft er die obere Wand, kehrt er seine senkrechte Richtung um.
+        Mit zwei Objekten können wir die beiden Abpraller verschieden programmieren!
+    </div>
+
+    <h2>Den Schläger programmieren</h2>
+    <div class="step">
+        Klicke links in der Liste auf <code>obj_paddle</code> und füge diese Blöcke hinzu:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tastatur: Pfeil links (gehalten)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">setze horizontale Geschwindigkeit auf <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tastatur: Pfeil rechts (gehalten)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">setze horizontale Geschwindigkeit auf <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Tastatur: Keine Taste</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Bewegung stoppen</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Wenn Kollision mit obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Bewegung stoppen</span>
+        </div>
+        <ul>
+            <li>Die Ereignisblöcke sind in <span class="cat">Ereignisse</span>; wähle im Block die Taste oder das Objekt</li>
+            <li><strong>setze horizontale Geschwindigkeit</strong> und <strong>Bewegung stoppen</strong> sind in
+                <span class="cat">Bewegung</span> (negativ = nach links)</li>
+        </ul>
+        <div class="highlight">Du solltest jetzt <strong>4 Ereignisblöcke</strong> haben.</div>
+    </div>
+
+    <h2>Den Ball programmieren</h2>
+    <div class="step">
+        Klicke auf <code>obj_ball</code> und füge diese Blöcke hinzu:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Wenn erstellt</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">setze horizontale Geschwindigkeit auf <span class="num">3</span></span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">setze vertikale Geschwindigkeit auf <span class="num">-3</span></span>
+        </div>
+        Mit beiden Geschwindigkeiten fliegt der Ball schräg nach oben (negative vertikale Geschwindigkeit = nach oben).
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Wenn Kollision mit obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="reverse_horizontal">Horizontale Bewegung umkehren</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Wenn Kollision mit obj_wall_top</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Vertikale Bewegung umkehren</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Wenn Kollision mit obj_paddle</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Vertikale Bewegung umkehren</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Wenn Kollision mit obj_death_zone</span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Springe zu x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <ul>
+            <li><strong>Horizontale Bewegung umkehren</strong>, <strong>Vertikale Bewegung umkehren</strong> und
+                <strong>Springe zu</strong> sind in <span class="cat">Bewegung</span></li>
+            <li>Fällt der Ball in die Todeszone, kommt er über dem Schläger zurück. Leben fügen wir später hinzu!</li>
+        </ul>
+        <div class="highlight">Du solltest jetzt <strong>5 Ereignisblöcke</strong> haben.</div>
+    </div>
+
+    <div class="info">
+        Klicke auf <span class="ui">Weiter</span>, um den Raum zu bauen und dein Spiel zu spielen!
+    </div>
+</body>
+</html>

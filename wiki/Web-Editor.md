@@ -59,7 +59,7 @@ A tablet keeps the computer's layout, with bigger buttons. A whole game is most 
 | **Backgrounds** | *Draw a new background* (640 x 480) or import one, with the same tools. Set *Tile horizontally* and *Tile vertically*, check the edges with *Repeated 3 x 3*, and set a tilesheet grid. |
 | **▶ Test Game** | Runs the game in the middle of the page, with your latest changes, even unsaved ones (F5 inside an editor does the same). *Stop* ends it. |
 | **Export as HTML5…** | Downloads the game as one `.html` file: anyone can open it in a browser to play, no PyGameMaker needed. It is the same file the desktop's HTML5 export makes. |
-| **Tutorials** | The first four tutorials, beside the editor, with an *Add this lesson's pictures* button. In English and French they are written for the web editor itself: every step names its buttons and block drawers. In the other languages the lessons are the desktop ones, with a note saying how their steps are done here. |
+| **Tutorials** | The first four tutorials, beside the editor, with an *Add this lesson's pictures* button. In English, French and German they are written for the web editor itself: every step names its buttons and block drawers. In the other languages the lessons are the desktop ones, with a note saying how their steps are done here. |
 | **Language** | In the ☰ menu: English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
 | **Theme** | In the ☰ menu: *Default*, *Light* or *Dark*, the desktop's three. Until one is chosen the editor follows the computer's light or dark setting; the choice is kept in this browser. |
 

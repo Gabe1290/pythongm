@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,9 +10,18 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
     </style>
 </head>
 <body>
@@ -22,45 +31,56 @@
 
     <h2>Den Spieler auf dem Bildschirm halten</h2>
     <div class="step">
-        <p>Öffne <code>obj_player</code> im Blockly-Editor und füge ein Ereignis <strong>Jeden Schritt</strong>
-        mit Randprüfungen hinzu:</p>
+        Klicke links in der Liste auf <code>obj_player</code> und füge ein Ereignis
+        <strong>Jeden Schritt</strong> (aus <span class="cat">Ereignisse</span>) mit zwei Prüfungen hinzu:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_step">Jeden Schritt</span><br>
+            <span class="block b-control indent" data-block="if_condition">Wenn meine Position x &lt; <span class="num">0</span> dann</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Variable setzen &nbsp;Variable: x &nbsp;Wert: 0</span><br>
+            <span class="block b-control indent" data-block="if_condition">Wenn meine Position x &gt; <span class="num">608</span> dann</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Variable setzen &nbsp;Variable: x &nbsp;Wert: 608</span>
+        </div>
         <ul>
-            <li><strong>Wenn</strong> <em>meine Position</em>: <em>x-Position</em> &lt; 0 <em>dann</em> <strong>Variable setzen</strong> x auf 0</li>
-            <li><strong>Wenn</strong> <em>meine Position</em>: <em>x-Position</em> &gt; 608 <em>dann</em> <strong>Variable setzen</strong> x auf 608 (608 = Raumbreite 640 &minus; Sprite-Breite 32)</li>
+            <li>Der Block <strong>Wenn</strong> ist in <span class="cat">Steuerung</span>. Wähle in seiner
+                ersten Liste <strong>meine Position</strong>, dann <strong>x</strong>, das Zeichen
+                (<code>&lt;</code> oder <code>&gt;</code>) und die Zahl.</li>
+            <li><strong>Variable setzen</strong> ist in <span class="cat">Variablen</span>: Gib
+                <code>x</code> als Variable ein und dieselbe Zahl als Wert.</li>
+            <li>608 = Raumbreite 640 &minus; Sprite-Breite 32. Das klappt, weil der Ursprung in der oberen
+                linken Ecke liegt (Phase 1).</li>
         </ul>
-        <p>So kann der Spieler den Bildschirm nicht verlassen.</p>
+        So kann der Spieler den Bildschirm nicht mehr verlassen.
     </div>
 
+    <h2>Eine Hintergrundfarbe einstellen</h2>
     <div class="step">
+        Öffne <code>room_game</code> (klicke links in der Liste darauf), klicke im Feld
+        <strong>Eigenschaften</strong> auf das Kästchen <strong>Hintergrundfarbe</strong> und wähle ein
+        Nachthimmelblau (zum Beispiel <code>#101030</code>) oder eine andere Farbe, die dir gefällt.
     </div>
 
-    <h2>Eine Hintergrundfarbe festlegen</h2>
-    <div class="step">
-        <p>Öffne <code>room_game</code> im Raum-Editor und setze die Hintergrundfarbe
-        auf ein schönes Himmelblau oder eine dunkle Weltraumfarbe.</p>
-    </div>
-
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Glückwunsch!</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Dein erstes Spiel ist fertig!</strong></p>
-        <p>Drücke <strong>F5</strong>, um das fertige Spiel zu spielen. Fange so viele Sterne wie möglich!</p>
+        <strong>Glückwunsch!</strong><br>
+        Dein erstes Spiel ist fertig! Klicke auf ▶ <span class="ui">Spiel testen</span> und fange so viele Sterne, wie du kannst!
+        Behalte dann mit <span class="ui">Projekt speichern</span> eine Kopie.
     </div>
 
     <h2>Ideen für Herausforderungen</h2>
-    <div class="challenge">
-        <strong>Want to go further? Try these:</strong>
+    <div class="info">
+        Willst du weitermachen? Probier das aus:
         <ul>
-            <li>Füge Leben hinzu &mdash; verliere ein Leben, wenn ein Stern unten ankommt</li>
-            <li>Lass die Sterne schneller fallen, wenn der Punktestand steigt</li>
-            <li>Füge verschiedenfarbige Sterne mit unterschiedlichen Punktwerten hinzu</li>
-            <li>Füge ein „böses“ Objekt (eine Bombe) hinzu, das das Spiel beendet, wenn man es fängt</li>
-            <li>Füge Soundeffekte beim Fangen von Sternen hinzu</li>
+            <li>Füge Leben hinzu &mdash; du verlierst ein Leben, wenn ein Stern unten ankommt</li>
+            <li>Lass die Sterne schneller fallen, je höher der Punktestand ist</li>
+            <li>Füge verschiedenfarbige Sterne hinzu, die verschieden viele Punkte bringen</li>
+            <li>Füge ein „böses“ Objekt hinzu (eine Bombe), das das Spiel beendet, wenn du es fängst</li>
+            <li>Spiel einen Klang ab, wenn du einen Stern fängst (<span class="ui">Bilder oder Sounds importieren</span>,
+                dann ein Block aus <span class="cat">Klang</span>)</li>
         </ul>
     </div>
 
-    <div class="info">
-        <strong>Wie geht es weiter?</strong><br>
-        Entdecke weitere Tutorials über springende Bälle, Rätsel und Jump&rsquo;n&rsquo;Runs!
+    <div class="highlight">
+        <strong>Wie geht es weiter?</strong> Wähle oben in diesem Feld in der Liste
+        <strong>Klassisches Pong: Zwei-Spieler-Spiel</strong>.
     </div>
 </body>
 </html>

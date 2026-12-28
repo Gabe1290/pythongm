@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -12,176 +12,139 @@
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
-
-        /* Blockly block styles */
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-move { background-color: #5C81A6; }
-        .block-score { background-color: #5CA65C; }
-        .block-game { background-color: #A65CA6; }
-        .block-output { background-color: #A6745C; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Phase 4: Spiel-Controller</h1>
+    <h1>Phase 4: Der Spielleiter</h1>
 
-    <p>Der letzte Schritt! Wir fügen einen unsichtbaren Spiel-Controller hinzu, der die Leben verwaltet,
-    den Punktestand anzeigt und dem Spieler ein Leben abzieht, wenn der Ball herunterfällt.</p>
+    <p>Der letzte Schritt! Wir fügen einen unsichtbaren Spielleiter hinzu, der die Leben verwaltet, die
+    Punkte auf dem Bildschirm zeigt und das Spiel beendet.</p>
 
-    <!-- ============= CREATE OBJECT ============= -->
-    <h2>Das Spiel-Controller-Objekt erstellen</h2>
+    <h2>Das Spielleiter-Objekt erstellen</h2>
     <div class="step">
         <ol>
-            <li>Erstelle ein neues Objekt namens <code>obj_game_controller</code></li>
-            <li><strong>Kein Sprite nötig</strong> (lass das Feld leer)</li>
-            <li>Lass Fest <strong>ohne Häkchen</strong></li>
+            <li>Klicke auf das <strong>+</strong> neben <strong>Objekte</strong> und nenne es <code>obj_game_controller</code></li>
+            <li><strong>Es braucht kein Sprite</strong>, und lass <span class="ui">Fest</span> ohne Häkchen</li>
         </ol>
     </div>
 
     <div class="info">
-        <strong>Was ist ein Spiel-Controller?</strong> Ein unsichtbares Objekt, das Dinge wie
-        Punkte und Leben verwaltet. Da es kein Sprite hat, erscheint es nicht
-        im Spiel &mdash; es arbeitet einfach im Hintergrund.
+        <strong>Was ist ein Spielleiter?</strong> Ein unsichtbares Objekt, das sich um Dinge wie die
+        Punkte und die Leben kümmert. Ohne Sprite erscheint es nicht im Spiel &mdash; es arbeitet einfach
+        im Hintergrund.
     </div>
 
-    <!-- ============= INITIALIZE ============= -->
-    <h2>Leben und Punkte festlegen</h2>
+    <h2>Leben und Punkte am Anfang</h2>
     <div class="step">
-        <ol>
-            <li>Doppelklicke auf <code>obj_game_controller</code>, um den Objekt-Editor zu öffnen</li>
-            <li>Klicke auf den Reiter <strong>Blockly</strong></li>
-            <li>Baue diese Blöcke:</li>
-        </ol>
+        Klicke links in der Liste auf <code>obj_game_controller</code> und füge hinzu:
         <div class="blockly-group">
-            <span class="block block-event">Wenn erstellt</span><br>
-            <span class="block block-score block-indent">Setze Leben auf <span class="block-num">3</span></span><br>
-            <span class="block block-score block-indent">Setze Punkte auf <span class="block-num">0</span></span>
+            <span class="block b-events" data-block="event_create">Wenn erstellt</span><br>
+            <span class="block b-variables indent" data-block="lives_set">Setze Leben auf <span class="num">3</span></span><br>
+            <span class="block b-variables indent" data-block="score_set">Setze Punkte auf <span class="num">0</span></span>
         </div>
-        <p>Das Ereignis <strong>Wenn erstellt</strong> läuft einmal, wenn das Spiel startet.
-        Es gibt dem Spieler 3 Leben und setzt die Punkte auf null.</p>
+        Der Spieler beginnt mit 3 Leben und null Punkten. <strong>Setze Leben</strong> und
+        <strong>Setze Punkte</strong> sind in <span class="cat">Variablen</span>.
     </div>
 
-    <!-- ============= DRAW ============= -->
     <h2>Punkte und Leben anzeigen</h2>
     <div class="step">
-        <p>Füge einen zweiten Ereignisblock hinzu, der Punkte und Leben auf dem Bildschirm zeigt:</p>
         <div class="blockly-group">
-            <span class="block block-event">Beim Zeichnen</span><br>
-            <span class="block block-score block-indent">Zeige Punkte bei x: <span class="block-num">10</span> y: <span class="block-num">10</span></span><br>
-            <span class="block block-score block-indent">Zeige Leben bei x: <span class="block-num">200</span> y: <span class="block-num">10</span></span>
+            <span class="block b-events" data-block="event_draw">Beim Zeichnen</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Zeige Punkte bei x: <span class="num">10</span> y: <span class="num">10</span></span><br>
+            <span class="block b-variables indent" data-block="draw_lives">Zeige Leben bei x: <span class="num">200</span> y: <span class="num">10</span></span>
         </div>
-        <p>Das Ereignis <strong>Beim Zeichnen</strong> läuft in jedem Bild. Es malt Punkte und Leben auf den Bildschirm.</p>
+        <strong>Beim Zeichnen</strong> läuft in jedem Bild und malt die Punkte und die Leben auf den Bildschirm.
     </div>
 
+    <h2>Der Ball kostet ein Leben</h2>
     <div class="step">
-        <p>Du solltest jetzt <strong>2 Ereignisblöcke</strong> haben.</p>
-    </div>
-
-    <!-- ============= UPDATE BALL ============= -->
-    <h2>Den Ball ändern: ein Leben verlieren</h2>
-    <p>Im Moment erscheint der Ball nur wieder, wenn er herunterfällt. Jetzt soll er auch ein Leben abziehen.</p>
-
-    <div class="step">
-        <ol>
-            <li>Doppelklicke auf <code>obj_ball</code>, um den Objekt-Editor zu öffnen</li>
-            <li>Klicke auf den Reiter <strong>Blockly</strong></li>
-            <li>Suche den Ereignisblock <strong>Kollision mit obj_death_zone</strong></li>
-            <li>Füge einen neuen Block <strong>vor</strong> dem Sprung-Block ein:</li>
-        </ol>
+        Klicke auf <code>obj_ball</code>, suche den Block <strong>Wenn Kollision mit obj_death_zone</strong> und
+        setze einen neuen Block <strong>über</strong> den Block <strong>Springe zu</strong>:
         <div class="blockly-group">
-            <span class="block block-event">Wenn Kollision mit obj_death_zone</span><br>
-            <span class="block block-score block-indent">Zu Leben hinzufügen <span class="block-num">-1</span></span><br>
-            <span class="block block-move block-indent">Springe zu x: <span class="block-num">320</span> y: <span class="block-num">100</span></span>
+            <span class="block b-events" data-block="event_collision">Wenn Kollision mit obj_death_zone</span><br>
+            <span class="block b-variables indent" data-block="lives_add">Zu Leben hinzufügen <span class="num">-1</span></span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Springe zu x: <span class="num">320</span> y: <span class="num">100</span></span>
         </div>
-        <p><strong>Zu Leben hinzufügen -1</strong> (aus <em>Variablen</em>) zieht jedes Mal
-        ein Leben ab, wenn der Ball am Schläger vorbeifällt.</p>
+        <strong>Zu Leben hinzufügen</strong> (in <span class="cat">Variablen</span>) mit <code>-1</code> nimmt jedes
+        Mal ein Leben weg, wenn der Ball am Schläger vorbeifällt.
     </div>
 
+    <h2>Den Spielleiter in den Raum setzen</h2>
     <div class="step">
-    </div>
-
-    <!-- ============= PLACE IN ROOM ============= -->
-    <h2>Den Spiel-Controller in den Raum setzen</h2>
-    <div class="step">
-        <ol>
-            <li>Öffne <code>room_breakout</code></li>
-            <li>Setze <code>obj_game_controller</code> irgendwo in den Raum
-            (er hat kein Sprite, die Position spielt also keine Rolle)</li>
-        </ol>
+        Klicke auf <code>room_breakout</code>, wähle <code>obj_game_controller</code> in der Liste
+        <strong>Objekt</strong> und klicke irgendwohin (er hat kein Sprite, die Stelle ist also egal).
     </div>
 
     <div class="highlight">
-        <strong>Nicht vergessen!</strong> Der Spiel-Controller muss im Raum sein, damit Leben und Punkte funktionieren.
-        Auch wenn er unsichtbar ist, muss er im Raum stehen.
+        <strong>Nicht vergessen!</strong> Der Spielleiter muss im Raum sein, damit die Leben und die Punkte
+        funktionieren.
     </div>
 
-    <!-- ============= GAME OVER ============= -->
-    <h2>Game Over und Bestenliste</h2>
-    <p>Im Moment erscheint der Ball endlos wieder, wenn der Spieler keine Leben mehr hat.
-    Jetzt soll das Spiel <strong>Game Over</strong> anzeigen, die Bestenliste zeigen
-    und sich dann schließen.</p>
-
+    <h2>Spielende und Bestenliste</h2>
+    <p>Im Moment kommt der Ball einfach immer wieder, auch wenn der Spieler keine Leben mehr hat. Wir zeigen
+    eine Meldung <strong>Game Over</strong> und die Bestenliste und beenden dann das Spiel.</p>
     <div class="info">
-        <strong>Das Ereignis <code>Keine Leben mehr</code></strong> läuft automatisch in dem
-        Moment, in dem die Leben des Spielers auf null fallen. Du musst das nicht selbst prüfen
-        &mdash; füge einfach das Ereignis hinzu, die Engine löst es aus.
+        <strong>Das Ereignis Keine Leben mehr</strong> läuft von selbst, sobald die Leben null erreichen. Du
+        musst es nicht prüfen &mdash; füge einfach das Ereignis hinzu.
     </div>
-
     <div class="step">
-        <ol>
-            <li>Öffne <code>obj_game_controller</code> im Objekt-Editor</li>
-            <li>Klicke auf den Reiter <strong>Blockly</strong></li>
-            <li>Füge einen dritten Ereignisblock hinzu. Wähle in <em>Ereignisse</em> den Block <strong>Anderes Ereignis</strong>
-                und darin <strong>Keine Leben mehr</strong></li>
-            <li>Stecke diese drei Blöcke der Reihe nach hinein:</li>
-        </ol>
+        Klicke wieder auf <code>obj_game_controller</code>. Nimm den Block <strong>Anderes Ereignis</strong> aus
+        <span class="cat">Ereignisse</span>, wähle darin <strong>Keine Leben mehr</strong> und stecke diese drei
+        Blöcke in dieser Reihenfolge hinein:
         <div class="blockly-group">
-            <span class="block block-event">Anderes Ereignis: Keine Leben mehr</span><br>
-            <span class="block block-output block-indent">Zeige Nachricht "Game Over!"</span><br>
-            <span class="block block-game block-indent">Bestenliste anzeigen</span><br>
-            <span class="block block-game block-indent">Spiel beenden</span>
+            <span class="block b-events" data-block="event_other">Anderes Ereignis: Keine Leben mehr</span><br>
+            <span class="block b-looks indent" data-block="output_message">Zeige Nachricht Game Over!</span><br>
+            <span class="block b-variables indent" data-block="custom_show_highscore">Bestenliste anzeigen</span><br>
+            <span class="block b-control indent" data-block="custom_game_end">Spiel beenden</span>
         </div>
         <ul>
-            <li><strong>Zeige Nachricht</strong> (aus <em>Aussehen</em>) &mdash; öffnet ein Fenster „Game Over!“</li>
-            <li><strong>Bestenliste anzeigen</strong> (aus <em>Variablen</em>) &mdash; zeigt die Bestenliste
-                und fragt nach dem Namen, wenn der Spieler es auf die Liste geschafft hat</li>
-            <li><strong>Spiel beenden</strong> (aus <em>Steuerung</em>) &mdash; schließt das Spielfenster</li>
+            <li><strong>Zeige Nachricht</strong> (in <span class="cat">Aussehen</span>) &mdash; gib <code>Game Over!</code> ein</li>
+            <li><strong>Bestenliste anzeigen</strong> (in <span class="cat">Variablen</span>) &mdash; zeigt die
+                Bestenliste</li>
+            <li><strong>Spiel beenden</strong> (in <span class="cat">Steuerung</span>) &mdash; hält das Spiel an</li>
         </ul>
+        <div class="highlight">Der Spielleiter sollte jetzt <strong>3 Ereignisblöcke</strong> haben
+            (Wenn erstellt, Beim Zeichnen, Keine Leben mehr).</div>
     </div>
 
     <div class="highlight">
-        <strong>Die Reihenfolge zählt!</strong> Setze <em>Bestenliste anzeigen</em> <strong>vor</strong>
-        <em>Spiel beenden</em>. Wenn du das Spiel zuerst beendest, kann das Fenster der Bestenliste
-        gar nicht erscheinen.
+        <strong>Die Reihenfolge ist wichtig!</strong> Setze <em>Bestenliste anzeigen</em> <strong>vor</strong>
+        <em>Spiel beenden</em>: Ist das Spiel beendet, läuft nichts mehr.
     </div>
 
-    <div class="step">
-        <p>Der Spiel-Controller sollte jetzt <strong>3 Ereignisblöcke</strong> haben
-        (Wenn erstellt, Beim Zeichnen, Keine Leben mehr).</p>
-    </div>
-
-    <!-- ============= FINAL TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Glückwunsch! Teste dein fertiges Spiel!</h1>
+    <h2>Glückwunsch! Teste dein fertiges Spiel!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Drücke F5 zum Spielen!</strong></p>
+        Klicke auf ▶ <span class="ui">Spiel testen</span>!
         <ul>
-            <li>Bewege den Schläger mit den Pfeiltasten <strong>Links</strong> und <strong>Rechts</strong></li>
-            <li>Zerschlage alle Steine, um zu gewinnen!</li>
+            <li>Bewege den Schläger mit den Pfeiltasten <strong>links</strong> und <strong>rechts</strong></li>
+            <li>Zerschlage alle Ziegel!</li>
             <li>Lass den Ball nicht am Schläger vorbeifallen &mdash; du hast nur 3 Leben!</li>
-            <li>Behalte Punkte und Leben oben links im Blick</li>
+            <li>Punkte und Leben stehen in der oberen linken Ecke</li>
+            <li>Nach dem letzten Leben erscheinen nacheinander drei Fenster: deine Meldung, die Bestenliste und
+                „Spiel vorbei“. Klicke in jedem auf <strong>OK</strong></li>
         </ul>
+        Behalte dein Spiel: Klicke auf <span class="ui">Projekt speichern</span>.
     </div>
 
-    <div class="highlight">
-        <strong>Challenge Ideas:</strong>
+    <div class="challenge">
+        <strong>Ideen für Herausforderungen:</strong>
         <ul>
-            <li>Gib den Steinfarben unterschiedliche Punktwerte (Rot = 40, Orange = 30, Gelb = 20, Grün = 10)</li>
-            <li>Lass den Ball schneller werden, je mehr Steine zerstört sind</li>
-            <li>Füge ein zweites Level mit einer anderen Steinanordnung hinzu</li>
-            <li>Spiele einen Klang ab, wenn das Spiel endet (füge ihn dem Ereignis <em>Keine Leben mehr</em> hinzu)</li>
+            <li>Gib jeder Farbe eigene Punkte (Rot = 40, Orange = 30, Gelb = 20, Grün = 10)</li>
+            <li>Lass den Ball schneller werden, je mehr Ziegel zerstört sind</li>
+            <li>Füge ein zweites Level mit einer anderen Ziegelanordnung hinzu</li>
+            <li>Spiel einen Klang ab, wenn das Spiel endet (füge ihn dem Ereignis <em>Keine Leben mehr</em> hinzu)</li>
         </ul>
     </div>
 </body>

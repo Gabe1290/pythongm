@@ -1,70 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <style>
         body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
         h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
-        h2 { color: #34495e; font-size: 14px; }
         .topic { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
         .topic-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
     </style>
 </head>
 <body>
-    <h1>Nächste Schritte</h1>
+    <h1>Wie es weitergeht</h1>
 
-    <p>Jetzt, da Sie die Grundlagen kennen, sind hier einige Themen zum Erkunden:</p>
+    <p>Jetzt kennst du die Grundlagen. Hier sind ein paar Dinge zum Ausprobieren:</p>
+
+    <div class="topic">
+        <div class="topic-title">Deine Arbeit behalten</div>
+        <p><span class="ui">Projekt speichern</span> lädt dein Projekt herunter. Später öffnet
+        <span class="ui">Projekt öffnen</span> es wieder, auf jedem Computer. Dieselbe Datei
+        öffnet sich auch im PyGameMaker für den Computer.</p>
+    </div>
 
     <div class="topic">
         <div class="topic-title">Bewegung hinzufügen</div>
-        <p>Öffnen Sie Ihr Objekt und fügen Sie ein <strong>Tastatur</strong>-Ereignis hinzu.
-        Verwenden Sie Aktionen wie "In Richtung bewegen" oder "Geschwindigkeit setzen", um Ihr
-        Objekt auf Tastendrücke reagieren zu lassen.</p>
+        <p>Öffne dein Objekt, indem du links in der Liste darauf klickst. Ziehe aus der Schublade
+        <span class="cat">Ereignisse</span> einen Block <strong>Tastatur (gehalten)</strong> in den
+        Arbeitsbereich und stecke dann <strong>setze horizontale Geschwindigkeit</strong> aus
+        <span class="cat">Bewegung</span> hinein.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Kollisionserkennung</div>
-        <p>Erstellen Sie ein weiteres Objekt (wie eine Wand) und fügen Sie ein <strong>Kollisions</strong>-Ereignis
-        zu Ihrem Spieler hinzu. Verwenden Sie Aktionen, um die Bewegung zu stoppen oder die Richtung
-        zu ändern, wenn Objekte kollidieren.</p>
+        <div class="topic-title">Kollisionen</div>
+        <p>Erstelle ein weiteres Objekt (zum Beispiel eine Wand) und gib deinem Spieler ein Ereignis
+        <strong>Wenn Kollision mit</strong> aus <span class="cat">Ereignisse</span>. Lege Blöcke
+        hinein, damit er anhält oder umkehrt, wenn sich die beiden Objekte berühren.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Visuelle Programmierung mit Blockly</div>
-        <p>PyGameMaker unterstützt visuelle Blockly-Programmierung. Im Objekt-Editor
-        wechseln Sie in den <strong>Blockly-Modus</strong>, um Verhaltensweisen durch das Verbinden
-        von Blöcken anstelle von Code zu erstellen.</p>
+        <div class="topic-title">Blöcke oder Liste</div>
+        <p>Das Verhalten eines Objekts kann als <span class="ui">Blöcke</span> oder als
+        <span class="ui">Liste</span> angezeigt werden. Beide zeigen dieselben Ereignisse; die Lektionen
+        benutzen Blöcke.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Mehrere Räume</div>
-        <p>Erstellen Sie weitere Räume für verschiedene Level. Verwenden Sie die Aktion "Zum Raum gehen",
-        um zwischen ihnen zu wechseln, wenn der Spieler ein Ziel oder eine Tür erreicht.</p>
+        <div class="topic-title">Mehr Räume</div>
+        <p>Klicke auf das <strong>+</strong> neben <strong>Räume</strong>, um weitere Levels zu erstellen.
+        Der Block <strong>Gehe zum nächsten Raum</strong> in <span class="cat">Steuerung</span> bringt den
+        Spieler weiter. Das Spiel beginnt im ersten Raum der Liste.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Spiel exportieren</div>
-        <p>Wenn Ihr Spiel fertig ist, gehen Sie zu <code>Datei &gt; Als HTML5 exportieren</code>,
-        um eine Web-Version zu erstellen, die in jedem Browser gespielt werden kann!</p>
+        <div class="topic-title">Dein Spiel weitergeben</div>
+        <p>Wenn dein Spiel fertig ist, klicke auf <span class="ui">Als HTML5 exportieren…</span>. Du
+        bekommst eine Datei, die in jedem Webbrowser läuft: Schick sie einem Freund oder einer Freundin!</p>
     </div>
 
     <div class="info">
-        <strong>Weitere Tutorials kommen bald!</strong><br>
-        Schauen Sie wieder vorbei für Tutorials zu:
-        <ul>
-            <li>Animationen erstellen</li>
-            <li>Sounds und Musik hinzufügen</li>
-            <li>Punkte- und Lebenssysteme</li>
-            <li>Gegner-KI-Muster</li>
-        </ul>
-    </div>
-
-    <div class="highlight">
-        <strong>Brauchen Sie Hilfe?</strong> Drücken Sie <code>F1</code> für die Dokumentation,
-        oder besuchen Sie die PyGameMaker GitHub-Seite für weitere Ressourcen.
+        <strong>Nächste Lektion:</strong> Wähle oben in diesem Feld in der Liste
+        <strong>Dein erstes Spiel: Fange den Stern</strong> und baue ein echtes Spiel.
     </div>
 </body>
 </html>

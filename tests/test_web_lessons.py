@@ -88,6 +88,13 @@ def test_english_and_french_cover_the_same_lessons():
 
 
 @pytest.mark.parametrize("lang", LANGS)
+def test_every_language_has_the_same_lessons_and_pages_as_english(lang):
+    english = _index("en")
+    assert list(_index(lang)) == list(english)
+    assert {f: t["pages"] for f, t in _index(lang).items()} == {f: t["pages"] for f, t in english.items()}
+
+
+@pytest.mark.parametrize("lang", LANGS)
 def test_pages_are_plain_html_whose_pictures_exist(lang):
     for folder, page, html in _pages(lang):
         assert f'<html lang="{lang}">' in html, (folder, page)
@@ -109,7 +116,7 @@ def test_every_interface_word_is_the_editors_own(lang):
 # docs/WEB_DESKTOP_LOOK_PLAN.md U7: the lessons describe the desktop-like layout. Assets are made with the + beside a
 # category and opened by clicking their name; Rename / Delete live in the Properties pane; there are no Edit / New
 # buttons on the rows any more (the tree's own menu still says Edit, but the lessons never send students there).
-GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau")}
+GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau"), "de": ("Bearbeiten", "Neu")}
 TOOLBAR = ("newProject", "open", "save", "play", "stop", "exportGame", "importFiles", "lessons", "menu", "theme")
 
 
@@ -159,10 +166,11 @@ def test_every_block_mock_up_is_in_the_drawer_its_colour_says(lang):
     assert count or "02_first_game" not in _index(lang)                 # lessons 2-4 do show blocks
 
 
-def test_the_toolbox_record_covers_both_languages():
-    assert set(TOOLBOX) == {"en", "fr"}
+def test_the_toolbox_record_covers_every_lesson_language():
+    assert set(TOOLBOX) == set(LANGS)
     assert set(TOOLBOX["en"]) == _drawers("en") - {"My Blocks"}
     assert set(TOOLBOX["fr"]) == _drawers("fr") - {"Mes Blocs"}
+    assert set(TOOLBOX["de"]) == _drawers("de") - {"Meine Blöcke"}
 
 
 def test_the_word_checks_catch_a_wrong_word():
@@ -186,6 +194,25 @@ def test_french_keeps_its_accents():
         assert not _accent_stripped(text), (folder, page, _accent_stripped(text))
 
 
+# German written without its letters: ä ö ü ß typed as ae / oe / ue / ss.
+GERMAN_STRIPPED = ("fuer", "ueber", "koennen", "muessen", "waehle", "naechste", "oeffne", "zurueck",
+                   "schliessen", "groesse", "hinzufuegen", "schlaeger", "fuellen", "aendern", "spaeter",
+                   "hoehe", "gruen", "loeschen", "rueckgaengig", "bloecke", "waende", "raeume", "gemaess")
+
+
+def _german_stripped(text):
+    return [w for w in GERMAN_STRIPPED if re.search(rf"(?<!\w){w}", text, re.I)]
+
+
+def test_german_keeps_its_umlauts():
+    assert _german_stripped("Klicke fuer den Schlaeger") == ["fuer", "schlaeger"]
+    assert not _german_stripped("Klicke für den Schläger")
+    for folder, page, html in _pages("de"):
+        text = re.sub(r"<code>.*?</code>", "", re.sub(r"(?s)<style>.*?</style>", "", html))
+        assert not _german_stripped(text), (folder, page, _german_stripped(text))
+        assert "ä" in html or "ö" in html or "ü" in html or "ß" in html, (folder, page)
+
+
 def test_the_panel_data_marks_web_lessons():
     index = json.loads((WEB / "data" / "tutorials" / "index.json").read_text(encoding="utf-8"))
     for lang, lessons in index["languages"].items():
@@ -193,7 +220,7 @@ def test_the_panel_data_marks_web_lessons():
         for lesson in lessons:
             assert lesson.get("web", False) == (lesson["folder"] in web), (lang, lesson["folder"])
     # a language without web lessons keeps the desktop text
-    assert not any(lesson.get("web") for lesson in index["languages"]["de"])
+    assert not any(lesson.get("web") for lesson in index["languages"]["it"])
 
 
 def _browser_ok():

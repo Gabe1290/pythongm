@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 3: Mehr Ziegelreihen</h1>
+
+    <p>Wir fügen drei weitere Reihen bunter Ziegel hinzu! Dank des übergeordneten Objekts
+    müssen wir die Blöcke des Balls überhaupt nicht ändern.</p>
+
+    <h2>Die neuen Ziegel-Objekte erstellen</h2>
+    <div class="step">
+        Die drei Sprites sind schon in deinem Projekt. Für jede neue Ziegelfarbe:
+        <ol>
+            <li>Klicke auf das <strong>+</strong> neben <strong>Objekte</strong> und gib den Namen unten ein</li>
+            <li>Klicke links in der Liste darauf und wähle sein Sprite in der Liste <strong>Sprite</strong></li>
+            <li>Wähle <code>obj_brick_parent</code> in der Liste <span class="ui">Übergeordnet</span></li>
+            <li>Setze ein Häkchen bei <span class="ui">Fest</span></li>
+        </ol>
+        <table>
+            <tr><th>Objekt</th><th>Sprite</th><th>Übergeordnet</th></tr>
+            <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        <strong>Kein Programmieren nötig!</strong> Weil alle Ziegel dasselbe übergeordnete Objekt haben
+        (<code>obj_brick_parent</code>), weiß der Ball schon, wie er von ihnen abprallt
+        und sie zerstört. Das ist die Stärke übergeordneter Objekte!
+    </div>
+
+    <h2>Ziegelreihen in den Raum setzen</h2>
+    <div class="step">
+        Klicke auf <code>room_breakout</code>, lass das <span class="ui">Raster</span> auf <code>16</code> und zieh
+        von jeder Farbe eine Reihe, jeweils direkt unter der vorigen:
+    </div>
+    <pre>
+S O O O O O O O O O O O O O O O O O O S
+S                                     S
+S   [R][R][R][R][R][R][R][R][R][R]    S
+S   [A][A][A][A][A][A][A][A][A][A]    S
+S   [G][G][G][G][G][G][G][G][G][G]    S
+S   [N][N][N][N][N][N][N][N][N][N]    S
+S                                     S
+S                (o)                  S
+S          [==SCHLÄGER==]             S
+T T T T T T T T T T T T T T T T T T T T
+
+R = Rot   A = Orange   G = Gelb   N = Grün</pre>
+    <div class="step">
+        <ul>
+            <li><strong>Erste Reihe:</strong> rote Ziegel (<code>obj_brick_red</code>, schon da)</li>
+            <li><strong>Zweite Reihe:</strong> orange Ziegel (<code>obj_brick_orange</code>)</li>
+            <li><strong>Dritte Reihe:</strong> gelbe Ziegel (<code>obj_brick_yellow</code>)</li>
+            <li><strong>Vierte Reihe:</strong> grüne Ziegel (<code>obj_brick_green</code>)</li>
+        </ul>
+    </div>
+
+    <h2>Teste dein Spiel!</h2>
+    <div class="success">
+        Klicke auf ▶ <span class="ui">Spiel testen</span>!
+        <ul>
+            <li>Ziegel aller vier Farben sollten zerbrechen, wenn der Ball sie trifft</li>
+            <li>Jeder Ziegel bringt 10 Punkte</li>
+            <li>Versuche, alle Reihen abzuräumen!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Herausforderung:</strong> Im Moment bringen alle Ziegel 10 Punkte. In einem klassischen Breakout
+        sind die oberen Reihen mehr wert, weil sie schwerer zu erreichen sind. Aber zuerst fügen wir einen
+        Spielleiter hinzu, der die Leben verwaltet und die Punkte anzeigt!
+    </div>
+
+    <div class="info">
+        Klicke auf <span class="ui">Weiter</span>, um den Spielleiter hinzuzufügen.
+    </div>
+</body>
+</html>

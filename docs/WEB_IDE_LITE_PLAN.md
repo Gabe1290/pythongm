@@ -16,8 +16,8 @@ W10 put the interface in ten languages (en, fr, de, es, it, pl, pt, ru, sl, uk);
 non-French catalogues has had a native speaker's read.
 Open candidates for the next unit (none decided; ask the owner) -- updated 2026-12-28:
 - W0b (the owner embeds the published editor in a Google Site).
-- ~~Web versions of lessons 1-4 (FR + EN)~~ done 2026-12-16 (`docs/WEB_LESSONS_PLAN.md`, closed; published 2026-12-16).
-  The other eight languages still show the desktop text + a note.
+- ~~Web versions of lessons 1-4 (FR + EN)~~ done 2026-12-16 (`docs/WEB_LESSONS_PLAN.md`, closed; published 2026-12-16);
+  German added 2026-12-28. The other seven languages still show the desktop text + a note.
 - ~~Wiki `Web-Editor` page in the other seven languages~~ done: the page exists in all nine wiki languages.
 - ~~The Breakout lesson's wrong toolbox categories~~ done 2026-12-18 (`TODO.md` "Tutorials").
 - ~~Phones~~ done 2026-12-28 (`docs/WEB_MOBILE_LAYOUT_PLAN.md`, U0-U9, published the same day).

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Phase 2: Die erste Ziegelreihe</h1>
+
+    <p>Jetzt bekommt der Ball Ziegel zum Zerschlagen! Wir benutzen einen schlauen Trick, ein
+    <strong>übergeordnetes Objekt</strong>. So müssen wir später, wenn weitere Ziegelfarben dazukommen,
+    die Blöcke des Balls nicht ändern.</p>
+
+    <h2>Das übergeordnete Ziegel-Objekt erstellen</h2>
+    <p>Ein übergeordnetes Objekt ist eine Vorlage. Jedes Objekt, das es als übergeordnetes Objekt hat, zählt
+    bei einer Kollision wie dieses. So schreiben wir die Blöcke „Ball trifft Ziegel“ nur <strong>einmal</strong>.</p>
+    <div class="step">
+        <ol>
+            <li>Klicke auf das <strong>+</strong> neben <strong>Objekte</strong> und nenne es <code>obj_brick_parent</code></li>
+            <li><strong>Es braucht kein Sprite</strong> &mdash; es ist nur eine Vorlage und erscheint nicht im Spiel</li>
+            <li>Klicke links in der Liste darauf und setze ein Häkchen bei <span class="ui">Fest</span></li>
+        </ol>
+    </div>
+
+    <h2>Das rote Ziegel-Objekt erstellen</h2>
+    <div class="step">
+        <ol>
+            <li>Klicke auf das <strong>+</strong> neben <strong>Objekte</strong> und nenne es <code>obj_brick_red</code></li>
+            <li>Klicke links in der Liste darauf und wähle <code>spr_brick_red</code> in der Liste <strong>Sprite</strong></li>
+            <li>Wähle <code>obj_brick_parent</code> in der Liste <span class="ui">Übergeordnet</span></li>
+            <li>Setze ein Häkchen bei <span class="ui">Fest</span></li>
+        </ol>
+        (<code>spr_brick_red</code> ist schon in deinem Projekt: Du hast es in Phase 1 hinzugefügt.)
+    </div>
+
+    <div class="info">
+        <strong>Was macht ein übergeordnetes Objekt?</strong> Prüft der Ball eine Kollision mit
+        <code>obj_brick_parent</code>, findet er auch <code>obj_brick_red</code> und jeden anderen Ziegel,
+        dem wir später dasselbe übergeordnete Objekt geben. Ein einziges Kollisionsereignis gilt für alle Ziegelfarben!
+    </div>
+
+    <h2>Dem Ball die Kollision mit Ziegeln geben</h2>
+    <div class="step">
+        Klicke auf <code>obj_ball</code> &mdash; du solltest deine 5 Ereignisblöcke sehen &mdash; und füge diesen hinzu:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Wenn Kollision mit obj_brick_parent</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Vertikale Bewegung umkehren</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Zerstöre andere Instanz</span><br>
+            <span class="block b-variables indent" data-block="score_add">Zu Punkten hinzufügen <span class="num">10</span></span>
+        </div>
+        <ul>
+            <li><strong>Vertikale Bewegung umkehren</strong> (in <span class="cat">Bewegung</span>) &mdash; der Ball prallt zurück</li>
+            <li><strong>Zerstöre andere Instanz</strong> (in <span class="cat">Fühlen</span>) &mdash; zerstört
+                den Ziegel, nicht den Ball!</li>
+            <li><strong>Zu Punkten hinzufügen</strong> (in <span class="cat">Variablen</span>) &mdash; 10 Punkte dazu</li>
+        </ul>
+        <div class="highlight">Der Ball sollte jetzt <strong>6 Ereignisblöcke</strong> haben.</div>
+    </div>
+
+    <div class="highlight">
+        <strong>Das Wichtigste:</strong> Die Kollision ist mit <code>obj_brick_parent</code>, nicht mit
+        <code>obj_brick_red</code>. Darum klappt sie mit jeder Ziegelfarbe, die wir später hinzufügen!
+    </div>
+
+    <h2>Ziegel in den Raum setzen</h2>
+    <div class="step">
+        <ol>
+            <li>Klicke links in der Liste auf <code>room_breakout</code></li>
+            <li>Ziegel sind 16 Pixel hoch: Stelle das <span class="ui">Raster</span> über dem Raum auf <code>16</code></li>
+            <li>Wähle <code>obj_brick_red</code> in der Liste <strong>Objekt</strong> und zieh eine Reihe zwei
+                Felder unter der oberen Wand, mit einer Lücke von einer Wandbreite an jedem Ende. Alle
+                32 Pixel kommt ein Ziegel: Wo schon ein Ziegel liegt, kommt nichts dazu</li>
+        </ol>
+    </div>
+
+    <h2>Teste dein Spiel!</h2>
+    <div class="success">
+        Klicke auf ▶ <span class="ui">Spiel testen</span>!
+        <ul>
+            <li>Der Ball sollte von den Ziegeln abprallen und sie zerstören</li>
+            <li>Jeder Ziegel bringt 10 Punkte (die siehst du in Phase 4)</li>
+            <li>Versuche, alle Ziegel zu zerschlagen!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Klicke auf <span class="ui">Weiter</span>, um weitere bunte Ziegelreihen hinzuzufügen.
+    </div>
+</body>
+</html>

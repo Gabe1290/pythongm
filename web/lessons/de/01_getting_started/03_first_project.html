@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .step { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .step-number { display: inline-block; background-color: #3498db; color: white; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; }
+        .step-title { font-weight: bold; color: #2c3e50; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <h1>Dein erstes Projekt</h1>
+
+    <p>Wir bauen Schritt für Schritt ein kleines Projekt.</p>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <span class="step-title">Ein neues Projekt erstellen</span>
+        <p>Klicke auf <span class="ui">Neues Projekt</span> und gib einen Namen ein, zum Beispiel
+        <code>first_game</code>. Benutze Buchstaben, Ziffern und <code>_</code>, keine Leerzeichen.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <span class="step-title">Ein Sprite hinzufügen</span>
+        <p>Ein Sprite ist ein Bild. Dieses hier ist schon fertig: Klicke oben in diesem Feld auf
+        <span class="ui">Bilder dieser Lektion hinzufügen</span>.
+        <code>spr_player</code> erscheint unter <strong>Sprites</strong>.</p>
+        <p>Du kannst auch ein eigenes Bild verwenden: <span class="ui">Bilder oder Sounds importieren</span>,
+        oder lass die Datei auf die Seite fallen. Das Sprite bekommt den Namen der Datei; klicke links in der Liste darauf und benutze
+        <span class="ui">Umbenennen</span> im Feld <strong>Eigenschaften</strong>, um es <code>spr_player</code> zu nennen.</p>
+        <p><strong>Wenn du magst, zeichne lieber dein eigenes</strong> (füge dann das Bild der Lektion nicht vorher hinzu):
+        Klicke auf das <strong>+</strong> neben <strong>Sprites</strong>, wähle
+        <span class="ui">Neues Sprite zeichnen</span> und nenne es <code>spr_player</code>. Zeichne mit dem
+        <span class="ui">Stift</span>, wähle deine <span class="ui">Farbe</span> und benutze
+        <span class="ui">Füllen</span>, um eine geschlossene Form einzufärben. <span class="ui">Rückgängig</span>
+        nimmt einen Fehler zurück. Deine Zeichnung wird laufend aufbewahrt.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <span class="step-title">Ein Objekt erstellen</span>
+        <p>Klicke auf das <strong>+</strong> neben <strong>Objekte</strong> und nenne es
+        <code>obj_player</code>.</p>
+        <p>Klicke links in der Liste auf <code>obj_player</code> und wähle dann
+        <code>spr_player</code> in der Liste <strong>Sprite</strong> über seinen Blöcken.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <span class="step-title">Den Raum umbenennen</span>
+        <p>Jedes neue Projekt enthält schon einen Raum namens <code>room0</code>. Klicke links in der
+        Liste darauf, dann rechts im Feld <strong>Eigenschaften</strong> auf <span class="ui">Umbenennen</span>,
+        und nenne ihn <code>room_game</code>. Das wird dein erstes Level.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <span class="step-title">Dein Objekt platzieren</span>
+        <p>Klicke links in der Liste auf <code>room_game</code>, um den Raum zu öffnen.</p>
+        <p>Wähle <code>obj_player</code> in der Liste <strong>Objekt</strong> über dem Raum und
+        klicke dann in den Raum, um es zu platzieren. An der falschen Stelle geklickt? Klicke auf
+        <span class="ui">Rückgängig</span>, oder klicke das Objekt mit der rechten Maustaste an, um es zu entfernen.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">6</span>
+        <span class="step-title">Dein Spiel testen</span>
+        <p>Klicke auf ▶ <span class="ui">Spiel testen</span>. Dein Spiel erscheint auf der Seite, mit dem
+        Objekt, das du platziert hast! Klicke auf ■ <span class="ui">Stopp</span>, wenn du fertig bist.</p>
+    </div>
+
+    <div class="highlight"> <strong>Tipp:</strong> Wenn das Spiel später nicht auf die Tastatur
+      reagiert, klicke einmal in das Spiel. </div>
+
+    <div class="success">
+        <strong>Glückwunsch!</strong> Du hast dein erstes PyGameMaker-Projekt erstellt!
+        Es tut noch nicht viel, aber in den nächsten Lektionen lernst du, wie du ihm ein Verhalten gibst.
+    </div>
+</body>
+</html>

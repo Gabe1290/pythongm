@@ -59,7 +59,7 @@ Tablica obdrži postavitev računalnika, z večjimi gumbi. Celo igro je najudobn
 | **Ozadja** | *Nariši novo ozadje* (640 x 480) ali ga uvozite, z enakimi orodji. Nastavite *Ponavljaj vodoravno* in *Ponavljaj navpično*, preverite robove s *Ponovljeno 3 x 3* in nastavite mrežo zbirke ploščic. |
 | **▶ Testiraj igro** | Zažene igro na sredini strani, z vašimi zadnjimi spremembami, tudi neshranjenimi (F5 v urejevalniku naredi isto). *Ustavi* jo konča. |
 | **Izvozi kot HTML5…** | Prenese igro kot eno samo datoteko `.html`: kdorkoli jo lahko odpre v brskalniku in igra, brez PyGameMakerja. To je ista datoteka, kot jo naredi izvoz HTML5 na namizju. |
-| **Vodniki** | Prvi štirje vodniki ob urejevalniku, z gumbom *Dodaj slike te lekcije*. V angleščini in francoščini so napisani za sam spletni urejevalnik: vsak korak imenuje svoje gumbe in predale blokov. V drugih jezikih so lekcije namizne, z opombo, kako se njihovi koraki naredijo tukaj. |
+| **Vodniki** | Prvi štirje vodniki ob urejevalniku, z gumbom *Dodaj slike te lekcije*. V angleščini, francoščini in nemščini so napisani za sam spletni urejevalnik: vsak korak imenuje svoje gumbe in predale blokov. V drugih jezikih so lekcije namizne, z opombo, kako se njihovi koraki naredijo tukaj. |
 | **Jezik** | V meniju ☰: English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
 | **Tema** | V meniju ☰: *Privzeta*, *Svetla* ali *Temna*, tri teme namizja. Dokler ne izberete nobene, urejevalnik sledi svetli ali temni nastavitvi računalnika; izbira ostane v tem brskalniku. |
 

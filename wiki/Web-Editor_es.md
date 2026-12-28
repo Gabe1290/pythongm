@@ -59,7 +59,7 @@ Una tableta conserva la disposición del ordenador, con botones más grandes. Co
 | **Fondos** | *Dibujar un fondo nuevo* (640 x 480) o importa uno, con las mismas herramientas. Ajusta *Repetir horizontalmente* y *Repetir verticalmente*, comprueba los bordes con *Repetido 3 x 3* y define una cuadrícula de tileset. |
 | **▶ Probar juego** | Ejecuta el juego en el centro de la página, con tus últimos cambios, incluso los no guardados (F5 dentro de un editor hace lo mismo). *Detener* lo termina. |
 | **Exportar como HTML5…** | Descarga el juego como un solo archivo `.html`: cualquiera puede abrirlo en un navegador para jugar, sin PyGameMaker. Es el mismo archivo que crea la exportación HTML5 del escritorio. |
-| **Tutoriales** | Los cuatro primeros tutoriales, junto al editor, con un botón *Añadir las imágenes de esta lección*. En inglés y en francés están escritos para el propio editor web: cada paso nombra sus botones y los cajones de bloques. En los demás idiomas las lecciones son las del escritorio, con una nota que explica cómo se hacen aquí sus pasos. |
+| **Tutoriales** | Los cuatro primeros tutoriales, junto al editor, con un botón *Añadir las imágenes de esta lección*. En inglés, francés y alemán están escritos para el propio editor web: cada paso nombra sus botones y los cajones de bloques. En los demás idiomas las lecciones son las del escritorio, con una nota que explica cómo se hacen aquí sus pasos. |
 | **Idioma** | En el menú ☰: English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
 | **Tema** | En el menú ☰: *Predeterminado*, *Claro* u *Oscuro*, los tres del escritorio. Mientras no elijas uno, el editor sigue el ajuste claro u oscuro del ordenador; la elección se guarda en este navegador. |
 

@@ -59,13 +59,14 @@
    {
     "folder": "01_getting_started",
     "title": "Erste Schritte mit PyGameMaker",
-    "description": "Lernen Sie die Grundlagen der PyGameMaker-IDE",
+    "description": "Lerne die Grundlagen des PyGameMaker-Web-Editors",
     "pages": [
      "01_welcome.html",
      "02_interface.html",
      "03_first_project.html",
      "04_next_steps.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "02_first_game",
@@ -77,7 +78,8 @@
      "03_falling_stars.html",
      "04_scoring.html",
      "05_finishing.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "03_pong",
@@ -88,7 +90,8 @@
      "02_paddles_and_ball.html",
      "03_goals_and_scoring.html",
      "04_score_display.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "04_breakout",
@@ -102,7 +105,8 @@
      "05_first_bricks.html",
      "06_more_bricks.html",
      "07_game_controller.html"
-    ]
+    ],
+    "web": true
    }
   ],
   "es": [

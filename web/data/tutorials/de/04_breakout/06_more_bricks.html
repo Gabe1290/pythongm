@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,57 +10,36 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
-        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
         ol li { margin-bottom: 8px; }
-        table { border-collapse: collapse; margin: 8px 0; }
-        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
-        th { background-color: #eee; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Phase 3: Mehr Steinreihen</h1>
+    <h1>Phase 3: Mehr Ziegelreihen</h1>
 
-    <p>Wir fügen drei weitere Reihen bunter Steine hinzu! Dank des übergeordneten Objekts
-    müssen wir den Code des Balls überhaupt nicht ändern &mdash; jede neue Steinfarbe
-    erbt das Kollisionsverhalten automatisch.</p>
+    <p>Wir fügen drei weitere Reihen bunter Ziegel hinzu! Dank des übergeordneten Objekts
+    müssen wir die Blöcke des Balls überhaupt nicht ändern.</p>
 
-    <!-- ============= SPRITES ============= -->
-    <h2>Die neuen Stein-Sprites erstellen</h2>
-    <p>Erstelle drei neue Sprites. Zeichne für jedes ein gefülltes Rechteck oder importiere das Beispielbild:</p>
-
+    <h2>Die neuen Ziegel-Objekte erstellen</h2>
     <div class="step">
-        <table>
-            <tr><th>Sprite</th><th>Größe</th><th>Farbe</th><th>Beispieldatei</th></tr>
-            <tr><td><code>spr_brick_orange</code></td><td>32&times;16</td><td>Orange</td><td><code>spr_brick_orange.png</code></td></tr>
-            <tr><td><code>spr_brick_yellow</code></td><td>32&times;16</td><td>Gelb</td><td><code>spr_brick_yellow.png</code></td></tr>
-            <tr><td><code>spr_brick_green</code></td><td>32&times;16</td><td>Grün</td><td><code>spr_brick_green.png</code></td></tr>
-        </table>
-
-        <h3>Möglichkeit A &mdash; Selbst zeichnen</h3>
-        <div class="option-box">
-            <p>Öffne für jedes Sprite den Sprite-Editor und zeichne ein gefülltes Rechteck
-            in der passenden Farbe. Größe: <strong>32&times;16 Pixel</strong>.</p>
-        </div>
-
-        <h3>Möglichkeit B &mdash; Die Beispiel-Sprites laden</h3>
-        <div class="option-box">
-            <p>Rechtsklicke auf jedes Sprite &rarr; <strong>Bild importieren...</strong> und wähle
-            die passende Datei aus <code>Tutorials/04_breakout/assets/</code>.</p>
-        </div>
-    </div>
-
-    <!-- ============= OBJECTS ============= -->
-    <h2>Die neuen Stein-Objekte erstellen</h2>
-    <p>Alle Steine haben dasselbe übergeordnete Objekt, also funktioniert der Kollisionscode des Balls für alle.</p>
-
-    <div class="step">
-        <p>Für jede neue Steinfarbe:</p>
+        Die drei Sprites sind schon in deinem Projekt. Für jede neue Ziegelfarbe:
         <ol>
-            <li>Erstelle das Objekt mit dem Namen und dem Sprite unten</li>
-            <li>Setze <strong>Übergeordnet</strong> auf <code>obj_brick_parent</code></li>
-            <li>Setze ein Häkchen bei <strong>Fest</strong></li>
+            <li>Klicke auf das <strong>+</strong> neben <strong>Objekte</strong> und gib den Namen unten ein</li>
+            <li>Klicke links in der Liste darauf und wähle sein Sprite in der Liste <strong>Sprite</strong></li>
+            <li>Wähle <code>obj_brick_parent</code> in der Liste <span class="ui">Übergeordnet</span></li>
+            <li>Setze ein Häkchen bei <span class="ui">Fest</span></li>
         </ol>
         <table>
             <tr><th>Objekt</th><th>Sprite</th><th>Übergeordnet</th></tr>
@@ -71,70 +50,56 @@
     </div>
 
     <div class="highlight">
-        <strong>Keine Programmierung nötig!</strong> Weil alle Steine dasselbe übergeordnete Objekt haben
+        <strong>Kein Programmieren nötig!</strong> Weil alle Ziegel dasselbe übergeordnete Objekt haben
         (<code>obj_brick_parent</code>), weiß der Ball schon, wie er von ihnen abprallt
         und sie zerstört. Das ist die Stärke übergeordneter Objekte!
     </div>
 
-    <!-- ============= UPDATE ROOM ============= -->
-    <h2>Steinreihen in den Raum setzen</h2>
+    <h2>Ziegelreihen in den Raum setzen</h2>
     <div class="step">
-        <ol>
-            <li>Öffne <code>room_breakout</code></li>
-            <li>Ordne die Steine in 4 Reihen oben im Raum an:</li>
-        </ol>
+        Klicke auf <code>room_breakout</code>, lass das <span class="ui">Raster</span> auf <code>16</code> und zieh
+        von jeder Farbe eine Reihe, jeweils direkt unter der vorigen:
     </div>
-
     <pre>
-S T T T T T T T T T T T T T T T T T T S
+S O O O O O O O O O O O O O O O O O O S
 S                                     S
 S   [R][R][R][R][R][R][R][R][R][R]    S
-S   [O][O][O][O][O][O][O][O][O][O]    S
-S   [Y][Y][Y][Y][Y][Y][Y][Y][Y][Y]    S
+S   [A][A][A][A][A][A][A][A][A][A]    S
 S   [G][G][G][G][G][G][G][G][G][G]    S
-S                                     S
+S   [N][N][N][N][N][N][N][N][N][N]    S
 S                                     S
 S                (o)                  S
-S                                     S
-S            [==PADDLE==]             S
-D D D D D D D D D D D D D D D D D D D D
+S          [==SCHLÄGER==]             S
+T T T T T T T T T T T T T T T T T T T T
 
-R = Red   O = Orange   Y = Yellow   G = Green</pre>
-
+R = Rot   A = Orange   G = Gelb   N = Grün</pre>
     <div class="step">
         <ul>
-            <li><strong>Oberste Reihe:</strong> rote Steine (<code>obj_brick_red</code>)</li>
-            <li><strong>Zweite Reihe:</strong> orange Steine (<code>obj_brick_orange</code>)</li>
-            <li><strong>Dritte Reihe:</strong> gelbe Steine (<code>obj_brick_yellow</code>)</li>
-            <li><strong>Vierte Reihe:</strong> grüne Steine (<code>obj_brick_green</code>)</li>
+            <li><strong>Erste Reihe:</strong> rote Ziegel (<code>obj_brick_red</code>, schon da)</li>
+            <li><strong>Zweite Reihe:</strong> orange Ziegel (<code>obj_brick_orange</code>)</li>
+            <li><strong>Dritte Reihe:</strong> gelbe Ziegel (<code>obj_brick_yellow</code>)</li>
+            <li><strong>Vierte Reihe:</strong> grüne Ziegel (<code>obj_brick_green</code>)</li>
         </ul>
-        <p>Verwende <strong>Am Raster ausrichten</strong> (32&times;16), damit alles sauber ausgerichtet ist.</p>
     </div>
 
-    <div class="highlight">
-        <strong>Tipp:</strong> Gib allen Steinen dieselbe Größe (32&times;16), damit sie ordentliche Reihen bilden!
-    </div>
-
-    <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste dein Spiel!</h1>
+    <h2>Teste dein Spiel!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Drücke F5 zum Spielen!</strong></p>
+        Klicke auf ▶ <span class="ui">Spiel testen</span>!
         <ul>
-            <li>Alle vier Steinfarben sollten zerbrechen, wenn der Ball sie trifft</li>
-            <li>Jeder Stein bringt 10 Punkte</li>
+            <li>Ziegel aller vier Farben sollten zerbrechen, wenn der Ball sie trifft</li>
+            <li>Jeder Ziegel bringt 10 Punkte</li>
             <li>Versuche, alle Reihen abzuräumen!</li>
         </ul>
     </div>
 
     <div class="info">
-        <strong>Herausforderung:</strong> Im Moment bringt jeder Stein 10 Punkte. Im klassischen Breakout
-        sind die oberen Reihen mehr wert, weil sie schwerer zu erreichen sind. Wir könnten jeder Farbe
-        einen eigenen Punktwert geben &mdash; aber zuerst fügen wir einen richtigen Spiel-Controller
-        hinzu, der die Leben verwaltet und den Punktestand anzeigt!
+        <strong>Herausforderung:</strong> Im Moment bringen alle Ziegel 10 Punkte. In einem klassischen Breakout
+        sind die oberen Reihen mehr wert, weil sie schwerer zu erreichen sind. Aber zuerst fügen wir einen
+        Spielleiter hinzu, der die Leben verwaltet und die Punkte anzeigt!
     </div>
 
     <div class="info">
-        Klicke auf „Weiter“, um den Spiel-Controller hinzuzufügen.
+        Klicke auf <span class="ui">Weiter</span>, um den Spielleiter hinzuzufügen.
     </div>
 </body>
 </html>

@@ -59,7 +59,7 @@ Un tablet mantiene la disposizione del computer, con pulsanti più grandi. Costr
 | **Sfondi** | *Disegna un nuovo sfondo* (640 x 480) o importane uno, con gli stessi strumenti. Imposta *Ripeti orizzontalmente* e *Ripeti verticalmente*, controlla i bordi con *Ripetuto 3 x 3* e imposta una griglia di tileset. |
 | **▶ Testa gioco** | Avvia il gioco al centro della pagina, con le tue ultime modifiche, anche quelle non salvate (F5 dentro un editor fa lo stesso). *Ferma* lo termina. |
 | **Esporta come HTML5…** | Scarica il gioco come un unico file `.html`: chiunque può aprirlo in un browser per giocare, senza PyGameMaker. È lo stesso file che crea l’esportazione HTML5 del desktop. |
-| **Tutorial** | I primi quattro tutorial, accanto all’editor, con un pulsante *Aggiungi le immagini di questa lezione*. In inglese e in francese sono scritti per l’editor web stesso: ogni passo nomina i suoi pulsanti e i cassetti di blocchi. Nelle altre lingue le lezioni sono quelle del desktop, con una nota che spiega come si fanno qui i loro passi. |
+| **Tutorial** | I primi quattro tutorial, accanto all’editor, con un pulsante *Aggiungi le immagini di questa lezione*. In inglese, francese e tedesco sono scritti per l’editor web stesso: ogni passo nomina i suoi pulsanti e i cassetti di blocchi. Nelle altre lingue le lezioni sono quelle del desktop, con una nota che spiega come si fanno qui i loro passi. |
 | **Lingua** | Nel menu ☰: English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
 | **Tema** | Nel menu ☰: *Predefinito*, *Chiaro* o *Scuro*, i tre del desktop. Finché non ne scegli uno, l’editor segue l’impostazione chiara o scura del computer; la scelta resta in questo browser. |
 
