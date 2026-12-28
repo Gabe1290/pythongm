@@ -4853,15 +4853,18 @@ class GameRoom {
             }
         });
 
-        // 5b. outside_room events — fires while the instance's box is
-        // entirely outside the room (GM behaviour; e.g. plateforme_5
-        // despawns off-screen projectiles with it)
+        // 5b. outside_room events — fires while the instance's picture
+        // (x - origin, the sprite's size) is entirely outside the room (GM
+        // behaviour; e.g. plateforme_5 despawns off-screen projectiles with
+        // it). Same box as the desktop's check_outside_room_events and Kivy.
         this.instances.forEach(inst => {
             if (inst.toDestroy || !inst.events || !inst.events.outside_room) return;
             const w = inst.spriteInfo ? inst.spriteInfo.width : 32;
             const h = inst.spriteInfo ? inst.spriteInfo.height : 32;
-            if (inst.x + w < 0 || inst.x > this.width ||
-                inst.y + h < 0 || inst.y > this.height) {
+            const left = inst.x - (inst.spriteInfo ? (inst.spriteInfo.origin_x || 0) : 0);
+            const top = inst.y - (inst.spriteInfo ? (inst.spriteInfo.origin_y || 0) : 0);
+            if (left + w < 0 || left > this.width ||
+                top + h < 0 || top > this.height) {
                 inst.executeActions(inst.events.outside_room.actions || [], game);
             }
         });
