@@ -170,9 +170,18 @@ def by_object(snapshot):
 
 
 def first_difference(desktop, kivy):
-    """None when the traces agree, else (step, object, desktop positions, kivy positions)."""
+    """None when the traces agree, else (step, object, desktop positions, kivy positions).
+
+    Views are compared from step 1: step 0 is the state after the Create events, before the
+    desktop has placed its views (it moves them when it draws, after each step) while the Kivy
+    scene places them as it draws its first frame. Neither engine ever shows its step-0 view
+    position differently (views_2's second view: 0 never drawn on the desktop, 158 on both from
+    the first frame shown)."""
     for step, (a, b) in enumerate(zip(desktop, kivy)):
         ga, gb = by_object(a), by_object(b)
+        if step == 0:
+            ga = dict((k, v) for k, v in ga.items() if not k.startswith("<view"))
+            gb = dict((k, v) for k, v in gb.items() if not k.startswith("<view"))
         for name in sorted(set(ga) | set(gb)):
             pa, pb = ga.get(name, []), gb.get(name, [])
             if len(pa) != len(pb) or any(len(ra) != len(rb) or any(abs(u - v) > TOLERANCE for u, v in zip(ra, rb))

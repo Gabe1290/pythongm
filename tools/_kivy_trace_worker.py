@@ -59,6 +59,11 @@ try:
     random.seed(request.get("seed", 0))
     importlib.import_module("main")
     scene = getattr(importlib.import_module(request["module"]), request["class"])()
+    # What the app's build() does after building the first room: Game Start, then Room Start.
+    fire = getattr(scene, "_fire_instance_event", None)
+    if fire is not None:
+        fire("game_start")
+        fire("room_start")
     Window.add_widget(scene)
 
     def snapshot():

@@ -343,6 +343,26 @@ def test_first_difference_finds_a_moved_picture():
     assert trace.first_difference(desktop, [[]]) is not None                    # missing on one side
 
 
+def test_step_zero_views_are_not_compared():
+    """Step 0 is before the desktop has placed (or drawn) any view; from step 1 views count."""
+    desktop = [[["<view1>", 0.0, 0.0]], [["<view1>", 0.0, 158.0]]]
+    assert trace.first_difference(desktop, [[["<view1>", 0.0, 158.0]], [["<view1>", 0.0, 158.0]]]) is None
+    assert trace.first_difference(desktop, [[["<view1>", 0.0, 158.0]], [["<view1>", 0.0, 150.0]]]) == (
+        1, "<view1>", [(0.0, 158.0)], [(0.0, 150.0)])
+
+
+def test_sky_strike_1_agrees_step_by_step():
+    """Game Start sets the two spawning alarms (it never ran in an export); a plane made by an
+    alarm runs its Create event at once and moves on that step; on a step where both alarms ring,
+    the first one's new plane draws its random speed before the second alarm draws its x."""
+    assert _compare("sky_strike_1", 300) is None
+
+
+def test_views_2_agrees_step_by_step():
+    """Two views following two players (the second view's step-0 position is never drawn)."""
+    assert _compare("views_2", 60) is None
+
+
 def test_maze_1_agrees_step_by_step():
     """Top-left origins, every sprite the grid's size, a moving monster: the regression guard."""
     assert _compare("maze_1", 30) is None

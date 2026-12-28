@@ -2027,10 +2027,15 @@ lines rather than matching their text.
   to 0), asked `game.check_collision_at_position` at a mirrored height with `"any"`/`"all"` swapped, and read/wrote
   `self.x` at the picture's edge, not the origin. `treasure` now agrees over 300 steps at several seeds;
   `tests/test_kivy_desktop_trace.py::test_scripts_see_the_world_as_on_the_desktop`.
-- **Kivy vs desktop: two older differences** (found 2026-12-28 running `tools/compare_kivy_desktop.py` over every
-  example, the same with and without that day's fixes; not investigated): in `sky_strike_1` an `obj_enemy_plane` the
-  desktop still has at y -17 is already gone in Kivy at step 40; in `views_2` the second view starts at y 158 instead
-  of 0. Every other example agrees over 100 steps.
+- ~~**Kivy vs desktop: two older differences**~~ **DONE 2026-12-28** (found the same day running
+  `tools/compare_kivy_desktop.py` over every example). `sky_strike_1`: the export never ran **Game Start, Room Start or
+  Room End** at all (the methods were generated, nothing called them), so the enemy alarms set in Game Start never rang
+  and no enemy ever came on a phone; they now run in the desktop's order (`tests/test_kivy_lifecycle_events.py`). Then a
+  created instance ran its Create event at the END of the step and did not move on it; it now runs right after the event
+  that made it and moves on that step, so two alarms on one step draw their random numbers in the desktop's order.
+  `views_2`: not a visible difference -- step 0 is before the desktop has placed any view, while the export places them
+  as it draws its first frame; the trace tool now compares views from step 1. **Game End** never runs on the desktop
+  either (the event exists, nothing fires it), so the export does not run it. Every example now agrees over 100 steps.
 - ~~**HTML5 and Kivy: 60 game steps a second whatever the room speed.**~~ **DONE 2026-12-24**: the desktop's
   clock ticks `settings.room_speed` times a second; both exports stepped 60 times and rescaled only movement, so
   alarms, Step-event counters and gravity timing ran 60/room_speed too fast (raycast_8's lift twice as fast at

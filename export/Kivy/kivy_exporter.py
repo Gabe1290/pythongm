@@ -1618,6 +1618,12 @@ class GameApp(App):
         self.scene = _start_class()
         self.current_room_index = _start_idx
         self._visited_rooms.add(_start_idx)
+        # Game Start once per game (not again when Android brings the app back with a saved
+        # state), then Room Start: after the Create events, as the desktop's run() does. Neither
+        # ever fired in an export before 2026-12-28 (sky_strike_1 set its enemy alarms there).
+        if not _saved:
+            self.scene._fire_instance_event('game_start')
+        self.scene._fire_instance_event('room_start')
 
         if IS_ANDROID:
             # Scale game to fill screen with correct aspect ratio
@@ -1682,6 +1688,7 @@ class GameApp(App):
         self._room_cache.clear()
         self._visited_rooms.clear()
         self._destroyed_memory.clear()
+        self._restarting_game = True    # the switch fires Game Start, and no Room End
         self._switch_to_room(0)
 
     def goto_next_room(self, requester=None):
@@ -1873,10 +1880,16 @@ class GameApp(App):
         the very instance it's supposed to discard."""
         global _room_transition_pending
 
+        restarting_game = getattr(self, '_restarting_game', False)
+        self._restarting_game = False
         try:
             room_name = ROOM_ORDER[room_index]
             room_class = ROOM_CLASSES[room_name]
             meta = ROOM_META[room_name]
+            # Room End in the room being left, as the desktop's change_room does; a room
+            # restart (force_rebuild) and a game restart fire none there either.
+            if self.scene is not None and not force_rebuild and not restarting_game:
+                self.scene._fire_instance_event('room_end')
             _log(f"_do_room_switch: target={{room_name}}")
 
             # 1. Unbind old scene's keyboard handlers from Window.
@@ -1974,6 +1987,12 @@ class GameApp(App):
             # 5. Update references
             self.scene = new_scene
             self.current_room_index = room_index
+
+            # 5b. Game Start on a game restart, then Room Start on every room entry (a
+            # persistent room re-entered included), after the Create events: the desktop's order.
+            if restarting_game:
+                new_scene._fire_instance_event('game_start')
+            new_scene._fire_instance_event('room_start')
 
             # 6. Update D-pad scene reference
             if self.dpad:
@@ -3123,6 +3142,18 @@ class {class_name}(Widget):
                 if hasattr(inst, '_update_position'):
                     inst._update_position()
 
+    def _fire_instance_event(self, name):
+        """Run the `name` event (game_start, room_start, room_end) of every live instance in the
+        room, in room order, as the desktop's trigger_*_event; the picture follows any move."""
+        for inst in list(self.instances):
+            if getattr(inst, '_destroyed', False):
+                continue
+            handler = getattr(inst, 'on_' + name, None)
+            if handler is not None:
+                handler()
+                if hasattr(inst, '_update_position'):
+                    inst._update_position()
+
     def add_instance(self, instance):
         """Add an instance to the room.
 
@@ -3311,10 +3342,12 @@ class {class_name}(Widget):
         # while we iterate it.
         _live = list(self.instances)
 
-        # 1. BEGIN STEP EVENTS
+        # 1. BEGIN STEP EVENTS (an instance one creates runs its Create event right after,
+        # as on the desktop)
         for instance in _live:
             if hasattr(instance, 'on_begin_step'):
                 instance.on_begin_step(dt)
+                self._run_pending_creates()
 
         # 2. ALARM EVENTS (process countdown timers)
         for instance in _live:
@@ -3365,6 +3398,13 @@ class {class_name}(Widget):
         for instance in _live:
             if hasattr(instance, 'on_update'):
                 instance.on_update(dt)
+                self._run_pending_creates()
+
+        # 4b. MOVEMENT walks every live instance, those made this step included (their Create
+        # events have run: each Begin Step, alarm and Step handler is followed by
+        # _run_pending_creates, and every object has a Step handler). The desktop's movement pass
+        # walks the live list too, so a plane made by an alarm moves on that step.
+        _live = list(self.instances)
 
         # 5. MOVEMENT - instances move to new positions
         for instance in _live:
@@ -3567,7 +3607,11 @@ class {class_name}(Widget):
         # 10. DEFERRED CREATE EVENTS - Fire on_create for dynamically created instances
         # This runs after cleanup so that destroyed instances are gone when
         # the new instance checks instance counts (e.g., win conditions)
-        if self._pending_creates:
+        self._run_pending_creates()
+
+    def _run_pending_creates(self):
+        """Fire on_create for instances created since the last call (create_instance defers it)."""
+        while self._pending_creates:
             pending = list(self._pending_creates)
             self._pending_creates.clear()
             for instance in pending:
@@ -4851,6 +4895,12 @@ class GameObject(Widget):
                     event_name = f"on_alarm_{{i}}"
                     if hasattr(self, event_name):
                         getattr(self, event_name)()
+                        # Instances this alarm made run their Create event now, before the
+                        # next alarm or instance (the desktop runs it when the event ends):
+                        # sky_strike_1's two alarms on the same step drew their random
+                        # numbers in another order otherwise.
+                        if self.scene is not None:
+                            self.scene._run_pending_creates()
 
     def _process_movement(self, dt=1.0/60.0):
         """Process movement (called each frame) - GAMEMAKER 7.0 COMPATIBLE"""
