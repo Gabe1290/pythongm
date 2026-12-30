@@ -221,6 +221,7 @@ def _get_inst(inst_id):
     inst = _instances.get(inst_id)
     if inst is None:
         inst = _ExecInstance()
+        inst._pyid = inst_id
         inst._draw_queue = []
         # Sounds queued via self._sound_queue.append('snd_x') — no live
         # JS Audio object exists in this exec scope, so execute_code can't
@@ -286,6 +287,15 @@ class _Game:
         self.lives = lives
         self.health = health
 
+    def check_collision_at_position(self, instance, check_x, check_y, object_type='any', exclude_instance=None):
+        # The desktop's GameRunner method (runtime/collision.py), asked of the JS room: 'any' and
+        # 'solid' mean solid instances, 'all' any instance, another word that object.
+        inst_id = getattr(instance, '_pyid', None)
+        if inst_id is None:
+            return False
+        skip = getattr(exclude_instance, '_pyid', None)
+        return bool(_js_collision_at(inst_id, check_x, check_y, str(object_type), skip))
+
 _game = None
 
 def _get_game(score, lives, health):
@@ -325,6 +335,13 @@ def run_code(inst_id, code, sync_json):
         'random': random,
         'keyboard': _Keyboard(sync.get('keys', [])),
     }
+    # execute_script: GameMaker's argument0-argument4, globals as on the desktop
+    # (runtime/action_misc.py), so they never become instance variables.
+    args = sync.get('args')
+    if args is not None:
+        for i in range(5):
+            exec_globals['argument' + str(i)] = args[i] if i < len(args) else None
+        exec_globals['argument_count'] = sum(1 for a in args if a is not None)
     exec_locals = {}
     exec(compile(code, '<execute_code>', 'exec'), exec_globals, exec_locals)
     for key, value in exec_locals.items():
@@ -477,7 +494,7 @@ class PythonBridge {
         if (!obj || typeof obj !== 'object') return false;
         const scanActions = (actions) => (actions || []).some(a => {
             if (!a || typeof a !== 'object') return false;
-            if (a.action === 'execute_code' || a.action_type === 'execute_code') return true;
+            if ([a.action, a.action_type].some(k => k === 'execute_code' || k === 'execute_script')) return true;
             const p = a.parameters || {};
             return scanActions(p.then_actions) || scanActions(p.else_actions) ||
                    scanActions(p.actions) || scanActions(a.sub_actions);
@@ -524,6 +541,9 @@ class PythonBridge {
         this.pyodide.runPython(PY_BOOTSTRAP);
         this._runCode = this.pyodide.globals.get('run_code');
         this._runDraw = this.pyodide.globals.get('run_draw');
+        // game.check_collision_at_position in a script: answered here, in the room being played.
+        this.pyodide.globals.set('_js_collision_at',
+            (id, x, y, kind, skip) => pyCollisionAt(this._game, id, x, y, kind, skip));
         this.ready = true;
         statusCallback('');
         console.log('✅ Python runtime ready');
@@ -599,7 +619,7 @@ class PythonBridge {
         }
     }
 
-    _syncJson(inst, game) {
+    _syncJson(inst, game, args) {
         const held = Object.keys(game.keys || {})
             .filter(k => game.keys[k])
             .map(k => k.toLowerCase());
@@ -610,6 +630,7 @@ class PythonBridge {
             score: game.score, lives: game.lives, health: game.health,
             vars: pyPackVars(inst), motion: pyPackMotion(inst),
         };
+        if (args) state.args = args;
         // In a collision event, `other` is the partner: the same state, so `other.hp -= 1` works.
         const partner = inst._collision_other;
         if (partner) {
@@ -623,10 +644,11 @@ class PythonBridge {
     }
 
     // Run one execute_code action; apply the returned JS-relevant patch.
-    runCode(inst, code, game) {
+    runCode(inst, code, game, args) {
         if (!this.ready) return;
+        this._game = game;
         try {
-            const patch = JSON.parse(this._runCode(inst._pyId, code, this._syncJson(inst, game)));
+            const patch = JSON.parse(this._runCode(inst._pyId, code, this._syncJson(inst, game, args)));
             if ('x' in patch) inst.x = patch.x;
             if ('y' in patch) inst.y = patch.y;
             if ('visible' in patch) inst.visible = patch.visible;
@@ -654,10 +676,11 @@ class PythonBridge {
     }
 
     // Run a draw-event execute_code action; returns the draw-command list.
-    runDraw(inst, code, game) {
+    runDraw(inst, code, game, args) {
+        this._game = game;
         if (!this.ready) return [];
         try {
-            const result = JSON.parse(this._runDraw(inst._pyId, code, this._syncJson(inst, game)));
+            const result = JSON.parse(this._runDraw(inst._pyId, code, this._syncJson(inst, game, args)));
             playQueuedSounds(result.sounds, game);
             return result.draws || [];
         } catch (err) {
@@ -871,6 +894,39 @@ function gmVariableHolders(inst, game, params, rawName) {
         holders = [inst];
     }
     return { name: name, holders: holders };
+}
+
+// Python's game.check_collision_at_position (PY_BOOTSTRAP's _Game), as the desktop's: would the instance
+// with this Python id overlap, at (x, y), a solid instance ('any' or 'solid'), any instance ('all') or an
+// instance of the named object? `skip` is another Python id to leave out.
+function pyCollisionAt(game, pyId, x, y, kind, skip) {
+    const room = game && game.currentRoom;
+    if (!room) return false;
+    const me = room.instances.find(i => i._pyId === pyId);
+    if (!me) return false;
+    const k = (kind === undefined || kind === null) ? 'any' : String(kind);
+    const rect = me.boxAt(x, y);
+    return room.instances.some(o => o !== me && !o.toDestroy && (skip === undefined || skip === null || o._pyId !== skip) &&
+        (k === 'all' || ((k === 'any' || k === 'solid') ? o.solid : o.name === k)) &&
+        me.rectsCollide(rect, o.getBoundingBox()) && me.preciseHit(x, y, o));
+}
+
+// One Execute Script argument, as the desktop's _parse_value reads it: blank is None (null), a number is a
+// number, a quoted text is that text, an instance variable's name is its value, any other single word is
+// itself, and anything else goes through the expression evaluator (falling back to the text as written).
+function gmScriptArgument(value, inst, game) {
+    if (value === undefined || value === null) return null;
+    const text = String(value).trim();
+    if (text === '') return null;
+    if (/^-?\d+(\.\d+)?$/.test(text)) return Number(text);
+    const q = text[0];
+    if ((q === '"' || q === "'") && text.length >= 2 && text[text.length - 1] === q) return text.slice(1, -1);
+    if (/^[A-Za-z_]\w*$/.test(text)) {
+        const v = inst[text];
+        return (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean') ? v : text;
+    }
+    const v = gmExpressionValue(text, inst, game);
+    return (v === undefined || (typeof v === 'number' && isNaN(v))) ? text : v;
 }
 
 function gmExpressionValue(expr, inst, game) {
@@ -3483,17 +3539,27 @@ class GameObject {
                 break;
             }
 
+            case 'execute_script':
             case 'execute_code': {
                 // Python code, executed via the Pyodide bridge with the IDE
                 // runtime's execute_code semantics. In a draw event the
                 // Python-side draw queue is returned and merged into this
-                // instance's queue (rendered by onDraw).
-                const pyCode = params.code || '';
+                // instance's queue (rendered by onDraw). execute_script runs
+                // a project script's code the same way, with argument0-4
+                // (runtime/action_misc.py); a missing script does nothing.
+                let pyCode = params.code || '';
+                let args;
+                if (actionType === 'execute_script') {
+                    const scripts = (game.gameData && game.gameData.assets && game.gameData.assets.scripts) || {};
+                    const script = scripts[params.script];
+                    pyCode = (script && typeof script.code === 'string') ? script.code : '';
+                    args = [0, 1, 2, 3, 4].map(i => gmScriptArgument(params['arg' + i], this, game));
+                }
                 if (pyCode.trim() && game.python && game.python.ready) {
                     if (this._inDrawEvent) {
-                        this._draw_queue.push(...game.python.runDraw(this, pyCode, game));
+                        this._draw_queue.push(...game.python.runDraw(this, pyCode, game, args));
                     } else {
-                        game.python.runCode(this, pyCode, game);
+                        game.python.runCode(this, pyCode, game, args);
                     }
                 } else if (pyCode.trim()) {
                     if (!this._warnedNoPython) {

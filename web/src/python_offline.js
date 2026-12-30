@@ -10,12 +10,12 @@ export const DESCRIPTION = 'data/pyodide.json';
 export const PREFIX = 'pygm-pyodide-';
 export const MARKER = 'const EMBEDDED_PYODIDE = null; // __PYGM_EMBEDDED_PYODIDE_MARKER__';
 
-/** Does any event of any object (top level, nested branches, keyboard sub-maps) contain execute_code? The same
+/** Does any event of any object (top level, nested branches, keyboard sub-maps) contain execute_code or execute_script? The same
  *  rule as engine.js's PythonBridge.projectNeedsPython and the desktop's project_needs_python. */
 export function needsPython(gameData) {
   const scan = (actions) => (Array.isArray(actions) ? actions : []).some((a) => {
     if (!a || typeof a !== 'object') return false;
-    if (a.action === 'execute_code' || a.action_type === 'execute_code') return true;
+    if ([a.action, a.action_type].some((k) => k === 'execute_code' || k === 'execute_script')) return true;
     const p = a.parameters || {};
     return scan(p.then_actions) || scan(p.else_actions) || scan(p.actions) || scan(a.sub_actions);
   });

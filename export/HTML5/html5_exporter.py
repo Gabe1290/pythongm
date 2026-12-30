@@ -18,9 +18,13 @@ from runtime.room_notice import room_end_notices_for_export
 logger = get_logger(__name__)
 
 
+# The actions that run Python code in a browser (execute_script runs a project script's code).
+PYTHON_ACTIONS = ('execute_code', 'execute_script')
+
+
 def project_needs_python(project_data: Dict) -> bool:
     """True if any object event (top level, nested branches, keyboard
-    sub-maps) contains an execute_code action. Python port of
+    sub-maps) contains an execute_code or execute_script action. Python port of
     engine.js's PythonBridge.projectNeedsPython, kept in exact sync with
     it — used here only to decide whether the offline Pyodide bundle is
     worth embedding (~17 MB); the JS copy still runs at play time to
@@ -29,7 +33,7 @@ def project_needs_python(project_data: Dict) -> bool:
         for a in (actions or []):
             if not isinstance(a, dict):
                 continue
-            if a.get('action') == 'execute_code' or a.get('action_type') == 'execute_code':
+            if a.get('action') in PYTHON_ACTIONS or a.get('action_type') in PYTHON_ACTIONS:
                 return True
             p = a.get('parameters') or {}
             if (scan_actions(p.get('then_actions')) or scan_actions(p.get('else_actions'))

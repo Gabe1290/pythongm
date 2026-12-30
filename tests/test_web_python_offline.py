@@ -150,6 +150,7 @@ def test_the_web_and_the_desktop_agree_on_which_games_use_python(browser, pages_
         "nested_else": {"events": {"step": {"actions": [{"action": "if_condition", "parameters": {"else_actions": [code]}}]}}},
         "blockly_sub_actions": {"events": {"step": {"actions": [{"action": "repeat", "sub_actions": [code]}]}}},
         "action_type_key": {"events": {"create": {"actions": [{"action_type": "execute_code"}]}}},
+        "execute_script": {"events": {"create": {"actions": [{"action": "execute_script", "parameters": {"script": "s"}}]}}},
         "no_python": {"events": {"create": {"actions": [{"action": "set_variable", "parameters": {}}]}}},
     }
     for name, obj in made_up.items():
@@ -166,3 +167,4 @@ def test_the_web_and_the_desktop_agree_on_which_games_use_python(browser, pages_
     assert web == desktop
     assert {k for k, v in desktop.items() if v} >= {"match3_1", "match3_2", "match3_3"}
     assert desktop["made_up_keyboard_sub_event"] and not desktop["made_up_no_python"]
+    assert desktop["made_up_execute_script"] and desktop["treasure"]   # a project script is Python too

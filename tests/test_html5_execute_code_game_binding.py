@@ -211,7 +211,7 @@ def test_no_crossing_detection_logic_in_game_class():
 
 class TestSyncJsonIncludesGameFields:
     def test_sync_json_reads_score_lives_health_from_live_game(self):
-        m = re.search(r"_syncJson\(inst, game\) \{(.*?)\n    \}", ENGINE, re.S)
+        m = re.search(r"_syncJson\(inst, game(?:, args)?\) \{(.*?)\n    \}", ENGINE, re.S)
         assert m, "_syncJson method not found"
         body = m.group(1)
         assert "score: game.score, lives: game.lives, health: game.health" in body
@@ -219,7 +219,7 @@ class TestSyncJsonIncludesGameFields:
 
 class TestRunCodeAppliesPatchBack:
     def _run_code_method_body(self):
-        m = re.search(r"runCode\(inst, code, game\) \{(.*?)\n    \}", ENGINE, re.S)
+        m = re.search(r"runCode\(inst, code, game(?:, args)?\) \{(.*?)\n    \}", ENGINE, re.S)
         assert m, "runCode method not found"
         return m.group(1)
 

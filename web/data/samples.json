@@ -275,7 +275,7 @@
    "unsupported_reasons": [
     "uses scripts (not in the web editor yet)"
    ],
-   "needs_python": false,
+   "needs_python": true,
    "assets": {
     "sprites": 10,
     "sounds": 6,
