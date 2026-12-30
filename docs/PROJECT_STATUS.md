@@ -412,6 +412,8 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 `RAYCAST_CEILINGS_TELEPORT_PLAN.md` · `RAYCAST_ELEVATORS_PLAN.md` ·
 `RAYCAST_TUTORIALS_PLAN.md` · `THYMIO_PANEL_I18N_PLAN.md` ·
 `TUTORIAL_16_FRUIT_BASKET_PLAN.md` · `TUTORIAL_HANDOUTS_PLAN.md` ·
+`OPEN_WORK_2026-11-22.md` (all ticked) · `POLISH_I18N_PLAN.md` (P2.4 done
+2026-12-25) ·
 `WIKI_TUTORIAL_SCREENSHOTS_PLAN.md`.
 
 **Closed, stale boxes:**
@@ -421,13 +423,13 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
   `wiki/downloads/solutions/`.
 - `TUTORIAL_BLOCKLY_WORDING_AUDIT_2026-10-16.md` — the 32 unticked file boxes
   are Part B's list, which its own Part B section marks DONE (no "Create
-  Event" left in the English or French lessons). Still open inside it: Part D
-  (a reliable re-scan; the first attempt's matcher gave 896 false positives).
-  The **Portuguese** lessons still say "Create Event" in 11 pages (outside that
-  audit's EN + FR scope).
+  Event" left in the English or French lessons). Part D (the re-scan) is closed
+  too: its own last section, "CLOSED (2026-10-16)", took it from 896 flagged
+  mock blocks to 55, all checked and left as they are. (Checked 2026-12-30: no
+  Portuguese lesson says "Create Event" any more; the pretend blocks of all ten
+  lesson languages are guarded by `tests/test_tutorial_names_match_ide.py`.)
 
 **Open:**
-- `OPEN_WORK_2026-11-22.md` — U3–U14 (see the queue note at the top).
 - `OPEN_WORK_2026-10-29.md` — C1–C5, all hardware.
 - `AUTO_UPDATE_PLAN.md` — U12 (item 10).
 - `MULTIPLAYER_LAN_V2_PLAN.md`, `MULTIPLAYER_FILE_EXCHANGE_PLAN.md` — real
@@ -435,8 +437,6 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 - `NOW_PLAN_2026-09-06.md` — A3.3 (Block World fps, on hold) and B1–B6 (manual
   checks, all also in `RELEASE_QA_CHECKLIST.md`).
 - `BLOCK_WORLD_PERF_PLAN.md` — 2.1/2.2, on hold by the owner's decision.
-- `POLISH_I18N_PLAN.md` — P2.4, an offscreen screenshot of the Polish Blockly
-  toolbox.
 - `RELEASE_QA_CHECKLIST.md` — the standing manual pass (55 unticked).
 - `WEB_IDE_LITE_PLAN.md` — a browser-only editor for juniors/beginners (`web/`). W0–W13 done
   2026-12-14 (editors, Play, export, lessons 1–4, ten languages, tutorial round-trip, hosting docs).
