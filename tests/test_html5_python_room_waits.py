@@ -27,7 +27,7 @@ window.loadPyodide = () => new Promise((ok) => setTimeout(() => ok({
     globals: { get(name) {
         if (name === 'run_code') return (id, code) => { window.__pyCalls.push(code); return '{}'; };
         return (id, code) => { window.__pyCalls.push(code); return '{"draws": []}'; };
-    } },
+    }, set() {} },
 }), 1500));
 """
 

@@ -81,7 +81,7 @@ global.loadPyodide = async (opts) => {
     const resp = await global.fetch(opts.indexURL + 'pyodide.asm.wasm');
     const buf = new Uint8Array(await resp.arrayBuffer());
     globalThis._wasmBytesReceivedLength = buf.length;
-    return { runPython: () => {}, globals: { get: (name) => `stub-${name}` } };
+    return { runPython: () => {}, globals: { get: (name) => `stub-${name}`, set: () => {} } };
 };
 global.window = global;
 
@@ -125,8 +125,8 @@ eval(snippet + "\nglobal.PythonBridge = PythonBridge;");
 (async () => {
     let cdnCalled = false, embeddedCalled = false;
     const bridge = new PythonBridge();
-    bridge._initFromCDN = async () => { cdnCalled = true; bridge.pyodide = { runPython(){}, globals:{get:()=>null} }; };
-    bridge._initEmbedded = async () => { embeddedCalled = true; bridge.pyodide = { runPython(){}, globals:{get:()=>null} }; };
+    bridge._initFromCDN = async () => { cdnCalled = true; bridge.pyodide = { runPython(){}, globals:{get:()=>null, set(){}} }; };
+    bridge._initEmbedded = async () => { embeddedCalled = true; bridge.pyodide = { runPython(){}, globals:{get:()=>null, set(){}} }; };
     await bridge.init(() => {});
     console.log(JSON.stringify({ cdnCalled, embeddedCalled }));
 })().catch(e => { console.error('HARNESS_FAILED: ' + e.stack); process.exit(1); });
