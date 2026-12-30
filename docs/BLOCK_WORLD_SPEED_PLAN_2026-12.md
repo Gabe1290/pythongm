@@ -93,7 +93,7 @@ fails.
       **Done 2026-12-30:** `state._note_world_change` (the four write sites all clear the
       merged column cache, so the count sits there) and `state.world_revision(room)`;
       `tests/test_block_world_revision.py`.
-- [ ] **S2. Reuse an unchanged frame (desktop).** In `render_block_world_view`, keep the
+- [x] **S2. Reuse an unchanged frame (desktop).** In `render_block_world_view`, keep the
       last frame and the key it was drawn for: revision, camera x / y / facing / eye
       height / pitch, the camera settings, the screen size. On a match, blit the kept
       frame and return. Proofs: (a) pixel identity over scripted camera paths on all
@@ -101,6 +101,25 @@ fails.
       camera move, a turn and a settings change each force a redraw. Expected result:
       static far above 30 fps at the original settings. Desktop only: the browser and
       Kivy draw on the GPU, so this matters less there (S0 will say).
+      **Done 2026-12-30.** The key: the camera settings, the camera's position, sprite size
+      and facing, the screen size and `world_revision`. (The seed and the camera's
+      identity were dropped: removing either from the key failed no test, because
+      each shows only through something already in the key.) Proofs: 1,890 frames over 9
+      scripted paths on all three samples (static, walk, stop, turn, turn while walking,
+      strafe, pitch, blocks placed and removed while the camera stands still, blocks
+      placed after walking) hash the same as the commit before, whose own run repeated
+      exactly; `tests/test_block_world_frame_reuse.py` changes each key part alone (12
+      cases plus screen size), and dropping any part of the key fails it. Interleaved
+      A/B at the original 10 / 160, 3 rounds:
+
+      | | before | after |
+      |---|---|---|
+      | block_world_1 static / walking | 24.5 / 36.6 | 1059 / 129 |
+      | block_world_2 static / walking | 19.0 / 16.3 | 1573 / 18.5 |
+      | block_world_3 static / walking | 24.6 / 27.1 | 1003 / 30.2 |
+
+      Walking on open ground is unchanged within the noise, as expected (block_world_1's
+      walker soon stops against a maze wall, so most of its frames stand still).
 - [ ] **S3. Spike: far-away detail (decision point).** Throwaway, not committed. For
       strip heights below 2, 4, 6 and 8 px, draw walls and textured faces in one flat
       colour, then measure fps (walking and static, all three samples, at the original

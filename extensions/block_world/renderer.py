@@ -36,7 +36,8 @@ import pygame
 from .state import (block_world_state, get_block, block_face_textures,
                     column_index, is_transparent, CHUNK_SIZE, DEFAULT_COLUMNS,
                     DEFAULT_RENDER_DISTANCE,
-                    ensure_chunks_loaded, unload_distant_chunks)
+                    ensure_chunks_loaded, unload_distant_chunks,
+                    world_revision)
 
 _TEXTURE_CACHE = {}
 
@@ -1316,6 +1317,23 @@ def render_block_world_view(room, screen: pygame.Surface):
     unload_distant_chunks(room, cell_cam_x, cell_cam_y,
                           render_distance_cells + 3 * CHUNK_SIZE)
 
+    # Reuse an unchanged frame (docs/BLOCK_WORLD_SPEED_PLAN_2026-12.md, S2). Everything
+    # this function draws follows from the key below: the camera settings (which hold the
+    # pitch and eye height), where the camera stands, its size and which way it faces, the
+    # screen size, and the blocks (their revision, raised by every write -- see
+    # state._note_world_change; a new seed shows only through chunks it generates, which
+    # raise it too). Textures are files read once and never drawn into. Nothing else
+    # reaches the picture, and the fills above cover the whole screen, so a frame kept for
+    # the same key is exactly what drawing again would give. Anything new this function
+    # comes to read must join the key, or a stale picture stays on screen.
+    frame_key = (repr(sorted(cfg.items())), _cx, _cy,
+                 camera._cached_width, camera._cached_height, camera.facing_angle,
+                 w, h, world_revision(room))
+    kept = st.get("_kept_frame")
+    if kept is not None and kept[0] == frame_key:
+        screen.blit(kept[1], (0, 0))
+        return
+
     # GM angle convention (0=right, 90=up, ...) -> screen-space radians,
     # matching raycast_2_5d's facing_angle-to-ray-space conversion.
     facing_screen_rad = math.radians(-camera.facing_angle)
@@ -1476,3 +1494,7 @@ def render_block_world_view(room, screen: pygame.Surface):
                             screen, x0, strip_w, y_near, y_far,
                             tuple(int(c * lit) for c in base),
                             face_fog, fog_color, face_add)
+
+    # Keep this frame for the next one (see the reuse check above). A copy, not a blit into
+    # a kept surface: a blit would blend if the screen had per-pixel alpha.
+    st["_kept_frame"] = (frame_key, screen.copy())
