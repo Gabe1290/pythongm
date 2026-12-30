@@ -3246,6 +3246,17 @@ class GameObject {
                 if (typeof dirs === 'string' && dirs.trim().startsWith('[')) {
                     dirs = dirs.replace(/[\[\]'"\s]/g, '').split(',').filter(Boolean);
                 }
+                // A single picked direction is saved as a bare angle (e.g. 270),
+                // as the desktop runtime also accepts: move along it directly.
+                if (typeof dirs === 'string' && dirs.trim() !== '' && !isNaN(Number(dirs))) {
+                    dirs = Number(dirs);
+                }
+                if (typeof dirs === 'number' && isFinite(dirs)) {
+                    const numRad = dirs * Math.PI / 180;
+                    this.hspeed = moveSpeed * Math.cos(numRad);
+                    this.vspeed = -moveSpeed * Math.sin(numRad);
+                    break;
+                }
                 if (typeof dirs === 'string') dirs = [dirs];
                 if (!Array.isArray(dirs) || dirs.length === 0) break;
                 const choice = String(dirs[Math.floor(Math.random() * dirs.length)]).toLowerCase();
