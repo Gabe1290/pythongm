@@ -82,6 +82,7 @@ export default {
   propSolid: 'Sólido',
   propPersistent: 'Persistente',
   propParent: 'Padre',
+  solidWarning: 'Atención: una colisión con {names} detiene el movimiento, pero ninguno de los dos objetos es Sólido, así que no se bloquean y el objeto puede atravesar. Marque Sólido en la pared.',
   newProject: 'Nuevo proyecto',
   projectName: 'Nombre del nuevo proyecto:',
   lessons: 'Tutoriales',

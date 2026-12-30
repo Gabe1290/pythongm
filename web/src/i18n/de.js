@@ -82,6 +82,7 @@ export default {
   propSolid: 'Fest',
   propPersistent: 'Persistent',
   propParent: 'Übergeordnet',
+  solidWarning: 'Achtung: Eine Kollision mit {names} stoppt die Bewegung, aber keines der Objekte ist Fest, deshalb blockieren sie sich nicht und das Objekt kann hindurchlaufen. Setzen Sie bei der Wand den Haken bei Fest.',
   newProject: 'Neues Projekt',
   projectName: 'Name des neuen Projekts:',
   lessons: 'Tutorials',

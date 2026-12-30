@@ -26,6 +26,7 @@ import { ICONS } from './icons.js';
 import { renderTree, TREE_ORDER } from './asset_tree.js';
 import { validateNewAssetName } from './asset_name.js';
 import { parentChoices } from './object_parent.js';
+import { nonSolidStops } from './solid_check.js';
 import { t, tn, setLanguage, getLanguage, pickLanguage, LANGUAGES, LANGUAGE_NAMES } from './i18n.js';
 import { blocklyActions, listActions, localEvents } from './localize.js';
 import { registerWorker, watchForUpdate, applyUpdate, offlineStatus, watchOffline } from './offline.js';
@@ -426,10 +427,20 @@ function renderObjectProps() {
     const check = document.createElement('input');
     check.type = 'checkbox'; check.dataset.prop = key;
     check.checked = Boolean(body[key] ?? fallback);
-    check.addEventListener('change', () => set(key, check.checked));
+    check.addEventListener('change', () => { set(key, check.checked); if (key === 'solid') renderObjectProps(); });
     const l = document.createElement('label');
     l.append(check, ` ${t(text)}`);
     box.append(l);
+  }
+  // A stopping collision between two non-solid objects does not block (the mover ends up inside the wall).
+  const risky = nonSolidStops(name, assets.names('objects'), (n) => (assets.has('objects', n) ? assets.get('objects', n) : undefined));
+  if (risky.length) {
+    const warn = document.createElement('p');
+    warn.className = 'solidWarning'; warn.setAttribute('role', 'alert');
+    warn.textContent = t('solidWarning', { names: risky.join(', ') });
+    warn.style.cssText = 'margin:.4rem 0;padding:.4rem .6rem;border-left:4px solid #e0a800;background:#fff3cd;color:#533f03;font-size:.85rem';
+    box.append(warn);
+    $('propsToggle').textContent += ' ⚠';
   }
   if (focused) box.querySelector(`[data-prop="${focused}"]`)?.focus();
 }

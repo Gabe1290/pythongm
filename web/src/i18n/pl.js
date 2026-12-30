@@ -83,6 +83,7 @@ export default {
   propSolid: 'Solidny',
   propPersistent: 'Trwały',
   propParent: 'Rodzic',
+  solidWarning: 'Uwaga: kolizja z {names} zatrzymuje ruch, ale żaden z obiektów nie jest Solidny, więc nie blokują się nawzajem i obiekt może przejść na wylot. Zaznacz Solidny przy ścianie.',
   newProject: 'Nowy projekt',
   projectName: 'Nazwa nowego projektu:',
   lessons: 'Samouczki',

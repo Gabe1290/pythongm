@@ -83,6 +83,7 @@ export default {
   propSolid: 'Trdno',
   propPersistent: 'Obstojen',
   propParent: 'Starš',
+  solidWarning: 'Pozor: trk z {names} ustavi gibanje, vendar noben od objektov ni Trden, zato se ne ovirata in lahko objekt prehodi skozi. Označite Trdno pri zidu.',
   newProject: 'Nov projekt',
   projectName: 'Ime novega projekta:',
   lessons: 'Vodniki',
