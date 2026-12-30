@@ -201,6 +201,8 @@ export default {
   kind_fonts: 'Шрифты',
   newName_fonts: 'Имя нового шрифта:',
   editingFont: 'Шрифт: {name}',
+  kind_scripts: 'Скрипты', newName_scripts: 'Имя нового скрипта:', editingScript: 'Скрипт: {name}', paneLines: 'Строки',
+  scriptHint: 'Код на Python. Его запускает «Выполнить скрипт»; в нём доступны self, other, game, argument0–argument4, math и random. Tab делает отступ; Esc, затем Tab — выход из поля.',
   fontFamily: 'Семейство шрифтов:',
   fontSize: 'Размер:',
   fontBold: 'Жирный',

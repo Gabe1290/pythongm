@@ -10,7 +10,7 @@ const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 // Set up by a dedicated dialog on the desktop (events/conditional_editor.py); not built here yet.
 const NOT_OFFERED = new Set(['if_condition']);
 const BRANCHES = ['then_actions', 'else_actions', 'sub_actions', 'actions'];
-const ASSET_KIND = { object: 'objects', sprite: 'sprites', sound: 'sounds', room: 'rooms' };
+const ASSET_KIND = { object: 'objects', sprite: 'sprites', sound: 'sounds', room: 'rooms', script: 'scripts' };
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);

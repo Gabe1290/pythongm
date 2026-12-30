@@ -24,8 +24,8 @@ Der Editor ist wie das Desktop-PyGameMaker aufgebaut:
 
 - **die Werkzeugleiste** oben: kleine Bilder, die ihren Namen zeigen, wenn die Maus darauf ruht, und ganz
   rechts ein ☰ **Menü** für Sprache und Design;
-- **die Liste Ihres Projekts** links: Sprites, Sounds, Hintergründe, Objekte und Räume, mit einem Filterfeld,
-  einem **+** zum Anlegen eines Sprites, Hintergrunds, Objekts oder Raums und einem Menü per Rechtsklick oder langem Drücken;
+- **die Liste Ihres Projekts** links: Sprites, Sounds, Hintergründe, Objekte, Räume, Skripte und Schriftarten, mit einem Filterfeld,
+  einem **+** zum Anlegen eines Sprites, Hintergrunds, Objekts, Raums, Skripts oder einer Schriftart und einem Menü per Rechtsklick oder langem Drücken;
 - **die Editoren** in der Mitte, ein **Tab** je geöffnetem Sprite, Hintergrund, Objekt oder Raum, nach einem Tab **Willkommen**;
 - **Eigenschaften** rechts: Name, Art und Vorschau des gewählten Elements, *Umbenennen* und *Löschen* (und, solange
   ein Raum geöffnet ist, seine Größe, Hintergrundfarbe und sein Hintergrundbild);
@@ -58,6 +58,7 @@ Ein Tablet behält das Layout des Computers, mit größeren Schaltflächen. Ein 
 | **Räume** | Ein Klick öffnet den Raum: Objekt wählen und klicken, um es zu platzieren, ziehen zum Verschieben, Radierer oder rechte Maustaste zum Entfernen. Raster und Einrasten stehen über dem Raum; Größe, Hintergrundfarbe und Hintergrundbild (wiederholt oder gestreckt) in Eigenschaften. *Rückgängig* und *Wiederholen* funktionieren hier. |
 | **Sprites** | *Neues Sprite zeichnen* (das **+** neben Sprites) oder auf eines klicken, um es zu öffnen. Zeichnen mit Stift, Radierer, Farbwähler, Füllen, Linie, Rechteck, Ellipse und Auswahl, in jeder Farbe, auch halbtransparent; Animationsbilder hinzufügen, kopieren, verschieben und abspielen; Geschwindigkeit, Ursprung und genaue Kollision einstellen; Größe ändern; rückgängig machen und wiederholen. |
 | **Hintergründe** | *Neuen Hintergrund zeichnen* (640 x 480) oder einen importieren, mit denselben Werkzeugen. *Waagerecht kacheln* und *Senkrecht kacheln* einstellen, die Ränder mit *3 x 3 wiederholt* prüfen und ein Kachelraster festlegen. |
+| **Skripte** | Das **+** neben Skripte erstellt ein Skript; ein Klick öffnet seinen Python-Code, wie im Skript-Editor der Desktop-Version (Tab rückt ein; Esc und dann Tab verlässt das Feld). *Skript ausführen* führt es aus, mit `argument0` bis `argument4`; wer ein Skript umbenennt, benennt es auch in *Skript ausführen* um. |
 | **Schriftarten** | Das **+** neben Schriftarten erstellt eine Schriftart; ein Klick öffnet eine: *Schriftfamilie*, *Größe* (4 bis 200), *Fett* und *Kursiv*, mit einer Beispielzeile. Eine Schriftart nennt eine auf dem Computer installierte Schrift, wie im Schriftart-Editor der Desktop-Version; beim Umbenennen wird sie auch in *Zeichenschrift festlegen* umbenannt. |
 | **▶ Spiel testen** | Startet das Spiel in der Mitte der Seite, mit Ihren neuesten Änderungen, auch ungespeicherten (F5 in einem Editor tut dasselbe). *Stopp* beendet es. |
 | **Als HTML5 exportieren…** | Lädt das Spiel als eine einzige `.html`-Datei herunter: Jeder kann sie im Browser öffnen und spielen, ohne PyGameMaker. Es ist dieselbe Datei, die der HTML5-Export am Desktop erzeugt. |
@@ -84,7 +85,7 @@ Internet** und funktioniert: die Lektionen, jede Sprache, **▶ Spiel testen** u
   verfügbar*, sobald der Editor bereit ist; bis dahin zeigt es *Noch nicht offline bereit*.
 - **Auf diesem Gerät behalten** im ☰ Menü bittet den Browser, den Editor und Ihren Entwurf nicht zu entfernen, wenn
   der Speicher voll ist. Ein `.zip` zu speichern bleibt der sichere Weg, Ihre Arbeit aufzubewahren.
-- **Spiele, die Python verwenden** (die Match-3-Beispiele), brauchen einen Schritt mehr: Wählen Sie im ☰ Menü mit
+- **Spiele, die Python verwenden** (die Match-3-Beispiele und solche mit einem Skript, etwa *treasure*), brauchen einen Schritt mehr: Wählen Sie im ☰ Menü mit
   Verbindung *Python-Spiele offline nutzbar machen* (etwa 14 MB). Das Menü zeigt dann
   *Python-Spiele laufen auf diesem Gerät offline.*, und die Spiele, die Sie exportieren, tragen Python in sich.
 - Wenn eine neue Version des Editors veröffentlicht wird, meldet ein Hinweis *Eine neue Version des Editors ist bereit.*
@@ -105,9 +106,6 @@ gespeichertes Desktop-Projekt öffnet sich im Web-Editor. Der Web-Editor lehnt e
 PyGameMaker erstellt wurde, als er kennt, statt es zu beschädigen.
 
 Manche Projekte verwenden Dinge, die der Web-Editor noch nicht hat. Sie öffnen sich trotzdem, laufen und werden zurückgespeichert, aber:
-- **Schriften und Skripte** bleiben erhalten, lassen sich aber nicht bearbeiten (sie stehen nicht in der Liste), und
-  **Spiel testen** überspringt die Aktionen, die ein Skript aufrufen: Das Beispiel *treasure* etwa läuft ohne sie, und
-  die Spielmeldungen zeigen *Unknown action: execute_script*;
 - **Erweiterungen** (3D-Ansicht, micro:bit, Thymio, Netzwerkspiele…) sind nicht verfügbar;
 - ein Objekt, dessen Blöcke der Web-Editor nicht vollständig zeigen kann, öffnet sich im Tab *Blöcke* **gesperrt**,
   mit einer Meldung, was verloren ginge. Sein Tab *Liste* funktioniert weiterhin.
@@ -123,6 +121,6 @@ Manche Projekte verwenden Dinge, die der Web-Editor noch nicht hat. Sie öffnen 
 
 - **Spiel testen** im Web-Editor verwendet dieselbe Spiel-Engine wie der HTML5-Export, nicht die des Desktops. Ein
   Spiel kann sich etwas anders verhalten als bei *Spiel testen* im Desktop-PyGameMaker.
-- Spiele, die Python-Code ausführen (die Aktion *Code ausführen*, von den Match-3-Beispielen verwendet), brauchen beim
+- Spiele, die Python-Code ausführen (die Aktion *Code ausführen*, von den Match-3-Beispielen verwendet, oder *Skript ausführen*, von *treasure* verwendet), brauchen beim
   Start Internetzugang, es sei denn, dieses Gerät hat *Python-Spiele offline nutzbar machen* ausgeführt (siehe oben).
 - Nichts, was Sie erstellen, wird irgendwohin gesendet: Ihre Projekte bleiben in Ihrem Browser und in den Dateien, die Sie speichern.

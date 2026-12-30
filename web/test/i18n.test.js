@@ -15,14 +15,14 @@ const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1])
 // The same word in English and in the language (a proper name, a loanword, a code).
 const SAME = {
   all: new Set(['title', 'roomInfo', 'summary', 'editingSprite', 'propSprite', 'paneSprite']),
-  fr: new Set(['kind_sprites', 'count_sprites', 'count_sprites_one', 'count_scripts_one', 'count_scripts', 'editingSprite', 'propSprite', 'propVisible', 'pageOf',
+  fr: new Set(['kind_scripts', 'kind_sprites', 'count_sprites', 'count_sprites_one', 'count_scripts_one', 'count_scripts', 'editingSprite', 'propSprite', 'propVisible', 'pageOf',
     'branch_actions', 'target_object', 'roomObject', 'collisionWith', 'menu', 'propParent', 'paintName_rectangle', 'paintName_ellipse']),
   // the desktop's own German words
   de: new Set(['offlineMark', 'kind_sprites', 'kind_sounds', 'propPersistent', 'group_alarm', 'alarmN', 'lessons', 'assetTree', 'paneName',
     'paneFrames', 'panePersistent', 'paintName_ellipse']),
-  es: new Set(['kind_sprites', 'count_sprites', 'count_sprites_one', 'propVisible', 'paneVisible', 'paneNo', 'paintColor']),
-  it: new Set(['count_sprites_one', 'count_scripts_one', 'group_mouse', 'condMouse', 'menu', 'paneFile', 'paneNo', 'editingFont']),   // "Font" is Italian too
-  pt: new Set(['kind_sprites', 'count_sprites', 'count_sprites_one', 'group_mouse', 'condMouse', 'menu']),
+  es: new Set(['kind_scripts', 'editingScript', 'count_scripts', 'count_scripts_one', 'kind_sprites', 'count_sprites', 'count_sprites_one', 'propVisible', 'paneVisible', 'paneNo', 'paintColor']),
+  it: new Set(['editingScript', 'count_sprites_one', 'count_scripts_one', 'group_mouse', 'condMouse', 'menu', 'paneFile', 'paneNo', 'editingFont']),   // "Font" is Italian too
+  pt: new Set(['kind_scripts', 'editingScript', 'count_scripts', 'count_scripts_one', 'kind_sprites', 'count_sprites', 'count_sprites_one', 'group_mouse', 'condMouse', 'menu']),
   pl: new Set(['stop', 'group_alarm', 'alarmN', 'menu']),
   sl: new Set(['group_alarm', 'alarmN']),
 };

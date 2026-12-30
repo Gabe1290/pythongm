@@ -200,6 +200,8 @@ export default {
   kind_fonts: 'Schriftarten',
   newName_fonts: 'Name der neuen Schriftart:',
   editingFont: 'Schriftart: {name}',
+  kind_scripts: 'Skripte', newName_scripts: 'Name des neuen Skripts:', editingScript: 'Skript: {name}', paneLines: 'Zeilen',
+  scriptHint: 'Python-Code. „Skript ausführen“ führt ihn aus; er kann self, other, game, argument0 bis argument4, math und random verwenden. Tab rückt ein; Esc und dann Tab verlässt das Feld.',
   fontFamily: 'Schriftfamilie:',
   fontSize: 'Größe:',
   fontBold: 'Fett',

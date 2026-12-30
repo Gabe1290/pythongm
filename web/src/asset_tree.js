@@ -7,7 +7,7 @@
 // each row is an <li> with a span.name.
 
 /** The desktop's order of categories (widgets/asset_tree; scripts are not shown here). */
-export const TREE_ORDER = ['sprites', 'sounds', 'backgrounds', 'objects', 'rooms', 'fonts'];
+export const TREE_ORDER = ['sprites', 'sounds', 'backgrounds', 'objects', 'rooms', 'scripts', 'fonts'];   // the desktop's order
 const LONG_PRESS_MS = 550;
 
 /** True when name matches the filter text (case does not matter; an empty filter matches everything). */

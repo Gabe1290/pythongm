@@ -58,7 +58,8 @@ export function updateCustomBlocks(projectData, source, exported) {
 }
 
 export function assetLists(assets) {
-  return { objects: assets.names('objects'), sprites: assets.names('sprites'), sounds: assets.names('sounds'), rooms: assets.names('rooms') };
+  return { objects: assets.names('objects'), sprites: assets.names('sprites'), sounds: assets.names('sounds'), rooms: assets.names('rooms'),
+    scripts: assets.names('scripts') };
 }
 
 /**

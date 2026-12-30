@@ -15,9 +15,10 @@ const KEYS_BY_KIND = {
   sprites: ['sprite'], sounds: ['sound', 'music'], rooms: ['room'],
   objects: ['object', 'target_object', 'object_type'], backgrounds: [],
   fonts: ['font'],                                    // Set Draw Font (its parameter is declared as plain text)
+  scripts: ['script'],                                // Execute Script
 };
 // the declared parameter type that means "a name of this kind"
-const TYPE_BY_KIND = { sprites: 'sprite', sounds: 'sound', rooms: 'room', objects: 'object' };
+const TYPE_BY_KIND = { sprites: 'sprite', sounds: 'sound', rooms: 'room', objects: 'object', scripts: 'script' };
 
 // Actions whose picture is declared as plain text (events/action_types.py). It may also name a sprite, which the
 // game finds when no background has that name.

@@ -23,8 +23,8 @@ O editor é organizado como o PyGameMaker para desktop:
 
 - **a barra de ferramentas** no alto: pequenas imagens, cada uma com seu nome quando você deixa o mouse sobre ela, e um
   ☰ **Menu** à direita de tudo para o idioma e o tema;
-- **a lista do seu projeto** à esquerda: Sprites, Sons, Planos de fundo, Objetos e Salas, com uma caixa de filtro,
-  um **+** para criar um sprite, um plano de fundo, um objeto ou uma sala, e um menu com o clique direito ou um toque longo;
+- **a lista do seu projeto** à esquerda: Sprites, Sons, Planos de fundo, Objetos, Salas, Scripts e Fontes, com uma caixa de filtro,
+  um **+** para criar um sprite, um plano de fundo, um objeto, uma sala, um script ou uma fonte, e um menu com o clique direito ou um toque longo;
 - **os editores** no centro, uma **aba** para cada sprite, plano de fundo, objeto ou sala aberto, depois de uma aba **Bem-vindo**;
 - **Propriedades** à direita: o nome, o tipo e a prévia do recurso selecionado, *Renomear* e *Excluir* (e, enquanto
   uma sala está aberta, seu tamanho, sua cor de fundo e sua imagem de fundo);
@@ -57,6 +57,7 @@ Um tablet mantém o layout do computador, com botões maiores. Construir um jogo
 | **Salas** | Um clique abre a sala: escolha um objeto e clique para colocá-lo, arraste para movê-lo, use a borracha ou o botão direito do mouse para tirá-lo. A grade e o encaixe ficam acima da sala; o tamanho, a cor de fundo e a imagem de fundo (repetida ou esticada), em Propriedades. *Desfazer* e *Refazer* funcionam aqui. |
 | **Sprites** | *Desenhar um novo sprite* (o **+** ao lado de Sprites), ou clique em um para abri-lo. Desenhe com lápis, borracha, conta-gotas, preenchimento, linha, retângulo, elipse e seleção, em qualquer cor, também semitransparente; adicione, copie, mova e reproduza quadros de animação; ajuste a velocidade, a origem e a colisão precisa; redimensione; desfaça e refaça. |
 | **Planos de fundo** | *Desenhar um novo plano de fundo* (640 x 480) ou importe um, com as mesmas ferramentas. Ajuste *Repetir horizontalmente* e *Repetir verticalmente*, confira as bordas com *Repetido 3 x 3* e defina uma grade de tileset. |
+| **Scripts** | O **+** ao lado de Scripts cria um script; um clique abre seu código Python, como no editor de scripts do desktop (Tab recua; Esc e depois Tab sai da caixa). *Executar script* o executa, com `argument0` a `argument4`; renomear um script também o renomeia em *Executar script*. |
 | **Fontes** | O **+** ao lado de Fontes cria uma fonte; um clique abre uma: *Família da fonte*, *Tamanho* (de 4 a 200), *Negrito* e *Itálico*, com uma linha de exemplo. Uma fonte indica uma fonte instalada no computador, como no editor de fontes do desktop; renomeá-la também a renomeia em *Definir fonte de desenho*. |
 | **▶ Testar Jogo** | Roda o jogo no meio da página, com suas últimas alterações, mesmo as não salvas (F5 dentro de um editor faz o mesmo). *Parar* o encerra. |
 | **Exportar como HTML5…** | Baixa o jogo como um único arquivo `.html`: qualquer pessoa pode abri-lo em um navegador para jogar, sem PyGameMaker. É o mesmo arquivo que a exportação HTML5 do desktop cria. |
@@ -83,7 +84,7 @@ lições, todos os idiomas, **▶ Testar Jogo** e **Exportar como HTML5…**.
   sem ligação* quando o editor está pronto; até lá ele diz *Ainda não está pronto sem ligação*.
 - **Guardar neste dispositivo**, no menu ☰, pede ao navegador que não apague o editor e o seu rascunho quando o disco
   estiver cheio. Salvar um `.zip` continua sendo a forma segura de guardar o seu trabalho.
-- **Os jogos que usam Python** (os exemplos match-3) precisam de mais um passo: no menu ☰, escolha, com conexão,
+- **Os jogos que usam Python** (os exemplos match-3, e os que têm um script, como *treasure*) precisam de mais um passo: no menu ☰, escolha, com conexão,
   *Fazer os jogos Python funcionarem sem ligação* (uns 14 MB). O menu diz então
   *Os jogos Python funcionam sem ligação neste dispositivo.*, e os jogos que você exportar levam o Python dentro.
 - Quando uma nova versão do editor é publicada, um aviso diz *Uma nova versão do editor está pronta.* Aperte
@@ -104,9 +105,6 @@ Um `.zip` salvo pelo editor web abre sem mudanças no PyGameMaker para desktop, 
 conhece, em vez de correr o risco de danificá-lo.
 
 Alguns projetos usam coisas que o editor web ainda não tem. Eles abrem, rodam e são salvos de volta mesmo assim, mas:
-- **fontes e scripts** são mantidos, mas não podem ser editados (não aparecem na lista), e **Testar Jogo** pula as
-  ações que chamam um script: o exemplo *treasure*, por exemplo, roda sem elas e as mensagens do jogo dizem
-  *Unknown action: execute_script*;
 - as **extensões** (vista 3D, micro:bit, Thymio, jogos em rede…) não estão disponíveis;
 - um objeto cujos blocos o editor web não consegue mostrar por inteiro abre **bloqueado** na aba *Blocos*, com uma
   mensagem dizendo o que seria perdido. A aba *Lista* dele continua funcionando.
@@ -122,6 +120,6 @@ Alguns projetos usam coisas que o editor web ainda não tem. Eles abrem, rodam e
 
 - **Testar Jogo** no editor web usa o mesmo motor de jogo da exportação HTML5, não o do desktop. Um jogo pode se
   comportar de forma um pouco diferente do *Testar Jogo* no PyGameMaker para desktop.
-- Os jogos que rodam código Python (a ação *Executar código*, usada pelos exemplos match-3) precisam de internet ao
+- Os jogos que rodam código Python (a ação *Executar código*, usada pelos exemplos match-3, ou *Executar script*, usada por *treasure*) precisam de internet ao
   começar, a menos que este dispositivo tenha feito *Fazer os jogos Python funcionarem sem ligação* (veja acima).
 - Nada do que você faz é enviado a lugar nenhum: os seus projetos ficam no seu navegador e nos arquivos que você salva.

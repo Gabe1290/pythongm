@@ -201,6 +201,8 @@ export default {
   kind_fonts: 'Czcionki',
   newName_fonts: 'Nazwa nowej czcionki:',
   editingFont: 'Czcionka: {name}',
+  kind_scripts: 'Skrypty', newName_scripts: 'Nazwa nowego skryptu:', editingScript: 'Skrypt: {name}', paneLines: 'Wiersze',
+  scriptHint: 'Kod Python. Uruchamia go akcja „Wykonaj skrypt”; może używać self, other, game, argument0–argument4, math i random. Tab robi wcięcie; Esc, a potem Tab opuszcza pole.',
   fontFamily: 'Rodzina czcionek:',
   fontSize: 'Rozmiar:',
   fontBold: 'Pogrubienie',

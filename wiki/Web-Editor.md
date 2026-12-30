@@ -23,8 +23,8 @@ The editor is laid out like the desktop PyGameMaker:
 
 - **the toolbar** at the top: small pictures, each with its name when you rest the mouse on it, and a ☰
   **Menu** at the far right for the language and the theme;
-- **the list of your project** on the left: Sprites, Sounds, Backgrounds, Objects and Rooms, with a filter
-  box, a **+** to make a sprite, background, object or room, and a menu on a right-click or a long press;
+- **the list of your project** on the left: Sprites, Sounds, Backgrounds, Objects, Rooms, Scripts and Fonts, with a
+  filter box, a **+** to make a sprite, background, object, room, script or font, and a menu on a right-click or a long press;
 - **the editors** in the middle, one **tab** per opened sprite, background, object or room, after a **Welcome** tab;
 - **Properties** on the right: the selected asset's name, type, preview, *Rename* and *Delete* (and, while a
   room is open, its size, background colour and background picture);
@@ -57,6 +57,7 @@ A tablet keeps the computer's layout, with bigger buttons. A whole game is most 
 | **Rooms** | A click opens the room: pick an object and click to place it, drag to move, use the eraser or the right mouse button to remove. Grid and snap are above the room; size, background colour and background picture (repeated or stretched) in Properties. *Undo* and *Redo* work here. |
 | **Sprites** | *Draw a new sprite* (the **+** beside Sprites), or click one to open it. Draw with a pencil, eraser, colour picker, fill, line, rectangle, ellipse and selection, in any colour, also half-transparent; add, copy, move and play animation frames; set the speed, the origin and precise collision; resize; undo and redo. |
 | **Backgrounds** | *Draw a new background* (640 x 480) or import one, with the same tools. Set *Tile horizontally* and *Tile vertically*, check the edges with *Repeated 3 x 3*, and set a tilesheet grid. |
+| **Scripts** | The **+** beside Scripts makes a script; a click opens its Python code, as in the desktop's script editor (Tab indents; Esc then Tab leaves the box). *Execute Script* runs it, with `argument0` to `argument4`; renaming a script renames it in *Execute Script* too. |
 | **Fonts** | The **+** beside Fonts makes a font; a click opens one: *Font family*, *Size* (4 to 200), *Bold* and *Italic*, with a sample line. A font names one installed on the computer, as in the desktop's font editor; renaming it renames it in *Set Draw Font* too. |
 | **▶ Test Game** | Runs the game in the middle of the page, with your latest changes, even unsaved ones (F5 inside an editor does the same). *Stop* ends it. |
 | **Export as HTML5…** | Downloads the game as one `.html` file: anyone can open it in a browser to play, no PyGameMaker needed. It is the same file the desktop's HTML5 export makes. |
@@ -83,7 +84,7 @@ same address: the lessons, every language, **▶ Test Game** and **Export as HTM
   offline* once the editor is ready; until then it says *Not ready to work offline yet*.
 - **Keep it on this device**, in the ☰ menu, asks the browser not to remove the editor and your draft when the
   disk is full. Saving a `.zip` stays the safe way to keep your work.
-- **Games that use Python** (the match-3 samples) need one more step: in the ☰ menu, choose *Make Python games
+- **Games that use Python** (the match-3 samples, and those with a script, such as *treasure*) need one more step: in the ☰ menu, choose *Make Python games
   work offline* (about 14 MB) while connected. The menu then says *Python games work offline on this device.*,
   and the games you export carry Python inside them.
 - When a new version of the editor is published, a notice says *A new version of the editor is ready.* Press
@@ -104,9 +105,6 @@ a `.zip` opens in the web editor. The web editor refuses a project made by a new
 rather than risk damaging it.
 
 Some projects use things the web editor does not have yet. They still open, play and save back, but:
-- **fonts and scripts** are kept but cannot be edited (they are not listed), and **Test Game** skips the actions
-  that call a script: the *treasure* sample, for example, plays without them and the game's messages say
-  *Unknown action: execute_script*;
 - **extensions** (3D view, micro:bit, Thymio, network games…) are not available;
 - an object whose blocks the web editor cannot fully show opens **locked** in the *Blocks* tab, with a message
   saying what would be lost. Its *List* tab still works.
@@ -122,6 +120,6 @@ Some projects use things the web editor does not have yet. They still open, play
 
 - **Test Game** in the web editor uses the same game engine as the HTML5 export, not the desktop one. A game can
   behave slightly differently from *Test Game* in the desktop PyGameMaker.
-- Games that run Python code (the *Execute Code* action, used by the match-3 samples) need internet access
+- Games that run Python code (the *Execute Code* action, used by the match-3 samples, or *Execute Script*, used by *treasure*) need internet access
   when they start, unless this device has done *Make Python games work offline* (see above).
 - Nothing you make is sent anywhere: your projects stay in your browser and in the files you save.

@@ -201,6 +201,8 @@ export default {
   kind_fonts: 'Pisave',
   newName_fonts: 'Ime nove pisave:',
   editingFont: 'Pisava: {name}',
+  kind_scripts: 'Skripti', newName_scripts: 'Ime novega skripta:', editingScript: 'Skript: {name}', paneLines: 'Vrstice',
+  scriptHint: 'Koda Python. Izvede jo »Izvedi skripto«; uporablja lahko self, other, game, argument0 do argument4, math in random. Tab zamakne; Esc in nato Tab zapusti polje.',
   fontFamily: 'Družina pisav:',
   fontSize: 'Velikost:',
   fontBold: 'Krepko',

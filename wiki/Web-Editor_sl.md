@@ -23,8 +23,8 @@ Urejevalnik je razporejen kot namizni PyGameMaker:
 
 - **orodna vrstica** zgoraj: majhne slike, vsaka pokaže svoje ime, ko nanjo postavite miško, in ☰ **Meni** čisto
   desno za jezik in temo;
-- **seznam vašega projekta** levo: Sprite-i, Zvoki, Ozadja, Objekti in Sobe, s poljem za filter, gumbom **+** za
-  izdelavo sprite-a, ozadja, objekta ali sobe in menijem z desnim klikom ali dolgim pritiskom;
+- **seznam vašega projekta** levo: Sprite-i, Zvoki, Ozadja, Objekti, Sobe, Skripti in Pisave, s poljem za filter, gumbom **+** za
+  izdelavo sprite-a, ozadja, objekta, sobe, skripta ali pisave in menijem z desnim klikom ali dolgim pritiskom;
 - **urejevalniki** v sredini, en **zavihek** za vsak odprt sprite, ozadje, objekt ali sobo, za zavihkom **Dobrodošli**;
 - **Lastnosti** desno: ime, vrsta in predogled izbranega vira, *Preimenuj* in *Izbriši* (in, dokler je soba odprta,
   njena velikost, barva ozadja in slika ozadja);
@@ -57,6 +57,7 @@ Tablica obdrži postavitev računalnika, z večjimi gumbi. Celo igro je najudobn
 | **Sobe** | Klik odpre sobo: izberite objekt in kliknite, da ga postavite, povlecite, da ga premaknete, odstranite ga z radirko ali desnim gumbom miške. Mreža in pripenjanje sta nad sobo; velikost, barva ozadja in slika ozadja (ponovljena ali raztegnjena) v Lastnostih. *Razveljavi* in *Uveljavi* delujeta tukaj. |
 | **Sprite-i** | *Nariši nov sprite* (gumb **+** ob Sprite-i) ali kliknite enega, da ga odprete. Rišite s svinčnikom, radirko, kapalko, polnilom, črto, pravokotnikom, elipso in izborom, v poljubni barvi, tudi poprosojni; dodajajte, kopirajte, premikajte in predvajajte sličice animacije; nastavite hitrost, izhodišče in natančen trk; spremenite velikost; razveljavite in uveljavite. |
 | **Ozadja** | *Nariši novo ozadje* (640 x 480) ali ga uvozite, z enakimi orodji. Nastavite *Ponavljaj vodoravno* in *Ponavljaj navpično*, preverite robove s *Ponovljeno 3 x 3* in nastavite mrežo zbirke ploščic. |
+| **Skripti** | **+** ob Skriptih ustvari skript; klik odpre njegovo kodo Python, kot v urejevalniku skript namizne različice (Tab zamakne; Esc in nato Tab zapusti polje). Izvede ga *Izvedi skripto*, z `argument0` do `argument4`; preimenovanje skripta ga preimenuje tudi v *Izvedi skripto*. |
 | **Pisave** | **+** ob Pisavah ustvari pisavo; klik jo odpre: *Družina pisav*, *Velikost* (od 4 do 200), *Krepko* in *Ležeče*, z vrstico primera. Pisava imenuje pisavo, nameščeno v računalniku, kot v urejevalniku pisav namizne različice; ob preimenovanju se preimenuje tudi v *Nastavi pisavo risanja*. |
 | **▶ Testiraj igro** | Zažene igro na sredini strani, z vašimi zadnjimi spremembami, tudi neshranjenimi (F5 v urejevalniku naredi isto). *Ustavi* jo konča. |
 | **Izvozi kot HTML5…** | Prenese igro kot eno samo datoteko `.html`: kdorkoli jo lahko odpre v brskalniku in igra, brez PyGameMakerja. To je ista datoteka, kot jo naredi izvoz HTML5 na namizju. |
@@ -83,7 +84,7 @@ vsi jeziki, **▶ Testiraj igro** in **Izvozi kot HTML5…**.
   povezave*, ko je urejevalnik pripravljen; do takrat pravi *Še ni pripravljen za delo brez povezave*.
 - **Obdrži ga na tej napravi** v meniju ☰ prosi brskalnik, naj ne odstrani urejevalnika in vašega osnutka, ko je
   disk poln. Shranjevanje `.zip` ostaja varen način, da obdržite svoje delo.
-- **Igre, ki uporabljajo Python** (primeri match-3), potrebujejo še en korak: v meniju ☰ s povezavo izberite
+- **Igre, ki uporabljajo Python** (primeri match-3 in igre s skriptom, na primer *treasure*), potrebujejo še en korak: v meniju ☰ s povezavo izberite
   *Igre v Pythonu naj delujejo brez povezave* (približno 14 MB). Meni nato pravi
   *Igre v Pythonu na tej napravi delujejo brez povezave.*, igre, ki jih izvozite, pa nosijo Python v sebi.
 - Ko izide nova različica urejevalnika, obvestilo pravi *Nova različica urejevalnika je pripravljena.* Pritisnite
@@ -103,9 +104,6 @@ kot `.zip`, pa se odpre v spletnem urejevalniku. Spletni urejevalnik zavrne proj
 PyGameMakerjem, kot ga pozna, namesto da bi tvegal, da ga poškoduje.
 
 Nekateri projekti uporabljajo stvari, ki jih spletni urejevalnik še nima. Vseeno se odprejo, igrajo in znova shranijo, vendar:
-- **pisave in skripti** ostanejo, vendar jih ni mogoče urejati (niso na seznamu), **Testiraj igro** pa preskoči
-  dejanja, ki kličejo skript: primer *treasure* se na primer igra brez njih in sporočila igre pravijo
-  *Unknown action: execute_script*;
 - **razširitve** (pogled 3D, micro:bit, Thymio, omrežne igre…) niso na voljo;
 - objekt, katerega blokov spletni urejevalnik ne more v celoti pokazati, se v zavihku *Bloki* odpre **zaklenjen**, s
   sporočilom, kaj bi se izgubilo. Njegov zavihek *Seznam* še vedno deluje.
@@ -121,6 +119,6 @@ Nekateri projekti uporabljajo stvari, ki jih spletni urejevalnik še nima. Vseen
 
 - **Testiraj igro** v spletnem urejevalniku uporablja isti igralni pogon kot izvoz HTML5, ne namiznega. Igra se lahko
   obnaša nekoliko drugače kot pri *Testiraj igro* v namiznem PyGameMakerju.
-- Igre, ki izvajajo kodo v Pythonu (dejanje *Izvedi kodo*, ki ga uporabljajo primeri match-3), ob zagonu potrebujejo
+- Igre, ki izvajajo kodo v Pythonu (dejanje *Izvedi kodo*, ki ga uporabljajo primeri match-3, ali *Izvedi skripto*, ki ga uporablja *treasure*), ob zagonu potrebujejo
   internet, razen če je ta naprava naredila *Igre v Pythonu naj delujejo brez povezave* (glejte zgoraj).
 - Nič, kar naredite, se nikamor ne pošlje: vaši projekti ostanejo v vašem brskalniku in v datotekah, ki jih shranite.

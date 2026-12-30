@@ -23,8 +23,8 @@ L’éditeur est organisé comme le PyGameMaker de bureau :
 
 - **la barre d’outils** en haut : de petites images, dont le nom s’affiche quand on pose la souris dessus, et
   un **Menu** ☰ tout à droite pour la langue et le thème ;
-- **la liste de votre projet** à gauche : Sprites, Sons, Arrière-plans, Objets et Salles, avec une case de
-  filtre, un **+** pour créer un sprite, un arrière-plan, un objet ou une salle, et un menu au clic droit ou par un appui long ;
+- **la liste de votre projet** à gauche : Sprites, Sons, Arrière-plans, Objets, Salles, Scripts et Polices, avec une case de
+  filtre, un **+** pour créer un sprite, un arrière-plan, un objet, une salle, un script ou une police, et un menu au clic droit ou par un appui long ;
 - **les éditeurs** au milieu, un **onglet** par sprite, arrière-plan, objet ou salle ouvert, après un onglet **Bienvenue** ;
 - **Propriétés** à droite : le nom, le type et l’aperçu de la ressource sélectionnée, *Renommer* et
   *Supprimer* (et, quand une salle est ouverte, sa taille, sa couleur et son image d’arrière-plan) ;
@@ -57,6 +57,7 @@ Une tablette garde la disposition de l’ordinateur, avec des boutons plus grand
 | **Salles** | Un clic ouvre la salle : choisissez un objet et cliquez pour le placer, faites-le glisser pour le déplacer, utilisez la *Gomme* ou le bouton droit de la souris pour l’enlever. La grille et l’aimantation sont au-dessus de la salle ; la taille, la couleur de fond et l’image d’arrière-plan (répétée ou étirée) dans Propriétés. *Annuler* et *Rétablir* fonctionnent ici. |
 | **Sprites** | *Dessiner un nouveau sprite* (le **+** à côté de Sprites), ou cliquez sur un sprite pour l’ouvrir. Dessinez avec le crayon, la gomme, la pipette, le remplissage, la ligne, le rectangle, l’ellipse et la sélection, dans toutes les couleurs, même à moitié transparentes ; ajoutez, dupliquez, déplacez et jouez les images d’une animation ; réglez la vitesse, l’origine et la collision précise ; redimensionnez ; annulez et rétablissez. |
 | **Arrière-plans** | *Dessiner un nouvel arrière-plan* (640 x 480) ou importez-en un, avec les mêmes outils. Réglez *Répéter horizontalement* et *Répéter verticalement*, vérifiez les bords avec *Répété 3 x 3*, et définissez une grille de tuiles. |
+| **Scripts** | Le **+** à côté de Scripts crée un script ; un clic ouvre son code Python, comme dans l’éditeur de scripts du bureau (Tab indente ; Échap puis Tab quitte la zone). *Exécuter un script* le lance, avec `argument0` à `argument4` ; renommer un script le renomme aussi dans *Exécuter un script*. |
 | **Polices** | Le **+** à côté de Polices crée une police ; un clic en ouvre une : *Famille de police*, *Taille* (de 4 à 200), *Gras* et *Italique*, avec une ligne d’exemple. Une police désigne une police installée sur l’ordinateur, comme dans l’éditeur de polices du bureau ; la renommer la renomme aussi dans *Définir la police de dessin*. |
 | **▶ Tester le jeu** | Lance le jeu au milieu de la page, avec vos dernières modifications, même non enregistrées (F5 dans un éditeur fait de même). *Arrêter* le termine. |
 | **Exporter en HTML5…** | Télécharge le jeu en un seul fichier `.html` : n’importe qui peut l’ouvrir dans un navigateur pour jouer, sans PyGameMaker. C’est le même fichier que celui de l’export HTML5 du bureau. |
@@ -85,7 +86,7 @@ Internet** à la même adresse : les leçons, toutes les langues, **▶ Tester l
   *Disponible hors ligne* une fois l’éditeur prêt ; avant cela, il indique *Pas encore prêt hors ligne*.
 - **Le garder sur cet appareil**, dans le menu ☰, demande au navigateur de ne pas effacer l’éditeur ni votre
   brouillon quand le disque est plein. Enregistrer un `.zip` reste la façon sûre de garder votre travail.
-- **Les jeux qui utilisent Python** (les exemples match-3) demandent une étape de plus : dans le menu ☰,
+- **Les jeux qui utilisent Python** (les exemples match-3, et ceux qui ont un script, comme *treasure*) demandent une étape de plus : dans le menu ☰,
   choisissez *Faire marcher les jeux Python hors ligne* (environ 14 Mo) pendant que vous êtes connecté. Le menu
   indique ensuite *Les jeux Python marchent hors ligne sur cet appareil.*, et les jeux que vous exportez
   emportent Python avec eux.
@@ -109,9 +110,6 @@ plus récent que lui, plutôt que de risquer de l’abîmer.
 
 Certains projets utilisent des choses que l’éditeur web n’a pas encore. Ils s’ouvrent, se jouent et
 s’enregistrent quand même, mais :
-- les **polices et les scripts** sont conservés mais ne peuvent pas être modifiés (ils ne sont pas listés), et
-  **Tester le jeu** saute les actions qui appellent un script : l’exemple *treasure*, par exemple, se joue sans elles et
-  les messages du jeu indiquent *Unknown action: execute_script* ;
 - les **extensions** (vue 3D, micro:bit, Thymio, jeux en réseau…) ne sont pas disponibles ;
 - un objet que les blocs ne peuvent pas entièrement représenter s’ouvre **verrouillé** dans l’onglet *Blocs*,
   avec un message qui dit ce qui serait perdu. Son onglet *Liste* fonctionne toujours.
@@ -127,7 +125,7 @@ s’enregistrent quand même, mais :
 
 - **Tester le jeu** dans l’éditeur web utilise le même moteur de jeu que l’export HTML5, pas celui du bureau. Un jeu
   peut se comporter un peu différemment de *Tester le jeu* dans le PyGameMaker de bureau.
-- Les jeux qui exécutent du code Python (l’action *Exécuter du code*, utilisée par les exemples match-3) ont
+- Les jeux qui exécutent du code Python (l’action *Exécuter du code*, utilisée par les exemples match-3, ou *Exécuter un script*, utilisée par *treasure*) ont
   besoin d’Internet au moment où ils démarrent, sauf si cet appareil a fait *Faire marcher les jeux Python hors
   ligne* (voir plus haut).
 - Rien de ce que vous créez n’est envoyé nulle part : vos projets restent dans votre navigateur et dans les

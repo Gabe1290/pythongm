@@ -579,7 +579,8 @@
             objects: [],
             sprites: [],
             sounds:  [],   // music_play also reads from here (music shares the sounds folder)
-            rooms:   []
+            rooms:   [],
+            scripts: []    // Execute Script's script
         };
 
         // Sentinel value for the "Custom name..." entry. Selecting it opens
@@ -589,7 +590,7 @@
         // ActionParameter.param_type → BLOCKLY_ASSET_LISTS key, for the
         // auto-generated blocks (registerCustomBlocks).
         var GENERATED_ASSET_PARAM_LISTS = {
-            object: 'objects', sprite: 'sprites', sound: 'sounds', room: 'rooms'
+            object: 'objects', sprite: 'sprites', sound: 'sounds', room: 'rooms', script: 'scripts'
         };
 
         function _assetCustomLabel() {
@@ -914,7 +915,7 @@
          */
         function setAssetLists(lists) {
             if (!lists) { return 0; }
-            var keys = ['objects', 'sprites', 'sounds', 'rooms'];
+            var keys = ['objects', 'sprites', 'sounds', 'rooms', 'scripts'];
             for (var i = 0; i < keys.length; i++) {
                 var k = keys[i];
                 if (Array.isArray(lists[k])) {

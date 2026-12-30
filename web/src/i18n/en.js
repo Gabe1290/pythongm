@@ -201,6 +201,8 @@ export default {
   kind_fonts: 'Fonts',
   newName_fonts: 'Name of the new font:',
   editingFont: 'Font: {name}',
+  kind_scripts: 'Scripts', newName_scripts: 'Name of the new script:', editingScript: 'Script: {name}', paneLines: 'Lines',
+  scriptHint: 'Python code. Execute Script runs it; it can use self, other, game, argument0 to argument4, math and random. Tab indents; Esc then Tab leaves the box.',
   fontFamily: 'Font family:',
   fontSize: 'Size:',
   fontBold: 'Bold',

@@ -200,6 +200,8 @@ export default {
   kind_fonts: 'Font',
   newName_fonts: 'Nome del nuovo font:',
   editingFont: 'Font: {name}',
+  kind_scripts: 'Script', newName_scripts: 'Nome del nuovo script:', editingScript: 'Script: {name}', paneLines: 'Righe',
+  scriptHint: 'Codice Python. «Esegui script» lo esegue; può usare self, other, game, da argument0 a argument4, math e random. Tab rientra; Esc e poi Tab esce dal riquadro.',
   fontFamily: 'Famiglia di caratteri:',
   fontSize: 'Dimensione:',
   fontBold: 'Grassetto',

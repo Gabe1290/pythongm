@@ -1006,7 +1006,7 @@ class BlocklyWidget(QWidget):
     def _collect_project_assets(self) -> Dict[str, list]:
         """Walk up to find project assets and return name lists for each
         category that the Blockly dropdowns consume."""
-        result = {'objects': [], 'sprites': [], 'sounds': [], 'rooms': []}
+        result = {'objects': [], 'sprites': [], 'sounds': [], 'rooms': [], 'scripts': []}
 
         # First try a parent that exposes current_project_data (the IDE window).
         assets = None

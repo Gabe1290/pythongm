@@ -11,11 +11,11 @@ import { validateNewAssetName, uniqueAssetName } from './asset_name.js';
 import { KNOWN_FILE_KEYS, MERGERS } from './project_merge.js';
 import { findReferences, paramTypesFrom, renameReferences } from './references.js';
 
-export const KINDS = ['objects', 'sprites', 'rooms', 'sounds', 'backgrounds', 'fonts'];
+export const KINDS = ['objects', 'sprites', 'rooms', 'sounds', 'backgrounds', 'scripts', 'fonts'];
 const SIDE_KINDS = ['objects', 'rooms', 'sprites'];
 // The HTML5 game keeps both in one table, so a sprite and a background may not share a name.
 const PICTURES = ['sprites', 'backgrounds'];
-const SINGULAR = { objects: 'object', rooms: 'room', sprites: 'sprite', sounds: 'sound', backgrounds: 'background', fonts: 'font' };
+const SINGULAR = { objects: 'object', rooms: 'room', sprites: 'sprite', sounds: 'sound', backgrounds: 'background', scripts: 'script', fonts: 'font' };
 
 const te = new TextEncoder();
 const td = new TextDecoder();
@@ -32,6 +32,8 @@ const TEMPLATES = {
   rooms: (name) => ({ name, width: 640, height: 480, background_color: '#87CEEB', views_enabled: false, instances: [], asset_type: 'room', imported: true }),
   // core/asset_manager.py create_asset("fonts"): a reference to an installed font, kept in project.json only
   fonts: (name) => ({ name, asset_type: 'font', imported: true, font_name: 'Arial', size: 12, bold: false, italic: false, charset: 'ascii' }),
+  // core/asset_manager.py NEW_SCRIPT_FIELDS: Python, which is what Execute Script runs on every target
+  scripts: (name) => ({ name, asset_type: 'script', imported: true, code: '# Script code goes here\n', language: 'python' }),
 };
 
 export class Assets {
@@ -132,7 +134,7 @@ export class Assets {
     if (!TEMPLATES[kind]) throw new AssetError('kind', `cannot create a ${kind} asset here`);
     const v = this.validateNewName(kind, rawName);
     if (!v.valid) throw new AssetError(v.code, v.message);
-    if (!SIDE_KINDS.includes(kind)) {             // a font: its project.json entry is the whole asset
+    if (!SIDE_KINDS.includes(kind)) {             // a font or script: its project.json entry is the whole asset
       this._bucket(kind)[v.name] = { ...TEMPLATES[kind](v.name), created: this.now(), modified: this.now() };
       this.project.touch();
       return v.name;

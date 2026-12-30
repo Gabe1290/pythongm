@@ -22,7 +22,10 @@ Open candidates for the next unit (none decided; ask the owner) -- updated 2026-
 - ~~The Breakout lesson's wrong toolbox categories~~ done 2026-12-18 (`TODO.md` "Tutorials").
 - ~~Phones~~ done 2026-12-28 (`docs/WEB_MOBILE_LAYOUT_PLAN.md`, U0-U9, published the same day).
 - ~~Fonts in the web editor~~ done 2026-12-28: a Fonts category and a font tab with the desktop font editor's
-  fields (`web/src/font_editor.js`, `tests/test_web_fonts.py`). Scripts are still kept but not shown.
+  fields (`web/src/font_editor.js`, `tests/test_web_fonts.py`).
+- ~~Scripts in the web editor~~ done 2026-12-30: a Scripts category and a script tab, the code in a plain text box as
+  the desktop's script editor (`web/src/script_editor.js`, `tests/test_web_scripts.py`); Execute Script's field lists
+  the project's scripts. It needed Execute Script in the HTML5 engine, which had none (`49a9784f`).
 
 Running the tests (from the repo root). **The browser tests skip silently without Playwright and `node`**, so on a
 new machine set them up first and read the skip list (`-rs`):

@@ -122,7 +122,7 @@ def test_all_seven_translations_exist():
 
 def test_french_keeps_its_accents_and_has_no_mojibake():
     fr = _page("fr")
-    for word in ["Éditeur", "été" if "été" in fr else "créez", "à", "Tutoriels", "Démarrage", "débutant", "modifié"]:
+    for word in ["Éditeur", "été" if "été" in fr else "créez", "à", "Tutoriels", "Démarrage", "débutant", "Échap"]:
         assert word in fr, word
     for bad in [r"\bediteur\b", r"\blecons?\b", r"\bdebutant", r"\benregistre\b", r"\bdeja\b", r"\bevenement"]:
         assert not re.search(bad, fr, re.I), bad

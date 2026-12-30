@@ -14,7 +14,7 @@ TREE_JS = (ROOT / "web" / "src" / "asset_tree.js").read_text(encoding="utf-8")
 
 def test_categories_in_the_desktop_order():
     order = re.search(r"TREE_ORDER = \[([^\]]*)\]", TREE_JS).group(1)
-    assert re.findall(r"'(\w+)'", order) == ["sprites", "sounds", "backgrounds", "objects", "rooms", "fonts"]
+    assert re.findall(r"'(\w+)'", order) == ["sprites", "sounds", "backgrounds", "objects", "rooms", "scripts", "fonts"]
 
 
 def test_new_words_are_translated_everywhere():
@@ -67,12 +67,12 @@ def test_tree_mouse_keyboard_menu_and_filter(site, tmp_path):  # noqa: F811
         # shape: the desktop's categories, counts, pictures, one + where something can be added
         assert page.get_attribute("#assets", "role") == "tree"
         kinds = page.locator("#assets section").evaluate_all("s => s.map(x => x.dataset.kind)")
-        assert kinds == ["sprites", "sounds", "backgrounds", "objects", "rooms", "fonts"]
+        assert kinds == ["sprites", "sounds", "backgrounds", "objects", "rooms", "scripts", "fonts"]
         assert page.inner_text("#assets section[data-kind=rooms] h2 .count") == "(2)"
         assert page.inner_text("#assets section[data-kind=sounds] h2 .count") == "(0)"
         assert _rows(page, "sprites").locator("img.thumb").count() == 3
         assert _rows(page, "objects").locator("img.thumb").count() == 3      # an object shows its sprite
-        for kind, has_add in (("sprites", True), ("sounds", True), ("backgrounds", True), ("objects", True), ("rooms", True), ("fonts", True)):
+        for kind, has_add in (("sprites", True), ("sounds", True), ("backgrounds", True), ("objects", True), ("rooms", True), ("scripts", True), ("fonts", True)):
             assert page.locator(f"#assets section[data-kind={kind}] h2 button").count() == int(has_add), kind
         assert page.locator("#assets [role=treeitem][tabindex='0']").count() == 1   # one tab stop
 
@@ -146,6 +146,8 @@ def test_tree_mouse_keyboard_menu_and_filter(site, tmp_path):  # noqa: F811
         page.locator("#assets [data-key='objects/obj_wall']").focus()
         page.keyboard.press("End")
         assert _focused(page) == "fonts"                                   # the last category (maze_1 has no font)
+        page.keyboard.press("ArrowUp")
+        assert _focused(page) == "scripts"                                 # empty too (maze_1 has no script)
         page.keyboard.press("ArrowUp")
         assert _focused(page) == "rooms/room1"
         page.keyboard.press("Shift+F10")

@@ -200,6 +200,8 @@ export default {
   kind_fonts: 'Polices',
   newName_fonts: 'Nom de la nouvelle police :',
   editingFont: 'Police : {name}',
+  kind_scripts: 'Scripts', newName_scripts: 'Nom du nouveau script :', editingScript: 'Script : {name}', paneLines: 'Lignes',
+  scriptHint: 'Code Python. L’action « Exécuter un script » le lance ; il peut utiliser self, other, game, argument0 à argument4, math et random. Tab indente ; Échap puis Tab quitte la zone.',
   fontFamily: 'Famille de police :',
   fontSize: 'Taille :',
   fontBold: 'Gras',
