@@ -86,10 +86,13 @@ fails.
       33 ms of a 30 fps frame. Walking was checked to move the camera. Far-away detail
       (S3/S4) would help here too. Frame reuse would only help a browser player who
       stands still.
-- [ ] **S1. Count changes to the world.** A revision number in the Block World state,
+- [x] **S1. Count changes to the world.** A revision number in the Block World state,
       raised by every place that changes blocks: `set_block`, `remove_block`,
       `load_block_list`, `load_world_state`, chunk generation and unloading. Test: every
       write path raises it, and reading never does.
+      **Done 2026-12-30:** `state._note_world_change` (the four write sites all clear the
+      merged column cache, so the count sits there) and `state.world_revision(room)`;
+      `tests/test_block_world_revision.py`.
 - [ ] **S2. Reuse an unchanged frame (desktop).** In `render_block_world_view`, keep the
       last frame and the key it was drawn for: revision, camera x / y / facing / eye
       height / pitch, the camera settings, the screen size. On a match, blit the kept

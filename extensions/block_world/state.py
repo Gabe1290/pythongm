@@ -286,7 +286,26 @@ def _invalidate_chunk_columns(room, chunk_key):
     st = _peek_state(room)
     if st is not None:
         st.get("_chunk_columns", {}).pop(chunk_key, None)
-        st["_merged_columns"] = None
+        _note_world_change(st)
+
+
+def _note_world_change(st):
+    """The blocks changed: drop the merged column cache and raise the world's
+    revision. Every write to ``st["chunks"]`` ends here (set_block and
+    remove_block through _invalidate_chunk_columns, plus load_block_list,
+    generate_chunk and unload_distant_chunks), so a reader that remembers the
+    revision knows the blocks are exactly as they were while it is unchanged.
+    The renderer relies on that to reuse an unchanged frame."""
+    st["_merged_columns"] = None
+    st["_revision"] = st.get("_revision", 0) + 1
+
+
+def world_revision(room):
+    """How many times this room's blocks have changed (0 for a room with no
+    block-world state). Only equality means anything: the same number twice
+    means the same blocks."""
+    st = _peek_state(room)
+    return st.get("_revision", 0) if st else 0
 
 
 def block_world_state(room):
@@ -432,7 +451,7 @@ def load_block_list(room, block_list):
     st["chunks"] = chunks
     st["_touched_chunks"] = set(chunks.keys())
     st["_chunk_columns"] = {}   # a full reload invalidates every chunk
-    st["_merged_columns"] = None
+    _note_world_change(st)
 
 
 def _chunk_column_index(room, chunk_key):
@@ -634,7 +653,7 @@ def generate_chunk(room, chunk_x, chunk_y):
     # A freshly-generated chunk is NOT touched -- it must stay reproducible
     # (and therefore unsaved) until a player actually edits it.
     st["_chunk_columns"].pop(key, None)
-    st["_merged_columns"] = None
+    _note_world_change(st)
 
 
 def ensure_chunks_loaded(room, center_x, center_y, radius_cells):
@@ -681,7 +700,7 @@ def unload_distant_chunks(room, center_x, center_y, keep_radius_cells):
         del st["chunks"][ck]
         st["_chunk_columns"].pop(ck, None)
     if to_remove:
-        st["_merged_columns"] = None
+        _note_world_change(st)
 
 
 def to_touched_block_list(room):
