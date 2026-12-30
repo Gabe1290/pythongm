@@ -162,9 +162,27 @@ fails.
       pins `columns`). Desktop: a pixel test against a reference that draws the same
       strips the slow way. HTML5: checked in Chromium. Kivy: the stub harness plus a
       real-Kivy render (`tests/_real_kivy_render.py`).
-- [ ] **S5. (Optional) Phase 3 spike.** Build one block_world_2 frame in a `bytearray` in
+- [x] **S5. (Optional) Phase 3 spike.** Build one block_world_2 frame in a `bytearray` in
       pure Python and push it with `pygame.image.frombuffer`. Kill rule: if it is not
       faster than today's frame, Phase 3 is closed for good and this file says so.
+      **Done 2026-12-30: Phase 3 is closed for good.** Method: record every fill and blit
+      one real frame makes (the camera walking or turning, frames 25-55), then replay them
+      into a `bytearray` with one slice write per pixel row and put the result on screen
+      with `pygame.image.frombuffer`, against today's drawing cost (frame time with the
+      three draw functions on, minus with them turned into no-ops). Medians, two rounds:
+
+      | | today's drawing | bytearray, one colour | bytearray, textured |
+      |---|---|---|---|
+      | block_world_2 walking, 10 / 160 | 37-40 ms | 24-26 ms | 55-61 ms |
+      | block_world_3 walking, 10 / 160 | 31-32 ms | 22-23 ms | 47-50 ms |
+      | block_world_2 walking, 8 / 128 | 21-22 ms | 12-13 ms | 28 ms |
+
+      The frame paints 2.4-3.1x the screen in 56,000-122,000 pixel rows. A row in one
+      colour is cheap enough to win, but a textured row (a texel picked, shaded and fogged
+      per row) costs 1.3-1.6x what pygame's C calls do today -- and that replay is still
+      optimistic: it ignores see-through blocks and the per-pixel mapping of block tops.
+      Only a world with texturing switched off would gain, which is not the samples. With
+      numpy ruled out, no route to a faster frame remains short of fewer pieces.
 - [x] **S6. Re-measure and decide the samples.** Same table as above, same sitting, against
       a worktree of the commit before S1. If the original look meets 30 fps, the owner
       decides whether the three samples go back to 10 / 160 (a two-number change in each
@@ -172,8 +190,7 @@ fails.
       **Done 2026-12-30 (owner's decision, from S3's measurements):** block_world_1 and
       block_world_3 are back at 10 / 160; block_world_2 stays at 8 / 128, the only setting
       at which it meets 30 fps. The guides never named the numbers; the QA checklist and
-      `tests/test_release_qa_checklist.py` do, and were updated. S4 not built (S3), S5
-      (the Phase 3 spike) left optional. **This plan is closed.**
+      `tests/test_release_qa_checklist.py` do, and were updated. S4 not built (S3); S5 closed Phase 3. **This plan is closed.**
 
 ## Risks
 

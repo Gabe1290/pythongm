@@ -239,6 +239,10 @@ earlier passes already took the per-call overhead, and nothing cheap and pixel-i
 
 ## Phase 3 — a genuinely different compositing approach
 
+> **CLOSED 2026-12-30** (`BLOCK_WORLD_SPEED_PLAN_2026-12.md` S5): a frame composited in a
+> `bytearray` was measured at 1.3-1.6x the cost of today's drawing once rows carry real
+> texels. Do not re-propose it.
+
 Only if Phases 1–2 both land and it is still short, and with a decision taken
 first, because **this is the expensive one**.
 
