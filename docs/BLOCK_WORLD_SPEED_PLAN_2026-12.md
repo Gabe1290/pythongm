@@ -120,12 +120,42 @@ fails.
 
       Walking on open ground is unchanged within the noise, as expected (block_world_1's
       walker soon stops against a maze wall, so most of its frames stand still).
-- [ ] **S3. Spike: far-away detail (decision point).** Throwaway, not committed. For
+- [x] **S3. Spike: far-away detail (decision point).** Throwaway, not committed. For
       strip heights below 2, 4, 6 and 8 px, draw walls and textured faces in one flat
       colour, then measure fps (walking and static, all three samples, at the original
       settings) and how many pixels change and by how much. Save side-by-side
       screenshots for the owner. **Stop here and ask:** which threshold, if any, and
       whether the samples should go back to 10 / 160.
+      **Done 2026-12-30: far-away detail does not pay; S4 is not to be built.** Two
+      findings, both measured (interleaved, at the original 10 / 160):
+      1. *The premise was wrong for walls.* A block's height on screen is the screen
+         height divided by its distance in cells, so even at the render distance a block
+         is ~48 px tall on a 480 px screen. A size threshold of 2-8 px flattened no wall
+         at all (621,286 wall pieces, 0 flat at 4 px); it only reached faces, and did not
+         move the speed.
+      2. *Drawing far pieces flat does not make them cheaper.* Flattening by fog
+         instead (fog >= 0.3 / 0.5 / 0.7 flattened 21 / 7 / 2% of wall pieces and 42 / 13
+         / 3% of faces) left block_world_2 walking at 16.5 / 18.8 / 17.7 / 18.0 fps (off,
+         then the three thresholds), turning 17.1 / 17.9 / 15.9 / 17.0 -- noise. The cost
+         is the Python work per piece (the column loop, `_stack_draw_flags`, the call
+         itself), not the pixels, and a flat piece is still a piece.
+
+      Only fewer pieces help, and the dials for that are the view distance and the column
+      count. In-between settings, walking / turning-while-walking fps (median of 2):
+
+      | | 8 / 128 | 9 / 128 | 10 / 128 | 9 / 160 | 10 / 160 |
+      |---|---|---|---|---|---|
+      | block_world_1 turn+walk | 47.8 | 44.3 | 39.8 | 37.0 | 33.7 |
+      | block_world_2 walk | 31.1 | 25.2 | 20.3 | 21.1 | 17.2 |
+      | block_world_2 turn+walk | 30.3 | 23.6 | 18.8 | 20.1 | 15.8 |
+      | block_world_3 walk | 57.1 | 51.1 | 42.8 | 44.5 | 39.6 |
+      | block_world_3 turn | 38.8 | 44.1 | 32.5 | 31.5 | 30.7 |
+
+      So block_world_2 meets 30 fps only at today's 8 / 128, while block_world_1 and
+      block_world_3 (enclosed, so walls hide the distance) now meet it at the original
+      10 / 160 too. In those two the original setting looks nearly the same as today's,
+      for the same reason. **Owner's decision (S6):** keep all three at 8 / 128, or
+      restore 10 / 160 in block_world_1 and block_world_3 only.
 - [ ] **S4. Far-away detail on all three targets** (only if S3 is approved). One shared
       threshold constant, pinned across `renderer.py`, `export_html5.js` and
       `export_kivy.py` by a test (the same way `tests/test_block_world_default_columns.py`

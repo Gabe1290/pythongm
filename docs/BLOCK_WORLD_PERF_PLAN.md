@@ -285,6 +285,10 @@ first, because **this is the expensive one**.
   block_world_2 (creating a subsurface per strip costs more than allocating), and an exact-size cache
   keyed by (width, height, format) was flat within noise (building the key per strip costs what the
   allocation did). Two same-sitting A/B rounds each, pixel-identical, reverted.
+- **Drawing far-away pieces in one flat colour ("level of detail")** (2026-12-30,
+  `BLOCK_WORLD_SPEED_PLAN_2026-12.md` S3). Flattening up to 21% of wall pieces and 42% of
+  faces left block_world_2 within the noise: the cost is per piece, not per pixel. And walls
+  are never a few pixels tall (a block at 10 cells is ~48 px on a 480 px screen).
 - **More occlusion culling.** The August pass already showed it is a net loss
   on open terrain: long sightlines over rolling ground rarely occlude, so
   every column pays the bookkeeping. Same reason merging fails.
