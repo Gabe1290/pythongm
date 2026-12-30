@@ -113,36 +113,39 @@
    {
     "folder": "01_getting_started",
     "title": "Primeros pasos con PyGameMaker",
-    "description": "Aprende los conceptos básicos de la IDE PyGameMaker",
+    "description": "Aprende los conceptos básicos del editor web de PyGameMaker",
     "pages": [
      "01_welcome.html",
      "02_interface.html",
      "03_first_project.html",
      "04_next_steps.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "02_first_game",
     "title": "Tu primer juego: Atrapa la estrella",
-    "description": "Crea un juego sencillo donde atrapas estrellas que caen",
+    "description": "Crea un juego sencillo en el que atrapas estrellas que caen",
     "pages": [
      "01_introduction.html",
      "02_moving_player.html",
      "03_falling_stars.html",
      "04_scoring.html",
      "05_finishing.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "03_pong",
     "title": "Pong Clásico: Juego para Dos Jugadores",
-    "description": "Crea el clásico juego de arcade Pong para dos jugadores",
+    "description": "Crea Pong, el clásico juego de arcade para dos jugadores",
     "pages": [
      "01_introduction.html",
      "02_paddles_and_ball.html",
      "03_goals_and_scoring.html",
      "04_score_display.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "04_breakout",
@@ -156,7 +159,8 @@
      "05_first_bricks.html",
      "06_more_bricks.html",
      "07_game_controller.html"
-    ]
+    ],
+    "web": true
    }
   ],
   "fr": [

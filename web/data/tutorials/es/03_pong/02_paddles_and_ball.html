@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -11,148 +11,174 @@
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
-        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
         ol li { margin-bottom: 8px; }
-        table { border-collapse: collapse; margin: 10px 0; }
-        th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
-        th { background-color: #f2f2f2; }
-
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-move { background-color: #5C81A6; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
     <h1>Fase 1: Palas y pelota que rebota</h1>
 
-    <p>¡Vamos a crear todo lo que necesitamos para un Pong jugable!</p>
+    <p>¡Vamos a crear todo lo necesario para un Pong jugable!</p>
 
-    <!-- ============= SPRITES ============= -->
-    <h2>Crear los sprites</h2>
+    <h2>Crea un proyecto nuevo</h2>
     <div class="step">
-        <p>Crea estos 3 sprites (dibújalos o importa imágenes):</p>
-        <table>
-            <tr><th>Sprite</th><th>Tamaño</th><th>Descripción</th></tr>
-            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Círculo blanco pequeño</td></tr>
-            <tr><td><code>spr_paddle</code></td><td>16&times;64</td><td>Rectángulo alto y estrecho</td></tr>
-            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Bloque gris</td></tr>
-        </table>
+        Haz clic en <span class="ui">Nuevo proyecto</span> y llámalo <code>Pong</code>.
     </div>
 
-    <!-- ============= OBJECTS ============= -->
-    <h2>Crear los objetos</h2>
+    <h2>Añade las imágenes</h2>
     <div class="step">
         <ol>
-            <li>Crea <code>obj_wall</code> &mdash; sprite: <code>spr_wall</code>, marca <strong>Sólido</strong></li>
-            <li>Crea <code>obj_paddle_left</code> &mdash; sprite: <code>spr_paddle</code>, marca <strong>Sólido</strong></li>
-            <li>Crea <code>obj_paddle_right</code> &mdash; sprite: <code>spr_paddle</code>, marca <strong>Sólido</strong></li>
-            <li>Crea <code>obj_ball</code> &mdash; sprite: <code>spr_ball</code>, deja Sólido <strong>sin marcar</strong></li>
+            <li>Haz clic en <span class="ui">Añadir las imágenes de esta lección</span>, arriba de este panel:
+                <code>spr_ball</code>, <code>spr_paddle</code>, <code>spr_wall</code> y
+                <code>spr_goal</code> aparecen en <strong>Sprites</strong> (usarás
+                <code>spr_goal</code> en la fase 2).</li>
+            <li>Haz clic en <code>spr_ball</code> en la lista de la izquierda y elige
+                <span class="ui">Arriba a la izquierda</span> en <span class="ui">Origen</span> para poner su origen en la esquina superior izquierda.
+                Cierra su pestaña con la <strong>×</strong>.</li>
+            <li>Haz lo mismo con <code>spr_paddle</code>, <code>spr_wall</code> y <code>spr_goal</code>.</li>
         </ol>
     </div>
 
-    <!-- ============= LEFT PADDLE ============= -->
-    <h2>Programar la pala izquierda (Jugador 1: W/S)</h2>
+    <h2>Crea los objetos</h2>
     <div class="step">
-        <p>Doble clic en <code>obj_paddle_left</code> &rarr; pestaña <strong>Blockly</strong>.</p>
+        Haz clic cuatro veces en el <strong>+</strong> junto a <strong>Objetos</strong> para crear estos objetos.
+        Después haz clic en cada uno en la lista de la izquierda y configúralo encima de sus bloques:
+        <ol>
+            <li><code>obj_wall</code> &mdash; sprite <code>spr_wall</code>, marca <span class="ui">Sólido</span></li>
+            <li><code>obj_paddle_left</code> &mdash; sprite <code>spr_paddle</code>, marca <span class="ui">Sólido</span></li>
+            <li><code>obj_paddle_right</code> &mdash; sprite <code>spr_paddle</code>, marca <span class="ui">Sólido</span></li>
+            <li><code>obj_ball</code> &mdash; sprite <code>spr_ball</code>, deja <span class="ui">Sólido</span> <strong>sin marcar</strong></li>
+        </ol>
+    </div>
+
+    <h2>Programa la pala izquierda (jugador 1: W/S)</h2>
+    <div class="step">
+        Haz clic en <code>obj_paddle_left</code> en la lista de la izquierda y añade estos bloques:
         <div class="blockly-group">
-            <span class="block block-event">Teclado: W (mantenida)</span><br>
-            <span class="block block-move block-indent">fijar velocidad vertical en <span class="block-num">-8</span></span>
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: W (mantenida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">fijar velocidad vertical en <span class="num">-8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Teclado: S (mantenida)</span><br>
-            <span class="block block-move block-indent">fijar velocidad vertical en <span class="block-num">8</span></span>
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: S (mantenida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">fijar velocidad vertical en <span class="num">8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Teclado: ninguna tecla</span><br>
-            <span class="block block-move block-indent">detener el movimiento</span>
+            <span class="block b-events" data-block="event_keyboard_nokey">Teclado: ninguna tecla</span><br>
+            <span class="block b-motion indent" data-block="move_stop">detener el movimiento</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Al chocar con obj_wall</span><br>
-            <span class="block block-move block-indent">detener el movimiento</span>
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">detener el movimiento</span>
+        </div>
+        <ul>
+            <li><strong>Teclado (mantenida)</strong>, <strong>Teclado: ninguna tecla</strong> y
+                <strong>Al chocar con</strong> están en <span class="cat">Eventos</span>; elige la
+                tecla o el objeto en el bloque</li>
+            <li><strong>fijar velocidad vertical</strong> y <strong>detener el movimiento</strong> están en
+                <span class="cat">Movimiento</span> (negativo = arriba)</li>
+        </ul>
+    </div>
+
+    <h2>Programa la pala derecha (jugador 2: flechas)</h2>
+    <div class="step">
+        Haz clic en <code>obj_paddle_right</code> y añade los mismos bloques, con otras teclas:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: Flecha arriba (mantenida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">fijar velocidad vertical en <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: Flecha abajo (mantenida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">fijar velocidad vertical en <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Teclado: ninguna tecla</span><br>
+            <span class="block b-motion indent" data-block="move_stop">detener el movimiento</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">detener el movimiento</span>
         </div>
     </div>
 
-    <!-- ============= RIGHT PADDLE ============= -->
-    <h2>Programar la pala derecha (Jugador 2: flechas)</h2>
+    <h2>Programa la pelota</h2>
     <div class="step">
-        <p>Doble clic en <code>obj_paddle_right</code> &rarr; pestaña <strong>Blockly</strong>. La misma estructura, pero con otras teclas:</p>
+        Haz clic en <code>obj_ball</code> y añade estos bloques:
         <div class="blockly-group">
-            <span class="block block-event">Teclado: Flecha arriba (mantenida)</span><br>
-            <span class="block block-move block-indent">fijar velocidad vertical en <span class="block-num">-8</span></span>
+            <span class="block b-events" data-block="event_create">Al crearse</span><br>
+            <span class="block b-motion indent" data-block="move_direction">Moverse o ángulo <span class="num">45</span> a velocidad <span class="num">6</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Teclado: Flecha abajo (mantenida)</span><br>
-            <span class="block block-move block-indent">fijar velocidad vertical en <span class="block-num">8</span></span>
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_wall</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Rebotar</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Teclado: ninguna tecla</span><br>
-            <span class="block block-move block-indent">detener el movimiento</span>
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_paddle_left</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Rebotar</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Al chocar con obj_wall</span><br>
-            <span class="block block-move block-indent">detener el movimiento</span>
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_paddle_right</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Rebotar</span>
         </div>
+        <ul>
+            <li><strong>Moverse</strong> y <strong>Rebotar</strong> están en <span class="cat">Movimiento</span></li>
+            <li>El bloque <strong>Moverse</strong> tiene una cuadrícula de flechas con la flecha derecha marcada:
+                <strong>desmárcala</strong>, escribe <code>45</code> en la casilla <strong>o ángulo</strong> y
+                <code>6</code> como velocidad. 45 es hacia arriba y a la derecha.</li>
+        </ul>
     </div>
 
-    <!-- ============= BALL ============= -->
-    <h2>Programar la pelota</h2>
-    <div class="step">
-        <p>Doble clic en <code>obj_ball</code> &rarr; pestaña <strong>Blockly</strong>.</p>
-        <div class="blockly-group">
-            <span class="block block-event">Al crearse</span><br>
-            <span class="block block-move block-indent">Moverse o ángulo <span class="block-num">45</span> a velocidad <span class="block-num">6</span></span>
-        </div>
-        <div class="blockly-group">
-            <span class="block block-event">Al chocar con obj_wall</span><br>
-            <span class="block block-move block-indent">Rebotar</span>
-        </div>
-        <div class="blockly-group">
-            <span class="block block-event">Al chocar con obj_paddle_left</span><br>
-            <span class="block block-move block-indent">Rebotar</span>
-        </div>
-        <div class="blockly-group">
-            <span class="block block-event">Al chocar con obj_paddle_right</span><br>
-            <span class="block block-move block-indent">Rebotar</span>
-        </div>
-    </div>
-
-    <!-- ============= ROOM ============= -->
-    <h2>Crear la sala</h2>
+    <h2>Prepara la sala</h2>
     <div class="step">
         <ol>
-            <li>Crea una sala nueva llamada <code>room_pong</code> (640&times;480)</li>
-            <li>Coloca <code>obj_wall</code> a lo largo de los bordes <strong>superior e inferior</strong></li>
-            <li>Coloca <code>obj_paddle_left</code> cerca del borde izquierdo, centrada en vertical</li>
-            <li>Coloca <code>obj_paddle_right</code> cerca del borde derecho, centrada en vertical</li>
-            <li>Coloca <code>obj_ball</code> en el centro de la sala</li>
+            <li>Haz clic en <code>room0</code> en la lista de la izquierda, después en <span class="ui">Renombrar</span> en el panel <strong>Propiedades</strong> de la derecha, y llámala <code>room_pong</code></li>
+            <li>Haz clic en <code>room_pong</code> en la lista de la izquierda</li>
+            <li>En el panel <strong>Propiedades</strong> de la derecha, pon <strong>Ancho</strong> a <code>640</code> y <strong>Alto</strong> a <code>480</code></li>
+            <li>Elige <code>obj_wall</code> en la lista <strong>Objeto</strong>. Mantén pulsado el botón del ratón y
+                arrastra a lo largo del <strong>borde de arriba</strong> y después del <strong>borde de abajo</strong>:
+                se pone un muro en cada casilla de la cuadrícula. Si la sala no cabe entera, desplázala a un lado
+                y arrastra a lo largo del resto del borde</li>
+            <li>Elige <code>obj_paddle_left</code> y haz clic cerca del borde izquierdo, a media altura</li>
+            <li>Elige <code>obj_paddle_right</code> y haz clic cerca del borde derecho, a media altura</li>
+            <li>Elige <code>obj_ball</code> y haz clic en el centro de la sala</li>
         </ol>
+        Si un muro cae en el sitio equivocado, haz clic en <span class="ui">Borrar</span> y después en el muro, o haz clic en él con el botón derecho.
     </div>
 
     <pre>
-+--[WALL WALL WALL WALL WALL WALL]--+
++--[MURO MURO MURO MURO MURO MURO]--+
 |                                     |
-|  [P1]                        [P2]  |
+|  [J1]                        [J2]  |
 |  [  ]         (o)            [  ]  |
 |  [  ]                        [  ]  |
 |                                     |
-+--[WALL WALL WALL WALL WALL WALL]--+</pre>
++--[MURO MURO MURO MURO MURO MURO]--+</pre>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">¡Prueba tu juego!</h1>
+    <h2>¡Prueba tu juego!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>¡Pulsa F5 para jugar!</strong></p>
+        ¡Haz clic en ▶ <span class="ui">Probar juego</span>!
         <ul>
             <li><strong>Jugador 1:</strong> W (arriba) y S (abajo)</li>
-            <li><strong>Jugador 2:</strong> flecha arriba y flecha abajo</li>
-            <li>La pelota rebota en las paredes y en las palas</li>
-            <li>La pelota se escapa por los lados &mdash; ¡enseguida añadimos las porterías!</li>
+            <li><strong>Jugador 2:</strong> flecha arriba y flecha abajo
+                (si no pasa nada, haz clic una vez dentro del juego)</li>
+            <li>La pelota rebota en los muros y en las palas</li>
+            <li>La pelota se sale por los lados &mdash; ¡ahora añadiremos las porterías!</li>
+            <li>Haz clic en ■ <span class="ui">Detener</span> cuando termines</li>
         </ul>
     </div>
 
     <div class="info">
-        Haz clic en «Siguiente» para añadir porterías y puntuación.
+        Haz clic en <span class="ui">Siguiente</span> para añadir porterías y puntuación.
     </div>
 </body>
 </html>

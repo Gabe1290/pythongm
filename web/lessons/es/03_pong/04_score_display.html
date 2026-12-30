@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Mostrar la puntuación</h1>
+
+    <p>Vamos a añadir un controlador del juego que pone las puntuaciones a cero y las muestra en pantalla.</p>
+
+    <h2>Crea el controlador de la puntuación</h2>
+    <div class="step">
+        <ol>
+            <li>Haz clic en el <strong>+</strong> junto a <strong>Objetos</strong> y llámalo <code>obj_score</code></li>
+            <li><strong>No necesita sprite</strong>: solo dibuja texto</li>
+        </ol>
+    </div>
+
+    <h2>Empieza las puntuaciones en cero</h2>
+    <div class="step">
+        Haz clic en <code>obj_score</code> en la lista de la izquierda y añade:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Al crearse</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Establecer variable Variable: p1score Valor: <span class="num">0</span> Ámbito: global Relativo: no</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Establecer variable Variable: p2score Valor: <span class="num">0</span> Ámbito: global Relativo: no</span>
+        </div>
+        Esta vez deja <strong>Relativo</strong> sin marcar: la puntuación se <em>fija</em> en 0.
+    </div>
+
+    <h2>Dibuja las puntuaciones en pantalla</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Al dibujar</span><br>
+            <span class="block b-looks indent" data-block="custom_set_draw_color">Establecer color de dibujo Color: #ffffff</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Dibujar texto Jugador 1: en x: <span class="num">10</span> y: <span class="num">40</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Dibujar variable X: <span class="num">100</span> Y: <span class="num">40</span> Variable: global.p1score</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Dibujar texto Jugador 2: en x: <span class="num">10</span> y: <span class="num">60</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Dibujar variable X: <span class="num">100</span> Y: <span class="num">60</span> Variable: global.p2score</span>
+        </div>
+        <ul>
+            <li><strong>Al dibujar</strong> está en <span class="cat">Eventos</span></li>
+            <li><strong>Establecer color de dibujo</strong>, <strong>Dibujar texto</strong> y <strong>Dibujar variable</strong>
+                están en <span class="cat">Apariencia</span></li>
+            <li>Escribe <code>#ffffff</code> (blanco) como color: un texto negro no se vería sobre la sala negra</li>
+            <li>En <strong>Dibujar variable</strong>, escribe el nombre completo, <code>global.p1score</code></li>
+        </ul>
+    </div>
+
+    <h2>Colócalo en la sala</h2>
+    <div class="step">
+        Haz clic en <code>room_pong</code>, elige <code>obj_score</code> en la lista <strong>Objeto</strong> y
+        haz clic en cualquier sitio (no tiene sprite, solo dibuja texto).
+    </div>
+
+    <h2>¡Enhorabuena! Prueba tu juego terminado</h2>
+    <div class="success">
+        ¡Haz clic en ▶ <span class="ui">Probar juego</span>!
+        <ul>
+            <li><strong>Jugador 1:</strong> W (arriba) y S (abajo)</li>
+            <li><strong>Jugador 2:</strong> flecha arriba y flecha abajo</li>
+            <li>Las puntuaciones aparecen en la esquina superior izquierda</li>
+            <li>¡Si dejas pasar la pelota, el otro jugador gana un punto!</li>
+        </ul>
+        Conserva tu juego: haz clic en <span class="ui">Guardar proyecto</span>.
+    </div>
+
+    <div class="challenge">
+        <strong>Ideas para retos:</strong>
+        <ul>
+            <li>Haz que la pelota acelere después de cada intercambio</li>
+            <li>Termina el juego cuando un jugador llegue a 10 puntos</li>
+            <li>Añade una línea central</li>
+            <li>Haz que el ángulo de la pelota dependa del punto de la pala donde golpea</li>
+        </ul>
+    </div>
+</body>
+</html>

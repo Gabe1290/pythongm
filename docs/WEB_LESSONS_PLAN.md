@@ -126,3 +126,11 @@ No native speaker has read it.
 
 Other languages (they keep the desktop text + note); lessons 15/16; screenshots; changing the
 desktop lessons (their wrong drawer names stay in `TODO.md`).
+
+## Follow-up: Spanish (2026-12-30)
+
+`web/lessons/es/` holds all four lessons in Spanish, made the same way as German: buttons from
+`web/src/i18n/es.js`, drawers and blocks from the Spanish block editor (`toolbox.json` records `es`), lesson
+titles the desktop's Spanish ones. `tests/test_web_lessons.py` runs every check on Spanish as well, plus
+`test_spanish_keeps_its_accents`. The End Game box is quoted as "Game Over": the HTML5 engine has no Spanish
+game strings, so that is what a Spanish game shows. No native speaker has read it.

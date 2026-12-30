@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Atrapar y puntuar</h1>
+
+    <p>¡Vamos a hacer que el jugador atrape estrellas, gane puntos y muestre la puntuación!</p>
+
+    <h2>Atrapa estrellas al chocar</h2>
+    <div class="step">
+        Haz clic en <code>obj_player</code> en la lista de la izquierda y añade este nuevo bloque de evento
+        (conserva tus bloques de movimiento):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_star</span><br>
+            <span class="block b-variables indent" data-block="score_add">Sumar a la puntuación <span class="num">10</span></span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Destruir la otra instancia</span>
+        </div>
+        Cuando el jugador toca una estrella:
+        <ul>
+            <li><strong>Al chocar con</strong> (de <span class="cat">Eventos</span>): elige
+                <code>obj_star</code> en él</li>
+            <li><strong>Sumar a la puntuación 10</strong> (de <span class="cat">Variables</span>) &mdash; gana 10 puntos</li>
+            <li><strong>Destruir la otra instancia</strong> (de <span class="cat">Sensores</span>) &mdash;
+                desaparece la estrella, no el jugador</li>
+        </ul>
+    </div>
+
+    <h2>Muestra la puntuación</h2>
+    <p>Necesitamos un controlador del juego para mostrar la puntuación en pantalla.</p>
+    <div class="step">
+        <ol>
+            <li>Haz clic en el <strong>+</strong> junto a <strong>Objetos</strong> y llámalo <code>obj_game_controller</code></li>
+            <li>No necesita sprite</li>
+            <li>Haz clic en él en la lista de la izquierda y añade estos bloques:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Al crearse</span><br>
+            <span class="block b-variables indent" data-block="score_set">Fijar puntuación en <span class="num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Al dibujar</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Mostrar puntuación en x: <span class="num">10</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Fijar puntuación</strong> y <strong>Mostrar puntuación</strong> están en <span class="cat">Variables</span>.
+    </div>
+
+    <h2>Limpia las estrellas perdidas</h2>
+    <div class="step">
+        Haz clic en <code>obj_star</code> en la lista de la izquierda y añade este evento (conserva el
+        evento <strong>Al crearse</strong>):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Otro evento: Fuera de la sala</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy">Destruir esta instancia</span>
+        </div>
+        <div class="highlight">
+            <strong>Dónde está «Fuera de la sala»:</strong> no es un bloque propio. Arrastra el
+            bloque <strong>Otro evento</strong> desde <span class="cat">Eventos</span> y elige
+            <strong>Fuera de la sala</strong> en él.
+        </div>
+        Las estrellas que caen por debajo de la pantalla se destruyen, para que no se acumulen.
+    </div>
+
+    <h2>Coloca el controlador del juego</h2>
+    <div class="step">
+        Abre <code>room_game</code> (haz clic en ella en la lista de la izquierda) y coloca
+        <code>obj_game_controller</code> en cualquier lugar de la sala.
+    </div>
+
+    <h2>¡Prueba tu juego!</h2>
+    <div class="success">
+        ¡Haz clic en ▶ <span class="ui">Probar juego</span>!
+        <ul>
+            <li>Atrapa las estrellas que caen para ganar puntos</li>
+            <li>La puntuación aparece en la esquina superior izquierda</li>
+            <li>Las estrellas que no atrapas caen fuera de la pantalla y desaparecen</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Haz clic en <span class="ui">Siguiente</span> para los últimos detalles y los retos.
+    </div>
+</body>
+</html>

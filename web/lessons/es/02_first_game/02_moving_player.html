@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: Un jugador que se mueve</h1>
+
+    <p>¡Vamos a crear un jugador, ponerlo en una sala y hacer que se mueva enseguida!</p>
+
+    <h2>Crea un proyecto nuevo</h2>
+    <div class="step">
+        Haz clic en <span class="ui">Nuevo proyecto</span> y llámalo <code>CatchTheStar</code>.
+    </div>
+
+    <h2>Añade las imágenes</h2>
+    <div class="step">
+        <ol>
+            <li>Haz clic en <span class="ui">Añadir las imágenes de esta lección</span>, arriba de este panel:
+                <code>spr_player</code> y <code>spr_star</code> aparecen en <strong>Sprites</strong>.</li>
+            <li>Haz clic en <code>spr_player</code> en la lista de la izquierda y elige
+                <span class="ui">Arriba a la izquierda</span> en <span class="ui">Origen</span> para poner su origen en la esquina superior izquierda.
+                Cierra su pestaña con la <strong>×</strong>.</li>
+            <li>Haz lo mismo con <code>spr_star</code>.</li>
+        </ol>
+    </div>
+    <div class="info">
+        <strong>¿Qué es el origen?</strong> Es el punto de la imagen que se coloca exactamente en la
+        posición del objeto. Con el origen en la esquina superior izquierda, un jugador en x = 0 toca el borde
+        izquierdo de la sala. Lo usarás en la fase 4.
+    </div>
+
+    <h2>Crea el objeto jugador</h2>
+    <div class="step">
+        <ol>
+            <li>Haz clic en el <strong>+</strong> junto a <strong>Objetos</strong> y llámalo <code>obj_player</code></li>
+            <li>Haz clic en <code>obj_player</code> en la lista de la izquierda</li>
+            <li>Elige <code>spr_player</code> en la lista <strong>Sprite</strong></li>
+        </ol>
+    </div>
+
+    <h2>Prepara la sala</h2>
+    <div class="step">
+        <ol>
+            <li>Haz clic en <code>room0</code> en la lista de la izquierda, después en <span class="ui">Renombrar</span> en el panel <strong>Propiedades</strong> de la derecha, y llámala <code>room_game</code></li>
+            <li>Haz clic en <code>room_game</code> en la lista de la izquierda</li>
+            <li>En el panel <strong>Propiedades</strong> de la derecha, pon <strong>Ancho</strong> a <code>640</code> y <strong>Alto</strong> a <code>480</code></li>
+            <li>Elige <code>obj_player</code> en la lista <strong>Objeto</strong> y haz clic cerca del
+                <strong>centro de la parte de abajo</strong> de la sala para colocarlo</li>
+        </ol>
+    </div>
+
+    <h2>Añade el movimiento del jugador</h2>
+    <div class="step">
+        Haz clic en <code>obj_player</code> en la lista de la izquierda. Debajo de sus ajustes está el área de
+        trabajo de bloques, con los cajones a su izquierda. Arrastra bloques desde los cajones al área de trabajo y
+        encaja los bloques de acción dentro de los bloques de evento.
+    </div>
+
+    <h2>Moverse a la izquierda</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: Flecha izquierda (mantenida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">fijar velocidad horizontal en <span class="num">-5</span></span>
+        </div>
+        Busca el bloque <strong>Teclado (mantenida)</strong> en <span class="cat">Eventos</span> y elige
+        <strong>Flecha izquierda</strong> en él. Encaja dentro <strong>fijar velocidad horizontal</strong>, de
+        <span class="cat">Movimiento</span>, y escribe <code>-5</code> (negativo = izquierda).
+    </div>
+
+    <h2>Moverse a la derecha</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: Flecha derecha (mantenida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">fijar velocidad horizontal en <span class="num">5</span></span>
+        </div>
+    </div>
+
+    <h2>Pararse cuando no se pulsa ninguna tecla</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Teclado: ninguna tecla</span><br>
+            <span class="block b-motion indent" data-block="move_stop">detener el movimiento</span>
+        </div>
+        <div class="highlight">Deberías tener <strong>3 bloques de evento</strong>.</div>
+    </div>
+
+    <h2>¡Prueba tu juego!</h2>
+    <div class="success">
+        ¡Haz clic en ▶ <span class="ui">Probar juego</span>!
+        <ul>
+            <li>Usa las flechas <strong>izquierda</strong> y <strong>derecha</strong> para mover al jugador
+                (si no pasa nada, haz clic una vez dentro del juego)</li>
+            <li>El jugador puede salirse de la pantalla &mdash; ¡lo arreglaremos más adelante!</li>
+            <li>Haz clic en ■ <span class="ui">Detener</span> cuando termines</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Haz clic en <span class="ui">Siguiente</span> para añadir estrellas que caen.
+    </div>
+</body>
+</html>

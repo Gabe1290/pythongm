@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Más filas de ladrillos</h1>
+
+    <p>¡Vamos a añadir tres filas más de ladrillos de colores! Gracias al objeto padre,
+    no necesitamos cambiar nada en los bloques de la pelota.</p>
+
+    <h2>Crea los nuevos objetos ladrillo</h2>
+    <div class="step">
+        Los tres sprites ya están en tu proyecto. Para cada nuevo color de ladrillo:
+        <ol>
+            <li>Haz clic en el <strong>+</strong> junto a <strong>Objetos</strong> y escribe el nombre de abajo</li>
+            <li>Haz clic en él en la lista de la izquierda y elige su sprite en la lista <strong>Sprite</strong></li>
+            <li>Elige <code>obj_brick_parent</code> en la lista <span class="ui">Padre</span></li>
+            <li>Marca <span class="ui">Sólido</span></li>
+        </ol>
+        <table>
+            <tr><th>Objeto</th><th>Sprite</th><th>Padre</th></tr>
+            <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        <strong>¡No hace falta programar!</strong> Como todos los ladrillos tienen el mismo padre
+        (<code>obj_brick_parent</code>), la pelota ya sabe cómo rebotar en ellos
+        y destruirlos. ¡Ese es el poder de los objetos padre!
+    </div>
+
+    <h2>Añade las filas de ladrillos a la sala</h2>
+    <div class="step">
+        Haz clic en <code>room_breakout</code>, deja <span class="ui">Cuadrícula</span> en <code>16</code> y arrastra una fila
+        de cada color justo debajo de la anterior:
+    </div>
+    <pre>
+L A A A A A A A A A A A A A A A A A A L
+L                                     L
+L   [R][R][R][R][R][R][R][R][R][R]    L
+L   [N][N][N][N][N][N][N][N][N][N]    L
+L   [Am][Am][Am][Am][Am][Am][Am][Am]  L
+L   [V][V][V][V][V][V][V][V][V][V]    L
+L                                     L
+L                (o)                  L
+L            [===PALA===]             L
+M M M M M M M M M M M M M M M M M M M M
+
+R = rojo   N = naranja   Am = amarillo   V = verde</pre>
+    <div class="step">
+        <ul>
+            <li><strong>Primera fila:</strong> ladrillos rojos (<code>obj_brick_red</code>, ya colocados)</li>
+            <li><strong>Segunda fila:</strong> ladrillos naranjas (<code>obj_brick_orange</code>)</li>
+            <li><strong>Tercera fila:</strong> ladrillos amarillos (<code>obj_brick_yellow</code>)</li>
+            <li><strong>Cuarta fila:</strong> ladrillos verdes (<code>obj_brick_green</code>)</li>
+        </ul>
+    </div>
+
+    <h2>¡Prueba tu juego!</h2>
+    <div class="success">
+        ¡Haz clic en ▶ <span class="ui">Probar juego</span>!
+        <ul>
+            <li>Los ladrillos de los cuatro colores deberían romperse cuando la pelota los golpea</li>
+            <li>Cada ladrillo da 10 puntos</li>
+            <li>¡Intenta vaciar todas las filas!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Reto:</strong> ahora mismo todos los ladrillos dan 10 puntos. En un Breakout clásico,
+        las filas de arriba valen más porque cuesta más alcanzarlas. Pero antes vamos a añadir un controlador
+        del juego para gestionar las vidas y mostrar la puntuación.
+    </div>
+
+    <div class="info">
+        Haz clic en <span class="ui">Siguiente</span> para añadir el controlador del juego.
+    </div>
+</body>
+</html>

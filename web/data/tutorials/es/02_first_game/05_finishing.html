@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,57 +10,77 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
     </style>
 </head>
 <body>
-    <h1>Fase 4: Los últimos detalles</h1>
+    <h1>Fase 4: Últimos detalles</h1>
 
-    <p>¡Vamos a pulir tu juego para que se sienta terminado!</p>
+    <p>¡Vamos a pulir tu juego para que parezca terminado!</p>
 
-    <h2>Mantener al jugador en la pantalla</h2>
+    <h2>Mantén al jugador en la pantalla</h2>
     <div class="step">
-        <p>Abre <code>obj_player</code> en el editor Blockly y añade un evento <strong>En cada paso</strong>
-        con comprobaciones de los bordes:</p>
+        Haz clic en <code>obj_player</code> en la lista de la izquierda y añade un evento
+        <strong>En cada paso</strong> (de <span class="cat">Eventos</span>) con dos comprobaciones:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_step">En cada paso</span><br>
+            <span class="block b-control indent" data-block="if_condition">Si mi posición x &lt; <span class="num">0</span> entonces</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Establecer variable &nbsp;Variable: x &nbsp;Valor: 0</span><br>
+            <span class="block b-control indent" data-block="if_condition">Si mi posición x &gt; <span class="num">608</span> entonces</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Establecer variable &nbsp;Variable: x &nbsp;Valor: 608</span>
+        </div>
         <ul>
-            <li><strong>Si</strong> <em>mi posición</em>: <em>posición x</em> &lt; 0 <em>entonces</em> <strong>Fijar la variable</strong> x en 0</li>
-            <li><strong>Si</strong> <em>mi posición</em>: <em>posición x</em> &gt; 608 <em>entonces</em> <strong>Fijar la variable</strong> x en 608 (608 = ancho de la sala 640 &minus; ancho del sprite 32)</li>
+            <li>El bloque <strong>Si</strong> está en <span class="cat">Control</span>. Elige
+                <strong>mi posición</strong> en su primera lista, después <strong>x</strong>, el signo
+                (<code>&lt;</code> o <code>&gt;</code>) y el número.</li>
+            <li><strong>Establecer variable</strong> está en <span class="cat">Variables</span>: escribe
+                <code>x</code> como variable y el mismo número como valor.</li>
+            <li>608 = ancho de la sala 640 &minus; ancho del sprite 32. Funciona porque el origen está en la
+                esquina superior izquierda (fase 1).</li>
         </ul>
-        <p>Así el jugador no puede salir de la pantalla.</p>
+        Así el jugador no puede salir de la pantalla.
     </div>
 
+    <h2>Pon un color de fondo</h2>
     <div class="step">
+        Abre <code>room_game</code> (haz clic en ella en la lista de la izquierda), haz clic en la casilla
+        <strong>Fondo</strong> del panel <strong>Propiedades</strong> y elige un azul de cielo nocturno (por ejemplo
+        <code>#101030</code>) u otro color que te guste.
     </div>
 
-    <h2>Poner un color de fondo</h2>
-    <div class="step">
-        <p>Abre <code>room_game</code> en el editor de salas y pon como color de fondo
-        un bonito azul cielo o un color oscuro de espacio.</p>
-    </div>
-
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">¡Enhorabuena!</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>¡Tu primer juego está terminado!</strong></p>
-        <p>Pulsa <strong>F5</strong> para jugar al juego terminado. ¡Atrapa todas las estrellas que puedas!</p>
+        <strong>¡Enhorabuena!</strong><br>
+        ¡Tu primer juego está terminado! Haz clic en ▶ <span class="ui">Probar juego</span> y ¡atrapa todas las estrellas que puedas!
+        Después guarda una copia con <span class="ui">Guardar proyecto</span>.
     </div>
 
-    <h2>Ideas de retos</h2>
-    <div class="challenge">
-        <strong>¿Quieres ir más allá? Prueba esto:</strong>
+    <h2>Ideas para retos</h2>
+    <div class="info">
+        ¿Quieres ir más lejos? Prueba esto:
         <ul>
-            <li>Añade vidas &mdash; pierde una vida cuando una estrella llega abajo</li>
+            <li>Añade vidas &mdash; pierde una vida cuando una estrella llegue abajo</li>
             <li>Haz que las estrellas caigan más rápido a medida que sube la puntuación</li>
-            <li>Añade estrellas de distintos colores que valgan puntos distintos</li>
+            <li>Añade estrellas de colores distintos que valgan puntos distintos</li>
             <li>Añade un objeto «malo» (una bomba) que termine el juego si lo atrapas</li>
-            <li>Añade efectos de sonido al atrapar estrellas</li>
+            <li>Añade un sonido al atrapar una estrella (<span class="ui">Importar imágenes o sonidos</span>,
+                y después un bloque de <span class="cat">Sonido</span>)</li>
         </ul>
     </div>
 
-    <div class="info">
-        <strong>¿Y ahora qué?</strong><br>
-        ¡Explora más tutoriales sobre pelotas que rebotan, rompecabezas y juegos de plataformas!
+    <div class="highlight">
+        <strong>¿Y ahora qué?</strong> Elige <strong>Pong Clásico: Juego para Dos Jugadores</strong> en la lista
+        de arriba de este panel.
     </div>
 </body>
 </html>

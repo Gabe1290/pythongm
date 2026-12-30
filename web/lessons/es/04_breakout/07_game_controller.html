@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 4: El controlador del juego</h1>
+
+    <p>¡El último paso! Vamos a añadir un controlador del juego invisible que gestiona las vidas, muestra la puntuación en
+    pantalla y termina el juego.</p>
+
+    <h2>Crea el objeto controlador del juego</h2>
+    <div class="step">
+        <ol>
+            <li>Haz clic en el <strong>+</strong> junto a <strong>Objetos</strong> y llámalo <code>obj_game_controller</code></li>
+            <li><strong>No necesita sprite</strong>, y deja <span class="ui">Sólido</span> sin marcar</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>¿Qué es un controlador del juego?</strong> Un objeto invisible que se ocupa de cosas como la
+        puntuación y las vidas. Sin sprite, no aparece en el juego &mdash; simplemente trabaja en
+        segundo plano.
+    </div>
+
+    <h2>Empieza las vidas y la puntuación</h2>
+    <div class="step">
+        Haz clic en <code>obj_game_controller</code> en la lista de la izquierda y añade:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Al crearse</span><br>
+            <span class="block b-variables indent" data-block="lives_set">Fijar vidas en <span class="num">3</span></span><br>
+            <span class="block b-variables indent" data-block="score_set">Fijar puntuación en <span class="num">0</span></span>
+        </div>
+        El jugador empieza con 3 vidas y una puntuación de cero. <strong>Fijar vidas</strong> y
+        <strong>Fijar puntuación</strong> están en <span class="cat">Variables</span>.
+    </div>
+
+    <h2>Muestra la puntuación y las vidas</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Al dibujar</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Mostrar puntuación en x: <span class="num">10</span> y: <span class="num">10</span></span><br>
+            <span class="block b-variables indent" data-block="draw_lives">Mostrar vidas en x: <span class="num">200</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Al dibujar</strong> se ejecuta en cada fotograma y pinta la puntuación y las vidas en la pantalla.
+    </div>
+
+    <h2>La pelota pierde una vida</h2>
+    <div class="step">
+        Haz clic en <code>obj_ball</code>, busca el bloque <strong>Al chocar con obj_death_zone</strong> y
+        pon un bloque nuevo <strong>encima</strong> del bloque <strong>Saltar a</strong>:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_death_zone</span><br>
+            <span class="block b-variables indent" data-block="lives_add">Sumar a las vidas <span class="num">-1</span></span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Saltar a x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <strong>Sumar a las vidas</strong> (en <span class="cat">Variables</span>) con <code>-1</code> quita una
+        vida cada vez que la pelota cae por debajo de la pala.
+    </div>
+
+    <h2>Coloca el controlador del juego en la sala</h2>
+    <div class="step">
+        Haz clic en <code>room_breakout</code>, elige <code>obj_game_controller</code> en la lista
+        <strong>Objeto</strong> y haz clic en cualquier sitio (no tiene sprite, así que da igual dónde).
+    </div>
+
+    <div class="highlight">
+        <strong>¡No lo olvides!</strong> El controlador del juego tiene que estar en la sala para que las vidas y la puntuación
+        funcionen.
+    </div>
+
+    <h2>Fin del juego y récords</h2>
+    <p>Ahora mismo, cuando el jugador se queda sin vidas, la pelota sigue volviendo. Vamos a mostrar un
+    mensaje <strong>Game Over</strong> y la tabla de récords, y después terminar el juego.</p>
+    <div class="info">
+        <strong>El evento Sin vidas</strong> se ejecuta solo en cuanto las vidas llegan a cero. No
+        tienes que comprobarlo &mdash; basta con añadir el evento.
+    </div>
+    <div class="step">
+        Vuelve a hacer clic en <code>obj_game_controller</code>. Toma el bloque <strong>Otro evento</strong> de
+        <span class="cat">Eventos</span>, elige en él <strong>Sin vidas</strong> y encaja dentro estos tres
+        bloques, en este orden:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Otro evento: Sin vidas</span><br>
+            <span class="block b-looks indent" data-block="output_message">Mostrar mensaje Game Over!</span><br>
+            <span class="block b-variables indent" data-block="custom_show_highscore">Mostrar tabla de récords</span><br>
+            <span class="block b-control indent" data-block="custom_game_end">Finalizar juego</span>
+        </div>
+        <ul>
+            <li><strong>Mostrar mensaje</strong> (en <span class="cat">Apariencia</span>) &mdash; escribe <code>Game Over!</code></li>
+            <li><strong>Mostrar tabla de récords</strong> (en <span class="cat">Variables</span>) &mdash; muestra los
+                récords</li>
+            <li><strong>Finalizar juego</strong> (en <span class="cat">Control</span>) &mdash; detiene el juego</li>
+        </ul>
+        <div class="highlight">Ahora deberías tener <strong>3 bloques de evento</strong> en el controlador del juego
+            (Al crearse, Al dibujar, Sin vidas).</div>
+    </div>
+
+    <div class="highlight">
+        <strong>¡El orden importa!</strong> Pon <em>Mostrar tabla de récords</em> <strong>antes</strong> de
+        <em>Finalizar juego</em>: cuando el juego ha terminado, ya no se ejecuta nada más.
+    </div>
+
+    <h2>¡Enhorabuena! Prueba tu juego terminado</h2>
+    <div class="success">
+        ¡Haz clic en ▶ <span class="ui">Probar juego</span>!
+        <ul>
+            <li>Usa las flechas <strong>izquierda</strong> y <strong>derecha</strong> para mover la pala</li>
+            <li>¡Rompe todos los ladrillos!</li>
+            <li>No dejes que la pelota caiga por debajo de la pala &mdash; ¡solo tienes 3 vidas!</li>
+            <li>Tu puntuación y tus vidas están en la esquina superior izquierda</li>
+            <li>Después de la última vida aparecen tres cuadros, uno tras otro: tu mensaje, los récords y
+                «Game Over». Haz clic en <strong>OK</strong> en cada uno</li>
+        </ul>
+        Conserva tu juego: haz clic en <span class="ui">Guardar proyecto</span>.
+    </div>
+
+    <div class="challenge">
+        <strong>Ideas para retos:</strong>
+        <ul>
+            <li>Da a cada color sus propios puntos (rojo = 40, naranja = 30, amarillo = 20, verde = 10)</li>
+            <li>Haz que la pelota acelere a medida que se destruyen ladrillos</li>
+            <li>Añade un segundo nivel con otra disposición de ladrillos</li>
+            <li>Haz sonar un sonido cuando termine el juego (añádelo al evento <em>Sin vidas</em>)</li>
+        </ul>
+    </div>
+</body>
+</html>

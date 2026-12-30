@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 OUT = WEB / "lessons" / "toolbox.json"
-LANGS = ("en", "fr", "de")
+LANGS = ("en", "fr", "de", "es")
 
 _READ = """() => {
   const ws = Blockly.getMainWorkspace();

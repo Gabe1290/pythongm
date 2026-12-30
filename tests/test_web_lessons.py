@@ -116,7 +116,8 @@ def test_every_interface_word_is_the_editors_own(lang):
 # docs/WEB_DESKTOP_LOOK_PLAN.md U7: the lessons describe the desktop-like layout. Assets are made with the + beside a
 # category and opened by clicking their name; Rename / Delete live in the Properties pane; there are no Edit / New
 # buttons on the rows any more (the tree's own menu still says Edit, but the lessons never send students there).
-GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau"), "de": ("Bearbeiten", "Neu")}
+GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau"), "de": ("Bearbeiten", "Neu"),
+        "es": ("Editar", "Nuevo")}
 TOOLBAR = ("newProject", "open", "save", "play", "stop", "exportGame", "importFiles", "lessons", "menu", "theme")
 
 
@@ -171,6 +172,7 @@ def test_the_toolbox_record_covers_every_lesson_language():
     assert set(TOOLBOX["en"]) == _drawers("en") - {"My Blocks"}
     assert set(TOOLBOX["fr"]) == _drawers("fr") - {"Mes Blocs"}
     assert set(TOOLBOX["de"]) == _drawers("de") - {"Meine Blöcke"}
+    assert set(TOOLBOX["es"]) == _drawers("es") - {"Mis bloques"}
 
 
 def test_the_word_checks_catch_a_wrong_word():
@@ -211,6 +213,26 @@ def test_german_keeps_its_umlauts():
         text = re.sub(r"<code>.*?</code>", "", re.sub(r"(?s)<style>.*?</style>", "", html))
         assert not _german_stripped(text), (folder, page, _german_stripped(text))
         assert "ä" in html or "ö" in html or "ü" in html or "ß" in html, (folder, page)
+
+
+# Spanish written without its accents: lección typed as leccion, and so on.
+SPANISH_STRIPPED = ("leccion", "tambien", "pagina", "despues", "numero", "aqui", "facil", "imagenes",
+                    "boton", "raton", "posicion", "puntuacion", "informacion", "solido", "anadir",
+                    "anade", "cuadricula", "menu", "codigo", "tamano", "rapido", "jugaras", "musica",
+                    "senal", "dialogo", "ultimo", "ultima", "funcion", "seccion", "direccion")
+
+
+def _spanish_stripped(text):
+    return [w for w in SPANISH_STRIPPED if re.search(rf"(?<!\w){w}(?!\w)", text, re.I)]
+
+
+def test_spanish_keeps_its_accents():
+    assert _spanish_stripped("Haz clic en el boton de la leccion") == ["leccion", "boton"]
+    assert not _spanish_stripped("Haz clic en el botón de la lección")
+    for folder, page, html in _pages("es"):
+        text = re.sub(r"<code>.*?</code>", "", re.sub(r"(?s)<style>.*?</style>", "", html))
+        assert not _spanish_stripped(text), (folder, page, _spanish_stripped(text))
+        assert re.search("[áéíóúñ¿¡]", html), (folder, page)
 
 
 def test_the_panel_data_marks_web_lessons():

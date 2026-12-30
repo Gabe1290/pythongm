@@ -1,152 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <style>
         body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
         h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
         h2 { color: #34495e; font-size: 14px; }
-        h3 { color: #555; font-size: 12px; margin-bottom: 4px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
-        table { border-collapse: collapse; margin: 8px 0; }
-        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
-        th { background-color: #eee; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Fase 1: Crear los sprites</h1>
+    <h1>Fase 1: Las imágenes</h1>
 
-    <p>Empezamos solo con lo que necesita un juego de pelota que rebota &mdash; ¡todavía sin ladrillos!
-    Cada sprite puedes <strong>dibujarlo tú mismo</strong> o <strong>cargarlo desde una imagen de ejemplo</strong>.</p>
+    <p>Vamos a empezar un proyecto nuevo y traer las imágenes de la lección.</p>
 
-    <table>
-        <tr><th>Sprite</th><th>Tamaño</th><th>Descripción</th></tr>
-        <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Círculo amarillo pequeño</td></tr>
-        <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>Rectángulo azul ancho</td></tr>
-        <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Motivo de ladrillo gris</td></tr>
-        <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>Rectángulo oscuro (invisible en el juego)</td></tr>
-    </table>
-
-    <!-- ================================================== -->
-    <h2>spr_ball (16&times;16)</h2>
+    <h2>Crea un proyecto nuevo</h2>
     <div class="step">
-        <ol>
-            <li>En el árbol de recursos, haz clic derecho en <strong>Sprites</strong> y elige <strong>Crear sprite</strong></li>
-            <li>Llámalo <code>spr_ball</code></li>
-        </ol>
-
-        <h3>Opción A &mdash; Dibújalo tú mismo</h3>
-        <div class="option-box">
-            <ol>
-                <li>Haz doble clic en <code>spr_ball</code> para abrir el editor de sprites</li>
-                <li>Dibuja un círculo pequeño de un color vivo, como <strong>amarillo</strong> o blanco</li>
-                <li>Mantén el tamaño en <strong>16&times;16 píxeles</strong></li>
-                <li>Guarda tu trabajo con <strong>Ctrl+S</strong></li>
-            </ol>
-        </div>
-
-        <h3>Opción B &mdash; Carga el sprite de ejemplo</h3>
-        <div class="option-box">
-            <ol>
-                <li>Haz clic derecho en <code>spr_ball</code> en el árbol de recursos</li>
-                <li>Elige <strong>Importar imagen...</strong></li>
-                <li>Busca <code>Tutorials/04_breakout/assets/</code> dentro de la carpeta de PyGameMaker</li>
-                <li>Elige <code>spr_ball.png</code> y haz clic en Abrir</li>
-            </ol>
-        </div>
+        Haz clic en <span class="ui">Nuevo proyecto</span> y llámalo <code>Breakout</code>.
     </div>
 
-    <!-- ================================================== -->
-    <h2>spr_paddle (64&times;16)</h2>
+    <h2>Añade las imágenes</h2>
     <div class="step">
-        <ol>
-            <li>Crea un sprite nuevo llamado <code>spr_paddle</code></li>
-        </ol>
-
-        <h3>Opción A &mdash; Dibújalo tú mismo</h3>
-        <div class="option-box">
-            <ol>
-                <li>Abre el editor de sprites y dibuja un rectángulo ancho y plano</li>
-                <li>Usa un color vivo, como <strong>azul</strong></li>
-                <li>Tamaño: <strong>64&times;16 píxeles</strong></li>
-            </ol>
-        </div>
-
-        <h3>Opción B &mdash; Carga el sprite de ejemplo</h3>
-        <div class="option-box">
-            <ol>
-                <li>Clic derecho en <code>spr_paddle</code> &rarr; <strong>Importar imagen...</strong></li>
-                <li>Elige <code>Tutorials/04_breakout/assets/spr_paddle.png</code></li>
-            </ol>
-        </div>
-    </div>
-
-    <!-- ================================================== -->
-    <h2>spr_wall (32&times;32)</h2>
-    <div class="step">
-        <ol>
-            <li>Crea un sprite nuevo llamado <code>spr_wall</code></li>
-        </ol>
-
-        <h3>Opción A &mdash; Dibújalo tú mismo</h3>
-        <div class="option-box">
-            <ol>
-                <li>Dibuja un motivo de ladrillo o de piedra en tonos <strong>grises</strong></li>
-                <li>Tamaño: <strong>32&times;32 píxeles</strong></li>
-            </ol>
-        </div>
-
-        <h3>Opción B &mdash; Carga el sprite de ejemplo</h3>
-        <div class="option-box">
-            <ol>
-                <li>Clic derecho en <code>spr_wall</code> &rarr; <strong>Importar imagen...</strong></li>
-                <li>Elige <code>Tutorials/04_breakout/assets/spr_wall.png</code></li>
-            </ol>
-        </div>
-    </div>
-
-    <!-- ================================================== -->
-    <h2>spr_death_zone (32&times;32)</h2>
-    <div class="step">
-        <ol>
-            <li>Crea un sprite nuevo llamado <code>spr_death_zone</code></li>
-        </ol>
-
-        <h3>Opción A &mdash; Dibújalo tú mismo</h3>
-        <div class="option-box">
-            <ol>
-                <li>Dibuja un rectángulo relleno de cualquier color (por ejemplo, rojo oscuro)</li>
-                <li>Tamaño: <strong>32&times;32 píxeles</strong></li>
-            </ol>
-        </div>
-
-        <h3>Opción B &mdash; Carga el sprite de ejemplo</h3>
-        <div class="option-box">
-            <ol>
-                <li>Clic derecho en <code>spr_death_zone</code> &rarr; <strong>Importar imagen...</strong></li>
-                <li>Elige <code>Tutorials/04_breakout/assets/spr_death_zone.png</code></li>
-            </ol>
-        </div>
+        Haz clic en <span class="ui">Añadir las imágenes de esta lección</span>, arriba de este panel. Aparecen ocho
+        sprites en <strong>Sprites</strong>:
+        <table>
+            <tr><th>Sprite</th><th>Tamaño</th><th>Para qué sirve</th></tr>
+            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>La pelota</td></tr>
+            <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>La pala</td></tr>
+            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Los muros</td></tr>
+            <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>La zona bajo la pala (invisible en el juego)</td></tr>
+            <tr><td><code>spr_brick_red</code>, <code>spr_brick_orange</code>,
+                <code>spr_brick_yellow</code>, <code>spr_brick_green</code></td><td>32&times;16</td><td>Los ladrillos (fases 2 y 3)</td></tr>
+        </table>
     </div>
 
     <div class="info">
-        <strong>Para aprender:</strong> con <strong>Importar imagen</strong> puedes cargar cualquier archivo PNG, GIF
-        o BMP como sprite. Es útil cuando tienes dibujos hechos con otro programa
-        o imágenes de ejemplo que acompañan a un tutorial.
-    </div>
-
-    <div class="highlight">
-        <strong>¡Por ahora, nada más!</strong> Para empezar solo necesitamos 4 sprites.
-        Los sprites de los ladrillos los añadiremos cuando los necesitemos.
+        <strong>Tus propias imágenes:</strong> <span class="ui">Importar imágenes o sonidos</span> añade cualquier archivo PNG,
+        GIF o BMP como sprite. También puedes dibujar uno aquí, con el <strong>+</strong> junto a
+        <strong>Sprites</strong> y <span class="ui">Dibujar un sprite nuevo</span>.
     </div>
 
     <div class="info">
-        Haz clic en «Siguiente» para crear los objetos y programar la pala y la pelota.
+        Haz clic en <span class="ui">Siguiente</span> para crear los objetos y programar la pala y la pelota.
     </div>
 </body>
 </html>

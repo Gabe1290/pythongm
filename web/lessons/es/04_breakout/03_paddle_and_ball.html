@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: Objetos, pala y pelota</h1>
+
+    <p>¡Vamos a crear los objetos del juego y programarlos para poder probar el juego enseguida!</p>
+
+    <h2>Crea los objetos</h2>
+    <p>Necesitamos dos tipos de muro para que la pelota sepa hacia dónde rebotar.</p>
+    <div class="step">
+        Haz clic cinco veces en el <strong>+</strong> junto a <strong>Objetos</strong> para crear estos objetos.
+        Después haz clic en cada uno en la lista de la izquierda y configúralo encima de sus bloques:
+        <ol>
+            <li><code>obj_wall_side</code> &mdash; sprite <code>spr_wall</code>, marca <span class="ui">Sólido</span></li>
+            <li><code>obj_wall_top</code> &mdash; sprite <code>spr_wall</code>, marca <span class="ui">Sólido</span></li>
+            <li><code>obj_paddle</code> &mdash; sprite <code>spr_paddle</code>, marca <span class="ui">Sólido</span></li>
+            <li><code>obj_ball</code> &mdash; sprite <code>spr_ball</code>, deja <span class="ui">Sólido</span> <strong>sin marcar</strong></li>
+            <li><code>obj_death_zone</code> &mdash; sprite <code>spr_death_zone</code>, desmarca <span class="ui">Visible</span></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>¿Por qué dos tipos de muro?</strong> Cuando la pelota choca con un muro lateral, invierte su
+        dirección horizontal. Cuando choca con el muro de arriba, invierte su dirección vertical.
+        ¡Con dos objetos podemos programar los dos rebotes de forma distinta!
+    </div>
+
+    <h2>Programa la pala</h2>
+    <div class="step">
+        Haz clic en <code>obj_paddle</code> en la lista de la izquierda y añade estos bloques:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: Flecha izquierda (mantenida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">fijar velocidad horizontal en <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: Flecha derecha (mantenida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">fijar velocidad horizontal en <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Teclado: ninguna tecla</span><br>
+            <span class="block b-motion indent" data-block="move_stop">detener el movimiento</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="move_stop">detener el movimiento</span>
+        </div>
+        <ul>
+            <li>Los bloques de evento están en <span class="cat">Eventos</span>; elige la tecla o el objeto en el bloque</li>
+            <li><strong>fijar velocidad horizontal</strong> y <strong>detener el movimiento</strong> están en
+                <span class="cat">Movimiento</span> (negativo = izquierda)</li>
+        </ul>
+        <div class="highlight">Deberías tener <strong>4 bloques de evento</strong>.</div>
+    </div>
+
+    <h2>Programa la pelota</h2>
+    <div class="step">
+        Haz clic en <code>obj_ball</code> y añade estos bloques:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Al crearse</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">fijar velocidad horizontal en <span class="num">3</span></span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">fijar velocidad vertical en <span class="num">-3</span></span>
+        </div>
+        Al fijar las dos velocidades, la pelota se mueve en diagonal hacia arriba (velocidad vertical negativa = arriba).
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="reverse_horizontal">Invertir movimiento horizontal</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_wall_top</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Invertir movimiento vertical</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_paddle</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Invertir movimiento vertical</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Al chocar con obj_death_zone</span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Saltar a x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <ul>
+            <li><strong>Invertir movimiento horizontal</strong>, <strong>Invertir movimiento vertical</strong> y
+                <strong>Saltar a</strong> están en <span class="cat">Movimiento</span></li>
+            <li>Cuando la pelota cae en la zona de muerte, vuelve encima de la pala. ¡Más adelante añadiremos vidas!</li>
+        </ul>
+        <div class="highlight">Deberías tener <strong>5 bloques de evento</strong>.</div>
+    </div>
+
+    <div class="info">
+        ¡Haz clic en <span class="ui">Siguiente</span> para crear la sala y jugar a tu juego!
+    </div>
+</body>
+</html>
