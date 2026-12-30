@@ -1,5 +1,8 @@
 # Block World performance — the part A3 could not finish
 
+> **2026-12-30: continued in `docs/BLOCK_WORLD_SPEED_PLAN_2026-12.md`**, which replaces
+> Phases 2 and 3 below with a frame-reuse unit and a far-away-detail decision.
+
 Written 2026-09-06, after `docs/NOW_PLAN_2026-09-06.md`'s A3 closed. A3 took
 `block_world_1` from 17.3 to 35.9 fps standing still (past its 30 fps target)
 and from 3.5 to 16.5 walking, and doubled `block_world_2` — but

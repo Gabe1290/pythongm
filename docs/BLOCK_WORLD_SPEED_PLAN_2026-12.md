@@ -1,0 +1,122 @@
+# Block World speed: the original look at 30 fps
+
+Written 2026-12-30. Follows `docs/BLOCK_WORLD_PERF_PLAN.md` (read it first: its two
+measuring rules are not optional here). **Resume state: the checkboxes below.**
+
+## Where things stand
+
+On 2026-11-22, at the owner's request, the three samples were set to view distance 8 and
+128 columns, so that every case meets 30 fps. The price is a shorter, hazier view than the
+original 10 cells and 160 columns. **The goal of this plan is the original look at 30 fps.**
+
+Measured 2026-12-30 on the Linux dev box (`tools/measure_block_world_fps.py`, 75 frames,
+3 interleaved runs, the samples copied with their settings changed):
+
+| sample | today 8 / 128 | original 10 / 160 |
+|---|---|---|
+| block_world_1 static | 38.4 | 26.8 |
+| block_world_1 walking | 56.2 | 38.7 |
+| block_world_2 static | 37.4 | **20.6** |
+| block_world_2 walking | 37.8 | **20.5** |
+| block_world_3 static | 43.1 | 25.9 |
+| block_world_3 walking | 49.2 | 29.6 |
+
+So the original look needs about **1.5x** on block_world_2 and 1.1–1.2x on the others.
+
+Profile of block_world_2, static, original settings (shares of the frame):
+`Surface.fill` 13.8% (5,433 calls a frame), the main loop in `render_block_world_view`
+13.7%, `_draw_horizontal_face_textured` 13.7% (1,124 calls), `_draw_wall_strip` 11.2%
+(1,660), `_stack_draw_flags` 6.2%, `transform.scale` 4.5%, then a long tail.
+No single function is the problem. The cost is the number of things drawn.
+
+## What happened to the old Phases 2 and 3
+
+- **Phase 2 is finished.** 2.1 (reuse the scale target) was tried on 2026-11-22 and
+  rejected: no gain in the real renderer. 2.2 (cheaper Python in the drawing functions)
+  was done on 2026-12-25 for the textured faces. Nothing pixel-identical and cheap was
+  left in `_draw_wall_strip`.
+- **Phase 3 (a different compositing method) is not recommended.** numpy is ruled out
+  (owner's decision, 2026-09-06). The only other route, building each frame in a
+  `bytearray`, fills that buffer one pixel at a time in pure Python, which is slower
+  than what pygame's C calls do now. It would also mean rewriting three renderers
+  (desktop, HTML5, Kivy) to keep them alike. Unit S5 below is a one-hour spike that
+  checks this with a number rather than an argument; it is optional.
+
+The plan below replaces both phases with two cheaper ideas.
+
+## The two ideas
+
+1. **Reuse a frame that cannot have changed (no change to the picture).** The 3D view is
+   a pure function of the camera's position, direction and height, its settings, the
+   window size and the blocks. Nothing else is drawn in it (no sprites, no particles).
+   When none of those changed since the last frame, the last frame can be copied
+   instead of drawn again. That makes standing still nearly free. It does nothing for
+   walking or turning.
+2. **Draw far-away things more simply (a small change to the picture).** A block 9 cells
+   away is a strip a few pixels tall, yet it pays for a full texture crop, scale and
+   blit. Drawing strips and faces below a few pixels in one flat colour (the texture's
+   average, shaded and fogged the same way) cuts most of the drawing cost of the far
+   half of the view. Every 3D game does this (it is called "level of detail"). It
+   changes pixels, so the owner decides, from screenshots.
+
+Idea 1 is safe and quick. Idea 2 is the only one that can help walking, so it decides
+whether the goal is reachable.
+
+## Units
+
+One unit per commit, each pushed, each with a regression test that a deliberate mistake
+fails.
+
+- [ ] **S0. Measure the exports too.** Run block_world_2 at both settings in headless
+      Chromium (the HTML5 export, timed in the page) to see whether the browser has
+      the same problem. Kivy cannot be measured meaningfully here (it needs a phone's
+      GPU), so it is left out. Record the numbers in this file. No code change.
+- [ ] **S1. Count changes to the world.** A revision number in the Block World state,
+      raised by every place that changes blocks: `set_block`, `remove_block`,
+      `load_block_list`, `load_world_state`, chunk generation and unloading. Test: every
+      write path raises it, and reading never does.
+- [ ] **S2. Reuse an unchanged frame (desktop).** In `render_block_world_view`, keep the
+      last frame and the key it was drawn for: revision, camera x / y / facing / eye
+      height / pitch, the camera settings, the screen size. On a match, blit the kept
+      frame and return. Proofs: (a) pixel identity over scripted camera paths on all
+      three samples, the baseline run twice first; (b) tests that a block change, a
+      camera move, a turn and a settings change each force a redraw. Expected result:
+      static far above 30 fps at the original settings. Desktop only: the browser and
+      Kivy draw on the GPU, so this matters less there (S0 will say).
+- [ ] **S3. Spike: far-away detail (decision point).** Throwaway, not committed. For
+      strip heights below 2, 4, 6 and 8 px, draw walls and textured faces in one flat
+      colour, then measure fps (walking and static, all three samples, at the original
+      settings) and how many pixels change and by how much. Save side-by-side
+      screenshots for the owner. **Stop here and ask:** which threshold, if any, and
+      whether the samples should go back to 10 / 160.
+- [ ] **S4. Far-away detail on all three targets** (only if S3 is approved). One shared
+      threshold constant, pinned across `renderer.py`, `export_html5.js` and
+      `export_kivy.py` by a test (the same way `tests/test_block_world_default_columns.py`
+      pins `columns`). Desktop: a pixel test against a reference that draws the same
+      strips the slow way. HTML5: checked in Chromium. Kivy: the stub harness plus a
+      real-Kivy render (`tests/_real_kivy_render.py`).
+- [ ] **S5. (Optional) Phase 3 spike.** Build one block_world_2 frame in a `bytearray` in
+      pure Python and push it with `pygame.image.frombuffer`. Kill rule: if it is not
+      faster than today's frame, Phase 3 is closed for good and this file says so.
+- [ ] **S6. Re-measure and decide the samples.** Same table as above, same sitting, against
+      a worktree of the commit before S1. If the original look meets 30 fps, the owner
+      decides whether the three samples go back to 10 / 160 (a two-number change in each
+      sample's Enable Block World View, plus the wiki/guide text that mentions it).
+
+## Risks
+
+- **The reuse key must be complete.** A frame reused when it should not be shows a stale
+  picture, which is far worse than a slow one. That is why S1 comes first with its own
+  test of every write path, and why S2 has a test per key part. Anything the renderer
+  reads that is not in the key (a texture file swapped at run time, for example) must
+  either join the key or be ruled out explicitly in the code comment.
+- **Far-away detail is visible.** The threshold is a taste decision, made from
+  screenshots, not from fps alone (the rule Phase 1 used).
+- **Measurements drift** on this machine by up to 25% between runs. Every comparison is
+  an interleaved A/B against a worktree in the same sitting.
+
+## Recommendation
+
+Do S0–S3 (about one session), then decide. If the S3 screenshots look fine at 4–6 px,
+S4 and S6 likely bring back the original look at 30 fps. If not, keep today's 8 / 128,
+which already meets the target, and close Block World speed for good.

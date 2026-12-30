@@ -436,7 +436,8 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
   two-machine QA only (items 1 and 7).
 - `NOW_PLAN_2026-09-06.md` — A3.3 (Block World fps, on hold) and B1–B6 (manual
   checks, all also in `RELEASE_QA_CHECKLIST.md`).
-- `BLOCK_WORLD_PERF_PLAN.md` — 2.1/2.2, on hold by the owner's decision.
+- `BLOCK_WORLD_PERF_PLAN.md` — Phase 2 finished (2.1 rejected, 2.2 done); its follow-up is
+  `BLOCK_WORLD_SPEED_PLAN_2026-12.md` (the original 10-cell / 160-column look at 30 fps), not started.
 - `RELEASE_QA_CHECKLIST.md` — the standing manual pass (55 unticked).
 - `WEB_IDE_LITE_PLAN.md` — a browser-only editor for juniors/beginners (`web/`). W0–W13 done
   2026-12-14 (editors, Play, export, lessons 1–4, ten languages, tutorial round-trip, hosting docs).
