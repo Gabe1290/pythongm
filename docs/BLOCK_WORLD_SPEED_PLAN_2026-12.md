@@ -67,10 +67,25 @@ whether the goal is reachable.
 One unit per commit, each pushed, each with a regression test that a deliberate mistake
 fails.
 
-- [ ] **S0. Measure the exports too.** Run block_world_2 at both settings in headless
+- [x] **S0. Measure the exports too.** Run block_world_2 at both settings in headless
       Chromium (the HTML5 export, timed in the page) to see whether the browser has
       the same problem. Kivy cannot be measured meaningfully here (it needs a phone's
       GPU), so it is left out. Record the numbers in this file. No code change.
+      **Done 2026-12-30.** Headless Chromium on the Linux dev box (canvas drawn in
+      software, so a real browser with a GPU is likely faster), block_world_2 exported
+      both ways, the time spent in the Block World room renderer, median of ~100 frames,
+      two rounds:
+
+      | settings | static | walking |
+      |---|---|---|
+      | today 8 / 128 | 7.0 / 7.7 ms | 6.9 / 7.6 ms |
+      | original 10 / 160 | 30.5 / 32.0 ms | 29.3 / 32.3 ms |
+
+      So the browser has the same problem, more sharply (4x the cost, against 1.8x on
+      the desktop): at the original settings the renderer alone takes the whole
+      33 ms of a 30 fps frame. Walking was checked to move the camera. Far-away detail
+      (S3/S4) would help here too. Frame reuse would only help a browser player who
+      stands still.
 - [ ] **S1. Count changes to the world.** A revision number in the Block World state,
       raised by every place that changes blocks: `set_block`, `remove_block`,
       `load_block_list`, `load_world_state`, chunk generation and unloading. Test: every
