@@ -598,10 +598,12 @@ game genre, each adding the events/actions the previous didn't need:
 - L [ ] M [ ] W [ ] Block protection (`set_block_protection`) blocks
   break/place on protected types; block reward (`set_block_reward`) pays
   score on break.
-- L [ ] M [ ] W [ ] **The shorter view (2026-11-22).** All three samples now use
-  view distance **8** and **128** columns (was 10 and 160) to reach 30 fps.
-  Judge whether it still looks right: the far edge should fade into the fog with
-  **no hard cut**, and block_world_2's open landscape should not feel cramped.
+- L [ ] M [ ] W [ ] **The shorter view (2026-11-22).** block_world_2 uses
+  view distance **8** and **128** columns (was 10 and 160) to reach 30 fps;
+  block_world_1 and block_world_3 are back at **10** and **160** (2026-12-30,
+  once standing still stopped costing anything).
+  Judge whether block_world_2 still looks right: the far edge should fade into the fog with
+  **no hard cut**, and its open landscape should not feel cramped.
   The picture is slightly blockier at the diagonal edges of blocks. *(Measured
   over 30 fps headless on one Linux machine; nobody has looked at it while
   playing.)*

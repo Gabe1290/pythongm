@@ -165,10 +165,15 @@ fails.
 - [ ] **S5. (Optional) Phase 3 spike.** Build one block_world_2 frame in a `bytearray` in
       pure Python and push it with `pygame.image.frombuffer`. Kill rule: if it is not
       faster than today's frame, Phase 3 is closed for good and this file says so.
-- [ ] **S6. Re-measure and decide the samples.** Same table as above, same sitting, against
+- [x] **S6. Re-measure and decide the samples.** Same table as above, same sitting, against
       a worktree of the commit before S1. If the original look meets 30 fps, the owner
       decides whether the three samples go back to 10 / 160 (a two-number change in each
       sample's Enable Block World View, plus the wiki/guide text that mentions it).
+      **Done 2026-12-30 (owner's decision, from S3's measurements):** block_world_1 and
+      block_world_3 are back at 10 / 160; block_world_2 stays at 8 / 128, the only setting
+      at which it meets 30 fps. The guides never named the numbers; the QA checklist and
+      `tests/test_release_qa_checklist.py` do, and were updated. S4 not built (S3), S5
+      (the Phase 3 spike) left optional. **This plan is closed.**
 
 ## Risks
 

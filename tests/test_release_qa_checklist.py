@@ -215,10 +215,13 @@ def test_it_has_a_signoff_matrix():
 
 
 def test_the_block_world_view_settings_are_as_stated():
-    """§9 says all three samples use view distance 8 and 128 columns."""
+    """§9 says block_world_2 uses view distance 8 and 128 columns, the other two 10 and 160."""
     text = _text()
     assert "view distance **8** and **128** columns" in text
-    for sample in ("block_world_1", "block_world_2", "block_world_3"):
+    assert "block_world_1 and block_world_3 are back at **10** and **160**" in text
+    expected = {"block_world_1": ("10", "160"), "block_world_2": ("8", "128"),
+                "block_world_3": ("10", "160")}
+    for sample, (distance, columns) in expected.items():
         found = []
 
         def walk(node):
@@ -233,7 +236,7 @@ def test_the_block_world_view_settings_are_as_stated():
         walk(json.loads((REPO_ROOT / "examples" / sample / "project.json").read_text(encoding="utf-8")))
         assert found, sample
         for params in found:
-            assert params.get("render_distance") == "8" and params.get("columns") == "128", (sample, params)
+            assert (params.get("render_distance"), params.get("columns")) == (distance, columns), (sample, params)
 
 
 def test_the_junior_font_size_is_as_stated():
