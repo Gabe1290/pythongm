@@ -1,0 +1,68 @@
+# Web editor audit — 2026-12 (registry and resume state)
+
+Started 2026-12-31 after a user report: the Move block's one-direction value was saved as a bare angle
+(`directions: 270`) which the HTML5 engine ignored (fixed `850c5f7b`), and a non-solid wall let the player
+through (a project setting; now warned about, `9b1d590e`). This audit looks for more bugs of the same
+shape: **the web editor saves something the engine does not understand.**
+
+Method (this repo's rules): one area at a time, read on the main thread, **re-verify every claim against
+the code before it goes in** (an audit is a lead, not ground truth), one finding per commit with a
+regression test, tick the box with the hash. No multi-agent fan-out. Nothing is published to Pages
+without the owner's go-ahead.
+
+Mechanical aids written for this audit (throwaway, not committed): compare the action names the block
+generators emit with the `case` labels in `export/HTML5/templates/engine.js`; compare the parameter names
+each block saves with the `params.X` the engine reads; compare `web/data/actions.json` with the engine.
+
+## Area 1 — Blocks to saved actions to the HTML5 engine (in progress)
+
+- [x] **F1 Draw Rectangle / Draw Circle colour was ignored.** The blocks save `color` (picker `#rrggbb`, or
+  the default name `white`); the desktop runtime and the HTML5 engine used only the active draw colour, so
+  every shape was black. Fixed on desktop (`runtime/action_drawing.py`, `_explicit_draw_color`, named colours
+  and hex) and HTML5. `tests/test_draw_shape_block_colour.py` (`030ae74b`).
+- [x] **F2 Rectangle corner built by gluing strings.** `x2 = X + WIDTH` used JS `+` on values that can be
+  expression strings (`"global.score" + 100` -> `"global.score100"`). New `addOperands` (`030ae74b`) in
+  `editors/object_editor/blockly/blockly_generators.js`.
+- [ ] **F3 Catalogue actions the HTML5 engine does not handle at all** (the engine only logs
+  `Unknown action` to the console, so the block silently does nothing in Play). Not filtered out of
+  `web/data/actions.json`. Verified by text search of engine.js, export_html5.js and the exporter:
+  `check_room`, `check_sound`, `clear_highscore`, `draw_scaled_text`, `fill_color`, `if_can_push`,
+  `load_game`, `open_webpage`, `save_game`, `set_alpha`, `set_color`, `set_image_index`, `set_image_speed`,
+  `set_room_caption`, `set_volume`, `show_info`, `show_video`, `splash_show_image`, `splash_show_text`,
+  `start_animation`, `stop_animation`, `stop_sound`, `wrap_around_room` (`start_block`/`end_block` are
+  structural). Also emitted by the block generators with no engine support: `check_keys_and_move`.
+  Plan: per action, either implement it in engine.js (cheap ones first: `set_alpha`, `wrap_around_room`,
+  `set_image_index`/`speed`, `start`/`stop_animation`, `stop_sound`, `set_volume`, `set_room_caption`,
+  `show_info`, `open_webpage`) or hide it from the web catalogue with a reason. Check `set_volume` /
+  `stop_sound` against the audio plugin first (they may be handled elsewhere).
+- [ ] **F4 `if variable` ignores `global.` / `self.` prefixes.** The Set Variable and Test Variable blocks
+  split a `global.x` prefix into a `scope`; the If-condition `variable_compare` branch does not, and both
+  desktop (`getattr(instance, variable)`) and HTML5 (`this[variable]`) read 0 for `global.score`. Verify,
+  then fix on both.
+- [ ] **F5 Kivy has the same colour gap** (draw_rectangle/circle/ellipse and draw_text ignore `color`).
+  Mobile export only; fix after F1 is confirmed on a real browser.
+- [ ] **F6 Check the rest of the block table** value by value against the engine: keyboard event key names,
+  `move_grid` directions, `set_sprite` modes (`<self>`), `goto_room`, `if_collision_at` offsets,
+  `stop_if_no_keys` (`grid_size` saved, never read), `test_expression` branches, `if_can_push`.
+
+## Area 2 — Engine support for every action the web editor offers (see F3)
+- [ ] Parameter shapes for the other ~100 catalogue actions (the list editor can save forms the blocks do not).
+- [ ] Events: every event the editor can add fires in the HTML5 engine (compare `web/data/events.json`).
+
+## Area 3 — Room, sprite, background and font editors
+- [ ] Saved values, undo/redo, rename and delete (references updated), odd sizes.
+
+## Area 4 — Save, load, export
+- [ ] Zip round trip, projects that must reopen in the desktop IDE, `tools/compare_projects.py` on more samples.
+
+## Area 5 — Phone behaviour
+- [ ] Touch controls, drawers, the offline/install features. Needs a human on a real phone for feel.
+
+## Area 6 — Translations
+- [ ] Keys missing in some languages, text that overflows, placeholder mismatches.
+
+## Area 7 — Lessons
+- [ ] Each step still matches the editor (menu names, the Solid tick, block names).
+
+## Needs a human
+- Draw Rectangle / Circle colours in a real browser (F1), the non-solid warning wording, anything on a phone.
