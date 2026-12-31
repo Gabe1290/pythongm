@@ -37,6 +37,14 @@ from core.logger import get_logger
 logger = get_logger(__name__)
 
 
+_NAMED_COLORS = {
+    'white': (255, 255, 255), 'black': (0, 0, 0), 'red': (255, 0, 0), 'green': (0, 128, 0),
+    'blue': (0, 0, 255), 'yellow': (255, 255, 0), 'orange': (255, 165, 0), 'purple': (128, 0, 128),
+    'pink': (255, 192, 203), 'brown': (165, 42, 42), 'gray': (128, 128, 128), 'grey': (128, 128, 128),
+    'cyan': (0, 255, 255), 'magenta': (255, 0, 255), 'lime': (0, 255, 0),
+}
+
+
 class DrawingMixin:
     """``execute_draw_*_action`` methods, mixed into ``ActionExecutor``."""
 
@@ -221,6 +229,27 @@ class DrawingMixin:
         })
 
         logger.debug(f"📝 Queued draw_scaled_text: '{text}' at ({x}, {y}) scale ({xscale}, {yscale})")
+    def _explicit_draw_color(self, instance, parameters):
+        """The colour a draw block picked (`color`/`colour`: '#rrggbb' or a basic name), or None.
+
+        The web editor's Draw Rectangle / Draw Circle blocks save the picked colour here; it used to be
+        ignored, so every shape came out in the active draw colour (black)."""
+        raw = parameters.get("color", parameters.get("colour"))
+        if raw in (None, ""):
+            return None
+        value = self._parse_value(raw, instance)
+        if isinstance(value, (tuple, list)) and len(value) >= 3:
+            return tuple(value[:3])
+        text = str(value).strip().lower()
+        if text in _NAMED_COLORS:
+            return _NAMED_COLORS[text]
+        if text.startswith('#') and len(text) == 7:
+            try:
+                return (int(text[1:3], 16), int(text[3:5], 16), int(text[5:7], 16))
+            except ValueError:
+                return None
+        return None
+
     def execute_draw_rectangle_action(self, instance, parameters: Dict[str, Any]):
         """Draw a rectangle (filled or outlined)
 
@@ -243,8 +272,8 @@ class DrawingMixin:
         if isinstance(filled, str):
             filled = filled.lower() in ('true', '1', 'yes')
 
-        # Get drawing color (from instance or default black)
-        color = getattr(instance, 'draw_color', (0, 0, 0))
+        # An explicit colour wins, else the active draw colour (or black)
+        color = self._explicit_draw_color(instance, parameters) or getattr(instance, 'draw_color', (0, 0, 0))
 
         # Queue drawing command for draw event
         if not hasattr(instance, '_draw_queue'):
@@ -323,8 +352,8 @@ class DrawingMixin:
         if isinstance(filled, str):
             filled = filled.lower() in ('true', '1', 'yes')
 
-        # Get drawing color (from instance or default black)
-        color = getattr(instance, 'draw_color', (0, 0, 0))
+        # An explicit colour wins, else the active draw colour (or black)
+        color = self._explicit_draw_color(instance, parameters) or getattr(instance, 'draw_color', (0, 0, 0))
 
         # Queue drawing command for draw event
         if not hasattr(instance, '_draw_queue'):

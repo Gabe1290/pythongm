@@ -3688,7 +3688,7 @@ class GameObject {
                     x2: parseNumParam(params.x2, this, 100),
                     y2: parseNumParam(params.y2, this, 100),
                     filled: params.filled !== false,
-                    color: this.draw_color || game.draw_color || [0, 0, 0],
+                    color: (params.color || params.colour) || this.draw_color || game.draw_color || [0, 0, 0],
                 });
                 break;
 
@@ -3699,7 +3699,7 @@ class GameObject {
                     y: parseNumParam(params.y, this, 0),
                     radius: parseNumParam(params.radius, this, 50),
                     filled: params.filled !== false,
-                    color: this.draw_color || game.draw_color || [0, 0, 0],
+                    color: (params.color || params.colour) || this.draw_color || game.draw_color || [0, 0, 0],
                 });
                 break;
 
