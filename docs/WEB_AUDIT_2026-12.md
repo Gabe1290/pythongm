@@ -44,7 +44,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
   split a `global.x` prefix into a `scope`; the If-condition `variable_compare` branch does not, and both
   desktop (`getattr(instance, variable)`) and HTML5 (`this[variable]`) read 0 for `global.score`. Verify,
   then fix on both.
-- [ ] **F5 Kivy has the same colour gap** (draw_rectangle/circle/ellipse and draw_text ignore `color`).
+- [x] **F5 (58dde71c) Kivy has the same colour gap** (draw_rectangle/circle/ellipse and draw_text ignore `color`).
   Mobile export only; fix after F1 is confirmed on a real browser.
 - [ ] **F6 Check the rest of the block table** value by value against the engine: keyboard event key names,
   `move_grid` directions, `set_sprite` modes (`<self>`), `goto_room`, `if_collision_at` offsets,
