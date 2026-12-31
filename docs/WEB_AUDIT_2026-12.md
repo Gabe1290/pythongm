@@ -40,7 +40,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
   (tests/test_html5_simple_actions.py, verified in Chromium). **Still open, owner to decide:** check_room,
   check_sound, clear_highscore, draw_scaled_text, fill_color, if_can_push, load_game, save_game, set_color,
   show_video, splash_show_image, splash_show_text, check_keys_and_move.
-- [ ] **F4 `if variable` ignores `global.` / `self.` prefixes.** The Set Variable and Test Variable blocks
+- [x] **F4 (044ddc9a) `if variable` ignores `global.` / `self.` prefixes.** The Set Variable and Test Variable blocks
   split a `global.x` prefix into a `scope`; the If-condition `variable_compare` branch does not, and both
   desktop (`getattr(instance, variable)`) and HTML5 (`this[variable]`) read 0 for `global.score`. Verify,
   then fix on both.
