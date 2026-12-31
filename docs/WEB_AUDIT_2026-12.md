@@ -86,7 +86,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
 - [x] Keys missing in some languages, text that overflows, placeholder mismatches. Checked all 10 catalogues (319 keys each: none missing, none extra, no placeholder mismatch, no empty value, every t() key defined); action/event/category names for the 9 other languages (all 128 actions named, choice lists the same length; untranslated parameter labels are only X, Y, URL and similar cognates); the lessons (21 files each in en/fr/de/es; other languages fall back to English); accents look right; 117 node tests (tools/run_web_node_tests.py) pass; no text overflows or page scrolls sideways at 390 and 1280 px in any language. Nothing needed fixing. Not done: a native speaker reading any catalogue.
 
 ## Area 7 — Lessons
-- [ ] Each step still matches the editor (menu names, the Solid tick, block names).
+- [x] Each step still matches the editor. Re-ran the step-by-step follow tests on the current code (lessons 1-4 in English, panel, pictures, zoom, UI-word checks: 49 pass) and compared fr/de/es pages with English by structure (UI words, pictures, list items, headings, links: no difference). Not done: following the lessons in fr/de/es in the browser (only English is followed), and lessons 5-6 are not covered by the follow tests.
 
 ## Needs a human
 - Draw Rectangle / Circle colours in a real browser (F1), the non-solid warning wording, anything on a phone.
