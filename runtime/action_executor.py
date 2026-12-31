@@ -1050,7 +1050,23 @@ class ActionExecutor(DrawingMixin, MovementMixin, ScoreLivesHealthMixin, RoomMix
             if not variable:
                 return False
 
-            current = getattr(instance, variable, 0)
+            # `global.score` / `self.hp` / `other.hp` name their scope, as in Set Variable
+            # (a bare name is this instance's own).
+            scope, _, bare = variable.partition('.') if '.' in variable else ('', '', variable)
+            scope = scope.lower()
+            if scope in ('global', 'self', 'sel', 'other') and bare:
+                if scope == 'global':
+                    gv = getattr(self.game_runner, 'global_variables', None) if self.game_runner else None
+                    current = gv.get(bare, 0) if isinstance(gv, dict) else 0
+                elif scope == 'other':
+                    other = getattr(self, '_collision_other', None)
+                    if other is None:
+                        return False     # no collision partner: nothing to compare
+                    current = getattr(other, bare, 0)
+                else:
+                    current = getattr(instance, bare, 0)
+            else:
+                current = getattr(instance, variable, 0)
             compare_value = self._parse_value(str(value_str), instance)
 
             return self._compare(current, operator, compare_value)

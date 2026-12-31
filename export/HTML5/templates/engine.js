@@ -2035,7 +2035,12 @@ class GameObject {
                     case 'variable_compare': {
                         const variable = params.variable || '';
                         if (!variable) return false;
-                        const current = this[variable] !== undefined ? this[variable] : 0;
+                        // `global.score` / `self.hp` / `other.hp` name their scope, as in Set Variable;
+                        // a bare name is this instance's own.
+                        const where = gmVariableHolders(this, game, {}, variable);
+                        if (where.holders.length === 0) return false;       // `other.` with no collision partner
+                        const held = where.holders[0][where.name];
+                        const current = held !== undefined ? held : 0;
                         // The right-hand side is read as the desktop's _parse_value reads it: a
                         // number stays a number, a name or expression (hp, 2 + 3, "text") is
                         // evaluated in the instance's scope, and anything that is not one is
