@@ -173,3 +173,16 @@ def test_show_video_opens_a_new_tab_for_a_url(page):
     page.evaluate("__do('show_video', {filename: 'https://example.org/v.mp4'})")
     page.evaluate("__do('show_video', {filename: 'javascript:alert(1)'})")
     assert _get(page, "window.__opened") == ["https://example.org/v.mp4"]
+
+
+def test_stop_if_no_keys_with_a_grid_always_stops_and_snaps(page):
+    page.evaluate("(() => { const i = __inst; i.x = 70; i.y = 61; i.hspeed = 4; i.vspeed = 0; "
+                  "window.game.keys.ArrowRight = true; return 0; })()")
+    page.evaluate("__do('stop_if_no_keys', {grid_size: 32})")
+    assert _get(page, "[__inst.x, __inst.y, __inst.hspeed, __inst.vspeed]") == [64, 64, 0, 0]
+
+
+def test_stop_if_no_keys_without_a_grid_keeps_the_old_rule(page):
+    page.evaluate("(() => { const i = __inst; i.x = 70; i.hspeed = 4; window.game.keys.ArrowRight = true; return 0; })()")
+    page.evaluate("__do('stop_if_no_keys', {})")
+    assert _get(page, "[__inst.x, __inst.hspeed]") == [70, 4]

@@ -2947,7 +2947,20 @@ class GameObject {
                 break;
 
             case 'stop_if_no_keys':
-                // Check if any arrow keys are currently pressed
+                // A grid has been defined: the desktop's rule. Always stop and snap to the grid, so
+                // the player halts on every cell and the next key press starts the next cell.
+                if (parseInt(params.grid_size) > 0) {
+                    const cell = parseInt(params.grid_size);
+                    this.hspeed = 0;
+                    this.vspeed = 0;
+                    this.speed = 0;
+                    this.targetX = null;
+                    this.targetY = null;
+                    this.x = Math.round(this.x / cell) * cell;
+                    this.y = Math.round(this.y / cell) * cell;
+                    break;
+                }
+                // No grid: stop only when no arrow key is held
                 const arrowKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
                 const anyArrowKeyPressed = arrowKeys.some(key => game.keys[key]);
 

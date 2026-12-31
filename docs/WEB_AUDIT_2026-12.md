@@ -40,7 +40,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
   (tests/test_html5_simple_actions.py, verified in Chromium). **Second batch done:** check_room, check_sound, if_can_push,
   fill_color, set_color (multiply tint), draw_scaled_text, check_keys_and_move, clear_highscore, save_game /
   load_game (localStorage), splash_show_text, splash_show_image (overlay), show_video (new tab)
-  (tests/test_html5_remaining_actions.py). F3 closed; the F7 grid-movement question is still open.
+  (tests/test_html5_remaining_actions.py). F3 closed;.
 - [x] **F4 (044ddc9a) `if variable` ignores `global.` / `self.` prefixes.** The Set Variable and Test Variable blocks
   split a `global.x` prefix into a `scope`; the If-condition `variable_compare` branch does not, and both
   desktop (`getattr(instance, variable)`) and HTML5 (`this[variable]`) read 0 for `global.score`. Verify,
@@ -57,7 +57,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
     set_sprite (<self>, subimage, speed), jump_to_position relative, destroy/create_instance shapes, and the
     saved then/else forms of test_variable, test_expression and if_condition (all four condition kinds probed
     in Chromium).
-- [ ] **F7 Grid-movement blocks diverge on HTML5.** Desktop's stop_if_no_keys ALWAYS stops and snaps to
+- [x] **F7 Grid-movement blocks diverge on HTML5.** Desktop's stop_if_no_keys ALWAYS stops and snaps to DECIDED + DONE: when a grid_size is defined the desktop rule applies on HTML5 too (always stop, snap); without one the old rule stays.
   grid_size ("stop at every grid cell"); the HTML5 engine stops only when no arrow key is down and ignores
   grid_size. check_keys_and_move has no HTML5 handler at all (part of F3). Decide the intended behaviour
   before changing either target; the maze samples use these.
