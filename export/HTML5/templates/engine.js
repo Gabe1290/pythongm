@@ -89,6 +89,12 @@ const CODE_EVENT_KEYS = {
 };
 const UNSIDED_EVENT_KEYS = { lshift: 'shift', rshift: 'shift', lctrl: 'control', rctrl: 'control', lalt: 'alt', ralt: 'alt' };
 
+// A true/false parameter as the project file may hold it: a boolean, 1/0, or the text 'true'/'false'.
+function gmFlag(value) {
+    if (typeof value === 'string') return ['true', '1', 'yes'].indexOf(value.trim().toLowerCase()) >= 0;
+    return !!value;
+}
+
 function inputKeyName(key) {
     const named = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', ' ': 'space'};
     return named[key] || String(key).toLowerCase();
@@ -473,6 +479,29 @@ function pyPackVars(inst) {
     }
     return out;
 }
+// load_game: put saved instance state back on the room's instances, each saved one onto a different
+// instance of the same object (as the desktop's _restore_instances).
+function applyLoadedInstances(room, list) {
+    if (!room) return;
+    const used = new Set();
+    for (const saved of list) {
+        const inst = room.instances.find(i => !used.has(i) && !i.toDestroy && i.name === saved.object_name);
+        if (!inst) continue;
+        used.add(inst);
+        if (saved.x !== undefined) inst.x = saved.x;
+        if (saved.y !== undefined) inst.y = saved.y;
+        inst.hspeed = saved.hspeed || 0;
+        inst.vspeed = saved.vspeed || 0;
+        inst.visible = saved.visible !== false;
+        inst.image_index = saved.image_index || 0;
+        (Array.isArray(saved.alarm) ? saved.alarm : []).slice(0, 12).forEach((v, n) => { inst.alarms[n] = v; });
+        const vars = saved.custom_vars || {};
+        for (const key of Object.keys(vars)) {
+            if (pyIsAuthorVar(key) && pyIsPlain(vars[key])) inst[key] = vars[key];
+        }
+    }
+}
+
 function pyPackMotion(inst) {
     const out = {};
     for (const key of PY_MOTION_ATTRS) {
@@ -1127,6 +1156,15 @@ function renderDrawCommands(ctx, cmds, game) {
                 ctx.stroke();
                 break;
             }
+            case 'fill': {
+                // fill_color: the whole window, whatever the camera is showing
+                ctx.save();
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.fillStyle = color;
+                ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+                ctx.restore();
+                break;
+            }
             case 'text':
             case 'scaled_text': {
                 ctx.fillStyle = color;
@@ -1323,6 +1361,7 @@ class GameObject {
         this.image_index = 0.0;
         this.image_speed = 1.0;
         this.image_alpha = 1.0;    // set_alpha: 0 = invisible, 1 = opaque
+        this.image_blend = null;   // set_color: [r, g, b] the sprite is multiplied by (null = none)
         this.x = x;
         this.y = y;
         this.sprite = null;
@@ -1926,6 +1965,8 @@ class GameObject {
                                 actionType === 'test_chance' ||
                                 actionType === 'test_question' ||
                                 actionType === 'check_empty' ||
+                                actionType === 'check_room' ||
+                                actionType === 'check_sound' ||
                                 actionType === 'check_collision');
     }
 
@@ -2145,6 +2186,76 @@ class GameObject {
                     default:
                         return false;
                 }
+            }
+
+            case 'check_room': {
+                // Is this the named room? `__current__`, `__next__` and `__prev__` name a room by place.
+                const notFlag = gmFlag(params.not_flag);
+                let wanted = String(params.room || '');
+                if (!wanted || !game.currentRoom) return !notFlag;
+                if (wanted === '__current__' || wanted === '__next__' || wanted === '__prev__') {
+                    const names = Object.keys(game.rooms);
+                    const at = names.indexOf(game.currentRoom.name);
+                    wanted = wanted === '__current__' ? game.currentRoom.name
+                        : (wanted === '__next__' ? names[at + 1] : names[at - 1]) || '';
+                }
+                const inRoom = game.currentRoom.name === wanted;
+                return notFlag ? !inRoom : inRoom;
+            }
+
+            case 'check_sound': {
+                // Is the named sound playing right now?
+                const notFlag = gmFlag(params.not_flag);
+                const name = String(params.sound || '');
+                if (!name) return !notFlag;
+                const playing = ((game._audioPool && game._audioPool[name]) || []).some(a => !a.paused && !a.ended);
+                return notFlag ? !playing : playing;
+            }
+
+            case 'if_can_push': {
+                // Sokoban-style: can the box (the collision partner) be pushed one cell the way the
+                // mover is heading? Mirrors the desktop's execute_if_can_push_action.
+                const other = this._collision_other;
+                if (!other) return false;
+                const gridCell = 32;
+                const motionOf = (o) => {
+                    if (o.hspeed || o.vspeed) return [o.hspeed, o.vspeed];
+                    if (o.targetX !== null && o.targetX !== undefined) return [o.targetX - o.x, o.targetY - o.y];
+                    return [0, 0];
+                };
+                let mover = this, target = other;
+                let [dx, dy] = motionOf(this);
+                if (!dx && !dy) {
+                    // the event is on the box: the partner is the one moving
+                    [dx, dy] = motionOf(other);
+                    if (!dx && !dy) return false;
+                    mover = other; target = this;
+                }
+                const pushDx = dx > 0 ? gridCell : (dx < 0 ? -gridCell : 0);
+                const pushDy = dy > 0 ? gridCell : (dy < 0 ? -gridCell : 0);
+                const behindX = target.x + pushDx, behindY = target.y + pushDy;
+                let canPush = !target.checkCollisionAt(behindX, behindY, game);
+                if (canPush && game.currentRoom) {
+                    // an object the mover has a collision event with (a box, a store) also blocks
+                    const behindRect = target.boxAt(behindX, behindY);
+                    for (const key of Object.keys(mover.events || {})) {
+                        if (key.indexOf('collision_with_') !== 0) continue;
+                        const blockerName = key.slice('collision_with_'.length);
+                        const blocked = game.currentRoom.instances.some(o =>
+                            o !== mover && o !== target && !o.toDestroy && o.name === blockerName &&
+                            target.rectsCollide(behindRect, o.getBoundingBox()));
+                        if (blocked) { canPush = false; break; }
+                    }
+                }
+                if (canPush) {
+                    if (params.then_action === 'push_and_move') { target.x += pushDx; target.y += pushDy; }
+                } else if (params.else_action === 'stop_movement') {
+                    mover.hspeed = 0;
+                    mover.vspeed = 0;
+                    mover.targetX = null;
+                    mover.targetY = null;
+                }
+                return canPush;
             }
 
             case 'test_alignment': {
@@ -3354,6 +3465,134 @@ class GameObject {
                 break;
             }
 
+            // --- The remaining catalogue actions (web audit F3, second batch) ----
+
+            case 'fill_color': {
+                const c = String(params.color === undefined ? '#000000' : params.color).trim();
+                const m = /^#([0-9a-f]{6})$/i.exec(c);
+                const rgb = m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)]
+                              : [0, 0, 0];
+                this._draw_queue.push({ type: 'fill', color: rgb });
+                break;
+            }
+
+            case 'set_color': {
+                // Blend colour (multiplied into the sprite) and transparency.
+                const c = String(params.color === undefined ? '#FFFFFF' : params.color).trim();
+                const m = /^#([0-9a-f]{6})$/i.exec(c);
+                const rgb = m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)]
+                              : [255, 255, 255];
+                this.image_blend = (rgb[0] === 255 && rgb[1] === 255 && rgb[2] === 255) ? null : rgb;
+                const a = parseNumParam(params.alpha, this, 1.0);
+                this.image_alpha = isNaN(a) ? 1.0 : Math.max(0, Math.min(1, a));
+                break;
+            }
+
+            case 'check_keys_and_move': {
+                // Grid movement: on a grid cell, set off in the direction of a held arrow key.
+                const cell = parseInt(params.grid_size) || 32;
+                const speed = parseFloat(params.speed);
+                const step = isNaN(speed) ? 4 : speed;
+                if (this.x % cell !== 0 || this.y % cell !== 0) break;
+                const held = game.keys || {};
+                if (held.ArrowRight) { this.hspeed = step; this.vspeed = 0; }
+                else if (held.ArrowLeft) { this.hspeed = -step; this.vspeed = 0; }
+                else if (held.ArrowUp) { this.hspeed = 0; this.vspeed = -step; }
+                else if (held.ArrowDown) { this.hspeed = 0; this.vspeed = step; }
+                break;
+            }
+
+            case 'clear_highscore':
+                // The web game keeps no table between visits; forget anything it might hold.
+                game.highscores = [];
+                try { localStorage.removeItem(game.saveKey('highscores')); } catch (e) { /* storage unavailable */ }
+                break;
+
+            case 'save_game': {
+                const room = game.currentRoom;
+                const data = {
+                    version: '1.0',
+                    current_room: room ? room.name : null,
+                    score: game.score, lives: game.lives, health: game.health,
+                    global_variables: Object.assign({}, game.globalVariables),
+                    instances: room ? room.instances.filter(i => !i.toDestroy).map(i => ({
+                        object_name: i.name, x: i.x, y: i.y, hspeed: i.hspeed, vspeed: i.vspeed,
+                        alarm: Array.from(i.alarms), visible: i.visible, image_index: i.image_index,
+                        custom_vars: pyPackVars(i),
+                    })) : [],
+                };
+                try {
+                    localStorage.setItem(game.saveKey(params.filename), JSON.stringify(data));
+                } catch (e) {
+                    console.warn('save_game failed:', e);
+                }
+                break;
+            }
+
+            case 'load_game': {
+                let data = null;
+                try {
+                    const text = localStorage.getItem(game.saveKey(params.filename));
+                    data = text ? JSON.parse(text) : null;
+                } catch (e) {
+                    console.warn('load_game: unreadable save:', e);
+                }
+                if (!data || typeof data !== 'object') {
+                    console.warn('load_game: no save found');
+                    break;
+                }
+                game.score = data.score !== undefined ? data.score : 0;
+                game.lives = data.lives !== undefined ? data.lives : 3;
+                game.health = data.health !== undefined ? data.health : 100;
+                game.globalVariables = data.global_variables || {};
+                const savedRoom = data.current_room;
+                const list = Array.isArray(data.instances) ? data.instances : [];
+                if (savedRoom && game.currentRoom && savedRoom !== game.currentRoom.name) {
+                    if (game.rooms[savedRoom]) {
+                        // the new room builds first; its create events run, then the saved state goes on top
+                        game._pendingLoadInstances = list;
+                        game.changeRoom(savedRoom);
+                    } else {
+                        console.warn(`load_game: saved room '${savedRoom}' not found`);
+                    }
+                } else {
+                    applyLoadedInstances(game.currentRoom, list);
+                }
+                break;
+            }
+
+            case 'splash_show_text': {
+                let text = params.text === undefined ? '' : String(params.text);
+                if (text.length >= 2 && text.startsWith('"') && text.endsWith('"')) text = text.slice(1, -1);
+                if (text) game.modalAlert(text);
+                break;
+            }
+
+            case 'splash_show_image': {
+                const name = String(params.image || '').trim();
+                const img = name && game.sprites ? game.sprites[name] : null;
+                if (!img) {
+                    console.warn(`splash_show_image: sprite not found: ${name}`);
+                    break;
+                }
+                game.showSplashImage(name, img);
+                break;
+            }
+
+            case 'show_video': {
+                // The desktop hands the file to the system player; a web page opens it in a new tab.
+                const file = String(params.filename || '').trim();
+                if (!file) break;
+                let url = '';
+                try { url = new URL(file, window.location.href).href; } catch (e) { url = ''; }
+                if (!/^(https?|file):/i.test(url)) {
+                    console.warn(`show_video: cannot open ${file}`);
+                    break;
+                }
+                try { window.open(url, '_blank', 'noopener'); } catch (e) { console.warn('show_video failed:', e); }
+                break;
+            }
+
             // --- Simple appearance / room / sound actions (web audit F3) ----
             // Each mirrors the desktop runtime's execute_<name>_action.
 
@@ -3722,7 +3961,8 @@ class GameObject {
                 });
                 break;
 
-            case 'draw_text': {
+            case 'draw_text':
+            case 'draw_scaled_text': {
                 // A bare "global.<name>" reference resolves to that global's
                 // value (matching desktop's _parse_value, which routes
                 // draw_text's text through the same dotted-scope resolution
@@ -3772,7 +4012,9 @@ class GameObject {
                     }
                 }
                 this._draw_queue.push({
-                    type: 'text',
+                    type: actionType === 'draw_scaled_text' ? 'scaled_text' : 'text',
+                    xscale: parseNumParam(params.xscale, this, 1),
+                    yscale: parseNumParam(params.yscale, this, 1),
                     text: String(text),
                     x: parseNumParam(params.x, this, this.x),
                     y: parseNumParam(params.y, this, this.y),
@@ -4451,10 +4693,38 @@ class GameObject {
         if (this.image_alpha !== undefined && this.image_alpha < 1) {
             ctx.save();
             ctx.globalAlpha *= Math.max(0, this.image_alpha);
-            try { this._renderSprite(ctx); } finally { ctx.restore(); }
+            try { this._renderMaybeTinted(ctx); } finally { ctx.restore(); }
         } else {
-            this._renderSprite(ctx);
+            this._renderMaybeTinted(ctx);
         }
+    }
+
+    // set_color: the sprite multiplied by a blend colour. The tinted picture is built once per colour
+    // and swapped in for the draw, so frame strips, origin and scale all work as for a plain sprite.
+    _renderMaybeTinted(ctx) {
+        const blend = this.image_blend;
+        if (!blend || !this.sprite || !this.sprite.complete || typeof document === 'undefined') {
+            this._renderSprite(ctx);
+            return;
+        }
+        const key = blend.join(',') + '|' + (this.sprite.src || '');
+        if (!this._tint || this._tint.key !== key) {
+            const canvas = document.createElement('canvas');
+            canvas.width = this.sprite.width;
+            canvas.height = this.sprite.height;
+            const c = canvas.getContext('2d');
+            c.drawImage(this.sprite, 0, 0);
+            c.globalCompositeOperation = 'multiply';
+            c.fillStyle = `rgb(${blend[0]},${blend[1]},${blend[2]})`;
+            c.fillRect(0, 0, canvas.width, canvas.height);
+            c.globalCompositeOperation = 'destination-in';     // keep the sprite's own transparency
+            c.drawImage(this.sprite, 0, 0);
+            canvas.complete = true;
+            this._tint = { key, canvas };
+        }
+        const original = this.sprite;
+        this.sprite = this._tint.canvas;
+        try { this._renderSprite(ctx); } finally { this.sprite = original; }
     }
 
     _renderSprite(ctx) {
@@ -4955,6 +5225,13 @@ class GameRoom {
                 inst.triggerCreateEvent(game);
             }
         });
+
+        // 0a. A loaded game's saved instance state goes on top of the freshly created room.
+        if (game && game._pendingLoadInstances) {
+            const saved = game._pendingLoadInstances;
+            game._pendingLoadInstances = null;
+            applyLoadedInstances(this, saved);
+        }
 
         // 0b. game_start fires once per game, after the first room's create
         // events (IDE-runtime order) — authored startup setup like lives /
@@ -5801,6 +6078,47 @@ class Game {
         this.releaseHeldKeys();
         this.forgetMouseButtons();
         return answer;
+    }
+
+    // Where a save lives in the browser: one entry per game and file name.
+    saveKey(filename) {
+        const info = (typeof gameData !== 'undefined' && gameData) ? gameData : {};
+        let file = String(filename === undefined || filename === '' ? 'savegame.sav' : filename);
+        if (file.length >= 2 && file.startsWith('"') && file.endsWith('"')) file = file.slice(1, -1);
+        return 'pygm_' + String(info.name || 'game') + '_' + file;
+    }
+
+    // splash_show_image: the sprite (first frame) full window on black until a key, click or touch. The
+    // game stands still meanwhile, as the desktop's blocking splash does.
+    showSplashImage(name, img) {
+        if (typeof document === 'undefined' || this._splash) return;
+        const frames = (this.makeSpriteInfo ? (this.makeSpriteInfo(name) || {}).frames : 1) || 1;
+        const frameWidth = Math.max(1, Math.floor(img.width / frames));
+        const canvas = document.createElement('canvas');
+        canvas.width = frameWidth;
+        canvas.height = img.height;
+        canvas.getContext('2d').drawImage(img, 0, 0, frameWidth, img.height, 0, 0, frameWidth, img.height);
+        canvas.style.cssText = 'max-width:100%;max-height:100%;image-rendering:pixelated';
+        const overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed;inset:0;background:#000;display:flex;align-items:center;'
+            + 'justify-content:center;z-index:2147483647;cursor:pointer';
+        overlay.appendChild(canvas);
+        document.body.appendChild(overlay);
+        this._splash = overlay;
+        this._sleepUntil = Infinity;
+        const close = () => {
+            if (!this._splash) return;
+            window.removeEventListener('keydown', close, true);
+            overlay.remove();
+            this._splash = null;
+            this._sleepUntil = 0;
+            this.releaseHeldKeys();
+            this.forgetMouseButtons();
+        };
+        overlay.addEventListener('pointerdown', close);
+        // a key already held when the splash opens must not dismiss it at once
+        setTimeout(() => { if (this._splash) window.addEventListener('keydown', close, true); }, 200);
+        this._splashClose = close;
     }
 
     setupKeyboard() {

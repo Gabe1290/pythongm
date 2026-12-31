@@ -81,7 +81,7 @@ def test_html5_set_draw_font_stores_halign_and_valign():
 
 
 def test_html5_draw_text_forwards_halign_valign_into_the_queued_command():
-    m = re.search(r"case 'draw_text': \{(.*?)\n            \}", ENGINE, re.S)
+    m = re.search(r"case 'draw_text':\n\s+case 'draw_scaled_text': \{(.*?)\n            \}", ENGINE, re.S)
     assert m
     body = m.group(1)
     assert "halign: this.draw_halign || 'left'" in body

@@ -23,7 +23,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
 - [x] **F2 Rectangle corner built by gluing strings.** `x2 = X + WIDTH` used JS `+` on values that can be
   expression strings (`"global.score" + 100` -> `"global.score100"`). New `addOperands` (`030ae74b`) in
   `editors/object_editor/blockly/blockly_generators.js`.
-- [~] **F3 Catalogue actions the HTML5 engine does not handle at all** (the engine only logs
+- [x] **F3 Catalogue actions the HTML5 engine does not handle at all** (the engine only logs
   `Unknown action` to the console, so the block silently does nothing in Play). Not filtered out of
   `web/data/actions.json`. Verified by text search of engine.js, export_html5.js and the exporter:
   `check_room`, `check_sound`, `clear_highscore`, `draw_scaled_text`, `fill_color`, `if_can_push`,
@@ -37,9 +37,10 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
   `stop_sound` against the audio plugin first (they may be handled elsewhere).
   **First batch done (2c7a3717):** set_alpha, set_image_index, set_image_speed, start_animation,
   stop_animation, wrap_around_room, stop_sound, set_volume, set_room_caption, show_info, open_webpage
-  (tests/test_html5_simple_actions.py, verified in Chromium). **Still open, owner to decide:** check_room,
-  check_sound, clear_highscore, draw_scaled_text, fill_color, if_can_push, load_game, save_game, set_color,
-  show_video, splash_show_image, splash_show_text, check_keys_and_move.
+  (tests/test_html5_simple_actions.py, verified in Chromium). **Second batch done:** check_room, check_sound, if_can_push,
+  fill_color, set_color (multiply tint), draw_scaled_text, check_keys_and_move, clear_highscore, save_game /
+  load_game (localStorage), splash_show_text, splash_show_image (overlay), show_video (new tab)
+  (tests/test_html5_remaining_actions.py). F3 closed; the F7 grid-movement question is still open.
 - [x] **F4 (044ddc9a) `if variable` ignores `global.` / `self.` prefixes.** The Set Variable and Test Variable blocks
   split a `global.x` prefix into a `scope`; the If-condition `variable_compare` branch does not, and both
   desktop (`getattr(instance, variable)`) and HTML5 (`this[variable]`) read 0 for `global.score`. Verify,

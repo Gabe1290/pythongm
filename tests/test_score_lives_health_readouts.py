@@ -118,7 +118,7 @@ def test_html5_set_variable_resolves_bare_score_lives_health():
 
 
 def test_html5_draw_text_resolves_bare_global_reference():
-    m = re.search(r"case 'draw_text': \{(.*?)\n            \}", ENGINE, re.S)
+    m = re.search(r"case 'draw_text':(?:\n\s+case 'draw_scaled_text':)? \{(.*?)\n            \}", ENGINE, re.S)
     assert m, "draw_text case not found"
     body = m.group(1)
     assert r"^global\.(\w+)$" in body
@@ -126,7 +126,7 @@ def test_html5_draw_text_resolves_bare_global_reference():
 
 
 def test_html5_draw_text_resolves_sum_of_globals():
-    m = re.search(r"case 'draw_text': \{(.*?)\n            \}", ENGINE, re.S)
+    m = re.search(r"case 'draw_text':(?:\n\s+case 'draw_scaled_text':)? \{(.*?)\n            \}", ENGINE, re.S)
     assert m
     body = m.group(1)
     assert "global\\.\\w+(\\s*\\+\\s*global\\.\\w+)+" in body

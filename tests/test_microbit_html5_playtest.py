@@ -29,7 +29,7 @@ ENGINE = (ROOT / "export" / "HTML5" / "templates" / "engine.js").read_text(encod
 def test_draw_text_honours_an_explicit_colour():
     """The same bug desktop had (fixed 2026-09-04): the colour an author set on
     draw_text was dropped, so white help text on a dark room drew black."""
-    body = ENGINE[ENGINE.index("case 'draw_text': {"):ENGINE.index("case 'draw_lives':")]
+    body = ENGINE[ENGINE.index("case 'draw_text':"):ENGINE.index("case 'draw_lives':")]
     assert "(params.color || params.colour) || this.draw_color" in body
 
 

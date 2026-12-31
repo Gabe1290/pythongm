@@ -99,7 +99,7 @@ def test_html5_restart_game_no_longer_reloads_the_page():
 
 
 def test_html5_draw_text_bare_global_defaults_to_zero_when_unset():
-    m = re.search(r"case 'draw_text': \{(.*?)\n            \}", ENGINE, re.S)
+    m = re.search(r"case 'draw_text':(?:\n\s+case 'draw_scaled_text':)? \{(.*?)\n            \}", ENGINE, re.S)
     assert m
     body = m.group(1)
     assert "gmatch[1] in game.globalVariables)\n" in body or "gmatch[1] in game.globalVariables)" in body

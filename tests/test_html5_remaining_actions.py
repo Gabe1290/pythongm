@@ -1,0 +1,175 @@
+"""HTML5 engine: the last 13 catalogue actions that had no handler (web audit F3, second batch).
+
+check_room, check_sound, if_can_push (questions); fill_color, set_color, draw_scaled_text,
+check_keys_and_move, clear_highscore, save_game, load_game, splash_show_text, splash_show_image,
+show_video (actions). Structure always; behaviour in a real Chromium on the dev box.
+"""
+import sys
+import tempfile
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+ENGINE = (ROOT / "export" / "HTML5" / "templates" / "engine.js").read_text(encoding="utf-8").replace("\r\n", "\n")
+NAMES = ["check_room", "check_sound", "if_can_push", "fill_color", "set_color", "draw_scaled_text",
+         "check_keys_and_move", "clear_highscore", "save_game", "load_game", "splash_show_text",
+         "splash_show_image", "show_video"]
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_engine_has_a_case_for_it(name):
+    assert f"case '{name}'" in ENGINE
+
+
+def test_web_runtime_copy_has_them_too():
+    web = (ROOT / "web" / "data" / "runtime" / "engine.js").read_text(encoding="utf-8")
+    for name in NAMES:
+        assert f"case '{name}'" in web, name
+
+
+@pytest.fixture(scope="module")
+def browser():
+    sync_api = pytest.importorskip("playwright.sync_api")
+    with sync_api.sync_playwright() as pw:
+        try:
+            chromium = pw.chromium.launch()
+        except Exception as exc:
+            pytest.skip(f"no Chromium: {exc}")
+        yield chromium
+        chromium.close()
+
+
+@pytest.fixture()
+def page(browser):
+    from export.HTML5.html5_exporter import HTML5Exporter
+    out = Path(tempfile.mkdtemp(prefix="html5_rem_")) / "out"
+    out.mkdir(parents=True)
+    assert HTML5Exporter().export(ROOT / "examples" / "maze_1", out)
+    pg = browser.new_page(viewport={"width": 900, "height": 700})
+    pg.goto(next(out.glob("*.html")).as_uri())
+    pg.wait_for_function("window.game && window.game.currentRoom && window.game.currentRoom.instances.filter(i => i.sprite).length > 10",
+                         timeout=20000)
+    pg.evaluate("""(() => {
+        window.__inst = window.game.currentRoom.instances.find(i => i.sprite && i.sprite.complete && !i.toDestroy);
+        window.__do = (action, parameters) => window.__inst.executeAction({action, parameters: parameters || {}}, window.game);
+        window.__cond = (action, parameters) => window.__inst.evaluateCondition({action, parameters: parameters || {}}, window.game);
+        return 0;
+    })()""")
+    yield pg
+    pg.close()
+
+
+def _get(page, expr):
+    return page.evaluate(f"(() => {{ return {expr}; }})()")
+
+
+def test_check_room(page):
+    name = _get(page, "window.game.currentRoom.name")
+    assert _get(page, f"__cond('check_room', {{room: '{name}'}})") is True
+    assert _get(page, f"__cond('check_room', {{room: '{name}', not_flag: true}})") is False
+    assert _get(page, "__cond('check_room', {room: 'no_such_room'})") is False
+    assert _get(page, "__cond('check_room', {room: '__current__'})") is True
+
+
+def test_check_sound(page):
+    assert _get(page, "__cond('check_sound', {sound: 'nothing'})") is False
+    assert _get(page, "__cond('check_sound', {sound: 'nothing', not_flag: true})") is True
+    page.evaluate("window.game._audioPool = {snd: [{paused: false, ended: false}]}")
+    assert _get(page, "__cond('check_sound', {sound: 'snd'})") is True
+    page.evaluate("window.game._audioPool = {snd: [{paused: true, ended: false}]}")
+    assert _get(page, "__cond('check_sound', {sound: 'snd'})") is False
+
+
+def test_both_questions_are_recognised_as_conditions(page):
+    assert _get(page, "GameObject.isConditionalAction('check_room')") is True
+    assert _get(page, "GameObject.isConditionalAction('check_sound')") is True
+
+
+def test_fill_color_queues_a_fill_and_set_color_tints(page):
+    page.evaluate("__do('fill_color', {color: '#FF8000'})")
+    assert _get(page, "__inst._draw_queue.slice(-1)[0].type") == "fill"
+    assert _get(page, "__inst._draw_queue.slice(-1)[0].color") == [255, 128, 0]
+    page.evaluate("__do('fill_color', {color: 'junk'})")
+    assert _get(page, "__inst._draw_queue.slice(-1)[0].color") == [0, 0, 0]
+    page.evaluate("__do('set_color', {color: '#FF0000', alpha: 0.5})")
+    assert _get(page, "__inst.image_blend") == [255, 0, 0]
+    assert _get(page, "__inst.image_alpha") == 0.5
+    page.evaluate("__do('set_color', {color: '#FFFFFF', alpha: 1})")
+    assert _get(page, "__inst.image_blend") is None
+
+
+def test_the_tint_really_changes_the_pixels(page):
+    page.evaluate("""(() => { const c = document.createElement('canvas'); c.width = c.height = 64;
+        window.__c = c; return 0; })()""")
+    def draw():
+        return page.evaluate("""(() => { const c = window.__c, x = c.getContext('2d');
+            x.clearRect(0, 0, 64, 64); const i = window.__inst; const sx = i.x, sy = i.y;
+            i.x = 0; i.y = 0; i.render(x); i.x = sx; i.y = sy;
+            const d = x.getImageData(0, 0, 64, 64).data; let r = 0, g = 0, n = 0;
+            for (let k = 0; k < d.length; k += 4) if (d[k + 3] > 200) { r += d[k]; g += d[k + 1]; n++; }
+            return [r, g, n]; })()""")
+    plain = draw()
+    assert plain[2] > 0
+    page.evaluate("__do('set_color', {color: '#FF0000'})")
+    tinted = draw()
+    assert tinted[2] == plain[2]          # the sprite's own transparency is kept
+    assert tinted[1] < plain[1] * 0.2     # green is gone
+
+
+def test_draw_scaled_text(page):
+    page.evaluate("__do('draw_scaled_text', {x: 5, y: 6, text: 'Hi', xscale: 2, yscale: 3})")
+    cmd = _get(page, "__inst._draw_queue.slice(-1)[0]")
+    assert cmd["type"] == "scaled_text" and cmd["text"] == "Hi"
+    assert (cmd["xscale"], cmd["yscale"], cmd["x"], cmd["y"]) == (2, 3, 5, 6)
+
+
+def test_check_keys_and_move(page):
+    page.evaluate("(() => { const i = __inst; i.x = 64; i.y = 64; i.hspeed = 0; i.vspeed = 0; return 0; })()")
+    page.evaluate("window.game.keys.ArrowUp = true; window.game.keys.ArrowLeft = true")
+    page.evaluate("__do('check_keys_and_move', {grid_size: 32, speed: 4})")
+    assert _get(page, "[__inst.hspeed, __inst.vspeed]") == [-4, 0]        # left beats up
+    page.evaluate("window.game.keys.ArrowLeft = false; __inst.hspeed = 0; __inst.x = 70")
+    page.evaluate("__do('check_keys_and_move', {grid_size: 32, speed: 4})")
+    assert _get(page, "[__inst.hspeed, __inst.vspeed]") == [0, 0]         # off the grid: nothing
+
+
+def test_save_and_load_game(page):
+    page.evaluate("(() => { const g = window.game; g.score = 42; g.lives = 2; g.globalVariables.k = 7; "
+                  "__inst.x = 96; __inst.y = 128; return 0; })()")
+    page.evaluate("__do('save_game', {filename: 'a.sav'})")
+    page.evaluate("(() => { const g = window.game; g.score = 0; g.lives = 9; g.globalVariables.k = 0; "
+                  "__inst.x = 1; __inst.y = 2; return 0; })()")
+    page.evaluate("__do('load_game', {filename: 'a.sav'})")
+    assert _get(page, "[window.game.score, window.game.lives, window.game.globalVariables.k]") == [42, 2, 7]
+    assert _get(page, "[__inst.x, __inst.y]") == [96, 128]
+
+
+def test_load_without_a_save_changes_nothing(page):
+    page.evaluate("window.game.score = 5")
+    page.evaluate("__do('load_game', {filename: 'never_saved.sav'})")
+    assert _get(page, "window.game.score") == 5
+
+
+def test_splash_text_uses_a_dialog_and_clear_highscore_is_harmless(page):
+    page.evaluate("(() => { window.__said = []; window.game.modalAlert = t => window.__said.push(t); return 0; })()")
+    page.evaluate("__do('splash_show_text', {text: 'Hello'})")
+    assert _get(page, "window.__said") == ["Hello"]
+    page.evaluate("__do('clear_highscore', {})")
+
+
+def test_splash_image_shows_and_a_click_closes_it(page):
+    name = _get(page, "Object.keys(window.game.sprites)[0]")
+    page.evaluate(f"__do('splash_show_image', {{image: '{name}'}})")
+    assert _get(page, "!!window.game._splash") is True
+    page.mouse.click(10, 10)
+    page.wait_for_function("!window.game._splash")
+
+
+def test_show_video_opens_a_new_tab_for_a_url(page):
+    page.evaluate("(() => { window.__opened = []; window.open = u => { window.__opened.push(u); }; return 0; })()")
+    page.evaluate("__do('show_video', {filename: 'https://example.org/v.mp4'})")
+    page.evaluate("__do('show_video', {filename: 'javascript:alert(1)'})")
+    assert _get(page, "window.__opened") == ["https://example.org/v.mp4"]

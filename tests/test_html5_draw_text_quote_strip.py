@@ -27,7 +27,7 @@ ENGINE = (REPO_ROOT / "export" / "HTML5" / "templates" / "engine.js").read_text(
 
 
 def test_draw_text_strips_a_wrapping_quote_pair():
-    m = re.search(r"case 'draw_text': \{(.*?)\n            \}", ENGINE, re.S)
+    m = re.search(r"case 'draw_text':(?:\n\s+case 'draw_scaled_text':)? \{(.*?)\n            \}", ENGINE, re.S)
     assert m
     body = m.group(1)
     assert "text.startsWith('\"') && text.endsWith('\"')" in body
