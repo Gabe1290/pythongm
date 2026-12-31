@@ -80,7 +80,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
 - [x] Zip round trip on every supported example (tests/test_web_sample_roundtrip.py: maze_1-4, plateforme_1-3, views_1-2, sky_strike_1 open, play, open every editor, save, and tools/compare_projects finds no difference, desktop loader included). Found: maze_2-4 and treasure were listed as unsupported ("uses fonts/scripts") although the web editor has font and script editors; now supported. Not run: examples that need Python (match3, treasure), the Firefox/WebKit round trips.
 
 ## Area 5 — Phone behaviour
-- [ ] Touch controls, drawers, the offline/install features. Needs a human on a real phone for feel.
+- [x] Touch controls, drawers, the offline/install features. Checked in an emulated phone: every bound key gets a working button (modifiers, F-keys, numpad, Tab...). Found + fixed: a game that moves with W A S D only got a d-pad that pressed the arrow keys, so nothing moved (the d-pad now also presses the letter when only the letter is bound). Feel on a real phone still needs a human. Pre-existing failures: test_web_touch_controls_on_phone desktop-layout cases (2).
 
 ## Area 6 — Translations
 - [ ] Keys missing in some languages, text that overflows, placeholder mismatches.

@@ -6215,12 +6215,28 @@ class Game {
             this.keysReleased[jsKey] = true;
         };
 
+        // A project that moves with W A S D only (no arrow-key event anywhere) would never see the d-pad's arrow
+        // keys, so each direction also presses its letter -- but only then, so a game binding both does not
+        // get every move twice.
+        const bound = new Set();
+        const data = typeof gameData !== 'undefined' ? gameData : this.gameData;      // loadGame may not have run yet
+        const objects = (data && data.assets && data.assets.objects) || {};
+        for (const obj of Object.values(objects)) {
+            const events = (obj && obj.events) || {};
+            for (const name of ['keyboard', 'keyboard_press', 'keyboard_release']) {
+                for (const key of Object.keys(events[name] || {})) bound.add(String(key).toLowerCase());
+            }
+        }
+        const LETTER_FOR = { left: 'a', right: 'd', up: 'w', down: 's' };
+
         panel.querySelectorAll('[data-key]').forEach((btn) => {
             const canonical = btn.getAttribute('data-key');
             const jsKey = CANONICAL_TO_JS_KEY[canonical] || canonical;
+            const letter = LETTER_FOR[canonical];
+            const alsoLetter = letter && bound.has(letter) && !bound.has(canonical) ? letter : null;
 
-            const onPress = (e) => { e.preventDefault(); press(jsKey); };
-            const onRelease = (e) => { e.preventDefault(); release(jsKey); };
+            const onPress = (e) => { e.preventDefault(); press(jsKey); if (alsoLetter) press(alsoLetter); };
+            const onRelease = (e) => { e.preventDefault(); release(jsKey); if (alsoLetter) release(alsoLetter); };
 
             btn.addEventListener('touchstart', onPress, { passive: false });
             btn.addEventListener('touchend', onRelease, { passive: false });
