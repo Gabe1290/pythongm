@@ -623,6 +623,10 @@ def _extension_codegen():
     return _EXTENSION_CODEGEN
 
 class ActionCodeGenerator:
+    # Font assets as {name: (size, bold, italic)}, set by the exporter before it generates code. A Kivy export cannot
+    # load an installed family by name, so size and style are what a Font asset gives a game there.
+    font_styles = {}
+
     """
     Handles proper code generation with indentation tracking for block-based actions.
 
@@ -1976,7 +1980,7 @@ class ActionCodeGenerator:
             return ("from main import get_game_app as _ga; "
                     f"self._draw_queue.append(dict(type='text', "
                     f"text={caption!r} + str(_ga().score if _ga() else 0), "
-                    f"x={x}, y={y}, "
+                    f"x={x}, y={y}, font=getattr(self, 'draw_font_style', None), "
                     "color=getattr(self, 'draw_color', None) or (255, 255, 255)))")
 
         elif action_type == 'draw_text':
@@ -1995,7 +1999,7 @@ class ActionCodeGenerator:
             else:
                 drawn = repr(text)
             return (f"self._draw_queue.append(dict(type='text', text={drawn}, "
-                    f"x={x}, y={y}, "
+                    f"x={x}, y={y}, font=getattr(self, 'draw_font_style', None), "
                     f"color={_color_code(params)}))")
 
         elif action_type == 'draw_lives':
@@ -2083,7 +2087,7 @@ class ActionCodeGenerator:
             var_name = str(params.get('variable', '') or '')
             expr = _resolve_instance_names(var_name) if var_name else "''"
             return (f"self._draw_queue.append(dict(type='text', text=str({expr}), "
-                    f"x={x}, y={y}, "
+                    f"x={x}, y={y}, font=getattr(self, 'draw_font_style', None), "
                     "color=getattr(self, 'draw_color', None) or (0, 0, 0)))")
 
 
@@ -2125,7 +2129,9 @@ class ActionCodeGenerator:
         elif action_type == 'set_draw_font':
             # Stored for parity; the renderer uses one font, same as the
             # pygame runtime's _draw_text.
-            return f"self.draw_font = {str(params.get('font', ''))!r}"
+            font_name = str(params.get('font', ''))
+            style = self.font_styles.get(font_name)
+            return f"self.draw_font = {font_name!r}; self.draw_font_style = {style!r}"
 
         # INSTANCE CREATION / DESTRUCTION CLUSTER
         elif action_type == 'create_moving_instance':
@@ -2265,7 +2271,7 @@ class ActionCodeGenerator:
             xscale = _num_code(params.get('xscale', 1.0), 1.0)
             yscale = _num_code(params.get('yscale', 1.0), 1.0)
             return (f"self._draw_queue.append(dict(type='scaled_text', text={text!r}, "
-                    f"x={x}, y={y}, xscale={xscale}, yscale={yscale}, "
+                    f"x={x}, y={y}, xscale={xscale}, yscale={yscale}, font=getattr(self, 'draw_font_style', None), "
                     "color=getattr(self, 'draw_color', None) or (0, 0, 0)))")
 
         elif action_type == 'fill_color':

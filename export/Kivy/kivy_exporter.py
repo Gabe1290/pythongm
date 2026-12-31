@@ -176,6 +176,11 @@ class KivyExporter:
         self.project_path = Path(project_path)
         self.output_path = Path(output_path)
         self.grid_size = 32  # Default grid size for snapping
+        # Font assets -> (size, bold, italic) for set_draw_font (Kivy cannot load an installed family by name).
+        ActionCodeGenerator.font_styles = {
+            name: (int(data.get('size') or 12), bool(data.get('bold')), bool(data.get('italic')))
+            for name, data in project_data.get('assets', {}).get('fonts', {}).items() if isinstance(data, dict)
+        }
         # sprite_name -> exported asset path, so the set_sprite action can
         # resolve a sprite by name. Sprites are copied to
         # assets/images/<asset_name><ext> by _export_sprite (name-keyed, not
@@ -6096,7 +6101,12 @@ class GameObject(Widget):
             group.add(Line(points=[x2, room_h - y2, t1x, room_h - t1y], width=1))
             group.add(Line(points=[x2, room_h - y2, t2x, room_h - t2y], width=1))
         elif ctype in ('text', 'scaled_text'):
-            label = CoreLabel(text=str(cmd.get('text', '')), font_size=18)
+            style = cmd.get('font')
+            if style:
+                label = CoreLabel(text=str(cmd.get('text', '')), font_size=max(1, int(style[0])),
+                                  bold=bool(style[1]), italic=bool(style[2]))
+            else:
+                label = CoreLabel(text=str(cmd.get('text', '')), font_size=18)
             label.refresh()
             texture = label.texture
             if texture is None:

@@ -584,7 +584,7 @@ class GameInstance:
                 self._font_cache[key] = pygame.font.SysFont('arial', max(1, size - 6))
         return self._font_cache[key]
 
-    def _resolve_draw_font(self) -> pygame.font.Font:
+    def _resolve_draw_font(self, cmd: dict = None) -> pygame.font.Font:
         """Resolve self.draw_font (a font *asset name*, set by
         set_draw_font — runtime/action_executor.py execute_set_draw_font_action)
         into a real Font honoring that asset's font_name/size/bold/italic.
@@ -596,7 +596,12 @@ class GameInstance:
         found — every game that never calls set_draw_font (the vast
         majority, today) sees zero behavior change.
         """
-        font_name = getattr(self, 'draw_font', None)
+        # A command carries the font that was active when it was QUEUED (set_draw_font may run again before
+        # the queue is drawn); commands built elsewhere (macro HUDs) have none and use the instance's.
+        if cmd is not None and 'font' in cmd:
+            font_name = cmd['font']
+        else:
+            font_name = getattr(self, 'draw_font', None)
         if not font_name:
             return self._get_cached_font(24)
         runner = getattr(getattr(self, 'action_executor', None), 'game_runner', None)
@@ -636,7 +641,7 @@ class GameInstance:
 
     def _draw_text(self, screen: pygame.Surface, cmd: dict):
         """Draw text on screen"""
-        font = self._resolve_draw_font()
+        font = self._resolve_draw_font(cmd)
 
         text = cmd.get('text', '')
         x = cmd.get('x', 0)
@@ -650,7 +655,7 @@ class GameInstance:
 
     def _draw_scaled_text(self, screen: pygame.Surface, cmd: dict):
         """Draw scaled text on screen"""
-        font = self._resolve_draw_font()
+        font = self._resolve_draw_font(cmd)
 
         text = cmd.get('text', '')
         x = cmd.get('x', 0)

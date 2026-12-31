@@ -1088,6 +1088,17 @@ function gmChoose(...args) {
     return args[Math.floor(Math.random() * args.length)];
 }
 
+// The canvas font for a text command: the Font asset it was queued under (family, size, bold, italic), else the
+// default. Same asset fields as the desktop's _resolve_draw_font.
+function fontForCommand(cmd, game) {
+    const fonts = (game && game.gameData && game.gameData.assets && game.gameData.assets.fonts) || {};
+    const asset = cmd.font ? fonts[cmd.font] : null;
+    if (!asset || typeof asset !== 'object') return '18px Arial';
+    const size = Math.max(1, Math.min(512, Math.round(Number(asset.size)) || 12));
+    const family = String(asset.font_name || 'Arial').replace(/["\\]/g, '');
+    return `${asset.italic ? 'italic ' : ''}${asset.bold ? 'bold ' : ''}${size}px "${family}", sans-serif`;
+}
+
 function renderDrawCommands(ctx, cmds, game) {
     for (const cmd of (cmds || [])) {
         const color = drawCommandColor(cmd.color);
@@ -1168,7 +1179,7 @@ function renderDrawCommands(ctx, cmds, game) {
             case 'text':
             case 'scaled_text': {
                 ctx.fillStyle = color;
-                ctx.font = '18px Arial';
+                ctx.font = fontForCommand(cmd, game);
                 // GameMaker's draw_set_halign/valign promise (mirrors
                 // desktop's set_draw_font + _align_text_pos): x/y become
                 // the alignment anchor, not always the top-left corner.
@@ -3971,6 +3982,7 @@ class GameObject {
                 this._draw_queue.push({
                     type: 'text',
                     text: `${params.caption !== undefined ? params.caption : 'Score: '}${game.score}`,
+                    font: this.draw_font || null,
                     x: parseNumParam(params.x, this, 0) + (gmFlag(params.relative) ? this.x : 0),
                     y: parseNumParam(params.y, this, 0) + (gmFlag(params.relative) ? this.y : 0),
                     // runtime: active draw colour, defaulting to white
@@ -4030,6 +4042,7 @@ class GameObject {
                 }
                 this._draw_queue.push({
                     type: actionType === 'draw_scaled_text' ? 'scaled_text' : 'text',
+                    font: this.draw_font || null,
                     xscale: parseNumParam(params.xscale, this, 1),
                     yscale: parseNumParam(params.yscale, this, 1),
                     text: String(text),
@@ -4128,6 +4141,7 @@ class GameObject {
                 this._draw_queue.push({
                     type: 'text',
                     text: String(value !== undefined ? value : ''),
+                    font: this.draw_font || null,
                     x: parseNumParam(params.x, this, 0),
                     y: parseNumParam(params.y, this, 0),
                     color: this.draw_color || game.draw_color || [0, 0, 0],

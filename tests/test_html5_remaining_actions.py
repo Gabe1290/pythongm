@@ -220,3 +220,20 @@ def test_draw_gui_and_room_end_events_fire(page):
     if other:
         page.evaluate(f"window.game.changeRoom('{other}')")
         assert _get(page, "__inst.gone") == 5
+
+
+def test_a_font_asset_sets_the_canvas_font(page):
+    page.evaluate("""(() => { const g = window.game;
+        g.gameData.assets.fonts = {fnt_big: {font_name: 'Courier New', size: 40, bold: true, italic: true}};
+        return 0; })()""")
+    page.evaluate("__do('set_draw_font', {font: 'fnt_big'})")
+    page.evaluate("__do('draw_text', {x: 1, y: 2, text: 'Hi'})")
+    page.evaluate("__do('set_draw_font', {font: ''})")
+    page.evaluate("__do('draw_text', {x: 1, y: 2, text: 'Plain'})")
+    fonts = page.evaluate("""(() => { const seen = [];
+        const ctx = new Proxy(document.createElement('canvas').getContext('2d'), {
+          set(t, k, v) { if (k === 'font') seen.push(v); t[k] = v; return true; },
+          get(t, k) { const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; } });
+        renderDrawCommands(ctx, __inst._draw_queue.slice(-2), window.game);
+        return seen; })()""")
+    assert fonts == ['italic bold 40px "Courier New", sans-serif', '18px Arial']

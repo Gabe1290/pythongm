@@ -71,9 +71,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
   references.js, room_model.js, the sprite/background/font editors, comparing every reference-typed action parameter
   in actions.json with the kinds renamed (all covered), and exporting maze_1 with an object / a sprite deleted
   (the engine loads without errors). The 47 existing room/sprite/background/font/asset browser tests pass. Nothing in
-  the editors needed a change. Found, not web-only and not fixed: a Font asset is inert in every game. The font editor
-  saves family/size/bold/italic, but Set Draw Font only keeps the name and alignment on desktop AND HTML5, so text is
-  always drawn in the one built-in font (a feature gap; the desktop never applied it either). Not run here: the node
+  the editors needed a change. CORRECTION and fix (2026-12-31): fonts already worked on the desktop (family, size, bold, italic) but not on HTML5 or Kivy; now Set Draw Font applies the Font asset on all three, each text command keeping the font active when it was queued (HTML5: canvas font; Kivy: size, bold, italic only, as an installed family cannot be loaded by name). Not run here: the node
   comparison tests (tests/test_web_assets.py, no `node` on this box).
 
 ## Area 4 — Save, load, export

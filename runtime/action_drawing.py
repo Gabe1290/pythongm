@@ -66,6 +66,7 @@ class DrawingMixin:
 
         instance._draw_queue.append({
             'type': 'text',
+            'font': getattr(instance, 'draw_font', None),
             'text': f"{caption}{self.game_runner.score}",
             'x': x,
             'y': y,
@@ -164,6 +165,7 @@ class DrawingMixin:
 
         instance._draw_queue.append({
             'type': 'text',
+            'font': getattr(instance, 'draw_font', None),
             'x': x,
             'y': y,
             'text': text,
@@ -216,6 +218,7 @@ class DrawingMixin:
 
         instance._draw_queue.append({
             'type': 'scaled_text',
+            'font': getattr(instance, 'draw_font', None),
             'x': x,
             'y': y,
             'text': text,
@@ -566,6 +569,7 @@ class DrawingMixin:
 
         instance._draw_queue.append({
             'type': 'text',
+            'font': getattr(instance, 'draw_font', None),
             'x': x,
             'y': y,
             'text': text,
