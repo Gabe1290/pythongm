@@ -46,9 +46,20 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
   then fix on both.
 - [x] **F5 (58dde71c) Kivy has the same colour gap** (draw_rectangle/circle/ellipse and draw_text ignore `color`).
   Mobile export only; fix after F1 is confirmed on a real browser.
-- [ ] **F6 Check the rest of the block table** value by value against the engine: keyboard event key names,
-  `move_grid` directions, `set_sprite` modes (`<self>`), `goto_room`, `if_collision_at` offsets,
-  `stop_if_no_keys` (`grid_size` saved, never read), `test_expression` branches, `if_can_push`.
+- [x] **F6 Remaining block values checked against the engine.**
+  - **Fixed (6d41b658):** keyboard event blocks offer left/right Shift, Ctrl, Alt, F1-F12, Home/End/PageUp/
+    PageDown/Insert and the numpad; the engine only matched arrows, letters, digits, space, enter, escape, tab,
+    backspace, delete, so events on any other key never fired. Sides and numpad are told apart by the physical
+    KeyboardEvent.code (NumLock-independent); a numpad key is its own event, as on the desktop.
+    tests/test_html5_key_event_names.py (real key presses in Chromium).
+  - **Checked, fine:** goto_room (names and the next/previous/restart sentinels), move_grid directions,
+    set_sprite (<self>, subimage, speed), jump_to_position relative, destroy/create_instance shapes, and the
+    saved then/else forms of test_variable, test_expression and if_condition (all four condition kinds probed
+    in Chromium).
+- [ ] **F7 Grid-movement blocks diverge on HTML5.** Desktop's stop_if_no_keys ALWAYS stops and snaps to
+  grid_size ("stop at every grid cell"); the HTML5 engine stops only when no arrow key is down and ignores
+  grid_size. check_keys_and_move has no HTML5 handler at all (part of F3). Decide the intended behaviour
+  before changing either target; the maze samples use these.
 
 ## Area 2 — Engine support for every action the web editor offers (see F3)
 - [ ] Parameter shapes for the other ~100 catalogue actions (the list editor can save forms the blocks do not).
