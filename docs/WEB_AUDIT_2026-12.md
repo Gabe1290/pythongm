@@ -83,7 +83,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
 - [x] Touch controls, drawers, the offline/install features. Checked in an emulated phone: every bound key gets a working button (modifiers, F-keys, numpad, Tab...). Found + fixed: a game that moves with W A S D only got a d-pad that pressed the arrow keys, so nothing moved (the d-pad now also presses the letter when only the letter is bound). Feel on a real phone still needs a human. Pre-existing failures: test_web_touch_controls_on_phone desktop-layout cases (2).
 
 ## Area 6 — Translations
-- [ ] Keys missing in some languages, text that overflows, placeholder mismatches.
+- [x] Keys missing in some languages, text that overflows, placeholder mismatches. Checked all 10 catalogues (319 keys each: none missing, none extra, no placeholder mismatch, no empty value, every t() key defined); action/event/category names for the 9 other languages (all 128 actions named, choice lists the same length; untranslated parameter labels are only X, Y, URL and similar cognates); the lessons (21 files each in en/fr/de/es; other languages fall back to English); accents look right; 117 node tests (tools/run_web_node_tests.py) pass; no text overflows or page scrolls sideways at 390 and 1280 px in any language. Nothing needed fixing. Not done: a native speaker reading any catalogue.
 
 ## Area 7 — Lessons
 - [ ] Each step still matches the editor (menu names, the Solid tick, block names).
