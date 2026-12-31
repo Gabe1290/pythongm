@@ -67,9 +67,9 @@ def test_web_runtime_copy_has_the_same_fix():
 def test_rectangle_corner_is_not_built_by_gluing_strings():
     src = (ROOT / "editors" / "object_editor" / "blockly" / "blockly_generators.js").read_text(encoding="utf-8")
     case = src[src.index("case 'draw_rectangle':"):src.index("case 'draw_circle':")]
-    assert "addOperands(getInputValue(block, 'X', 0), getInputValue(block, 'WIDTH', 100))" in case
+    assert "addExpr(getInputValue(block, 'X', 0), getInputValue(block, 'WIDTH', 100))" in case
     assert "getInputValue(block, 'X', 0) + getInputValue" not in case
-    fn = src[src.index("function addOperands"):src.index("function getInputValue")]
+    fn = src[src.index("function addExpr"):src.index("function parseScopedVariable")]
     assert re.search(r"typeof a === 'number' && typeof b === 'number'", fn)
     web = (ROOT / "web" / "data" / "blockly" / "blockly_generators.js").read_text(encoding="utf-8")
-    assert "function addOperands" in web
+    assert "addExpr(getInputValue(block, 'X', 0)" in web

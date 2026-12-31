@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "1c66caa939c5daa2",
- "bytes": 5699834,
+ "version": "fe69fe0830d7a907",
+ "bytes": 5699509,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -25,8 +25,8 @@
   },
   {
    "path": "data/blockly/blockly_generators.js",
-   "size": 84134,
-   "sha256": "8e62c6fe6c711db8fe6b06785ebbbfd928e03b542fe061d2f5a28b75e24bb7a1"
+   "size": 83809,
+   "sha256": "6813f2157316d95ac560e6e74a0f6fa1d375901fb22f401449f196822e4b563e"
   },
   {
    "path": "data/blockly/blockly_i18n.js",

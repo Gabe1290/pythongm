@@ -1106,7 +1106,7 @@ function generateActionCodeInner(block, customBlockDefs, callStack) {
         case 'draw_text':
             return {action: 'draw_text', parameters: {text: getInputValue(block, 'TEXT', ''), x: getInputValue(block, 'X', 0), y: getInputValue(block, 'Y', 0)}};
         case 'draw_rectangle':
-            return {action: 'draw_rectangle', parameters: {x1: getInputValue(block, 'X', 0), y1: getInputValue(block, 'Y', 0), x2: addOperands(getInputValue(block, 'X', 0), getInputValue(block, 'WIDTH', 100)), y2: addOperands(getInputValue(block, 'Y', 0), getInputValue(block, 'HEIGHT', 100)), color: getInputValue(block, 'COLOR', 'white')}};
+            return {action: 'draw_rectangle', parameters: {x1: getInputValue(block, 'X', 0), y1: getInputValue(block, 'Y', 0), x2: addExpr(getInputValue(block, 'X', 0), getInputValue(block, 'WIDTH', 100)), y2: addExpr(getInputValue(block, 'Y', 0), getInputValue(block, 'HEIGHT', 100)), color: getInputValue(block, 'COLOR', 'white')}};
         case 'draw_circle':
             return {action: 'draw_circle', parameters: {x: getInputValue(block, 'X', 0), y: getInputValue(block, 'Y', 0), radius: getInputValue(block, 'RADIUS', 50), color: getInputValue(block, 'COLOR', 'white')}};
         case 'set_sprite':
@@ -1437,13 +1437,6 @@ var MATH_SINGLE_TEMPLATES = {
 // factored apart so evaluateCustomBlockReporterCall can evaluate a
 // reporter definition's own RETURN block (captured once at index time,
 // not reached via any parent's named input) through the exact same logic.
-// a + b for two block values: numbers add; if either is an expression string, join them as an expression
-// ("global.score" + 100 would otherwise glue into "global.score100").
-function addOperands(a, b) {
-    if (typeof a === 'number' && typeof b === 'number') return a + b;
-    return '(' + a + ' + ' + b + ')';
-}
-
 function getInputValue(block, inputName, defaultValue) {
     return evaluateValueBlock(block.getInputTargetBlock(inputName), defaultValue);
 }
