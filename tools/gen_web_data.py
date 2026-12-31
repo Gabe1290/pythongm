@@ -295,7 +295,7 @@ def analyse_sample(folder, web_actions):
     data = _merged_project(folder)
     assets = data.get("assets") or {}
     reasons = []
-    for kind in ("scripts", "fonts", "playgrounds"):
+    for kind in ("playgrounds",):             # fonts and scripts have web editors now (font_editor.js, script_editor.js)
         if assets.get(kind):
             reasons.append(f"uses {kind} (not in the web editor yet)")
     if data.get("requires_extensions"):

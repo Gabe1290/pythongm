@@ -88,10 +88,11 @@ def test_samples_list_what_the_web_can_open_and_why_not_the_rest():
     for s in data:
         assert (ROOT / "examples" / s["id"] / "project.json").exists()
         assert s["supported"] == (not s["unsupported_reasons"])
-    # extension and scripts/fonts samples are refused with a reason, never silently dropped
+    # extension samples are refused with a reason, never silently dropped
     assert any("microbit" in r for r in by_id["microbit_1"]["unsupported_reasons"])
-    assert any("fonts" in r for r in by_id["maze_2"]["unsupported_reasons"])
-    assert any("scripts" in r for r in by_id["treasure"]["unsupported_reasons"])
+    # fonts and scripts have web editors now: samples using them open (scripts run in Python, so need Pyodide)
+    assert by_id["maze_2"]["supported"]
+    assert by_id["treasure"]["supported"] and by_id["treasure"]["needs_python"]
     assert by_id["match3_1"]["supported"] and by_id["match3_1"]["needs_python"]
 
 

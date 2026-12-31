@@ -25,10 +25,8 @@
     "junior",
     "beginner"
    ],
-   "supported": false,
-   "unsupported_reasons": [
-    "uses fonts (not in the web editor yet)"
-   ],
+   "supported": true,
+   "unsupported_reasons": [],
    "needs_python": false,
    "assets": {
     "sprites": 7,
@@ -46,10 +44,8 @@
    "editions": [
     "beginner"
    ],
-   "supported": false,
-   "unsupported_reasons": [
-    "uses fonts (not in the web editor yet)"
-   ],
+   "supported": true,
+   "unsupported_reasons": [],
    "needs_python": false,
    "assets": {
     "sprites": 16,
@@ -67,10 +63,8 @@
    "editions": [
     "beginner"
    ],
-   "supported": false,
-   "unsupported_reasons": [
-    "uses fonts (not in the web editor yet)"
-   ],
+   "supported": true,
+   "unsupported_reasons": [],
    "needs_python": false,
    "assets": {
     "sprites": 24,
@@ -271,10 +265,8 @@
    "editions": [
     "beginner"
    ],
-   "supported": false,
-   "unsupported_reasons": [
-    "uses scripts (not in the web editor yet)"
-   ],
+   "supported": true,
+   "unsupported_reasons": [],
    "needs_python": true,
    "assets": {
     "sprites": 10,

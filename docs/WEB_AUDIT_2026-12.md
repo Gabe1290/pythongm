@@ -77,7 +77,7 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
   comparison tests (tests/test_web_assets.py, no `node` on this box).
 
 ## Area 4 — Save, load, export
-- [ ] Zip round trip, projects that must reopen in the desktop IDE, `tools/compare_projects.py` on more samples.
+- [x] Zip round trip on every supported example (tests/test_web_sample_roundtrip.py: maze_1-4, plateforme_1-3, views_1-2, sky_strike_1 open, play, open every editor, save, and tools/compare_projects finds no difference, desktop loader included). Found: maze_2-4 and treasure were listed as unsupported ("uses fonts/scripts") although the web editor has font and script editors; now supported. Not run: examples that need Python (match3, treasure), the Firefox/WebKit round trips.
 
 ## Area 5 — Phone behaviour
 - [ ] Touch controls, drawers, the offline/install features. Needs a human on a real phone for feel.
