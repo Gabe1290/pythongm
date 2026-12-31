@@ -316,6 +316,47 @@ def _applies_to(params):
     return ('self', None)
 
 
+# The basic colour names a draw block can save (the desktop's runtime/action_drawing._NAMED_COLORS;
+# tests/test_kivy_draw_block_colour.py pins the two tables equal).
+_NAMED_COLORS = {
+    'white': (255, 255, 255), 'black': (0, 0, 0), 'red': (255, 0, 0), 'green': (0, 128, 0),
+    'blue': (0, 0, 255), 'yellow': (255, 255, 0), 'orange': (255, 165, 0), 'purple': (128, 0, 128),
+    'pink': (255, 192, 203), 'brown': (165, 42, 42), 'gray': (128, 128, 128), 'grey': (128, 128, 128),
+    'cyan': (0, 255, 255), 'magenta': (255, 0, 255), 'lime': (0, 255, 0),
+}
+
+
+def _explicit_color(params):
+    """The colour a draw block picked (`color`/`colour`: '#rrggbb' or a basic name) as an (r, g, b)
+    tuple, or None when there is none (the active draw colour is used then). Resolved at export time:
+    the web editor's colour picker only ever saves a literal."""
+    raw = params.get('color', params.get('colour'))
+    if raw in (None, ''):
+        return None
+    if isinstance(raw, (list, tuple)) and len(raw) >= 3:
+        try:
+            return tuple(int(v) for v in raw[:3])
+        except (TypeError, ValueError):
+            return None
+    text = str(raw).strip().lower()
+    if text in _NAMED_COLORS:
+        return _NAMED_COLORS[text]
+    if text.startswith('#') and len(text) == 7:
+        try:
+            return (int(text[1:3], 16), int(text[3:5], 16), int(text[5:7], 16))
+        except ValueError:
+            return None
+    return None
+
+
+def _color_code(params):
+    """Python source for a draw-queue `color=` argument: the block's own colour, else the active one."""
+    explicit = _explicit_color(params)
+    if explicit is not None:
+        return repr(explicit)
+    return "getattr(self, 'draw_color', None) or (0, 0, 0)"
+
+
 def _variable_read_code(var_name, event_type='', applies=('self', None)):
     """Read one variable by the name an author typed, honouring its scope
     prefix -- `self.x`, `other.x`, `global.x` or a bare name.
@@ -1955,7 +1996,7 @@ class ActionCodeGenerator:
                 drawn = repr(text)
             return (f"self._draw_queue.append(dict(type='text', text={drawn}, "
                     f"x={x}, y={y}, "
-                    "color=getattr(self, 'draw_color', None) or (0, 0, 0)))")
+                    f"color={_color_code(params)}))")
 
         elif action_type == 'draw_lives':
             sprite = str(params.get('sprite', '') or '')
@@ -1991,7 +2032,7 @@ class ActionCodeGenerator:
             filled = filled if isinstance(filled, bool) else str(filled).lower() in ('true', '1', 'yes')
             return (f"self._draw_queue.append(dict(type={dq_type!r}, "
                     f"x1={x1}, y1={y1}, x2={x2}, y2={y2}, filled={filled}, "
-                    "color=getattr(self, 'draw_color', None) or (0, 0, 0)))")
+                    f"color={_color_code(params)}))")
 
         elif action_type == 'draw_circle':
             x = _num_code(params.get('x', 0))
@@ -2001,7 +2042,7 @@ class ActionCodeGenerator:
             filled = filled if isinstance(filled, bool) else str(filled).lower() in ('true', '1', 'yes')
             return (f"self._draw_queue.append(dict(type='circle', "
                     f"x={x}, y={y}, radius={radius}, filled={filled}, "
-                    "color=getattr(self, 'draw_color', None) or (0, 0, 0)))")
+                    f"color={_color_code(params)}))")
 
         elif action_type == 'draw_line':
             x1 = _num_code(params.get('x1', 0))
