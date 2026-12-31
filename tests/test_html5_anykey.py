@@ -26,7 +26,7 @@ ENGINE = (ROOT / "export" / "HTML5" / "templates" / "engine.js").read_text(encod
 
 def test_handle_keyboard_event_checks_anykey_before_the_specific_key_logic():
     i = ENGINE.index("handleKeyboardEvent(key, eventData, game) {")
-    body = ENGINE[i:i + 1400]
+    body = ENGINE[i:ENGINE.index("triggerCreateEvent(game) {", i)]
     assert "eventData.anykey" in body and "eventData.ANYKEY" in body
     # Must come before the letter/number/special-key branches, which `return`
     # early -- an anykey check placed after those would never run for most keys.

@@ -76,6 +76,19 @@ function runInputHandlers(kind, ...args) {
     }
     return hit;
 }
+// The names a keyboard event block can be saved with (editors/object_editor/blockly ALL_KEYS) that a browser
+// `key` does not carry by itself: the left/right modifiers and the numpad keys report one `key` for both
+// sides ('Shift') or none at all with NumLock off ('Clear'), and are told apart by the physical `code`.
+const CODE_EVENT_KEYS = {
+    ShiftLeft: 'lshift', ShiftRight: 'rshift', ControlLeft: 'lctrl', ControlRight: 'rctrl',
+    AltLeft: 'lalt', AltRight: 'ralt',
+    Numpad0: 'numpad_0', Numpad1: 'numpad_1', Numpad2: 'numpad_2', Numpad3: 'numpad_3', Numpad4: 'numpad_4',
+    Numpad5: 'numpad_5', Numpad6: 'numpad_6', Numpad7: 'numpad_7', Numpad8: 'numpad_8', Numpad9: 'numpad_9',
+    NumpadAdd: 'numpad_plus', NumpadSubtract: 'numpad_minus', NumpadMultiply: 'numpad_multiply',
+    NumpadDivide: 'numpad_divide', NumpadDecimal: 'numpad_period', NumpadEnter: 'numpad_enter',
+};
+const UNSIDED_EVENT_KEYS = { lshift: 'shift', rshift: 'shift', lctrl: 'control', rctrl: 'control', lalt: 'alt', ralt: 'alt' };
+
 function inputKeyName(key) {
     const named = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', ' ': 'space'};
     return named[key] || String(key).toLowerCase();
@@ -1619,6 +1632,14 @@ class GameObject {
             'Delete': ['DELETE', 'delete']
         };
 
+        // Numpad keys are their own events (numpad_5 is not 5, as on the desktop).
+        const codeName = CODE_EVENT_KEYS[(game && game.keyCode && game.keyCode[key]) || ''];
+        if (codeName && codeName.indexOf('numpad_') === 0) {
+            const numpadEvent = eventData[codeName];
+            if (numpadEvent && numpadEvent.actions) this.executeActions(numpadEvent.actions, game);
+            return;
+        }
+
         // Handle letter keys (a-z)
         if (key.length === 1 && /[a-zA-Z]/.test(key)) {
             const upperKey = key.toUpperCase();
@@ -1640,7 +1661,12 @@ class GameObject {
         }
 
         // Handle special keys - try all possible formats
-        const mappedKeys = keyMap[key] || [key];
+        // A sided modifier tries its own side first, then the plain name; F1..F12, Home, End, PageUp,
+        // PageDown and Insert are their lower-case key.
+        const extraNames = codeName
+            ? [codeName, UNSIDED_EVENT_KEYS[codeName]].filter(Boolean)
+            : [String(key).toLowerCase()];
+        const mappedKeys = (keyMap[key] || [key]).concat(extraNames);
         for (const mappedKey of mappedKeys) {
             if (eventData[mappedKey] && eventData[mappedKey].actions) {
                 this.executeActions(eventData[mappedKey].actions, game);
@@ -5779,6 +5805,7 @@ class Game {
 
     setupKeyboard() {
         console.log('⌨️ Setting up keyboard...');
+        this.keyCode = {};          // key -> KeyboardEvent.code (left/right modifier, numpad)
 
         window.addEventListener('keydown', (e) => {
             if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
@@ -5789,9 +5816,11 @@ class Game {
                 this.keysPressed[e.key] = true;
             }
             this.keys[e.key] = true;
+            this.keyCode[e.key] = e.code;
         });
 
         window.addEventListener('keyup', (e) => {
+            this.keyCode[e.key] = e.code;
             this.keys[e.key] = false;
             this.keysReleased[e.key] = true;
         });
