@@ -1309,6 +1309,7 @@ class GameObject {
         // image_speed per game step; wrap fires animation_end)
         this.image_index = 0.0;
         this.image_speed = 1.0;
+        this.image_alpha = 1.0;    // set_alpha: 0 = invisible, 1 = opaque
         this.x = x;
         this.y = y;
         this.sprite = null;
@@ -3322,6 +3323,100 @@ class GameObject {
                 break;
             }
 
+            // --- Simple appearance / room / sound actions (web audit F3) ----
+            // Each mirrors the desktop runtime's execute_<name>_action.
+
+            case 'set_alpha': {
+                const a = parseNumParam(params.alpha, this, 1.0);
+                this.image_alpha = isNaN(a) ? 1.0 : Math.max(0, Math.min(1, a));
+                break;
+            }
+
+            case 'set_image_index': {
+                const f = parseInt(params.frame);
+                this.image_index = isNaN(f) ? 0 : f;
+                break;
+            }
+
+            case 'set_image_speed': {
+                const sp = parseFloat(params.speed);
+                this.image_speed = isNaN(sp) ? 1.0 : sp;
+                break;
+            }
+
+            case 'stop_animation':
+                this.image_speed = 0.0;
+                break;
+
+            case 'start_animation':
+                this.image_speed = 1.0;
+                break;
+
+            case 'wrap_around_room': {
+                // Leaving one side of the room re-enters from the opposite one.
+                if (!game.currentRoom) break;
+                const off = (v) => v === false || v === 'false' || v === 0 || v === '0';
+                const horizontal = !off(params.horizontal);
+                const vertical = !off(params.vertical);
+                const roomW = game.currentRoom.width, roomH = game.currentRoom.height;
+                const w = this.boxWidth() || 32, h = this.boxHeight() || 32;
+                if (horizontal) {
+                    if (this.x + w < 0) this.x = roomW;
+                    else if (this.x > roomW) this.x = -w;
+                }
+                if (vertical) {
+                    if (this.y + h < 0) this.y = roomH;
+                    else if (this.y > roomH) this.y = -h;
+                }
+                break;
+            }
+
+            case 'stop_sound': {
+                const name = params.sound || '';
+                if (!name) break;
+                for (const audio of (game._audioPool && game._audioPool[name]) || []) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }
+                break;
+            }
+
+            case 'set_volume': {
+                // One master volume for the music and every sound (0..1).
+                const raw = parseNumParam(params.volume, this, 1.0);
+                const v = Math.max(0, Math.min(1, isNaN(raw) ? 1.0 : raw));
+                game._volume = v;
+                if (game._music) game._music.volume = v;
+                for (const pool of Object.values(game._audioPool || {})) {
+                    for (const audio of pool) audio.volume = v;
+                }
+                break;
+            }
+
+            case 'set_room_caption':
+                // The web page's title is the window caption.
+                document.title = String(params.caption === undefined ? '' : params.caption);
+                break;
+
+            case 'show_info': {
+                // The game's own name / version / author / description, as one message.
+                const info = (typeof gameData !== 'undefined' && gameData) ? gameData : {};
+                let text = `${info.name || 'Unknown Game'}\nVersion: ${info.version || '1.0.0'}\nBy: ${info.author || 'Unknown'}`;
+                if (info.description) text += `\n\n${info.description}`;
+                game.modalAlert(text);
+                break;
+            }
+
+            case 'open_webpage': {
+                let url = String(params.url || '').trim();
+                if (!url) break;
+                // no scheme -> https (a "javascript:" address therefore never runs)
+                if (!/^https?:[/][/]/i.test(url)) url = 'https:' + '/' + '/' + url.replace(/^[a-z]+:[/][/]/i, '');
+                // A page opened by a click or key is allowed; the browser may still ask.
+                try { window.open(url, '_blank', 'noopener'); } catch (e) { console.warn('open_webpage failed:', e); }
+                break;
+            }
+
             case 'set_window_caption':
                 // Caption display settings; on the web the caption is the
                 // document title (the HUD bar shows score/lives already).
@@ -3421,6 +3516,7 @@ class GameObject {
                 }
                 try {
                     audio.loop = params.loop === true || params.loop === 'true';
+                    if (game._volume !== undefined) audio.volume = game._volume;
                     audio.currentTime = 0;
                     const playPromise = audio.play();
                     if (playPromise && playPromise.catch) playPromise.catch(() => {});
@@ -4320,6 +4416,17 @@ class GameObject {
     }
 
     render(ctx) {
+        // set_alpha: draw the sprite at its transparency (everything else unchanged).
+        if (this.image_alpha !== undefined && this.image_alpha < 1) {
+            ctx.save();
+            ctx.globalAlpha *= Math.max(0, this.image_alpha);
+            try { this._renderSprite(ctx); } finally { ctx.restore(); }
+        } else {
+            this._renderSprite(ctx);
+        }
+    }
+
+    _renderSprite(ctx) {
         // Don't render if not visible or no sprite assigned
         if (!this.visible) return;
         if (!this.sprite || !this.sprite.complete) return;
