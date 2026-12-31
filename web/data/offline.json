@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "8db7a37946547d09",
- "bytes": 5717737,
+ "version": "4594c19f5789fb56",
+ "bytes": 5717838,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -900,78 +900,78 @@
   },
   {
    "path": "data/tutorials/pictures/01_getting_started/spr_player.png",
-   "size": 237,
-   "sha256": "748621035f6b46dd2966f4e737ce4d30b002a817601094bae9a19ae4fc594205"
+   "size": 228,
+   "sha256": "b9c2408179f2a4e971c788a3cb94fd94e2014ddb2fc33d2f2661d7cc4fa548f5"
   },
   {
    "path": "data/tutorials/pictures/02_first_game/spr_player.png",
-   "size": 237,
-   "sha256": "748621035f6b46dd2966f4e737ce4d30b002a817601094bae9a19ae4fc594205"
+   "size": 228,
+   "sha256": "b9c2408179f2a4e971c788a3cb94fd94e2014ddb2fc33d2f2661d7cc4fa548f5"
   },
   {
    "path": "data/tutorials/pictures/02_first_game/spr_star.png",
-   "size": 228,
-   "sha256": "58122b204ef62be9fb1e19eedc07e1ef441f3613a9df022db25325ac40e2f60f"
+   "size": 239,
+   "sha256": "2d4e27f898701cdd4c685436f179be6212cf0a7a2c6bfaa34af256cdaf1646b1"
   },
   {
    "path": "data/tutorials/pictures/03_pong/spr_ball.png",
-   "size": 131,
-   "sha256": "e87bb0f491e61fcb1345664d9c589d58331145ca41b292ee9a2102d651359e26"
+   "size": 133,
+   "sha256": "859c800c0da126a2d24457151ccea822d66847c60e99b22fd1d83f340dbce32d"
   },
   {
    "path": "data/tutorials/pictures/03_pong/spr_goal.png",
-   "size": 110,
-   "sha256": "79eab819f199b48d6fd48c6b6947bc46aeff99507a634e9a47d28f8a2342fe47"
+   "size": 105,
+   "sha256": "b973affec1c4efc44822d5647d896883f5005f3c71ae668ad6ff082c7f661ce2"
   },
   {
    "path": "data/tutorials/pictures/03_pong/spr_paddle.png",
-   "size": 121,
-   "sha256": "39cbdc7a6af5e259173dcd5cc75f27496cb2db4eeb45d88aa3da909bd809059e"
+   "size": 103,
+   "sha256": "2bc4203897e703363a4c6803098955ed311f0fd598a1938d83ed7d22124bdb64"
   },
   {
    "path": "data/tutorials/pictures/03_pong/spr_wall.png",
-   "size": 109,
-   "sha256": "28c861d495a5d783170c59a50eb2bb7e4d0cdef1713f4af5662af0779e282292"
+   "size": 105,
+   "sha256": "4233184e0cad164596484b95c2d199ce3ce17e589d48a66a8b8a2d64b072305f"
   },
   {
    "path": "data/tutorials/pictures/04_breakout/spr_ball.png",
    "size": 141,
-   "sha256": "a647f8bac81b0a0b5924121d6a18f55a02b5a386670a3d1fa6c1ad7439877d5d"
+   "sha256": "505b578164b7dba3b17faa21d41104aa878eff4979d53140eb88f34736535d7a"
   },
   {
    "path": "data/tutorials/pictures/04_breakout/spr_brick_green.png",
-   "size": 120,
-   "sha256": "73050dcb971aa9eaab8a2196d6edb040f7ce4f949fae2bfafd7b43e6f50268af"
+   "size": 116,
+   "sha256": "ec78060604af7ed6c9c69fd2bad82996fbc2d4bb8c63f243ba8940861e89f867"
   },
   {
    "path": "data/tutorials/pictures/04_breakout/spr_brick_orange.png",
-   "size": 120,
-   "sha256": "ed03a888eea27c9bfc3d0b278adebddc6692d6ca342e82fbfad31fff4050e7cd"
+   "size": 116,
+   "sha256": "b20f380098e13f81bddf382726c29b14b1cd4c5c7c09891dc975bf7bded5412e"
   },
   {
    "path": "data/tutorials/pictures/04_breakout/spr_brick_red.png",
-   "size": 120,
-   "sha256": "cb22348668418beac5b7a2986854bb02fb99e16177be523b80185107f2389c77"
+   "size": 116,
+   "sha256": "1e05491a9dc913f696e98eb06cd340723efc2ceb09a41db5e0412db4b831d525"
   },
   {
    "path": "data/tutorials/pictures/04_breakout/spr_brick_yellow.png",
-   "size": 120,
-   "sha256": "98dd098f78b3c2f379c431dc70478624407b48ae61d4733de12c94bda9a5cadb"
+   "size": 116,
+   "sha256": "12dd04905677e62ec7a9c3326a68dac538be76537b9dcae05f2a94028573842a"
   },
   {
    "path": "data/tutorials/pictures/04_breakout/spr_death_zone.png",
-   "size": 112,
-   "sha256": "5bb9cb1a36a2680528af02d530a4a07bea42b23acd4d2af09039dd9254c80a3f"
+   "size": 108,
+   "sha256": "b3f62945586b5a720a33d6b4b8dfe68c5f7f7fa83a7302af3c97f1ee2e7b263e"
   },
   {
    "path": "data/tutorials/pictures/04_breakout/spr_paddle.png",
-   "size": 144,
-   "sha256": "61ec8f02396cdb0f66c11472aaacd08da92b8bd0f9df14da12e50254d9bae96e"
+   "size": 155,
+   "sha256": "57270b0bddedc27f998dbd15ee451d6301ba0f54f3a84e038df21f657174ef3c"
   },
   {
    "path": "data/tutorials/pictures/04_breakout/spr_wall.png",
-   "size": 156,
-   "sha256": "da65f13f7e899318c146f9b5c95732c1f7dd50a2bb492c3e671c966881e37ac1"
+   "size": 146,
+   "sha256": "e424197fd098345607994d34d7eb855c6521c696af4eb1694041376a8346c1ec"
   },
   {
    "path": "data/tutorials/pl/01_getting_started/01_welcome.html",
@@ -1375,23 +1375,23 @@
   },
   {
    "path": "data/tutorials/thumbnails/01_getting_started.png",
-   "size": 2533,
-   "sha256": "4615d41a7e72da03ac398527975bf3771d133029c1033c1a9a0070527bc546ad"
+   "size": 2563,
+   "sha256": "c17c918fe87de3346460a33a4b20b3a5fa21af2144c4ca26efebb58650d07629"
   },
   {
    "path": "data/tutorials/thumbnails/02_first_game.png",
-   "size": 3439,
-   "sha256": "404b2a382f31dd8ac61ebe6aa73189a91ec44cfe73fd1b92f6b7ef27fefd95b4"
+   "size": 3497,
+   "sha256": "fcfad37cb5cd4c89c9796cd1060515f24ae33690d1fd294cd6f60c14c349273b"
   },
   {
    "path": "data/tutorials/thumbnails/03_pong.png",
-   "size": 2338,
-   "sha256": "c2cf41073dd98868723183a052237abc52e1fbdd0821461ae75c5ad047371ceb"
+   "size": 2367,
+   "sha256": "7749cc4e2d560a3f097f36d3774b9dd693399d746edacc70193d32f0d59891c6"
   },
   {
    "path": "data/tutorials/thumbnails/04_breakout.png",
-   "size": 2200,
-   "sha256": "bc61ffe7b6a00763d46eabb770fff808c1269d67ffc1d254309c7194faf1b279"
+   "size": 2235,
+   "sha256": "c5c452aa7ef8911d5cd7907e1c2981ee2c3924d51fd688d67fd7b242eb31938d"
   },
   {
    "path": "data/tutorials/uk/01_getting_started/01_welcome.html",
