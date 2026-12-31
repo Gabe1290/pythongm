@@ -67,7 +67,14 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
 - [x] Events: draw_gui and room_end never fired on HTML5 (fixed); the other 21 fire. Known failing, unrelated: test_html5_raycast_8_lift browser test.
 
 ## Area 3 — Room, sprite, background and font editors
-- [ ] Saved values, undo/redo, rename and delete (references updated), odd sizes.
+- [x] Saved values, undo/redo, rename and delete (references updated), odd sizes. Checked by reading assets.js,
+  references.js, room_model.js, the sprite/background/font editors, comparing every reference-typed action parameter
+  in actions.json with the kinds renamed (all covered), and exporting maze_1 with an object / a sprite deleted
+  (the engine loads without errors). The 47 existing room/sprite/background/font/asset browser tests pass. Nothing in
+  the editors needed a change. Found, not web-only and not fixed: a Font asset is inert in every game. The font editor
+  saves family/size/bold/italic, but Set Draw Font only keeps the name and alignment on desktop AND HTML5, so text is
+  always drawn in the one built-in font (a feature gap; the desktop never applied it either). Not run here: the node
+  comparison tests (tests/test_web_assets.py, no `node` on this box).
 
 ## Area 4 — Save, load, export
 - [ ] Zip round trip, projects that must reopen in the desktop IDE, `tools/compare_projects.py` on more samples.
