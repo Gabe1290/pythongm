@@ -1576,12 +1576,13 @@ class GameObject {
         // HUD/controller hidden with visible=false kept drawing on the web
         // export while correctly drawing nothing on desktop.
         if (!this.visible) return;
-        if (!this.events || !this.events.draw) return;
+        const eventName = this._guiPass ? 'draw_gui' : 'draw';
+        if (!this.events || !this.events[eventName]) return;
         const game = this._gameRef;
         this._draw_queue = [];
         this._inDrawEvent = true;
         try {
-            this.executeActions(this.events.draw.actions || [], game);
+            this.executeActions(this.events[eventName].actions || [], game);
         } finally {
             this._inDrawEvent = false;
         }
@@ -3799,7 +3800,10 @@ class GameObject {
                 }
                 try {
                     audio.loop = params.loop === true || params.loop === 'true';
-                    if (game._volume !== undefined) audio.volume = game._volume;
+                    // the action's own volume (0-1, default full) times the master volume
+                    const ownVolume = parseFloat(params.volume);
+                    const own = isNaN(ownVolume) ? 1 : Math.max(0, Math.min(1, ownVolume));
+                    audio.volume = own * (game._volume !== undefined ? game._volume : 1);
                     audio.currentTime = 0;
                     const playPromise = audio.play();
                     if (playPromise && playPromise.catch) playPromise.catch(() => {});
@@ -3967,8 +3971,8 @@ class GameObject {
                 this._draw_queue.push({
                     type: 'text',
                     text: `${params.caption !== undefined ? params.caption : 'Score: '}${game.score}`,
-                    x: parseNumParam(params.x, this, 0),
-                    y: parseNumParam(params.y, this, 0),
+                    x: parseNumParam(params.x, this, 0) + (gmFlag(params.relative) ? this.x : 0),
+                    y: parseNumParam(params.y, this, 0) + (gmFlag(params.relative) ? this.y : 0),
                     // runtime: active draw colour, defaulting to white
                     color: this.draw_color || game.draw_color || [255, 255, 255],
                 });
@@ -4029,8 +4033,8 @@ class GameObject {
                     xscale: parseNumParam(params.xscale, this, 1),
                     yscale: parseNumParam(params.yscale, this, 1),
                     text: String(text),
-                    x: parseNumParam(params.x, this, this.x),
-                    y: parseNumParam(params.y, this, this.y),
+                    x: parseNumParam(params.x, this, this.x) + (gmFlag(params.relative) ? this.x : 0),
+                    y: parseNumParam(params.y, this, this.y) + (gmFlag(params.relative) ? this.y : 0),
                     // runtime: an explicit color/colour param wins, else the active
                     // draw colour, defaulting to black
                     color: (params.color || params.colour) || this.draw_color || game.draw_color || [0, 0, 0],
@@ -4044,8 +4048,8 @@ class GameObject {
                 this._draw_queue.push({
                     type: 'lives',
                     count: Math.max(0, Math.trunc(game.lives)),
-                    x: parseNumParam(params.x, this, 0),
-                    y: parseNumParam(params.y, this, 0),
+                    x: parseNumParam(params.x, this, 0) + (gmFlag(params.relative) ? this.x : 0),
+                    y: parseNumParam(params.y, this, 0) + (gmFlag(params.relative) ? this.y : 0),
                     sprite: params.sprite || '',
                 });
                 break;
@@ -5419,6 +5423,15 @@ class GameRoom {
         });
     }
 
+    // The Draw GUI event: drawn last, over everything, in window coordinates (the views do not move it).
+    renderGui(ctx) {
+        [...this.instances].sort((a, b) => b.depth - a.depth).forEach(inst => {
+            if (inst.toDestroy || !inst.events || !inst.events.draw_gui) return;
+            inst._guiPass = true;
+            try { inst.runDrawEvent(ctx); } finally { inst._guiPass = false; }
+        });
+    }
+
     render(ctx) {
         // Extensions get first refusal on drawing this room (Stage C mechanism,
         // mirrors the desktop extension_hooks seam). A claim replaces the
@@ -6503,6 +6516,7 @@ class Game {
             // runs in render() before the room is drawn).
             this.currentRoom.updateViews();
             this.currentRoom.render(this.ctx);
+            this.currentRoom.renderGui(this.ctx);
         }
 
         // Draw score, lives, health HUD
@@ -6633,6 +6647,7 @@ class Game {
             if (this.currentRoom) {
                 this.currentRoom.updateViews();
                 this.currentRoom.render(this.ctx);
+                this.currentRoom.renderGui(this.ctx);
                 this.drawHUD();
             }
             t.phase = 'in';
@@ -6778,6 +6793,14 @@ class Game {
 
     _changeRoomImmediate(roomName, forceRebuild = false) {
         if (this.gameData.assets.rooms[roomName]) {
+            // room_end fires in the room being left, before anything changes (desktop: trigger_room_end_event)
+            if (this.currentRoom) {
+                [...this.currentRoom.instances].forEach(inst => {
+                    if (!inst.toDestroy && inst.events && inst.events.room_end) {
+                        inst.executeActions(inst.events.room_end.actions || [], this);
+                    }
+                });
+            }
             // Clear keyboard state
             for (const key in this.keys) {
                 this.keys[key] = false;

@@ -48,4 +48,4 @@ def test_release_is_silent_and_clears_pressed_state():
 
 def test_every_dialog_site_uses_the_helpers():
     assert ENGINE.count("game.modalConfirm(") == 2   # if_question, test_question
-    assert ENGINE.count("game.modalAlert(") == 4     # show_message, show_info, game over, high score
+    assert ENGINE.count("game.modalAlert(") == 5     # show_message, show_info, splash_show_text, game over, high score

@@ -186,3 +186,37 @@ def test_stop_if_no_keys_without_a_grid_keeps_the_old_rule(page):
     page.evaluate("(() => { const i = __inst; i.x = 70; i.hspeed = 4; window.game.keys.ArrowRight = true; return 0; })()")
     page.evaluate("__do('stop_if_no_keys', {})")
     assert _get(page, "[__inst.x, __inst.hspeed]") == [70, 4]
+
+
+def test_draw_actions_honour_relative(page):
+    page.evaluate("(() => { __inst.x = 100; __inst.y = 50; return 0; })()")
+    for action, extra in (("draw_text", {"text": "T"}), ("draw_score", {}), ("draw_lives", {})):
+        page.evaluate(f"__do('{action}', {{x: 3, y: 4, relative: true, ...{extra!r}}})".replace("True", "true"))
+        cmd = _get(page, "__inst._draw_queue.slice(-1)[0]")
+        assert (cmd["x"], cmd["y"]) == (103, 54), action
+        page.evaluate(f"__do('{action}', {{x: 3, y: 4, ...{extra!r}}})")
+        cmd = _get(page, "__inst._draw_queue.slice(-1)[0]")
+        assert (cmd["x"], cmd["y"]) == (3, 4), action
+
+
+def test_play_sound_volume(page):
+    page.evaluate("""(() => { const g = window.game; g.sounds = g.sounds || {};
+        g.sounds.zz = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+        return 0; })()""")
+    page.evaluate("__do('play_sound', {sound: 'zz', volume: 0.25})")
+    assert _get(page, "window.game._audioPool.zz[0].volume") == 0.25
+
+
+def test_draw_gui_and_room_end_events_fire(page):
+    page.evaluate("""(() => { const g = window.game, i = __inst; window.__log = [];
+        i.events = Object.assign({}, i.events, {
+          draw_gui: {actions: [{action: 'draw_text', parameters: {x: 1, y: 2, text: 'GUI'}}]},
+          room_end: {actions: [{action: 'set_variable', parameters: {variable: 'gone', value: 5}}]}});
+        const orig = window.__inst.runDrawEvent.bind(i);
+        i.runDrawEvent = (ctx) => { window.__log.push(i._guiPass ? 'draw_gui' : 'draw'); return orig(ctx); };
+        return 0; })()""")
+    page.wait_for_function("window.__log.indexOf('draw_gui') >= 0")
+    other = _get(page, "Object.keys(window.game.rooms).find(n => n !== window.game.currentRoom.name) || null")
+    if other:
+        page.evaluate(f"window.game.changeRoom('{other}')")
+        assert _get(page, "__inst.gone") == 5

@@ -63,8 +63,8 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
   before changing either target; the maze samples use these.
 
 ## Area 2 — Engine support for every action the web editor offers (see F3)
-- [ ] Parameter shapes for the other ~100 catalogue actions (the list editor can save forms the blocks do not).
-- [ ] Events: every event the editor can add fires in the HTML5 engine (compare `web/data/events.json`).
+- [x] Parameter shapes for the other ~100 catalogue actions: scanned each action's declared params against its engine case. Real gaps fixed: relative on draw_score/draw_text/draw_lives, play_sound volume. (Not fixed: draw_lives scale, which the desktop renderer ignores too; show_highscore shows the score only, as the web game keeps no table.)
+- [x] Events: draw_gui and room_end never fired on HTML5 (fixed); the other 21 fire. Known failing, unrelated: test_html5_raycast_8_lift browser test.
 
 ## Area 3 — Room, sprite, background and font editors
 - [ ] Saved values, undo/redo, rename and delete (references updated), odd sizes.
