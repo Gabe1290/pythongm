@@ -132,7 +132,8 @@ CRASHING_STATE = ("AAAA/wAAAAD9AAAAAQAAAAEAAAFoAAACV/wCAAAAAfsAAAAYAFQAdQB0AG8Ac
 
 @pytest.mark.skipif(not _x_display_usable(), reason="needs a real X display")
 @pytest.mark.parametrize("language", ["fr", "pt"])
-def test_maximised_saved_layout_in_another_language_does_not_crash(tmp_path, language):
+@pytest.mark.parametrize("layout", ["classic", "web"])
+def test_maximised_saved_layout_in_another_language_does_not_crash(tmp_path, language, layout):
     """Segfaulted (rc 139) before the fix, every time, on the dev box."""
     home = tmp_path / "home"
     (home / ".pygamemaker").mkdir(parents=True)
@@ -140,6 +141,8 @@ def test_maximised_saved_layout_in_another_language_does_not_crash(tmp_path, lan
         "language": language,
         "window_geometry_b64": CRASHING_GEOMETRY,
         "window_state_b64": CRASHING_STATE,
+        # Web style refills the same toolbar with widgets too (docs/DESKTOP_WEB_STYLE_PLAN.md U2).
+        "appearance": {"layout_style": layout},
     }), encoding="utf-8")
     env = dict(os.environ, HOME=str(home), QT_QPA_PLATFORM="xcb",
                PYGM_ALLOW_MULTIPLE_INSTANCES="1",

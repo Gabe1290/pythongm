@@ -429,6 +429,11 @@ Some changes may require restarting the IDE to take effect.</source>
 <context>
     <name>PyGameMakerIDE</name>
     <message>
+        <location filename="../core/ide/_menu_builder.py" line="696"/>
+        <source>Menu</source>
+        <translation>Меню</translation>
+    </message>
+    <message>
         <location filename="../core/ide_window.py" line="154"/>
         <source>&amp;File</source>
         <translation>&amp;Файл</translation>

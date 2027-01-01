@@ -5209,6 +5209,11 @@ Algunos cambios pueden requerir reiniciar el IDE para surtir efecto.</translatio
 <context>
     <name>PyGameMakerIDE</name>
     <message>
+        <location filename="../core/ide/_menu_builder.py" line="696"/>
+        <source>Menu</source>
+        <translation>Menú</translation>
+    </message>
+    <message>
         <location filename="../core/ide_window.py" line="154"/>
         <source>&amp;File</source>
         <translation>&amp;Archivo</translation>

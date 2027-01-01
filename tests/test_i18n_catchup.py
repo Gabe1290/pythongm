@@ -213,7 +213,8 @@ SAME_IN_LANGUAGE = {
     ("de", "&Tutorials"), ("de", "Tutorials"), ("de", "Alarm"), ("de", "Block"),
     ("de", "Simulation {0}"), ("es", "Error"), ("it", "&File"),
     ("pl", "Alarm"), ("sl", "Alarm"),
-} | {(lang, "Zoom: {0}%") for lang in ("de", "es", "it", "pl", "pt")}
+} | {(lang, "Zoom: {0}%") for lang in ("de", "es", "it", "pl", "pt")} \
+  | {(lang, "Menu") for lang in ("fr", "it", "pl", "pt")}   # Web style's menu button (2027-01-01)
 
 
 @pytest.mark.parametrize("ts", sorted((ROOT / "translations").glob("pygm2_*.ts")), ids=lambda p: p.name)

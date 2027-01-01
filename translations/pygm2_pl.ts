@@ -7908,6 +7908,11 @@ Kliknij prawym przyciskiem na {1} i dodaj tam akcję.</translation>
 <context>
     <name>PyGameMakerIDE</name>
     <message>
+        <location filename="../core/ide/_menu_builder.py" line="696"/>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
         <location filename="../core/ide_window.py" line="154"/>
         <source>&amp;File</source>
         <translation>&amp;Plik</translation>

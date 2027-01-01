@@ -25,7 +25,7 @@ constructed menu/toolbar, never patched) -- confirmed by searching
 from pathlib import Path
 from PySide6.QtWidgets import QLabel, QProgressBar, QStyle, QMessageBox, QToolBar
 from PySide6.QtCore import Qt, QSize
-from PySide6.QtGui import QAction
+from PySide6.QtGui import QAction, QColor
 
 from utils.config import Config
 from core.logger import get_logger
@@ -127,6 +127,22 @@ def _tinted_standard_icon(style, icon_name, color):
     p.fillRect(out.rect(), color)
     p.end()
     return QIcon(out)
+
+
+def _menu_actions(menubar):
+    """Every action in the menu bar's menus and their submenus (not the submenu entries)."""
+    found = []
+
+    def walk(menu):
+        for action in menu.actions():
+            if action.menu() is not None:
+                walk(action.menu())
+            elif not action.isSeparator():
+                found.append(action)
+    for top in menubar.actions():
+        if top.menu() is not None:
+            walk(top.menu())
+    return found
 
 
 class MenuBuilderMixin:
@@ -332,7 +348,9 @@ class MenuBuilderMixin:
         help_menu = menubar.addMenu(self.tr("&Help"))
         help_menu.addAction(self.create_action(self.tr("&Documentation"), "F1", self.show_documentation))
         help_menu.addAction(self.create_action(self.tr("&Online Documentation"), None, self.show_online_documentation))
-        help_menu.addAction(self.create_action(self.tr("&Tutorials"), None, self.show_tutorials))
+        # Stored: Web style's toolbar shows it as the web editor's Tutorials button.
+        self.show_tutorials_action = self.create_action(self.tr("&Tutorials"), None, self.show_tutorials)
+        help_menu.addAction(self.show_tutorials_action)
         help_menu.addSeparator()
         help_menu.addAction(self.create_action(self.tr("Check for &Updates..."), None, self.check_for_updates))
         help_menu.addAction(self.create_action(self.tr("&About PyGameMaker"), None, self.about))
@@ -498,8 +516,15 @@ class MenuBuilderMixin:
         edition = get_current_edition()
         hidden_toolbar = edition.get('hidden_toolbar_actions') or ()
         icon_size = edition.get('default_toolbar_icon_size', 16)
-        toolbar.setIconSize(QSize(icon_size, icon_size))
         toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+
+        from utils.config import startup_layout_style
+        if startup_layout_style() == "web":
+            toolbar.setIconSize(QSize(max(icon_size, 18), max(icon_size, 18)))
+            self._fill_web_style_toolbar(toolbar, hidden_toolbar)
+            toolbar.update()
+            return
+        toolbar.setIconSize(QSize(icon_size, icon_size))
 
         # Reuse the QAction instances from the menus so a single Qt object
         # drives both menu and toolbar — enable/disable state from
@@ -573,6 +598,15 @@ class MenuBuilderMixin:
         # Window-mode toggle — doubles as the recovery affordance when a
         # floating editor has been dragged off-screen (clicking "Tabbed"
         # snaps every detached window back into the tab strip).
+        toolbar.addAction(self._make_window_mode_action())
+
+        # Extension contributions (core/ide_extension_points).
+        from core.ide_extension_points import apply_toolbar_contributions
+        apply_toolbar_contributions(self, toolbar)
+
+        toolbar.update()
+
+    def _make_window_mode_action(self):
         self.window_mode_action = self.create_action(
             self.tr("Tabbed"), None, self.toggle_window_mode, None
         )
@@ -580,13 +614,102 @@ class MenuBuilderMixin:
             self.tr("Toggle between Tabbed and Floating editor layouts")
         )
         self._update_window_mode_action_label()
-        toolbar.addAction(self.window_mode_action)
+        return self.window_mode_action
 
-        # Extension contributions (core/ide_extension_points).
+    def _fill_web_style_toolbar(self, toolbar, hidden_toolbar):
+        """Web style's toolbar (docs/DESKTOP_WEB_STYLE_PLAN.md U2): the web editor's icons in its
+        order -- New, Open, Save | Test Game, Export Game | Import | Tutorials -- then the
+        desktop-only buttons, and a menu button at the right whose menu holds the six menus. The
+        menu bar is hidden; its actions are added to the window so their shortcuts still fire.
+
+        Called again on a language change, AFTER create_menu_bar rebuilt the menus: the toolbar
+        is refilled in place (never deleted, see create_toolbar)."""
+        from PySide6.QtWidgets import QMenu, QSizePolicy, QToolButton, QWidget
+        from utils.web_style import web_icon
+
+        icon_color = _contrasting_icon_color(toolbar.palette()).name()
+        size = toolbar.iconSize().width()
+        style = self.style()
+
+        def add(action, tooltip, web_name=None, standard=None, icon=None):
+            if web_name:
+                icon = web_icon(web_name, icon_color, size)
+            elif standard:
+                icon = style.standardIcon(getattr(QStyle.StandardPixmap, standard))
+            if icon is not None:
+                action.setIcon(icon)
+            action.setToolTip(tooltip)
+            if action.objectName() not in hidden_toolbar:
+                toolbar.addAction(action)
+
+        # The old title, spacer and menu button were widgets of the previous fill: drop them.
+        for name in ("WebStyleTitle", "WebStyleSpacer", "WebStyleMenuButton"):
+            old = toolbar.findChild(QWidget, name)
+            if old is not None:
+                old.setParent(None)
+                old.deleteLater()
+
+        title = QLabel("PyGameMaker")
+        title.setObjectName("WebStyleTitle")
+        title.setStyleSheet("font-weight: bold; padding: 0 10px 0 6px; background: transparent;")
+        toolbar.addWidget(title)
+
+        add(self.new_project_action, self.tr("New Project (Ctrl+N)"), "newProject")
+        add(self.open_project_action, self.tr("Open Project (Ctrl+O)"), "open")
+        add(self.save_project_action, self.tr("Save Project (Ctrl+S)"), "save")
+        toolbar.addSeparator()
+        add(self.test_game_action, self.tr("Test Game (F5)"), "play")
+        add(self.export_game_action, self.tr("Export Game…"), "exportGame")
+        if self.export_game_action.objectName() in hidden_toolbar:
+            # Junior tier: the one-click HTML5 export replaces the multi-platform dialog.
+            add(self.export_html5_action, self.tr("Export as HTML5…"), "exportGame")
+        toolbar.addSeparator()
+        add(self.import_sprite_action, self.tr("Import Sprite…"), "import")
+        add(self.import_sound_action, self.tr("Import Sound…"),
+            icon=_tinted_standard_icon(style, "SP_MediaVolume", QColor(icon_color)))
+        toolbar.addSeparator()
+        # Only when the edition keeps Help -> Tutorials (curation removes it from the menu).
+        help_actions = [a for menu in self._extension_menus.values() for a in menu.actions()]
+        if self.show_tutorials_action in help_actions:
+            add(self.show_tutorials_action, self.tr("Tutorials"), "lessons")
+            toolbar.addSeparator()
+
+        # Desktop-only buttons (the web editor has no debugger and no floating editors).
+        add(self.debug_game_action, self.tr("Debug Game (F6)"), standard="SP_ComputerIcon")
+        toolbar.addAction(self._make_window_mode_action())
+
         from core.ide_extension_points import apply_toolbar_contributions
         apply_toolbar_contributions(self, toolbar)
 
-        toolbar.update()
+        spacer = QWidget()
+        spacer.setObjectName("WebStyleSpacer")
+        spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        spacer.setStyleSheet("background: transparent;")
+        toolbar.addWidget(spacer)
+
+        menu = QMenu(self)
+        for menu_action in self.menuBar().actions():          # File, Edit, Assets, Build, Tools, Help
+            menu.addAction(menu_action)
+        button = QToolButton()
+        button.setObjectName("WebStyleMenuButton")
+        button.setIcon(web_icon("menuButton", icon_color, size))
+        button.setToolTip(self.tr("Menu"))
+        button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        button.setMenu(menu)
+        button.setStyleSheet("QToolButton::menu-indicator { image: none; width: 0; }")
+        menu.setParent(button, menu.windowFlags())              # goes with the button on a refill
+        toolbar.addWidget(button)
+
+        menubar = self.menuBar()
+        menubar.setNativeMenuBar(False)
+        menubar.setVisible(False)
+        # A hidden menu bar's shortcuts do not fire: give the window the menus' actions. The
+        # previous fill's actions (replaced by a language change) are taken off first.
+        for action in getattr(self, "_web_style_window_actions", ()):
+            self.removeAction(action)
+        self._web_style_window_actions = [a for a in _menu_actions(self.menuBar())
+                                          if not a.shortcut().isEmpty()]
+        self.addActions(self._web_style_window_actions)
 
     def apply_toolbar_visibility(self):
         """Show or hide the main toolbar from the 'Show toolbar' preference.

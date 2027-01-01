@@ -129,3 +129,33 @@ QStatusBar {{ background-color: {t['status-bg']}; color: {t['status-text']}; bor
 QStatusBar QLabel {{ color: {t['status-text']}; background: transparent; }}
 QSplitter::handle {{ background-color: {t['splitter']}; }}
 """
+
+
+def web_icon(name, color="#000000", size=18):
+    """The web editor's toolbar icon ``name`` (utils/web_icons.py) as a QIcon, drawn with QtSvg.
+
+    ``color`` replaces "currentColor" (the toolbar's text colour, so the icon reads on every theme).
+    Drawn at 1x and 2x so it stays sharp on a high-density screen. None for an unknown name."""
+    from PySide6.QtCore import QByteArray, QRectF, Qt
+    from PySide6.QtGui import QIcon, QPainter, QPixmap
+    from PySide6.QtSvg import QSvgRenderer
+    from utils.web_icons import ICONS, VIEWBOX
+
+    body = ICONS.get(name)
+    if body is None:
+        return None
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {VIEWBOX} {VIEWBOX}" '
+           f'width="{VIEWBOX}" height="{VIEWBOX}">{body.replace("currentColor", color)}</svg>')
+    renderer = QSvgRenderer(QByteArray(svg.encode("utf-8")))
+    if not renderer.isValid():
+        return None
+    icon = QIcon()
+    for scale in (1, 2):
+        pixmap = QPixmap(size * scale, size * scale)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        renderer.render(painter, QRectF(0, 0, size * scale, size * scale))
+        painter.end()
+        pixmap.setDevicePixelRatio(scale)
+        icon.addPixmap(pixmap)
+    return icon

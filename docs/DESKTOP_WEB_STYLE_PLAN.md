@@ -92,11 +92,20 @@ learned the web version already recognises them, so they are not in scope.
   font in bold. Combo boxes are left to Qt (explicit styling lost their arrow). The object editor's
   Sprite/Parent boxes may shrink to 100 px in Web style (the larger type overflowed the row); U4's layout
   gives that row the full width. `tests/test_web_style_look.py`.
-- [ ] **U2 Toolbar and ☰ (D4, D5).** Hide the menu bar; the web's icons and order; a ☰ button at the right
+- [x] **U2 Toolbar and ☰ (D4, D5).** Hide the menu bar; the web's icons and order; a ☰ button at the right
   whose menu holds the six menus. The Tutorials button toggles the existing Tutorials dock. Language changes
   refill the toolbar in place (never delete it; see `tests/test_language_change_keeps_toolbar.py`). Tests: ☰
   holds exactly the classic menus' actions, with edition-hidden ones still hidden; shortcuts fire; a language
   change keeps one toolbar.
+  *Done 2027-01-01.* `MenuBuilderMixin._fill_web_style_toolbar`: the order is the web editor's real one
+  (New, Open, Save | Test Game, Export Game | Import | Tutorials), not the one D5 listed; Import Sprite takes
+  the web's Import icon, with Import Sound beside it. Debug Game, Tabbed and extension buttons follow, then the
+  ☰ at the right. Tutorials opens the existing Tutorials window (there is no dock, as the entry above assumed).
+  The icons are copied from `web/src/icons.js` into `utils/web_icons.py` by `tools/gen_web_icons.py`, because the
+  packaged IDE has no web folder; a test fails if the copy drifts. The menu bar's shortcut actions are added to
+  the window, because a hidden menu bar's shortcuts do not fire. A language change takes the old ones off again.
+  One new string, "Menu", in 11 languages. `tests/test_web_style_toolbar.py`; the real-display crash test now
+  also runs in Web style (it needs libxcb-cursor0; on this box it was run under Wayland and survived).
 - [ ] **U3 Asset tree and Properties pane (D7, D9).** A **+** on each category (the existing Create New…
   path, with `validate_asset_name`), counts after each category, one-click open; **Rename** / **Delete** in
   Asset Information, the pane kept visible for objects. Tests: + creates, counts follow adds and deletes,
