@@ -122,6 +122,8 @@ En *Herramientas → Preferencias… → Apariencia*, pon **Diseño:** en **Esti
 
 ![PyGameMaker de escritorio con el diseño Estilo web y un objeto abierto en su pestaña Bloques](images/desktop-web-style.png)
 
+**Vista previa en una tableta o un teléfono.** En el estilo web, **☰ → Vista previa en** muestra la ventana con el tamaño de una tableta o de un teléfono, para que el docente pueda mostrar en el proyector lo que los alumnos verán en el editor web en sus propios dispositivos. **Tableta** y **Teléfono** organizan la ventana como el editor web: el árbol de recursos y el panel Propiedades se deslizan desde los lados, un teléfono conserva una sola fila de botones (los demás pasan a la parte superior del menú **☰**), los ajustes de un objeto se pliegan tras **Propiedades ▸** y una lección cubre el editor (**Volver al editor**, **📖 Mostrar la lección**). **Teléfono en horizontal** lo gira. En un teléfono, **Probar juego** ejecuta el juego del editor web, con sus flechas en pantalla. Los editores de salas, sprites, fondos, sonidos, fuentes y scripts conservan el diseño del escritorio y se desplazan. **Ordenador** devuelve la ventana habitual. Es una vista previa, no un teléfono: compruebe la sensación en uno de verdad.
+
 ## Lo que (todavía) no hace
 
 - Editar sonidos: importa sonidos hechos en otro lugar.

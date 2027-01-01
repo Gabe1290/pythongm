@@ -123,6 +123,8 @@ Stelle unter *Werkzeuge → Einstellungen… → Aussehen* **Layout:** auf **Web
 
 ![Der Desktop-PyGameMaker im Layout Web-Stil, mit einem Objekt auf seinem Tab Blöcke](images/desktop-web-style.png)
 
+**Vorschau auf Tablet oder Smartphone.** Im Web-Stil zeigt **☰ → Vorschau als** das Fenster in der Größe eines Tablets oder Smartphones. So kann eine Lehrkraft am Beamer zeigen, was die Schülerinnen und Schüler im Web-Editor auf ihren eigenen Geräten sehen. **Tablet** und **Smartphone** ordnen das Fenster wie der Web-Editor an: Der Asset-Baum und der Bereich Eigenschaften gleiten von der Seite herein, ein Smartphone behält eine einzige Reihe von Schaltflächen (die anderen wandern nach oben ins Menü **☰**), die Einstellungen eines Objekts klappen hinter **Eigenschaften ▸** zusammen, und eine Lektion deckt den Editor ab (**Zurück zum Editor**, **📖 Lektion zeigen**). **Smartphone quer** dreht es. Auf einem Smartphone spielt **Spiel testen** das Spiel des Web-Editors, mit seinen Pfeiltasten auf dem Bildschirm. Die Editoren für Räume, Sprites, Hintergründe, Sounds, Schriften und Skripte behalten das Desktop-Layout und lassen sich scrollen. **Computer** bringt das gewohnte Fenster zurück. Es ist eine Vorschau, kein Smartphone: Wie es sich anfühlt, prüft man auf einem echten Gerät.
+
 ## Was er (noch) nicht kann
 
 - Sounds bearbeiten: Importieren Sie anderswo erstellte Sounds.

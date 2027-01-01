@@ -121,6 +121,8 @@ V *Orodja → Nastavitve… → Videz* nastavite **Postavitev:** na **Spletni sl
 
 ![Namizni PyGameMaker v postavitvi Spletni slog, s predmetom, odprtim na zavihku Bloki](images/desktop-web-style.png)
 
+**Predogled na tablici ali telefonu.** V spletnem slogu **☰ → Predogled kot** prikaže okno v velikosti tablice ali telefona, tako da lahko učitelj na projektorju pokaže, kaj bodo učenci videli v spletnem urejevalniku na svojih napravah. **Tablica** in **Telefon** razporedita okno tako kot spletni urejevalnik: drevo sredstev in podokno Lastnosti zdrsneta s strani, telefon obdrži eno samo vrsto gumbov (ostali se premaknejo na vrh menija **☰**), nastavitve predmeta se zložijo za **Lastnosti ▸**, lekcija pa prekrije urejevalnik (**Nazaj v urejevalnik**, **📖 Pokaži lekcijo**). **Telefon ležeče** ga obrne. Na telefonu **Testiraj igro** zažene igro spletnega urejevalnika, s puščicami na zaslonu. Urejevalniki sob, spritov, ozadij, zvokov, pisav in skript ohranijo namizno postavitev in se pomikajo. **Računalnik** vrne običajno okno. To je predogled, ne telefon: kako deluje, preverite na pravem telefonu.
+
 ## Česa (še) ne zna
 
 - Urejati zvokov: uvozite zvoke, narejene drugje.

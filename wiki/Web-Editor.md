@@ -122,6 +122,8 @@ In *Tools → Preferences… → Appearance*, set **Layout:** to **Web style**, 
 
 ![The desktop PyGameMaker in the Web style layout, with an object open on its Blocks tab](images/desktop-web-style.png)
 
+**Previewing a phone or tablet.** In the Web style, **☰ → Preview as** shows the window at a tablet's or a phone's size, so a teacher can show on the projector what students will see in the web editor on their own devices. **Tablet** and **Phone** lay the window out as the web editor does there: the asset tree and the Properties pane slide in from the sides, a phone keeps one row of buttons (the others move to the top of the **☰** menu), an object's settings fold behind **Properties ▸**, and a lesson covers the editor (**Back to the editor**, **📖 Show the lesson**). **Phone sideways** turns it. On a phone, **Test Game** plays the web editor's game, with its on-screen arrows. The room, sprite, background, sound, font and script editors keep the desktop's layout and scroll. **Computer** gives the usual window back. It is a preview, not a phone: check how it feels on a real one.
+
 ## What it does not do (yet)
 
 - Editing sounds: import sounds made elsewhere.

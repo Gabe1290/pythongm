@@ -301,12 +301,17 @@ web editor's phone rules, while still working on the student's real project.
     `layout_snapshot` records where the toolbar is. Found on the way: two HTML5 exports differ by their
     gzip timestamp (seconds), so the P7 byte-identical test now compares the pages with each payload
     unzipped. Mutation-checked, 12 of 12.
-- [ ] **P9 Docs.**
+- [x] **P9 Docs.** *Done 2027-01-01, not published.*
   - The Web Editor wiki page's "Web style on the desktop" section gains a short "Preview as a phone" paragraph,
     in the nine wiki languages.
   - A CHANGELOG entry.
   - `docs/RELEASE_QA_CHECKLIST.md`: compare the preview with a real phone once.
   - Publishing the wiki needs the owner's approval, as always.
+  - *Done:* a "Previewing a phone or tablet" paragraph after the Web-style picture of `wiki/Web-Editor*.md`,
+    in all nine wiki languages. It quotes each language's own menu words, and a test checks them against the
+    compiled translations. CHANGELOG (Added, plus the frame-strip fix under Fixed). `RELEASE_QA_CHECKLIST.md`
+    §12b lists what a person should look at, including the one comparison beside a real phone. Nothing has
+    been pushed to the live wiki.
 - [ ] **P10 Classroom check (a person).** A teacher shows the Phone preview on the projector; a student does web
   lesson 2 in the preview, then on a real phone. Note what differed.
 

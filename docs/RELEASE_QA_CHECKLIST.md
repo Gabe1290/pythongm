@@ -794,6 +794,27 @@ not yet on a real junior setup.
 
 ---
 
+## 12b. Web style — the phone preview (`docs/DESKTOP_PHONE_PREVIEW_PLAN.md`)
+
+With **Layout: Web style** (Preferences → Appearance, then restart), **☰ → Preview as** holds the window
+at a tablet's or a phone's size. It was checked offscreen and against headless Chromium, never beside a
+real phone, and offscreen a web view paints white, so the phone game has not been seen by a person.
+
+- L [ ] M [ ] W [ ] **Phone**: the window is phone-sized; the tree and Properties slide in from the
+  toolbar buttons and a click beside them puts them away; ☰ starts with the buttons that left the toolbar.
+- L [ ] M [ ] W [ ] Open an object: its settings fold behind **Properties ▸**; the blocks are compact.
+- L [ ] M [ ] W [ ] *Help → Tutorials* on a phone: the lesson covers the editor; **Back to the editor**
+  and **📖 Show the lesson** (status bar) keep the page.
+- L [ ] M [ ] W [ ] **Test Game** on a phone: the game plays inside the window **with its arrows**, and the
+  arrows move the player when clicked; **■ Stop** closes it.
+- L [ ] M [ ] W [ ] **Phone sideways**: the status bar shows only with a message; the object editor's
+  toolbar sits beside Blocks / List.
+- L [ ] M [ ] W [ ] **Computer** gives the window back exactly as before (size, panes, toolbar).
+- L [ ] M [ ] W [ ] **Once, beside a real phone**: open the same project in the web editor on the phone
+  and in the Phone preview, and note what differs (layout, sizes, the game).
+
+---
+
 ## 13. Export — HTML5 (in a **real browser**)
 
 - L [ ] M [ ] W [ ] Export a sample → a single `.html` file is written.

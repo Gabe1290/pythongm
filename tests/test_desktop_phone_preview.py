@@ -1475,3 +1475,39 @@ def test_sideways_the_status_bar_shows_only_with_a_message(make_ide, qt_app, pic
     bar.clearMessage()
     _settle(qt_app)
     assert bar.isVisible()                                                  # the computer keeps it
+
+
+# --------------------------------------------------------------------------- P9 docs
+
+WIKI_LANGS = ["en", "fr", "de", "es", "it", "pt", "ru", "sl", "uk"]
+
+
+@pytest.mark.parametrize("lang", WIKI_LANGS)
+def test_the_wiki_page_quotes_the_preview_words(qt_app, lang):
+    from PySide6.QtCore import QCoreApplication, QTranslator
+    page = (ROOT / "wiki" / ("Web-Editor.md" if lang == "en" else f"Web-Editor_{lang}.md")).read_text(encoding="utf-8")
+    translators = []
+    for qm in sorted((ROOT / "translations").glob(f"pygm2_{lang}*.qm")) if lang != "en" else []:
+        t = QTranslator()
+        assert t.load(str(qm))
+        qt_app.installTranslator(t)
+        translators.append(t)
+    try:
+        words = [QCoreApplication.translate("PyGameMakerIDE", w) for w in
+                 ("Preview as", "Computer", "Tablet", "Phone", "Phone sideways", "Back to the editor",
+                  "Show the lesson")]
+        words.append(QCoreApplication.translate("ObjectEditor", "Properties") + " ▸")
+        missing = [w for w in words if f"**{w}" not in page and f"{w}**" not in page]
+        assert not missing, (lang, missing)
+        assert page.index("desktop-web-style.png") < page.index(words[0])   # in the Web style section
+    finally:
+        for t in translators:
+            qt_app.removeTranslator(t)
+
+
+def test_the_changelog_and_qa_checklist_mention_the_preview():
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    unreleased = changelog.split("## [Unreleased]", 1)[1].split("\n## [", 1)[0]
+    assert "Preview as" in unreleased and "DESKTOP_PHONE_PREVIEW_PLAN.md" in unreleased
+    qa = (ROOT / "docs" / "RELEASE_QA_CHECKLIST.md").read_text(encoding="utf-8")
+    assert "Preview as" in qa and "beside a real phone" in qa

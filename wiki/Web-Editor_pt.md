@@ -122,6 +122,8 @@ Em *Ferramentas → Preferências… → Aparência*, coloque **Disposição:** 
 
 ![O PyGameMaker de computador na disposição Estilo web, com um objeto aberto na aba Blocos](images/desktop-web-style.png)
 
+**Pré-visualizar em um tablet ou celular.** No estilo web, **☰ → Pré-visualizar em** mostra a janela no tamanho de um tablet ou de um celular, para que o professor possa mostrar no projetor o que os alunos verão no editor web em seus próprios aparelhos. **Tablet** e **Celular** organizam a janela como o editor web: a árvore de recursos e o painel Propriedades deslizam pelas laterais, um celular mantém uma única fileira de botões (os outros vão para o topo do menu **☰**), as configurações de um objeto se recolhem atrás de **Propriedades ▸** e uma lição cobre o editor (**Voltar ao editor**, **📖 Mostrar a lição**). **Celular na horizontal** gira a tela. Em um celular, **Testar Jogo** executa o jogo do editor web, com suas setas na tela. Os editores de salas, sprites, fundos, sons, fontes e scripts mantêm o layout do computador e rolam. **Computador** devolve a janela de sempre. É uma pré-visualização, não um celular: confira a sensação em um aparelho de verdade.
+
 ## O que ele (ainda) não faz
 
 - Editar sons: importe sons feitos em outro lugar.

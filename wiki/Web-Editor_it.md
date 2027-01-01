@@ -122,6 +122,8 @@ In *Strumenti → Preferenze… → Aspetto*, imposta **Disposizione:** su **Sti
 
 ![PyGameMaker per desktop nella disposizione Stile web, con un oggetto aperto sulla scheda Blocchi](images/desktop-web-style.png)
 
+**Anteprima su tablet o telefono.** Nello stile web, **☰ → Anteprima su** mostra la finestra con le dimensioni di un tablet o di un telefono, così l’insegnante può mostrare al proiettore ciò che gli studenti vedranno nell’editor web sui propri dispositivi. **Tablet** e **Telefono** dispongono la finestra come l’editor web: l’albero delle risorse e il pannello Proprietà scorrono dai lati, un telefono tiene una sola fila di pulsanti (gli altri passano in cima al menu **☰**), le impostazioni di un oggetto si ripiegano dietro **Proprietà ▸** e una lezione copre l’editor (**Torna all’editor**, **📖 Mostra la lezione**). **Telefono in orizzontale** lo ruota. Su un telefono, **Testa gioco** avvia il gioco dell’editor web, con le sue frecce sullo schermo. Gli editor di stanze, sprite, sfondi, suoni, font e script mantengono la disposizione del desktop e scorrono. **Computer** ripristina la finestra abituale. È un’anteprima, non un telefono: verificate la sensazione su un telefono vero.
+
 ## Che cosa non fa (ancora)
 
 - Modificare i suoni: importa suoni creati altrove.
