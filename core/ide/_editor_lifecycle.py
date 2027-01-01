@@ -234,8 +234,10 @@ class EditorLifecycleMixin:
             self.open_editors[key] = object_editor
 
             # Collapse right panel when object editor is active
-            # (Object editor has its own internal properties)
-            self._collapse_right_panel()
+            # (Object editor has its own internal properties). Web style keeps it: the tab change
+            # above already showed the object there (docs/DESKTOP_WEB_STYLE_PLAN.md D9).
+            if not self.asset_tree.web_style:
+                self._collapse_right_panel()
 
             self.update_status(self.tr("Opened object: {0}").format(object_name))
 

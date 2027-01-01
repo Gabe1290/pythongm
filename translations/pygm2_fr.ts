@@ -2033,6 +2033,16 @@ Exemple : x &gt; 100 &amp;&amp; y &lt; 200</translation>
 <context>
     <name>EnhancedPropertiesPanel</name>
     <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="159"/>
+        <source>Rename</source>
+        <translation>Renommer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="160"/>
+        <source>Delete</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
         <location filename="../widgets/enhanced_properties_panel.py" line="97"/>
         <source>Asset Information</source>
         <translation>Informations sur la ressource</translation>

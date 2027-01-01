@@ -617,6 +617,19 @@ class AssetsMixin:
     def on_asset_selected(self, asset_data):
         self.properties_panel.set_asset(asset_data)
 
+    def on_properties_rename(self, asset_type, asset_name):
+        """Web style's Rename button in the Properties pane (docs/DESKTOP_WEB_STYLE_PLAN.md D9):
+        the asset tree's own rename, then the pane shows the new name."""
+        item = self.asset_tree.rename_asset_named(asset_type, asset_name)
+        if item is not None:
+            self.properties_panel.show_asset_properties(asset_type, item.asset_name, item.asset_data)
+
+    def on_properties_delete(self, asset_type, asset_name):
+        """Web style's Delete button: the asset tree's own delete (confirmation, Trash)."""
+        if self.asset_tree.delete_asset_named(asset_type, asset_name):
+            self.properties_panel.current_asset = None
+            self.properties_panel.show_default_state()
+
     def on_asset_imported(self, asset_name, asset_type, asset_data):
         """Handle asset import with correct signal signature"""
         logger.debug(f"📥 on_asset_imported called: {asset_type}/{asset_name}")

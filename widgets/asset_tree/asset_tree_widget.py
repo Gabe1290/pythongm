@@ -58,10 +58,17 @@ class AssetTreeWidget(QTreeWidget):
         # Initialize operations handler
         self.operations = AssetOperations(self)
 
+        # Web style (docs/DESKTOP_WEB_STYLE_PLAN.md U3, read once per run): a + on each category,
+        # counts after the category names, and one click opens an asset, as on the web editor.
+        from utils.config import startup_layout_style
+        self.web_style = startup_layout_style() == "web"
+
         # Setup UI
         self.setup_ui()
         self.setup_categories()
         self.setup_connections()
+        if self.web_style:
+            self._setup_web_style()
 
         logger.debug("AssetTreeWidget: Initialized with operations handler")
 
@@ -291,6 +298,63 @@ class AssetTreeWidget(QTreeWidget):
         # Clear any initial focus/selection to prevent focus rectangle
         self.clearSelection()
         self.setCurrentItem(None)
+
+    # ----- Web style (docs/DESKTOP_WEB_STYLE_PLAN.md U3) -----
+
+    def _setup_web_style(self):
+        """A second, narrow column holds a + button on each category row (the web editor's +),
+        and the category names show how many assets they hold, kept up to date from the model."""
+        from PySide6.QtWidgets import QHeaderView
+        self.setColumnCount(2)
+        header = self.header()
+        header.setStretchLastSection(False)
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Fixed)
+        header.resizeSection(1, 26)
+        self._add_category_buttons()
+        model = self.model()
+        model.rowsInserted.connect(self._on_rows_changed)
+        model.rowsRemoved.connect(self._on_rows_changed)
+        self.update_category_counts()
+
+    def _category_items(self):
+        return [self.topLevelItem(i) for i in range(self.topLevelItemCount())
+                if isinstance(self.topLevelItem(i), AssetTreeItem) and self.topLevelItem(i).is_category]
+
+    def _add_category_buttons(self):
+        from PySide6.QtWidgets import QToolButton
+        for category in self._category_items():
+            button = QToolButton()
+            button.setObjectName(f"create_{category.asset_type}")
+            button.setText("+")
+            button.setAutoRaise(True)
+            button.setToolTip(self._create_new_text(category.asset_type).replace("➕", "").strip())
+            button.setAccessibleName(button.toolTip())
+            button.clicked.connect(
+                lambda checked=False, asset_type=category.asset_type:
+                    self.trigger_create_for_category(asset_type))
+            self.setItemWidget(category, 1, button)
+
+    def category_create_button(self, asset_type):
+        """The + button of a category (Web style), or None."""
+        for category in self._category_items():
+            if category.asset_type == asset_type:
+                return self.itemWidget(category, 1)
+        return None
+
+    def _on_rows_changed(self, parent, first, last):
+        if parent.isValid() and not parent.parent().isValid():       # an asset under a category
+            self.update_category_counts()
+
+    def update_category_counts(self):
+        """'Objects (4)': the category's own label followed by its number of assets."""
+        if not self.web_style:
+            return
+        for category in self._category_items():
+            label = getattr(category, "category_label", None)
+            if label is None:
+                label = category.category_label = category.text(0)
+            category.setText(0, f"{label} ({category.childCount()})")
 
     def create_separator_item(self):
         """Create a separator item for the asset tree"""
@@ -833,9 +897,16 @@ class AssetTreeWidget(QTreeWidget):
                 'data': item.asset_data
             }
             self.assetSelected.emit(asset_data)
+            # Web style: a plain click also opens it (D7). Ctrl/Shift-clicks only select, for
+            # the multi-select bulk actions.
+            from PySide6.QtWidgets import QApplication
+            if self.web_style and QApplication.keyboardModifiers() == Qt.KeyboardModifier.NoModifier:
+                self.assetDoubleClicked.emit(asset_data)
 
     def on_item_double_clicked(self, item, column):
         """Handle item double click"""
+        if self.web_style:
+            return            # the click before it already opened the asset
         if isinstance(item, AssetTreeItem) and not item.is_category:
             asset_data = {
                 'asset_type': item.asset_type,
@@ -960,6 +1031,29 @@ class AssetTreeWidget(QTreeWidget):
     def rename_asset(self, item):
         """Rename an asset - delegates to operations handler"""
         return self.operations.rename_asset(item)
+
+    def find_asset_item(self, asset_type: str, asset_name: str):
+        """The tree item of an asset (type is the plural category), or None."""
+        for category in self._category_items():
+            if category.asset_type == asset_type:
+                for j in range(category.childCount()):
+                    child = category.child(j)
+                    if isinstance(child, AssetTreeItem) and child.asset_name == asset_name:
+                        return child
+        return None
+
+    def rename_asset_named(self, asset_type: str, asset_name: str):
+        """Rename an asset named elsewhere (Web style's Properties pane): the right-click
+        menu's own path, with its dialog, checks and updates. The renamed item, or None."""
+        item = self.find_asset_item(asset_type, asset_name)
+        if item is not None and self.operations.rename_asset(item):
+            return item
+        return None
+
+    def delete_asset_named(self, asset_type: str, asset_name: str) -> bool:
+        """Delete an asset named elsewhere: the right-click menu's own path (confirm, Trash)."""
+        item = self.find_asset_item(asset_type, asset_name)
+        return bool(item is not None and self.operations.delete_asset(item))
 
     def create_asset(self, asset_type: str):
         """Create a new asset of the specified type"""

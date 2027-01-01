@@ -176,6 +176,16 @@
 <context>
     <name>EnhancedPropertiesPanel</name>
     <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="159"/>
+        <source>Rename</source>
+        <translation>Preimenuj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="160"/>
+        <source>Delete</source>
+        <translation>Izbriši</translation>
+    </message>
+    <message>
         <location filename="../widgets/enhanced_properties_panel.py" line="97"/>
         <source>Asset Information</source>
         <translation>Informacije o viru</translation>

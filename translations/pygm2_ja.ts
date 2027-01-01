@@ -5337,6 +5337,16 @@ They will be moved to the project&apos;s trash and can be restored later.</sourc
 <context>
     <name>EnhancedPropertiesPanel</name>
     <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="159"/>
+        <source>Rename</source>
+        <translation>名前を変更</translation>
+    </message>
+    <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="160"/>
+        <source>Delete</source>
+        <translation>削除</translation>
+    </message>
+    <message>
         <location filename="../widgets/enhanced_properties_panel.py" line="97"/>
         <source>Asset Information</source>
         <translation>アセット情報</translation>

@@ -176,6 +176,16 @@
 <context>
     <name>EnhancedPropertiesPanel</name>
     <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="159"/>
+        <source>Rename</source>
+        <translation>Rinomina</translation>
+    </message>
+    <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="160"/>
+        <source>Delete</source>
+        <translation>Elimina</translation>
+    </message>
+    <message>
         <location filename="../widgets/enhanced_properties_panel.py" line="97"/>
         <source>Asset Information</source>
         <translation>Informazioni sulla risorsa</translation>

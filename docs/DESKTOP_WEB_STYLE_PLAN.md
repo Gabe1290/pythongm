@@ -106,10 +106,18 @@ learned the web version already recognises them, so they are not in scope.
   the window, because a hidden menu bar's shortcuts do not fire. A language change takes the old ones off again.
   One new string, "Menu", in 11 languages. `tests/test_web_style_toolbar.py`; the real-display crash test now
   also runs in Web style (it needs libxcb-cursor0; on this box it was run under Wayland and survived).
-- [ ] **U3 Asset tree and Properties pane (D7, D9).** A **+** on each category (the existing Create New…
+- [x] **U3 Asset tree and Properties pane (D7, D9).** A **+** on each category (the existing Create New…
   path, with `validate_asset_name`), counts after each category, one-click open; **Rename** / **Delete** in
   Asset Information, the pane kept visible for objects. Tests: + creates, counts follow adds and deletes,
   one click opens once (not twice with a double-click), the buttons call the same code as the right-click menu.
+  *Done 2027-01-01.* The tree's + buttons sit in a second, narrow column (`setItemWidget`) and call
+  `trigger_create_for_category`, the right-click menu's path (the IDE's `create_asset` checks the name). Counts
+  follow the tree model's row signals. A plain click opens the asset and the double click that follows does
+  nothing more; Ctrl/Shift-clicks still only select. The pane's Rename / Delete emit the shown asset, and the IDE
+  calls `AssetTreeWidget.rename_asset_named` / `delete_asset_named`, i.e. `operations.rename_asset` /
+  `delete_asset` on the tree item. With an object open the pane stays and shows the object read-only. Until U4
+  moves the object editor's settings row above its tabs, that row is too narrow beside the pane and its widgets
+  overlap. Two new strings (Rename, Delete) in 11 languages. `tests/test_web_style_tree.py`.
 - [ ] **U4 Object editor (D8).** Blocks / List tab names and order, open on Blocks, the events list folded
   while Blocks is active, the settings row above. Junior keeps only Blocks, as today. Tests: tab order and
   names per layout and edition; Blockly still initialises (the lazy-init trap noted in

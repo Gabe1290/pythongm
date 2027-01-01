@@ -5337,6 +5337,16 @@ Eles serão movidos para a lixeira do projeto e poderão ser restaurados depois.
 <context>
     <name>EnhancedPropertiesPanel</name>
     <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="159"/>
+        <source>Rename</source>
+        <translation>Renomear</translation>
+    </message>
+    <message>
+        <location filename="../widgets/enhanced_properties_panel.py" line="160"/>
+        <source>Delete</source>
+        <translation>Excluir</translation>
+    </message>
+    <message>
         <location filename="../widgets/enhanced_properties_panel.py" line="97"/>
         <source>Asset Information</source>
         <translation>Informações do Recurso</translation>

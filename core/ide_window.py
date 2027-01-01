@@ -454,6 +454,17 @@ class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin
                 except Exception as e:
                     logger.error(f"Error setting room editor context: {e}")
 
+            elif editor_class == 'ObjectEditor' and self.asset_tree.web_style:
+                # Web style keeps the pane, with the object's information and its Rename / Delete
+                # buttons (docs/DESKTOP_WEB_STYLE_PLAN.md D9); its settings are edited in the editor.
+                self._restore_right_panel()
+                self.clear_properties_contexts()
+                name = getattr(widget, 'asset_name', '')
+                data = ((self.current_project_data or {}).get('assets', {})
+                        .get('objects', {}).get(name, {}))
+                if name:
+                    self.properties_panel.show_asset_properties('objects', name, data)
+
             elif editor_class == 'ObjectEditor':
                 # Object editor is active - COLLAPSE right panel (object editor has its own properties)
                 self._collapse_right_panel()
@@ -521,6 +532,9 @@ class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin
         self.asset_tree.asset_double_clicked.connect(self.on_asset_double_clicked, Qt.ConnectionType.UniqueConnection)
         # Connect asset deletion signal to update open editors
         self.asset_tree.assetDeleted.connect(self.on_asset_deleted, Qt.ConnectionType.UniqueConnection)
+        # Web style's Rename / Delete buttons in the Properties pane (they exist only there).
+        self.properties_panel.rename_requested.connect(self.on_properties_rename, Qt.ConnectionType.UniqueConnection)
+        self.properties_panel.delete_requested.connect(self.on_properties_delete, Qt.ConnectionType.UniqueConnection)
 
         self.project_manager.project_loaded.connect(self.on_project_loaded, Qt.ConnectionType.UniqueConnection)
         self.project_manager.project_saved.connect(self.on_project_saved, Qt.ConnectionType.UniqueConnection)

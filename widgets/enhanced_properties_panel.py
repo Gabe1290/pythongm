@@ -23,6 +23,9 @@ class EnhancedPropertiesPanel(QWidget):
     property_changed = Signal(str, object)  # property_name, value (bool or str)
     room_property_changed = Signal(str, object)  # property_name, value
     object_property_changed = Signal(str, object)  # property_name, value
+    # Web style's Rename / Delete buttons (docs/DESKTOP_WEB_STYLE_PLAN.md D9): asset_type (plural), name
+    rename_requested = Signal(str, str)
+    delete_requested = Signal(str, str)
 
     def __init__(self):
         super().__init__()
@@ -146,6 +149,23 @@ class EnhancedPropertiesPanel(QWidget):
         info_layout.addRow(self.tr("Type:"), self.type_label)
         info_layout.addRow(self.tr("Status:"), self.status_label)
 
+        # Web style: Rename and Delete, as in the web editor's Asset Information (D9). They call the
+        # asset tree's own rename and delete (the right-click menu's path).
+        from utils.config import startup_layout_style
+        self.rename_button = self.delete_button = None
+        if startup_layout_style() == "web":
+            from PySide6.QtWidgets import QHBoxLayout, QPushButton
+            buttons = QHBoxLayout()
+            self.rename_button = QPushButton(self.tr("Rename"))
+            self.delete_button = QPushButton(self.tr("Delete"))
+            self.rename_button.clicked.connect(lambda: self._request(self.rename_requested))
+            self.delete_button.clicked.connect(lambda: self._request(self.delete_requested))
+            buttons.addWidget(self.rename_button)
+            buttons.addWidget(self.delete_button)
+            buttons.addStretch()
+            info_layout.addRow(buttons)
+            self._update_asset_buttons()
+
         layout.addWidget(self.info_group)
 
         # Properties group
@@ -179,6 +199,36 @@ class EnhancedPropertiesPanel(QWidget):
         # Default to "no project" state until the IDE flips us via
         # set_project_loaded(True) on project load.
         self.set_project_loaded(False)
+
+    _EDITOR_CONTEXTS = {"object_editor": "objects", "room_editor": "rooms"}
+
+    @property
+    def current_asset(self):
+        return getattr(self, "_current_asset", None)
+
+    @current_asset.setter
+    def current_asset(self, value):
+        self._current_asset = value
+        if getattr(self, "rename_button", None) is not None:
+            self._update_asset_buttons()
+
+    def shown_asset(self):
+        """(asset type as the tree's plural category, name) of the asset shown, or None."""
+        current = getattr(self, "current_asset", None)
+        if not current or not current[1]:
+            return None
+        return self._EDITOR_CONTEXTS.get(current[0], current[0]), current[1]
+
+    def _request(self, signal):
+        shown = self.shown_asset()
+        if shown is not None:
+            signal.emit(*shown)
+
+    def _update_asset_buttons(self):
+        if getattr(self, "rename_button", None) is not None:
+            enabled = self.shown_asset() is not None
+            self.rename_button.setEnabled(enabled)
+            self.delete_button.setEnabled(enabled)
 
     def set_project_loaded(self, loaded: bool):
         """Toggle between the populated asset-detail panel and an empty
