@@ -677,6 +677,16 @@ Dogodki: {4}</translation>
 <context>
     <name>ObjectEditor</name>
     <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="638"/>
+        <source>Blocks</source>
+        <translation>Bloki</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="428"/>
+        <source>List</source>
+        <translation>Seznam</translation>
+    </message>
+    <message>
         <source>📋 View Code</source>
         <translation type="vanished">📋 Voir le code</translation>
     </message>

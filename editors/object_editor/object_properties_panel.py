@@ -131,8 +131,16 @@ class ObjectPropertiesPanel(QGroupBox):
         )
         checkbox_layout.addWidget(self.solid_checkbox)
 
-        checkbox_layout.addStretch()
-        main_layout.addLayout(checkbox_layout)
+        if startup_layout_style() == "web":
+            # Web style: one row, as on the web editor (docs/DESKTOP_WEB_STYLE_PLAN.md D8); the
+            # box then spans the object editor's width, above its tabs, and keeps its own height.
+            selectors_layout.insertSpacing(selectors_layout.count() - 1, 18)
+            selectors_layout.insertLayout(selectors_layout.count() - 1, checkbox_layout)
+            from PySide6.QtWidgets import QSizePolicy
+            self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Maximum)
+        else:
+            checkbox_layout.addStretch()
+            main_layout.addLayout(checkbox_layout)
 
     def _on_sprite_changed(self, sprite_name: str):
         """Handle sprite selection change"""

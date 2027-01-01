@@ -56,6 +56,12 @@ class ObjectEditor(BaseEditor):
         # Initialize sync coordinator for preventing infinite sync loops
         self.sync_coordinator = SyncCoordinator()
 
+        # Web style (docs/DESKTOP_WEB_STYLE_PLAN.md U4, read once per run): Blocks / List tabs, in
+        # that order, opening on Blocks; the events list folds away while Blocks is shown; the
+        # Sprite / Parent / ... settings in one row above, as on the web editor.
+        from utils.config import startup_layout_style
+        self._web_style = startup_layout_style() == "web"
+
         # Call parent constructor (this sets up base UI including toolbar)
         super().__init__(project_path, parent)
 
@@ -122,11 +128,16 @@ class ObjectEditor(BaseEditor):
 
         # Create left panel
         left_panel = self.create_left_panel()
+        self._events_left_panel = left_panel
         self.main_splitter.addWidget(left_panel)
 
         # Create center panel
         center_panel = self.create_center_panel()
         self.main_splitter.addWidget(center_panel)
+
+        if self._web_style:
+            # The settings row spans the editor's whole width, above the events list and tabs.
+            content_layout.addWidget(self.properties_panel)
 
         # Default split favors the center tabs; events panel shrinks to its
         # minimum when the Blockly tab is active (see _apply_splitter_for_tab).
@@ -378,7 +389,8 @@ class ObjectEditor(BaseEditor):
         # Use the new ObjectPropertiesPanel
         self.properties_panel = ObjectPropertiesPanel()
         self.properties_panel.property_changed.connect(self.on_property_changed)
-        layout.addWidget(self.properties_panel)
+        if not self._web_style:               # Web style puts it above the splitter (setup_object_ui)
+            layout.addWidget(self.properties_panel)
 
         # Keep references for compatibility
         self.visible_checkbox = self.properties_panel.visible_checkbox
@@ -412,14 +424,15 @@ class ObjectEditor(BaseEditor):
 
         logger.debug("Adding traditional tab to center_tabs...")
         # ✅ TRANSLATABLE: Tab titles
-        self._event_list_tab_index = self.center_tabs.addTab(traditional_tab, self.tr("📋 Event List"))
+        self._event_list_tab_index = self.center_tabs.addTab(
+            traditional_tab, self.tr("List") if self._web_style else self.tr("📋 Event List"))
 
         logger.debug("Creating visual programming tab placeholder...")
         # Tab 2: Visual Programming with Blockly — deferred until tab is selected
         # to avoid QtWebEngine segfaults in PyInstaller builds
         self._blockly_placeholder = QWidget()
         self._blockly_tab_index = self.center_tabs.addTab(
-            self._blockly_placeholder, self.tr("🧩 Blockly"))
+            self._blockly_placeholder, self._blocks_tab_title())
         self.center_tabs.setTabEnabled(self._blockly_tab_index, True)
         self.center_tabs.setTabToolTip(
             self._blockly_tab_index, self.tr("Scratch-like block programming"))
@@ -553,6 +566,21 @@ class ObjectEditor(BaseEditor):
             QTimer.singleShot(
                 0, lambda: self._on_center_tab_changed(self._blockly_tab_index))
 
+        elif self._web_style:
+            # Blocks first, then List (the web editor's order), and open on Blocks. Moving tabs
+            # shifts their indices, so re-read them; Blocks is then already current, so its lazy
+            # initialisation is started once construction finishes, as for the junior edition.
+            self.center_tabs.blockSignals(True)
+            self.center_tabs.tabBar().moveTab(self.center_tabs.indexOf(self._blockly_placeholder), 0)
+            self._blockly_tab_index = self.center_tabs.indexOf(self._blockly_placeholder)
+            self._event_list_tab_index = self.center_tabs.indexOf(traditional_tab)
+            if hasattr(self, "code_tab_index"):
+                self.code_tab_index = self.center_tabs.indexOf(code_tab)
+            self.center_tabs.setCurrentIndex(self._blockly_tab_index)
+            self.center_tabs.blockSignals(False)
+            QTimer.singleShot(
+                0, self, lambda: self._on_center_tab_changed(self._blockly_tab_index))
+
         logger.debug("Adding tabs to layout...")
         layout.addWidget(self.center_tabs, 100)
 
@@ -605,6 +633,10 @@ class ObjectEditor(BaseEditor):
             fallback.setAlignment(Qt.AlignmentFlag.AlignCenter)
             return fallback
 
+    def _blocks_tab_title(self):
+        """The Blockly tab's title: the web editor's word "Blocks" in Web style."""
+        return self.tr("Blocks") if getattr(self, "_web_style", False) else self.tr("🧩 Blockly")
+
     def _on_center_tab_changed(self, index):
         """Initialize Blockly lazily when its tab is first selected"""
         if index == self._blockly_tab_index and not self._blockly_initialized:
@@ -612,7 +644,7 @@ class ObjectEditor(BaseEditor):
             visual_tab = self.create_visual_programming_tab()
             self.center_tabs.removeTab(self._blockly_tab_index)
             self._blockly_tab_index = self.center_tabs.insertTab(
-                index, visual_tab, self.tr("🧩 Blockly"))
+                index, visual_tab, self._blocks_tab_title())
             self.center_tabs.setCurrentIndex(self._blockly_tab_index)
             self.center_tabs.setTabToolTip(
                 self._blockly_tab_index, self.tr("Scratch-like block programming"))
@@ -632,6 +664,9 @@ class ObjectEditor(BaseEditor):
             narrow_indices.add(self.code_tab_index)
         sizes = self._NARROW_EVENTS_SPLIT if index in narrow_indices else self._DEFAULT_SPLIT
         self.main_splitter.setSizes(sizes)
+        if getattr(self, "_web_style", False) and getattr(self, "_events_left_panel", None) is not None:
+            # Web style: the blocks already show every event, so the list folds away (D8).
+            self._events_left_panel.setVisible(index != self._blockly_tab_index)
 
     def on_blockly_config_changed(self, config):
         """Handle Blockly configuration change - update events panel"""

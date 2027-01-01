@@ -677,6 +677,16 @@ Eventi: {4}</translation>
 <context>
     <name>ObjectEditor</name>
     <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="638"/>
+        <source>Blocks</source>
+        <translation>Blocchi</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="428"/>
+        <source>List</source>
+        <translation>Elenco</translation>
+    </message>
+    <message>
         <source>📋 View Code</source>
         <translation type="vanished">📋 Visualizza codice</translation>
     </message>

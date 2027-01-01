@@ -118,10 +118,16 @@ learned the web version already recognises them, so they are not in scope.
   `delete_asset` on the tree item. With an object open the pane stays and shows the object read-only. Until U4
   moves the object editor's settings row above its tabs, that row is too narrow beside the pane and its widgets
   overlap. Two new strings (Rename, Delete) in 11 languages. `tests/test_web_style_tree.py`.
-- [ ] **U4 Object editor (D8).** Blocks / List tab names and order, open on Blocks, the events list folded
+- [x] **U4 Object editor (D8).** Blocks / List tab names and order, open on Blocks, the events list folded
   while Blocks is active, the settings row above. Junior keeps only Blocks, as today. Tests: tab order and
   names per layout and edition; Blockly still initialises (the lazy-init trap noted in
   `object_editor_main.py`); switching to List brings the events list back; a save round-trips.
+  *Done 2027-01-01.* In Web style the tabs are moved after they are built (Blocks to the front), the indices
+  re-read, and Blocks is made current with the lazy Blockly creation started on a zero timer, as the junior
+  edition already did. `_apply_splitter_for_tab` hides the events list while Blocks is current. The settings box
+  is added to the editor above the splitter, with the check boxes on the Sprite / Parent / Depth row, and keeps
+  its own height. Tab names are the web catalogue's `tabBlocks` / `tabList` in each language (Japanese and
+  Chinese, which the web editor lacks: ブロック / リスト, 积木 / 列表). `tests/test_web_style_object_editor.py`.
 - [ ] **U5 Lessons and docs.** Tutorial 1 (in-app, all lesson languages) gains one line: in Web style,
   "File → …" is found under ☰. The wiki gets a "Web style" section (nine languages) with pictures from
   `capture_web_look.py --layout web`, plus the CHANGELOG. The web editor's lessons should then read correctly in

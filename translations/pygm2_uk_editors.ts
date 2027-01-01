@@ -677,6 +677,16 @@ Events: {4}</source>
 <context>
     <name>ObjectEditor</name>
     <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="638"/>
+        <source>Blocks</source>
+        <translation>Блоки</translation>
+    </message>
+    <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="428"/>
+        <source>List</source>
+        <translation>Список</translation>
+    </message>
+    <message>
         <location filename="../editors/object_editor/object_editor_main.py" line="184"/>
         <location filename="../editors/object_editor/object_editor_main.py" line="650"/>
         <location filename="../editors/object_editor/object_editor_main.py" line="664"/>
