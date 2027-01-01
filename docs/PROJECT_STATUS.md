@@ -436,8 +436,8 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
   U0–U5 done; only U6, a classroom check by a person, is left. The wiki section was published 2027-01-01.
 - `DESKTOP_PHONE_PREVIEW_PLAN.md` — ☰ → Preview as Tablet / Phone: the Web-style desktop takes a
   device's size and follows the web editor's phone rules. Written, accepted and built 2027-01-01 (P0–P9).
-  Open: publishing its wiki paragraph (owner's approval) and P10, a person's classroom check beside a real
-  phone (also `RELEASE_QA_CHECKLIST.md` §12b).
+  Wiki paragraph published 2027-01-01 (live wiki `8883dae`). Open: P10 only, a person's classroom check
+  beside a real phone (also `RELEASE_QA_CHECKLIST.md` §12b).
 - `AUTO_UPDATE_PLAN.md` — U12 (item 10).
 - `MULTIPLAYER_LAN_V2_PLAN.md`, `MULTIPLAYER_FILE_EXCHANGE_PLAN.md` — real
   two-machine QA only (items 1 and 7).
