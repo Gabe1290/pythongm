@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.0] - 2027-01-02
+
 ### Added
 - **A "Web style" layout for the desktop.** In Preferences > Appearance, **Layout: Web style** (after a restart) makes the desktop look and work like the web editor, so a class can use both with the same lessons: the web editor's toolbar icons in its order with the menus under **☰**, a **+** and a count on each asset-tree category, one click to open an asset, **Rename** / **Delete** in the Properties pane, and objects that open on **Blocks** (with **List** beside it) with their settings in one row above. Every menu entry and shortcut is still there. **Classic**, the default, is unchanged. Plan: `docs/DESKTOP_WEB_STYLE_PLAN.md`.
 - **Preview the web editor's phone layout on the desktop.** In the Web style, **☰ → Preview as** holds the window at a tablet's or a phone's size (upright or sideways) and lays it out as the web editor does there, so a teacher can show on the projector what students will see on their own devices: the asset tree and Properties slide in from the sides, a phone keeps one row of toolbar buttons (the rest move to the top of ☰), an object's settings fold behind **Properties ▸**, a lesson covers the editor (**Back to the editor** / **📖 Show the lesson**), and **Test Game** plays the web editor's game with its on-screen arrows. The room, sprite, background, sound, font and script editors keep the desktop's layout and scroll. **Computer** gives the usual window back. Plan: `docs/DESKTOP_PHONE_PREVIEW_PLAN.md`.

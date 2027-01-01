@@ -1507,7 +1507,8 @@ def test_the_wiki_page_quotes_the_preview_words(qt_app, lang):
 
 def test_the_changelog_and_qa_checklist_mention_the_preview():
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    unreleased = changelog.split("## [Unreleased]", 1)[1].split("\n## [", 1)[0]
-    assert "Preview as" in unreleased and "DESKTOP_PHONE_PREVIEW_PLAN.md" in unreleased
+    # Under [Unreleased] until a release, then under that release's heading.
+    sections = changelog.split("\n## [")[1:]
+    assert any("Preview as" in s and "DESKTOP_PHONE_PREVIEW_PLAN.md" in s for s in sections)
     qa = (ROOT / "docs" / "RELEASE_QA_CHECKLIST.md").read_text(encoding="utf-8")
     assert "Preview as" in qa and "beside a real phone" in qa

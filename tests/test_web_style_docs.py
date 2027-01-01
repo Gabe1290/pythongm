@@ -51,5 +51,6 @@ def test_the_wiki_shows_web_style(lang):
 
 
 def test_the_changelog_mentions_it():
-    unreleased = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split("## [", 2)[1]
-    assert "Web style" in unreleased and "DESKTOP_WEB_STYLE_PLAN" in unreleased
+    # The entry lives under [Unreleased] until a release, then under that release.
+    sections = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").split("\n## [")[1:]
+    assert any("Web style" in s and "DESKTOP_WEB_STYLE_PLAN" in s for s in sections)
