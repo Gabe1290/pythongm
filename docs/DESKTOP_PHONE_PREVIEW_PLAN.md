@@ -1,7 +1,7 @@
 # Previewing the web editor's phone layout in the desktop IDE
 
-Written 2027-01-01. Resume state: the checkboxes below. **Decisions D1–D10 are proposals, not yet accepted by the
-owner.** Related: `docs/DESKTOP_WEB_STYLE_PLAN.md` (the desktop's Web style, which this plan extends),
+Written 2027-01-01. Resume state: the checkboxes below. Decisions D1–D10 accepted by the owner 2027-01-01, as
+proposed. Related: `docs/DESKTOP_WEB_STYLE_PLAN.md` (the desktop's Web style, which this plan extends),
 `docs/WEB_MOBILE_LAYOUT_PLAN.md` (what the web editor does on a phone or tablet; this plan copies its rules),
 `docs/WEB_DESKTOP_LOOK_PLAN.md` (the tree and properties drawers under 1100 px).
 
@@ -45,7 +45,7 @@ web editor's phone rules, while still working on the student's real project.
   shows its arrows when the page detects a touch screen (`web/src/play.js`, `export/HTML5/templates/engine.js`
   `_fitTouchLayout`).
 
-## Decisions (proposed; the owner accepts, changes or rejects them)
+## Decisions (accepted 2027-01-01)
 
 - **D1 Native Qt, not the web editor in a browser view** (recommended).
   - The preview rearranges the desktop's own Web-style widgets, as the web editor rearranges its page. The
@@ -107,13 +107,41 @@ web editor's phone rules, while still working on the student's real project.
 
 ## Units (one commit each, pushed; targeted tests locally, CI as the full gate)
 
-- [ ] **P0 Survey and guard.**
+- [x] **P0 Survey and guard.**
   - `tools/capture_web_look.py` gains `--device tablet|phone|phone-sideways`. It shows the desktop and the web
     editor side by side at the same size (Tutorial 2's project), so a person can compare them.
   - Record what breaks today when the minimum sizes are lifted: which widgets overflow, which editors refuse to
     shrink.
   - Add `tests/test_desktop_phone_preview.py` with the D9 round-trip guard, which at this point only passes
     through Computer.
+  *Done 2027-01-01.* `tools/desktop_layout.py` holds `DEVICES`, `layout_snapshot` (geometry, minimum, menu bar,
+  toolbar, ☰ menu, splitter, panes, docks, status bar, style sheet) and `measure` (where each main part sits, its
+  minimum, whether the window's edge cuts it off). `capture_web_look.py --device` writes
+  `compare_<device>_<step>.png`; the browser shot is scaled down to the device's logical width so both sides are
+  at one scale.
+  **Measured** with the window's own minimum lifted (Tutorial 2, Web style, offscreen). The contents still hold
+  it far above every device:
+
+  | | width | height |
+  |---|---|---|
+  | Project open (Welcome tab) | 1136 | 655 |
+  | Object open | 1358 | 741 |
+  | Room open (object still open) | 1358 | 766 |
+
+  The parts' minimum widths:
+  - the Welcome tab: 664 px;
+  - the object editor: 886 px (the one-row settings of Web style U4 plus its toolbar);
+  - the room editor: 342 px;
+  - the asset panel: 200 px (set in code);
+  - the Properties pane: 216–287 px, depending on what it shows.
+
+  A `QTabWidget` is as wide as its widest page, so one open object holds the window at 1358 px whatever tab is
+  shown. P1 cannot just lift the window's minimum: each preview must fold or hide these parts (P2–P6), or the
+  window stays computer-sized. The desktop's Blockly view draws nothing offscreen, so its half of the object
+  picture is blank; Blockly is compared on a real display.
+  The tests prove the snapshot notices 13 kinds of change. Mutation-checked: 8 breaks of the helper, all
+  caught once the test dock floats. Before that, a dock that took room was only noticed through the splitter
+  sizes. One break is equivalent: an action's own visibility, which its button's visibility already shows.
 - [ ] **P1 The preview command and sizes (D2, D3, D4).**
   - The ☰ → View → Preview as submenu.
   - The window is held at the device size, and the minimum sizes are lifted only while a preview is on.
