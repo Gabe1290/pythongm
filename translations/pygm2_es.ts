@@ -5082,6 +5082,26 @@ Algunos cambios pueden requerir reiniciar el IDE para surtir efecto.</translatio
         <source>Show toolbar</source>
         <translation>Mostrar la barra de herramientas</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Classic</source>
+        <translation>Clásico</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style</source>
+        <translation>Estilo web</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style looks and works like the web editor. Takes effect after restarting the IDE.</source>
+        <translation>El estilo web se ve y funciona como el editor web. Se aplica al reiniciar el IDE.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Layout:</source>
+        <translation>Diseño:</translation>
+    </message>
 </context>
 <context>
     <name>ProjectSettingsDialog</name>

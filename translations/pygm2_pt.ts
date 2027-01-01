@@ -3879,6 +3879,26 @@ Algumas alterações podem exigir reiniciar o IDE para terem efeito.</translatio
         <source>Show toolbar</source>
         <translation>Mostrar a barra de ferramentas</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Classic</source>
+        <translation>Clássico</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style</source>
+        <translation>Estilo web</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style looks and works like the web editor. Takes effect after restarting the IDE.</source>
+        <translation>O estilo web tem a aparência e o funcionamento do editor web. Entra em vigor ao reiniciar o IDE.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Layout:</source>
+        <translation>Disposição:</translation>
+    </message>
 </context>
 <context>
     <name>PlaygroundEditor</name>

@@ -3879,6 +3879,26 @@ Some changes may require restarting the IDE to take effect.</source>
         <source>Show toolbar</source>
         <translation>显示工具栏</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Classic</source>
+        <translation>经典</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style</source>
+        <translation>网页风格</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style looks and works like the web editor. Takes effect after restarting the IDE.</source>
+        <translation>网页风格的外观和操作与网页编辑器相同。重启 IDE 后生效。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Layout:</source>
+        <translation>布局：</translation>
+    </message>
 </context>
 <context>
     <name>PlaygroundEditor</name>

@@ -405,6 +405,26 @@ Some changes may require restarting the IDE to take effect.</source>
         <source>Show toolbar</source>
         <translation>Показувати панель інструментів</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Classic</source>
+        <translation>Класичний</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style</source>
+        <translation>Веб-стиль</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style looks and works like the web editor. Takes effect after restarting the IDE.</source>
+        <translation>Веб-стиль виглядає і працює як веб-редактор. Набуває чинності після перезапуску IDE.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Layout:</source>
+        <translation>Компонування:</translation>
+    </message>
 </context>
 <context>
     <name>PyGameMakerIDE</name>

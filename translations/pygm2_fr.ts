@@ -5347,6 +5347,26 @@ Certains changements peuvent nécessiter de redémarrer l&apos;IDE pour prendre 
         <source>Show toolbar</source>
         <translation>Afficher la barre d'outils</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Classic</source>
+        <translation>Classique</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style</source>
+        <translation>Style web</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style looks and works like the web editor. Takes effect after restarting the IDE.</source>
+        <translation>Le style web ressemble à l'éditeur web et fonctionne comme lui. Prend effet au prochain démarrage de l'IDE.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Layout:</source>
+        <translation>Disposition :</translation>
+    </message>
 </context>
 <context>
     <name>ProjectSettingsDialog</name>

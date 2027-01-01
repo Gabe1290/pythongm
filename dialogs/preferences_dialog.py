@@ -155,6 +155,16 @@ class PreferencesDialog(QDialog):
         self.theme_combo.addItems(["Default", "Dark", "Light", "Junior"])
         theme_form.addRow(self.tr("Theme:"), self.theme_combo)
 
+        # Layout (docs/DESKTOP_WEB_STYLE_PLAN.md D1): the desktop as always,
+        # or laid out like the web editor. Read at startup (D3).
+        self.layout_combo = QComboBox()
+        self.layout_combo.addItem(self.tr("Classic"), "classic")
+        self.layout_combo.addItem(self.tr("Web style"), "web")
+        self.layout_combo.setToolTip(self.tr(
+            "Web style looks and works like the web editor. "
+            "Takes effect after restarting the IDE."))
+        theme_form.addRow(self.tr("Layout:"), self.layout_combo)
+
         # UI Scale
         self.scale_spin = QDoubleSpinBox()
         self.scale_spin.setRange(0.5, 2.0)
@@ -420,6 +430,8 @@ class PreferencesDialog(QDialog):
         self.scale_spin.setValue(appearance_config['ui_scale'])
         self.tooltips_check.setChecked(appearance_config['show_tooltips'])
         self.toolbar_check.setChecked(appearance_config['show_toolbar'])
+        self.layout_combo.setCurrentIndex(
+            max(0, self.layout_combo.findData(appearance_config['layout_style'])))
 
         # Editor settings
         editor_config = Config.get_editor_config()
@@ -527,7 +539,8 @@ class PreferencesDialog(QDialog):
             theme=self.theme_combo.currentText().lower(),
             ui_scale=self.scale_spin.value(),
             show_tooltips=self.tooltips_check.isChecked(),
-            show_toolbar=self.toolbar_check.isChecked()
+            show_toolbar=self.toolbar_check.isChecked(),
+            layout_style=self.layout_combo.currentData()
         )
 
         # Apply theme immediately

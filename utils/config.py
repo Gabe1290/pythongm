@@ -336,6 +336,9 @@ class Config:
             # The main toolbar is shown unless Preferences turns it off; it
             # can no longer be hidden from the right-click menu.
             'show_toolbar': appearance_config.get('show_toolbar', True) is not False,
+            # "classic" or "web" (docs/DESKTOP_WEB_STYLE_PLAN.md D1); read once
+            # at startup, so a change takes effect after a restart (D3).
+            'layout_style': normalize_layout_style(appearance_config.get('layout_style')),
         }
 
     @classmethod
@@ -383,6 +386,17 @@ class Config:
         state = all_state.setdefault(str(project_path), {})
         state.update(updates)
         cls.save()
+
+
+# The desktop's two layouts (docs/DESKTOP_WEB_STYLE_PLAN.md): "classic" is the
+# desktop as it has always been; "web" looks and works like the web editor.
+LAYOUT_STYLES = ("classic", "web")
+DEFAULT_LAYOUT_STYLE = "classic"
+
+
+def normalize_layout_style(value):
+    """The saved layout style, or "classic" for anything missing or unknown."""
+    return value if value in LAYOUT_STYLES else DEFAULT_LAYOUT_STYLE
 
 
 def resolve_scaled_font_size(base_size, ui_scale):

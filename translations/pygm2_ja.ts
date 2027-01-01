@@ -3879,6 +3879,26 @@ Some changes may require restarting the IDE to take effect.</source>
         <source>Show toolbar</source>
         <translation>ツールバーを表示</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Classic</source>
+        <translation>クラシック</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style</source>
+        <translation>Web スタイル</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style looks and works like the web editor. Takes effect after restarting the IDE.</source>
+        <translation>Web スタイルは Web エディターと同じ見た目と操作になります。IDE を再起動すると有効になります。</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Layout:</source>
+        <translation>レイアウト：</translation>
+    </message>
 </context>
 <context>
     <name>PlaygroundEditor</name>

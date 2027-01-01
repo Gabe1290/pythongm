@@ -5139,6 +5139,26 @@ Niektóre zmiany mogą wymagać ponownego uruchomienia IDE, aby zaczęły obowi�
         <source>Show toolbar</source>
         <translation>Pokazuj pasek narzędzi</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Classic</source>
+        <translation>Klasyczny</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style</source>
+        <translation>Styl webowy</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style looks and works like the web editor. Takes effect after restarting the IDE.</source>
+        <translation>Styl webowy wygląda i działa jak edytor webowy. Zmiana zadziała po ponownym uruchomieniu IDE.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Layout:</source>
+        <translation>Układ:</translation>
+    </message>
 </context>
 <context>
     <name>ConditionalActionEditor</name>

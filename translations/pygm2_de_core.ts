@@ -409,6 +409,26 @@ Einige Änderungen erfordern möglicherweise einen Neustart der IDE, um wirksam 
         <source>Show toolbar</source>
         <translation>Werkzeugleiste anzeigen</translation>
     </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Classic</source>
+        <translation>Klassisch</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style</source>
+        <translation>Web-Stil</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Web style looks and works like the web editor. Takes effect after restarting the IDE.</source>
+        <translation>Der Web-Stil sieht aus und funktioniert wie der Web-Editor. Wird nach einem Neustart der IDE wirksam.</translation>
+    </message>
+    <message>
+        <location filename="../dialogs/preferences_dialog.py" line="0"/>
+        <source>Layout:</source>
+        <translation>Layout:</translation>
+    </message>
 </context>
 <context>
     <name>PyGameMakerIDE</name>

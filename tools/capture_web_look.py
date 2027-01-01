@@ -11,6 +11,8 @@ the theme sets no colours; dark/light = utils/themes.json).
     python3 tools/capture_web_look.py --desktop    # desktop only (needs PySide6)
     python3 tools/capture_web_look.py --web        # web only (needs Playwright + Chromium)
     python3 tools/capture_web_look.py --web --out <dir>   # e.g. "after" pictures for a unit
+    python3 tools/capture_web_look.py --desktop --layout web --out <dir>
+        # the desktop in its Web style (docs/DESKTOP_WEB_STYLE_PLAN.md): desktop-web_<theme>_*.png
 
 The desktop runs with HOME pointed at a throwaway folder, so the user's own
 ~/.pygamemaker configuration is never read or written. Pictures are reduced to a
@@ -51,7 +53,7 @@ def _small_png(png_bytes: bytes, path: Path):
 
 # --------------------------------------------------------------------------- desktop
 
-def _desktop_one(theme: str, project: Path, out: Path):
+def _desktop_one(theme: str, project: Path, out: Path, layout: str = "classic"):
     """Runs in its own process (a stylesheet left behind would leak into the next theme)."""
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     sys.path.insert(0, str(ROOT))
@@ -62,7 +64,10 @@ def _desktop_one(theme: str, project: Path, out: Path):
     ThemeManager.apply_theme(theme)
     from core.language_manager import get_language_manager
     get_language_manager().set_language("en")
+    from utils.config import Config                           # HOME is a throwaway folder here
+    Config.set_appearance_config(layout_style=layout)
     from core.ide_window import PyGameMakerIDE
+    prefix = "desktop" if layout == "classic" else f"desktop-{layout}"
 
     def grab(widget, name):
         for _ in range(20):
@@ -70,7 +75,7 @@ def _desktop_one(theme: str, project: Path, out: Path):
         buf = QBuffer()
         buf.open(QIODevice.OpenModeFlag.WriteOnly)
         widget.grab().save(buf, "PNG")
-        _small_png(bytes(buf.data()), out / f"desktop_{theme}_{name}.png")
+        _small_png(bytes(buf.data()), out / f"{prefix}_{theme}_{name}.png")
 
     window = PyGameMakerIDE()
     window.resize(*SIZE)
@@ -95,7 +100,7 @@ def _desktop_one(theme: str, project: Path, out: Path):
     window.close()
 
 
-def desktop(out: Path):
+def desktop(out: Path, layout: str = "classic"):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         project = _project(tmp / "projects")
@@ -105,7 +110,8 @@ def desktop(out: Path):
             env = dict(os.environ, HOME=str(home), QT_QPA_PLATFORM="offscreen",
                        SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
             subprocess.run([sys.executable, __file__, "--_desktop-theme", theme,
-                            "--_project", str(project), "--out", str(out)], env=env, check=True)
+                            "--_project", str(project), "--out", str(out), "--layout", layout],
+                           env=env, check=True)
         dark_light = json.loads((ROOT / "utils" / "themes.json").read_text(encoding="utf-8"))
         default = json.loads((out / "_default_palette.json").read_text())
         (out / "_default_palette.json").unlink()
@@ -174,16 +180,18 @@ def main():
     ap.add_argument("--desktop", action="store_true")
     ap.add_argument("--web", action="store_true")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--layout", choices=("classic", "web"), default="classic",
+                    help="the desktop's layout (Preferences > Appearance > Layout)")
     ap.add_argument("--_desktop-theme", dest="theme", help=argparse.SUPPRESS)
     ap.add_argument("--_project", dest="project", type=Path, help=argparse.SUPPRESS)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if args.theme:
-        _desktop_one(args.theme, args.project, args.out)
+        _desktop_one(args.theme, args.project, args.out, args.layout)
         return
     both = not (args.desktop or args.web)
     if args.desktop or both:
-        desktop(args.out)
+        desktop(args.out, args.layout)
     if args.web or both:
         web(args.out)
     print("\n".join(sorted(str(f.relative_to(ROOT)) if f.is_relative_to(ROOT) else str(f)

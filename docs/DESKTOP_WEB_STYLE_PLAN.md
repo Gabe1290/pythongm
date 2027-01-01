@@ -31,7 +31,7 @@ Default theme):
 The room, sprite, background and sound editors and the Welcome tab are *supersets* of the web's. A student who
 learned the web version already recognises them, so they are not in scope.
 
-## Decisions (proposed; confirm before U1)
+## Decisions (accepted 2027-01-01)
 
 - **D1 One setting, separate from the theme.** Preferences → Appearance gets **Layout: Classic / Web style**,
   saved as `appearance.layout_style` (`"classic"` / `"web"`). It combines with every theme (Default, Dark,
@@ -70,12 +70,19 @@ learned the web version already recognises them, so they are not in scope.
 
 ## Units (one commit each, pushed; targeted tests locally, CI as the full gate)
 
-- [ ] **U0 Baseline and setting.** Record Classic's menu/toolbar action lists, object-editor tab order and
+- [x] **U0 Baseline and setting.** Record Classic's menu/toolbar action lists, object-editor tab order and
   generated stylesheets per theme into a test fixture (the D10 baseline). Add `appearance.layout_style`
   (default `"classic"`, unknown values read as classic) and the Preferences combo with its restart note,
   translated into all eleven languages. Teach `tools/capture_web_look.py` a `--layout web` option for
   side-by-side pictures. Tests: default and saved value (HOME pointed at a temp folder, never the real
   config), the Classic baseline.
+  *Done 2027-01-01 (decisions D1–D10 accepted as proposed):* `utils/config.py` `LAYOUT_STYLES` /
+  `normalize_layout_style`, `appearance.layout_style`; Preferences → Appearance → **Layout** (Classic / Web
+  style, with a restart note in its tooltip), in the eleven catalogues; `tests/test_classic_layout_baseline.py`
+  compares the Classic menus, toolbar, object-editor tabs (beginner + junior, English) and every theme's
+  stylesheet with `tests/data/classic_layout_baseline.json` (re-record with `--record`, only for a deliberate
+  Classic change); `capture_web_look.py --desktop --layout web` writes `desktop-web_<theme>_*.png`. The
+  setting does nothing visible yet: U1 is the first unit that reads it.
 - [ ] **U1 The look (D6).** A Web-style stylesheet over each theme (including Junior): type size, padding,
   rounded buttons and tabs, bold sans-serif tree categories. Tests: present only in Web style; Classic
   byte-identical; every theme gets it. Pictures compared with the web's by eye.

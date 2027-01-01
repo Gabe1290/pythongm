@@ -1,0 +1,267 @@
+{
+ "stylesheets": {
+  "dark": "111178cfe35078654e3907c57f62c4b7b5f5342101390faeca4e6eca1f56bd64",
+  "default": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "junior": "7b3f16f70967346ac7c4da7f3f949ddd8a36e1515f4cf38fc57d0d4bee3437f2",
+  "light": "bd6d385826776ff7adfa2accab12af894eec5c5dfe4ad157395b665a87cbec56"
+ },
+ "editions": {
+  "beginner": {
+   "menus": [
+    {
+     "menu": "&File",
+     "entries": [
+      "new_project",
+      "open_project",
+      "open_example_dialog",
+      "---",
+      "save_project",
+      "save_project_as",
+      "close_project",
+      "---",
+      {
+       "menu": "Recent Projects",
+       "entries": [
+        "No recent projects"
+       ]
+      },
+      "---",
+      "export_html5",
+      "export_project_zip",
+      "export_kivy",
+      "export_project",
+      "open_project_zip",
+      "import_gmk_file",
+      "---",
+      "toggle_auto_save_zip",
+      "toggle_auto_save",
+      "show_auto_save_settings",
+      "---",
+      "project_settings",
+      "---",
+      "close"
+     ]
+    },
+    {
+     "menu": "&Edit",
+     "entries": [
+      "undo",
+      "redo",
+      "---",
+      "cut",
+      "copy",
+      "paste",
+      "duplicate",
+      "---",
+      "find",
+      "find_replace",
+      "find_in_project"
+     ]
+    },
+    {
+     "menu": "&Assets",
+     "entries": [
+      "import_sprite",
+      "import_sound",
+      "import_background",
+      "---",
+      "create_sprite",
+      "create_object",
+      "create_room",
+      "create_script",
+      "create_font",
+      "---",
+      "import_object_package",
+      "import_room_package"
+     ]
+    },
+    {
+     "menu": "&Build",
+     "entries": [
+      "test_game",
+      "debug_game",
+      "---",
+      "build_game",
+      "build_and_run",
+      "---",
+      "export_game"
+     ]
+    },
+    {
+     "menu": "&Tools",
+     "entries": [
+      "preferences",
+      "configure_blockly",
+      "---",
+      "validate_project",
+      "migrate_project_structure",
+      "show_trash_dialog",
+      "show_unused_assets_dialog",
+      "clean_project",
+      "show_orphaned_files_dialog",
+      "---",
+      {
+       "menu": "🌐 &Language",
+       "entries": [
+        "&English",
+        "&Deutsch",
+        "E&spañol",
+        "&Français",
+        "&Italiano",
+        "日本語",
+        "Polski",
+        "&Português",
+        "Русский",
+        "S&lovenščina",
+        "Українська",
+        "中文"
+       ]
+      }
+     ]
+    },
+    {
+     "menu": "&Help",
+     "entries": [
+      "show_documentation",
+      "show_online_documentation",
+      "show_tutorials",
+      "---",
+      "check_for_updates",
+      "about"
+     ]
+    }
+   ],
+   "toolbar": [
+    "new_project",
+    "open_project",
+    "save_project",
+    "---",
+    "test_game",
+    "debug_game",
+    "export_game",
+    "---",
+    "import_sprite",
+    "import_sound",
+    "---",
+    "toggle_window_mode"
+   ],
+   "object_editor_tabs": [
+    "📋 Event List",
+    "🧩 Blockly",
+    "💻 Code Editor"
+   ]
+  },
+  "junior": {
+   "menus": [
+    {
+     "menu": "&File",
+     "entries": [
+      "new_project",
+      "open_project",
+      "open_example_dialog",
+      "---",
+      "save_project",
+      "save_project_as",
+      "close_project",
+      "---",
+      {
+       "menu": "Recent Projects",
+       "entries": [
+        "No recent projects"
+       ]
+      },
+      "---",
+      "export_html5",
+      "---",
+      "close"
+     ]
+    },
+    {
+     "menu": "&Edit",
+     "entries": [
+      "undo",
+      "redo",
+      "---",
+      "cut",
+      "copy",
+      "paste",
+      "duplicate",
+      "---",
+      "find_in_project"
+     ]
+    },
+    {
+     "menu": "&Assets",
+     "entries": [
+      "import_sprite",
+      "import_sound",
+      "import_background",
+      "---",
+      "create_sprite",
+      "create_object",
+      "create_room"
+     ]
+    },
+    {
+     "menu": "&Build",
+     "entries": [
+      "test_game"
+     ]
+    },
+    {
+     "menu": "&Tools",
+     "entries": [
+      "preferences",
+      "---",
+      "show_trash_dialog",
+      "---",
+      {
+       "menu": "🌐 &Language",
+       "entries": [
+        "&English",
+        "&Deutsch",
+        "E&spañol",
+        "&Français",
+        "&Italiano",
+        "日本語",
+        "Polski",
+        "&Português",
+        "Русский",
+        "S&lovenščina",
+        "Українська",
+        "中文"
+       ]
+      }
+     ]
+    },
+    {
+     "menu": "&Help",
+     "entries": [
+      "show_documentation",
+      "show_online_documentation",
+      "show_tutorials",
+      "---",
+      "check_for_updates",
+      "about"
+     ]
+    }
+   ],
+   "toolbar": [
+    "new_project",
+    "open_project",
+    "save_project",
+    "---",
+    "test_game",
+    "export_html5",
+    "---",
+    "import_sprite",
+    "import_sound",
+    "---",
+    "toggle_window_mode"
+   ],
+   "object_editor_tabs": [
+    "🧩 Blockly"
+   ]
+  }
+ }
+}
