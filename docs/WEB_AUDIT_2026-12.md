@@ -88,3 +88,11 @@ each block saves with the `params.X` the engine reads; compare `web/data/actions
 
 ## Needs a human
 - Draw Rectangle / Circle colours in a real browser (F1), the non-solid warning wording, anything on a phone.
+
+## Known gaps, worked through 2027-01-01
+- [x] `draw_lives` scale and a persistent top-10 high-score table in the HTML5 engine (`ac586f43`).
+- [x] Python examples (match3_1-3, treasure) in the round trip. Found + fixed: `game.current_room` did not exist in the Pyodide bridge (match3_3 failed in every HTML5 export).
+- [x] Firefox and WebKit round trips (`test_web_sample_roundtrip_other_browsers.py`). WebKit needed a canvas fallback (no `OffscreenCanvas`) and a wait for the Blockly frame.
+- [x] fr/de/es lessons: every interface word they name is on screen in that language (`test_web_lesson_words_in_browser.py`). The lessons were not followed click by click in those languages.
+- [x] Windows thumbnails were written `thumbnails\x.png` into project.json (fixed); two brittle tests loosened (1 px click rounding, Chromium's manifest format).
+- Still failing on this Windows box only (environment, not the product): `test_web_generated_data` (CRLF in two svgs, zip file order), `test_junior_dialog_clipping` (font metrics), `test_web_touch_controls_on_phone` desktop-layout cases, and the Kivy/raycast-lift cases listed in CLAUDE.md. CI (Linux) is the gate.
