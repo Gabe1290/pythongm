@@ -72,7 +72,8 @@ def _class_attr(src, cls_name, attr):
 def test_the_generated_table_and_limits_are_the_desktops(game_dir):
     base = (game_dir / "objects" / "base_object.py").read_text(encoding="utf-8")
     assert _class_attr(base, "GameObject", "_MOUSE_EVENT_KEYS") == MOUSE_EVENT_KEYS
-    scene_file = next((game_dir / "scenes").glob("*.py"))
+    # a room's scene; scenes/ also holds __init__.py (no class), and folder order varies by machine
+    scene_file = sorted(p for p in (game_dir / "scenes").glob("*.py") if p.name != "__init__.py")[0]
     scene = scene_file.read_text(encoding="utf-8")
     cls = next(n.name for n in ast.parse(scene).body if isinstance(n, ast.ClassDef))
     assert _class_attr(scene, cls, "_DOUBLE_CLICK_SECONDS") == DOUBLE_CLICK_SECONDS
