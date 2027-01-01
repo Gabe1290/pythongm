@@ -237,3 +237,41 @@ def test_a_font_asset_sets_the_canvas_font(page):
         renderDrawCommands(ctx, __inst._draw_queue.slice(-2), window.game);
         return seen; })()""")
     assert fonts == ['italic bold 40px "Courier New", sans-serif', '18px Arial']
+
+
+def test_draw_lives_scale(page):
+    page.evaluate("window.game.lives = 3")
+    page.evaluate("__do('draw_lives', {x: 0, y: 0, sprite: Object.keys(window.game.sprites)[0], scale: 2})")
+    cmd = _get(page, "__inst._draw_queue.slice(-1)[0]")
+    assert cmd["scale"] == 2 and cmd["count"] == 3
+    calls = page.evaluate("""(() => { const out = [];
+        const ctx = {drawImage: (img, x, y, w, h) => out.push([x, y, w, h]), save() {}, restore() {}};
+        const img = window.game.sprites[__inst._draw_queue.slice(-1)[0].sprite];
+        renderDrawCommands(ctx, __inst._draw_queue.slice(-1), window.game);
+        return [out, img.width, img.height]; })()""")
+    out, w, h = calls
+    assert [c[2] for c in out] == [2 * w] * 3 and [c[0] for c in out] == [0, 2 * w, 4 * w]
+
+
+def test_highscore_table_keeps_the_best_ten_and_clears(page):
+    page.evaluate("""(() => { const g = window.game; window.__said = []; window.__names = ['Ann', 'Bob', 'Cy'];
+        g.modalAlert = t => window.__said.push(t); g.modalPrompt = () => window.__names.shift();
+        localStorage.clear(); return 0; })()""")
+    for score in (50, 90, 70):
+        page.evaluate(f"window.game.score = {score}; __do('show_highscore', {{}})")
+    last = _get(page, "window.__said.slice(-1)[0]")
+    assert "1. Bob - 90" in last and "2. Cy - 70  <" in last and "3. Ann - 50" in last
+    # a zero score, and a game that turns name entry off, add nothing
+    page.evaluate("window.game.score = 0; __do('show_highscore', {})")
+    page.evaluate("window.game.score = 99; __do('show_highscore', {allow_new_entry: false})")
+    assert _get(page, "window.game.loadHighscores().length") == 3
+    # the table is kept between visits
+    assert _get(page, "JSON.parse(localStorage.getItem(window.game.saveKey('highscores'))).length") == 3
+    # eleven entries keep the top ten
+    page.evaluate("""(() => { const g = window.game; g.saveHighscores(Array.from({length: 10}, (_, i) => ({name: 'p' + i, score: 100 + i})));
+        window.__names = ['Low']; g.score = 5; __do('show_highscore', {}); return 0; })()""")
+    assert _get(page, "window.game.loadHighscores().length") == 10 and "Low" not in _get(page, "window.__said.slice(-1)[0]")
+    page.evaluate("__do('clear_highscore', {})")
+    assert _get(page, "window.game.loadHighscores()") == []
+    page.evaluate("window.game.score = 7; window.__said = []; __do('show_highscore', {allow_new_entry: false})")
+    assert "7" in _get(page, "window.__said[0]")

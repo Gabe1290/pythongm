@@ -25,7 +25,7 @@ def _method_body(name):
 
 def test_no_bare_blocking_dialog_outside_the_helpers():
     text = ENGINE
-    for name in ("modalAlert", "modalConfirm"):
+    for name in ("modalAlert", "modalConfirm", "modalPrompt"):
         text = text.replace(_method_body(name), "")
     code = re.sub(r"//[^\n]*", "", text)
     assert not re.search(r"(?<![\w.])(alert|confirm|prompt)\(", code), \
@@ -33,7 +33,7 @@ def test_no_bare_blocking_dialog_outside_the_helpers():
 
 
 def test_helpers_release_keys_after_the_dialog():
-    for name, call in (("modalAlert", "alert("), ("modalConfirm", "confirm(")):
+    for name, call in (("modalAlert", "alert("), ("modalConfirm", "confirm("), ("modalPrompt", "prompt(")):
         body = _method_body(name)
         assert body.index(call) < body.index("this.releaseHeldKeys()"), name
     assert "return answer" in _method_body("modalConfirm")

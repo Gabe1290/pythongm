@@ -149,6 +149,8 @@ const ENGINE_TRANSLATIONS = {
         'room': 'Room',
         'game_over': 'Game Over',
         'high_score': 'High Score',
+        'enter_name': 'Enter your name:',
+        'high_scores': 'High Scores',
         'yes_or_no': 'Yes or No?'
     },
     'de': {
@@ -158,6 +160,8 @@ const ENGINE_TRANSLATIONS = {
         'room': 'Raum',
         'game_over': 'Spiel vorbei',
         'high_score': 'Highscore',
+        'enter_name': 'Gib deinen Namen ein:',
+        'high_scores': 'Bestenliste',
         'yes_or_no': 'Ja oder Nein?'
     },
     'fr': {
@@ -167,6 +171,8 @@ const ENGINE_TRANSLATIONS = {
         'room': 'Niveau',
         'game_over': 'Fin de partie',
         'high_score': 'Meilleur score',
+        'enter_name': 'Entrez votre nom :',
+        'high_scores': 'Meilleurs scores',
         'yes_or_no': 'Oui ou Non?'
     },
     'it': {
@@ -176,6 +182,8 @@ const ENGINE_TRANSLATIONS = {
         'room': 'Stanza',
         'game_over': 'Fine del gioco',
         'high_score': 'Punteggio più alto',
+        'enter_name': 'Inserisci il tuo nome:',
+        'high_scores': 'Punteggi migliori',
         'yes_or_no': 'Sì o No?'
     },
     'sl': {
@@ -185,6 +193,8 @@ const ENGINE_TRANSLATIONS = {
         'room': 'Soba',
         'game_over': 'Konec igre',
         'high_score': 'Najboljši rezultat',
+        'enter_name': 'Vnesite svoje ime:',
+        'high_scores': 'Najboljši rezultati',
         'yes_or_no': 'Da ali Ne?'
     },
     'uk': {
@@ -194,6 +204,8 @@ const ENGINE_TRANSLATIONS = {
         'room': 'Кімната',
         'game_over': 'Гра закінчена',
         'high_score': 'Найкращий результат',
+        'enter_name': 'Введіть своє ім’я:',
+        'high_scores': 'Найкращі результати',
         'yes_or_no': 'Так чи Ні?'
     }
 };
@@ -201,6 +213,8 @@ const ENGINE_TRANSLATIONS = {
 // Get translated text (falls back to English)
 // How long a runtime notice (Game.showRuntimeNotice) stays on screen.
 const RUNTIME_NOTICE_MS = 3000;
+
+const HIGHSCORE_MAX = 10;              // runtime/game_runner.py highscore_max_entries
 
 function getTranslation(key, language = 'en') {
     const lang = ENGINE_TRANSLATIONS[language] || ENGINE_TRANSLATIONS['en'];
@@ -1231,8 +1245,10 @@ function renderDrawCommands(ctx, cmds, game) {
                 const count = Math.max(0, cmd.count || 0);
                 const lx = cmd.x || 0, ly = cmd.y || 0;
                 if (img && img.complete && img.width) {
+                    const lifeScale = Number(cmd.scale) > 0 ? Number(cmd.scale) : 1;
+                    const lw = img.width * lifeScale, lh = img.height * lifeScale;
                     for (let i = 0; i < count; i++) {
-                        ctx.drawImage(img, lx + i * img.width, ly);
+                        ctx.drawImage(img, lx + i * lw, ly, lw, lh);
                     }
                 } else {
                     ctx.fillStyle = '#FFFFFF';
@@ -3347,9 +3363,26 @@ class GameObject {
                 game.modalAlert(game.translate('game_over'));
                 break;
 
-            case 'show_highscore':
-                game.modalAlert(`${game.translate('high_score')}: ${game.score}`);
+            case 'show_highscore': {
+                // The table lives in the browser (localStorage), ten entries, best first, as on the desktop.
+                const allow = params.allow_new_entry === undefined ? true : gmFlag(params.allow_new_entry);
+                const table = game.loadHighscores();
+                let newRow = -1;
+                if (allow && game.score > 0 && (table.length < HIGHSCORE_MAX || game.score > Math.min(...table.map(e => e.score)))) {
+                    const name = (game.modalPrompt(game.translate('enter_name'), '') || '').trim().slice(0, 20);
+                    if (name) {
+                        table.push({ name, score: game.score });
+                        table.sort((a, b) => b.score - a.score);
+                        table.length = Math.min(table.length, HIGHSCORE_MAX);
+                        newRow = table.findIndex(e => e.name === name && e.score === game.score);
+                        game.saveHighscores(table);
+                    }
+                }
+                const rows = table.map((e, i) => `${i + 1}. ${e.name} - ${e.score}${i === newRow ? '  <' : ''}`);
+                game.modalAlert(rows.length ? `${game.translate('high_scores')}\n\n${rows.join('\n')}`
+                                            : `${game.translate('high_score')}: ${game.score}`);
                 break;
+            }
 
             case 'comment':
                 // Authoring-time annotation; no runtime effect.
@@ -3529,8 +3562,7 @@ class GameObject {
 
             case 'clear_highscore':
                 // The web game keeps no table between visits; forget anything it might hold.
-                game.highscores = [];
-                try { localStorage.removeItem(game.saveKey('highscores')); } catch (e) { /* storage unavailable */ }
+                game.saveHighscores([]);
                 break;
 
             case 'save_game': {
@@ -4063,7 +4095,8 @@ class GameObject {
                     count: Math.max(0, Math.trunc(game.lives)),
                     x: parseNumParam(params.x, this, 0) + (gmFlag(params.relative) ? this.x : 0),
                     y: parseNumParam(params.y, this, 0) + (gmFlag(params.relative) ? this.y : 0),
-                    sprite: params.sprite || '',
+                    sprite: params.sprite || params.image || '',
+                    scale: parseNumParam(params.scale, this, 1.0) || 1.0,
                 });
                 break;
 
@@ -6111,6 +6144,29 @@ class Game {
         alert(expandHashNewlines(message));
         this.releaseHeldKeys();
         this.forgetMouseButtons();
+    }
+
+    // A text box (prompt()); null when cancelled. Clears held keys afterwards like the other dialogs.
+    modalPrompt(message, fallback = '') {
+        const answer = prompt(expandHashNewlines(message), fallback);
+        this.releaseHeldKeys();
+        this.forgetMouseButtons();
+        return answer;
+    }
+
+    // The high-score table: [{name, score}], best first, kept per game in the browser.
+    loadHighscores() {
+        try {
+            const list = JSON.parse(localStorage.getItem(this.saveKey('highscores')) || '[]');
+            return Array.isArray(list)
+                ? list.filter(e => e && typeof e.name === 'string' && Number.isFinite(Number(e.score)))
+                      .map(e => ({ name: e.name, score: Number(e.score) })).slice(0, HIGHSCORE_MAX)
+                : [];
+        } catch (e) { return []; }
+    }
+
+    saveHighscores(table) {
+        try { localStorage.setItem(this.saveKey('highscores'), JSON.stringify(table)); } catch (e) { /* storage unavailable */ }
     }
 
     modalConfirm(message) {
