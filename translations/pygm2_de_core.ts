@@ -3546,6 +3546,16 @@ Sollen sie in einen Ordner „Old examples“ verschoben werden, damit Ihre Proj
         <source>Properties</source>
         <translation>Eigenschaften</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Back to the editor</source>
+        <translation>Zurück zum Editor</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Show the lesson</source>
+        <translation>Lektion zeigen</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

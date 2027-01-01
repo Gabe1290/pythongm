@@ -9,7 +9,7 @@ the next start is on Computer.
 """
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence, QShortcut
-from PySide6.QtWidgets import QFrame, QVBoxLayout, QWidget, QWidgetAction
+from PySide6.QtWidgets import QFrame, QPushButton, QVBoxLayout, QWidget, QWidgetAction
 
 # The preview sizes; the same devices as tools/desktop_layout.DEVICES (a test keeps them equal).
 PREVIEW_SIZES = {
@@ -82,6 +82,7 @@ class DevicePreviewMixin:
     _open_drawer = None
     _drawer_actions = ()
     _phone_saved = None
+    _lesson_sheet = None
 
     # ------------------------------------------------------------------ menu
 
@@ -136,6 +137,7 @@ class DevicePreviewMixin:
         if device == self._preview_device:
             return
         if device not in PHONE_DEVICES:
+            self._leave_lesson_sheet()
             self._leave_phone_toolbar()
         if device == "computer":
             self._leave_drawers()
@@ -147,6 +149,8 @@ class DevicePreviewMixin:
             if device in PHONE_DEVICES:
                 self._enter_phone_toolbar()
             self._size_for(device)
+            if device in PHONE_DEVICES:
+                self._enter_lesson_sheet()
         self._preview_device = device
         self._sync_editors()
         for name, action in getattr(self, "_preview_actions", {}).items():
@@ -307,6 +311,9 @@ class DevicePreviewMixin:
         return QRect(splitter.mapTo(self, QPoint(0, 0)), splitter.size())
 
     def _place_drawers(self):
+        sheet = self._lesson_sheet
+        if sheet is not None:
+            sheet["frame"].setGeometry(self._drawer_area())
         if not self._drawer_frames:
             return
         self._drawer_cover.setGeometry(self.rect())
@@ -522,3 +529,91 @@ class DevicePreviewMixin:
         editor = self.editor_tabs.widget(index)
         if self._preview_device != "computer" and hasattr(editor, "set_preview_device"):
             editor.set_preview_device(self._preview_device)
+
+    # ------------------------------------------------------------------ lesson sheet (P5)
+    # On a phone the web editor shows the lesson as a sheet over the editor, with "Back to the editor"
+    # at its top and "📖 Show the lesson" in the status bar to bring it back (web U5). The desktop's
+    # tutorial panel moves from its dock into such a sheet; the same page stays open.
+
+    def _tutorial_docked(self):
+        """The tutorial panel, when it is in its dock (not floated into its own window)."""
+        panel = getattr(self, "_tutorial_panel", None)
+        if panel is None or getattr(self, "_tutorial_detached_window", None) is not None:
+            return None
+        return panel
+
+    def _enter_lesson_sheet(self):
+        if self._lesson_sheet is not None:
+            return
+        frame = QFrame(self)
+        frame.setObjectName("PreviewLessonSheet")
+        frame.setFrameShape(QFrame.Shape.StyledPanel)
+        frame.setAutoFillBackground(True)
+        layout = QVBoxLayout(frame)
+        layout.setContentsMargins(4, 4, 4, 4)
+        back = QPushButton(self.tr("Back to the editor"), frame)
+        back.setObjectName("PreviewLessonBack")
+        back.clicked.connect(lambda: self.show_lesson_sheet(False))
+        layout.addWidget(back)
+        frame.hide()
+        show = QPushButton("📖 " + self.tr("Show the lesson"))
+        show.setObjectName("PreviewLessonShow")
+        show.setFlat(True)
+        show.clicked.connect(lambda: self.show_lesson_sheet(True))
+        self.statusBar().addPermanentWidget(show)
+        show.hide()
+        dock = getattr(self, "_tutorial_dock", None)
+        self._lesson_sheet = {"frame": frame, "back": back, "show": show, "panel": None}
+        if dock is not None and dock.isVisibleTo(self):
+            self._lesson_into_sheet()
+
+    def _lesson_into_sheet(self):
+        """Moves a docked lesson into the sheet and shows it."""
+        sheet = self._lesson_sheet
+        panel = self._tutorial_docked()
+        if sheet is None or panel is None:
+            return
+        if sheet["panel"] is None:
+            sheet["float_visible"] = panel.float_btn.isVisibleTo(panel)
+            sheet["frame"].layout().addWidget(panel)      # takes it out of the dock
+            panel.float_btn.hide()                        # a phone has no second window
+            panel.show()
+            sheet["panel"] = panel
+        self._tutorial_dock.hide()
+        self.show_lesson_sheet(True)
+
+    def show_lesson_sheet(self, on):
+        """Shows the lesson over the editor, or puts it away behind "📖 Show the lesson"."""
+        sheet = self._lesson_sheet
+        if sheet is None or sheet["panel"] is None:
+            return
+        self._place_drawers()
+        sheet["frame"].setVisible(bool(on))
+        if on:
+            self.close_drawer()
+            sheet["frame"].raise_()
+        sheet["show"].setVisible(not on)
+
+    def lesson_sheet_open(self):
+        sheet = self._lesson_sheet
+        return sheet is not None and sheet["frame"].isVisibleTo(self)
+
+    def _preview_lesson_shown(self):
+        """Called when a lesson is opened (Tutorials): on a phone it goes into the sheet."""
+        if self._lesson_sheet is not None:
+            self._lesson_into_sheet()
+
+    def _leave_lesson_sheet(self):
+        sheet = self._lesson_sheet
+        if sheet is None:
+            return
+        self._lesson_sheet = None
+        panel = sheet["panel"]
+        if panel is not None:
+            panel.float_btn.setVisible(sheet["float_visible"])
+            self._tutorial_dock.setWidget(panel)
+            self._tutorial_dock.show()                    # a lesson opened on the phone stays open
+        self.statusBar().removeWidget(sheet["show"])
+        for widget in (sheet["show"], sheet["frame"]):
+            widget.setParent(None)
+            widget.deleteLater()

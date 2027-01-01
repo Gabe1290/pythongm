@@ -3546,6 +3546,16 @@ Vuoi spostarle in una cartella chiamata «Old examples» per tenere in ordine l'
         <source>Properties</source>
         <translation>Proprietà</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Back to the editor</source>
+        <translation>Torna all’editor</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Show the lesson</source>
+        <translation>Mostra la lezione</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

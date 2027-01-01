@@ -407,6 +407,8 @@ class DialogsMixin:
         else:
             self._tutorial_dock.show()
             self._tutorial_dock.raise_()
+        if hasattr(self, "_preview_lesson_shown"):
+            self._preview_lesson_shown()      # a phone preview shows it as a sheet (DESKTOP_PHONE_PREVIEW P5)
 
     def _toggle_tutorial_float(self):
         """Float the docked tutorial into an editor-style movable window,

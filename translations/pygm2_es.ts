@@ -8347,6 +8347,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Properties</source>
         <translation>Propiedades</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Back to the editor</source>
+        <translation>Volver al editor</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Show the lesson</source>
+        <translation>Mostrar la lección</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>

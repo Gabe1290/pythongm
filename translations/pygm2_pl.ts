@@ -10710,6 +10710,16 @@ Przenieść je do folderu „Old examples”, aby lista projektów była czyteln
         <source>Properties</source>
         <translation>Właściwości</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Back to the editor</source>
+        <translation>Wróć do edytora</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Show the lesson</source>
+        <translation>Pokaż lekcję</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>

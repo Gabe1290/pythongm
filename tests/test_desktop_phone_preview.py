@@ -675,7 +675,8 @@ def test_a_refill_on_a_phone_keeps_the_phone_toolbar(make_ide, qt_app):
 
 PREVIEW_STRINGS = ("Preview as", "Computer", "Tablet", "Phone", "Phone sideways",
                    "The screen is too small for this device: the preview is {0} x {1}.",
-                   "Assets", "Properties")                  # the drawer buttons' tooltips
+                   "Assets", "Properties",                  # the drawer buttons' tooltips
+                   "Back to the editor", "Show the lesson")  # the lesson sheet
 SAME_WORD = {("de", "Computer"), ("it", "Computer"),
              ("de", "Tablet"), ("it", "Tablet"), ("pl", "Tablet"), ("pt", "Tablet"),
              ("de", "Assets")}                             # the web editor's German word too
@@ -700,6 +701,7 @@ def test_the_preview_strings_are_translated(qt_app, lang):
         if lang == "fr":
             assert QCoreApplication.translate("PyGameMakerIDE", "Phone") == "Téléphone"
             assert QCoreApplication.translate("PyGameMakerIDE", "Preview as") == "Aperçu sur"
+            assert QCoreApplication.translate("PyGameMakerIDE", "Back to the editor") == "Retour à l’éditeur"
     finally:
         for t in translators:
             qt_app.removeTranslator(t)
@@ -858,3 +860,152 @@ def test_the_fold_button_is_translated(qt_app):
         finally:
             for t in translators:
                 qt_app.removeTranslator(t)
+
+
+# --------------------------------------------------------------------------- P5 lesson sheet
+
+@pytest.fixture
+def pick_lesson(monkeypatch):
+    """Tutorials -> lesson 1, without the modal picker."""
+    import json
+    import widgets.tutorial_dialog as dialog_module
+    lesson = json.loads((ROOT / "Tutorials" / "index.json").read_text(encoding="utf-8"))["tutorials"][0]
+
+    class Picker:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def exec(self):
+            from PySide6.QtWidgets import QDialog
+            return QDialog.Accepted
+
+        def get_selected_tutorial(self):
+            return dict(lesson)
+    monkeypatch.setattr(dialog_module, "TutorialDialog", Picker)
+    return lesson
+
+
+def _sheet(window):
+    from PySide6.QtWidgets import QFrame
+    return window.findChild(QFrame, "PreviewLessonSheet")
+
+
+def _show_button(window):
+    from PySide6.QtWidgets import QPushButton
+    return window.findChild(QPushButton, "PreviewLessonShow")
+
+
+@pytest.mark.parametrize("device", ["phone", "phone-sideways"])
+def test_a_lesson_opened_on_a_phone_covers_the_editor(make_ide, qt_app, pick_lesson, device):
+    from PySide6.QtCore import QPoint, QRect
+    window = make_ide("web")
+    _set_preview(window, device)
+    window.show_tutorials()
+    _settle(qt_app)
+    sheet = _sheet(window)
+    assert sheet is not None and sheet.isVisible()
+    assert window._tutorial_panel.parent() is sheet
+    assert not window._tutorial_dock.isVisible()
+    tabs = window.editor_tabs
+    covered = QRect(sheet.mapTo(window, QPoint(0, 0)), sheet.size())
+    assert covered.contains(QRect(tabs.mapTo(window, QPoint(0, 0)), tabs.size()))
+    assert covered.right() < window.width()
+    bar = window.findChild(__import__("PySide6.QtWidgets", fromlist=["QToolBar"]).QToolBar, "MainToolbar")
+    assert covered.top() >= bar.mapTo(window, QPoint(0, bar.height())).y()     # the toolbar stays usable
+    status = window.statusBar()
+    assert covered.bottom() < status.mapTo(window, QPoint(0, 0)).y()          # so does the status bar
+    assert not window._tutorial_panel.float_btn.isVisible()
+    assert not _show_button(window).isVisible()
+
+
+def test_back_to_the_editor_and_show_the_lesson_keep_the_page(make_ide, qt_app, pick_lesson):
+    from PySide6.QtWidgets import QPushButton
+    window = make_ide("web")
+    _set_preview(window, "phone")
+    window.show_tutorials()
+    _settle(qt_app)
+    panel = window._tutorial_panel
+    panel.next_page()
+    panel.next_page()
+    page = panel.current_page_index
+    assert page == 2
+    back = window.findChild(QPushButton, "PreviewLessonBack")
+    assert back.text() == "Back to the editor"
+    back.click()
+    _settle(qt_app)
+    assert not _sheet(window).isVisible() and window.editor_tabs.isVisible()
+    show = _show_button(window)
+    assert show.isVisible() and show.text() == "📖 Show the lesson"
+    assert window.statusBar().isAncestorOf(show)
+    show.click()
+    _settle(qt_app)
+    assert _sheet(window).isVisible() and not show.isVisible()
+    assert panel.current_page_index == page
+    _set_preview(window, "phone-sideways")                          # turning keeps the sheet and page
+    _settle(qt_app)
+    assert _sheet(window).isVisible() and panel.parent() is _sheet(window)
+    assert panel.current_page_index == page
+
+
+def test_a_docked_lesson_moves_into_the_sheet_and_back(make_ide, qt_app, pick_lesson):
+    import desktop_layout
+    window = make_ide("web")
+    window.show_tutorials()
+    _settle(qt_app)
+    panel = window._tutorial_panel
+    panel.next_page()
+    before = desktop_layout.layout_snapshot(window)
+    assert window._tutorial_dock.isVisible()
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    assert _sheet(window).isVisible() and panel.parent() is _sheet(window)
+    _set_preview(window, "computer")
+    _settle(qt_app)
+    assert _sheet(window) is None and _show_button(window) is None
+    assert window._tutorial_dock.widget() is panel and window._tutorial_dock.isVisible()
+    assert panel.float_btn.isVisible()
+    assert panel.current_page_index == 1
+    assert desktop_layout.layout_snapshot(window) == before
+
+
+@pytest.mark.parametrize("device", ["computer", "tablet"])
+def test_a_tablet_or_computer_keeps_the_dock(make_ide, qt_app, pick_lesson, device):
+    window = make_ide("web")
+    _set_preview(window, device)
+    window.show_tutorials()
+    _settle(qt_app)
+    assert _sheet(window) is None and _show_button(window) is None
+    assert window._tutorial_dock.isVisible() and window._tutorial_dock.widget() is window._tutorial_panel
+
+
+def test_a_floated_lesson_stays_in_its_window(make_ide, qt_app, pick_lesson):
+    window = make_ide("web")
+    window.show_tutorials()
+    window._toggle_tutorial_float()
+    _settle(qt_app)
+    _set_preview(window, "phone")
+    window.show_tutorials()
+    _settle(qt_app)
+    assert not _sheet(window).isVisible()
+    assert window._tutorial_panel.parent() is not _sheet(window)
+    window._tutorial_detached_window.close()
+    _settle(qt_app)
+
+
+def test_a_drawer_opens_over_the_sheet_and_the_sheet_stays(make_ide, qt_app, pick_lesson):
+    window = make_ide("web")
+    _set_preview(window, "phone")
+    window.show_tutorials()
+    _settle(qt_app)
+    window.open_drawer("tree")
+    _settle(qt_app)
+    assert window.findChild(__import__("PySide6.QtWidgets", fromlist=["QFrame"]).QFrame,
+                            "PreviewTreeDrawer").isVisible()
+    window.close_drawer()
+    _settle(qt_app)
+    assert _sheet(window).isVisible()
+    window.show_lesson_sheet(False)
+    window.open_drawer("properties")
+    _show_button(window).click()                                 # showing the lesson puts the drawer away
+    _settle(qt_app)
+    assert window.open_drawer_name() is None and _sheet(window).isVisible()

@@ -9654,6 +9654,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Properties</source>
         <translation>プロパティ</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Back to the editor</source>
+        <translation>エディターに戻る</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Show the lesson</source>
+        <translation>レッスンを表示</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

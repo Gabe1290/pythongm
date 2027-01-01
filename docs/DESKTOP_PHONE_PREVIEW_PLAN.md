@@ -236,12 +236,21 @@ web editor's phone rules, while still working on the student's real project.
     not fit into its » menu. `layout_snapshot` records each editor's state, so every round trip checks it.
     "Properties" translated in the ObjectEditor context in 11 languages (the web editor's words).
     Mutation-checked, 11 of 11.
-- [ ] **P5 Lesson sheet (web U5).**
+- [x] **P5 Lesson sheet (web U5).** *Done 2027-01-01.*
   - In a Phone preview the Tutorials dock covers the editor, with **Back to the editor**, and **📖 Show the
     lesson** appears in the status bar.
   - The same page stays open across the switch.
   - Tests: the sheet covers the editor and comes back on the same page; in Tablet and Computer the dock is
     unchanged.
+  - *Done:* in a Phone preview (either way up) the tutorial panel moves from its dock into a sheet
+    (`PreviewLessonSheet`) laid over the editor area. It does not cover the toolbar or the status bar.
+    **Back to the editor** is at the sheet's top, and **📖 Show the lesson** is a button in the status bar.
+    A lesson opened during the preview goes straight into the sheet (`show_tutorials` calls
+    `_preview_lesson_shown`). A lesson docked when the preview starts moves in, and it goes back into its
+    dock, on the same page, when the phone is left. The panel's Float button is hidden in the sheet (a
+    phone has no second window). A lesson already floated in its own window is left alone. Showing the
+    lesson puts an open drawer away. The web editor's words are reused (ja / zh are new). Mutation-checked,
+    13 of 13.
 - [ ] **P6 Other editors fit (D6).** Open the room, sprite, background, sound, font and script editors at 320,
   393 and 727 x 393. Fix only what overflows or errors: minimum widths and scroll areas. Show the D6 note.
   - Tests: each editor opens, and its main area is on screen at every device size.

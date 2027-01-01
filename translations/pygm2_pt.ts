@@ -9654,6 +9654,16 @@ Quer movê-las para uma pasta chamada «Old examples» para manter a lista de pr
         <source>Properties</source>
         <translation>Propriedades</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Back to the editor</source>
+        <translation>Voltar ao editor</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Show the lesson</source>
+        <translation>Mostrar a lição</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

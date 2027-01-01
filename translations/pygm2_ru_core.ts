@@ -3546,6 +3546,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Properties</source>
         <translation>Свойства</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Back to the editor</source>
+        <translation>Назад к редактору</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Show the lesson</source>
+        <translation>Показать урок</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

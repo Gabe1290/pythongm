@@ -3546,6 +3546,16 @@ Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden
         <source>Properties</source>
         <translation>Lastnosti</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Back to the editor</source>
+        <translation>Nazaj v urejevalnik</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Show the lesson</source>
+        <translation>Pokaži lekcijo</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
