@@ -186,7 +186,8 @@ def test_mouse_events_carry_room_coordinates_not_canvas_pixels(browser):
     x, y = pg.evaluate("window.__client(200, 150)")
     pg.mouse.click(x, y)
     mx, my = pg.evaluate("[window.__probe.mouse_x, window.__probe.mouse_y]")
-    assert (round(mx), round(my)) == (200 - port_x + 400, 150 - port_y + 100)
+    # +-1: the canvas is scaled to the window, so the click lands within a pixel of the target; the bug was hundreds off
+    assert abs(mx - (200 - port_x + 400)) <= 1 and abs(my - (150 - port_y + 100)) <= 1, (mx, my)
     pg.close()
 
 

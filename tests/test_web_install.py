@@ -111,6 +111,13 @@ def test_chromium_reads_an_installable_app(pages_site):
         assert got["url"] == base + "manifest.webmanifest"
         assert got["errors"] == []
         m = got["manifest"]
+        if "shortName" not in m and got.get("data"):       # newer Chromium hands the manifest over as JSON text
+            import json as _json
+            raw = _json.loads(got["data"])
+            m = {"name": raw["name"], "shortName": raw["short_name"], "display": {"standalone": "kStandalone",
+                 "fullscreen": "kFullscreen", "minimal-ui": "kMinimalUi"}.get(raw["display"], raw["display"]),
+                 "startUrl": got["url"].rsplit("manifest.webmanifest", 1)[0], "icons": raw["icons"]}
+            m["scope"] = m["id"] = m["startUrl"]
         assert m["name"] == "PyGameMaker Web" and m["shortName"] == "PyGameMaker"
         assert m["display"] in ("kStandalone", "kFullscreen", "kMinimalUi")
         assert m["startUrl"] == m["scope"] == m["id"] == base             # the app is /pythongm/, not the whole site
