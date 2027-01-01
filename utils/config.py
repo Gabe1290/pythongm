@@ -399,6 +399,32 @@ def normalize_layout_style(value):
     return value if value in LAYOUT_STYLES else DEFAULT_LAYOUT_STYLE
 
 
+_startup_layout_style = None
+
+
+def startup_layout_style():
+    """The layout this run of the IDE uses: the saved one, read once (a change applies after a
+    restart, D3). Everything that draws the layout asks this, never the live setting."""
+    global _startup_layout_style
+    if _startup_layout_style is None:
+        _startup_layout_style = Config.get_appearance_config()['layout_style']
+    return _startup_layout_style
+
+
+def resolve_startup_font_size(config_data, edition_font_size, layout_style):
+    """The application font size at startup: the user's own choice, else the edition's default,
+    else Web style's (docs/DESKTOP_WEB_STYLE_PLAN.md U1), else the built-in 10."""
+    font = config_data.get('font', {})
+    if 'size' in font:
+        return font['size']
+    if edition_font_size:
+        return edition_font_size
+    if layout_style == "web":
+        from utils.web_style import WEB_STYLE_FONT_SIZE
+        return WEB_STYLE_FONT_SIZE
+    return 10
+
+
 def resolve_scaled_font_size(base_size, ui_scale):
     """Scale a base application font point size by the "UI Scale"
     preference (Preferences > Appearance, 0.5x-2.0x). Clamped to a sane

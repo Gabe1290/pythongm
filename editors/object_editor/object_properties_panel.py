@@ -39,17 +39,21 @@ class ObjectPropertiesPanel(QGroupBox):
         selectors_layout.setContentsMargins(0, 0, 0, 0)
         selectors_layout.setSpacing(6)
 
+        # Web style's larger type needs the room (docs/DESKTOP_WEB_STYLE_PLAN.md U1); Classic keeps 120.
+        from utils.config import startup_layout_style
+        combo_min = 100 if startup_layout_style() == "web" else 120
+
         self.sprite_combo = QComboBox()
         self.sprite_combo.addItem("None")
         self.sprite_combo.setToolTip(self.tr("Sprite to display for this object"))
-        self.sprite_combo.setMinimumWidth(120)
+        self.sprite_combo.setMinimumWidth(combo_min)
         self.sprite_combo.setMaximumWidth(180)
         self.sprite_combo.currentTextChanged.connect(self._on_sprite_changed)
 
         self.parent_combo = QComboBox()
         self.parent_combo.addItem(self.tr("<no parent>"))
         self.parent_combo.setToolTip(self.tr("Parent object (inherits collision events)"))
-        self.parent_combo.setMinimumWidth(120)
+        self.parent_combo.setMinimumWidth(combo_min)
         self.parent_combo.setMaximumWidth(180)
         self.parent_combo.currentTextChanged.connect(self._on_parent_changed)
 

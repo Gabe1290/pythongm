@@ -460,8 +460,9 @@ def configure_application(app):
     # application font, so this is the one global hook that makes the
     # 0.5x-2.0x spinner actually do something; it does not independently
     # rescale toolbar icons or hardcoded-pixel dialog layouts.
-    from utils.config import resolve_scaled_font_size
-    base_font_size = visual_overrides['font_size'] or font_config['size']
+    from utils.config import resolve_scaled_font_size, resolve_startup_font_size, startup_layout_style
+    base_font_size = resolve_startup_font_size(
+        Config._config_data, visual_overrides['font_size'], startup_layout_style())
     ui_scale = appearance_config.get('ui_scale', 1.0)
     app_font.setPointSize(resolve_scaled_font_size(base_font_size, ui_scale))
 

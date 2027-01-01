@@ -60,12 +60,18 @@ def _desktop_one(theme: str, project: Path, out: Path, layout: str = "classic"):
     from PySide6.QtCore import QBuffer, QIODevice
     from PySide6.QtWidgets import QApplication
     app = QApplication.instance() or QApplication([])
+    from utils.config import Config                           # HOME is a throwaway folder here
+    Config.set_appearance_config(layout_style=layout)         # before the theme: it reads the layout
+    if layout == "web":                                       # main.py's startup font rule
+        from PySide6.QtGui import QFont
+        from utils.config import resolve_startup_font_size
+        font = QFont(app.font())
+        font.setPointSize(resolve_startup_font_size(Config._config_data, None, layout))
+        app.setFont(font)
     from utils.theme_manager import ThemeManager
     ThemeManager.apply_theme(theme)
     from core.language_manager import get_language_manager
     get_language_manager().set_language("en")
-    from utils.config import Config                           # HOME is a throwaway folder here
-    Config.set_appearance_config(layout_style=layout)
     from core.ide_window import PyGameMakerIDE
     prefix = "desktop" if layout == "classic" else f"desktop-{layout}"
 

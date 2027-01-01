@@ -10,6 +10,18 @@ from PySide6.QtWidgets import QTreeWidgetItem
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
 
+
+def _category_font():
+    """A category row's font. Classic: 9 pt bold of the default family (as always). Web style
+    (docs/DESKTOP_WEB_STYLE_PLAN.md U1): the application's own font, bold, as the web editor's tree."""
+    from utils.config import startup_layout_style
+    if startup_layout_style() == "web":
+        from PySide6.QtWidgets import QApplication
+        font = QFont(QApplication.font())
+        font.setBold(True)
+        return font
+    return QFont("", 9, QFont.Weight.Bold)
+
 from core.ide_extension_points import get_asset_tree_category
 from core.logger import get_logger
 logger = get_logger(__name__)
@@ -39,7 +51,7 @@ class AssetTreeItem(QTreeWidgetItem):
             if self.is_category:
                 # Category item with emojis
                 self.setText(0, self.asset_type.title())
-                self.setFont(0, QFont("", 9, QFont.Weight.Bold))
+                self.setFont(0, _category_font())
 
                 # Set category icons with emojis
                 icon_map = {

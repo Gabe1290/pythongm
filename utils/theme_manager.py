@@ -92,6 +92,12 @@ class ThemeManager:
 
         # Apply stylesheet for additional styling
         stylesheet = cls._generate_stylesheet(theme_name, theme.get('colors', {}))
+        # Web style (docs/DESKTOP_WEB_STYLE_PLAN.md U1): the web editor's shapes on top of the
+        # theme. The Classic layout gets exactly the theme's stylesheet, as before.
+        from utils.config import startup_layout_style
+        if startup_layout_style() == "web":
+            from utils.web_style import web_style_stylesheet
+            stylesheet += web_style_stylesheet(theme_name, theme.get('colors', {}))
         app.setStyleSheet(stylesheet)
 
     @classmethod

@@ -83,9 +83,15 @@ learned the web version already recognises them, so they are not in scope.
   stylesheet with `tests/data/classic_layout_baseline.json` (re-record with `--record`, only for a deliberate
   Classic change); `capture_web_look.py --desktop --layout web` writes `desktop-web_<theme>_*.png`. The
   setting does nothing visible yet: U1 is the first unit that reads it.
-- [ ] **U1 The look (D6).** A Web-style stylesheet over each theme (including Junior): type size, padding,
+- [x] **U1 The look (D6).** A Web-style stylesheet over each theme (including Junior): type size, padding,
   rounded buttons and tabs, bold sans-serif tree categories. Tests: present only in Web style; Classic
   byte-identical; every theme gets it. Pictures compared with the web's by eye.
+  *Done 2027-01-01.* `utils/web_style.py` (colours copied from `web/index.html`'s CSS variables; Junior's
+  from its own theme) is appended by `ThemeManager.apply_theme` only when `startup_layout_style()` (read once
+  per run) is `web`; the type is 11 pt unless the user or the edition set a size; tree categories use the app
+  font in bold. Combo boxes are left to Qt (explicit styling lost their arrow). The object editor's
+  Sprite/Parent boxes may shrink to 100 px in Web style (the larger type overflowed the row); U4's layout
+  gives that row the full width. `tests/test_web_style_look.py`.
 - [ ] **U2 Toolbar and ☰ (D4, D5).** Hide the menu bar; the web's icons and order; a ☰ button at the right
   whose menu holds the six menus. The Tutorials button toggles the existing Tutorials dock. Language changes
   refill the toolbar in place (never delete it; see `tests/test_language_change_keeps_toolbar.py`). Tests: ☰
