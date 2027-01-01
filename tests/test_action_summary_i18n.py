@@ -24,13 +24,14 @@ pytestmark = skip_without_pyside6
 
 
 @pytest.fixture
-def lang():
-    from PySide6.QtWidgets import QApplication
-    QApplication.instance() or QApplication([])
-    from core.language_manager import get_language_manager
-    manager = get_language_manager()
-    yield manager.set_language
-    manager.set_language("en")
+def lang(monkeypatch):
+    # Loads the catalogues without sending LanguageChange to every widget: late in one long
+    # pytest process that walk can reach a widget an earlier test freed and segfault (it killed
+    # CI's first chunk three times on 2027-01-01, in this fixture's teardown).
+    from conftest import use_language_without_widget_walk
+    use = use_language_without_widget_walk(monkeypatch)
+    yield use
+    use.drop()
 
 
 def _fmt(action, params):

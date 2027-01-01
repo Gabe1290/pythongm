@@ -43,7 +43,12 @@ def test_the_double_click_limits_are_the_desktops():
 
 def test_the_step_pass_runs_with_the_keyboard_and_dialogs_forget_the_buttons():
     assert "this.processKeyboardRelease();\n            this.processMouseStep();" in ENGINE
-    assert ENGINE.count("this.releaseHeldKeys();\n        this.forgetMouseButtons();") == 2
+    # every native dialog (message, text box, question) forgets held keys and buttons afterwards
+    for helper, call in (("modalAlert", "alert("), ("modalPrompt", "prompt("), ("modalConfirm", "confirm(")):
+        body = re.search(rf"\n    {helper}\([^)]*\) \{{\n(.*?)\n    \}}\n", ENGINE, re.S)
+        assert body, helper
+        assert call in body.group(1), helper
+        assert "this.releaseHeldKeys();\n        this.forgetMouseButtons();" in body.group(1), helper
 
 
 # -- real browser (dev box only) ---------------------------------------------------------
