@@ -431,6 +431,9 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 
 **Open:**
 - `OPEN_WORK_2026-10-29.md` — C1–C5, all hardware.
+- `DESKTOP_WEB_STYLE_PLAN.md` — a Preferences option that makes the desktop look and behave like the web
+  editor (☰ menu, the web's toolbar, + in the tree, objects opening on Blocks). Written 2027-01-01; decisions
+  D1–D10 await the owner, no unit started.
 - `AUTO_UPDATE_PLAN.md` — U12 (item 10).
 - `MULTIPLAYER_LAN_V2_PLAN.md`, `MULTIPLAYER_FILE_EXCHANGE_PLAN.md` — real
   two-machine QA only (items 1 and 7).
