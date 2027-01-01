@@ -3556,6 +3556,11 @@ Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden
         <source>Show the lesson</source>
         <translation>Pokaži lekcijo</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>On a phone the web editor shows this editor differently.</source>
+        <translation>Na telefonu spletni urejevalnik prikaže ta urejevalnik drugače.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

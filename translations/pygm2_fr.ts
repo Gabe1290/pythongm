@@ -8715,6 +8715,11 @@ Les déplacer dans un dossier « Old examples » pour garder une liste de projet
         <source>Show the lesson</source>
         <translation>Afficher la leçon</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>On a phone the web editor shows this editor differently.</source>
+        <translation>Sur un téléphone, l’éditeur web présente cet éditeur autrement.</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>

@@ -3428,6 +3428,11 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Show the lesson</source>
         <translation>Показати урок</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>On a phone the web editor shows this editor differently.</source>
+        <translation>На телефоні веб-редактор показує цей редактор інакше.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

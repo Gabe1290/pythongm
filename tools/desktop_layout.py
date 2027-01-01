@@ -58,10 +58,15 @@ def _web_menu(window):
 
 
 def _editor_state(editor):
-    """What a preview changes inside an editor (the object editor's settings row, its fold button and
-    the compact blocks)."""
+    """What a preview changes inside a tab page: whether it scrolls, the Welcome tab's columns, and the
+    object editor's settings row, its fold button and the compact blocks."""
     from PySide6.QtCore import Qt
-    state = [type(editor).__name__]
+    state = [type(editor).__name__, getattr(editor, "_preview_scroll", None) is not None]
+    body = getattr(editor, "_body", None)                      # the Welcome tab's two columns
+    if body is not None:
+        margins = editor._outer.contentsMargins()
+        state += [int(body.direction().value), editor._title.wordWrap(),
+                  [margins.left(), margins.top(), margins.right(), margins.bottom()]]
     panel = getattr(editor, "properties_panel", None)
     tabs = getattr(editor, "center_tabs", None)
     if panel is not None and tabs is not None:

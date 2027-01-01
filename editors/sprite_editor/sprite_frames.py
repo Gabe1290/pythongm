@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
     QWidget, QHBoxLayout, QVBoxLayout, QPushButton, QLabel,
     QScrollArea, QSizePolicy
 )
-from PySide6.QtCore import Qt, Signal, QTimer, QRect
+from PySide6.QtCore import Qt, Signal, QTimer, QRect, QEvent
 from PySide6.QtGui import QImage, QPainter, QColor, QPen
 
 
@@ -112,6 +112,16 @@ class FrameTimeline(QWidget):
         self.setMaximumHeight(_THUMB_SIZE + 60)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self._setup_ui()
+
+    def event(self, event):
+        # The cap above assumes ordinary buttons. Taller ones (the desktop's phone preview makes them
+        # 44 px to be touched, docs/DESKTOP_PHONE_PREVIEW_PLAN.md P6) need more, or the thumbnails'
+        # bottom is cut off; the cap follows what the strip's own layout needs, never below the old one.
+        if event.type() == QEvent.Type.LayoutRequest and self.layout() is not None:
+            needed = max(_THUMB_SIZE + 60, self.layout().minimumSize().height())
+            if needed != self.maximumHeight():
+                self.setMaximumHeight(needed)
+        return super().event(event)
 
     def _setup_ui(self):
         main_layout = QVBoxLayout(self)

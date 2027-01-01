@@ -3556,6 +3556,11 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Show the lesson</source>
         <translation>Показать урок</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>On a phone the web editor shows this editor differently.</source>
+        <translation>На телефоне веб-редактор показывает этот редактор иначе.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

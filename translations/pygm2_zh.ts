@@ -9664,6 +9664,11 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Show the lesson</source>
         <translation>显示课程</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>On a phone the web editor shows this editor differently.</source>
+        <translation>在手机上，网页编辑器会以不同的方式显示此编辑器。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

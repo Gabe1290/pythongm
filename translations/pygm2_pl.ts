@@ -10720,6 +10720,11 @@ Przenieść je do folderu „Old examples”, aby lista projektów była czyteln
         <source>Show the lesson</source>
         <translation>Pokaż lekcję</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>On a phone the web editor shows this editor differently.</source>
+        <translation>Na telefonie edytor internetowy wyświetla ten edytor inaczej.</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>

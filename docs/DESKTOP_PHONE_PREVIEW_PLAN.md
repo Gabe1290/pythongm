@@ -251,9 +251,24 @@ web editor's phone rules, while still working on the student's real project.
     phone has no second window). A lesson already floated in its own window is left alone. Showing the
     lesson puts an open drawer away. The web editor's words are reused (ja / zh are new). Mutation-checked,
     13 of 13.
-- [ ] **P6 Other editors fit (D6).** Open the room, sprite, background, sound, font and script editors at 320,
+- [x] **P6 Other editors fit (D6).** *Done 2027-01-01.* Open the room, sprite, background, sound, font and script editors at 320,
   393 and 727 x 393. Fix only what overflows or errors: minimum widths and scroll areas. Show the D6 note.
   - Tests: each editor opens, and its main area is on screen at every device size.
+  - *Done:* measured in `maze_2` / `treasure`. On a phone Qt squeezed the room, sprite, background
+    and font editors below their own minimum size: room fields crushed (min 342 x 711), the sprite tool
+    column crushed (606 high), the background side panel cut in both directions (450 wide), font rows
+    overlapping sideways (301 high). Sound and script fit. Fix: on a phone every tab page without a
+    device layout of its own is put in a scroll area inside the same page (`widgets/preview_scroll.py`,
+    which moves the page's layout into a scroll area and back). Editors stay in their tabs, so nothing
+    that finds them there changes. The background editor then scrolls sideways; D6 asks only that it be
+    usable. The **Welcome tab** (664 px) stacks its two columns and wraps its title on a phone
+    (`WelcomeTab.set_preview_device`). One real overflow on every device: the sprite frame strip capped
+    its height at a fixed 124 px, so the touch-sized buttons pushed its thumbnails 16 px under the
+    status bar. The cap now follows the strip's own layout, never below 124, so the desktop is unchanged.
+    The **D6 note** ("On a phone the web editor shows this editor differently.") shows in the status bar
+    when one of those editors is shown in a Phone preview (11 languages). `layout_snapshot` records
+    scrolled pages and the Welcome tab's columns, so the round trips check them. 320 px wide is left to
+    P8's re-measure (no preview device is that narrow). Mutation-checked, 14 of 14.
 - [ ] **P7 Test Game on a phone (D7).**
   - An engine switch that forces the on-screen buttons. It stays off in every normal export, and a test proves
     the export is byte-identical without it.

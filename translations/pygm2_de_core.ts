@@ -3556,6 +3556,11 @@ Sollen sie in einen Ordner „Old examples“ verschoben werden, damit Ihre Proj
         <source>Show the lesson</source>
         <translation>Lektion zeigen</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>On a phone the web editor shows this editor differently.</source>
+        <translation>Auf einem Smartphone zeigt der Web-Editor diesen Editor anders an.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

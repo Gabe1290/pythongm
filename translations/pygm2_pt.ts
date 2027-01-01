@@ -9664,6 +9664,11 @@ Quer movê-las para uma pasta chamada «Old examples» para manter a lista de pr
         <source>Show the lesson</source>
         <translation>Mostrar a lição</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>On a phone the web editor shows this editor differently.</source>
+        <translation>No celular, o editor web mostra este editor de outra forma.</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

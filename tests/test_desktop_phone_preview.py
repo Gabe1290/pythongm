@@ -676,7 +676,8 @@ def test_a_refill_on_a_phone_keeps_the_phone_toolbar(make_ide, qt_app):
 PREVIEW_STRINGS = ("Preview as", "Computer", "Tablet", "Phone", "Phone sideways",
                    "The screen is too small for this device: the preview is {0} x {1}.",
                    "Assets", "Properties",                  # the drawer buttons' tooltips
-                   "Back to the editor", "Show the lesson")  # the lesson sheet
+                   "Back to the editor", "Show the lesson",  # the lesson sheet
+                   "On a phone the web editor shows this editor differently.")  # D6
 SAME_WORD = {("de", "Computer"), ("it", "Computer"),
              ("de", "Tablet"), ("it", "Tablet"), ("pl", "Tablet"), ("pt", "Tablet"),
              ("de", "Assets")}                             # the web editor's German word too
@@ -1009,3 +1010,175 @@ def test_a_drawer_opens_over_the_sheet_and_the_sheet_stays(make_ide, qt_app, pic
     _show_button(window).click()                                 # showing the lesson puts the drawer away
     _settle(qt_app)
     assert window.open_drawer_name() is None and _sheet(window).isVisible()
+
+
+# --------------------------------------------------------------------------- P6 other editors fit
+
+EDITOR_KINDS = [("maze_2", "rooms", "open_room_editor"), ("maze_2", "sprites", "open_sprite_editor"),
+                ("maze_2", "backgrounds", "open_background_editor"), ("maze_2", "sounds", "open_sound_editor"),
+                ("maze_2", "fonts", "open_font_editor"), ("treasure", "scripts", "open_script_editor")]
+D6_NOTE = "On a phone the web editor shows this editor differently."
+
+
+@pytest.fixture
+def example_ide(make_ide, tmp_path):
+    """The IDE with a copy of an example open, and one of its assets' editors."""
+    import shutil
+
+    def build(example, kind, opener):
+        window = make_ide("web", open_object=False)
+        project = tmp_path / f"{example}_{kind}"
+        shutil.copytree(ROOT / "examples" / example, project)
+        window.load_project(str(project))
+        assets = window.project_manager.current_project_data["assets"]
+        name = sorted(assets[kind])[0]
+        getattr(window, opener)(name, assets[kind][name])
+        return window, window.editor_tabs.currentWidget()
+    return build
+
+
+def _squeezed(page, window):
+    """Visible widgets of a page that stick out of it, outside any scroll area, and the page's body
+    when it is smaller than it needs."""
+    from PySide6.QtCore import QPoint
+    from PySide6.QtWidgets import QAbstractScrollArea, QWidget
+    bad = []
+    for widget in page.findChildren(QWidget):
+        if not widget.isVisible():
+            continue
+        p = widget.mapTo(page, QPoint(0, 0))
+        if p.x() >= -1 and p.y() >= -1 and p.x() + widget.width() <= page.width() + 1 \
+                and p.y() + widget.height() <= page.height() + 1:
+            continue
+        ancestor = widget.parentWidget()
+        while ancestor is not None and ancestor is not page and not isinstance(ancestor, QAbstractScrollArea):
+            ancestor = ancestor.parentWidget()
+        if ancestor is page or ancestor is None:
+            bad.append(f"{type(widget).__name__} {p.x()},{p.y()} {widget.width()}x{widget.height()}")
+    body = getattr(page, "_preview_scroll", None)
+    if body is not None:
+        hint = body[0].minimumSizeHint()
+        if body[0].width() < hint.width() or body[0].height() < hint.height():
+            bad.append(f"body {body[0].width()}x{body[0].height()} < {hint.width()}x{hint.height()}")
+        viewport = body[1].viewport()                  # and it fills the page where it fits
+        if body[0].width() < viewport.width() or body[0].height() < viewport.height():
+            bad.append(f"body {body[0].width()}x{body[0].height()} smaller than the page")
+    return bad
+
+
+@pytest.mark.parametrize("example,kind,opener", EDITOR_KINDS, ids=[k for _, k, _ in EDITOR_KINDS])
+def test_each_other_editor_fits_every_device(example_ide, qt_app, example, kind, opener):
+    import desktop_layout
+    from widgets.preview_scroll import is_scrolled
+    window, page = example_ide(example, kind, opener)
+    _settle(qt_app)
+    before = desktop_layout.layout_snapshot(window)
+    for device in ("tablet", "phone", "phone-sideways"):
+        _set_preview(window, device)
+        _settle(qt_app)
+        assert window.editor_tabs.currentWidget() is page
+        assert is_scrolled(page) == (device != "tablet"), device
+        assert not desktop_layout.measure(window)["parts"]["editor"]["cut_off"], device
+        assert _squeezed(page, window) == [], (device, _squeezed(page, window))
+        if device == "tablet":                     # nothing to scroll: it fits as it is
+            hint = page.minimumSizeHint()
+            assert hint.width() <= page.width() and hint.height() <= page.height()
+    _set_preview(window, "computer")
+    _settle(qt_app)
+    assert desktop_layout.layout_snapshot(window) == before
+    assert window._open_key(page) in window.open_editors                 # still the same open editor
+
+
+def test_the_d6_note_appears_only_for_those_editors_on_a_phone(example_ide, qt_app):
+    window, page = example_ide("maze_2", "rooms", "open_room_editor")
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    assert window.statusBar().currentMessage() != D6_NOTE
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    assert window.statusBar().currentMessage() == D6_NOTE
+    window.statusBar().clearMessage()
+    window.editor_tabs.setCurrentIndex(0)                                  # the Welcome tab
+    _settle(qt_app)
+    assert window.statusBar().currentMessage() == ""
+    window.editor_tabs.setCurrentWidget(page)
+    _settle(qt_app)
+    assert window.statusBar().currentMessage() == D6_NOTE
+
+
+def test_an_editor_opened_on_a_phone_scrolls(example_ide, qt_app):
+    from widgets.preview_scroll import is_scrolled
+    window, room = example_ide("maze_2", "rooms", "open_room_editor")
+    _set_preview(window, "phone")
+    assets = window.project_manager.current_project_data["assets"]
+    name = sorted(assets["fonts"])[0]
+    window.open_font_editor(name, assets["fonts"][name])
+    _settle(qt_app)
+    font = window.editor_tabs.currentWidget()
+    assert font is not room and is_scrolled(font)
+    assert _squeezed(font, window) == []
+    _set_preview(window, "computer")
+    _settle(qt_app)
+    assert not is_scrolled(font) and not is_scrolled(room)
+
+
+def test_the_welcome_tab_stacks_on_a_phone(make_ide, qt_app):
+    from PySide6.QtCore import QPoint
+    from widgets.welcome_tab import WelcomeTab
+    window = make_ide("web", open_object=False)
+    window.editor_tabs.setCurrentIndex(0)
+    page = window.editor_tabs.currentWidget()
+    assert isinstance(page, WelcomeTab)
+    left, right = (page._body.itemAt(i).widget() for i in range(2))
+    for device in ("phone", "phone-sideways"):
+        _set_preview(window, device)
+        _settle(qt_app)
+        assert right.mapTo(page, QPoint(0, 0)).y() > left.mapTo(page, QPoint(0, 0)).y() + left.height() - 1
+        assert page._title.wordWrap()
+        assert _squeezed(page, window) == []
+        body = page._preview_scroll[0]
+        assert body.width() <= page.width()                                 # no sideways scrolling
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    assert right.mapTo(page, QPoint(0, 0)).x() > left.mapTo(page, QPoint(0, 0)).x() + left.width() - 1
+    assert not page._title.wordWrap()
+
+
+def test_the_frame_strip_grows_with_touch_sized_buttons(qt_app):
+    import conftest
+    from editors.sprite_editor.sprite_frames import FrameTimeline, _THUMB_SIZE
+    strip = FrameTimeline()
+    strip.show()
+    _settle(qt_app)
+    assert strip.maximumHeight() == _THUMB_SIZE + 60                        # as before, at desktop size
+    strip.setStyleSheet("QPushButton { min-height: 44px; }")
+    _settle(qt_app)
+    assert strip.maximumHeight() >= strip.layout().minimumSize().height() > _THUMB_SIZE + 60
+    strip.setStyleSheet("")
+    _settle(qt_app)
+    assert strip.maximumHeight() == _THUMB_SIZE + 60
+    conftest.dispose_qt_widget(strip)
+
+
+def test_scrolling_a_page_keeps_its_widgets_and_hidden_ones(qt_app):
+    import conftest
+    from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
+    from widgets.preview_scroll import is_scrolled, set_scrolled
+    page = QWidget()
+    layout = QVBoxLayout(page)
+    shown, hidden = QLabel("shown"), QLabel("hidden")
+    layout.addWidget(shown)
+    layout.addWidget(hidden)
+    hidden.hide()
+    page.show()
+    _settle(qt_app)
+    set_scrolled(page, True)
+    _settle(qt_app)
+    assert is_scrolled(page) and shown.isVisible() and not hidden.isVisible()
+    assert page.layout() is not layout and page.isAncestorOf(shown)
+    set_scrolled(page, True)                                                # twice is once
+    set_scrolled(page, False)
+    _settle(qt_app)
+    assert not is_scrolled(page) and page.layout() is layout
+    assert shown.parentWidget() is page and shown.isVisible() and not hidden.isVisible()
+    conftest.dispose_qt_widget(page)

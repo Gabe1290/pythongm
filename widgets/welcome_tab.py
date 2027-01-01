@@ -92,6 +92,7 @@ class WelcomeTab(QWidget):
         title_font.setBold(True)
         title.setFont(title_font)
         outer.addWidget(title)
+        self._title = title
 
         version_label = QLabel(self._version_string())
         version_label.setAlignment(Qt.AlignCenter)
@@ -111,9 +112,25 @@ class WelcomeTab(QWidget):
         body.addWidget(self._build_left_column(), 1)
         body.addWidget(self._build_right_column(), 1)
         outer.addLayout(body, 1)
+        self._outer, self._body = outer, body
 
         # --- Footer links ---
         outer.addWidget(self._build_footer())
+
+    def set_preview_device(self, device: str):
+        """The desktop's phone preview (docs/DESKTOP_PHONE_PREVIEW_PLAN.md P6): on a phone the two columns
+        stack, the title wraps and the page scrolls, as the web editor's Welcome page does."""
+        from PySide6.QtWidgets import QBoxLayout
+        from widgets.preview_scroll import set_scrolled
+        phone = device in ("phone", "phone-sideways")
+        if getattr(self, "_saved_margins", None) is None:
+            self._saved_margins = self._outer.contentsMargins()
+        self._body.setDirection(QBoxLayout.Direction.TopToBottom if phone
+                                else QBoxLayout.Direction.LeftToRight)
+        self._title.setWordWrap(phone)
+        margins = self._saved_margins
+        self._outer.setContentsMargins(12, 16, 12, 8) if phone else self._outer.setContentsMargins(margins)
+        set_scrolled(self, phone)
 
     def _build_left_column(self) -> QFrame:
         frame = QFrame()

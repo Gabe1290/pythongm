@@ -514,9 +514,14 @@ class DevicePreviewMixin:
 
     def _sync_editors(self):
         """Each open editor with a device layout (the object editor: settings in two rows, and on a phone
-        folded, with compact blocks) follows the preview; one opened later gets it when its tab is shown."""
+        folded, with compact blocks) follows the preview; one opened later gets it when its tab is shown.
+        On a phone every other tab page (the room, sprite, background, sound, font and script editors, the
+        Welcome tab) scrolls instead of being squeezed (P6)."""
         for editor in self._preview_editors():
             editor.set_preview_device(self._preview_device)
+        for index in range(self.editor_tabs.count()):
+            self._scroll_page(self.editor_tabs.widget(index))
+        self._note_unshaped_editor(self.editor_tabs.currentWidget())
         tabs = self.editor_tabs
         try:
             tabs.currentChanged.disconnect(self._preview_tab_shown)
@@ -529,6 +534,21 @@ class DevicePreviewMixin:
         editor = self.editor_tabs.widget(index)
         if self._preview_device != "computer" and hasattr(editor, "set_preview_device"):
             editor.set_preview_device(self._preview_device)
+        self._scroll_page(editor)
+        self._note_unshaped_editor(editor)
+
+    def _note_unshaped_editor(self, page):
+        """D6: the room, sprite, background, sound, font and script editors keep the desktop's layout in
+        the preview; on a real phone the web editor shows them differently, and the status bar says so."""
+        if self._preview_device in PHONE_DEVICES and page is not None \
+                and not hasattr(page, "set_preview_device"):     # the Welcome tab and object editor have one
+            self.statusBar().showMessage(
+                self.tr("On a phone the web editor shows this editor differently."), 8000)
+
+    def _scroll_page(self, page):
+        from widgets.preview_scroll import set_scrolled
+        if page is not None and not hasattr(page, "set_preview_device"):
+            set_scrolled(page, self._preview_device in PHONE_DEVICES)
 
     # ------------------------------------------------------------------ lesson sheet (P5)
     # On a phone the web editor shows the lesson as a sheet over the editor, with "Back to the editor"

@@ -3556,6 +3556,11 @@ Vuoi spostarle in una cartella chiamata «Old examples» per tenere in ordine l'
         <source>Show the lesson</source>
         <translation>Mostra la lezione</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>On a phone the web editor shows this editor differently.</source>
+        <translation>Su un telefono l’editor web mostra questo editor in modo diverso.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
