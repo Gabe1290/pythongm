@@ -586,3 +586,11 @@ class TestRestoreInstancesDistinctMatch:
         ])
         got = sorted([(e1.x, e1.y), (e2.x, e2.y)])
         assert got == [(100, 100), (200, 200)]
+
+
+def test_editors_write_posix_thumbnail_paths():
+    """project.json must name thumbnails with '/', never the host's separator (a Windows save wrote 'thumbnails\\x.png')."""
+    root = Path(__file__).resolve().parent.parent
+    for rel in ("editors/sprite_editor/sprite_editor_main.py", "editors/background_editor/background_editor_main.py"):
+        src = (root / rel).read_text(encoding="utf-8")
+        assert '_thumb.png").as_posix()' in src, rel

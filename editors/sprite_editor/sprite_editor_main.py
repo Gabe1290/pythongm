@@ -1142,7 +1142,7 @@ class SpriteEditor(BaseEditor):
                         image_path, self.asset_name, sprite_data
                     )
                     if thumb:
-                        self.asset_data["thumbnail"] = str(Path("thumbnails") / f"{self.asset_name}_thumb.png")
+                        self.asset_data["thumbnail"] = (Path("thumbnails") / f"{self.asset_name}_thumb.png").as_posix()
                     return
                 parent = parent.parent()
         except Exception as e:

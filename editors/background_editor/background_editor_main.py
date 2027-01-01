@@ -714,8 +714,8 @@ class BackgroundEditor(BaseEditor):
                 manager = getattr(parent, "asset_manager", None)
                 if manager:
                     if manager.generate_thumbnail(image_path, self.asset_name):
-                        self._base["thumbnail"] = self.asset_data["thumbnail"] = str(
-                            Path("thumbnails") / f"{self.asset_name}_thumb.png")
+                        self._base["thumbnail"] = self.asset_data["thumbnail"] = (
+                            Path("thumbnails") / f"{self.asset_name}_thumb.png").as_posix()
                     return
                 parent = parent.parent()
         except Exception as e:
