@@ -4,8 +4,9 @@ The desktop gains a second layout, "Web style". Every unit of that plan must lea
 the Classic layout untouched, so this test compares today's Classic desktop with a
 recorded baseline (tests/data/classic_layout_baseline.json):
 
-- the menu bar: each menu's title and its entries in order (an action's stable
-  slot name, a submenu's title, "---" for a separator);
+- the menu bar: each menu's title and its built-in entries in order (an action's
+  stable slot name, a submenu's title, "---" for a separator; extension entries are
+  left out, because they depend on which extensions the machine has enabled);
 - the main toolbar's actions in order;
 - the object editor's tab titles;
 - the application stylesheet of every theme (as a SHA-256);
@@ -61,8 +62,13 @@ def _edition_snapshot(edition):
     from PySide6.QtWidgets import QToolBar
     from utils.config import Config
     import conftest
+    import core.ide_extension_points as points
     original = Config.get("edition", None)
     Config.set("edition", edition)
+    # Only the desktop's own entries: which extensions add menu entries depends on the machine
+    # (their enabled state) and, in one long pytest process, on what earlier tests registered.
+    real_contributions = points.apply_menu_contributions
+    points.apply_menu_contributions = lambda ide, menus: None
     try:
         from core.ide_window import PyGameMakerIDE
         from editors.object_editor.object_editor_main import ObjectEditor
@@ -82,6 +88,7 @@ def _edition_snapshot(edition):
             conftest.dispose_qt_widget(editor)
             conftest.dispose_qt_widget(ide)
     finally:
+        points.apply_menu_contributions = real_contributions
         Config.set("edition", original)
     return {"menus": menus, "toolbar": tools, "object_editor_tabs": tabs}
 
