@@ -109,6 +109,19 @@ Algunos proyectos usan cosas que el editor web aún no tiene. Se abren, se juega
 - un objeto cuyos bloques el editor web no puede mostrar del todo se abre **bloqueado** en la pestaña *Bloques*, con
   un mensaje que dice qué se perdería. Su pestaña *Lista* sigue funcionando.
 
+## El estilo web en el escritorio
+
+PyGameMaker de escritorio puede verse y funcionar como el editor web, así una clase puede usar los dos con las mismas lecciones.
+En *Herramientas → Preferencias… → Apariencia*, pon **Diseño:** en **Estilo web** y reinicia PyGameMaker. Entonces:
+- la barra de herramientas tiene los botones del editor web en el mismo orden, y los menús están en el menú **☰**, en su extremo derecho;
+- cada categoría del árbol de recursos tiene un **+** y muestra cuántos recursos contiene, y un solo clic abre un recurso;
+- el panel de propiedades tiene **Renombrar** y **Eliminar**;
+- un objeto se abre en su pestaña **Bloques**, con **Lista** al lado y sus ajustes en una fila encima.
+
+**Clásico**, la opción por defecto, deja el escritorio como siempre ha sido.
+
+![PyGameMaker de escritorio con el diseño Estilo web y un objeto abierto en su pestaña Bloques](images/desktop-web-style.png)
+
 ## Lo que (todavía) no hace
 
 - Editar sonidos: importa sonidos hechos en otro lugar.

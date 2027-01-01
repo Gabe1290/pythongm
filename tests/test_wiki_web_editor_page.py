@@ -92,6 +92,8 @@ def test_links_resolve(lang):
             continue
         if target.startswith("https://github.com/Gabe1290/pythongm/blob/main/"):
             assert (ROOT / target.split("/blob/main/", 1)[1]).is_file(), target
+        elif target.endswith(".png"):                      # a picture (the desktop's Web style)
+            assert (WIKI / target).is_file(), target
         else:
             assert (WIKI / f"{target}.md").is_file(), target
             if lang != "en":

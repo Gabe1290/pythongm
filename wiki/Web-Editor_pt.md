@@ -109,6 +109,19 @@ Alguns projetos usam coisas que o editor web ainda não tem. Eles abrem, rodam e
 - um objeto cujos blocos o editor web não consegue mostrar por inteiro abre **bloqueado** na aba *Blocos*, com uma
   mensagem dizendo o que seria perdido. A aba *Lista* dele continua funcionando.
 
+## O estilo web no computador
+
+O PyGameMaker de computador pode ter a aparência e o funcionamento do editor web, assim uma turma pode usar os dois com as mesmas lições.
+Em *Ferramentas → Preferências… → Aparência*, coloque **Disposição:** em **Estilo web** e reinicie o PyGameMaker. Então:
+- a barra de ferramentas tem os botões do editor web na mesma ordem, e os menus ficam no menu **☰**, na extremidade direita;
+- cada categoria da árvore de recursos tem um **+** e mostra quantos recursos contém, e um único clique abre um recurso;
+- o painel de propriedades tem **Renomear** e **Excluir**;
+- um objeto abre na aba **Blocos**, com **Lista** ao lado e as suas configurações numa linha acima.
+
+**Clássico**, o padrão, mantém o computador como sempre foi.
+
+![O PyGameMaker de computador na disposição Estilo web, com um objeto aberto na aba Blocos](images/desktop-web-style.png)
+
 ## O que ele (ainda) não faz
 
 - Editar sons: importe sons feitos em outro lugar.

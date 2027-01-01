@@ -109,6 +109,19 @@ Some projects use things the web editor does not have yet. They still open, play
 - an object whose blocks the web editor cannot fully show opens **locked** in the *Blocks* tab, with a message
   saying what would be lost. Its *List* tab still works.
 
+## The Web style on the desktop
+
+The desktop PyGameMaker can look and work like the web editor, so a class can use both with the same lessons.
+In *Tools → Preferences… → Appearance*, set **Layout:** to **Web style**, then restart PyGameMaker. Then:
+- the toolbar has the web editor's buttons in the same order, and the menus are in the **☰** menu at its right end;
+- each category of the asset tree has a **+** and shows how many assets it holds, and one click opens an asset;
+- the Properties pane has **Rename** and **Delete**;
+- an object opens on its **Blocks** tab, with **List** beside it and its settings in one row above.
+
+**Classic**, the default, keeps the desktop as it has always been.
+
+![The desktop PyGameMaker in the Web style layout, with an object open on its Blocks tab](images/desktop-web-style.png)
+
 ## What it does not do (yet)
 
 - Editing sounds: import sounds made elsewhere.

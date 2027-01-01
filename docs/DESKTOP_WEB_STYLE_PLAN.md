@@ -115,9 +115,8 @@ learned the web version already recognises them, so they are not in scope.
   follow the tree model's row signals. A plain click opens the asset and the double click that follows does
   nothing more; Ctrl/Shift-clicks still only select. The pane's Rename / Delete emit the shown asset, and the IDE
   calls `AssetTreeWidget.rename_asset_named` / `delete_asset_named`, i.e. `operations.rename_asset` /
-  `delete_asset` on the tree item. With an object open the pane stays and shows the object read-only. Until U4
-  moves the object editor's settings row above its tabs, that row is too narrow beside the pane and its widgets
-  overlap. Two new strings (Rename, Delete) in 11 languages. `tests/test_web_style_tree.py`.
+  `delete_asset` on the tree item. With an object open the pane stays and shows the object read-only. U4 then moved
+  the object editor's settings row above its tabs, which removed the overlap it had beside the pane. Two new strings (Rename, Delete) in 11 languages. `tests/test_web_style_tree.py`.
 - [x] **U4 Object editor (D8).** Blocks / List tab names and order, open on Blocks, the events list folded
   while Blocks is active, the settings row above. Junior keeps only Blocks, as today. Tests: tab order and
   names per layout and edition; Blockly still initialises (the lazy-init trap noted in
@@ -128,10 +127,25 @@ learned the web version already recognises them, so they are not in scope.
   is added to the editor above the splitter, with the check boxes on the Sprite / Parent / Depth row, and keeps
   its own height. Tab names are the web catalogue's `tabBlocks` / `tabList` in each language (Japanese and
   Chinese, which the web editor lacks: ブロック / リスト, 积木 / 列表). `tests/test_web_style_object_editor.py`.
-- [ ] **U5 Lessons and docs.** Tutorial 1 (in-app, all lesson languages) gains one line: in Web style,
+- [x] **U5 Lessons and docs.** Tutorial 1 (in-app, all lesson languages) gains one line: in Web style,
   "File → …" is found under ☰. The wiki gets a "Web style" section (nine languages) with pictures from
   `capture_web_look.py --layout web`, plus the CHANGELOG. The web editor's lessons should then read correctly in
   the desktop's Web style; check each of lessons 1–4 against it and list any step that does not.
+  *Done 2027-01-01.* Tutorial 1's interface page has the note in all 12 lesson languages
+  (`id="web-style-menus"`); the wiki's Web Editor page has a "Web style on the desktop" section with
+  `wiki/images/desktop-web-style.png` in its nine languages; CHANGELOG under Unreleased. Web lessons 1–4 (English)
+  checked word by word against the desktop's Web style. These steps do **not** read correctly there:
+  - **Import pictures or sounds**: the desktop has **Import Sprite…** and **Import Sound…** in that place.
+  - **Add this lesson's pictures**: a button of the web editor's lesson panel; the desktop has none.
+  - **Draw a new sprite**: on the desktop, the **+** on Sprites makes a blank sprite and opens it.
+  - **Export as HTML5…**: the desktop toolbar shows **Export Game…** (beginner); Export as HTML5… is under ☰ → File.
+  - **Stop**: the desktop runs the game in its own window; closing it stops the game.
+  - **Language** and **Theme** in ☰: on the desktop, ☰ → Tools → Language, and the theme is in Preferences.
+  - **Tutorials** opens the desktop's own lessons, not the web lessons.
+  - Origin **Top left**: the desktop's preset is named **Top-Left**.
+  - **Erase** in the room editor: the desktop has no Erase mode; the right click the lesson also offers works.
+  Everything else (Save / Open / New Project, Test Game, Rename, Delete, Blocks, List, Visible, Solid, Parent, Grid,
+  Undo, Pencil, Fill, Welcome) matches. Closing these gaps is new work, not part of this plan.
 - [ ] **U6 Classroom check (a person).** A teacher switches it on, a student does web lesson 2 in the desktop,
   and then in the browser. Add the items to `docs/RELEASE_QA_CHECKLIST.md`.
 

@@ -114,6 +114,19 @@ s’enregistrent quand même, mais :
 - un objet que les blocs ne peuvent pas entièrement représenter s’ouvre **verrouillé** dans l’onglet *Blocs*,
   avec un message qui dit ce qui serait perdu. Son onglet *Liste* fonctionne toujours.
 
+## Le style web sur le bureau
+
+PyGameMaker sur ordinateur peut ressembler à l’éditeur web et fonctionner comme lui : une classe peut ainsi utiliser les deux avec les mêmes leçons.
+Dans *Outils → Préférences… → Apparence*, choisissez **Style web** pour **Disposition :**, puis redémarrez PyGameMaker. Ensuite :
+- la barre d’outils a les boutons de l’éditeur web, dans le même ordre, et les menus se trouvent dans le menu **☰**, tout à droite ;
+- chaque catégorie de l’arborescence des ressources a un **+** et indique combien de ressources elle contient, et un simple clic ouvre une ressource ;
+- le panneau des propriétés a **Renommer** et **Supprimer** ;
+- un objet s’ouvre sur son onglet **Blocs**, avec **Liste** à côté et ses réglages sur une ligne au-dessus.
+
+**Classique**, le réglage par défaut, garde le bureau tel qu’il a toujours été.
+
+![PyGameMaker sur ordinateur en disposition Style web, avec un objet ouvert sur son onglet Blocs](images/desktop-web-style.png)
+
 ## Ce qu’il ne fait pas (encore)
 
 - Modifier des sons : importez des sons faits ailleurs.

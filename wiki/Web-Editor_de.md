@@ -110,6 +110,19 @@ Manche Projekte verwenden Dinge, die der Web-Editor noch nicht hat. Sie öffnen 
 - ein Objekt, dessen Blöcke der Web-Editor nicht vollständig zeigen kann, öffnet sich im Tab *Blöcke* **gesperrt**,
   mit einer Meldung, was verloren ginge. Sein Tab *Liste* funktioniert weiterhin.
 
+## Der Web-Stil auf dem Desktop
+
+Der Desktop-PyGameMaker kann wie der Web-Editor aussehen und funktionieren, sodass eine Klasse beide mit denselben Lektionen nutzen kann.
+Stelle unter *Werkzeuge → Einstellungen… → Aussehen* **Layout:** auf **Web-Stil** und starte PyGameMaker neu. Dann:
+- hat die Werkzeugleiste die Schaltflächen des Web-Editors in derselben Reihenfolge, und die Menüs liegen im Menü **☰** ganz rechts;
+- hat jede Kategorie des Ressourcenbaums ein **+** und zeigt, wie viele Ressourcen sie enthält, und ein Klick öffnet eine Ressource;
+- hat der Eigenschaftenbereich **Umbenennen** und **Löschen**;
+- öffnet sich ein Objekt auf seinem Tab **Blöcke**, mit **Liste** daneben und seinen Einstellungen in einer Zeile darüber.
+
+**Klassisch**, die Voreinstellung, lässt den Desktop so, wie er immer war.
+
+![Der Desktop-PyGameMaker im Layout Web-Stil, mit einem Objekt auf seinem Tab Blöcke](images/desktop-web-style.png)
+
 ## Was er (noch) nicht kann
 
 - Sounds bearbeiten: Importieren Sie anderswo erstellte Sounds.

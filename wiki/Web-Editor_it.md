@@ -109,6 +109,19 @@ Alcuni progetti usano cose che l’editor web non ha ancora. Si aprono, si gioca
 - un oggetto i cui blocchi l’editor web non riesce a mostrare del tutto si apre **bloccato** nella scheda *Blocchi*,
   con un messaggio che dice che cosa andrebbe perso. La sua scheda *Elenco* funziona ancora.
 
+## Lo stile web sul desktop
+
+PyGameMaker per desktop può avere l’aspetto e il funzionamento dell’editor web, così una classe può usare entrambi con le stesse lezioni.
+In *Strumenti → Preferenze… → Aspetto*, imposta **Disposizione:** su **Stile web** e riavvia PyGameMaker. A quel punto:
+- la barra degli strumenti ha i pulsanti dell’editor web nello stesso ordine, e i menu si trovano nel menu **☰** all’estremità destra;
+- ogni categoria dell’albero delle risorse ha un **+** e mostra quante risorse contiene, e un solo clic apre una risorsa;
+- il pannello delle proprietà ha **Rinomina** ed **Elimina**;
+- un oggetto si apre sulla scheda **Blocchi**, con **Elenco** accanto e le sue impostazioni in una riga sopra.
+
+**Classico**, l’impostazione predefinita, lascia il desktop com’è sempre stato.
+
+![PyGameMaker per desktop nella disposizione Stile web, con un oggetto aperto sulla scheda Blocchi](images/desktop-web-style.png)
+
 ## Che cosa non fa (ancora)
 
 - Modificare i suoni: importa suoni creati altrove.

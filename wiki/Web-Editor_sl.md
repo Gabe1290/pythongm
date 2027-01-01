@@ -108,6 +108,19 @@ Nekateri projekti uporabljajo stvari, ki jih spletni urejevalnik še nima. Vseen
 - objekt, katerega blokov spletni urejevalnik ne more v celoti pokazati, se v zavihku *Bloki* odpre **zaklenjen**, s
   sporočilom, kaj bi se izgubilo. Njegov zavihek *Seznam* še vedno deluje.
 
+## Spletni slog na namizju
+
+Namizni PyGameMaker je lahko videti in deluje kot spletni urejevalnik, tako da lahko razred uporablja oba z istimi lekcijami.
+V *Orodja → Nastavitve… → Videz* nastavite **Postavitev:** na **Spletni slog** in znova zaženite PyGameMaker. Nato:
+- ima orodna vrstica gumbe spletnega urejevalnika v enakem vrstnem redu, meniji pa so v meniju **☰** na njenem desnem koncu;
+- ima vsaka kategorija drevesa sredstev **+** in pokaže, koliko sredstev vsebuje, sredstvo pa odpre že en klik;
+- ima plošča z lastnostmi gumba **Preimenuj** in **Izbriši**;
+- se predmet odpre na zavihku **Bloki**, z zavihkom **Seznam** ob njem in nastavitvami v eni vrstici zgoraj.
+
+**Klasična**, privzeta postavitev, pusti namizje takšno, kot je bilo vedno.
+
+![Namizni PyGameMaker v postavitvi Spletni slog, s predmetom, odprtim na zavihku Bloki](images/desktop-web-style.png)
+
 ## Česa (še) ne zna
 
 - Urejati zvokov: uvozite zvoke, narejene drugje.
