@@ -116,3 +116,7 @@ debug_tests/
 web/data/samples/
 # The Python runtime for Python games offline (tools/web_pyodide.py --web; not in git, ~14 MB)
 web/data/pyodide/
+
+# Crash logs the game runtime writes into the working directory
+native_crash.log
+pygm_crash.log
