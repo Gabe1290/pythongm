@@ -15,7 +15,7 @@ from test_web_object_editor import _saved  # noqa: E402
 pytestmark = pytest.mark.skipif(not _browser_ok(), reason="needs Playwright + Chromium")
 
 SAMPLES = [s["id"] for s in json.loads((ROOT / "web" / "data" / "samples.json").read_text(encoding="utf-8"))["samples"]
-           if s["supported"] and not s["needs_python"] and (ROOT / "examples" / s["id"]).is_dir()]
+           if s["supported"] and (ROOT / "examples" / s["id"]).is_dir()]
 
 
 @pytest.fixture(scope="module")
@@ -38,6 +38,8 @@ def test_sample_round_trips(page, site, sample, tmp_path):
     page.wait_for_selector("#assets section[data-kind=objects]")
     assert page.inner_text("#status") == ""
     drawn, errors = play_without_errors(page)
+    # a Python example plays here without the Pyodide download (tests/test_web_python_offline.py covers that)
+    errors = [e for e in errors if "Python runtime not available" not in e]
     assert errors == [], errors
     assert drawn > 1
     open_every_editor(page)
@@ -45,3 +47,4 @@ def test_sample_round_trips(page, site, sample, tmp_path):
     assert _saved(page, tmp_path, "saved.zip")
     diffs = compare_projects.compare(original, tmp_path / "saved.zip", desktop=True)
     assert diffs == [], "\n".join(diffs[:20])
+

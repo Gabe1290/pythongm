@@ -239,3 +239,14 @@ class TestRunCodeAppliesPatchBack:
         assert "oldHealth" not in body
         assert "events.no_more_lives" not in body
         assert "events.no_more_health" not in body
+
+
+def test_game_current_room_is_the_running_room(py_bootstrap_ns):
+    """match3_3 reads game.current_room.name in its Create code; the page used to raise AttributeError."""
+    run_code = py_bootstrap_ns["run_code"]
+    code = "self.rname = game.current_room.name\nself.rw = game.current_room.width\nself.rh = game.current_room.height"
+    patch = json.loads(run_code("t9", code, _sync(room={"name": "rm_level2", "width": 640, "height": 480})))
+    assert patch["vars"] == {"rname": "rm_level2", "rw": 640, "rh": 480}
+    # no room given (an older caller): the attribute exists, it is just None
+    patch = json.loads(run_code("t9b", "self.none_room = game.current_room is None", _sync()))
+    assert patch["vars"] == {"none_room": True}

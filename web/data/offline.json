@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "b403344ce907e816",
- "bytes": 5722836,
+ "version": "18024d0cb0a61b58",
+ "bytes": 5724018,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -270,8 +270,8 @@
   },
   {
    "path": "data/runtime/engine.js",
-   "size": 338207,
-   "sha256": "3f79181e506b01c4b1fa384373a27b988fa898f58f290288a8a7b27f742a5986"
+   "size": 338759,
+   "sha256": "d800edad0dc3585ceb15a3801725c2ce1960ceb709fd909a0f2dadb86297f45e"
   },
   {
    "path": "data/runtime/notices.json",
@@ -1755,8 +1755,8 @@
   },
   {
    "path": "src/image_probe.js",
-   "size": 1771,
-   "sha256": "100aa17a1f7aacea663edf6429e8636bcce9d1567939f314a2356d645f57fbc5"
+   "size": 2325,
+   "sha256": "6398ef4f729fe9598e4c78dc4935fa02003a3af083967e066e306ed01d14dc53"
   },
   {
    "path": "src/list_editor.js",
@@ -1820,8 +1820,8 @@
   },
   {
    "path": "src/picture_file.js",
-   "size": 3384,
-   "sha256": "c8bc6503e3af3f7ff26f2d79aef68b1f89e5de2fd0a2ddac1509e0ad2f48fb4f"
+   "size": 3422,
+   "sha256": "626dece5f7c45e26bd1b1a9314c7c0489368a5976222bdcddbca14fd28e9efa5"
   },
   {
    "path": "src/play.js",
@@ -1890,8 +1890,8 @@
   },
   {
    "path": "src/sprite_sheet.js",
-   "size": 2385,
-   "sha256": "49c969298668e8887a81066f3f2d2c9fddb5a377879f0ecb26b7dd0af3113de3"
+   "size": 2423,
+   "sha256": "5f0104a48847a53d4637ea263b22606c3984a5adef854840343a04cbd4b935b7"
   },
   {
    "path": "src/store.js",

@@ -78,7 +78,13 @@ def open_every_editor(page):
     for name in names(page, "objects"):
         edit(page, "objects", name)
         page.wait_for_selector("#blocks iframe")
-        frame = next(f for f in page.frames if "blockly_workspace" in f.url)
+        page.wait_for_function("[...document.querySelectorAll('#blocks iframe')].some(f => f.src && f.src.includes('blockly_workspace'))")
+        for _ in range(100):
+            frame = next((f for f in page.frames if "blockly_workspace" in f.url), None)
+            if frame:
+                break
+            page.wait_for_timeout(100)
+        assert frame, "the Blockly frame never loaded"
         frame.wait_for_function("window.blocklyApi && document.querySelector('.blocklySvg')", timeout=20000)
         page.wait_for_function("window.pygmWeb.editor && window.pygmWeb.editor.mode === 'blocks'")
         assert not frame.evaluate("window.blocklyApi.isLocked()"), f"{name}: the blocks are locked"
@@ -100,6 +106,7 @@ def round_trip(page, site, folder, phase, tmp_path):
     zip_path.write_bytes(_zip_of(original))
 
     page.goto(site)
+    page.wait_for_function("window.pygmWeb")                        # the page's scripts are up (WebKit is slower than a person)
     page.set_input_files("#file", str(zip_path))
     page.wait_for_selector("#assets section[data-kind=objects]")
     assert page.inner_text("#status") == ""                         # opened with no message

@@ -319,6 +319,7 @@ class _Game:
         self.score = score
         self.lives = lives
         self.health = health
+        self.current_room = None
 
     def check_collision_at_position(self, instance, check_x, check_y, object_type='any', exclude_instance=None):
         # The desktop's GameRunner method (runtime/collision.py), asked of the JS room: 'any' and
@@ -331,7 +332,14 @@ class _Game:
 
 _game = None
 
-def _get_game(score, lives, health):
+class _Room:
+    """game.current_room: the room being played (name, width, height), as on the desktop."""
+    def __init__(self, name, width, height):
+        self.name = name
+        self.width = width
+        self.height = height
+
+def _get_game(score, lives, health, room=None):
     global _game
     if _game is None:
         _game = _Game(score, lives, health)
@@ -339,6 +347,7 @@ def _get_game(score, lives, health):
         _game.score = score
         _game.lives = lives
         _game.health = health
+    _game.current_room = _Room(room.get('name', ''), room.get('width', 0), room.get('height', 0)) if room else None
     return _game
 
 def run_code(inst_id, code, sync_json):
@@ -356,7 +365,7 @@ def run_code(inst_id, code, sync_json):
             if key in other_state:
                 setattr(other, key, other_state[key])
         other_before = _sync_in(other, other_state)
-    game = _get_game(sync.get('score', 0), sync.get('lives', 0), sync.get('health', 100))
+    game = _get_game(sync.get('score', 0), sync.get('lives', 0), sync.get('health', 100), sync.get('room'))
     exec_globals = {
         '__builtins__': __builtins__,
         'self': self,
@@ -684,6 +693,7 @@ class PythonBridge {
             mouse_x: inst.mouse_x || 0, mouse_y: inst.mouse_y || 0,
             keys: held,
             score: game.score, lives: game.lives, health: game.health,
+            room: game.currentRoom ? { name: game.currentRoom.name, width: game.currentRoom.width, height: game.currentRoom.height } : null,
             vars: pyPackVars(inst), motion: pyPackMotion(inst),
         };
         if (args) state.args = args;

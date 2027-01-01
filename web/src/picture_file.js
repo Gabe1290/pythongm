@@ -4,6 +4,7 @@
 
 import { IMAGE_TYPES, sha256 } from './asset_import.js';
 import { decodePng, encodePng } from './png.js';
+import { makeCanvas } from './image_probe.js';
 
 const WRITE_AFTER_MS = 400;
 const mimeOf = (path) => IMAGE_TYPES[path.split('.').pop().toLowerCase()] || 'image/png';
@@ -16,7 +17,7 @@ export async function readPicture(project, path) {
     const exact = await decodePng(bytes);
     if (exact) return exact;
     const bitmap = await createImageBitmap(new Blob([bytes], { type: mimeOf(path) }));     // JPEG, GIF, unusual PNGs
-    const g = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d', { willReadFrequently: true });
+    const g = makeCanvas(bitmap.width, bitmap.height).getContext('2d', { willReadFrequently: true });
     g.drawImage(bitmap, 0, 0);
     return { width: bitmap.width, height: bitmap.height, data: g.getImageData(0, 0, bitmap.width, bitmap.height).data };
   } catch { return null; }

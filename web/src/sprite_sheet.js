@@ -2,6 +2,7 @@
 // (SpriteEditor.load_data) and put back side by side as it saves them (strip_h).
 
 import { blankPicture } from './paint_tools.js';
+import { makeCanvas } from './image_probe.js';
 
 /** Where each frame lies in a width x height picture: [{x, y, w, h}], never empty (what cannot be cut is one frame). */
 export function frameRects(body, width, height) {
@@ -41,7 +42,7 @@ export const sheetFields = (n, w, h) => ({ width: w * n, height: h, frame_width:
 
 /** The picture on a canvas of its own size, for drawing it scaled. */
 export function rasterOf(picture) {
-  const canvas = new OffscreenCanvas(picture.width, picture.height);
+  const canvas = makeCanvas(picture.width, picture.height);
   canvas.getContext('2d').putImageData(new ImageData(picture.data, picture.width, picture.height), 0, 0);
   return canvas;
 }
