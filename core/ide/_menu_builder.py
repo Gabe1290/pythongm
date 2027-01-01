@@ -690,6 +690,7 @@ class MenuBuilderMixin:
         menu = QMenu(self)
         for menu_action in self.menuBar().actions():          # File, Edit, Assets, Build, Tools, Help
             menu.addAction(menu_action)
+        self._add_preview_menu(menu)                           # Preview as (DESKTOP_PHONE_PREVIEW_PLAN D2)
         button = QToolButton()
         button.setObjectName("WebStyleMenuButton")
         button.setIcon(web_icon("menuButton", icon_color, size))

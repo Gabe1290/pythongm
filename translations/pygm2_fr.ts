@@ -8668,6 +8668,36 @@ Les déplacer dans un dossier « Old examples » pour garder une liste de projet
         <source>Web pages (*.html *.htm)</source>
         <translation>Pages web (*.html *.htm)</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Preview as</source>
+        <translation>Aperçu sur</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Computer</source>
+        <translation>Ordinateur</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Tablet</source>
+        <translation>Tablette</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone</source>
+        <translation>Téléphone</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone sideways</source>
+        <translation>Téléphone à l'horizontale</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The screen is too small for this device: the preview is {0} x {1}.</source>
+        <translation>L'écran est trop petit pour cet appareil : l'aperçu mesure {0} x {1}.</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>

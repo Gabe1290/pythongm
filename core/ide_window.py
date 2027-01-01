@@ -38,11 +38,12 @@ from core.ide._editor_lifecycle import EditorLifecycleMixin
 from core.ide._export import ExportMixin
 from core.ide._menu_builder import MenuBuilderMixin
 from core.ide._updates import UpdatesMixin
+from core.ide._device_preview import DevicePreviewMixin
 
 
 class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin,
                      ProjectActionsMixin, AssetsMixin, EditorLifecycleMixin,
-                     ExportMixin, MenuBuilderMixin, UpdatesMixin, QMainWindow):
+                     ExportMixin, MenuBuilderMixin, UpdatesMixin, DevicePreviewMixin, QMainWindow):
 
     def __init__(self):
         super().__init__()
@@ -907,6 +908,9 @@ class PyGameMakerIDE(SamplesMixin, EditActionsMixin, DialogsMixin, TestGameMixin
             return False
 
     def closeEvent(self, event):
+        # A device preview is never saved (docs/DESKTOP_PHONE_PREVIEW_PLAN.md): the next start is on Computer.
+        if getattr(self, "_preview_device", "computer") != "computer":
+            self.set_device_preview("computer")
         Config.set("window_geometry", self.saveGeometry())
         Config.set("window_state", self.saveState())
 

@@ -10665,6 +10665,36 @@ Przenieść je do folderu „Old examples”, aby lista projektów była czyteln
         <source>Web pages (*.html *.htm)</source>
         <translation>Strony internetowe (*.html *.htm)</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Preview as</source>
+        <translation>Podgląd jako</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Computer</source>
+        <translation>Komputer</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Tablet</source>
+        <translation>Tablet</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone</source>
+        <translation>Telefon</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone sideways</source>
+        <translation>Telefon poziomo</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The screen is too small for this device: the preview is {0} x {1}.</source>
+        <translation>Ekran jest za mały dla tego urządzenia: podgląd ma {0} x {1}.</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>

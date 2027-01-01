@@ -3514,6 +3514,36 @@ Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden
         <source>Web pages (*.html *.htm)</source>
         <translation>Spletne strani (*.html *.htm)</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Preview as</source>
+        <translation>Predogled kot</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Computer</source>
+        <translation>Računalnik</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Tablet</source>
+        <translation>Tablica</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone</source>
+        <translation>Telefon</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone sideways</source>
+        <translation>Telefon ležeče</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The screen is too small for this device: the preview is {0} x {1}.</source>
+        <translation>Zaslon je premajhen za to napravo: predogled meri {0} x {1}.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

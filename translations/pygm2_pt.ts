@@ -9609,6 +9609,36 @@ Quer movê-las para uma pasta chamada «Old examples» para manter a lista de pr
         <source>Web pages (*.html *.htm)</source>
         <translation>Páginas web (*.html *.htm)</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Preview as</source>
+        <translation>Pré-visualizar em</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Computer</source>
+        <translation>Computador</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Tablet</source>
+        <translation>Tablet</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone</source>
+        <translation>Celular</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone sideways</source>
+        <translation>Celular na horizontal</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The screen is too small for this device: the preview is {0} x {1}.</source>
+        <translation>A tela é pequena demais para este dispositivo: a pré-visualização tem {0} x {1}.</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

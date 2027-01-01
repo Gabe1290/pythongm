@@ -2,8 +2,9 @@
 
 P0: the guard every later unit builds on. tools/desktop_layout.layout_snapshot describes
 everything a preview may move, hide or resize; these tests prove it notices each kind of change,
-that it is stable when nothing changes, and that passing through Computer gives back the same
-layout (D9). Later units add the device sizes to the round trip.
+that it is stable when nothing changes, and that leaving a preview gives back the same layout (D9).
+P1: ☰ → Preview as holds the window at each device's size with the touch sizes, clamps to a small
+screen, and is never saved.
 """
 import os
 import sys
@@ -62,6 +63,8 @@ def make_ide(qt_app, tmp_path, monkeypatch):
     from tutorial_reference_projects import build_t02
     monkeypatch.setattr(points, "apply_menu_contributions", lambda ide, menus: None)
     monkeypatch.setattr(points, "apply_toolbar_contributions", lambda ide, toolbar: None)
+    from core.ide._device_preview import DevicePreviewMixin    # offscreen's screen is 800 x 800:
+    monkeypatch.setattr(DevicePreviewMixin, "_preview_screen_size", lambda self: (4000, 4000))  # room for a tablet
     recent = list(Config.get("recent_projects", []))          # opening a project adds it to Recent
     windows = []
 
@@ -88,13 +91,7 @@ def make_ide(qt_app, tmp_path, monkeypatch):
 
 
 def _set_preview(window, device):
-    """The preview command, once P1 adds it. Until then only Computer exists, and it changes
-    nothing."""
-    setter = getattr(window, "set_device_preview", None)
-    if setter is not None:
-        setter(device)
-    else:
-        assert device == "computer", "P1 adds the device sizes"
+    window.set_device_preview(device)
 
 
 # --------------------------------------------------------------------------- devices
@@ -109,6 +106,8 @@ def test_devices_are_the_web_surveys_sizes():
                        "phone-sideways": (727, 393, "Pixel 5", "landscape")}
     for _w, _h, device, orientation in DEVICES.values():
         assert (device, orientation) in survey_web_mobile.DEVICES
+    from core.ide._device_preview import PREVIEW_SIZES
+    assert PREVIEW_SIZES == {name: size[:2] for name, size in DEVICES.items()}
 
 
 def test_capture_tool_offers_every_device():
@@ -247,14 +246,146 @@ def test_measure_reports_a_part_the_window_cuts_off(make_ide, qt_app):
 # --------------------------------------------------------------------------- D9 round trip
 
 
+ROUTES = [["computer"], ["tablet", "computer"], ["phone", "computer"], ["phone-sideways", "computer"],
+          ["phone", "phone-sideways", "tablet", "phone", "computer"]]
+
+
+@pytest.mark.parametrize("route", ROUTES, ids=["-".join(r) for r in ROUTES])
 @pytest.mark.parametrize("open_object", [False, True], ids=["project", "object"])
-def test_computer_round_trip_restores_the_layout(make_ide, qt_app, open_object):
+def test_leaving_a_preview_restores_the_layout(make_ide, qt_app, open_object, route):
     from desktop_layout import layout_snapshot
     window = make_ide("web", open_object=open_object)
     before = layout_snapshot(window)
+    for device in route:
+        _set_preview(window, device)
+        _settle(qt_app)
+    assert window.device_preview() == "computer"
+    assert layout_snapshot(window) == before
+
+
+def test_a_maximised_window_comes_back_maximised(make_ide, qt_app):
+    window = make_ide("web", open_object=False)
+    window.showMaximized()
+    _settle(qt_app)
+    assert window.isMaximized()
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    assert not window.isMaximized() and (window.width(), window.height()) == (393, 727)
     _set_preview(window, "computer")
     _settle(qt_app)
-    assert layout_snapshot(window) == before
+    assert window.isMaximized()
+
+
+# --------------------------------------------------------------------------- P1 the command
+
+
+def _menu(window):
+    from PySide6.QtWidgets import QToolButton
+    return window.findChild(QToolButton, "WebStyleMenuButton").menu()
+
+
+def _preview_actions(window):
+    submenu = next(a.menu() for a in _menu(window).actions() if a.objectName() == "preview_menu")
+    return {a.objectName(): a for a in submenu.actions()}
+
+
+def test_preview_menu_lists_the_devices(make_ide):
+    window = make_ide("web", open_object=False)
+    submenu = next(a for a in _menu(window).actions() if a.objectName() == "preview_menu")
+    assert submenu.text() == "Preview as"
+    actions = _preview_actions(window)
+    assert [(n, a.text(), a.isChecked()) for n, a in actions.items()] == [
+        ("preview_computer", "Computer", True), ("preview_tablet", "Tablet", False),
+        ("preview_phone", "Phone", False), ("preview_phone_sideways", "Phone sideways", False)]
+
+
+@pytest.mark.parametrize("device", ["tablet", "phone", "phone-sideways"])
+def test_each_device_size_is_reached_from_the_menu(make_ide, qt_app, device):
+    from desktop_layout import DEVICES
+    window = make_ide("web")
+    _preview_actions(window)["preview_" + device.replace("-", "_")].trigger()
+    _settle(qt_app)
+    assert window.device_preview() == device
+    assert (window.width(), window.height()) == DEVICES[device][:2]
+    assert window.minimumSize() == window.maximumSize()          # held there
+    checked = [n for n, a in _preview_actions(window).items() if a.isChecked()]
+    assert checked == ["preview_" + device.replace("-", "_")]
+
+
+def test_a_preview_has_the_touch_sizes(make_ide, qt_app):
+    from PySide6.QtWidgets import QToolBar, QToolButton
+    from core.ide._device_preview import TOUCH_STYLE
+    window = make_ide("web")
+    bar = window.findChild(QToolBar, "MainToolbar")
+
+    def buttons():
+        return [b for b in bar.findChildren(QToolButton) if b.isVisible() and b.defaultAction() is not None]
+    assert min(b.height() for b in buttons()) < 44                # a computer's toolbar
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    assert window.styleSheet().endswith(TOUCH_STYLE)
+    assert min(b.height() for b in buttons()) >= 44
+    _set_preview(window, "computer")
+    _settle(qt_app)
+    assert TOUCH_STYLE not in window.styleSheet()
+
+
+def test_a_small_screen_clamps_the_preview(make_ide, qt_app, monkeypatch):
+    from core.ide._device_preview import DevicePreviewMixin
+    window = make_ide("web", open_object=False)
+    monkeypatch.setattr(DevicePreviewMixin, "_preview_screen_size", lambda self: (1200, 800))
+    messages = []
+    monkeypatch.setattr(window, "update_status", messages.append)
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    assert (window.width(), window.height()) == (768, 800)
+    assert messages == ["The screen is too small for this device: the preview is 768 x 800."]
+    messages.clear()
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    assert (window.width(), window.height()) == (393, 727) and messages == []
+
+
+def test_a_refilled_toolbar_keeps_the_device_checked(make_ide, qt_app):
+    """A language change refills the toolbar and rebuilds the ☰ menu."""
+    window = make_ide("web", open_object=False)
+    width = window.width()
+    _set_preview(window, "phone")
+    window.create_toolbar()
+    _settle(qt_app)
+    actions = _preview_actions(window)
+    assert [n for n, a in actions.items() if a.isChecked()] == ["preview_phone"]
+    actions["preview_computer"].trigger()
+    _settle(qt_app)
+    assert window.device_preview() == "computer" and window.width() == width
+
+
+def test_closing_saves_the_computer_window(make_ide, qt_app, monkeypatch):
+    """A preview is never saved: the next start is on Computer."""
+    import core.ide_window as ide_window
+    window = make_ide("web", open_object=False)
+    width = window.width()
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    widths = []
+    real_set = ide_window.Config.set
+
+    def recording(key, value, *args, **kwargs):
+        if key == "window_geometry":
+            widths.append((window.device_preview(), window.width()))
+        return real_set(key, value, *args, **kwargs)
+    monkeypatch.setattr(ide_window.Config, "set", recording)
+    monkeypatch.setattr(window.project_manager, "is_dirty", lambda: False)
+    window.close()
+    # the computer window's width (offscreen's 800 px screen can leave it under its own 1000 px
+    # minimum before the preview, so only "not the phone's" is pinned here; the round trips pin the rest)
+    assert len(widths) == 1 and widths[0][0] == "computer" and widths[0][1] >= min(width, 796) > 393
+
+
+def test_unknown_device_is_refused(make_ide):
+    window = make_ide("web", open_object=False)
+    with pytest.raises(ValueError):
+        _set_preview(window, "watch")
 
 
 def test_classic_has_no_preview_menu(make_ide):
@@ -263,3 +394,35 @@ def test_classic_has_no_preview_menu(make_ide):
     window = make_ide("classic", open_object=False)
     text = repr(layout_snapshot(window)["menubar"])
     assert "Preview" not in text
+
+
+# --------------------------------------------------------------------------- translations
+
+PREVIEW_STRINGS = ("Preview as", "Computer", "Tablet", "Phone", "Phone sideways",
+                   "The screen is too small for this device: the preview is {0} x {1}.")
+SAME_WORD = {("de", "Computer"), ("it", "Computer"),
+             ("de", "Tablet"), ("it", "Tablet"), ("pl", "Tablet"), ("pt", "Tablet")}
+
+
+@pytest.mark.parametrize("lang", ["de", "es", "fr", "it", "ja", "pl", "pt", "ru", "sl", "uk", "zh"])
+def test_the_preview_strings_are_translated(qt_app, lang):
+    from PySide6.QtCore import QCoreApplication, QTranslator
+    translators = []
+    for qm in sorted((ROOT / "translations").glob(f"pygm2_{lang}*.qm")):
+        t = QTranslator()
+        assert t.load(str(qm))
+        qt_app.installTranslator(t)
+        translators.append(t)
+    try:
+        for source in PREVIEW_STRINGS:
+            shown = QCoreApplication.translate("PyGameMakerIDE", source)
+            if (lang, source) not in SAME_WORD:
+                assert shown != source, (lang, source)
+            if "{0}" in source:
+                assert "{0}" in shown and "{1}" in shown, (lang, shown)
+        if lang == "fr":
+            assert QCoreApplication.translate("PyGameMakerIDE", "Phone") == "Téléphone"
+            assert QCoreApplication.translate("PyGameMakerIDE", "Preview as") == "Aperçu sur"
+    finally:
+        for t in translators:
+            qt_app.removeTranslator(t)

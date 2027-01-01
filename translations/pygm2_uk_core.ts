@@ -3378,6 +3378,36 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>Web pages (*.html *.htm)</source>
         <translation>Вебсторінки (*.html *.htm)</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Preview as</source>
+        <translation>Перегляд як</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Computer</source>
+        <translation>Комп'ютер</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Tablet</source>
+        <translation>Планшет</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone</source>
+        <translation>Телефон</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Phone sideways</source>
+        <translation>Телефон горизонтально</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The screen is too small for this device: the preview is {0} x {1}.</source>
+        <translation>Екран замалий для цього пристрою: розмір перегляду {0} x {1}.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

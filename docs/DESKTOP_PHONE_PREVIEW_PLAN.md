@@ -53,7 +53,7 @@ web editor's phone rules, while still working on the student's real project.
   - *Alternative considered:* open the real web editor (from `web/`, served locally) in a phone-sized
     QtWebEngine view. It would be exact, but it is a different program: the project would have to go there and
     back as a `.zip`, and what the student practises is not the desktop. It is still used for Test Game (D7).
-- **D2 Offered only in Web style**, from ☰ → View → **Preview as** ▸ **Computer / Tablet / Phone / Phone
+- **D2 Offered only in Web style**, from ☰ → **Preview as** ▸ **Computer / Tablet / Phone / Phone
   sideways**.
   - Classic has no phone layout to copy, so it gets no menu item and stays untouched (the baseline test).
   - Switching preview needs no restart, unlike Web style itself. It only moves, hides and resizes widgets that
@@ -142,12 +142,30 @@ web editor's phone rules, while still working on the student's real project.
   The tests prove the snapshot notices 13 kinds of change. Mutation-checked: 8 breaks of the helper, all
   caught once the test dock floats. Before that, a dock that took room was only noticed through the splitter
   sizes. One break is equivalent: an action's own visibility, which its button's visibility already shows.
-- [ ] **P1 The preview command and sizes (D2, D3, D4).**
-  - The ☰ → View → Preview as submenu.
+- [x] **P1 The preview command and sizes (D2, D3, D4).**
+  - The ☰ → Preview as submenu.
   - The window is held at the device size, and the minimum sizes are lifted only while a preview is on.
   - The touch-size stylesheet: 44 px targets, bigger tab close buttons.
   - The screen-too-small clamp.
   - Tests: each device size is reached; Computer restores the geometry; the Classic menus have no such item.
+  *Done 2027-01-01.* `core/ide/_device_preview.py` (`DevicePreviewMixin`: `set_device_preview`, `device_preview`,
+  `PREVIEW_SIZES`, `TOUCH_STYLE`).
+  - **Change from D2:** the desktop has no View menu, and adding one to the menu bar would change Classic. So
+    **Preview as** is the last entry of the ☰ menu itself, after a separator.
+  - A preview holds the window with `setFixedSize`, adds `TOUCH_STYLE` to the window's style sheet, and
+    un-maximises. Computer restores the style sheet, the minimum and maximum, the geometry, and maximised or
+    full-screen.
+  - `closeEvent` leaves a preview before saving the geometry and state.
+  - Until P2–P6 fold the panes, the window's contents are cut off at the device's edge (the P0 numbers).
+  - Six new strings in 11 languages, in `PyGameMakerIDE`: *Preview as*, the four devices and the
+    screen-too-small note. "Computer" (de, it) and "Tablet" (de, it, pl, pt) are the same word, allowlisted.
+  - Landmines:
+    - offscreen's screen is 800 x 800, so the tests patch `_preview_screen_size`;
+    - an earlier test can leave an offscreen window under its own 1000 px minimum, so width checks compare with
+      the width before the preview;
+    - `closeEvent` is also called on a stand-in window (`test_modified_editor_preservation`), so it reads
+      `_preview_device` with `getattr`.
+  - Mutation-checked: 9 breaks, all caught.
 - [ ] **P2 Tablet drawers.**
   - The tree and the Properties pane leave the splitter. They become panels that slide over the editor from the
     left and the right.

@@ -145,7 +145,10 @@ def test_junior_keeps_its_own_toolbar_choices(build_ide):
 def test_the_menu_button_holds_exactly_the_classic_menus(build_ide, edition):
     ide = build_ide("web", edition)
     menu = _menu_button(ide).menu()
-    held = [{"menu": a.menu().title(), "entries": _entries(a.menu())} for a in menu.actions()]
+    actions = menu.actions()
+    # then a separator and Preview as (docs/DESKTOP_PHONE_PREVIEW_PLAN.md D2), which Classic has no equivalent of
+    assert actions[-2].isSeparator() and actions[-1].objectName() == "preview_menu"
+    held = [{"menu": a.menu().title(), "entries": _entries(a.menu())} for a in actions[:-2]]
     recorded = json.loads(BASELINE.read_text(encoding="utf-8"))["editions"][edition]["menus"]
     assert held == recorded
 
@@ -188,7 +191,7 @@ def test_a_language_change_refills_the_one_toolbar(build_ide, qt_app):
     QApplication.sendEvent(ide, QEvent(QEvent.Type.LanguageChange))
     qt_app.processEvents()
     assert _tools(ide) == WEB_ORDER                                       # one toolbar, refilled
-    new_menus = _menu_button(ide).menu().actions()
+    new_menus = _menu_button(ide).menu().actions()[:-2]                  # then --- and Preview as
     assert new_menus == ide.menuBar().actions() and not set(new_menus) & set(old_menus)
     # No stale shortcut left on the window: each key sequence belongs to one action.
     keys = [a.shortcut().toString() for a in ide.actions() if not a.shortcut().isEmpty()]
