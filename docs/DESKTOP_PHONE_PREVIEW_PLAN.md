@@ -269,13 +269,25 @@ web editor's phone rules, while still working on the student's real project.
     when one of those editors is shown in a Phone preview (11 languages). `layout_snapshot` records
     scrolled pages and the Welcome tab's columns, so the round trips check them. 320 px wide is left to
     P8's re-measure (no preview device is that narrow). Mutation-checked, 14 of 14.
-- [ ] **P7 Test Game on a phone (D7).**
+- [x] **P7 Test Game on a phone (D7).** *Done 2027-01-01.*
   - An engine switch that forces the on-screen buttons. It stays off in every normal export, and a test proves
     the export is byte-identical without it.
   - Phone Test Game: the HTML5 export in a QtWebEngine view of the game area, and a Stop that closes it.
   - The fallback to pygame, with a reason in the status bar.
   - Tests: the game page shows its arrows; a tapped arrow moves the player in a small project; the fallback
     path.
+  - *Done:* `engine.js` reads `?touch=1` beside its own touch detection (nothing is baked into an export:
+    a test proves the phone game's page is byte-identical to a normal export). In a Phone preview Test
+    Game builds that export into a temporary folder and plays it in a `QWebEngineView` laid over the
+    editor area, under a **■ Stop** bar (the web editor's word). Stop, leaving the phone, or a second Test
+    Game removes the page and its folder; turning the phone keeps the game. A Python game uses the
+    offline Python copy when it is cached. Fallbacks to the computer's game, each with a status-bar
+    reason: no QtWebEngine; Python not downloaded yet; the export failed. Verified: the forced layout
+    fits the preview's game area in Chromium (379 x 555), and in the IDE's own web view a pressed →
+    moves Tutorial 2's player. An offscreen web view paints white when grabbed (no GPU), so the pictures
+    come from Chromium. Also fixed on the way: `test_html5_remaining_actions`'s Stop-if-no-keys test
+    raced the game loop (failing about 1 run in 6 before this change); it now runs in one JavaScript
+    turn. Mutation-checked, 13 of 13.
 - [ ] **P8 Sideways phone (web U8).** Re-measure 727 x 393 and 568 x 320. Show the status bar only when it has
   a message. Test: the blocks get at least 220 px of height at 727 x 393, as on the web.
 - [ ] **P9 Docs.**

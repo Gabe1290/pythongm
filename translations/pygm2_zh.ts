@@ -9669,6 +9669,26 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>On a phone the web editor shows this editor differently.</source>
         <translation>在手机上，网页编辑器会以不同的方式显示此编辑器。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web view (QtWebEngine) is not installed, so the game runs on the computer.</source>
+        <translation>未安装网页视图 (QtWebEngine)，因此游戏在电脑上运行。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>This game uses Python, which is not downloaded for web games yet, so the game runs on the computer.</source>
+        <translation>此游戏使用 Python，但网页游戏所需的 Python 尚未下载，因此游戏在电脑上运行。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web game could not be built ({0}), so the game runs on the computer.</source>
+        <translation>无法生成网页游戏 ({0})，因此游戏在电脑上运行。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

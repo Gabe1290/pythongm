@@ -183,9 +183,10 @@ def test_stop_if_no_keys_with_a_grid_always_stops_and_snaps(page):
 
 
 def test_stop_if_no_keys_without_a_grid_keeps_the_old_rule(page):
-    page.evaluate("(() => { const i = __inst; i.x = 70; i.hspeed = 4; window.game.keys.ArrowRight = true; return 0; })()")
-    page.evaluate("__do('stop_if_no_keys', {})")
-    assert _get(page, "[__inst.x, __inst.hspeed]") == [70, 4]
+    # One JavaScript turn: between separate evaluate() calls the game loop may run a frame and move
+    # the instance by its hspeed (70 -> 74), which made this test fail now and then (2027-01-01).
+    assert page.evaluate("""(() => { const i = __inst; i.x = 70; i.hspeed = 4; window.game.keys.ArrowRight = true;
+        __do('stop_if_no_keys', {}); return [i.x, i.hspeed]; })()""") == [70, 4]
 
 
 def test_draw_actions_honour_relative(page):

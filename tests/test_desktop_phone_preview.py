@@ -677,10 +677,15 @@ PREVIEW_STRINGS = ("Preview as", "Computer", "Tablet", "Phone", "Phone sideways"
                    "The screen is too small for this device: the preview is {0} x {1}.",
                    "Assets", "Properties",                  # the drawer buttons' tooltips
                    "Back to the editor", "Show the lesson",  # the lesson sheet
-                   "On a phone the web editor shows this editor differently.")  # D6
+                   "On a phone the web editor shows this editor differently.",  # D6
+                   "Stop",                                  # the phone game (pl: the same word)
+                   "The web view (QtWebEngine) is not installed, so the game runs on the computer.",
+                   "This game uses Python, which is not downloaded for web games yet, "
+                   "so the game runs on the computer.",
+                   "The web game could not be built ({0}), so the game runs on the computer.")
 SAME_WORD = {("de", "Computer"), ("it", "Computer"),
              ("de", "Tablet"), ("it", "Tablet"), ("pl", "Tablet"), ("pt", "Tablet"),
-             ("de", "Assets")}                             # the web editor's German word too
+             ("de", "Assets"), ("pl", "Stop")}             # the web editor's words too
 
 
 @pytest.mark.parametrize("lang", ["de", "es", "fr", "it", "ja", "pl", "pt", "ru", "sl", "uk", "zh"])
@@ -697,8 +702,9 @@ def test_the_preview_strings_are_translated(qt_app, lang):
             shown = QCoreApplication.translate("PyGameMakerIDE", source)
             if (lang, source) not in SAME_WORD:
                 assert shown != source, (lang, source)
-            if "{0}" in source:
-                assert "{0}" in shown and "{1}" in shown, (lang, shown)
+            for placeholder in ("{0}", "{1}"):
+                if placeholder in source:
+                    assert placeholder in shown, (lang, shown)
         if lang == "fr":
             assert QCoreApplication.translate("PyGameMakerIDE", "Phone") == "Téléphone"
             assert QCoreApplication.translate("PyGameMakerIDE", "Preview as") == "Aperçu sur"
@@ -1182,3 +1188,189 @@ def test_scrolling_a_page_keeps_its_widgets_and_hidden_ones(qt_app):
     assert not is_scrolled(page) and page.layout() is layout
     assert shown.parentWidget() is page and shown.isVisible() and not hidden.isVisible()
     conftest.dispose_qt_widget(page)
+
+
+# --------------------------------------------------------------------------- P7 Test Game on a phone
+
+ENGINE = ROOT / "export" / "HTML5" / "templates" / "engine.js"
+
+
+def _wait_for(qt_app, condition, seconds=20.0):
+    import time
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        qt_app.processEvents()
+        value = condition()
+        if value:
+            return value
+        time.sleep(0.02)
+    return condition()
+
+
+def _js(qt_app, view, code, seconds=10.0):
+    box = []
+    view.page().runJavaScript(code, 0, lambda result: box.append(result))
+    _wait_for(qt_app, lambda: box, seconds)
+    assert box, code
+    return box[0]
+
+
+@pytest.fixture
+def game_runs(monkeypatch):
+    """Records which Test Game ran: the computer's (pygame) one is never started for real."""
+    from core.ide._test_game import TestGameMixin
+    ran = []
+    monkeypatch.setattr(TestGameMixin, "_run_project_json", lambda self, path: ran.append("computer"))
+    return ran
+
+
+def test_the_engine_can_force_the_on_screen_buttons():
+    text = ENGINE.read_text(encoding="utf-8")
+    assert "get('touch') === '1'" in text
+    assert "const isTouchDevice = forced ||" in text
+    web = (ROOT / "web" / "data" / "runtime" / "engine.js").read_text(encoding="utf-8")
+    assert "get('touch') === '1'" in web and "const isTouchDevice = forced ||" in web   # the web editor's copy
+
+
+@pytest.mark.parametrize("device", ["computer", "tablet"])
+def test_computer_and_tablet_keep_the_computer_game(make_ide, qt_app, game_runs, device):
+    window = make_ide("web", open_object=False)
+    _set_preview(window, device)
+    window.test_game()
+    _settle(qt_app)
+    assert game_runs == ["computer"] and not window.phone_game_running()
+
+
+def test_a_phone_plays_the_web_game_with_its_buttons(make_ide, qt_app, game_runs):
+    from PySide6.QtCore import QPoint, QRect
+    pytest.importorskip("PySide6.QtWebEngineWidgets")
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    window.open_drawer("tree")
+    window.test_game()
+    _settle(qt_app)
+    assert game_runs == [] and window.phone_game_running()
+    assert window.open_drawer_name() is None                              # the game has the screen
+    game = window._phone_game
+    view, frame = game["view"], game["frame"]
+    assert game["url"].query() == "touch=1" and game["url"].isLocalFile()
+    page = Path(game["url"].toLocalFile())
+    assert page.exists() and page.parent == game["folder"]
+    covered = QRect(frame.mapTo(window, QPoint(0, 0)), frame.size())
+    assert covered == window._drawer_area()
+    ready = "typeof game !== 'undefined' && !!game.currentRoom"
+    assert _wait_for(qt_app, lambda: _js(qt_app, view, ready))
+    assert _js(qt_app, view, "document.body.classList.contains('touch')")
+    assert _js(qt_app, view, "getComputedStyle(document.getElementById('touchControls')).display") == "flex"
+    player = "game.currentRoom.instances.filter(i => i.name === 'obj_player')[0].x"
+    start = _js(qt_app, view, player)
+    _js(qt_app, view, "document.querySelector('#touchControls [data-key=right]')"
+                      ".dispatchEvent(new MouseEvent('mousedown', {bubbles: true})), true")
+    assert _wait_for(qt_app, lambda: _js(qt_app, view, player) > start + 20), "the tapped arrow moved nothing"
+    _js(qt_app, view, "document.querySelector('#touchControls [data-key=right]')"
+                      ".dispatchEvent(new MouseEvent('mouseup', {bubbles: true})), true")
+    folder = game["folder"]
+    game["stop"].click()
+    _settle(qt_app)
+    assert not window.phone_game_running() and not folder.exists()
+    assert window.findChild(type(frame), "PreviewGameSheet") is None
+
+
+def test_the_phone_game_is_the_normal_export(make_ide, qt_app, game_runs, tmp_path):
+    pytest.importorskip("PySide6.QtWebEngineWidgets")
+    from export.HTML5.html5_exporter import HTML5Exporter
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    window.test_game()
+    _settle(qt_app)
+    built = Path(window._phone_game["url"].toLocalFile()).read_bytes()
+    exporter = HTML5Exporter()
+    assert exporter.export(Path(window.current_project_path), tmp_path / "normal", {})
+    assert Path(exporter.last_output_file).read_bytes() == built        # byte-identical, no switch baked in
+    window.stop_phone_game()
+
+
+def test_leaving_the_phone_stops_the_game(make_ide, qt_app, game_runs):
+    pytest.importorskip("PySide6.QtWebEngineWidgets")
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    window.test_game()
+    _settle(qt_app)
+    folder = window._phone_game["folder"]
+    _set_preview(window, "phone-sideways")                                # turning keeps it
+    _settle(qt_app)
+    assert window.phone_game_running()
+    assert window._phone_game["frame"].geometry() == window._drawer_area()
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    assert not window.phone_game_running() and not folder.exists()
+
+
+def test_a_second_test_game_replaces_the_first(make_ide, qt_app, game_runs):
+    pytest.importorskip("PySide6.QtWebEngineWidgets")
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    window.test_game()
+    first = window._phone_game["folder"]
+    window.test_game()
+    _settle(qt_app)
+    assert not first.exists() and window._phone_game["folder"].exists()
+    frames = [w for w in window.findChildren(type(window._phone_game["frame"]))
+              if w.objectName() == "PreviewGameSheet"]
+    assert len(frames) == 1
+    window.stop_phone_game()
+
+
+FALLBACKS = {
+    "no_web_view": "The web view (QtWebEngine) is not installed, so the game runs on the computer.",
+    "python": "This game uses Python, which is not downloaded for web games yet, so the game runs on the computer.",
+    "export_fails": "The web game could not be built (disk full), so the game runs on the computer.",
+}
+
+
+@pytest.mark.parametrize("case", list(FALLBACKS))
+def test_the_phone_game_falls_back_and_says_why(make_ide, qt_app, game_runs, monkeypatch, case):
+    import tempfile
+    import export.HTML5.html5_exporter as exporter_module
+    from export.HTML5 import pyodide_bundle
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    made = []
+    real_mkdtemp = tempfile.mkdtemp
+    monkeypatch.setattr(tempfile, "mkdtemp", lambda *a, **k: made.append(real_mkdtemp(*a, **k)) or made[-1])
+    if case == "no_web_view":
+        monkeypatch.setitem(sys.modules, "PySide6.QtWebEngineWidgets", None)
+    elif case == "python":
+        monkeypatch.setattr(exporter_module, "project_needs_python", lambda data: True)
+        monkeypatch.setattr(pyodide_bundle, "is_cached", lambda *a, **k: False)
+    else:
+        def fail(self, *args, **kwargs):
+            self.last_error_message = "disk full"
+            return False
+        monkeypatch.setattr(exporter_module.HTML5Exporter, "export", fail)
+    window.test_game()
+    _settle(qt_app)
+    assert game_runs == ["computer"] and not window.phone_game_running()
+    assert window.statusBar().currentMessage() == FALLBACKS[case]
+    assert all(not Path(folder).exists() for folder in made)              # nothing left behind
+
+
+def test_the_offline_python_copy_is_used_when_there_is_one(make_ide, qt_app, game_runs, monkeypatch):
+    pytest.importorskip("PySide6.QtWebEngineWidgets")
+    import export.HTML5.html5_exporter as exporter_module
+    from export.HTML5 import pyodide_bundle
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    settings = []
+    monkeypatch.setattr(exporter_module, "project_needs_python", lambda data: True)
+    monkeypatch.setattr(pyodide_bundle, "is_cached", lambda *a, **k: True)
+    real = exporter_module.HTML5Exporter.export
+
+    def spy(self, project, out, export_settings=None, progress_callback=None):
+        settings.append(dict(export_settings or {}))
+        return real(self, project, out, {}, progress_callback)         # without the (large) embedded Python
+    monkeypatch.setattr(exporter_module.HTML5Exporter, "export", spy)
+    window.test_game()
+    _settle(qt_app)
+    assert settings == [{"offline_pyodide": True}] and window.phone_game_running()
+    window.stop_phone_game()

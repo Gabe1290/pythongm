@@ -171,6 +171,32 @@ def test_an_exported_game_fits_a_phone(tmp_path, device):
             b.close()
 
 
+@browser
+def test_touch_1_forces_the_phone_layout_on_a_computer(tmp_path):
+    """The desktop IDE's phone preview plays the export in a web view on a computer, which has no
+    touchscreen: ?touch=1 gives it the phone layout (docs/DESKTOP_PHONE_PREVIEW_PLAN.md D7), at the
+    preview's game area (379 x 555), and it fits there."""
+    from playwright.sync_api import sync_playwright
+    sys.path.insert(0, str(ROOT))
+    from export.HTML5.html5_exporter import HTML5Exporter
+    out = tmp_path / "out"
+    assert HTML5Exporter().export(ROOT / "examples" / "maze_1", out, {"language": "en"})
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        try:
+            page = b.new_context(viewport={"width": 379, "height": 555}).new_page()
+            assert not page.evaluate("('ontouchstart' in window) || navigator.maxTouchPoints > 0")
+            page.goto(next(out.glob("*.html")).as_uri() + "?touch=1")
+            page.wait_for_function("window.game && game.currentRoom", timeout=30000)
+            page.wait_for_timeout(300)
+            lay = page.evaluate(_LAYOUT)
+            assert lay["shown"] == "flex" and lay["title"] == "none", lay
+            assert lay["dpad"][1] <= lay["innerH"] + 0.5 and lay["controls"][1] <= lay["innerH"] + 0.5, lay
+            assert lay["canvas"][1] <= lay["dpad"][0] and lay["canvas"][3] <= lay["innerW"] + 0.5, lay
+        finally:
+            b.close()
+
+
 # --------------------------------------------------------------- CI (no browser): pin the pieces in the sources
 
 def test_the_engine_lays_the_page_out_for_a_touchscreen():

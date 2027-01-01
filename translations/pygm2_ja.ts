@@ -9669,6 +9669,26 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>On a phone the web editor shows this editor differently.</source>
         <translation>スマートフォンでは、Web エディターはこのエディターを別の形で表示します。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web view (QtWebEngine) is not installed, so the game runs on the computer.</source>
+        <translation>Web ビュー (QtWebEngine) がインストールされていないため、ゲームはコンピューターで実行されます。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>This game uses Python, which is not downloaded for web games yet, so the game runs on the computer.</source>
+        <translation>このゲームは Python を使いますが、Web ゲーム用の Python がまだダウンロードされていないため、ゲームはコンピューターで実行されます。</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web game could not be built ({0}), so the game runs on the computer.</source>
+        <translation>Web ゲームを作成できなかったため ({0})、ゲームはコンピューターで実行されます。</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

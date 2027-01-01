@@ -7,7 +7,7 @@ back exactly the window there was before (the plan's D9, pinned by
 tests/test_desktop_phone_preview.py). A preview is never saved: closing the IDE leaves it first, so
 the next start is on Computer.
 """
-from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QUrl
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence, QShortcut
 from PySide6.QtWidgets import QFrame, QPushButton, QVBoxLayout, QWidget, QWidgetAction
 
@@ -83,6 +83,7 @@ class DevicePreviewMixin:
     _drawer_actions = ()
     _phone_saved = None
     _lesson_sheet = None
+    _phone_game = None
 
     # ------------------------------------------------------------------ menu
 
@@ -137,6 +138,7 @@ class DevicePreviewMixin:
         if device == self._preview_device:
             return
         if device not in PHONE_DEVICES:
+            self.stop_phone_game()
             self._leave_lesson_sheet()
             self._leave_phone_toolbar()
         if device == "computer":
@@ -311,9 +313,9 @@ class DevicePreviewMixin:
         return QRect(splitter.mapTo(self, QPoint(0, 0)), splitter.size())
 
     def _place_drawers(self):
-        sheet = self._lesson_sheet
-        if sheet is not None:
-            sheet["frame"].setGeometry(self._drawer_area())
+        for sheet in (self._lesson_sheet, self._phone_game):
+            if sheet is not None:
+                sheet["frame"].setGeometry(self._drawer_area())
         if not self._drawer_frames:
             return
         self._drawer_cover.setGeometry(self.rect())
@@ -637,3 +639,95 @@ class DevicePreviewMixin:
         for widget in (sheet["show"], sheet["frame"]):
             widget.setParent(None)
             widget.deleteLater()
+
+    # ------------------------------------------------------------------ Test Game on a phone (P7)
+    # D7: in a Phone preview Test Game plays the web editor's game: the project's HTML5 export, in a web
+    # view laid over the editor area, with the on-screen buttons forced on (?touch=1). Where that can't
+    # work it falls back to the computer's game and the status bar says why.
+
+    def _phone_game_fallback(self):
+        """Why the phone game can't run here, or None when it can."""
+        try:
+            from PySide6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
+        except Exception:
+            return self.tr("The web view (QtWebEngine) is not installed, so the game runs on the computer.")
+        from export.HTML5 import pyodide_bundle
+        from export.HTML5.html5_exporter import project_needs_python
+        data = getattr(self.project_manager, "current_project_data", None) or {}
+        if project_needs_python(data) and not pyodide_bundle.is_cached():
+            return self.tr("This game uses Python, which is not downloaded for web games yet, "
+                           "so the game runs on the computer.")
+        return None
+
+    def run_phone_game(self):
+        """Builds and shows the phone game. False (with the reason in the status bar) to fall back."""
+        import tempfile
+        from pathlib import Path
+        reason = self._phone_game_fallback()
+        folder = None
+        if reason is None:
+            from export.HTML5.html5_exporter import HTML5Exporter, project_needs_python
+            folder = Path(tempfile.mkdtemp(prefix="pygm_phone_game_"))
+            exporter = HTML5Exporter()
+            data = getattr(self.project_manager, "current_project_data", None) or {}
+            try:
+                built = exporter.export(Path(self.current_project_path), folder,
+                                        {"offline_pyodide": project_needs_python(data)})
+            except Exception as e:                      # the exporter reports, but never trust it blindly
+                built, exporter.last_error_message = False, str(e)
+            if not built or exporter.last_output_file is None:
+                reason = self.tr("The web game could not be built ({0}), so the game runs on the computer.") \
+                    .format(exporter.last_error_message or "?")
+        if reason is not None:
+            if folder is not None:
+                import shutil
+                shutil.rmtree(folder, ignore_errors=True)
+            self.statusBar().showMessage(reason, 10000)
+            return False
+        self._show_phone_game(Path(exporter.last_output_file), folder)
+        return True
+
+    def _show_phone_game(self, page, folder):
+        from PySide6.QtWebEngineWidgets import QWebEngineView
+        self.stop_phone_game()
+        frame = QFrame(self)
+        frame.setObjectName("PreviewGameSheet")
+        frame.setAutoFillBackground(True)
+        layout = QVBoxLayout(frame)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+        stop = QPushButton("■ " + self.tr("Stop"), frame)
+        stop.setObjectName("PreviewGameStop")
+        stop.clicked.connect(self.stop_phone_game)
+        layout.addWidget(stop)
+        view = QWebEngineView(frame)
+        view.setObjectName("PreviewGameView")
+        layout.addWidget(view, 1)
+        url = QUrl.fromLocalFile(str(page))
+        url.setQuery("touch=1")
+        view.load(url)
+        self._phone_game = {"frame": frame, "view": view, "stop": stop, "folder": folder, "url": url}
+        self.close_drawer()
+        self._place_drawers()
+        frame.show()
+        frame.raise_()
+        view.setFocus()
+
+    def phone_game_running(self):
+        return self._phone_game is not None
+
+    def stop_phone_game(self):
+        game = self._phone_game
+        if game is None:
+            return
+        self._phone_game = None
+        view, frame = game["view"], game["frame"]
+        view.stop()
+        view.setUrl(QUrl("about:blank"))                # the game's sounds and timers stop with the page
+        for widget in (view, frame):
+            widget.hide()
+            widget.setParent(None)
+            widget.deleteLater()
+        if game["folder"] is not None:
+            import shutil
+            shutil.rmtree(game["folder"], ignore_errors=True)

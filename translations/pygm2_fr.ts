@@ -8720,6 +8720,26 @@ Les déplacer dans un dossier « Old examples » pour garder une liste de projet
         <source>On a phone the web editor shows this editor differently.</source>
         <translation>Sur un téléphone, l’éditeur web présente cet éditeur autrement.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Stop</source>
+        <translation>Arrêter</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web view (QtWebEngine) is not installed, so the game runs on the computer.</source>
+        <translation>La vue web (QtWebEngine) n’est pas installée : le jeu se lance donc sur l’ordinateur.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>This game uses Python, which is not downloaded for web games yet, so the game runs on the computer.</source>
+        <translation>Ce jeu utilise Python, qui n’est pas encore téléchargé pour les jeux web : le jeu se lance donc sur l’ordinateur.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web game could not be built ({0}), so the game runs on the computer.</source>
+        <translation>Le jeu web n’a pas pu être créé ({0}) : le jeu se lance donc sur l’ordinateur.</translation>
+    </message>
 </context>
 <context>
     <name>ResizeCanvasDialog</name>

@@ -6268,7 +6268,10 @@ class Game {
         // cluttering the page (this is also why the buttons still bind
         // mousedown/mouseup below: it makes the panel usable while testing
         // with a mouse, without being shown unprompted on desktop).
-        const isTouchDevice = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+        // ?touch=1 forces them on: the desktop IDE's phone preview plays the game in a web view on a
+        // computer, which has no touchscreen (docs/DESKTOP_PHONE_PREVIEW_PLAN.md D7).
+        const forced = new URLSearchParams(window.location.search).get('touch') === '1';
+        const isTouchDevice = forced || ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
         if (isTouchDevice) {
             panel.style.display = 'flex';
             // game_template.html lays the page out for a phone under this class,

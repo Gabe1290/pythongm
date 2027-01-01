@@ -10725,6 +10725,26 @@ Przenieść je do folderu „Old examples”, aby lista projektów była czyteln
         <source>On a phone the web editor shows this editor differently.</source>
         <translation>Na telefonie edytor internetowy wyświetla ten edytor inaczej.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web view (QtWebEngine) is not installed, so the game runs on the computer.</source>
+        <translation>Widok WWW (QtWebEngine) nie jest zainstalowany, więc gra uruchamia się na komputerze.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>This game uses Python, which is not downloaded for web games yet, so the game runs on the computer.</source>
+        <translation>Ta gra używa Pythona, który nie został jeszcze pobrany dla gier internetowych, więc gra uruchamia się na komputerze.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web game could not be built ({0}), so the game runs on the computer.</source>
+        <translation>Nie udało się zbudować gry internetowej ({0}), więc gra uruchamia się na komputerze.</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>

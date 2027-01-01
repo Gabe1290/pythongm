@@ -3561,6 +3561,26 @@ Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden
         <source>On a phone the web editor shows this editor differently.</source>
         <translation>Na telefonu spletni urejevalnik prikaže ta urejevalnik drugače.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Stop</source>
+        <translation>Ustavi</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web view (QtWebEngine) is not installed, so the game runs on the computer.</source>
+        <translation>Spletni pogled (QtWebEngine) ni nameščen, zato se igra zažene na računalniku.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>This game uses Python, which is not downloaded for web games yet, so the game runs on the computer.</source>
+        <translation>Ta igra uporablja Python, ki za spletne igre še ni prenesen, zato se igra zažene na računalniku.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web game could not be built ({0}), so the game runs on the computer.</source>
+        <translation>Spletne igre ni bilo mogoče zgraditi ({0}), zato se igra zažene na računalniku.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

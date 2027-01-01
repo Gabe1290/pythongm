@@ -99,6 +99,12 @@ class TestGameMixin:
         # Validate project and show warnings
         self._show_validation_warnings()
 
+        # A Phone preview plays the web editor's game instead (docs/DESKTOP_PHONE_PREVIEW_PLAN.md D7);
+        # it falls back to the computer's game, saying why, where that can't work.
+        if getattr(self, "_preview_device", "computer") in ("phone", "phone-sideways") \
+                and self.run_phone_game():
+            return
+
         self._run_project_json(self.current_project_path)
 
     def _minimize_for_test_game(self):

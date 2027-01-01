@@ -9669,6 +9669,26 @@ Quer movê-las para uma pasta chamada «Old examples» para manter a lista de pr
         <source>On a phone the web editor shows this editor differently.</source>
         <translation>No celular, o editor web mostra este editor de outra forma.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web view (QtWebEngine) is not installed, so the game runs on the computer.</source>
+        <translation>A visualização web (QtWebEngine) não está instalada, então o jogo é executado no computador.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>This game uses Python, which is not downloaded for web games yet, so the game runs on the computer.</source>
+        <translation>Este jogo usa Python, que ainda não foi baixado para os jogos web, então o jogo é executado no computador.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web game could not be built ({0}), so the game runs on the computer.</source>
+        <translation>Não foi possível criar o jogo web ({0}), então o jogo é executado no computador.</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

@@ -217,7 +217,7 @@ SAME_IN_LANGUAGE = {
 } | {(lang, "Zoom: {0}%") for lang in ("de", "es", "it", "pl", "pt")} \
   | {(lang, "Menu") for lang in ("fr", "it", "pl", "pt")} \
   | {(lang, "Computer") for lang in ("de", "it")} \
-  | {(lang, "Tablet") for lang in ("de", "it", "pl", "pt")} | {("de", "Assets")}
+  | {(lang, "Tablet") for lang in ("de", "it", "pl", "pt")} | {("de", "Assets"), ("pl", "Stop")}
 # Menu: Web style's menu button; Computer / Tablet: Preview as devices; Assets: its tree drawer (2027-01-01)
 
 

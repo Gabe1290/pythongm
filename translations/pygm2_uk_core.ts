@@ -3433,6 +3433,26 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>On a phone the web editor shows this editor differently.</source>
         <translation>На телефоні веб-редактор показує цей редактор інакше.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Stop</source>
+        <translation>Стоп</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web view (QtWebEngine) is not installed, so the game runs on the computer.</source>
+        <translation>Веб-перегляд (QtWebEngine) не встановлено, тому гра запускається на комп’ютері.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>This game uses Python, which is not downloaded for web games yet, so the game runs on the computer.</source>
+        <translation>Ця гра використовує Python, який ще не завантажено для вебігор, тому гра запускається на комп’ютері.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web game could not be built ({0}), so the game runs on the computer.</source>
+        <translation>Не вдалося зібрати вебгру ({0}), тому гра запускається на комп’ютері.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

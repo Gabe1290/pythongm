@@ -3561,6 +3561,26 @@ Sollen sie in einen Ordner „Old examples“ verschoben werden, damit Ihre Proj
         <source>On a phone the web editor shows this editor differently.</source>
         <translation>Auf einem Smartphone zeigt der Web-Editor diesen Editor anders an.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web view (QtWebEngine) is not installed, so the game runs on the computer.</source>
+        <translation>Die Webansicht (QtWebEngine) ist nicht installiert, daher läuft das Spiel auf dem Computer.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>This game uses Python, which is not downloaded for web games yet, so the game runs on the computer.</source>
+        <translation>Dieses Spiel verwendet Python, das für Webspiele noch nicht heruntergeladen ist, daher läuft das Spiel auf dem Computer.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>The web game could not be built ({0}), so the game runs on the computer.</source>
+        <translation>Das Webspiel konnte nicht erstellt werden ({0}), daher läuft das Spiel auf dem Computer.</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>
