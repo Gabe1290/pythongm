@@ -193,6 +193,9 @@ def ide(qt_app, layout, tmp_path, monkeypatch):
     monkeypatch.setattr(points, "apply_menu_contributions", lambda ide, menus: None)
     monkeypatch.setattr(points, "apply_toolbar_contributions", lambda ide, toolbar: None)
 
+    from utils.config import Config
+    recent = list(Config.get("recent_projects", []))   # opening a project adds it to Recent;
+    # put the list back afterwards so later tests (the Classic baseline) see it unchanged
     layout("web")
     project = Path(build_t02(tmp_path / "projects")).parent
     from core.ide_window import PyGameMakerIDE
@@ -205,6 +208,7 @@ def ide(qt_app, layout, tmp_path, monkeypatch):
     for editor in list(window.open_editors.values()):
         editor.is_modified = False
     conftest.dispose_qt_widget(window)
+    Config.set("recent_projects", recent)
 
 
 def test_plus_creates_an_object_with_the_name_check(ide, monkeypatch):

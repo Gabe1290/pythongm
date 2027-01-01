@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "18024d0cb0a61b58",
- "bytes": 5724018,
+ "version": "ff54ddd03fcd6147",
+ "bytes": 5726064,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -705,8 +705,8 @@
   },
   {
    "path": "data/tutorials/it/01_getting_started/02_interface.html",
-   "size": 3362,
-   "sha256": "81386e016ea5b0dcfb6a99fb0658bba4ba9401d1fd8b9ba793c425ea50dde215"
+   "size": 3593,
+   "sha256": "81a1f8af44c5804aee17f55e3ddbeb53b4bc56990eaedb07dc1d805a62f9f7d3"
   },
   {
    "path": "data/tutorials/it/01_getting_started/03_first_project.html",
@@ -805,8 +805,8 @@
   },
   {
    "path": "data/tutorials/ja/01_getting_started/02_interface.html",
-   "size": 3667,
-   "sha256": "0dd2885827184d034377c19ea1e0285ef12728f55d0c09718ef33a80a9b8e99e"
+   "size": 3976,
+   "sha256": "ba03c46bc1ef4d844eaed1928f3c40215d5a582c342bad1f45c766c7844e1ed4"
   },
   {
    "path": "data/tutorials/ja/01_getting_started/03_first_project.html",
@@ -980,8 +980,8 @@
   },
   {
    "path": "data/tutorials/pl/01_getting_started/02_interface.html",
-   "size": 3350,
-   "sha256": "5c9a743c849723f5d3f967a59988627ecbead786e962831ed5ccccd27b68dd3e"
+   "size": 3573,
+   "sha256": "698af5037ba6333a69060914bedf417017592bec2b62d375029743be0bfd6259"
   },
   {
    "path": "data/tutorials/pl/01_getting_started/03_first_project.html",
@@ -1080,8 +1080,8 @@
   },
   {
    "path": "data/tutorials/pt/01_getting_started/02_interface.html",
-   "size": 3327,
-   "sha256": "5c03b527597a8c33d2a092d5dd5db9d78080a2e2ced82f7473a6cac35c05d73e"
+   "size": 3553,
+   "sha256": "90928eb96f4b41bff3775a1ed1da0ea51e207c159fa4a9499148f6edb4fd9ffb"
   },
   {
    "path": "data/tutorials/pt/01_getting_started/03_first_project.html",
@@ -1180,8 +1180,8 @@
   },
   {
    "path": "data/tutorials/ru/01_getting_started/02_interface.html",
-   "size": 4275,
-   "sha256": "d5fa3576135b520f7b23c9217a4433516bccd72f16dcde1e5c41291479710536"
+   "size": 4588,
+   "sha256": "5405054f0dca2fca57c718717556cdbc2a053e5d0e26ebfa591e9e051218b236"
   },
   {
    "path": "data/tutorials/ru/01_getting_started/03_first_project.html",
@@ -1280,8 +1280,8 @@
   },
   {
    "path": "data/tutorials/sl/01_getting_started/02_interface.html",
-   "size": 3284,
-   "sha256": "08cd3755e5ac69a735d43d600716aa800df3e3a317cec5e7d353eed87469cec2"
+   "size": 3490,
+   "sha256": "8ad603874fbe6788b94fa202cb63a5d3a46b69004227ad6292fcaec540ffab88"
   },
   {
    "path": "data/tutorials/sl/01_getting_started/03_first_project.html",
@@ -1400,8 +1400,8 @@
   },
   {
    "path": "data/tutorials/uk/01_getting_started/02_interface.html",
-   "size": 4183,
-   "sha256": "3587eed8c02bff38d487c026e45254cad35e5765ae1664b5ebd8b19a2a69c1ed"
+   "size": 4512,
+   "sha256": "26ae93441abb78893c951549efa8be9bd30e9467f0e5ea115f43a94b4b966887"
   },
   {
    "path": "data/tutorials/uk/01_getting_started/03_first_project.html",
@@ -1500,8 +1500,8 @@
   },
   {
    "path": "data/tutorials/zh/01_getting_started/02_interface.html",
-   "size": 3080,
-   "sha256": "722712f15488c6619609082b7ad63474ca94f79814de2f9e27e8e05fac330f63"
+   "size": 3289,
+   "sha256": "310154563c0bded59b1e04e60e4a356875e4e81602a3c0093982b1d1fcd9b0cb"
   },
   {
    "path": "data/tutorials/zh/01_getting_started/03_first_project.html",
