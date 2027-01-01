@@ -9639,6 +9639,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <source>The screen is too small for this device: the preview is {0} x {1}.</source>
         <translation>屏幕太小，无法完整显示此设备：预览大小为 {0} x {1}。</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Assets</source>
+        <translation>资源</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Properties</source>
+        <translation>属性</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

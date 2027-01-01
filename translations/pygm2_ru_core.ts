@@ -756,14 +756,6 @@ Some changes may require restarting the IDE to take effect.</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <source>Assets</source>
-        <translation type="vanished">Ressources</translation>
-    </message>
-    <message>
-        <source>Properties</source>
-        <translation type="vanished">Propriétés</translation>
-    </message>
-    <message>
         <source>No asset selected</source>
         <translation type="vanished">Aucune ressource sélectionnée</translation>
     </message>
@@ -3543,6 +3535,16 @@ Move them to a folder called &quot;Old examples&quot; to keep your project list 
         <location filename="../core/ide/_device_preview.py" line="0"/>
         <source>The screen is too small for this device: the preview is {0} x {1}.</source>
         <translation>Экран слишком мал для этого устройства: размер просмотра {0} x {1}.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Assets</source>
+        <translation>Ресурсы</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Properties</source>
+        <translation>Свойства</translation>
     </message>
 </context>
 <context>

@@ -10695,6 +10695,16 @@ Przenieść je do folderu „Old examples”, aby lista projektów była czyteln
         <source>The screen is too small for this device: the preview is {0} x {1}.</source>
         <translation>Ekran jest za mały dla tego urządzenia: podgląd ma {0} x {1}.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Assets</source>
+        <translation>Zasoby</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Properties</source>
+        <translation>Właściwości</translation>
+    </message>
 </context>
 <context>
     <name>ThymioDiagramWidget</name>

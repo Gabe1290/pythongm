@@ -77,7 +77,8 @@ def layout_snapshot(window):
         snap["splitter"] = {
             "sizes": splitter.sizes(),
             "widgets": [[type(splitter.widget(i)).__name__, splitter.widget(i).isVisible(),
-                         splitter.widget(i).minimumWidth(), splitter.widget(i).maximumWidth()]
+                         splitter.widget(i).minimumWidth(), splitter.widget(i).maximumWidth(),
+                         splitter.isCollapsible(i)]
                         for i in range(splitter.count())],
         }
     stack = getattr(window, "right_panel_stack", None)

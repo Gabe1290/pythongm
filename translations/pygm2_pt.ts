@@ -9639,6 +9639,16 @@ Quer movê-las para uma pasta chamada «Old examples» para manter a lista de pr
         <source>The screen is too small for this device: the preview is {0} x {1}.</source>
         <translation>A tela é pequena demais para este dispositivo: a pré-visualização tem {0} x {1}.</translation>
     </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Assets</source>
+        <translation>Recursos</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Properties</source>
+        <translation>Propriedades</translation>
+    </message>
 </context>
 <context>
     <name>OrphanedFilesDialog</name>

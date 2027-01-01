@@ -756,14 +756,6 @@ Nekatere spremembe lahko zahtevajo ponovni zagon IDE, da začnejo veljati.</tran
         <translation>Pripravljeno</translation>
     </message>
     <message>
-        <source>Assets</source>
-        <translation type="vanished">Ressources</translation>
-    </message>
-    <message>
-        <source>Properties</source>
-        <translation type="vanished">Lastnosti</translation>
-    </message>
-    <message>
         <source>No asset selected</source>
         <translation type="vanished">Aucune ressource sélectionnée</translation>
     </message>
@@ -3543,6 +3535,16 @@ Jih želite premakniti v mapo »Old examples«, da bo seznam projektov pregleden
         <location filename="../core/ide/_device_preview.py" line="0"/>
         <source>The screen is too small for this device: the preview is {0} x {1}.</source>
         <translation>Zaslon je premajhen za to napravo: predogled meri {0} x {1}.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Assets</source>
+        <translation>Viri</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Properties</source>
+        <translation>Lastnosti</translation>
     </message>
 </context>
 <context>

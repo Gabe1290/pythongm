@@ -711,6 +711,7 @@ class MenuBuilderMixin:
         self._web_style_window_actions = [a for a in _menu_actions(self.menuBar())
                                           if not a.shortcut().isEmpty()]
         self.addActions(self._web_style_window_actions)
+        self._preview_after_toolbar_fill()                     # a preview's drawer buttons
 
     def apply_toolbar_visibility(self):
         """Show or hide the main toolbar from the 'Show toolbar' preference.

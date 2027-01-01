@@ -217,8 +217,8 @@ SAME_IN_LANGUAGE = {
 } | {(lang, "Zoom: {0}%") for lang in ("de", "es", "it", "pl", "pt")} \
   | {(lang, "Menu") for lang in ("fr", "it", "pl", "pt")} \
   | {(lang, "Computer") for lang in ("de", "it")} \
-  | {(lang, "Tablet") for lang in ("de", "it", "pl", "pt")}
-# Menu: Web style's menu button; Computer / Tablet: Preview as devices (2027-01-01)
+  | {(lang, "Tablet") for lang in ("de", "it", "pl", "pt")} | {("de", "Assets")}
+# Menu: Web style's menu button; Computer / Tablet: Preview as devices; Assets: its tree drawer (2027-01-01)
 
 
 @pytest.mark.parametrize("ts", sorted((ROOT / "translations").glob("pygm2_*.ts")), ids=lambda p: p.name)

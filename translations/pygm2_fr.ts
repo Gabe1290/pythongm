@@ -5826,14 +5826,6 @@ Certains changements peuvent nécessiter de redémarrer l&apos;IDE pour prendre 
         <translation>Prêt</translation>
     </message>
     <message>
-        <source>Assets</source>
-        <translation type="vanished">Ressources</translation>
-    </message>
-    <message>
-        <source>Properties</source>
-        <translation type="vanished">Propriétés</translation>
-    </message>
-    <message>
         <source>No asset selected</source>
         <translation type="vanished">Aucune ressource sélectionnée</translation>
     </message>
@@ -8697,6 +8689,16 @@ Les déplacer dans un dossier « Old examples » pour garder une liste de projet
         <location filename="../core/ide/_device_preview.py" line="0"/>
         <source>The screen is too small for this device: the preview is {0} x {1}.</source>
         <translation>L'écran est trop petit pour cet appareil : l'aperçu mesure {0} x {1}.</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Assets</source>
+        <translation>Ressources</translation>
+    </message>
+    <message>
+        <location filename="../core/ide/_device_preview.py" line="0"/>
+        <source>Properties</source>
+        <translation>Propriétés</translation>
     </message>
 </context>
 <context>

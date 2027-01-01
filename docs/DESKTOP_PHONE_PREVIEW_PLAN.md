@@ -166,13 +166,37 @@ web editor's phone rules, while still working on the student's real project.
     - `closeEvent` is also called on a stand-in window (`test_modified_editor_preservation`), so it reads
       `_preview_device` with `getattr`.
   - Mutation-checked: 9 breaks, all caught.
-- [ ] **P2 Tablet drawers.**
+- [x] **P2 Tablet drawers.**
   - The tree and the Properties pane leave the splitter. They become panels that slide over the editor from the
     left and the right.
   - Two toolbar buttons open them, with the web's icons from `utils/web_icons.py`; a click outside or Escape
     closes them.
   - Tests: the editor gets the full width; both drawers open and close; an asset clicked in the drawer still
     opens (and closes the drawer, as on the web).
+  *Done 2027-01-01.* Every preview device is under 1100 px, so every preview has the drawers.
+  - The tree panel and the Properties stack leave the splitter for two `QFrame`s that are children of the
+    window (250 / 300 px, laid over the splitter's rectangle and kept there by a filter on the splitter).
+  - The buttons are two checkable actions with the web's icons, after a separator before the spacer.
+    Their tooltips are *Assets* and *Properties*. Both existed in `PyGameMakerIDE` only as vanished entries,
+    so they were revived in all 11 languages with the web editor's own words.
+  - Computer puts both panels back at their indexes and restores sizes, collapsibility and visibility. The
+    snapshot now records collapsibility too (a break there survived until it did).
+  - **Also moved here from P3:** every preview hides the toolbar's title, as the web does on any touch
+    screen. Without that the tablet's toolbar ran past 768 px and hid ☰. The tablet and the sideways phone
+    now fit; the upright phone's toolbar is still cut off until P3.
+  - **Crash found and fixed.** The first version closed a drawer on an outside press with an
+    application-wide Python event filter. With a drawer preview on, opening a room after an object and
+    grabbing the window segfaulted inside PySide (`getWrapperForQObject`, re-entered through
+    `doSetProperty`). Now:
+    - while a drawer is out, a see-through cover over the rest of the window takes the press;
+    - Escape is a window shortcut, enabled only while a drawer is out.
+    **Never install an application-wide event filter from Python here.**
+  - Difference from the web: the press that puts a drawer away does nothing else. The one exception is a
+    press on the other drawer's button, which opens that drawer.
+  - Tests click whatever is on top at a point (`window.childAt`), because `QTest.mouseClick` alone
+    delivers straight to the widget it is given.
+  - The crash has a regression test that runs in a child process. It fails when the old filter is put back.
+  - Mutation-checked: 15 breaks, all caught.
 - [ ] **P3 Phone toolbar (web U2).**
   - One row. The five actions move to the top of ☰ and come back, with their shortcuts still working.
   - The title is hidden.

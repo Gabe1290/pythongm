@@ -61,9 +61,9 @@ def _small_png(png_bytes: bytes, path: Path):
 def _desktop_one(theme: str, project: Path, out: Path, layout: str = "classic", device: str = None):
     """Runs in its own process (a stylesheet left behind would leak into the next theme).
 
-    With a device, the window is taken down to that device's size. Its minimum size is lifted, so
-    it only stays bigger where its contents cannot shrink further; tools/desktop_layout.measure
-    records where that happens."""
+    With a device, the window enters that device's preview (☰ → Preview as,
+    docs/DESKTOP_PHONE_PREVIEW_PLAN.md), and tools/desktop_layout.measure records where each part
+    sits. An extra step, "tree", shows the tree drawer."""
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     sys.path.insert(0, str(ROOT))
     from PySide6.QtCore import QBuffer, QIODevice
@@ -102,15 +102,19 @@ def _desktop_one(theme: str, project: Path, out: Path, layout: str = "classic", 
         _small_png(bytes(buf.data()), out / f"{prefix}_{name}.png")
 
     window = PyGameMakerIDE()
-    if device:
-        window.setMinimumSize(0, 0)
-        window.resize(*DEVICES[device][:2])
-    else:
-        window.resize(*SIZE)
+    window.resize(*SIZE)
     window.show()
+    if device:
+        from core.ide._device_preview import DevicePreviewMixin
+        DevicePreviewMixin._preview_screen_size = lambda self: (4000, 4000)   # offscreen's screen is 800 x 800
+        window.set_device_preview(device)
     grab(window, "welcome")
     window.load_project(str(project))
     grab(window, "project")
+    if device:
+        window.open_drawer("tree")
+        grab(window, "tree")
+        window.close_drawer()
     assets = window.project_manager.current_project_data["assets"]
     window.open_object_editor(OBJECT, assets["objects"][OBJECT])
     grab(window, "object")
@@ -203,6 +207,12 @@ def web(out: Path, device: str = None):
                 page.set_input_files("#file", str(zpath))
                 page.wait_for_function("document.getElementById('summary').textContent.startsWith('CatchTheStar')")
                 shot("project")
+                if device:
+                    if page.is_visible("#treeToggle"):
+                        page.click("#treeToggle")
+                    shot("tree")
+                    if page.is_visible("#treeToggle"):
+                        page.click("#treeToggle")
                 for kind, name, ready in (("objects", OBJECT, "#blocks iframe"), ("rooms", ROOM, None)):
                     row = page.locator(f"#assets section[data-kind={kind}] li").filter(
                         has=page.locator("span.name", has_text=name))
@@ -234,7 +244,7 @@ def compare(out: Path, device: str):
     from PIL import Image
     sys.path.insert(0, str(ROOT / "tools"))
     from desktop_layout import DEVICES
-    for step in ("welcome", "project", "object", "room"):
+    for step in ("welcome", "project", "tree", "object", "room"):
         left = Image.open(out / f"desktop-web_default_{device}_{step}.png").convert("RGB")
         right = Image.open(out / f"web_{device}_{step}.png").convert("RGB")
         width = DEVICES[device][0]                 # the browser shot is at the phone's pixel density

@@ -156,6 +156,10 @@ def _resize_splitter(window):
     window.main_splitter.setSizes([sizes[0] + 40, sizes[1] - 40, sizes[2]])
 
 
+def _make_collapsible(window):
+    window.main_splitter.setCollapsible(0, not window.main_splitter.isCollapsible(0))
+
+
 def _hide_tree(window):
     window.asset_tree.parentWidget().hide()
 
@@ -198,7 +202,8 @@ def _switch_tab(window):
     window.editor_tabs.setCurrentIndex(0)
 
 
-CHANGES = [_move_toolbar_action, _hide_toolbar_action, _move_into_menu, _resize_splitter, _hide_tree,
+CHANGES = [_move_toolbar_action, _hide_toolbar_action, _move_into_menu, _resize_splitter, _make_collapsible,
+           _hide_tree,
            _hide_right_panel, _lift_minimum, _resize_window, _show_dock, _hide_statusbar,
            _change_stylesheet, _change_shortcut, _switch_tab]
 
@@ -396,12 +401,181 @@ def test_classic_has_no_preview_menu(make_ide):
     assert "Preview" not in text
 
 
+# --------------------------------------------------------------------------- P2 drawers
+
+
+def _frames(window):
+    return window._drawer_frames
+
+
+def _click(qt_app, widget, pos=None):
+    """Clicks where `widget` is, on whatever is on top there (the drawer cover while a drawer is out),
+    as a real click would; QTest.mouseClick alone delivers straight to the widget it is given."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    window = widget.window()
+    point = widget.mapTo(window, pos if pos is not None else widget.rect().center())
+    top = window.childAt(point) or window
+    QTest.mouseClick(top, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, top.mapFrom(window, point))
+    _settle(qt_app)
+
+
+def test_a_tablet_gives_the_editor_the_whole_width(make_ide, qt_app):
+    from desktop_layout import measure
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    splitter = window.main_splitter
+    assert splitter.count() == 1
+    assert window.editor_tabs.width() >= splitter.width() - 12
+    assert not any(f.isVisible() for f in _frames(window).values())
+    assert not measure(window)["parts"]["editor_tabs"]["cut_off"]
+
+
+def test_the_drawer_buttons_sit_before_the_spacer(make_ide, qt_app):
+    from desktop_layout import layout_snapshot
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    names = [item[0] for item in layout_snapshot(window)["toolbar"]["items"]]
+    i = names.index("WebStyleSpacer")
+    assert names[i - 3:i] == ["preview_drawer_separator", "preview_tree_toggle", "preview_properties_toggle"]
+    items = {item[0]: item for item in layout_snapshot(window)["toolbar"]["items"]}
+    assert items["WebStyleTitle"][2] is False                     # hidden on a touch screen, as on the web
+    from PySide6.QtCore import QPoint
+    from PySide6.QtWidgets import QToolButton
+    menu = window.findChild(QToolButton, "WebStyleMenuButton")
+    assert menu.isVisible() and menu.mapTo(window, QPoint(menu.width(), 0)).x() <= window.width()
+    _set_preview(window, "computer")
+    _settle(qt_app)
+    assert not [n for n in (item[0] for item in layout_snapshot(window)["toolbar"]["items"])
+                if n.startswith("preview_")]
+
+
+@pytest.mark.parametrize("device", ["tablet"])       # P3 adds the phone (its toolbar is cut off until then)
+def test_each_drawer_slides_in_at_its_side(make_ide, qt_app, device):
+    window = make_ide("web", open_object=False)
+    _set_preview(window, device)
+    _settle(qt_app)
+    area = window.main_splitter.geometry()
+    buttons = window._drawer_buttons()
+    _click(qt_app, buttons["tree"])
+    tree = _frames(window)["tree"]
+    assert window.open_drawer_name() == "tree" and tree.isVisible()
+    assert tree.geometry().left() == area.left() and tree.height() == area.height()
+    assert tree.width() == 250
+    assert window.asset_tree.isVisible()
+    _click(qt_app, buttons["properties"])                          # the other button: that drawer instead
+    props = _frames(window)["properties"]
+    assert window.open_drawer_name() == "properties" and props.isVisible() and not tree.isVisible()
+    assert props.geometry().right() == area.right() and props.width() == 300
+    assert window.properties_panel.isVisible()
+    _click(qt_app, buttons["properties"])                          # a second press puts it away
+    assert window.open_drawer_name() is None and not props.isVisible()
+
+
+def test_a_press_outside_or_escape_closes_the_drawer(make_ide, qt_app):
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    window.open_drawer("tree")
+    _click(qt_app, window.asset_filter_box)                        # inside: stays out
+    assert window.open_drawer_name() == "tree"
+    _click(qt_app, window.editor_tabs)                             # the editor, beside the drawer: put away
+    assert window.open_drawer_name() is None
+    window.open_drawer("properties")
+    QTest.keyClick(window.properties_panel, Qt.Key.Key_Escape)
+    _settle(qt_app)
+    assert window.open_drawer_name() is None
+
+
+def test_opening_an_asset_from_the_tree_drawer_puts_it_away(make_ide, qt_app):
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    window.open_drawer("tree")
+    tree = window.asset_tree
+    item = tree.find_asset_item("objects", "obj_star") if hasattr(tree, "find_asset_item") else None
+    assert item is not None
+    tree.scrollToItem(item)
+    _settle(qt_app)
+    _click(qt_app, tree.viewport(), tree.visualItemRect(item).center())
+    assert window.open_drawer_name() is None
+    current = window.editor_tabs.currentWidget()
+    assert type(current).__name__ == "ObjectEditor" and current.asset_name == "obj_star"
+
+
+def test_a_refill_keeps_the_drawer_buttons(make_ide, qt_app):
+    from desktop_layout import layout_snapshot
+    window = make_ide("web", open_object=False)
+    before = layout_snapshot(window)
+    _set_preview(window, "tablet")
+    window.create_toolbar()
+    _settle(qt_app)
+    buttons = window._drawer_buttons()
+    assert set(buttons) == {"tree", "properties"} and all(b is not None for b in buttons.values())
+    _click(qt_app, buttons["tree"])
+    assert window.open_drawer_name() == "tree"
+    _set_preview(window, "computer")
+    _settle(qt_app)
+    assert layout_snapshot(window) == before
+
+
+CRASH_SCRIPT = r"""
+import os, sys
+sys.path.insert(0, sys.argv[1])
+sys.path.insert(0, os.path.join(sys.argv[1], "tools"))
+from PySide6.QtWidgets import QApplication
+app = QApplication([])
+from utils.config import Config
+Config.set_appearance_config(layout_style="web")
+from core.ide_window import PyGameMakerIDE
+from core.ide._device_preview import DevicePreviewMixin
+from tutorial_reference_projects import build_t02
+DevicePreviewMixin._preview_screen_size = lambda self: (4000, 4000)
+from pathlib import Path
+project = str(Path(build_t02(Path(sys.argv[2]))).parent)
+w = PyGameMakerIDE(); w.resize(1500, 900); w.show()
+w.set_device_preview("tablet")
+def settle():
+    for _ in range(20):
+        app.processEvents()
+    w.grab()
+settle(); w.load_project(project); settle()
+w.open_drawer("tree"); settle(); w.close_drawer()
+assets = w.project_manager.current_project_data["assets"]
+w.open_object_editor("obj_player", assets["objects"]["obj_player"]); settle()
+w.open_room_editor("room_game", assets["rooms"]["room_game"]); settle()
+print("PREVIEW-OK", flush=True)
+"""
+
+
+def test_opening_a_room_with_drawers_does_not_crash(tmp_path):
+    """2027-01-01: an application-wide Python event filter (to close a drawer on a press outside it)
+    segfaulted inside PySide when the room editor opened after an object, with a drawer preview on
+    and the window grabbed. Run in a child process, so a crash fails this test, not the whole run."""
+    import subprocess
+    script = tmp_path / "preview_crash.py"
+    script.write_text(CRASH_SCRIPT, encoding="utf-8")
+    home = tmp_path / "home"
+    home.mkdir()
+    env = dict(os.environ, HOME=str(home), QT_QPA_PLATFORM="offscreen",
+               SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
+    result = subprocess.run([sys.executable, "-X", "faulthandler", str(script), str(ROOT), str(tmp_path / "p")],
+                            env=env, capture_output=True, text=True, timeout=240)
+    assert result.returncode == 0 and "PREVIEW-OK" in result.stdout, result.stderr[-2000:]
+
+
 # --------------------------------------------------------------------------- translations
 
 PREVIEW_STRINGS = ("Preview as", "Computer", "Tablet", "Phone", "Phone sideways",
-                   "The screen is too small for this device: the preview is {0} x {1}.")
+                   "The screen is too small for this device: the preview is {0} x {1}.",
+                   "Assets", "Properties")                  # the drawer buttons' tooltips
 SAME_WORD = {("de", "Computer"), ("it", "Computer"),
-             ("de", "Tablet"), ("it", "Tablet"), ("pl", "Tablet"), ("pt", "Tablet")}
+             ("de", "Tablet"), ("it", "Tablet"), ("pl", "Tablet"), ("pt", "Tablet"),
+             ("de", "Assets")}                             # the web editor's German word too
 
 
 @pytest.mark.parametrize("lang", ["de", "es", "fr", "it", "ja", "pl", "pt", "ru", "sl", "uk", "zh"])
