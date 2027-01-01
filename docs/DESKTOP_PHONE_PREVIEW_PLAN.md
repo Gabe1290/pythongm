@@ -197,11 +197,27 @@ web editor's phone rules, while still working on the student's real project.
     delivers straight to the widget it is given.
   - The crash has a regression test that runs in a child process. It fails when the old filter is put back.
   - Mutation-checked: 15 breaks, all caught.
-- [ ] **P3 Phone toolbar (web U2).**
+- [x] **P3 Phone toolbar (web U2).**
   - One row. The five actions move to the top of ☰ and come back, with their shortcuts still working.
   - The title is hidden.
   - Tests: the toolbar is one row at 393 and 320 px; every moved action fires from ☰; rotating (Phone ↔ Phone
     sideways) loses nothing.
+  *Done 2027-01-01.* Phone and Phone sideways both get the phone toolbar; the web's `PHONE_QUERY` covers a
+  phone either way up.
+  - The row is tree, **Save Project**, **Test Game**, properties, then ☰. That is the order the web editor
+    really shows on a phone (checked in the P0 pictures); D3's wording had Test before Save.
+  - Every other action moves to the top of ☰, in the toolbar's order, followed by a separator: New, Open,
+    Export, Import Sprite, Import Sound, Tutorials, Debug, the window mode, and any extension buttons. The web
+    moves New, Open, Export, Import and Lessons, in the same order.
+  - The toolbar's title, spacer and ☰ are `QWidgetAction`s that never leave. Every other action is put back
+    in front of the widget action that followed it. (`widgetForAction` also returns a button for a plain
+    action, so it cannot tell the two apart.)
+  - The title was already hidden in P2. The row fits 393 px (about 273 px wide) and is 59 px tall, one row of
+    44 px buttons. The web's 56 px target is for its own toolbar, so the test pins one row instead.
+  - Measured at 393 and 727 x 393; 320 px is not a preview device.
+  - A language change refills the toolbar and rebuilds the phone row. The tests pin the edition, because an
+    earlier test file can leave Junior set (Junior shows Export as HTML5 instead).
+  - Mutation-checked: 7 breaks, all caught.
 - [ ] **P4 Object editor (web U3, U4).**
   - A small `setCompact(on)` function in the shared Blockly page does what `?compact=1` does at load (class and
     starting zoom), so the desktop can switch it live without reloading the workspace. The web editor keeps its

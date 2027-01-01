@@ -66,6 +66,9 @@ def make_ide(qt_app, tmp_path, monkeypatch):
     from core.ide._device_preview import DevicePreviewMixin    # offscreen's screen is 800 x 800:
     monkeypatch.setattr(DevicePreviewMixin, "_preview_screen_size", lambda self: (4000, 4000))  # room for a tablet
     recent = list(Config.get("recent_projects", []))          # opening a project adds it to Recent
+    edition, language = Config.get("edition", None), Config.get("language", None)
+    Config.set("edition", "beginner")                         # an earlier test may leave Junior set
+    Config.set("language", "en")
     windows = []
 
     def build(style, open_object=True):
@@ -88,6 +91,8 @@ def make_ide(qt_app, tmp_path, monkeypatch):
             editor.is_modified = False
         conftest.dispose_qt_widget(window)
     Config.set("recent_projects", recent)
+    Config.set("edition", edition)
+    Config.set("language", language)
 
 
 def _set_preview(window, device):
@@ -452,7 +457,7 @@ def test_the_drawer_buttons_sit_before_the_spacer(make_ide, qt_app):
                 if n.startswith("preview_")]
 
 
-@pytest.mark.parametrize("device", ["tablet"])       # P3 adds the phone (its toolbar is cut off until then)
+@pytest.mark.parametrize("device", ["tablet", "phone", "phone-sideways"])
 def test_each_drawer_slides_in_at_its_side(make_ide, qt_app, device):
     window = make_ide("web", open_object=False)
     _set_preview(window, device)
@@ -566,6 +571,102 @@ def test_opening_a_room_with_drawers_does_not_crash(tmp_path):
     result = subprocess.run([sys.executable, "-X", "faulthandler", str(script), str(ROOT), str(tmp_path / "p")],
                             env=env, capture_output=True, text=True, timeout=240)
     assert result.returncode == 0 and "PREVIEW-OK" in result.stdout, result.stderr[-2000:]
+
+
+# --------------------------------------------------------------------------- P3 phone toolbar
+
+PHONE_ROW = ["preview_tree_toggle", "save_project", "test_game", "preview_properties_toggle",
+             "WebStyleSpacer", "WebStyleMenuButton"]
+MOVED = ["new_project", "open_project", "export_game", "import_sprite", "import_sound", "show_tutorials",
+         "debug_game", "toggle_window_mode"]
+
+
+def _visible_row(window):
+    from PySide6.QtWidgets import QToolBar
+    bar = window.findChild(QToolBar, "MainToolbar")
+    out = []
+    for action in bar.actions():
+        widget = bar.widgetForAction(action)
+        if action.isSeparator() or widget is None or not widget.isVisible():
+            continue
+        out.append(widget.objectName() if widget.objectName().startswith("WebStyle") else action.objectName())
+    return bar, out
+
+
+@pytest.mark.parametrize("device", ["phone", "phone-sideways"])
+def test_a_phone_has_the_one_row_toolbar(make_ide, qt_app, device):
+    from PySide6.QtCore import QPoint
+    window = make_ide("web")
+    _set_preview(window, device)
+    _settle(qt_app)
+    bar, row = _visible_row(window)
+    assert row == PHONE_ROW
+    shown = [bar.widgetForAction(a) for a in bar.actions()
+             if bar.widgetForAction(a) is not None and bar.widgetForAction(a).isVisible() and not a.isSeparator()]
+    buttons = [w for w in shown if w.objectName() != "WebStyleSpacer"]
+    assert len({w.mapTo(window, QPoint(0, w.height() // 2)).y() for w in buttons}) == 1   # one row
+    assert bar.height() < 2 * 44
+    for widget in shown:
+        assert widget.mapTo(window, QPoint(widget.width(), 0)).x() <= window.width(), widget.objectName()
+
+
+def test_the_other_buttons_move_to_the_top_of_the_menu(make_ide, qt_app):
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    entries = _menu(window).actions()
+    names = [a.objectName() for a in entries]
+    assert names[:len(MOVED)] == MOVED
+    assert entries[len(MOVED)].isSeparator()
+    assert entries[len(MOVED)].objectName() == "preview_phone_menu_separator"
+    assert entries[-1].objectName() == "preview_menu"
+    assert window.new_project_action in entries                   # the same action, not a copy
+    fired = []
+    window.import_sprite_action.triggered.disconnect()
+    window.import_sprite_action.triggered.connect(lambda *_: fired.append(True))
+    next(a for a in entries if a.objectName() == "import_sprite").trigger()
+    assert fired == [True]
+
+
+def test_a_moved_buttons_shortcut_still_fires(make_ide, qt_app):
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    fired = []
+    window.new_project_action.triggered.disconnect()
+    window.new_project_action.triggered.connect(lambda *_: fired.append(True))
+    window.activateWindow()
+    QTest.keyClick(window, Qt.Key.Key_N, Qt.KeyboardModifier.ControlModifier)
+    _settle(qt_app)
+    assert fired == [True]
+
+
+def test_turning_the_phone_keeps_the_row_and_a_tablet_gets_its_toolbar_back(make_ide, qt_app):
+    from desktop_layout import layout_snapshot
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    tablet = layout_snapshot(window)
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    phone_toolbar = layout_snapshot(window)["toolbar"]
+    _set_preview(window, "phone-sideways")
+    _settle(qt_app)
+    assert layout_snapshot(window)["toolbar"] == phone_toolbar
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    assert layout_snapshot(window) == tablet
+
+
+def test_a_refill_on_a_phone_keeps_the_phone_toolbar(make_ide, qt_app):
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    window.create_toolbar()
+    _settle(qt_app)
+    assert _visible_row(window)[1] == PHONE_ROW
+    assert [a.objectName() for a in _menu(window).actions()][:len(MOVED)] == MOVED
 
 
 # --------------------------------------------------------------------------- translations

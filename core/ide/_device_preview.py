@@ -9,7 +9,7 @@ the next start is on Computer.
 """
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence, QShortcut
-from PySide6.QtWidgets import QFrame, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QVBoxLayout, QWidget, QWidgetAction
 
 # The preview sizes; the same devices as tools/desktop_layout.DEVICES (a test keeps them equal).
 PREVIEW_SIZES = {
@@ -18,6 +18,12 @@ PREVIEW_SIZES = {
     "phone-sideways": (727, 393),
 }
 PREVIEW_DEVICES = ("computer",) + tuple(PREVIEW_SIZES)
+# The web editor's phone layout (web/src/phone_toolbar.js PHONE_QUERY: 640 px wide or less, or 500 px tall
+# or less on a touch screen) covers a phone either way up; a tablet keeps the full toolbar.
+PHONE_DEVICES = ("phone", "phone-sideways")
+# What stays on a phone's toolbar, in the web's order (as the web editor shows it on a phone): the tree
+# drawer, Save Project, Test Game, the properties drawer, then ☰. Everything else moves to the top of ☰.
+PHONE_TOOLBAR = ("preview_tree_toggle", "save_project", "test_game", "preview_properties_toggle")
 
 # The web editor's touch sizes (web/index.html, `pointer: coarse`): 44 px buttons and tree rows, a
 # bigger tab close button. A window style sheet, added while a preview is on and taken off after.
@@ -75,6 +81,7 @@ class DevicePreviewMixin:
     _drawer_saved = None
     _open_drawer = None
     _drawer_actions = ()
+    _phone_saved = None
 
     # ------------------------------------------------------------------ menu
 
@@ -128,6 +135,8 @@ class DevicePreviewMixin:
             raise ValueError(f"unknown device {device!r}")
         if device == self._preview_device:
             return
+        if device not in PHONE_DEVICES:
+            self._leave_phone_toolbar()
         if device == "computer":
             self._leave_drawers()
             self._leave_preview()
@@ -135,6 +144,8 @@ class DevicePreviewMixin:
             if self._preview_device == "computer":
                 self._enter_preview()
                 self._enter_drawers()
+            if device in PHONE_DEVICES:
+                self._enter_phone_toolbar()
             self._size_for(device)
         self._preview_device = device
         for name, action in getattr(self, "_preview_actions", {}).items():
@@ -409,3 +420,76 @@ class DevicePreviewMixin:
         if self._drawer_frames is not None:
             self._remove_drawer_buttons()               # the refill took them off the toolbar
             self._add_drawer_buttons()
+        if self._phone_saved is not None:               # the refill built a fresh computer toolbar and menu
+            self._phone_saved = None
+            self._enter_phone_toolbar()
+
+    # ------------------------------------------------------------------ phone toolbar (P3)
+    #
+    # web/src/phone_toolbar.js: on a phone the toolbar is one row -- tree, Test Game, Save Project,
+    # properties, ☰ -- and the other buttons move to the top of the ☰ menu. They are the same actions
+    # moved, not copies, so their shortcuts, names and handlers stay; leaving the phone puts each one
+    # back where it was.
+
+    def _toolbar_and_menu(self):
+        from PySide6.QtWidgets import QToolBar, QToolButton
+        bar = self.findChild(QToolBar, "MainToolbar")
+        button = self.findChild(QToolButton, "WebStyleMenuButton")
+        return bar, (button.menu() if button is not None else None)
+
+    def _enter_phone_toolbar(self):
+        if self._phone_saved is not None:
+            return
+        bar, menu = self._toolbar_and_menu()
+        if bar is None or menu is None:
+            return
+        saved = list(bar.actions())
+        # The title, the spacer and ☰ are widgets (QWidgetAction); every other action gets a plain button.
+        widget_actions = [a for a in saved if isinstance(a, QWidgetAction)]
+        kept = {a.objectName(): a for a in saved if a.objectName() in PHONE_TOOLBAR}
+        moved = [a for a in saved if a not in widget_actions and a.objectName() not in PHONE_TOOLBAR
+                 and not a.isSeparator()]
+        for action in saved:
+            if action not in widget_actions:
+                bar.removeAction(action)
+        spacer = next((a for a in widget_actions if bar.widgetForAction(a).objectName() == "WebStyleSpacer"), None)
+        row = [kept[name] for name in PHONE_TOOLBAR if name in kept]
+        if spacer is not None:
+            bar.insertActions(spacer, row)
+        else:
+            bar.addActions(row)
+        first = menu.actions()[0] if menu.actions() else None
+        divider = QAction(menu)
+        divider.setSeparator(True)
+        divider.setObjectName("preview_phone_menu_separator")
+        menu.insertActions(first, moved + [divider])
+        self._phone_saved = {"toolbar": saved, "moved": moved, "divider": divider, "menu": menu}
+
+    def _leave_phone_toolbar(self):
+        saved = self._phone_saved
+        if saved is None:
+            return
+        self._phone_saved = None
+        bar, menu = self._toolbar_and_menu()
+        try:
+            for action in saved["moved"] + [saved["divider"]]:
+                saved["menu"].removeAction(action)
+        except RuntimeError:
+            pass
+        saved["divider"].deleteLater()
+        if bar is None:
+            return
+        # The widget actions (title, spacer, ☰) never left the toolbar and kept their order: put every
+        # other action back in front of the widget action that followed it.
+        present = set(bar.actions())
+        for action in list(bar.actions()):
+            if not isinstance(action, QWidgetAction):
+                bar.removeAction(action)
+        pending = []
+        for action in saved["toolbar"]:
+            if action in present and isinstance(action, QWidgetAction):
+                bar.insertActions(action, pending)
+                pending = []
+            else:
+                pending.append(action)
+        bar.addActions(pending)
