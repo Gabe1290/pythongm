@@ -89,6 +89,8 @@ def make_ide(qt_app, tmp_path, monkeypatch):
     for window in windows:
         for editor in list(window.open_editors.values()):
             editor.is_modified = False
+        if getattr(window, "project_manager", None) is not None:
+            window.project_manager.is_dirty_flag = False    # a test that changes a setting
         conftest.dispose_qt_widget(window)
     Config.set("recent_projects", recent)
     Config.set("edition", edition)
@@ -701,3 +703,158 @@ def test_the_preview_strings_are_translated(qt_app, lang):
     finally:
         for t in translators:
             qt_app.removeTranslator(t)
+
+
+# --------------------------------------------------------------------------- P4 object editor
+
+def _object_editor(window):
+    from editors.object_editor.object_editor_main import ObjectEditor
+    editors = [e for e in window.open_editors.values() if isinstance(e, ObjectEditor)]
+    assert len(editors) == 1
+    return editors[0]
+
+
+def _fold_button(editor):
+    from PySide6.QtCore import Qt
+    corner = editor.center_tabs.cornerWidget(Qt.Corner.TopRightCorner)
+    return corner if corner is not None and corner.objectName() == "ObjectPropertiesToggle" else None
+
+
+@pytest.mark.parametrize("device", ["phone", "phone-sideways"])
+def test_a_phone_folds_the_object_settings(make_ide, qt_app, device):
+    from PySide6.QtCore import Qt
+    window = make_ide("web")
+    editor = _object_editor(window)
+    _set_preview(window, device)
+    _settle(qt_app)
+    button = _fold_button(editor)
+    assert button is not None and button.isVisible()
+    assert not editor.properties_panel.isVisible()                 # folded to start with
+    assert button.text() == "Properties ▸"
+    button.click()
+    _settle(qt_app)
+    assert editor.properties_panel.isVisible() and button.text() == "Properties ▾"
+    assert editor.properties_panel.is_wrapped()                     # two rows
+    assert editor.blockly_tab.blockly_widget.is_compact()
+    button.click()
+    _settle(qt_app)
+    assert not editor.properties_panel.isVisible()
+
+
+def test_a_tablet_keeps_the_settings_open_in_two_rows(make_ide, qt_app):
+    window = make_ide("web")
+    editor = _object_editor(window)
+    _set_preview(window, "tablet")
+    _settle(qt_app)
+    assert _fold_button(editor) is None
+    assert editor.properties_panel.isVisible() and editor.properties_panel.is_wrapped()
+    assert not editor.blockly_tab.blockly_widget.is_compact()
+
+
+@pytest.mark.parametrize("device", ["tablet", "phone", "phone-sideways"])
+def test_the_object_editor_fits_the_device(make_ide, qt_app, device):
+    from desktop_layout import measure
+    window = make_ide("web")
+    _set_preview(window, device)
+    _settle(qt_app)
+    editor = measure(window)["parts"]["editor"]
+    assert not editor["cut_off"]
+    assert editor["minimum_hint"][0] <= editor["rect"][2], editor
+
+
+def test_a_setting_changed_from_the_fold_is_kept(make_ide, qt_app):
+    window = make_ide("web")
+    editor = _object_editor(window)
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    _fold_button(editor).click()
+    _settle(qt_app)
+    editor.properties_panel.solid_checkbox.setChecked(not editor.properties_panel.solid_checkbox.isChecked())
+    wanted = editor.properties_panel.solid_checkbox.isChecked()
+    _set_preview(window, "computer")
+    _settle(qt_app)
+    assert editor.get_data().get("solid") == wanted
+    assert editor.properties_panel.solid_checkbox.isChecked() == wanted
+
+
+def test_an_object_opened_during_a_phone_preview_is_folded(make_ide, qt_app):
+    window = make_ide("web", open_object=False)
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    assets = window.project_manager.current_project_data["assets"]
+    window.open_object_editor("obj_player", assets["objects"]["obj_player"])
+    _settle(qt_app)
+    editor = _object_editor(window)
+    assert _fold_button(editor) is not None and not editor.properties_panel.isVisible()
+    _set_preview(window, "computer")
+    _settle(qt_app)
+    assert _fold_button(editor) is None and editor.properties_panel.isVisible()
+    assert not editor.properties_panel.is_wrapped()
+    panel = editor.properties_panel                                 # the boxes are back on the one row
+    middle = lambda w: w.mapTo(panel, w.rect().center()).y()
+    assert abs(middle(panel.solid_checkbox) - middle(panel.sprite_combo)) < 6
+
+
+def test_compact_blocks_are_sent_when_the_page_loads(qt_app, monkeypatch):
+    from editors.object_editor.blockly_widget import BlocklyWidget
+    pushed = []
+    widget = BlocklyWidget.__new__(BlocklyWidget)
+    widget._compact = True
+    widget._page_ready = False
+    widget.web_view = type("View", (), {"setVisible": lambda self, on: None})()
+    for name in ("_set_blockly_language", "_push_category_colors", "_register_custom_blocks",
+                 "_push_extension_events"):
+        monkeypatch.setattr(BlocklyWidget, name, lambda self, *a: None)
+    monkeypatch.setattr(BlocklyWidget, "_push_compact", lambda self: pushed.append(self._compact))
+    try:
+        widget.on_load_finished(True)
+    except Exception:
+        pass                                                    # later steps need a real page
+    assert pushed == [True]
+
+
+def test_the_block_page_has_a_compact_mode():
+    for page in (ROOT / "editors/object_editor/blockly/blockly_workspace.html",
+                 ROOT / "web/data/blockly/blockly_workspace.html"):
+        text = page.read_text(encoding="utf-8")
+        assert "function setCompact(on)" in text and "setCompact: setCompact" in text, page
+
+
+def test_compact_blocks_are_pushed_to_a_ready_page(qt_app):
+    from editors.object_editor.blockly_widget import BlocklyWidget
+    sent = []
+
+    class Page:
+        def runJavaScript(self, js, *args):
+            sent.append(js)
+
+    class View:
+        def page(self):
+            return Page()
+    widget = BlocklyWidget.__new__(BlocklyWidget)
+    widget.web_view = View()
+    widget._page_ready = False
+    widget.set_compact(True)
+    assert widget.is_compact() and sent == []                 # not ready: sent when the page loads
+    widget._page_ready = True
+    widget.set_compact(False)
+    assert not widget.is_compact() and len(sent) == 1 and "setCompact(false)" in sent[0]
+    widget.set_compact(True)
+    assert "setCompact(true)" in sent[-1]
+
+
+def test_the_fold_button_is_translated(qt_app):
+    from PySide6.QtCore import QCoreApplication, QTranslator
+    words = {"fr": "Propriétés", "de": "Eigenschaften", "ja": "プロパティ"}
+    for lang, word in words.items():
+        translators = []
+        for qm in sorted((ROOT / "translations").glob(f"pygm2_{lang}*.qm")):
+            t = QTranslator()
+            assert t.load(str(qm))
+            qt_app.installTranslator(t)
+            translators.append(t)
+        try:
+            assert QCoreApplication.translate("ObjectEditor", "Properties") == word
+        finally:
+            for t in translators:
+                qt_app.removeTranslator(t)

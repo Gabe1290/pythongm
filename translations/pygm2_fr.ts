@@ -3800,6 +3800,11 @@ Le code s&apos;exécutera lorsque l&apos;événement se déclenchera pendant le 
         <source>🪟 Float</source>
         <translation>🪟 Détacher</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="0"/>
+        <source>Properties</source>
+        <translation>Propriétés</translation>
+    </message>
 </context>
 <context>
     <name>ObjectEventsPanel</name>    <message>

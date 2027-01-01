@@ -633,6 +633,62 @@ class ObjectEditor(BaseEditor):
             fallback.setAlignment(Qt.AlignmentFlag.AlignCenter)
             return fallback
 
+    # ------------------------------------------------------------------ phone preview
+    # docs/DESKTOP_PHONE_PREVIEW_PLAN.md P4 (the web editor's mobile U3 / U4): on a phone the object's
+    # settings row folds behind a "Properties ▸" button at the end of the Blocks / List bar, the block
+    # editor is compact, so the blocks get the room (the editor's toolbar already folds what does not
+    # fit into its » menu).
+
+    def set_preview_device(self, device: str):
+        """Follows the IDE's device preview: any device splits the settings row in two, a phone also
+        folds it and makes the blocks compact (docs/DESKTOP_PHONE_PREVIEW_PLAN.md P4)."""
+        self.properties_panel.set_wrapped(device != "computer")
+        self.set_phone_preview(device in ("phone", "phone-sideways"))
+
+    def set_phone_preview(self, on: bool):
+        on = bool(on)
+        if on == getattr(self, "_phone_preview", False):
+            return
+        self._phone_preview = on
+        tabs = self.center_tabs
+        if on:
+            self._phone_saved = {
+                "corner": tabs.cornerWidget(Qt.Corner.TopRightCorner),
+                "panel_visible": self.properties_panel.isVisibleTo(self),
+            }
+            button = QPushButton(tabs)
+            button.setObjectName("ObjectPropertiesToggle")
+            button.setCheckable(True)
+            button.toggled.connect(self._set_phone_properties_open)
+            tabs.setCornerWidget(button, Qt.Corner.TopRightCorner)
+            button.show()
+            self._phone_properties_button = button
+            self._set_phone_properties_open(False)
+        else:
+            saved = getattr(self, "_phone_saved", None) or {}
+            button = getattr(self, "_phone_properties_button", None)
+            tabs.setCornerWidget(saved.get("corner"), Qt.Corner.TopRightCorner)
+            if button is not None:
+                button.setParent(None)
+                button.deleteLater()
+            self._phone_properties_button = None
+            self.properties_panel.setVisible(saved.get("panel_visible", True))
+        blockly = getattr(getattr(self, "blockly_tab", None), "blockly_widget", None)
+        if blockly is not None:
+            blockly.set_compact(on)
+
+    def _set_phone_properties_open(self, open_):
+        self.properties_panel.setVisible(bool(open_))
+        button = getattr(self, "_phone_properties_button", None)
+        if button is not None:
+            button.blockSignals(True)
+            button.setChecked(bool(open_))
+            button.blockSignals(False)
+            button.setText(f"{self.tr('Properties')} {'▾' if open_ else '▸'}")
+
+    def phone_properties_open(self):
+        return getattr(self, "_phone_preview", False) and self.properties_panel.isVisibleTo(self)
+
     def _blocks_tab_title(self):
         """The Blockly tab's title: the web editor's word "Blocks" in Web style."""
         return self.tr("Blocks") if getattr(self, "_web_style", False) else self.tr("🧩 Blockly")

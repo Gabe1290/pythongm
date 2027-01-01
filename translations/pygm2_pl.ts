@@ -4143,6 +4143,11 @@ Błąd: {0}</translation>
         <source>🪟 Float</source>
         <translation>🪟 Odłącz</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="0"/>
+        <source>Properties</source>
+        <translation>Właściwości</translation>
+    </message>
 </context>
 <context>
     <name>WelcomeTab</name>

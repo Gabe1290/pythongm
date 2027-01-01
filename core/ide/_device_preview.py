@@ -148,6 +148,7 @@ class DevicePreviewMixin:
                 self._enter_phone_toolbar()
             self._size_for(device)
         self._preview_device = device
+        self._sync_editors()
         for name, action in getattr(self, "_preview_actions", {}).items():
             try:
                 action.setChecked(name == device)
@@ -493,3 +494,31 @@ class DevicePreviewMixin:
             else:
                 pending.append(action)
         bar.addActions(pending)
+
+    # ------------------------------------------------------------------ editors (P4)
+
+    def _preview_editors(self):
+        seen = []
+        for editor in list(getattr(self, "open_editors", {}).values()) + \
+                [self.editor_tabs.widget(i) for i in range(self.editor_tabs.count())]:
+            if editor is not None and editor not in seen and hasattr(editor, "set_preview_device"):
+                seen.append(editor)
+        return seen
+
+    def _sync_editors(self):
+        """Each open editor with a device layout (the object editor: settings in two rows, and on a phone
+        folded, with compact blocks) follows the preview; one opened later gets it when its tab is shown."""
+        for editor in self._preview_editors():
+            editor.set_preview_device(self._preview_device)
+        tabs = self.editor_tabs
+        try:
+            tabs.currentChanged.disconnect(self._preview_tab_shown)
+        except (RuntimeError, TypeError):
+            pass
+        if self._preview_device != "computer":
+            tabs.currentChanged.connect(self._preview_tab_shown)
+
+    def _preview_tab_shown(self, index):
+        editor = self.editor_tabs.widget(index)
+        if self._preview_device != "computer" and hasattr(editor, "set_preview_device"):
+            editor.set_preview_device(self._preview_device)

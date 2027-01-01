@@ -218,13 +218,24 @@ web editor's phone rules, while still working on the student's real project.
   - A language change refills the toolbar and rebuilds the phone row. The tests pin the edition, because an
     earlier test file can leave Junior set (Junior shows Export as HTML5 instead).
   - Mutation-checked: 7 breaks, all caught.
-- [ ] **P4 Object editor (web U3, U4).**
+- [x] **P4 Object editor (web U3, U4).** *Done 2027-01-01.*
   - A small `setCompact(on)` function in the shared Blockly page does what `?compact=1` does at load (class and
     starting zoom), so the desktop can switch it live without reloading the workspace. The web editor keeps its
     URL flag.
   - The settings row folds behind **Properties ▸**.
   - Tests: compact on in Phone and off in Computer; every setting still saves from the fold; the desktop's
     Blockly page without the call behaves as before (the existing offscreen Blockly tests).
+  - *Done:* `ObjectEditor.set_preview_device(device)`, called by the preview for every open editor and for
+    one opened later (when its tab is shown). **Any** device splits Web style's one settings row in two
+    (`ObjectPropertiesPanel.set_wrapped`): measured, the one row needs 811 px and a tablet gives the editor
+    754, so a tablet needed it too (now 466 px). A **phone** also folds the row behind a checkable
+    **Properties ▸ / ▾** button in the Blocks / List bar's corner (closed to start with) and makes the blocks
+    compact (`BlocklyWidget.set_compact`, sent again when the page loads). The editor then needs 200 px
+    and gets 379 (phone) / 713 (sideways). Not done, on purpose: an icon-only editor toolbar. Its buttons
+    have text with emoji and no icons, so the style changes nothing; the toolbar already folds what does
+    not fit into its » menu. `layout_snapshot` records each editor's state, so every round trip checks it.
+    "Properties" translated in the ObjectEditor context in 11 languages (the web editor's words).
+    Mutation-checked, 11 of 11.
 - [ ] **P5 Lesson sheet (web U5).**
   - In a Phone preview the Tutorials dock covers the editor, with **Back to the editor**, and **📖 Show the
     lesson** appears in the status bar.

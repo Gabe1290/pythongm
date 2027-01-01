@@ -1158,6 +1158,11 @@ Der Code wird ausgeführt, wenn das Ereignis während des Spiels ausgelöst wird
         <source>🪟 Float</source>
         <translation>🪟 Abtrennen</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="0"/>
+        <source>Properties</source>
+        <translation>Eigenschaften</translation>
+    </message>
 </context>
 <context>
     <name>ObjectEventsPanel</name>    <message>

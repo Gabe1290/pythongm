@@ -57,6 +57,22 @@ def _web_menu(window):
     return _menu_tree(button.menu())
 
 
+def _editor_state(editor):
+    """What a preview changes inside an editor (the object editor's settings row, its fold button and
+    the compact blocks)."""
+    from PySide6.QtCore import Qt
+    state = [type(editor).__name__]
+    panel = getattr(editor, "properties_panel", None)
+    tabs = getattr(editor, "center_tabs", None)
+    if panel is not None and tabs is not None:
+        corner = tabs.cornerWidget(Qt.Corner.TopRightCorner)
+        blockly = getattr(getattr(editor, "blockly_tab", None), "blockly_widget", None)
+        state += [panel.isVisibleTo(editor), getattr(panel, "is_wrapped", lambda: None)(),
+                  corner.objectName() if corner is not None else None,
+                  blockly.is_compact() if blockly is not None and hasattr(blockly, "is_compact") else None]
+    return state
+
+
 def layout_snapshot(window):
     """A plain, comparable description of the window's layout."""
     from PySide6.QtWidgets import QDockWidget
@@ -87,6 +103,8 @@ def layout_snapshot(window):
     tabs = getattr(window, "editor_tabs", None)
     if tabs is not None:
         snap["editor_tabs"] = [tabs.count(), tabs.currentIndex(), [tabs.tabText(i) for i in range(tabs.count())]]
+    if tabs is not None:
+        snap["editors"] = [_editor_state(tabs.widget(i)) for i in range(tabs.count())]
     snap["docks"] = sorted(
         [d.objectName(), d.isVisible(), d.isFloating(), int(window.dockWidgetArea(d).value)]
         for d in window.findChildren(QDockWidget))

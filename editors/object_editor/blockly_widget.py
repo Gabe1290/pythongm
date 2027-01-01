@@ -369,6 +369,9 @@ class BlocklyWidget(QWidget):
             # Set the language for Blockly blocks
             self._set_blockly_language()
 
+            if self._compact:                      # a phone preview was on before the page loaded
+                self._push_compact()
+
             # Register custom blocks from ActionType definitions
             self._push_category_colors()
             self._register_custom_blocks()
@@ -405,6 +408,28 @@ class BlocklyWidget(QWidget):
             self.update_status(self.tr("Drag blocks from the toolbox on the left to create game logic!"))
         else:
             self.update_status(self.tr("Error loading Blockly"))
+
+    _compact = False
+
+    def set_compact(self, on: bool):
+        """The phone preview's compact block editor (docs/DESKTOP_PHONE_PREVIEW_PLAN.md P4): a narrower
+        category list and a smaller zoom, as the web editor has on a phone. Sent again when the page
+        (re)loads."""
+        self._compact = bool(on)
+        if getattr(self, "_page_ready", False):
+            self._push_compact()
+
+    def is_compact(self) -> bool:
+        return self._compact
+
+    def _push_compact(self):
+        try:
+            self.web_view.page().runJavaScript(
+                "(function(){ if (window.blocklyApi && window.blocklyApi.setCompact) {"
+                f" return window.blocklyApi.setCompact({'true' if self._compact else 'false'}); }}"
+                " return null; })()")
+        except Exception as e:
+            logger.debug(f"push compact failed: {e}")
 
     def _push_category_colors(self):
         """Send the extensions' block category colours to the page, before

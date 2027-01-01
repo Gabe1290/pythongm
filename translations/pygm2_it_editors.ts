@@ -1158,6 +1158,11 @@ Il codice verrà eseguito quando l&apos;evento si attiva durante il gioco.</tran
         <source>🪟 Float</source>
         <translation>🪟 Stacca</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="0"/>
+        <source>Properties</source>
+        <translation>Proprietà</translation>
+    </message>
 </context>
 <context>
     <name>ObjectEventsPanel</name>    <message>

@@ -131,10 +131,16 @@ class ObjectPropertiesPanel(QGroupBox):
         )
         checkbox_layout.addWidget(self.solid_checkbox)
 
+        self._main_layout = main_layout
+        self._selectors_layout = selectors_layout
+        self._checkbox_layout = checkbox_layout
+        self._row_gap = None
+        self._wrapped = False
         if startup_layout_style() == "web":
             # Web style: one row, as on the web editor (docs/DESKTOP_WEB_STYLE_PLAN.md D8); the
             # box then spans the object editor's width, above its tabs, and keeps its own height.
             selectors_layout.insertSpacing(selectors_layout.count() - 1, 18)
+            self._row_gap = 18
             selectors_layout.insertLayout(selectors_layout.count() - 1, checkbox_layout)
             from PySide6.QtWidgets import QSizePolicy
             self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Maximum)
@@ -263,3 +269,28 @@ class ObjectPropertiesPanel(QGroupBox):
             'solid': self.solid_checkbox.isChecked(),
             'depth': self.depth_spin.value(),
         }
+
+    def set_wrapped(self, wrapped: bool):
+        """Web style's one row, split in two while a device preview is on (the web editor's row wraps
+        on a narrow screen; docs/DESKTOP_PHONE_PREVIEW_PLAN.md P4): the check boxes go to a second
+        line, where Classic has them. Only Web style has the one row to split."""
+        wrapped = bool(wrapped)
+        if self._row_gap is None or wrapped == self._wrapped:
+            return
+        self._wrapped = wrapped
+        row, boxes = self._selectors_layout, self._checkbox_layout
+        if wrapped:
+            # The gap before the boxes is the item just before them; it goes with them.
+            index = row.indexOf(boxes)
+            gap = row.takeAt(index - 1)
+            row.takeAt(row.indexOf(boxes))
+            del gap
+            self._main_layout.addLayout(boxes)
+        else:
+            self._main_layout.takeAt(self._main_layout.indexOf(boxes))
+            row.insertSpacing(row.count() - 1, self._row_gap)
+            row.insertLayout(row.count() - 1, boxes)
+        self.updateGeometry()
+
+    def is_wrapped(self) -> bool:
+        return self._wrapped

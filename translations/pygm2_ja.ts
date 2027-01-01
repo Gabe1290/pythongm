@@ -3595,6 +3595,11 @@ Error: {0}</source>
         <source>🪟 Float</source>
         <translation>🪟 フロート</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="0"/>
+        <source>Properties</source>
+        <translation>プロパティ</translation>
+    </message>
 </context>
 <context>
     <name>PreferencesDialog</name>

@@ -3609,6 +3609,11 @@ El código se ejecutará cuando el evento se active durante el juego.</translati
         <source>🪟 Float</source>
         <translation>🪟 Separar</translation>
     </message>
+    <message>
+        <location filename="../editors/object_editor/object_editor_main.py" line="0"/>
+        <source>Properties</source>
+        <translation>Propiedades</translation>
+    </message>
 </context>
 <context>
     <name>ObjectEventsPanel</name>    <message>

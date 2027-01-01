@@ -4224,7 +4224,18 @@
             return window.EXTENSION_EVENT_NAMES.length;
         }
 
+        // docs/DESKTOP_PHONE_PREVIEW_PLAN.md P4: the same compact mode as ?compact=1, switched while the
+        // page runs -- the desktop's phone preview turns it on and off without reloading the workspace.
+        // The web editor keeps its URL flag; nothing calls this unless a preview is on.
+        function setCompact(on) {
+            document.documentElement.classList.toggle('compact', !!on);
+            workspace.setScale(on ? 0.8 : 1.2);
+            Blockly.svgResize(workspace);
+            return document.documentElement.classList.contains('compact');
+        }
+
         window.blocklyApi = {
+            setCompact: setCompact,
             setExtensionEvents: setExtensionEvents,
             setCategoryColors: setCategoryColors,
             setCategoryNames: setCategoryNames,
