@@ -1,0 +1,193 @@
+# Previewing the web editor's phone layout in the desktop IDE
+
+Written 2027-01-01. Resume state: the checkboxes below. **Decisions D1–D10 are proposals, not yet accepted by the
+owner.** Related: `docs/DESKTOP_WEB_STYLE_PLAN.md` (the desktop's Web style, which this plan extends),
+`docs/WEB_MOBILE_LAYOUT_PLAN.md` (what the web editor does on a phone or tablet; this plan copies its rules),
+`docs/WEB_DESKTOP_LOOK_PLAN.md` (the tree and properties drawers under 1100 px).
+
+## Why
+
+The desktop's Web style makes the desktop IDE look like the web editor on a computer. But students also open the
+web editor on a phone or a tablet, and there it looks different:
+
+- a one-row toolbar with most buttons in ☰;
+- the tree and the properties as drawers;
+- a compact block editor with the object's settings folded;
+- the lesson as a full-screen sheet;
+- on-screen arrows in Test Game.
+
+A teacher should be able to show this on the classroom projector, and a student should be able to practise it,
+without a phone. The aim is a **preview**: the desktop window takes a phone's or a tablet's size and follows the
+web editor's phone rules, while still working on the student's real project.
+
+## What the two do today
+
+- **Web editor.** Three triggers, all in `web/src/drawers.js` and `web/src/phone_toolbar.js`:
+  - under 1100 px wide, the tree and properties become drawers (`SMALL_QUERY`);
+  - at 640 px wide or less, or 500 px tall or less on a touch screen, it switches to the phone layout
+    (`PHONE_QUERY`);
+  - on a touch screen (`pointer: coarse`), buttons, tree rows and fields get bigger.
+
+  The phone layout's pieces are listed in `WEB_MOBILE_LAYOUT_PLAN.md` U1–U8.
+- **Desktop.** The main window cannot be made smaller than 1000 x 700 (`core/ide_window.py`,
+  `setMinimumSize`). Several panes have their own minimum widths:
+  - asset panel 200 px;
+  - right panel stack 250 px;
+  - object editor panels 200 px;
+  - sprite editor 300 px;
+  - tile palette 300 px.
+
+  So a 393 px window is impossible today. Whatever else breaks at phone size will be measured in P0, not
+  guessed.
+- **Blockly.** The shared Blockly page already has the web's compact mode
+  (`editors/object_editor/blockly/blockly_workspace.html`, `?compact=1`). It is read once, when the page loads.
+- **Test Game.** The desktop's Test Game is a pygame window, which has no on-screen buttons. The web editor
+  shows its arrows when the page detects a touch screen (`web/src/play.js`, `export/HTML5/templates/engine.js`
+  `_fitTouchLayout`).
+
+## Decisions (proposed; the owner accepts, changes or rejects them)
+
+- **D1 Native Qt, not the web editor in a browser view** (recommended).
+  - The preview rearranges the desktop's own Web-style widgets, as the web editor rearranges its page. The
+    student keeps editing the project they have open, with undo, saving and every desktop feature.
+  - *Alternative considered:* open the real web editor (from `web/`, served locally) in a phone-sized
+    QtWebEngine view. It would be exact, but it is a different program: the project would have to go there and
+    back as a `.zip`, and what the student practises is not the desktop. It is still used for Test Game (D7).
+- **D2 Offered only in Web style**, from ☰ → View → **Preview as** ▸ **Computer / Tablet / Phone / Phone
+  sideways**.
+  - Classic has no phone layout to copy, so it gets no menu item and stays untouched (the baseline test).
+  - Switching preview needs no restart, unlike Web style itself. It only moves, hides and resizes widgets that
+    already exist, as the web editor does when a phone rotates.
+- **D3 Sizes from the web's own survey** (`tools/survey_web_mobile.py`): Tablet 768 x 1024, Phone 393 x 727,
+  Phone sideways 727 x 393. Sizes are logical pixels, as in the browser.
+  - The window is taken out of maximised, set to the device size and held there while the preview is on.
+    **Computer** restores the previous size and position.
+  - If the screen is too small (a tablet's 1024 px on a 1080 px screen with a taskbar), the height is cut to
+    what fits, and the status bar says so.
+- **D4 The web's rules, but only while a preview is on** (recommended).
+  - Tablet → drawers. Phone and Phone sideways → the phone layout.
+  - A preview always counts as a touch screen, so targets are big.
+  - A Web-style window on a computer never changes with its size. The web reacts to any narrow window; the
+    desktop keeps its 1000 x 700 minimum outside a preview, so nobody gets a surprise.
+- **D5 Which web behaviours are copied.** Each one matches a unit of `WEB_MOBILE_LAYOUT_PLAN.md`:
+  - touch sizes, 44 px buttons and tree rows (web U1);
+  - the tree and properties as drawers, opened by toolbar buttons and closed by a click outside
+    (`drawers.js`);
+  - the one-row phone toolbar: tree, Test Game, Save Project, properties, ☰. New, Open, Export, Import and
+    Tutorials move to the top of ☰, as the same actions, not copies (web U2);
+  - the compact block editor (web U3) and the object's settings folded behind **Properties ▸** (web U4);
+  - the lesson as a full sheet, with **Back to the editor** / **📖 Show the lesson** (web U5);
+  - the status bar shown only when it has something to say in a sideways phone (web U8).
+- **D6 The room, sprite, background, sound, font and script editors are not reshaped.**
+  - The Web style plan left them as the desktop's (they are supersets of the web's), and a phone layout for
+    them would be a second editor each.
+  - In a preview they must only open, fit and scroll without errors. A one-line note in the preview says these
+    editors look different on a phone. Copying the web's phone layout for them (web U6, U7) is a possible later
+    plan.
+- **D7 Test Game in a Phone preview runs the web's game** (recommended).
+  - The project is built with the existing HTML5 export, the same single file the web editor makes (W11). It
+    plays in a QtWebEngine view the size of the game area, with the on-screen buttons forced on. The engine
+    needs a small switch for that (for example `?touch=1`), because it detects touch itself.
+  - Computer and Tablet keep the normal pygame Test Game.
+  - If QtWebEngine is missing, or the game uses something the HTML5 export can't run (say, offline Python
+    without the cache), it falls back to pygame and the status bar explains why.
+- **D8 Words.** The web's words are reused: **Properties ▸**, **Back to the editor**, **📖 Show the lesson**.
+  - New strings: *Preview as*, *Computer*, *Tablet*, *Phone*, *Phone sideways*, the too-small-screen note and
+    the D6 note.
+  - They go in all 11 desktop languages, in the concrete class contexts (`PyGameMakerIDE` …), with French
+    accents.
+  - Where the web catalogues already have the word (the web survey names the devices), its translation is
+    reused.
+- **D9 Leaving a preview restores everything.** Every unit adds to one round-trip test: Computer → device →
+  Computer gives back the same toolbar actions, menu, splitter sizes, visible panes, docks and window geometry.
+  - Classic's baseline (`tests/test_classic_layout_baseline.py`) stays green.
+  - A Web-style window that never enters a preview is unchanged (the U0–U5 tests).
+- **D10 It is a picture of the layout, not a phone.** There is no real touch, no on-screen keyboard and none of
+  iOS Safari's quirks. The web checklist's "On a phone" section stays the real proof, and the wiki says so.
+
+## Units (one commit each, pushed; targeted tests locally, CI as the full gate)
+
+- [ ] **P0 Survey and guard.**
+  - `tools/capture_web_look.py` gains `--device tablet|phone|phone-sideways`. It shows the desktop and the web
+    editor side by side at the same size (Tutorial 2's project), so a person can compare them.
+  - Record what breaks today when the minimum sizes are lifted: which widgets overflow, which editors refuse to
+    shrink.
+  - Add `tests/test_desktop_phone_preview.py` with the D9 round-trip guard, which at this point only passes
+    through Computer.
+- [ ] **P1 The preview command and sizes (D2, D3, D4).**
+  - The ☰ → View → Preview as submenu.
+  - The window is held at the device size, and the minimum sizes are lifted only while a preview is on.
+  - The touch-size stylesheet: 44 px targets, bigger tab close buttons.
+  - The screen-too-small clamp.
+  - Tests: each device size is reached; Computer restores the geometry; the Classic menus have no such item.
+- [ ] **P2 Tablet drawers.**
+  - The tree and the Properties pane leave the splitter. They become panels that slide over the editor from the
+    left and the right.
+  - Two toolbar buttons open them, with the web's icons from `utils/web_icons.py`; a click outside or Escape
+    closes them.
+  - Tests: the editor gets the full width; both drawers open and close; an asset clicked in the drawer still
+    opens (and closes the drawer, as on the web).
+- [ ] **P3 Phone toolbar (web U2).**
+  - One row. The five actions move to the top of ☰ and come back, with their shortcuts still working.
+  - The title is hidden.
+  - Tests: the toolbar is one row at 393 and 320 px; every moved action fires from ☰; rotating (Phone ↔ Phone
+    sideways) loses nothing.
+- [ ] **P4 Object editor (web U3, U4).**
+  - A small `setCompact(on)` function in the shared Blockly page does what `?compact=1` does at load (class and
+    starting zoom), so the desktop can switch it live without reloading the workspace. The web editor keeps its
+    URL flag.
+  - The settings row folds behind **Properties ▸**.
+  - Tests: compact on in Phone and off in Computer; every setting still saves from the fold; the desktop's
+    Blockly page without the call behaves as before (the existing offscreen Blockly tests).
+- [ ] **P5 Lesson sheet (web U5).**
+  - In a Phone preview the Tutorials dock covers the editor, with **Back to the editor**, and **📖 Show the
+    lesson** appears in the status bar.
+  - The same page stays open across the switch.
+  - Tests: the sheet covers the editor and comes back on the same page; in Tablet and Computer the dock is
+    unchanged.
+- [ ] **P6 Other editors fit (D6).** Open the room, sprite, background, sound, font and script editors at 320,
+  393 and 727 x 393. Fix only what overflows or errors: minimum widths and scroll areas. Show the D6 note.
+  - Tests: each editor opens, and its main area is on screen at every device size.
+- [ ] **P7 Test Game on a phone (D7).**
+  - An engine switch that forces the on-screen buttons. It stays off in every normal export, and a test proves
+    the export is byte-identical without it.
+  - Phone Test Game: the HTML5 export in a QtWebEngine view of the game area, and a Stop that closes it.
+  - The fallback to pygame, with a reason in the status bar.
+  - Tests: the game page shows its arrows; a tapped arrow moves the player in a small project; the fallback
+    path.
+- [ ] **P8 Sideways phone (web U8).** Re-measure 727 x 393 and 568 x 320. Show the status bar only when it has
+  a message. Test: the blocks get at least 220 px of height at 727 x 393, as on the web.
+- [ ] **P9 Docs.**
+  - The Web Editor wiki page's "Web style on the desktop" section gains a short "Preview as a phone" paragraph,
+    in the nine wiki languages.
+  - A CHANGELOG entry.
+  - `docs/RELEASE_QA_CHECKLIST.md`: compare the preview with a real phone once.
+  - Publishing the wiki needs the owner's approval, as always.
+- [ ] **P10 Classroom check (a person).** A teacher shows the Phone preview on the projector; a student does web
+  lesson 2 in the preview, then on a real phone. Note what differed.
+
+## Risks and limits
+
+- **Busy code, live moves.** The toolbar, splitter and docks are rebuilt or moved while the IDE runs. This is
+  the 2026-11 startup crash's territory (a deleted toolbar that Qt's saved state still pointed at). Move
+  widgets; never delete and recreate the main toolbar. Run the real-display language-change test with a preview
+  on.
+- **Saved window state.** A preview's size and its hidden panes must never be saved as the window's normal
+  state. Leave the preview before `saveState` / `saveGeometry`, or don't save while one is on. Reopening the
+  IDE always starts in Computer.
+- **Screens and window managers.** A 1024 px tablet preview won't fit every screen (D3's clamp). A tiling
+  window manager may ignore a fixed size. High-DPI screens are fine, because sizes are logical pixels.
+- **The shared Blockly page** runs in both the desktop and the web. `setCompact` is additive, and the web keeps
+  its URL flag; a test pins both.
+- **Test Game through HTML5** can differ from pygame in the places listed in `TODO.md` (Export). In a Phone
+  preview, that is what a real phone would show, which is the point; the status bar says which engine runs.
+- **Scope.** It is a layout preview. D6 leaves five editors unshaped, and D10 is not a phone. The web's phone
+  layout for the room and drawing editors would be its own plan.
+- **Translations.** About seven new strings in 11 languages; no native speaker will have read them.
+
+## Not in scope
+
+- A phone layout for the room, sprite, background, sound, font and script editors (D6).
+- A preview in Classic (D2).
+- Reacting to the window's size outside a preview (D4).
+- Emulating real touch input, the on-screen keyboard or a browser's quirks (D10).
