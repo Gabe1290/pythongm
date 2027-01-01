@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QPushButton, QComboBox, QMessageBox, QSizePolicy,
     QTabWidget, QTextEdit
 )
-from PySide6.QtCore import Qt, Signal, QTimer
+from PySide6.QtCore import QObject, Qt, Signal, QTimer
 from PySide6.QtGui import QFont
 
 from core.logger import get_logger
@@ -31,6 +31,23 @@ BlocklyVisualProgrammingTab = None
 from ..object_editor_components import ActionListWidget, VisualScriptingArea
 from .python_code_parser import PythonToActionsParser, events_to_python
 from .sync_coordinator import SyncCoordinator, SyncSource, SyncContext
+
+
+class _ResizeWatcher(QObject):
+    """Calls back when one widget (not the whole application) gets an event."""
+
+    def __init__(self, widget, callback):
+        super().__init__(widget)
+        self._widget, self._callback = widget, callback
+        widget.installEventFilter(self)
+
+    def eventFilter(self, obj, event):
+        return self._callback(obj, event)
+
+    def stop(self):
+        self._widget.removeEventFilter(self)
+        self.setParent(None)
+        self.deleteLater()
 
 
 class ObjectEditor(BaseEditor):
@@ -644,6 +661,59 @@ class ObjectEditor(BaseEditor):
         folds it and makes the blocks compact (docs/DESKTOP_PHONE_PREVIEW_PLAN.md P4)."""
         self.properties_panel.set_wrapped(device != "computer")
         self.set_phone_preview(device in ("phone", "phone-sideways"))
+        self._set_toolbar_in_tab_row(device == "phone-sideways")
+
+    def _set_toolbar_in_tab_row(self, on: bool):
+        """A phone held sideways has little height: the editor's toolbar joins the Blocks / List bar's row,
+        at its left, as the web editor puts its tabs and that bar on one row (web U8). Whatever does not
+        fit goes into the toolbar's » menu."""
+        on = bool(on)
+        if on == getattr(self, "_toolbar_in_tab_row", False) or not hasattr(self, "toolbar"):
+            return
+        self._toolbar_in_tab_row = on
+        tabs = self.center_tabs
+        if on:
+            # In a plain holder: a tab widget lays a corner widget out at its size hint, and a toolbar's
+            # hint ignores the maximum width that keeps the tabs visible; a holder's hint respects it.
+            self._saved_left_corner = tabs.cornerWidget(Qt.Corner.TopLeftCorner)
+            self._saved_toolbar_max = self.toolbar.maximumWidth()
+            self.layout().removeWidget(self.toolbar)
+            holder = QWidget(tabs)
+            holder.setObjectName("ObjectToolbarRow")
+            row = QHBoxLayout(holder)
+            row.setContentsMargins(0, 0, 0, 0)
+            row.addWidget(self.toolbar)
+            self._toolbar_holder = holder
+            tabs.setCornerWidget(holder, Qt.Corner.TopLeftCorner)
+            self._tab_row_watcher = _ResizeWatcher(tabs, self._tab_row_resized)   # the tabs' own size
+            self._fit_toolbar_in_tab_row()
+            holder.show()
+            self.toolbar.show()
+        else:
+            holder = self._toolbar_holder
+            self._toolbar_holder = None
+            self._tab_row_watcher.stop()
+            self._tab_row_watcher = None
+            tabs.setCornerWidget(self._saved_left_corner, Qt.Corner.TopLeftCorner)
+            self.toolbar.setMaximumWidth(self._saved_toolbar_max)
+            self.layout().insertWidget(0, self.toolbar)
+            self.toolbar.show()
+            holder.setParent(None)
+            holder.deleteLater()
+
+    def _fit_toolbar_in_tab_row(self):
+        tabs = self.center_tabs
+        right = tabs.cornerWidget(Qt.Corner.TopRightCorner)
+        room = tabs.width() - tabs.tabBar().sizeHint().width() - \
+            (right.sizeHint().width() if right is not None and right.isVisible() else 0) - 8
+        self.toolbar.setMaximumWidth(max(room, 60))
+        self._toolbar_holder.updateGeometry()
+
+    def _tab_row_resized(self, obj, event):
+        from PySide6.QtCore import QEvent
+        if event.type() == QEvent.Type.Resize and getattr(self, "_toolbar_in_tab_row", False):
+            self._fit_toolbar_in_tab_row()
+        return False
 
     def set_phone_preview(self, on: bool):
         on = bool(on)

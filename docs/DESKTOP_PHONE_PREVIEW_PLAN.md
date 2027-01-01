@@ -288,8 +288,19 @@ web editor's phone rules, while still working on the student's real project.
     come from Chromium. Also fixed on the way: `test_html5_remaining_actions`'s Stop-if-no-keys test
     raced the game loop (failing about 1 run in 6 before this change); it now runs in one JavaScript
     turn. Mutation-checked, 13 of 13.
-- [ ] **P8 Sideways phone (web U8).** Re-measure 727 x 393 and 568 x 320. Show the status bar only when it has
+- [x] **P8 Sideways phone (web U8).** *Done 2027-01-01.* Re-measure 727 x 393 and 568 x 320. Show the status bar only when it has
   a message. Test: the blocks get at least 220 px of height at 727 x 393, as on the web.
+  - *Done:* measured the blocks at 148 px at 727 x 393. Two changes, both as on the web. (1) Held
+    sideways the status bar shows only while it has a message or the **📖 Show the lesson** button
+    (`_sync_status_bar`, following the bar's `messageChanged`); upright and on a computer it is unchanged.
+    (2) The object editor's toolbar joins the Blocks / List bar's row at its left, in a holder, because a
+    tab widget lays a corner widget out at its size hint and a toolbar's hint ignores its maximum width.
+    It is fitted to the room the tabs leave, on the tab widget's own resize; the rest goes into its »
+    menu. Result: blocks 230 px at 727 x 393, and 157 px at 568 x 320 (an iPhone SE sideways, above the
+    web's 144 px floor), with every tab visible. Turning upright puts the toolbar back in its own row.
+    `layout_snapshot` records where the toolbar is. Found on the way: two HTML5 exports differ by their
+    gzip timestamp (seconds), so the P7 byte-identical test now compares the pages with each payload
+    unzipped. Mutation-checked, 12 of 12.
 - [ ] **P9 Docs.**
   - The Web Editor wiki page's "Web style on the desktop" section gains a short "Preview as a phone" paragraph,
     in the nine wiki languages.

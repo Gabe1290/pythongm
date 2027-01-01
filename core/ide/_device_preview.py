@@ -154,6 +154,7 @@ class DevicePreviewMixin:
             if device in PHONE_DEVICES:
                 self._enter_lesson_sheet()
         self._preview_device = device
+        self._sync_status_bar()
         self._sync_editors()
         for name, action in getattr(self, "_preview_actions", {}).items():
             try:
@@ -615,6 +616,7 @@ class DevicePreviewMixin:
             self.close_drawer()
             sheet["frame"].raise_()
         sheet["show"].setVisible(not on)
+        self._sync_status_bar()
 
     def lesson_sheet_open(self):
         sheet = self._lesson_sheet
@@ -636,6 +638,7 @@ class DevicePreviewMixin:
             self._tutorial_dock.setWidget(panel)
             self._tutorial_dock.show()                    # a lesson opened on the phone stays open
         self.statusBar().removeWidget(sheet["show"])
+        self._sync_status_bar()
         for widget in (sheet["show"], sheet["frame"]):
             widget.setParent(None)
             widget.deleteLater()
@@ -731,3 +734,31 @@ class DevicePreviewMixin:
         if game["folder"] is not None:
             import shutil
             shutil.rmtree(game["folder"], ignore_errors=True)
+
+    # ------------------------------------------------------------------ sideways status bar (P8)
+    # Held sideways a phone has 393 px of height: as on the web (U8), the status bar shows only while it
+    # has a message or the "Show the lesson" button.
+
+    def _status_bar_needed(self):
+        bar = self.statusBar()
+        sheet = self._lesson_sheet
+        # isHidden(), not isVisibleTo(): the button is inside the bar, which may be hidden right now
+        return bool(bar.currentMessage()) or (sheet is not None and not sheet["show"].isHidden())
+
+    def _sync_status_bar(self, *_args):
+        bar = self.statusBar()
+        sideways = self._preview_device == "phone-sideways"
+        saved = getattr(self, "_status_bar_saved", None)
+        if sideways and saved is None:
+            self._status_bar_saved = bar.isVisibleTo(self)
+            bar.messageChanged.connect(self._sync_status_bar)
+        elif not sideways and saved is not None:
+            self._status_bar_saved = None
+            try:
+                bar.messageChanged.disconnect(self._sync_status_bar)
+            except (RuntimeError, TypeError):
+                pass
+            bar.setVisible(saved)
+            return
+        if sideways:
+            bar.setVisible(self._status_bar_needed())

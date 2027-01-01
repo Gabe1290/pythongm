@@ -75,6 +75,10 @@ def _editor_state(editor):
         state += [panel.isVisibleTo(editor), getattr(panel, "is_wrapped", lambda: None)(),
                   corner.objectName() if corner is not None else None,
                   blockly.is_compact() if blockly is not None and hasattr(blockly, "is_compact") else None]
+        toolbar = getattr(editor, "toolbar", None)
+        if toolbar is not None:                                # in its own row, or in the tabs' row
+            state += [toolbar.parentWidget() is editor, editor.layout().indexOf(toolbar),
+                      toolbar.maximumWidth()]
     return state
 
 

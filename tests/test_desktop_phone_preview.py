@@ -920,7 +920,8 @@ def test_a_lesson_opened_on_a_phone_covers_the_editor(make_ide, qt_app, pick_les
     bar = window.findChild(__import__("PySide6.QtWidgets", fromlist=["QToolBar"]).QToolBar, "MainToolbar")
     assert covered.top() >= bar.mapTo(window, QPoint(0, bar.height())).y()     # the toolbar stays usable
     status = window.statusBar()
-    assert covered.bottom() < status.mapTo(window, QPoint(0, 0)).y()          # so does the status bar
+    if status.isVisible():                                          # (sideways it shows only with a message)
+        assert covered.bottom() < status.mapTo(window, QPoint(0, 0)).y()      # so does the status bar
     assert not window._tutorial_panel.float_btn.isVisible()
     assert not _show_button(window).isVisible()
 
@@ -1286,7 +1287,17 @@ def test_the_phone_game_is_the_normal_export(make_ide, qt_app, game_runs, tmp_pa
     built = Path(window._phone_game["url"].toLocalFile()).read_bytes()
     exporter = HTML5Exporter()
     assert exporter.export(Path(window.current_project_path), tmp_path / "normal", {})
-    assert Path(exporter.last_output_file).read_bytes() == built        # byte-identical, no switch baked in
+    normal = Path(exporter.last_output_file).read_bytes()
+    assert _unzipped(normal) == _unzipped(built)                        # the same page: no switch baked in
+
+
+def _unzipped(page):
+    """The page with each embedded gzip payload unzipped: gzip stamps the second it was made."""
+    import base64
+    import gzip
+    import re
+    return re.sub(rb'decompressData\("([A-Za-z0-9+/=]+)"\)',
+                  lambda m: b"decompressData(" + gzip.decompress(base64.b64decode(m.group(1))) + b")", page)
     window.stop_phone_game()
 
 
@@ -1374,3 +1385,93 @@ def test_the_offline_python_copy_is_used_when_there_is_one(make_ide, qt_app, gam
     _settle(qt_app)
     assert settings == [{"offline_pyodide": True}] and window.phone_game_running()
     window.stop_phone_game()
+
+
+# --------------------------------------------------------------------------- P8 sideways phone
+
+def _blocks_height(window):
+    return _object_editor(window).blockly_tab.blockly_widget.height()
+
+
+def _tab_row_ok(editor):
+    bar = editor.center_tabs.tabBar()
+    return bar.isVisible() and bar.width() >= bar.sizeHint().width()          # no scroll arrows
+
+
+def test_sideways_the_blocks_get_the_webs_height(make_ide, qt_app):
+    window = make_ide("web")
+    _set_preview(window, "phone-sideways")
+    _settle(qt_app)
+    assert (window.width(), window.height()) == (727, 393)
+    assert _blocks_height(window) >= 220                                    # as on the web (U8)
+    editor = _object_editor(window)
+    assert editor.toolbar.parentWidget() is not editor                      # in the Blocks / List row
+    assert editor.center_tabs.isAncestorOf(editor.toolbar)
+    assert _tab_row_ok(editor)
+    assert editor.toolbar.isVisible() and editor.toolbar.width() > 150      # Save, Undo... still there
+    from PySide6.QtCore import QPoint
+    y = lambda w: w.mapTo(window, QPoint(0, w.height() // 2)).y()
+    assert abs(y(editor.toolbar) - y(editor.center_tabs.tabBar())) < 8     # one row
+
+
+def test_an_iphone_se_sideways_still_fits(make_ide, qt_app, monkeypatch):
+    import core.ide._device_preview as preview
+    monkeypatch.setitem(preview.PREVIEW_SIZES, "phone-sideways", (568, 320))
+    window = make_ide("web")
+    _set_preview(window, "phone-sideways")
+    _settle(qt_app)
+    assert (window.width(), window.height()) == (568, 320)
+    assert _blocks_height(window) >= 144                                    # the web's 9 rem
+    editor = _object_editor(window)
+    assert _tab_row_ok(editor)
+    import desktop_layout
+    assert not desktop_layout.measure(window)["parts"]["editor"]["cut_off"]
+
+
+def test_turning_the_phone_moves_the_toolbar_back(make_ide, qt_app):
+    window = make_ide("web")
+    editor = _object_editor(window)
+    _set_preview(window, "phone-sideways")
+    _settle(qt_app)
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    assert editor.toolbar.parentWidget() is editor and editor.layout().indexOf(editor.toolbar) == 0
+    from PySide6.QtCore import Qt
+    assert editor.center_tabs.cornerWidget(Qt.Corner.TopLeftCorner) is None
+    assert _tab_row_ok(editor)
+
+
+def test_sideways_the_status_bar_shows_only_with_a_message(make_ide, qt_app, pick_lesson):
+    window = make_ide("web")
+    bar = window.statusBar()
+    bar.clearMessage()
+    _set_preview(window, "phone")
+    _settle(qt_app)
+    assert bar.isVisible()                                                  # upright: unchanged
+    _set_preview(window, "phone-sideways")
+    _settle(qt_app)
+    assert not bar.isVisible()
+    blocks = _blocks_height(window)
+    bar.showMessage("Saved")
+    _settle(qt_app)
+    assert bar.isVisible()
+    bar.clearMessage()
+    _settle(qt_app)
+    assert not bar.isVisible() and _blocks_height(window) == blocks
+    window.show_tutorials()
+    _settle(qt_app)
+    window.show_lesson_sheet(False)                                         # "Show the lesson" is in it
+    _settle(qt_app)
+    bar.clearMessage()
+    _settle(qt_app)
+    assert bar.isVisible() and _show_button(window).isVisible()
+    window.show_lesson_sheet(True)
+    _settle(qt_app)
+    assert not bar.isVisible()
+    _set_preview(window, "computer")
+    _settle(qt_app)
+    assert bar.isVisible()
+    bar.showMessage("x")
+    bar.clearMessage()
+    _settle(qt_app)
+    assert bar.isVisible()                                                  # the computer keeps it
