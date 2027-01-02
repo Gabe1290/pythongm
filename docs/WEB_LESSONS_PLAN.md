@@ -151,3 +151,10 @@ titles are the desktop's Polish ones). `tests/test_web_lessons.py` runs every ch
 Pages address the student with the informal "ty" and avoid gendered past-tense forms. The editor's own words
 are used even where they are unusual (rooms are "Sale" in the tree, "poziom" in the blocks). No native
 speaker has read it.
+
+## Follow-up: Portuguese (2027-01-02)
+
+`web/lessons/pt/` holds all four lessons in Portuguese, made the same way (`toolbox.json` records `pt`;
+lesson titles are the desktop's Portuguese ones). Brazilian Portuguese with "você", because the editor's own
+Portuguese is Brazilian (Salvar, Excluir, Grade). `tests/test_web_lessons.py` runs every check on
+Portuguese as well, plus `test_portuguese_keeps_its_accents`. No native speaker has read it.

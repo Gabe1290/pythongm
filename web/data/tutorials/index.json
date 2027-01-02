@@ -379,25 +379,27 @@
    {
     "folder": "01_getting_started",
     "title": "Primeiros Passos com o PyGameMaker",
-    "description": "Aprenda o básico do IDE do PyGameMaker",
+    "description": "Aprenda o básico do editor web do PyGameMaker",
     "pages": [
      "01_welcome.html",
      "02_interface.html",
      "03_first_project.html",
      "04_next_steps.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "02_first_game",
     "title": "Seu Primeiro Jogo: Pegue a Estrela",
-    "description": "Crie um jogo simples onde você pega estrelas caindo",
+    "description": "Crie um jogo simples em que você pega as estrelas que caem",
     "pages": [
      "01_introduction.html",
      "02_moving_player.html",
      "03_falling_stars.html",
      "04_scoring.html",
      "05_finishing.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "03_pong",
@@ -408,12 +410,13 @@
      "02_paddles_and_ball.html",
      "03_goals_and_scoring.html",
      "04_score_display.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "04_breakout",
     "title": "Breakout: Quebra-Blocos",
-    "description": "Construa um jogo clássico de quebrar blocos",
+    "description": "Monte um clássico jogo de fliperama em que você quebra tijolos",
     "pages": [
      "01_introduction.html",
      "02_sprites_basic.html",
@@ -422,7 +425,8 @@
      "05_first_bricks.html",
      "06_more_bricks.html",
      "07_game_controller.html"
-    ]
+    ],
+    "web": true
    }
   ],
   "ru": [

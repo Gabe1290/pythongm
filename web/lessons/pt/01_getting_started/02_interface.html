@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        h3 { color: #34495e; font-size: 14px; }
+        .panel { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .panel-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <h2>O editor</h2>
+    <p>A página é organizada como o PyGameMaker para computador: uma barra de ferramentas no alto, o seu projeto
+      à esquerda, os editores no meio, as propriedades do que você selecionou à direita e este
+      painel de tutoriais na ponta direita. Uma barra de status embaixo mostra o que acabou de acontecer.</p>
+
+    <div class="panel">
+      <div class="panel-title">1. A barra de ferramentas</div>
+      <p>Os botões no alto são pequenas imagens. Pare o mouse sobre um deles para ver o nome.</p>
+      <ul>
+        <li><span class="ui">Novo Projeto</span> (uma folha em branco) começa um projeto vazio.</li>
+        <li><span class="ui">Abrir Projeto</span> (uma pasta) abre um projeto <code>.zip</code> que você salvou antes.</li>
+        <li><span class="ui">Salvar Projeto</span> (um disquete) baixa o seu projeto como um único arquivo <code>.zip</code>.</li>
+        <li>▶ <span class="ui">Testar Jogo</span> (o triângulo verde) roda o seu jogo na página;
+          ■ <span class="ui">Parar</span> (o quadrado vermelho) encerra o jogo.</li>
+        <li><span class="ui">Exportar como HTML5…</span> (o sinal de visto verde) cria um arquivo que qualquer pessoa pode jogar num navegador.</li>
+        <li><span class="ui">Importar imagens ou sons</span> adiciona os seus arquivos ao projeto.</li>
+        <li><span class="ui">Tutoriais</span> (o livro aberto) abre este painel.</li>
+      </ul>
+      <p>O <span class="ui">Menu</span> na ponta direita (três linhas) permite escolher o
+        <span class="ui">Idioma</span> e o <span class="ui">Tema</span> (cores claras ou escuras).</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">2. O seu projeto, à esquerda</div>
+      <p>A lista à esquerda mostra o seu projeto dividido por tipo: <strong>Sprites</strong> (imagens),
+        <strong>Sons</strong>, <strong>Planos de fundo</strong>, <strong>Objetos</strong> (as coisas do
+        seu jogo, com os seus comportamentos) e <strong>Salas</strong> (os níveis). Um pequeno triângulo fecha
+        ou abre cada tipo.</p>
+      <p>O <strong>+</strong> ao lado de <strong>Objetos</strong> ou <strong>Salas</strong> cria um
+        novo; ao lado de <strong>Sprites</strong> ou <strong>Planos de fundo</strong> permite desenhar uma imagem
+        ou importar uma. Clique num nome para abri-lo.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">3. Os editores, no meio</div>
+      <p>Tudo o que você abre ganha uma aba, ao lado da aba <span class="ui">Bem-vindo</span>:</p>
+      <ul>
+        <li>Um <strong>objeto</strong> mostra o seu sprite e as suas configurações, e depois os seus blocos.
+          <span class="ui">Blocos</span> e <span class="ui">Lista</span> mostram o mesmo
+          comportamento de duas maneiras.</li>
+        <li>Uma <strong>sala</strong> mostra o nível: escolha um objeto e clique para colocá-lo.</li>
+        <li>Um <strong>sprite</strong> ou um <strong>plano de fundo</strong> mostra a sua imagem, com ferramentas para
+          desenhar nela.</li>
+      </ul>
+      <p>Clique numa aba para voltar a ela; o <strong>×</strong> de uma aba a fecha.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">4. As propriedades, à direita</div>
+      <p>O painel <strong>Propriedades</strong> mostra o que você selecionou na lista: o nome e o tipo,
+        uma prévia e os botões <span class="ui">Renomear</span> e <span class="ui">Excluir</span>. Enquanto uma sala
+        está aberta, é ali que você define o tamanho e a cor de fundo dela.</p>
+    </div>
+
+    <div class="highlight"> <strong>O seu trabalho fica guardado:</strong> enquanto você trabalha, o seu projeto
+      fica neste navegador, mesmo se você fechar a página. Para ter uma cópia ou levá-lo para
+      outro computador, use <span class="ui">Salvar Projeto</span>. </div>
+</body>
+</html>

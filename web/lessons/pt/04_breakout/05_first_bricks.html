@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etapa 2: A primeira fileira de tijolos</h1>
+
+    <p>Agora vamos adicionar tijolos que a bola pode quebrar! Vamos usar um truque esperto chamado
+    <strong>objeto pai</strong>, para que depois, quando adicionarmos tijolos de outras cores,
+    não seja preciso mudar os blocos da bola.</p>
+
+    <h2>Crie o objeto tijolo pai</h2>
+    <p>Um objeto pai é um modelo. Todo objeto que o tem como pai conta como ele numa colisão.
+    Assim escrevemos os blocos «a bola bate num tijolo» uma <strong>única</strong> vez.</p>
+    <div class="step">
+        <ol>
+            <li>Clique no <strong>+</strong> ao lado de <strong>Objetos</strong> e chame-o de <code>obj_brick_parent</code></li>
+            <li><strong>Não é preciso sprite</strong> &mdash; ele é só um modelo e não aparece no jogo</li>
+            <li>Clique nele na lista à esquerda e marque <span class="ui">Sólido</span></li>
+        </ol>
+    </div>
+
+    <h2>Crie o objeto tijolo vermelho</h2>
+    <div class="step">
+        <ol>
+            <li>Clique no <strong>+</strong> ao lado de <strong>Objetos</strong> e chame-o de <code>obj_brick_red</code></li>
+            <li>Clique nele na lista à esquerda e escolha <code>spr_brick_red</code> na lista <strong>Sprite</strong></li>
+            <li>Escolha <code>obj_brick_parent</code> na lista <span class="ui">Pai</span></li>
+            <li>Marque <span class="ui">Sólido</span></li>
+        </ol>
+        (<code>spr_brick_red</code> já está no seu projeto: você o adicionou na Etapa 1.)
+    </div>
+
+    <div class="info">
+        <strong>Para que serve um pai?</strong> Quando a bola verifica uma colisão com
+        <code>obj_brick_parent</code>, ela também encontra <code>obj_brick_red</code> e todos os outros tijolos
+        a que daremos o mesmo pai depois. Um único evento de colisão vale para todas as cores de tijolo!
+    </div>
+
+    <h2>Adicione a colisão com os tijolos à bola</h2>
+    <div class="step">
+        Clique em <code>obj_ball</code> &mdash; você deve ver os seus 5 blocos de evento &mdash; e adicione isto:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Ao colidir com obj_brick_parent</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Inverter movimento vertical</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Destruir a outra instância</span><br>
+            <span class="block b-variables indent" data-block="score_add">Somar à pontuação <span class="num">10</span></span>
+        </div>
+        <ul>
+            <li><strong>Inverter movimento vertical</strong> (na gaveta <span class="cat">Movimento</span>) &mdash; a bola quica de volta</li>
+            <li><strong>Destruir a outra instância</strong> (na gaveta <span class="cat">Sensores</span>) &mdash; destrói
+                o tijolo, não a bola!</li>
+            <li><strong>Somar à pontuação</strong> (na gaveta <span class="cat">Variáveis</span>) &mdash; você ganha 10 pontos</li>
+        </ul>
+        <div class="highlight">Agora a bola deve ter <strong>6 blocos de evento</strong>.</div>
+    </div>
+
+    <div class="highlight">
+        <strong>Ponto-chave:</strong> a colisão é com <code>obj_brick_parent</code>, não com
+        <code>obj_brick_red</code>. Assim ela vai funcionar com todas as cores de tijolo que adicionarmos depois!
+    </div>
+
+    <h2>Adicione os tijolos à sala</h2>
+    <div class="step">
+        <ol>
+            <li>Clique em <code>room_breakout</code> na lista à esquerda</li>
+            <li>Os tijolos têm 16 pixels de altura: defina <span class="ui">Grade</span>, acima da sala, como <code>16</code></li>
+            <li>Escolha <code>obj_brick_red</code> na lista <strong>Objeto</strong> e arraste uma fileira dois
+                quadrados abaixo da parede de cima, deixando em cada ponta um espaço da largura de uma parede. Um tijolo entra a cada
+                32 pixels: onde já existe um tijolo, não é adicionado outro</li>
+        </ol>
+    </div>
+
+    <h2>Teste o seu jogo!</h2>
+    <div class="success">
+        Clique em ▶ <span class="ui">Testar Jogo</span>!
+        <ul>
+            <li>A bola deve quicar nos tijolos e destruí-los</li>
+            <li>Cada tijolo soma 10 pontos à pontuação (você vai vê-la na Etapa 4)</li>
+            <li>Tente destruir todos os tijolos!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clique em <span class="ui">Próxima</span> para adicionar mais fileiras de tijolos coloridos.
+    </div>
+</body>
+</html>

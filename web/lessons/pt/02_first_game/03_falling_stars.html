@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Etapa 2: Estrelas caindo</h1>
+
+    <p>Agora vamos fazer estrelas aparecerem no alto da tela e caírem!</p>
+
+    <h2>Crie o objeto estrela</h2>
+    <div class="step">
+        <ol>
+            <li>Clique no <strong>+</strong> ao lado de <strong>Objetos</strong> e chame-o de <code>obj_star</code></li>
+            <li>Clique nele na lista à esquerda e escolha <code>spr_star</code> na lista <strong>Sprite</strong></li>
+        </ol>
+        (Você já adicionou <code>spr_star</code> e definiu a origem dele na Etapa 1.)
+    </div>
+
+    <h2>Faça as estrelas caírem</h2>
+    <div class="step">
+        Nos blocos de <code>obj_star</code>, adicione:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Ao ser criado</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Definir velocidade vertical para <span class="num">3</span></span>
+        </div>
+        <strong>Ao ser criado</strong> fica na gaveta <span class="cat">Eventos</span>,
+        <strong>definir velocidade vertical</strong> na gaveta <span class="cat">Movimento</span>.
+        Cada estrela começa a cair com velocidade 3 assim que aparece.
+    </div>
+
+    <h2>Crie um gerador</h2>
+    <p>Precisamos de um objeto invisível que crie estrelas em posições aleatórias.</p>
+    <div class="step">
+        <ol>
+            <li>Clique no <strong>+</strong> ao lado de <strong>Objetos</strong> e chame-o de <code>obj_spawner</code></li>
+            <li>Não é preciso sprite (ele será invisível)</li>
+        </ol>
+    </div>
+
+    <h2>Programe o gerador</h2>
+    <div class="step">
+        Clique em <code>obj_spawner</code> na lista à esquerda e adicione estes blocos:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Ao ser criado</span><br>
+            <span class="block b-control indent" data-block="set_alarm">Definir alarme 0 para <span class="num">60</span> passos</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_alarm">Quando o alarme 0 tocar</span><br>
+            <span class="block b-sensing indent" data-block="instance_create">Criar obj_star em x:
+                <span class="block b-operators" data-block="math_random_int">inteiro aleatório de <span class="num">0</span> a <span class="num">600</span></span>
+                y: <span class="num">0</span></span><br>
+            <span class="block b-control indent" data-block="set_alarm">Definir alarme 0 para <span class="num">60</span> passos</span>
+        </div>
+        <ul>
+            <li><strong>Definir alarme</strong> fica na gaveta <span class="cat">Controle</span>;
+                <strong>Quando o alarme 0 tocar</strong> na gaveta <span class="cat">Eventos</span></li>
+            <li><strong>Criar obj_star em</strong> fica na gaveta <span class="cat">Sensores</span>: escolha
+                <code>obj_star</code> no bloco</li>
+            <li>Para x, arraste <strong>inteiro aleatório de 0 a 600</strong> da gaveta
+                <span class="cat">Operadores</span> para o espaço do x</li>
+        </ul>
+        O evento <strong>Ao ser criado</strong> liga um cronômetro. Quando o alarme toca (a cada segundo),
+        ele cria uma estrela numa posição x aleatória no alto da tela e liga o cronômetro de novo.
+    </div>
+
+    <h2>Coloque o gerador na sala</h2>
+    <div class="step">
+        <ol>
+            <li>Clique em <code>room_game</code> na lista à esquerda</li>
+            <li>Escolha <code>obj_spawner</code> na lista <strong>Objeto</strong> e clique em qualquer lugar
+                (ele é invisível, então o lugar não importa)</li>
+        </ol>
+    </div>
+
+    <h2>Teste o seu jogo!</h2>
+    <div class="success">
+        Clique em ▶ <span class="ui">Testar Jogo</span>!
+        <ul>
+            <li>As estrelas devem cair de posições aleatórias no alto</li>
+            <li>Mova o jogador para desviar delas ou alcançá-las</li>
+            <li>Por enquanto as estrelas atravessam o jogador &mdash; agora vamos adicionar a pegada!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Clique em <span class="ui">Próxima</span> para adicionar as colisões e a pontuação.
+    </div>
+</body>
+</html>

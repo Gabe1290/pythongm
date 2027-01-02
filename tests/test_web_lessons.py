@@ -117,7 +117,8 @@ def test_every_interface_word_is_the_editors_own(lang):
 # category and opened by clicking their name; Rename / Delete live in the Properties pane; there are no Edit / New
 # buttons on the rows any more (the tree's own menu still says Edit, but the lessons never send students there).
 GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau"), "de": ("Bearbeiten", "Neu"),
-        "es": ("Editar", "Nuevo"), "it": ("Modifica", "Nuovo"), "pl": ("Edytuj", "Nowy")}
+        "es": ("Editar", "Nuevo"), "it": ("Modifica", "Nuovo"), "pl": ("Edytuj", "Nowy"),
+        "pt": ("Editar", "Novo")}
 TOOLBAR = ("newProject", "open", "save", "play", "stop", "exportGame", "importFiles", "lessons", "menu", "theme")
 
 
@@ -175,6 +176,7 @@ def test_the_toolbox_record_covers_every_lesson_language():
     assert set(TOOLBOX["es"]) == _drawers("es") - {"Mis bloques"}
     assert set(TOOLBOX["it"]) == _drawers("it") - {"I Miei Blocchi"}
     assert set(TOOLBOX["pl"]) == _drawers("pl") - {"Moje Bloki"}
+    assert set(TOOLBOX["pt"]) == _drawers("pt") - {"Meus blocos"}
 
 
 def test_the_word_checks_catch_a_wrong_word():
@@ -278,6 +280,26 @@ def test_polish_keeps_its_diacritics():
         text = re.sub(r"<code>.*?</code>", "", re.sub(r"(?s)<style>.*?</style>", "", html))
         assert not _polish_stripped(text), (folder, page, _polish_stripped(text))
         assert re.search("[ąćęłńóśźż]", html, re.I), (folder, page)
+
+
+# Portuguese written without its accents: você typed as voce, and so on. Only words that are not also
+# another Portuguese word ("e", "esta", "la", "so" are left out).
+PORTUGUESE_STRIPPED = ("voce", "nao", "tambem", "licao", "licoes", "botao", "botoes", "posicao", "pontuacao",
+                       "direcao", "colisao", "aparencia", "variaveis", "proxima", "ate", "tres", "numero",
+                       "facil", "visivel", "solido", "entao", "aleatorio", "instancia")
+
+
+def _portuguese_stripped(text):
+    return [w for w in PORTUGUESE_STRIPPED if re.search(rf"(?<!\w){w}(?!\w)", text, re.I)]
+
+
+def test_portuguese_keeps_its_accents():
+    assert _portuguese_stripped("Voce nao clicou no botao") == ["voce", "nao", "botao"]
+    assert not _portuguese_stripped("Você não clicou no botão")
+    for folder, page, html in _pages("pt"):
+        text = re.sub(r"<code>.*?</code>", "", re.sub(r"(?s)<style>.*?</style>", "", html))
+        assert not _portuguese_stripped(text), (folder, page, _portuguese_stripped(text))
+        assert re.search("[ãáâàçéêíóôõú]", html, re.I), (folder, page)
 
 
 def test_the_panel_data_marks_web_lessons():

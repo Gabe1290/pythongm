@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,57 +10,36 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
-        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
         ol li { margin-bottom: 8px; }
-        table { border-collapse: collapse; margin: 8px 0; }
-        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
-        th { background-color: #eee; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Fase 3: Mais fileiras de blocos</h1>
+    <h1>Etapa 3: Mais fileiras de tijolos</h1>
 
-    <p>Vamos adicionar mais três fileiras de blocos coloridos! Graças ao objeto pai,
-    não precisamos mudar nada no código da bola &mdash; cada nova cor de bloco
-    herda automaticamente o comportamento de colisão.</p>
+    <p>Vamos adicionar mais três fileiras de tijolos coloridos! Graças ao objeto pai,
+    não precisamos mudar nada nos blocos da bola.</p>
 
-    <!-- ============= SPRITES ============= -->
-    <h2>Crie os novos sprites de blocos</h2>
-    <p>Crie três novos sprites. Para cada um, desenhe um retângulo sólido ou importe a imagem de exemplo:</p>
-
+    <h2>Crie os novos objetos tijolo</h2>
     <div class="step">
-        <table>
-            <tr><th>Sprite</th><th>Tamanho</th><th>Cor</th><th>Arquivo de exemplo</th></tr>
-            <tr><td><code>spr_brick_orange</code></td><td>32&times;16</td><td>Laranja</td><td><code>spr_brick_orange.png</code></td></tr>
-            <tr><td><code>spr_brick_yellow</code></td><td>32&times;16</td><td>Amarelo</td><td><code>spr_brick_yellow.png</code></td></tr>
-            <tr><td><code>spr_brick_green</code></td><td>32&times;16</td><td>Verde</td><td><code>spr_brick_green.png</code></td></tr>
-        </table>
-
-        <h3>Opção A &mdash; Desenhe você mesmo</h3>
-        <div class="option-box">
-            <p>Para cada sprite, abra o Editor de Sprites e desenhe um retângulo sólido
-            na cor correspondente. Tamanho: <strong>32&times;16 pixels</strong>.</p>
-        </div>
-
-        <h3>Opção B &mdash; Carregue os sprites de exemplo</h3>
-        <div class="option-box">
-            <p>Para cada sprite, clique com o botão direito &rarr; <strong>Importar Imagem...</strong> e selecione
-            o arquivo correspondente em <code>Tutorials/04_breakout/assets/</code>.</p>
-        </div>
-    </div>
-
-    <!-- ============= OBJECTS ============= -->
-    <h2>Crie os novos objetos de blocos</h2>
-    <p>Cada bloco usa o mesmo pai, então o código de colisão da bola funciona para todos eles.</p>
-
-    <div class="step">
-        <p>Para cada nova cor de bloco:</p>
+        Os três sprites já estão no seu projeto. Para cada nova cor de tijolo:
         <ol>
-            <li>Crie o objeto com o nome e o sprite abaixo</li>
-            <li>Defina <strong>Parent</strong> como <code>obj_brick_parent</code></li>
-            <li>Marque <strong>Solid</strong></li>
+            <li>Clique no <strong>+</strong> ao lado de <strong>Objetos</strong> e digite o nome da tabela abaixo</li>
+            <li>Clique nele na lista à esquerda e escolha o sprite dele na lista <strong>Sprite</strong></li>
+            <li>Escolha <code>obj_brick_parent</code> na lista <span class="ui">Pai</span></li>
+            <li>Marque <span class="ui">Sólido</span></li>
         </ol>
         <table>
             <tr><th>Objeto</th><th>Sprite</th><th>Pai</th></tr>
@@ -71,70 +50,56 @@
     </div>
 
     <div class="highlight">
-        <strong>Nenhuma programação necessária!</strong> Como todos os blocos compartilham o mesmo pai
-        (<code>obj_brick_parent</code>), a bola já sabe como quicar neles
-        e destruí-los. Esse é o poder dos objetos pai!
+        <strong>Não é preciso programar nada!</strong> Como todos os tijolos têm o mesmo pai
+        (<code>obj_brick_parent</code>), a bola já sabe quicar neles
+        e destruí-los. Essa é a força dos objetos pai!
     </div>
 
-    <!-- ============= UPDATE ROOM ============= -->
-    <h2>Adicione fileiras de blocos à sala</h2>
+    <h2>Adicione as fileiras de tijolos à sala</h2>
     <div class="step">
-        <ol>
-            <li>Abra <code>room_breakout</code></li>
-            <li>Organize os blocos em 4 fileiras perto do topo da sala:</li>
-        </ol>
+        Clique em <code>room_breakout</code>, deixe <span class="ui">Grade</span> em <code>16</code> e arraste uma fileira
+        de cada cor logo abaixo da anterior:
     </div>
-
     <pre>
-S T T T T T T T T T T T T T T T T T T S
-S                                     S
-S   [R][R][R][R][R][R][R][R][R][R]    S
-S   [O][O][O][O][O][O][O][O][O][O]    S
-S   [Y][Y][Y][Y][Y][Y][Y][Y][Y][Y]    S
-S   [G][G][G][G][G][G][G][G][G][G]    S
-S                                     S
-S                                     S
-S                (o)                  S
-S                                     S
-S            [==PADDLE==]             S
-D D D D D D D D D D D D D D D D D D D D
+L C C C C C C C C C C C C C C C C C C L
+L                                     L
+L   [V][V][V][V][V][V][V][V][V][V]    L
+L   [L][L][L][L][L][L][L][L][L][L]    L
+L   [A][A][A][A][A][A][A][A][A][A]    L
+L   [E][E][E][E][E][E][E][E][E][E]    L
+L                                     L
+L                (o)                  L
+L            [==RAQUETE==]            L
+Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z
 
-R = Vermelho   O = Laranja   Y = Amarelo   G = Verde</pre>
-
+V = Vermelho   L = Laranja   A = Amarelo   E = Verde</pre>
     <div class="step">
         <ul>
-            <li><strong>Primeira fileira:</strong> Blocos vermelhos (<code>obj_brick_red</code>)</li>
-            <li><strong>Segunda fileira:</strong> Blocos laranja (<code>obj_brick_orange</code>)</li>
-            <li><strong>Terceira fileira:</strong> Blocos amarelos (<code>obj_brick_yellow</code>)</li>
-            <li><strong>Quarta fileira:</strong> Blocos verdes (<code>obj_brick_green</code>)</li>
+            <li><strong>Primeira fileira:</strong> tijolos vermelhos (<code>obj_brick_red</code>, já estão lá)</li>
+            <li><strong>Segunda fileira:</strong> tijolos laranja (<code>obj_brick_orange</code>)</li>
+            <li><strong>Terceira fileira:</strong> tijolos amarelos (<code>obj_brick_yellow</code>)</li>
+            <li><strong>Quarta fileira:</strong> tijolos verdes (<code>obj_brick_green</code>)</li>
         </ul>
-        <p>Use <strong>Snap to Grid</strong> (32&times;16) para alinhamento fácil.</p>
     </div>
 
-    <div class="highlight">
-        <strong>Dica:</strong> Mantenha o tamanho dos blocos consistente (32&times;16) para que se alinhem bem em fileiras!
-    </div>
-
-    <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste seu jogo!</h1>
+    <h2>Teste o seu jogo!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
+        Clique em ▶ <span class="ui">Testar Jogo</span>!
         <ul>
-            <li>As quatro cores de blocos devem quebrar quando a bola as atinge</li>
-            <li>Cada bloco dá 10 pontos</li>
-            <li>Tente limpar todas as fileiras!</li>
+            <li>Os tijolos das quatro cores devem quebrar quando a bola bate neles</li>
+            <li>Cada tijolo vale 10 pontos</li>
+            <li>Tente eliminar todas as fileiras!</li>
         </ul>
     </div>
 
     <div class="info">
-        <strong>Desafio:</strong> Agora todos os blocos dão 10 pontos. Em um jogo clássico de Breakout,
-        as fileiras de cima valem mais porque são mais difíceis de alcançar. Poderíamos dar
-        valores de pontos diferentes para cada cor &mdash; mas primeiro, vamos adicionar um controlador
-        de jogo adequado para gerenciar vidas e exibir a pontuação!
+        <strong>Desafio:</strong> por enquanto todo tijolo vale 10 pontos. Num Breakout clássico,
+        as fileiras de cima valem mais, porque são mais difíceis de alcançar. Mas antes vamos adicionar um controlador
+        do jogo para cuidar das vidas e mostrar a pontuação!
     </div>
 
     <div class="info">
-        Clique em "Próximo" para adicionar o controlador de jogo.
+        Clique em <span class="ui">Próxima</span> para adicionar o controlador do jogo.
     </div>
 </body>
 </html>

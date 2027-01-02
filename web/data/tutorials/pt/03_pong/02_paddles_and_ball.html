@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -11,148 +11,174 @@
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
-        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
         ol li { margin-bottom: 8px; }
-        table { border-collapse: collapse; margin: 10px 0; }
-        th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
-        th { background-color: #f2f2f2; }
-
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-move { background-color: #5C81A6; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Fase 1: Raquetes e bola quicante</h1>
+    <h1>Etapa 1: Raquetes e uma bola que quica</h1>
 
-    <p>Vamos criar tudo o que precisamos para um jogo de Pong jogável!</p>
+    <p>Vamos criar tudo o que é preciso para uma partida de Pong jogável!</p>
 
-    <!-- ============= SPRITES ============= -->
-    <h2>Crie os sprites</h2>
+    <h2>Crie um novo projeto</h2>
     <div class="step">
-        <p>Crie estes 3 sprites (desenhe-os ou importe imagens):</p>
-        <table>
-            <tr><th>Sprite</th><th>Tamanho</th><th>Descrição</th></tr>
-            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>Pequeno círculo branco</td></tr>
-            <tr><td><code>spr_paddle</code></td><td>16&times;64</td><td>Retângulo alto e estreito</td></tr>
-            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Bloco cinza</td></tr>
-        </table>
+        Clique em <span class="ui">Novo Projeto</span> e chame-o de <code>Pong</code>.
     </div>
 
-    <!-- ============= OBJECTS ============= -->
+    <h2>Adicione as imagens</h2>
+    <div class="step">
+        <ol>
+            <li>Clique em <span class="ui">Adicionar as imagens desta lição</span> no alto deste painel:
+                <code>spr_ball</code>, <code>spr_paddle</code>, <code>spr_wall</code> e
+                <code>spr_goal</code> aparecem em <strong>Sprites</strong> (você vai usar
+                <code>spr_goal</code> na Etapa 2).</li>
+            <li>Clique em <code>spr_ball</code> na lista à esquerda e depois escolha
+                <span class="ui">Canto superior esquerdo</span> em <span class="ui">Origem</span> para pôr a origem no canto superior esquerdo.
+                Feche a aba dele com o <strong>×</strong>.</li>
+            <li>Faça o mesmo com <code>spr_paddle</code>, <code>spr_wall</code> e <code>spr_goal</code>.</li>
+        </ol>
+    </div>
+
     <h2>Crie os objetos</h2>
     <div class="step">
+        Clique quatro vezes no <strong>+</strong> ao lado de <strong>Objetos</strong> para criar estes objetos.
+        Depois clique em cada um na lista à esquerda e configure-o acima dos blocos dele:
         <ol>
-            <li>Crie <code>obj_wall</code> &mdash; sprite: <code>spr_wall</code>, marque <strong>Solid</strong></li>
-            <li>Crie <code>obj_paddle_left</code> &mdash; sprite: <code>spr_paddle</code>, marque <strong>Solid</strong></li>
-            <li>Crie <code>obj_paddle_right</code> &mdash; sprite: <code>spr_paddle</code>, marque <strong>Solid</strong></li>
-            <li>Crie <code>obj_ball</code> &mdash; sprite: <code>spr_ball</code>, deixe Solid <strong>desmarcado</strong></li>
+            <li><code>obj_wall</code> &mdash; Sprite <code>spr_wall</code>, marque <span class="ui">Sólido</span></li>
+            <li><code>obj_paddle_left</code> &mdash; Sprite <code>spr_paddle</code>, marque <span class="ui">Sólido</span></li>
+            <li><code>obj_paddle_right</code> &mdash; Sprite <code>spr_paddle</code>, marque <span class="ui">Sólido</span></li>
+            <li><code>obj_ball</code> &mdash; Sprite <code>spr_ball</code>, deixe <span class="ui">Sólido</span> <strong>desmarcado</strong></li>
         </ol>
     </div>
 
-    <!-- ============= LEFT PADDLE ============= -->
     <h2>Programe a raquete esquerda (Jogador 1: W/S)</h2>
     <div class="step">
-        <p>Dê um duplo clique em <code>obj_paddle_left</code> &rarr; aba <strong>Blockly</strong>.</p>
+        Clique em <code>obj_paddle_left</code> na lista à esquerda e adicione estes blocos:
         <div class="blockly-group">
-            <span class="block block-event">Teclado: W (mantida)</span><br>
-            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-num">-8</span></span>
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: W (mantida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Definir velocidade vertical para <span class="num">-8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Teclado: S (mantida)</span><br>
-            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-num">8</span></span>
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: S (mantida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Definir velocidade vertical para <span class="num">8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Teclado: nenhuma tecla</span><br>
-            <span class="block block-move block-indent">parar o movimento</span>
+            <span class="block b-events" data-block="event_keyboard_nokey">Teclado: nenhuma tecla</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Parar o movimento</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Ao colidir com obj_wall</span><br>
-            <span class="block block-move block-indent">parar o movimento</span>
+            <span class="block b-events" data-block="event_collision">Ao colidir com obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Parar o movimento</span>
         </div>
+        <ul>
+            <li><strong>Teclado (mantida)</strong>, <strong>Teclado: nenhuma tecla</strong> e
+                <strong>Ao colidir com</strong> ficam na gaveta <span class="cat">Eventos</span>; escolha a
+                tecla ou o objeto no bloco</li>
+            <li><strong>definir velocidade vertical</strong> e <strong>parar o movimento</strong> ficam na gaveta
+                <span class="cat">Movimento</span> (negativo = para cima)</li>
+        </ul>
     </div>
 
-    <!-- ============= RIGHT PADDLE ============= -->
     <h2>Programe a raquete direita (Jogador 2: setas)</h2>
     <div class="step">
-        <p>Dê um duplo clique em <code>obj_paddle_right</code> &rarr; aba <strong>Blockly</strong>. Mesma estrutura, mas teclas diferentes:</p>
+        Clique em <code>obj_paddle_right</code> e adicione os mesmos blocos, com outras teclas:
         <div class="blockly-group">
-            <span class="block block-event">Teclado: Seta para cima (mantida)</span><br>
-            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-num">-8</span></span>
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: Seta para cima (mantida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Definir velocidade vertical para <span class="num">-8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Teclado: Seta para baixo (mantida)</span><br>
-            <span class="block block-move block-indent">definir velocidade vertical para <span class="block-num">8</span></span>
+            <span class="block b-events" data-block="event_keyboard_held">Teclado: Seta para baixo (mantida)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Definir velocidade vertical para <span class="num">8</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Teclado: nenhuma tecla</span><br>
-            <span class="block block-move block-indent">parar o movimento</span>
+            <span class="block b-events" data-block="event_keyboard_nokey">Teclado: nenhuma tecla</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Parar o movimento</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Ao colidir com obj_wall</span><br>
-            <span class="block block-move block-indent">parar o movimento</span>
+            <span class="block b-events" data-block="event_collision">Ao colidir com obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Parar o movimento</span>
         </div>
     </div>
 
-    <!-- ============= BALL ============= -->
     <h2>Programe a bola</h2>
     <div class="step">
-        <p>Dê um duplo clique em <code>obj_ball</code> &rarr; aba <strong>Blockly</strong>.</p>
+        Clique em <code>obj_ball</code> e adicione estes blocos:
         <div class="blockly-group">
-            <span class="block block-event">Ao ser criado</span><br>
-            <span class="block block-move block-indent">Mover ou ângulo <span class="block-num">45</span> à velocidade <span class="block-num">6</span></span>
+            <span class="block b-events" data-block="event_create">Ao ser criado</span><br>
+            <span class="block b-motion indent" data-block="move_direction">Mover ou ângulo <span class="num">45</span> à velocidade <span class="num">6</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Ao colidir com obj_wall</span><br>
-            <span class="block block-move block-indent">Quicar</span>
+            <span class="block b-events" data-block="event_collision">Ao colidir com obj_wall</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Quicar</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Ao colidir com obj_paddle_left</span><br>
-            <span class="block block-move block-indent">Quicar</span>
+            <span class="block b-events" data-block="event_collision">Ao colidir com obj_paddle_left</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Quicar</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Ao colidir com obj_paddle_right</span><br>
-            <span class="block block-move block-indent">Quicar</span>
+            <span class="block b-events" data-block="event_collision">Ao colidir com obj_paddle_right</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Quicar</span>
         </div>
+        <ul>
+            <li><strong>Mover</strong> e <strong>Quicar</strong> ficam na gaveta <span class="cat">Movimento</span></li>
+            <li>O bloco <strong>Mover</strong> tem uma grade de setas com a seta para a direita marcada:
+                <strong>desmarque-a</strong>, digite <code>45</code> na caixa <strong>ou ângulo</strong> e
+                <code>6</code> para a velocidade. 45 quer dizer para cima e para a direita.</li>
+        </ul>
     </div>
 
-    <!-- ============= ROOM ============= -->
-    <h2>Crie a sala</h2>
+    <h2>Prepare a sala</h2>
     <div class="step">
         <ol>
-            <li>Crie uma nova sala chamada <code>room_pong</code> (640&times;480)</li>
-            <li>Posicione <code>obj_wall</code> ao longo das bordas <strong>superior e inferior</strong></li>
-            <li>Posicione <code>obj_paddle_left</code> perto da borda esquerda, centralizado verticalmente</li>
-            <li>Posicione <code>obj_paddle_right</code> perto da borda direita, centralizado verticalmente</li>
-            <li>Posicione <code>obj_ball</code> no centro da sala</li>
+            <li>Clique em <code>room0</code> na lista à esquerda, depois em <span class="ui">Renomear</span> no painel <strong>Propriedades</strong> à direita, e chame-a de <code>room_pong</code></li>
+            <li>Clique em <code>room_pong</code> na lista à esquerda</li>
+            <li>No painel <strong>Propriedades</strong> à direita, defina <strong>Largura</strong> como <code>640</code> e <strong>Altura</strong> como <code>480</code></li>
+            <li>Escolha <code>obj_wall</code> na lista <strong>Objeto</strong>. Segure o botão do mouse e
+                arraste ao longo da <strong>borda de cima</strong> e depois da <strong>borda de baixo</strong>:
+                cada quadrado da grade recebe uma parede. Se a sala não aparecer inteira, role-a para o lado
+                e arraste ao longo do resto da borda</li>
+            <li>Escolha <code>obj_paddle_left</code> e clique perto da borda esquerda, na metade da altura</li>
+            <li>Escolha <code>obj_paddle_right</code> e clique perto da borda direita, na metade da altura</li>
+            <li>Escolha <code>obj_ball</code> e clique no meio da sala</li>
         </ol>
+        Se uma parede ficar no lugar errado, clique em <span class="ui">Apagar</span> e depois na parede, ou clique na parede com o botão direito.
     </div>
 
     <pre>
-+--[WALL WALL WALL WALL WALL WALL]--+
-|                                     |
-|  [P1]                        [P2]  |
-|  [  ]         (o)            [  ]  |
-|  [  ]                        [  ]  |
-|                                     |
-+--[WALL WALL WALL WALL WALL WALL]--+</pre>
++--[PAREDE PAREDE PAREDE PAREDE PAREDE]--+
+|                                        |
+|  [J1]                           [J2]  |
+|  [  ]           (o)             [  ]  |
+|  [  ]                           [  ]  |
+|                                        |
++--[PAREDE PAREDE PAREDE PAREDE PAREDE]--+</pre>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Teste seu jogo!</h1>
+    <h2>Teste o seu jogo!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Pressione F5 para jogar!</strong></p>
+        Clique em ▶ <span class="ui">Testar Jogo</span>!
         <ul>
             <li><strong>Jogador 1:</strong> W (cima) e S (baixo)</li>
-            <li><strong>Jogador 2:</strong> Seta cima e Seta baixo</li>
-            <li>A bola quica nas paredes e raquetes</li>
-            <li>A bola sai voando pelas laterais &mdash; vamos adicionar os gols a seguir!</li>
+            <li><strong>Jogador 2:</strong> seta para cima e seta para baixo
+                (se nada acontecer, clique uma vez dentro do jogo)</li>
+            <li>A bola quica nas paredes e nas raquetes</li>
+            <li>A bola sai pelos lados &mdash; agora vamos adicionar os gols!</li>
+            <li>Clique em ■ <span class="ui">Parar</span> quando terminar</li>
         </ul>
     </div>
 
     <div class="info">
-        Clique em "Próximo" para adicionar gols e pontuação.
+        Clique em <span class="ui">Próxima</span> para adicionar os gols e a pontuação.
     </div>
 </body>
 </html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Etapa 4: Toques finais</h1>
+
+    <p>Vamos dar alguns acabamentos para o seu jogo parecer completo!</p>
+
+    <h2>Mantenha o jogador na tela</h2>
+    <div class="step">
+        Clique em <code>obj_player</code> na lista à esquerda e adicione um evento
+        <strong>A cada passo</strong> (da gaveta <span class="cat">Eventos</span>) com duas verificações:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_step">A cada passo</span><br>
+            <span class="block b-control indent" data-block="if_condition">Se minha posição x &lt; <span class="num">0</span> então</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Definir variável &nbsp;Variável: x &nbsp;Valor: 0</span><br>
+            <span class="block b-control indent" data-block="if_condition">Se minha posição x &gt; <span class="num">608</span> então</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Definir variável &nbsp;Variável: x &nbsp;Valor: 608</span>
+        </div>
+        <ul>
+            <li>O bloco <strong>Se</strong> fica na gaveta <span class="cat">Controle</span>. Escolha
+                <strong>minha posição</strong> na primeira lista dele, depois <strong>x</strong>, o sinal
+                (<code>&lt;</code> ou <code>&gt;</code>) e o número.</li>
+            <li><strong>Definir variável</strong> fica na gaveta <span class="cat">Variáveis</span>: digite
+                <code>x</code> como variável e o mesmo número como valor.</li>
+            <li>608 = largura da sala 640 &minus; largura do sprite 32. Funciona porque a origem está
+                no canto superior esquerdo (Etapa 1).</li>
+        </ul>
+        Assim o jogador não consegue sair da tela.
+    </div>
+
+    <h2>Escolha uma cor de fundo</h2>
+    <div class="step">
+        Abra <code>room_game</code> (clique nela na lista à esquerda), clique na caixa
+        <strong>Cor de Fundo</strong> no painel <strong>Propriedades</strong> e escolha um azul de céu noturno (por exemplo
+        <code>#101030</code>) ou outra cor de que você goste.
+    </div>
+
+    <div class="success">
+        <strong>Parabéns!</strong><br>
+        O seu primeiro jogo está pronto! Clique em ▶ <span class="ui">Testar Jogo</span> e pegue o máximo de estrelas que puder!
+        Depois guarde uma cópia com <span class="ui">Salvar Projeto</span>.
+    </div>
+
+    <h2>Ideias de desafios</h2>
+    <div class="info">
+        Quer ir além? Experimente estas ideias:
+        <ul>
+            <li>Adicione vidas &mdash; perca uma vida quando uma estrela chegar ao fundo</li>
+            <li>Faça as estrelas caírem mais rápido conforme a pontuação sobe</li>
+            <li>Adicione estrelas de cores diferentes que valem pontos diferentes</li>
+            <li>Adicione um objeto «malvado» (uma bomba) que encerra o jogo se você pegá-lo</li>
+            <li>Adicione um som quando você pega uma estrela (<span class="ui">Importar imagens ou sons</span>,
+                depois um bloco da gaveta <span class="cat">Som</span>)</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>E agora?</strong> Escolha <strong>Pong Clássico: Jogo de Dois Jogadores</strong> na lista
+        no alto deste painel.
+    </div>
+</body>
+</html>
