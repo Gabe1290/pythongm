@@ -86,7 +86,7 @@ class AssetTreeWidget(QTreeWidget):
         self.setMinimumWidth(200)
 
         # Extended (not Single) so Ctrl/Shift-click can multi-select for
-        # bulk delete (docs/ASSET_MANAGER_PLAN.md Tier 3). Drag/drop
+        # bulk delete (docs/ASSET_MANAGER_PLAN.md (deleted) Tier 3). Drag/drop
         # reordering (dragMoveEvent/dropEvent above) only ever looks at
         # currentItem(), which Qt keeps tracking correctly under Extended
         # selection too, so this doesn't change single-item drag behavior.
@@ -251,7 +251,7 @@ class AssetTreeWidget(QTreeWidget):
             ("rooms", self.tr("Rooms")),
             # Extension categories (core/ide_extension_points) slot here —
             # "Playgrounds" (extensions/thymio) is one of these now, not a
-            # static entry (docs/THYMIO_EXTENSION_PLAN.md, Stage C5).
+            # static entry (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage C5).
             *[(c.plural, c.label) for c in get_asset_tree_categories()],
             "separator",  # Second separator
             ("scripts", self.tr("Scripts")),
@@ -448,7 +448,7 @@ class AssetTreeWidget(QTreeWidget):
 
         logger.debug(f"Is category: {item.is_category}")
 
-        # Multi-select bulk delete (docs/ASSET_MANAGER_PLAN.md Tier 3):
+        # Multi-select bulk delete (docs/ASSET_MANAGER_PLAN.md (deleted) Tier 3):
         # if 2+ non-category items are selected and the right-clicked item
         # is one of them, show a reduced menu with just the bulk action
         # instead of the full single-item menu below (which assumes
@@ -928,7 +928,7 @@ class AssetTreeWidget(QTreeWidget):
         """Delete every selected (non-category) asset with ONE combined
         confirmation, instead of AssetOperations.delete_asset's own
         per-item dialog popping up once per selected item — Tier 3 of
-        docs/ASSET_MANAGER_PLAN.md. Each item still goes through the
+        docs/ASSET_MANAGER_PLAN.md (deleted). Each item still goes through the
         exact same trash-backed deletion
         (AssetOperations.delete_asset_confirmed) as a single delete.
         """
@@ -966,7 +966,7 @@ class AssetTreeWidget(QTreeWidget):
 
     def bulk_rename_selected(self):
         """Rename every selected (non-category) asset in one dialog --
-        docs/ASSET_MANAGER_PLAN.md's deliberately-deferred batch rename,
+        docs/ASSET_MANAGER_PLAN.md's (deleted) deliberately-deferred batch rename,
         the "different UI shape than delete's uniform 'remove all of
         these'" item: each asset needs its OWN new name, so the dialog
         shows one editable row per asset (pre-filled with its current

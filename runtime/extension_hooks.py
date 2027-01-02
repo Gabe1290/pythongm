@@ -90,7 +90,7 @@ def render_room(room, screen) -> bool:
 # A room renderer replaces the whole top-down pass. Some features instead
 # want one ordinary instance in an otherwise ordinary room to get extra
 # drawing -- a simulated robot body with its on-screen buttons, say
-# (docs/THYMIO_EXTENSION_PLAN.md, Stage 0.2). The engine draws the room
+# (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage 0.2). The engine draws the room
 # normally, then offers every instance of the current room to each overlay,
 # in screen space (no view offset -- matches where the engine composites
 # HUD/GUI layers), before the draw_gui pass. An overlay decides for itself
@@ -148,7 +148,7 @@ def run_instance_overlays(instance, screen) -> None:
 # Input hooks: see raw keyboard/mouse input before the engine's own dispatch.
 #
 # A simulated robot has on-screen buttons a player clicks, and keyboard keys
-# that map to those buttons (docs/THYMIO_EXTENSION_PLAN.md, Stage 0.3).
+# that map to those buttons (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage 0.3).
 # Neither is an authored keyboard/mouse EVENT, so actions can't express it.
 # An extension declares a dict of optional callables:
 #
@@ -244,7 +244,7 @@ def run_mouse_up(game_runner, button: int, x: int, y: int) -> bool:
 # Instance-created hooks: attach per-instance state when a room builds an
 # instance. A simulated robot needs its simulator to exist before the
 # instance's create event can run its first robot action
-# (docs/THYMIO_EXTENSION_PLAN.md, Stage B3). Runs once per instance, right
+# (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage B3). Runs once per instance, right
 # after GameRoom constructs it from the room's instance data (not for
 # instances an action creates later -- the engine never attached robot
 # state to those either).
@@ -297,7 +297,7 @@ def run_instance_created(instance, instance_data, room) -> None:
 # currently being drawn. Some extensions need something different: code that
 # must run exactly once per frame regardless of what actions the game author
 # wrote — LAN multiplayer's broadcast/apply-inbound being the motivating case
-# (docs/MULTIPLAYER_LAN_PLAN.md Phase 0). Block World's gravity feature
+# (docs/MULTIPLAYER_LAN_PLAN.md (deleted) Phase 0). Block World's gravity feature
 # (Tier 7a) worked around not having this by requiring the author to bind an
 # `apply_gravity` action in Step -- workable for a per-object physics
 # feature an author opts an object into, but not for something that must run
@@ -316,7 +316,7 @@ def run_instance_created(instance, instance_data, room) -> None:
 # knows about: "before_step" (top of the frame, before begin-step/alarm/step
 # events), "after_collision" (after movement and collision events, before
 # end-step/destroy -- where a simulated device advances its physics and
-# fires its sensor events, docs/THYMIO_EXTENSION_PLAN.md Stage A5) or
+# fires its sensor events, docs/THYMIO_EXTENSION_PLAN.md (deleted) Stage A5) or
 # "after_update" (after movement/collision/destroy cleanup, right before the
 # frame is drawn). Named phases rather than a single generic "runs once a
 # frame" hook, because WHEN in the frame a hook runs is load-bearing for

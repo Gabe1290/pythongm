@@ -1,6 +1,6 @@
 // Project-file format-version guard: a port of core/project_format.py.
 // A project saved by a newer format than this build understands is refused
-// before anything can load it and later save over it (docs/extension_compat_2_0/PLAN.md, Task 1).
+// before anything can load it and later save over it (docs/extension_compat_2_0/PLAN.md (deleted), Task 1).
 // tests/test_web_skeleton.py pins SUPPORTED_FORMAT and the parsing rules to the Python original.
 
 export const SUPPORTED_FORMAT = [1, 9];

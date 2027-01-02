@@ -16,8 +16,8 @@ health bar at all times.
 That HUD is the reason this sample exists. Until 2026-07-20 the engine drew the
 first-person view and then stopped, so a raycast game's score and lives appeared
 only in the desktop window caption — invisible on the HTML5 and Kivy exports.
-See [`docs/RAYCAST_HUD_PLAN.md`](../../docs/RAYCAST_HUD_PLAN.md) for that work
-and [`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) for the engine.
+See [`docs/RAYCAST_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_HUD_PLAN.md) for that work
+and [`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) for the engine.
 
 A complete two-level game: cross each maze in first person, collect every gem
 while surviving the monsters, and reach the gem-gated exit — the first (warm
@@ -76,7 +76,7 @@ is still worth exploring.
 
 **Not implemented (deliberate):** fog of war, a rotating/heading-up mode, and
 showing items or enemies. See
-[`docs/RAYCAST_MINIMAP_PLAN.md`](../../docs/RAYCAST_MINIMAP_PLAN.md) for why
+[`docs/RAYCAST_MINIMAP_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_MINIMAP_PLAN.md) for why
 each was left out.
 
 **`obj_hud` is `visible: true`, and that matters.** GameMaker does not run an

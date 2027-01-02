@@ -1,6 +1,6 @@
 """Regression tests for Thymio choice-param labels (audit M1).
 
-docs/FULL_AUDIT_2026-06-11.md: sensor_index / sound_id choice options are
+docs/FULL_AUDIT_2026-06-11.md (deleted): sensor_index / sound_id choice options are
 persisted as their full label string ("2 - Front Center", "0 - Startup")
 because the GM80 action dialog saves widget.currentText(). The simulator's
 _parse_value int()-parsed that and fell through to 0, so every non-default

@@ -85,7 +85,7 @@ class DialogsMixin:
             logger.debug(f"   Enabled categories: {', '.join(new_config.enabled_categories)}")
 
     # configure_thymio moved to extensions/thymio/tools_menu.py
-    # (docs/THYMIO_EXTENSION_PLAN.md, Stage G).
+    # (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G).
 
     def refresh_event_panels_config(self):
         """Refresh configuration in all open object editors (events panel + blockly)"""
@@ -115,7 +115,7 @@ class DialogsMixin:
 
     # toggle_thymio_tab, show_thymio_playground, show_thymio_event_selector,
     # show_thymio_action_selector moved to extensions/thymio/tools_menu.py
-    # (docs/THYMIO_EXTENSION_PLAN.md, Stage G).
+    # (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G).
 
     def validate_project(self):
         """Validate project structure and assets"""
@@ -181,7 +181,7 @@ class DialogsMixin:
         dialog.exec()
 
     def show_unused_assets_dialog(self):
-        """Open the Unused Assets dialog (Tier 4, docs/ASSET_MANAGER_PLAN.md)
+        """Open the Unused Assets dialog (Tier 4, docs/ASSET_MANAGER_PLAN.md, deleted)
         to review and trash assets nothing references."""
         if not self.current_project_path or not self.project_manager.asset_manager:
             QMessageBox.information(
@@ -207,7 +207,7 @@ class DialogsMixin:
                 self.tr("Moved {0} unused asset(s) to Trash").format(dialog.deleted_count))
 
     def clean_project(self):
-        """Tier 1 of docs/CLEAN_PROJECT_PLAN.md: sweep orphaned *.tmp
+        """Tier 1 of docs/CLEAN_PROJECT_PLAN.md (deleted): sweep orphaned *.tmp
         atomic-write siblings from the project directory. Unlike asset
         deletion, these never go through the Trash — a .tmp file is never
         the authoritative copy of anything, so permanent removal is
@@ -239,7 +239,7 @@ class DialogsMixin:
             )
 
     def show_orphaned_files_dialog(self):
-        """Open the Orphaned Files dialog (Tier 3, docs/CLEAN_PROJECT_PLAN.md)
+        """Open the Orphaned Files dialog (Tier 3, docs/CLEAN_PROJECT_PLAN.md, deleted)
         to review and trash physical asset files nothing references."""
         if not self.current_project_path or not self.project_manager.asset_manager:
             QMessageBox.information(

@@ -1,7 +1,7 @@
 """Asset Manager batch rename — TODO.md's "Asset Manager: batch rename
 was deliberately deferred as its own feature, never built."
 
-docs/ASSET_MANAGER_PLAN.md scoped this out of Tier 3 (bulk delete) as "a
+docs/ASSET_MANAGER_PLAN.md (deleted) scoped this out of Tier 3 (bulk delete) as "a
 different UI shape than delete's uniform 'remove all of these'" --
 unlike delete, each renamed asset needs its OWN new name. BatchRenameDialog
 (widgets/asset_tree/asset_dialogs.py) shows one editable row per selected

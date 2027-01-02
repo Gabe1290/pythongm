@@ -1,6 +1,6 @@
 """AssetOperations.delete_asset's confirmation dialog now warns about
 existing usages — DEFERRED_ITEMS_PLAN.md item 10 (Asset Manager) Tier 1.
-See docs/ASSET_MANAGER_PLAN.md.
+See docs/ASSET_MANAGER_PLAN.md (deleted).
 
 Before this, deleting a still-referenced sprite/sound/object/background
 gave a generic "this will permanently remove it" confirmation with no

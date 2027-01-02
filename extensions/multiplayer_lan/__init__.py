@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LAN multiplayer.
 
-v1 (docs/MULTIPLAYER_LAN_PLAN.md): authoritative-host position sync over
+v1 (docs/MULTIPLAYER_LAN_PLAN.md, deleted): authoritative-host position sync over
 TCP -- "see where the other player is", spectator-only.
 
 v2 Tier A (docs/MULTIPLAYER_LAN_V2_PLAN.md): a shared-variable blackboard,

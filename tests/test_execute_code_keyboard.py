@@ -1,6 +1,6 @@
 """Regression tests for keyboard.check() / self in execute_code (audit M20).
 
-docs/FULL_AUDIT_2026-06-11.md: the if_condition 'key_pressed' generator
+docs/FULL_AUDIT_2026-06-11.md (deleted): the if_condition 'key_pressed' generator
 emits `if keyboard.check("space"):`, but the execute_code exec namespace
 had no `keyboard` binding (nor `self`). The parser can't re-parse a generic
 if back into the structured action, so after one Edit Custom Code round

@@ -286,7 +286,7 @@ class ObjectEditor(BaseEditor):
         self.events_tab_widget.addTab(standard_tab, self.tr("Standard"))
 
         # Extension panels (core/ide_extension_points): one extra tab each --
-        # the Thymio tab is one of these now (docs/THYMIO_EXTENSION_PLAN.md,
+        # the Thymio tab is one of these now (docs/THYMIO_EXTENSION_PLAN.md (deleted),
         # Stage E), registered via PLUGIN_OBJECT_EDITOR_PANELS instead of
         # being built here by name.
         self._extension_panels = {}

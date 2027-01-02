@@ -1,6 +1,6 @@
 """Structured draw_* actions (draw_rectangle/ellipse/circle/line/arrow/
 variable/health_bar/background) have codegen on the Kivy and HTML5 export
-targets (TODO.md / docs/DEFERRED_ITEMS_PLAN.md follow-up #2).
+targets (TODO.md / docs/DEFERRED_ITEMS_PLAN.md (deleted) follow-up #2).
 
 Before this fix these 8 actions hit each target's "unknown action" default
 and silently no-op'd when exported — an author using the built-in draw

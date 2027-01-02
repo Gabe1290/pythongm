@@ -8,7 +8,7 @@ Audio category via registerCustomBlocks" (that path reads ACTION_TYPES, so it
 produced nothing). Users could not add audio actions from the editor.
 
 ensure_plugins_loaded() is now the single load point for both. See
-docs/RAYCAST_EXTENSION_PLAN.md Stage A1 — this is the foundation for moving
+docs/RAYCAST_EXTENSION_PLAN.md (deleted) Stage A1 — this is the foundation for moving
 optional features (starting with raycast) into extensions.
 """
 import sys

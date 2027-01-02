@@ -16,21 +16,15 @@ history, so keeping them around was pure clutter. Full history (every
 file, byte-for-byte, at the commit that removed it) is still in `git
 log` if anyone ever needs the original text.
 
-**One accepted trade-off from the deletion:** ~140 comments across the
-live codebase (`extensions/`, `export/`, `runtime/`, several test
-docstrings) point at specific deleted docs for design rationale — e.g.
-`extensions/raycast_2_5d/__init__.py` used to say "see
-`docs/RAYCAST_EXTENSION_PLAN.md`." Those comments now name a file that
-no longer exists on disk (still recoverable via `git log -- docs/
-<name>.md`). Rewriting all ~140 was judged out of scope for a docs
-cleanup — the comments' own surrounding prose still explains the *why*
-inline in the vast majority of cases; only the "go read more" pointer is
-stale. Fix a given one in passing if you're already editing that file,
-not as a standalone sweep. The usual fix: keep the name, say it was deleted, and give
-the command that prints it -- `git show 0fc511da^:docs/<name>.md` for the 57
-deleted on 2026-09-02 (a doc deleted later: `git log --diff-filter=D -1 --
-docs/<name>.md` gives its commit). First done that way in
-`extensions/block_world/renderer.py` (2026-12-28).
+**References to the deleted docs (fixed 2027-01-02).** Comments, docstrings and
+example guides still named the deleted docs for design rationale (528 references in
+271 files, far more than the "~140" first guessed). Each one in code now says
+"(deleted)", each link in an example guide points at the file's last version on
+GitHub, and `docs/DELETED_DOCS.md` lists every such doc with its link and the
+`git show <commit>^:docs/<name>.md` command that prints it.
+`tests/test_deleted_doc_references.py` fails on a new unmarked reference, or one to a
+doc that never existed. When you delete another doc that code still names, add it to
+the index and mark the references.
 
 ---
 
@@ -412,7 +406,9 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 `RAYCAST_CEILINGS_TELEPORT_PLAN.md` · `RAYCAST_ELEVATORS_PLAN.md` ·
 `RAYCAST_TUTORIALS_PLAN.md` · `THYMIO_PANEL_I18N_PLAN.md` ·
 `TUTORIAL_16_FRUIT_BASKET_PLAN.md` · `TUTORIAL_HANDOUTS_PLAN.md` ·
-`OPEN_WORK_2026-11-22.md` (all ticked) · `POLISH_I18N_PLAN.md` (P2.4 done
+`OPEN_WORK_2026-11-22.md` (all ticked) · `BLOCK_WORLD_PERF_PLAN.md` and its follow-up
+`BLOCK_WORLD_SPEED_PLAN_2026-12.md` (closed 2026-12-30: frame reuse shipped, far-away detail and
+Phase 3 measured and rejected; block_world_1 and 3 at 10 / 160, block_world_2 at 8 / 128) · `POLISH_I18N_PLAN.md` (P2.4 done
 2026-12-25) ·
 `WIKI_TUTORIAL_SCREENSHOTS_PLAN.md`.
 
@@ -441,11 +437,8 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 - `AUTO_UPDATE_PLAN.md` — U12 (item 10).
 - `MULTIPLAYER_LAN_V2_PLAN.md`, `MULTIPLAYER_FILE_EXCHANGE_PLAN.md` — real
   two-machine QA only (items 1 and 7).
-- `NOW_PLAN_2026-09-06.md` — A3.3 (Block World fps, on hold) and B1–B6 (manual
-  checks, all also in `RELEASE_QA_CHECKLIST.md`).
-- `BLOCK_WORLD_PERF_PLAN.md` — Phase 2 finished (2.1 rejected, 2.2 done); its follow-up is
-  `BLOCK_WORLD_SPEED_PLAN_2026-12.md`, closed 2026-12-30 (frame reuse shipped; block_world_1 and 3
-  back at 10 / 160, block_world_2 stays at 8 / 128).
+- `NOW_PLAN_2026-09-06.md` — B1–B6 only (manual checks, all also in `RELEASE_QA_CHECKLIST.md`);
+  A3.3 (Block World fps) was ticked 2026-12-25.
 - `RELEASE_QA_CHECKLIST.md` — the standing manual pass (55 unticked).
 - `WEB_IDE_LITE_PLAN.md` — a browser-only editor for juniors/beginners (`web/`). W0–W13 done
   2026-12-14 (editors, Play, export, lessons 1–4, ten languages, tutorial round-trip, hosting docs).

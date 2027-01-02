@@ -1,5 +1,5 @@
 """IDE-chrome extension points (core/ide_extension_points) —
-docs/THYMIO_EXTENSION_PLAN.md Stage 0.5. Proven with DUMMY contributions
+docs/THYMIO_EXTENSION_PLAN.md (deleted) Stage 0.5. Proven with DUMMY contributions
 against the real PyGameMakerIDE constructed offscreen (no pytest-qt),
 matching tests/test_asset_type_registry.py's pattern.
 """

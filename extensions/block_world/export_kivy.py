@@ -1,5 +1,5 @@
 """Kivy export contribution of the Block World extension (Phase 6 Unit 9 of
-docs/VOXEL_WORLD_PLAN.md).
+docs/VOXEL_WORLD_PLAN.md, deleted).
 
 SCENE_CODE is class-body Python (4-space-indented methods/attributes) that
 KivyExporter._inject_extension_scene_code drops into every generated scene
@@ -10,7 +10,7 @@ mechanism).
 
 A faithful port of extensions/block_world/state.py + renderer.py +
 handlers.py + hud.py. All three face orientations are real per-pixel
-textures (side: Tier 4a; top/bottom: Tier 4b, docs/DEFERRED_GAPS_2026_PLAN.md),
+textures (side: Tier 4a; top/bottom: Tier 4b, docs/DEFERRED_GAPS_2026_PLAN.md, deleted),
 falling back to the precomputed BLOCK_FACE_COLORS table only when a texture
 hasn't loaded, `wall_textured` is off, or (top/bottom) `top_cast_res` is 0.
 Only the _fully_covers early-out (a pure perf shortcut) remains scoped out.
@@ -209,7 +209,7 @@ SCENE_CODE = '''\n    # Precomputed per-block-type average face colors (see
         self._bw_mark_chunk_present(x, y)
 
     # --- Tier 7e Phase 2/3 procedural terrain
-    # (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md) -- an independent Python
+    # (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted) -- an independent Python
     # port of state.py's generate_chunk/ensure_chunks_loaded, NOT required
     # to produce numerically identical terrain to desktop or the HTML5
     # port (the plan's own recommendation: internally consistent

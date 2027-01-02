@@ -11,8 +11,8 @@ Onde `raycast_1` é um pequeno corredor derivado de maze_1 que ensina
 *a visão em primeira pessoa em si*, `raycast_2` é um **labirinto
 maior com coisas acontecendo na visão 3D** — gemas colecionáveis, um
 inimigo em patrulha, e uma saída bloqueada por gemas. Veja
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) para o
-motor e [`docs/RAYCAST_2_SAMPLE_PLAN.md`](../../docs/RAYCAST_2_SAMPLE_PLAN.md)
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) para o
+motor e [`docs/RAYCAST_2_SAMPLE_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_SAMPLE_PLAN.md)
 para o design e o plano de unidades desta amostra.
 
 Um jogo completo de dois níveis: navegue cada labirinto em primeira

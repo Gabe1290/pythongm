@@ -18,7 +18,7 @@ per una barra DOOM:
   contatore chiavi — tutto da normali comandi di disegno, così si
   rende su desktop, HTML5 e nativo (Kivy) allo stesso modo.
 
-Vedi [`docs/RAYCAST_DOOM_HUD_PLAN.md`](../../docs/RAYCAST_DOOM_HUD_PLAN.md)
+Vedi [`docs/RAYCAST_DOOM_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_DOOM_HUD_PLAN.md)
 per l'ingegneria, e [`raycast_3`](../raycast_3/README.md) per
 l'alternativa HUD d'angolo che questo livello deliberatamente non
 retrofit.

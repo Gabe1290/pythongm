@@ -1,6 +1,6 @@
 """Regression tests for Kivy export code-generation bugs.
 
-Registry: docs/FULL_AUDIT_2026-06-11.md (High findings H6-H9).
+Registry: docs/FULL_AUDIT_2026-06-11.md (deleted) (High findings H6-H9).
 Each test compiles the generated code — the audit's core failure mode was
 exported games that die with SyntaxError/IndentationError at import.
 """

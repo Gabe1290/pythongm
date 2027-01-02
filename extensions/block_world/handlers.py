@@ -47,7 +47,7 @@ def _valid_input_slot(ae, instance, parameters, slot):
     return (raw_type, count)
 
 
-# Jump mechanic (Tier 7a, docs/DEFERRED_GAPS_2026_PLAN.md). Tuning defaults
+# Jump mechanic (Tier 7a, docs/DEFERRED_GAPS_2026_PLAN.md, deleted). Tuning defaults
 # in cells/step (cells/step^2 for gravity) -- a game-feel choice, freely
 # overridden per project via enable_block_world_view's `gravity` param and
 # jump's own `speed` param. DEFAULT_JUMP_SPEED^2 / (2*DEFAULT_GRAVITY) gives
@@ -762,7 +762,7 @@ class PluginExecutor:
             # Camera height in cells (Phase 3's two-block-tall body by
             # default). Was previously read everywhere with this same
             # fallback but never actually written here, so no authored
-            # action could ever change it -- see docs/VOXEL_WORLD_PLAN.md.
+            # action could ever change it -- see docs/VOXEL_WORLD_PLAN.md (deleted).
             "eye_height": _num("eye_height", DEFAULT_EYE_HEIGHT),
             # Tier 7a jump mechanic. 0 (default) = every project that
             # predates Tier 7a: move_and_collide's original instant-footing

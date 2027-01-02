@@ -111,7 +111,7 @@ def test_obj_splat_json_zeroes_gravity_on_create():
     # project.json's embedded copy must stay in lockstep (GameRunner's
     # loader prefers the standalone file, but the embedded one is what the
     # IDE shows/re-saves from until the object is next touched -- a drift
-    # here is exactly the class of bug docs/CODE_AUDIT.md's manifest-ify
+    # here is exactly the class of bug docs/CODE_AUDIT.md's (deleted) manifest-ify
     # TODO warns about).
     project = json.loads(
         (REPO_ROOT / "examples" / "plateforme_3" / "project.json").read_text(encoding="utf-8")

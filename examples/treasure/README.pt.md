@@ -17,8 +17,8 @@ estados ao estilo GM de **"perseguição / power-up / fuga"** através
 de seus objetos. Foi uma das duas amostras removidas na rc.12 por
 bugs de importação GMK e **readicionada após o endurecimento do
 importador** (16/07/2026); veja
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-e [`../../docs/treasure_testing_pass.md`](../../docs/treasure_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+e [`../../docs/treasure_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/treasure_testing_pass.md).
 
 **Som e música:** 6 efeitos sonoros são incluídos (coleta, pílula de
 poder, comer-monstro, morte, …). Uma faixa legada da era GM8

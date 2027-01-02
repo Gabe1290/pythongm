@@ -1,6 +1,6 @@
 """Regression tests for ThymioConfigDialog preset_name (audit M14).
 
-docs/FULL_AUDIT_2026-06-11.md: unlike its twin BlocklyConfigDialog,
+docs/FULL_AUDIT_2026-06-11.md (deleted): unlike its twin BlocklyConfigDialog,
 ThymioConfigDialog never set config.preset_name when customizing — neither
 the _apply_thymio_* presets / select_none nor the base _on_revert_to_custom
 hook touched it. So after customizing Thymio blocks and saving, the config

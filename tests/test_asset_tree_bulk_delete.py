@@ -1,5 +1,5 @@
 """AssetTreeWidget bulk multi-select delete — Tier 3 of
-docs/ASSET_MANAGER_PLAN.md. Real offscreen QApplication + a real
+docs/ASSET_MANAGER_PLAN.md (deleted). Real offscreen QApplication + a real
 ProjectManager/AssetManager against a real temp project directory
 (matching tests/test_asset_tree_state_sync.py's "project" fixture), so
 the deletion actually round-trips through the live model and lands in

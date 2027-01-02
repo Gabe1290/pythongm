@@ -2,12 +2,12 @@
 2026-08-10 unfinished-translation batch (commit 3928e32).
 
 Found while cross-checking German against Italian for
-docs/I18N_UNFINISHED_2026-08-10.md unit 3/7: `pygm2_de_core.ts` had four
+docs/I18N_UNFINISHED_2026-08-10.md (deleted) unit 3/7: `pygm2_de_core.ts` had four
 <translation> values passed through XML-escaping TWICE (e.g. the real
 '&' character in "Export &Aseba (Thymio) code..." was written as the
 literal text "&amp;amp;exportieren" instead of "&amp;exportieren"). This
 is exactly the double-escaping landmine already documented in
-docs/I18N_UNFINISHED_2026-08-10.md and CLAUDE.md's zh session note: it
+docs/I18N_UNFINISHED_2026-08-10.md (deleted) and CLAUDE.md's zh session note: it
 passes XML validity and `lrelease` silently, and only shows up as a
 literal "&lt;h3&gt;"/"&amp;exportieren" string at runtime instead of a
 real HTML heading / mnemonic ampersand.

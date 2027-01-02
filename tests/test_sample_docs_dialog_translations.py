@@ -1,4 +1,4 @@
-"""Regression for docs/DEFERRED_GAPS_2026_PLAN.md Tier 2.1: pt/ja/zh were
+"""Regression for docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 2.1: pt/ja/zh were
 each missing the entire SampleDocsDialog translation context (3 messages)
 plus the "Sample guides" WelcomeTab button label -- confirmed via a real
 context diff against pygm2_fr.ts, not the originally-logged "26 of 48"

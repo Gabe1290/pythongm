@@ -112,8 +112,8 @@ decode fully transparent), GM's Sleep action being mis-mapped to a conditional,
 question-chain conditional scoping, `nokey`-vs-step event order (conveyors),
 `destroy_at_position` bounding-box semantics (bombs destroying walls), and the
 `execute_script` action having no editor UI. See
-`docs/GMK_IMPORTER_HARDENING_PLAN.md` and the per-sample testing passes
-`docs/treasure_testing_pass.md` / `docs/maze_4_testing_pass.md`. `maze_4`
+[`docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md) and the per-sample testing passes
+[`docs/treasure_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/treasure_testing_pass.md) / [`docs/maze_4_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/maze_4_testing_pass.md). `maze_4`
 carries one documented gameplay hand-patch (`snap_to_grid` on `obj_person`'s
 wall collisions — pygm2 slide-to-contact vs GM revert-on-block, the `maze_1`
 precedent); `treasure` needed none.

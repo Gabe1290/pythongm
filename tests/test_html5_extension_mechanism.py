@@ -1,4 +1,4 @@
-"""HTML5 extension mechanism — Stage C, unit C1a (docs/RAYCAST_EXTENSION_PLAN.md).
+"""HTML5 extension mechanism — Stage C, unit C1a (docs/RAYCAST_EXTENSION_PLAN.md, deleted).
 
 engine.js gains a generic extension seam mirroring the desktop
 runtime/extension_hooks + plugin action registry: an extension ships an

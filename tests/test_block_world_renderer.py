@@ -1,5 +1,5 @@
 """Regression tests for the Block World renderer (Phase 2a of
-docs/VOXEL_WORLD_PLAN.md).
+docs/VOXEL_WORLD_PLAN.md, deleted).
 
 Mirrors tests/test_raycast_view.py's structure and MockRoom/MockGameRunner
 action-dispatch pattern, but the hit-test itself is genuinely different

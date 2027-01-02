@@ -2,7 +2,7 @@
     "name": "Thymio Robot",
     "version": "0.1.0",
     "author": "PyGameMaker",
-    "description": "Thymio educational-robot programming: simulator, playground arenas, robot events/actions, Aseba (.aesl) export and Open Roberta import. Being moved out of core stage by stage -- see docs/THYMIO_EXTENSION_PLAN.md.",
+    "description": "Thymio educational-robot programming: simulator, playground arenas, robot events/actions, Aseba (.aesl) export, Send to Thymio and Open Roberta import.",
     "enabled": true,
     "ui_toggle": {"config_key": "show_thymio_tab", "default": false},
     "provides_actions": [

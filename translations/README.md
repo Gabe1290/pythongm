@@ -31,13 +31,13 @@ Reflects what's actually compiled as of 2026-08-09 (`ls translations/*.qm`):
 - Spanish (es) - `pygm2_es.qm` (monolithic)
 - Portuguese (pt) - `pygm2_pt.qm` (monolithic) - fully translated as of
   2026-08-08 (1369/1369 real distinct UI strings; see
-  `docs/I18N_CLEANUP_2026-08-06.md` Section H). The old pre-`pygm2`
+  [`docs/I18N_CLEANUP_2026-08-06.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/I18N_CLEANUP_2026-08-06.md) Section H). The old pre-`pygm2`
   `pygamemaker_pt.ts` stub (289 entries, all untranslated) was deleted
   once this real replacement existed.
 - Japanese (ja) - `pygm2_ja.qm` (monolithic) - fully translated as of
   2026-08-09 (1369/1369 real distinct UI strings, built from
   `pygm2_pt.ts` via `scripts/gen_translation_ts.py` per
-  `docs/JA_ZH_I18N_PLAN.md`). The old pre-`pygm2` `pygamemaker_ja.ts`
+  [`docs/JA_ZH_I18N_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/JA_ZH_I18N_PLAN.md)). The old pre-`pygm2` `pygamemaker_ja.ts`
   stub (289 entries, all untranslated) was deleted once this real
   replacement existed.
 - German (de) - `pygm2_de*.qm` (split)
@@ -48,7 +48,7 @@ Reflects what's actually compiled as of 2026-08-09 (`ls translations/*.qm`):
 - Chinese (zh) - `pygm2_zh.qm` (monolithic) - fully translated as of
   2026-08-09 (1369/1369 real distinct UI strings, built from
   `pygm2_pt.ts` via `scripts/gen_translation_ts.py` per
-  `docs/JA_ZH_I18N_PLAN.md`). The old pre-`pygm2` `pygamemaker_zh.ts`
+  [`docs/JA_ZH_I18N_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/JA_ZH_I18N_PLAN.md)). The old pre-`pygm2` `pygamemaker_zh.ts`
   stub (289 entries, all untranslated) was deleted once this real
   replacement existed.
 

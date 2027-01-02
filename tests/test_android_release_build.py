@@ -1,5 +1,5 @@
 """Android export: debug vs. release build presets
-(docs/EXPORT_POLISH_PLAN.md item 3).
+(docs/EXPORT_POLISH_PLAN.md (deleted) item 3).
 
 Covers: BuildspecGenerator emitting the right android.release_artifact,
 AndroidExporter refusing an unsigned release before touching buildozer,

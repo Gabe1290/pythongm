@@ -1,4 +1,4 @@
-"""Section L final verification (docs/I18N_CLEANUP_2026-08-06.md).
+"""Section L final verification (docs/I18N_CLEANUP_2026-08-06.md, deleted).
 
 The registry's last open Section L checkbox calls for opening the Tutorial
 panel in a running IDE with each localized language selected and confirming

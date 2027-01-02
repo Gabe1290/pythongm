@@ -693,7 +693,7 @@ class GameRunner(InputMixin, CollisionMixin):
         Absent or unparseable means no budget, so a player's game is never
         affected: the loop below does not even count frames unless asked.
         See tests/test_desktop_export_end_to_end.py and
-        docs/EYEBALL_FIXES_2026-08-16.md item A1.5.
+        docs/EYEBALL_FIXES_2026-08-16.md (deleted) item A1.5.
         """
         raw = os.environ.get("PYGM_MAX_FRAMES", "")
         try:

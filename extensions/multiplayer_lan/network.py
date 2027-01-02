@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """TCP transport for LAN multiplayer.
 
-v1 (docs/MULTIPLAYER_LAN_PLAN.md) shipped this one-directional: the host
+v1 (docs/MULTIPLAYER_LAN_PLAN.md, deleted) shipped this one-directional: the host
 broadcast snapshots and never read from a client. v2
 (docs/MULTIPLAYER_LAN_V2_PLAN.md Phase 4.2b) makes it bidirectional and
 framed on ``framing.py`` -- a client sends intent (hello / input /

@@ -1,5 +1,5 @@
 """core/ide_window.py's PyGameMakerIDE.clean_project — Tools -> Clean
-Project, Tier 1 of docs/CLEAN_PROJECT_PLAN.md. Via the repo's established
+Project, Tier 1 of docs/CLEAN_PROJECT_PLAN.md (deleted). Via the repo's established
 unbound-call-on-a-stub pattern (see tests/test_trash_dialog.py's
 TestShowTrashDialogDispatch).
 """

@@ -1,6 +1,6 @@
 """Regression tests for paired-attribute assignments in the code editor.
 
-Audit H4 (docs/FULL_AUDIT_2026-06-11.md): assigning one half of a paired
+Audit H4 (docs/FULL_AUDIT_2026-06-11.md, deleted): assigning one half of a paired
 attribute (`self.x = 100`, `self.direction = 90`,
 `self.gravity_direction = 180`) parsed into a multi-parameter action with
 the other parameter missing. At runtime the missing half defaulted (the

@@ -1,5 +1,5 @@
 // export_html5.js -- the Block World voxel renderer's HTML5 port (Phase 6
-// Unit 8 of docs/VOXEL_WORLD_PLAN.md). Concatenated at engine.js's
+// Unit 8 of docs/VOXEL_WORLD_PLAN.md, deleted). Concatenated at engine.js's
 // __PYGM_EXTENSION_JS__ marker (Stage-C pattern established by
 // extensions/raycast_2_5d/export_html5.js -- see that file's own header for
 // the mechanism). engine.js itself names nothing here.
@@ -280,7 +280,7 @@ function bwRemoveBlock(room, x, y, z) {
 }
 
 // --- Tier 7e Phase 2/3 procedural terrain
-// (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md) -- an independent JS port of
+// (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted) -- an independent JS port of
 // state.py's generate_chunk/ensure_chunks_loaded, NOT required to produce
 // numerically identical terrain to desktop or Kivy (the plan's own
 // recommendation: internally consistent per-target, not cross-target

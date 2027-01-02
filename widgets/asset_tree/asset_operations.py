@@ -103,7 +103,7 @@ class AssetOperations:
         """A human-readable "still referenced in N places" suffix for a
         delete confirmation, or "" if there's no project_data to check or
         nothing references the asset. Shared by the single-asset and bulk
-        delete confirmations (docs/ASSET_MANAGER_PLAN.md)."""
+        delete confirmations (docs/ASSET_MANAGER_PLAN.md, deleted)."""
         project_data = getattr(getattr(self.tree, 'project_manager', None),
                                 'current_project_data', None)
         if not project_data:

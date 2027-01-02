@@ -14,7 +14,7 @@ the DDA, against drift between them.
   can't be executed here. Instead we assert its body carries the exact same
   load-bearing DDA statements as the desktop source — the arithmetic that would
   make it diverge if edited. A browser run during development is the behavioural
-  proof (see docs/RAYCAST_2_5D_PLAN.md).
+  proof (see docs/RAYCAST_2_5D_PLAN.md, deleted).
 """
 import math
 import re
@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # for sibling test imp
 
 from runtime.game_runner import GameRoom  # noqa: E402
 # The desktop raycast renderer moved into its extension (Stage B2,
-# docs/RAYCAST_EXTENSION_PLAN.md); it is the reference the HTML5/Kivy ports
+# docs/RAYCAST_EXTENSION_PLAN.md, deleted); it is the reference the HTML5/Kivy ports
 # must match. GameRoom.__new__ is still used below as a bare state bag holding
 # the wall-edge sets cast_ray reads.
 from extensions.raycast_2_5d.state import raycast_state  # noqa: E402

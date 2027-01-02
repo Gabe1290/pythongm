@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Action SCHEMAS the Block World extension contributes to the IDE.
 
-Phase 2a of docs/VOXEL_WORLD_PLAN.md: one action, enable_block_world_view,
+Phase 2a of docs/VOXEL_WORLD_PLAN.md (deleted): one action, enable_block_world_view,
 mirroring extensions/raycast_2_5d/actions.py's enable_raycast_view -- the
 minimal camera/config plumbing the renderer (renderer.py) needs to know
 which room to claim and how to project it. Handlers are in handlers.py (the

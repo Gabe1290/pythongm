@@ -181,7 +181,7 @@ class MenuBuilderMixin:
         self.export_zip_action = self.create_action(self.tr("Export as &Zip..."), None, self.export_project_zip)
         self.export_kivy_action = self.create_action(self.tr("Export to Kivy..."), None, self.export_kivy)
         # Aseba (Thymio) export moved to extensions/thymio's PLUGIN_IDE_MENUS
-        # (docs/THYMIO_EXTENSION_PLAN.md, Stage D3) — appended to this menu
+        # (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage D3) — appended to this menu
         # by core/ide_extension_points, not built here.
         self.export_project_action = self.create_action(self.tr("Export Project..."), "Ctrl+E", self.export_project)
 
@@ -340,7 +340,7 @@ class MenuBuilderMixin:
         # and quick-add toolbar button used to be hardcoded and commented out
         # here (the 1.0 hiding decision, docs/POST_1_0_REFACTOR.md). They're
         # built by extensions/thymio/__init__.py's _build_tools_menu /
-        # _build_toolbar now (docs/THYMIO_EXTENSION_PLAN.md, Stage G),
+        # _build_toolbar now (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G),
         # through the generic PLUGIN_IDE_MENUS/PLUGIN_IDE_TOOLBAR seam below —
         # still gated by the same show_thymio_tab config flag, so a default
         # install shows nothing here, unchanged from before this move.

@@ -13,8 +13,8 @@
 рух у сітці з `maze_1..3`. Був видалений у rc.12 через помилки
 імпорту GMK і **повернутий після зміцнення імпортера** (16.07.2026);
 див.
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-і [`../../docs/maze_4_testing_pass.md`](../../docs/maze_4_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+і [`../../docs/maze_4_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/maze_4_testing_pass.md).
 
 **Звук і музика:** додано 10 звукових ефектів. Одна застаріла доріжка
 епохи GM8 (`sound_background`) знаходиться у форматі, який pygame не

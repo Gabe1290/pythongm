@@ -4,7 +4,7 @@
 // ============================================================================
 
 // ---------------------------------------------------------------------------
-// Extension mechanism (docs/RAYCAST_EXTENSION_PLAN.md Stage C). Mirrors the
+// Extension mechanism (docs/RAYCAST_EXTENSION_PLAN.md (deleted) Stage C). Mirrors the
 // desktop runtime/extension_hooks + plugin action registry: an extension ships
 // an export_html5.js that the exporter concatenates at the __PYGM_EXTENSION_JS__
 // marker near the end of this file, and that code registers room renderers,
@@ -832,7 +832,7 @@ function parseNumParam(value, inst, fallback) {
     return fallback;
 }
 
-// Particle system (Tier 5.1/5.3, docs/DEFERRED_GAPS_2026_PLAN.md). Spawns
+// Particle system (Tier 5.1/5.3, docs/DEFERRED_GAPS_2026_PLAN.md, deleted). Spawns
 // `number` particles from `emitter` using `ptype`'s random ranges --
 // mirrors runtime/action_executor.py's ActionExecutor._spawn_particles,
 // shared by burst_particles (once) and the per-frame streaming-emitter
@@ -1604,7 +1604,7 @@ class GameObject {
         // Split out of onDraw so the raycast HUD pass can composite draw
         // actions (draw_score / draw_lives / draw_text / draw_health_bar)
         // over the finished first-person frame without also drawing sprites.
-        // See GameRoom.render and docs/RAYCAST_HUD_PLAN.md.
+        // See GameRoom.render and docs/RAYCAST_HUD_PLAN.md (deleted).
         //
         // GameMaker: an invisible instance does not run its draw event at all
         // (the desktop runtime gets this via render()'s early return on

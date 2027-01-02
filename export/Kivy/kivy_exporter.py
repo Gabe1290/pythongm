@@ -523,7 +523,7 @@ class KivyExporter:
         # Generate room list for navigation
         room_list_str = ', '.join([f'"{name}"' for name in room_names])
 
-        # Static project metadata for show_info (docs/DEFERRED_GAPS_2026_PLAN.md
+        # Static project metadata for show_info (docs/DEFERRED_GAPS_2026_PLAN.md (deleted)
         # Tier 3) -- baked as a literal at export time since it never changes
         # during play, mirroring how ROOM_ORDER itself is baked.
         project_meta_repr = repr({
@@ -790,7 +790,7 @@ def play_sound(path, volume=1.0):
 
 def stop_sound(path):
     """Stop a sound by its exported asset path, if it's cached/playing
-    (docs/DEFERRED_GAPS_2026_PLAN.md Tier 3)."""
+    (docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 3)."""
     try:
         snd = _sound_cache.get(path)
         if snd:
@@ -1220,7 +1220,7 @@ def dismiss_message():
 def show_splash_image(sprite_path):
     """Show an exported sprite full-screen in a popup, pausing the game
     until dismissed -- the image counterpart of show_message (Tier 3 of
-    docs/DEFERRED_GAPS_2026_PLAN.md). Desktop only: the pre-built Android
+    docs/DEFERRED_GAPS_2026_PLAN.md, deleted). Desktop only: the pre-built Android
     overlay (_msg_overlay) is text-only, so this is a documented no-op on
     Android rather than new Android-side overlay work.
     """
@@ -2705,7 +2705,7 @@ class {class_name}(Widget):
         """Build the multi-view Fbo render target + view_group if they don't
         exist yet. Called from __init__ when views_enabled starts True, and
         from set_views_enabled (Tier: Kivy camera FBO build-time-only fix,
-        docs/REMAINING_WORK_2026-08-15.md Section B) so enabling views at
+        docs/REMAINING_WORK_2026-08-15.md (deleted) Section B) so enabling views at
         runtime on a room that started WITHOUT them now retrofits the
         camera instead of silently doing nothing -- previously the Fbo was
         only ever built here, at construction, gated on the room's baked
@@ -2845,7 +2845,7 @@ class {class_name}(Widget):
     def set_views_enabled(self, flag):
         """Runtime enable_views action. Flips the flag; if the room started
         WITHOUT views the Fbo/view_group don't exist yet -- _ensure_views_fbo
-        lazily builds them (docs/REMAINING_WORK_2026-08-15.md Section B),
+        lazily builds them (docs/REMAINING_WORK_2026-08-15.md (deleted) Section B),
         so this now retrofits the camera instead of leaving it dark."""
         self.views_enabled = bool(flag)
         if self.views_enabled and self._fbo is None:
@@ -3561,7 +3561,7 @@ class {class_name}(Widget):
         # widget's canvas) would be invisible. When an overlay drew, the draw
         # queue is instead rendered into a scene-level group added AFTER the
         # overlay, and flipped against the WINDOW height rather than the room
-        # height, because a HUD is screen-space. See docs/RAYCAST_HUD_PLAN.md.
+        # height, because a HUD is screen-space. See docs/RAYCAST_HUD_PLAN.md (deleted).
         _hud = None
         if _overlay_on:
             if getattr(self, '_extension_hud_group', None) is None:
@@ -4286,7 +4286,7 @@ def show_highscore(allow_new_entry=True):
 
     def _generate_savegame_module(self):
         """Write game/savegame.py -- save_game/load_game (Tier 3 of
-        docs/DEFERRED_GAPS_2026_PLAN.md).
+        docs/DEFERRED_GAPS_2026_PLAN.md, deleted).
 
         Deliberately narrower scope than the desktop runtime's save_game/
         load_game (execute_save_game_action / execute_load_game_action,
@@ -4543,7 +4543,7 @@ class GameObject(Widget):
         # image_speed can be fractional); a single-frame sprite never animates.
         self.image_index = 0.0
         self.image_speed = 1.0
-        # set_alpha / set_color (docs/DEFERRED_GAPS_2026_PLAN.md Tier 3):
+        # set_alpha / set_color (docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 3):
         # image_alpha is a 0..1 float, image_blend an (r, g, b) 0..255
         # tuple -- same instance-attribute shape the desktop runtime uses.
         # Read by _redraw_frame's Color() call below.

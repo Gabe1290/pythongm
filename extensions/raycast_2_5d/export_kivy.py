@@ -126,7 +126,7 @@ SCENE_CODE = '''\n    def _ext_init__raycast_2_5d(self):
     # ------------------------------------------------------------------
     # Raycast (Doom-style first-person) rendering — a faithful port of
     # runtime/game_runner.py's _build_raycast_walls / _cast_ray /
-    # _render_raycast_view (see docs/RAYCAST_2_5D_PLAN.md). The desktop
+    # _render_raycast_view (see docs/RAYCAST_2_5D_PLAN.md, deleted). The desktop
     # renderer works in GameMaker y-DOWN room coordinates; Kivy instance
     # positions are y-UP (self.x/self.y are the sprite's Kivy bottom-left).
     # To reuse the desktop math verbatim (wall-key derivation, camera
@@ -1825,7 +1825,7 @@ def _cg_draw_minimap(gen, params, event_type):
     # Emits a CALL, not an inline expression: the minimap needs loops
     # over the room's wall sets. GameObject._draw_minimap is generated
     # into base_object.py — the two halves must stay in step (the M34
-    # lesson). See docs/RAYCAST_MINIMAP_PLAN.md.
+    # lesson). See docs/RAYCAST_MINIMAP_PLAN.md (deleted).
     x = _num_code(params.get('x', 0))
     y = _num_code(params.get('y', 0))
     size = _num_code(params.get('size', 120))

@@ -13,7 +13,7 @@ Usage:
 from importers.gmk_importer import import_gmk, GmkImportError
 
 # Open Roberta Lab import moved to extensions/thymio/export/roberta_importer.py
-# (docs/THYMIO_EXTENSION_PLAN.md, Stage D2).
+# (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage D2).
 # Use: from extensions.thymio.export.roberta_importer import import_roberta, RobertaImportError
 
 __all__ = ['import_gmk', 'GmkImportError']

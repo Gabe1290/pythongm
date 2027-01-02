@@ -683,7 +683,7 @@ def open_playground_editor(ide, playground_name: str, playground_data: dict) -> 
     """Open a playground in the playground editor.
 
     Registered as the "playgrounds" asset-tree category's ``open_editor``
-    (core/ide_extension_points, docs/THYMIO_EXTENSION_PLAN.md Stage C5) --
+    (core/ide_extension_points, docs/THYMIO_EXTENSION_PLAN.md (deleted) Stage C5) --
     moved verbatim out of ``core/ide/_editor_lifecycle.py``'s
     ``open_playground_editor`` method, ``self`` renamed to the explicit
     ``ide`` parameter the category contract passes. ``ide.tr()`` still

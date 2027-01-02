@@ -1,4 +1,4 @@
-"""utils/project_cleanup.py — Clean Project Tier 1 (docs/CLEAN_PROJECT_PLAN.md
+"""utils/project_cleanup.py — Clean Project Tier 1 (docs/CLEAN_PROJECT_PLAN.md (deleted)
 / DEFERRED_ITEMS_PLAN.md item 11): sweeping orphaned *.tmp atomic-write
 siblings. Pure filesystem logic, no Qt dependency.
 """

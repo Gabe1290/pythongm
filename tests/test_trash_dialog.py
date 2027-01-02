@@ -1,6 +1,6 @@
 """widgets/asset_tree/asset_dialogs.TrashDialog — the UI half of the
 soft-delete design decision (utils/asset_trash.py's module docstring,
-docs/ASSET_MANAGER_PLAN.md "bulk-delete-undo" question). Real offscreen
+docs/ASSET_MANAGER_PLAN.md (deleted) "bulk-delete-undo" question). Real offscreen
 QApplication + a real AssetManager against a real temp project directory,
 matching this repo's established widget-test convention.
 """

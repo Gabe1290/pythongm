@@ -13,7 +13,7 @@ primeira pessoa parafusada no antigo layout em blocos.
 layout original de `maze_1` via uma conversão que preserva a topologia
 (mesma conectividade/solucionabilidade, geometria de paredes
 diferente), não redesenhados à mão. Veja
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) na
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) na
 raiz do repositório para o plano de engenharia completo, incluindo a
 seção "Complete rethink" sobre por que paredes de célula inteira não
 funcionavam para espaço de giro real.

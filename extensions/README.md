@@ -304,6 +304,6 @@ Two consequences worth knowing:
 2. Restart the IDE — extensions load at startup.
 3. Your actions appear in the action picker under the `category` you gave them.
 
-See `docs/RAYCAST_EXTENSION_PLAN.md` for the roadmap, and
+See [`docs/RAYCAST_EXTENSION_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_EXTENSION_PLAN.md) for the roadmap, and
 [`raycast_2_5d/README.md`](raycast_2_5d/README.md) for a complete extension you
 can read end to end.

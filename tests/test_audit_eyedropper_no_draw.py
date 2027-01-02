@@ -1,6 +1,6 @@
 """Regression test for audit finding M25.
 
-docs/FULL_AUDIT_2026-06-11.md M25: the eyedropper draws on the canvas if the
+docs/FULL_AUDIT_2026-06-11.md (deleted) M25: the eyedropper draws on the canvas if the
 user drags while picking. SpriteCanvas.mousePressEvent emits color_picked
 synchronously while self._painting is True; the slot _on_color_picked called
 self._select_tool("pencil") immediately, swapping canvas._current_tool in the

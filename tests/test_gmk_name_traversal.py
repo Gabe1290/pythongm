@@ -1,6 +1,6 @@
 """Regression tests for GMK-import path traversal (audit H10).
 
-docs/FULL_AUDIT_2026-06-11.md: GmkConverter interpolated resource names
+docs/FULL_AUDIT_2026-06-11.md (deleted): GmkConverter interpolated resource names
 read verbatim from the untrusted .gmk binary into every output path
 (objects/rooms/sprites/sounds/backgrounds) with no guard, so a crafted
 name like '../../../x' escaped the chosen output directory and wrote

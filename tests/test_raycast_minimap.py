@@ -21,7 +21,7 @@ os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 import pygame  # noqa: E402
 
 # draw_minimap + its geometry builder moved into the raycast extension (Stage
-# B3, docs/RAYCAST_EXTENSION_PLAN.md). Load plugins so the schema is merged into
+# B3, docs/RAYCAST_EXTENSION_PLAN.md, deleted). Load plugins so the schema is merged into
 # ACTION_TYPES (the IDE does this at startup; a bare test import does not).
 from events.plugin_loader import load_all_plugins  # noqa: E402
 load_all_plugins()

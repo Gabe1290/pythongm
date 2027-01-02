@@ -13,8 +13,8 @@ GameObjects + built-in actions and the visual event editor — but adds a
 GM-style **"chase / power-up / flee"** state loop across its objects. It was
 one of the two samples dropped in rc.12 for GMK-import bugs and **re-added
 after the importer hardening** (2026-07-16); see
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-and [`../../docs/treasure_testing_pass.md`](../../docs/treasure_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+and [`../../docs/treasure_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/treasure_testing_pass.md).
 
 **Sound & music:** 6 sound effects are bundled (pickup, power-pill, eat-monster,
 death, …). One legacy GM8-era track (`music`) is in a format pygame can't

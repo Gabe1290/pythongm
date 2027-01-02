@@ -1,4 +1,4 @@
-"""Mandatory round-trip proof for docs/DEFERRED_GAPS_2026_PLAN.md Tier 6
+"""Mandatory round-trip proof for docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 6
 ("Manifest-ify sprites in project.json"): sprites with a sprites/<name>.json
 side file now strip their WHOLE body to a lightweight stub
 ({name, asset_type, _external_file}) on save -- unlike objects (which only

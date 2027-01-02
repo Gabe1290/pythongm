@@ -1,4 +1,4 @@
-"""Regression for docs/DEFERRED_GAPS_2026_PLAN.md Tier 2.5.
+"""Regression for docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 2.5.
 
 splash_show_text / splash_show_image previously had placeholder handlers
 that only logged their parameter and did nothing (no ActionType existed

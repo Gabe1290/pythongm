@@ -998,7 +998,7 @@ class BlocklyWidget(QWidget):
         # Let any registered extension hide its own blocks/categories when
         # it can't do anything yet in this project (e.g. Thymio blocks with
         # no playground to run them against) -- generic, no extension named
-        # here (docs/THYMIO_EXTENSION_PLAN.md, Stage G5b.1).
+        # here (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G5b.1).
         from core.ide_extension_points import apply_toolbox_visibility_filters
         enabled_blocks, enabled_categories = apply_toolbox_visibility_filters(
             enabled_blocks, enabled_categories, self)

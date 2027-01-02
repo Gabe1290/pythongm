@@ -1,4 +1,4 @@
-"""Tier 7d Phase 4 (docs/BLOCK_WORLD_EDITOR_PLAN.md): the polish pass --
+"""Tier 7d Phase 4 (docs/BLOCK_WORLD_EDITOR_PLAN.md, deleted): the polish pass --
 Clear World (undoable, with confirmation) and Delete as a keyboard
 alternative to right-click for breaking the aimed block.
 """

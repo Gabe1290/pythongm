@@ -12,7 +12,7 @@ fichiers `rooms/room0.json` et `room1.json` ont été régénérés à partir du
 d'origine de `maze_1` par une conversion qui préserve la topologie (mêmes
 connexions, même solvabilité, géométrie de murs différente) : ils n'ont pas été
 redessinés à la main. Voir
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) à la racine du
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) à la racine du
 dépôt pour le plan technique complet, et notamment la section « Complete
 rethink » qui explique pourquoi les murs pleine case ne laissaient pas assez de
 place pour tourner.

@@ -16,7 +16,7 @@ Là où `raycast_3` a validé un affichage en coin et la santé comme ressource,
   clés — le tout à partir de commandes de dessin ordinaires, si bien que la
   barre s'affiche aussi bien sur bureau, HTML5 que natif (Kivy).
 
-Voir [`docs/RAYCAST_DOOM_HUD_PLAN.md`](../../docs/RAYCAST_DOOM_HUD_PLAN.md) pour
+Voir [`docs/RAYCAST_DOOM_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_DOOM_HUD_PLAN.md) pour
 la partie technique, et [`raycast_3`](../raycast_3/README.fr.md) pour l'affichage
 en coin que ce niveau ne réintègre volontairement pas.
 

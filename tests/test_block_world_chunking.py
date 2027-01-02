@@ -1,4 +1,4 @@
-"""Tier 7e Phase 1 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md): chunked
+"""Tier 7e Phase 1 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted): chunked
 storage, generation-free. state.py's public API (get_block/set_block/
 remove_block/iter_blocks/to_block_list/load_block_list/column_index/
 stack_top/ground_layer/can_enter) is unchanged and already covered by

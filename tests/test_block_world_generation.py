@@ -1,4 +1,4 @@
-"""Tier 7e Phase 2 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md): seed-based
+"""Tier 7e Phase 2 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted): seed-based
 procedural terrain generation, desktop only. Covers the noise function's
 determinism, generate_chunk's fill + don't-overwrite-touched-content
 guard, ensure_chunks_loaded/unload_distant_chunks' radius math, and the

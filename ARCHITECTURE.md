@@ -7,7 +7,7 @@ straight in.
 
 This document covers the **what** and the **flow**; for the **why** behind
 specific decisions, follow the comments in the code (they reference incidents
-and commits) and skim `CLAUDE.md`, `TODO.md`, and `docs/CODE_AUDIT.md`.
+and commits) and skim `CLAUDE.md`, `TODO.md`, and [`docs/CODE_AUDIT.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/CODE_AUDIT.md).
 
 ---
 
@@ -360,7 +360,7 @@ Critical invariants (each is comment-tagged in the code):
 - **`CLAUDE.md`** — agent-session notes, current priorities, testing
   conventions.
 - **`TODO.md`** — deferred features registry (not silent stubs).
-- **`docs/CODE_AUDIT.md`** — §0–§4 audit methodology and findings.
+- **[`docs/CODE_AUDIT.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/CODE_AUDIT.md)** — §0–§4 audit methodology and findings.
 - **`docs/POST_1_0_REFACTOR.md`** — post-1.0 split plan for the four
   giant files.
 - **`docs/maze_*_testing_pass.md`** — per-sample testing checklists

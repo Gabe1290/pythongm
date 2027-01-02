@@ -16,8 +16,8 @@ l'IA del mostro agli incroci) e un ciclo di stati in stile GM
 **"caccia / power-up / fuga"** attraverso i suoi oggetti. Era uno dei
 due esempi rimossi in rc.12 per bug di import GMK e **riaggiunto dopo
 l'irrobustimento dell'importatore** (16/07/2026); vedi
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-e [`../../docs/treasure_testing_pass.md`](../../docs/treasure_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+e [`../../docs/treasure_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/treasure_testing_pass.md).
 
 **Audio e musica:** 6 effetti sonori sono inclusi (raccolta, pillola
 di potere, mangia-mostro, morte, …). Una traccia legacy dell'era GM8

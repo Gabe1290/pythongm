@@ -6,7 +6,7 @@ only the GENERIC extension seams (never raycast names), while the moved code
 lives in extensions/raycast_2_5d/export_html5.js and export_kivy.py. A
 regression that re-inlines raycast into an export engine trips here.
 
-See docs/RAYCAST_EXTENSION_PLAN.md Stage C.
+See docs/RAYCAST_EXTENSION_PLAN.md (deleted) Stage C.
 """
 import sys
 from pathlib import Path

@@ -2,7 +2,7 @@
 translation bug.
 
 widgets/thymio_playground.py (now extensions/thymio/playground_window.py,
-docs/THYMIO_EXTENSION_PLAN.md Stage C3b) used `self.tr(f"Zoom: {int(...)}%")` style
+docs/THYMIO_EXTENSION_PLAN.md (deleted) Stage C3b) used `self.tr(f"Zoom: {int(...)}%")` style
 calls in 7 messages (8 call sites) — an f-string is fully interpolated
 BEFORE being passed to tr(), so Qt's translate() only ever saw the
 already-substituted runtime string (e.g. "Zoom: 150%"), never the literal

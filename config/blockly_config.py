@@ -206,7 +206,7 @@ BLOCK_REGISTRY: Dict[str, List[Dict]] = {
     ],
 }
 # The 8 "Thymio *" categories moved to extensions/thymio/blockly_categories.py
-# (docs/THYMIO_EXTENSION_PLAN.md, Stage F) -- merged back into BLOCK_REGISTRY
+# (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage F) -- merged back into BLOCK_REGISTRY
 # at extension-load time via register_block_categories().
 
 
@@ -887,7 +887,7 @@ class BlocklyConfig:
         return config
 
     # get_thymio() moved to extensions/thymio/blockly_categories.py's
-    # _build_thymio_preset() (docs/THYMIO_EXTENSION_PLAN.md, Stage F) --
+    # _build_thymio_preset() (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage F) --
     # it can't reuse enable_category() the way this class's own presets do;
     # see that module's docstring for why.
 
@@ -1495,7 +1495,7 @@ def get_all_block_types() -> Set[str]:
 
 
 # ============================================================================
-# EXTENSION MERGE POINT (docs/THYMIO_EXTENSION_PLAN.md, Stage 0.6)
+# EXTENSION MERGE POINT (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage 0.6)
 # ============================================================================
 # An extension contributes hand-curated toolbox categories (the same shape
 # as the entries above) via PLUGIN_BLOCK_CATEGORIES, and presets via

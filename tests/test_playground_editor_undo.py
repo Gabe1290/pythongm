@@ -1,6 +1,6 @@
 """Regression tests for Playground Editor robot ports and undo/redo.
 
-Audit M21 (docs/FULL_AUDIT_2026-06-11.md): the live ROBOT-tool path builds a
+Audit M21 (docs/FULL_AUDIT_2026-06-11.md, deleted): the live ROBOT-tool path builds a
 PlaygroundRobot with port=_next_port then calls add_robot(robot.to_dict()),
 which took the robot_data branch where _next_port never incremented — so every
 robot placed in a session got port 33333.

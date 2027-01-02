@@ -1,6 +1,6 @@
 """Regression tests for the Open Roberta importer LED-colour handling.
 
-Covers two audit findings (docs/FULL_AUDIT_2026-06-11.md):
+Covers two audit findings (docs/FULL_AUDIT_2026-06-11.md, deleted):
 
 - M42: the importer must emit LED colour params under the canonical keys
   ``red``/``green``/``blue`` (what the runtime handler + action editor read),

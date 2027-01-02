@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Thymio's Python<->action parsing vocabulary, plus the Standard
 object-editor panel's post-load events-data transform
-(docs/THYMIO_EXTENSION_PLAN.md, Stage G5b.4).
+(docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G5b.4).
 
 Two separate things live here, extracted at two different times:
 

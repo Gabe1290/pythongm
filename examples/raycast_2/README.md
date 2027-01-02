@@ -8,8 +8,8 @@ sky, low-res textured floor casting, and camera-facing billboard sprites.
 Where `raycast_1` is a small maze_1-derived corridor that teaches *the
 first-person view itself*, `raycast_2` is a **bigger maze with things happening
 in the 3D view** — collectible gems, a patrolling enemy, and a gem-gated exit.
-See [`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) for the engine
-and [`docs/RAYCAST_2_SAMPLE_PLAN.md`](../../docs/RAYCAST_2_SAMPLE_PLAN.md) for
+See [`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) for the engine
+and [`docs/RAYCAST_2_SAMPLE_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_SAMPLE_PLAN.md) for
 this sample's design and unit plan.
 
 A complete two-level game: navigate each maze in first person, collect every

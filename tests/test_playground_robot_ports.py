@@ -2,7 +2,7 @@
 Regression test: each robot placed with the Playground Robot tool gets a
 distinct TCP port.
 
-Audit M21 (docs/FULL_AUDIT_2026-06-11.md): add_robot() bumped self._next_port
+Audit M21 (docs/FULL_AUDIT_2026-06-11.md, deleted): add_robot() bumped self._next_port
 only in its else (build-here) branch, but the only live placement path — the
 Robot tool — pre-builds a PlaygroundRobot with port=_next_port and calls
 add_robot(robot.to_dict()), which takes the robot_data branch where the bump

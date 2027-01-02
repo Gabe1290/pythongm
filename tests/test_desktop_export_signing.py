@@ -1,4 +1,4 @@
-"""Desktop export code signing mechanism (docs/EXPORT_POLISH_PLAN.md item
+"""Desktop export code signing mechanism (docs/EXPORT_POLISH_PLAN.md (deleted) item
 2b): a real Authenticode certificate / Apple Developer ID is out of this
 repo's reach, so this is "mechanism only" -- signing_certificate_path /
 signing_identity absent (the default) must change nothing, and every

@@ -1,4 +1,4 @@
-"""Regression for docs/DEFERRED_GAPS_2026_PLAN.md Tier 2.3.
+"""Regression for docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 2.3.
 
 Investigated first (per the plan's own instruction): real Thymio hardware
 is NOT tone-only for "Play System Sound" -- extensions/thymio/export/aseba_exporter.py's

@@ -4,7 +4,7 @@ They were runtime-only (usable only from raw JSON / execute_code), which meant
 they didn't round-trip through the action editor and the HTML5/Kivy exporters
 had no metadata entry to dispatch on. They're now full ActionType schemas —
 but the schemas live in the raycast EXTENSION (extensions/raycast_2_5d/
-actions.py, Stage B3 of docs/RAYCAST_EXTENSION_PLAN.md), not the static
+actions.py, Stage B3 of docs/RAYCAST_EXTENSION_PLAN.md, deleted), not the static
 ACTION_TYPES dict. The loader merges an extension's PLUGIN_ACTIONS into
 ACTION_TYPES at startup, so get_action_type() finds them once plugins are
 loaded — which is why this module loads them before asserting.

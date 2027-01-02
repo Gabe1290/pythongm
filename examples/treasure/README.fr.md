@@ -17,8 +17,8 @@ l'intelligence des monstres aux croisements) et une boucle d'états
 objets. C'était l'un des deux exemples retirés en rc.12 à cause de bugs d'import
 GMK, puis **réintégrés après la fiabilisation de l'importateur** (16/07/2026) ;
 voir
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-et [`../../docs/treasure_testing_pass.md`](../../docs/treasure_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+et [`../../docs/treasure_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/treasure_testing_pass.md).
 
 **Sons et musique :** 6 effets sonores sont fournis (ramassage, pastille de
 pouvoir, monstre mangé, mort, …). Une ancienne piste d'époque GM8 (`music`) est

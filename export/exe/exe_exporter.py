@@ -136,7 +136,7 @@ class ExeExporter(BasePygameDesktopExporter):
             options.append(f"icon={_literal(icon)},")
         return "\n    ".join(options)
 
-    # --- signing (docs/EXPORT_POLISH_PLAN.md item 2b) ---------------------
+    # --- signing (docs/EXPORT_POLISH_PLAN.md (deleted) item 2b) ---------------------
     def _sign_build(self, build_dir: Path) -> Optional[str]:
         """Authenticode-sign the built .exe via signtool, if configured.
 

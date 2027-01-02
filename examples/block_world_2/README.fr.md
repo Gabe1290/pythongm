@@ -2,7 +2,7 @@
 
 Un monde en voxels sans limites, construit sur la génération procédurale
 de terrain de l'extension **Block World** (Tier 7e,
-`docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md`). Il n'y a aucune frontière
+[`docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md)). Il n'y a aucune frontière
 sur la carte — marchez dans n'importe quelle direction et des collines
 vallonnées d'herbe et de terre continuent de se générer autour de vous,
 indéfiniment.
@@ -55,7 +55,7 @@ explique en détail.
 **Le bureau (desktop), le HTML5 et Kivy (export Android/application de
 bureau) génèrent tous un vrai terrain.** Une différence entre les
 cibles, délibérée et documentée dans
-`docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md` : seule la version bureau
+[`docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md) : seule la version bureau
 oublie le terrain lointain non modifié pour limiter la mémoire lors
 d'une longue session de jeu — les exports HTML5/Kivy conservent tout ce
 qu'ils ont généré pendant toute la durée de cet onglet de navigateur ou

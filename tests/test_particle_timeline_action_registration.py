@@ -1,5 +1,5 @@
 """Particle + timeline actions registered as structured actions (Tier 5.2,
-docs/DEFERRED_GAPS_2026_PLAN.md). Before this they had real runtime
+docs/DEFERRED_GAPS_2026_PLAN.md, deleted). Before this they had real runtime
 handlers (execute_create_particle_system_action etc., made functionally
 real by Tier 5.1) but no events/action_types.py entry, so they logged
 "Unknown action type: X" and were uneditable in the events panel -- the

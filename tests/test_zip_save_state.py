@@ -1,6 +1,6 @@
 """Regression tests for zip-backed save state across project switches.
 
-Audit H2 (docs/FULL_AUDIT_2026-06-11.md): after opening a project from a
+Audit H2 (docs/FULL_AUDIT_2026-06-11.md, deleted): after opening a project from a
 .zip, the _original_zip_path/_temp_extraction_dir/_auto_save_as_zip state
 was only ever cleared by close_project() — which has no callers. Switching
 to any other project (open folder project, File→New, Save-As) left

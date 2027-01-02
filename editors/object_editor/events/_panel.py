@@ -672,7 +672,7 @@ class ObjectEventsPanel(EventCrudMixin, ActionCrudMixin, RenderMixin, ClipboardM
         self.current_events_data = copy.deepcopy(events_data)
 
         # Post-load transforms -- e.g. parsing Thymio's execute_code actions
-        # back into real thymio_* actions (docs/THYMIO_EXTENSION_PLAN.md,
+        # back into real thymio_* actions (docs/THYMIO_EXTENSION_PLAN.md (deleted),
         # Stage G5b.4). A registered transform mutates current_events_data
         # in place; this file no longer names Thymio at all.
         from core.ide_extension_points import apply_events_data_transforms

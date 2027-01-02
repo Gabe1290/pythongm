@@ -1,4 +1,4 @@
-"""Thymio is becoming an EXTENSION (docs/THYMIO_EXTENSION_PLAN.md).
+"""Thymio is becoming an EXTENSION (docs/THYMIO_EXTENSION_PLAN.md, deleted).
 
 These pin each move: what now lives in extensions/thymio, that core no
 longer carries a copy, and that the extension is discovered and wired
@@ -611,7 +611,7 @@ def test_file_menu_gets_the_aseba_and_roberta_entries():
         ide.current_project_path = "/tmp/whatever"
         # A lingering window can receive a deferred changeEvent from a
         # later test's pytest-qt event pump, which reads this -- same
-        # landmine as Stage C5's note (docs/THYMIO_EXTENSION_PLAN.md).
+        # landmine as Stage C5's note (docs/THYMIO_EXTENSION_PLAN.md, deleted).
         ide.current_project_data = {"name": "test_project", "assets": {}}
         ide.update_ui_state()
         assert ide.export_aseba_action.isEnabled() is True

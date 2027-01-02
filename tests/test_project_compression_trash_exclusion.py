@@ -1,6 +1,6 @@
 """ProjectCompressor.compress_project excludes .trash/ — a soft-deleted
 asset (utils/asset_trash.py, the "bulk-delete-undo" design decision, see
-docs/ASSET_MANAGER_PLAN.md) must not resurface in every zip export/backup.
+docs/ASSET_MANAGER_PLAN.md, deleted) must not resurface in every zip export/backup.
 Before this fix, compress_project's project_path.rglob('*') walk had no
 exclusions at all, so trash contents would have been bundled in.
 """

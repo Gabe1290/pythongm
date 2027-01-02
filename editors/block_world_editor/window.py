@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BlockWorldEditorWindow (docs/BLOCK_WORLD_EDITOR_PLAN.md, Tier 7d).
+"""BlockWorldEditorWindow (docs/BLOCK_WORLD_EDITOR_PLAN.md (deleted), Tier 7d).
 
 Phase 1: embeds the real extensions.block_world.renderer.
 render_block_world_view output in a Qt widget, with a free-fly build-mode

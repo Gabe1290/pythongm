@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The 2.5D raycast renderer -- the drawing half of the raycast extension.
 
-Moved verbatim (Stage B2, docs/RAYCAST_EXTENSION_PLAN.md) out of
+Moved verbatim (Stage B2, docs/RAYCAST_EXTENSION_PLAN.md, deleted) out of
 runtime/game_runner.py, where these lived as GameRoom methods: ``self`` became
 the explicit ``room`` parameter, the shared constants became module constants,
 and the leading underscores dropped (they are this module's public API).
@@ -671,7 +671,7 @@ def draw_wall_rows(screen, frame, color, tex_u, x0, strip_w, d, eye_z,
 
 def render_raycast_view(room, screen: pygame.Surface):
     """Render the room as a first-person raycast projection instead of
-    the normal top-down view. See docs/RAYCAST_2_5D_PLAN.md."""
+    the normal top-down view. See docs/RAYCAST_2_5D_PLAN.md (deleted)."""
     st = raycast_state(room)
     cfg = st["camera"]
     cell_size = int(cfg.get('cell_size', 32))

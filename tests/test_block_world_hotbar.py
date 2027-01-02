@@ -1,6 +1,6 @@
 """Regression tests for Block World's hotbar (Phase 3 Unit 3).
 
-Scoped deliberately small, per docs/VOXEL_WORLD_PLAN.md's Phase 3 notes: a
+Scoped deliberately small, per docs/VOXEL_WORLD_PLAN.md's (deleted) Phase 3 notes: a
 fixed DEFAULT_HOTBAR list and one action (select_hotbar_slot) that writes
 two plain instance attributes. place_block itself needs no change -- its
 `block` parameter already resolves a bare instance-variable-name expression,

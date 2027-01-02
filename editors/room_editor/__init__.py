@@ -206,7 +206,7 @@ class RoomEditor(FloatableEditorMixin, QWidget):
 
         self.toolbar.addSeparator()
 
-        # Block World voxel editor (Tier 7d, docs/BLOCK_WORLD_EDITOR_PLAN.md) --
+        # Block World voxel editor (Tier 7d, docs/BLOCK_WORLD_EDITOR_PLAN.md, deleted) --
         # opens per-room; only meaningful once the room is a saved asset, since
         # blocks/<room>.json is keyed by the room's name.
         self.block_world_action = self.toolbar.addAction(self.tr("🧱 Block Edit"))

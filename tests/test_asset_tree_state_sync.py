@@ -1,6 +1,6 @@
 """Regression tests for asset-tree operations vs the live project model.
 
-Audit H13 + H14 (docs/FULL_AUDIT_2026-06-11.md):
+Audit H13 + H14 (docs/FULL_AUDIT_2026-06-11.md, deleted):
 
 - H13: AssetOperations.delete_asset round-tripped the on-disk project.json
   (stale relative to memory — sprite imports and drag-reorders only touch

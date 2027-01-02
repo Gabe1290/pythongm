@@ -1,6 +1,6 @@
 """utils/asset_trash.py — the soft-delete mechanism settled on for the
-shared "bulk-delete-undo" design question (docs/ASSET_MANAGER_PLAN.md /
-docs/CLEAN_PROJECT_PLAN.md Tier 3). Pure file/manifest logic, no Qt.
+shared "bulk-delete-undo" design question (docs/ASSET_MANAGER_PLAN.md (deleted) /
+docs/CLEAN_PROJECT_PLAN.md (deleted) Tier 3). Pure file/manifest logic, no Qt.
 """
 import json
 from pathlib import Path

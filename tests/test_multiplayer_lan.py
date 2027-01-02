@@ -1,4 +1,4 @@
-"""LAN multiplayer extension (docs/MULTIPLAYER_LAN_PLAN.md, Phases 1-2).
+"""LAN multiplayer extension (docs/MULTIPLAYER_LAN_PLAN.md (deleted), Phases 1-2).
 
 The plan's own "Suggested sequencing" pulls the Phase 3 loopback test
 forward to land with Phase 1 rather than waiting: "a loopback test

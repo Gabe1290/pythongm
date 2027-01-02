@@ -1,4 +1,4 @@
-"""Jump mechanic (Tier 7a, docs/DEFERRED_GAPS_2026_PLAN.md): vertical
+"""Jump mechanic (Tier 7a, docs/DEFERRED_GAPS_2026_PLAN.md, deleted): vertical
 velocity, gravity accumulation, and real landing detection for the block
 world's first-person camera.
 

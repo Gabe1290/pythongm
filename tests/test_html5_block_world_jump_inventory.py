@@ -1,7 +1,7 @@
 """HTML5 export structural coverage for Block World's jump/gravity
 (Tier 7a), inventory-with-counts (Tier 7c), and per-type protection
 (Tier 7b) -- the "Section A" export-parity units of
-docs/REMAINING_WORK_2026-08-15.md.
+docs/REMAINING_WORK_2026-08-15.md (deleted).
 
 No JS engine/Playwright in this environment (same standing limitation as
 every other HTML5 block-world/raycast test) -- source-level structural

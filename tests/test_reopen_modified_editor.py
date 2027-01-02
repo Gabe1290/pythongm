@@ -1,6 +1,6 @@
 """Regression test for re-opening a modified asset (audit M11).
 
-docs/FULL_AUDIT_2026-06-11.md: the open_*_editor focus-existing checks
+docs/FULL_AUDIT_2026-06-11.md (deleted): the open_*_editor focus-existing checks
 compared self.editor_tabs.tabText(i) == name, but on_editor_data_modified
 renames a dirty editor's tab to name+'*'. So re-opening an asset whose
 editor had unsaved changes failed the text match, fell through, and built

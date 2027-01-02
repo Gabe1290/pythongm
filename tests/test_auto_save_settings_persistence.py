@@ -1,6 +1,6 @@
 """Regression tests for Auto-Save settings persistence (audit M6).
 
-docs/FULL_AUDIT_2026-06-11.md: the Auto-Save Settings dialog wrote
+docs/FULL_AUDIT_2026-06-11.md (deleted): the Auto-Save Settings dialog wrote
 top-level Config keys ('auto_save_enabled', 'auto_save_interval' in
 seconds) that IDE startup never reads — the timer is wired from
 Config.get_editor_config() ('editor.auto_save_*', interval in MINUTES) and

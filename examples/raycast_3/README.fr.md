@@ -19,8 +19,8 @@ Cet affichage est la raison d'être de cet exemple. Jusqu'au 20/07/2026, le
 moteur dessinait la vue à la première personne puis s'arrêtait : le score et les
 vies d'un jeu en lancer de rayons n'apparaissaient que dans la barre de titre de
 la fenêtre, sur bureau — donc invisibles sur les exports HTML5 et Kivy. Voir
-[`docs/RAYCAST_HUD_PLAN.md`](../../docs/RAYCAST_HUD_PLAN.md) pour ce travail et
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) pour le moteur.
+[`docs/RAYCAST_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_HUD_PLAN.md) pour ce travail et
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) pour le moteur.
 
 Un jeu complet en deux niveaux : traverse chaque labyrinthe à la première
 personne, ramasse toutes les gemmes en survivant aux monstres et atteins la
@@ -86,7 +86,7 @@ murs** — ni gemmes ni monstres — pour que le labyrinthe garde son intérêt.
 
 **Non implémenté (volontairement) :** le brouillard de guerre, un mode orienté
 selon le regard, et l'affichage des objets ou des ennemis. Voir
-[`docs/RAYCAST_MINIMAP_PLAN.md`](../../docs/RAYCAST_MINIMAP_PLAN.md) pour les
+[`docs/RAYCAST_MINIMAP_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_MINIMAP_PLAN.md) pour les
 raisons de chaque choix.
 
 **`obj_hud` est en `visible: true`, et ce détail compte.** GameMaker n'exécute

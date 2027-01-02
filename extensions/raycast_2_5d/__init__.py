@@ -2,7 +2,7 @@
 """2.5D raycast view, packaged as a folder extension.
 
 This is the worked example the extension mechanism exists for
-(docs/RAYCAST_EXTENSION_PLAN.md): a real engine feature living outside core,
+(docs/RAYCAST_EXTENSION_PLAN.md, deleted): a real engine feature living outside core,
 hooked in through the same declarative contract a single-file plugin uses.
 
 The one hook this extension declares is a room renderer

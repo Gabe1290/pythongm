@@ -1,5 +1,5 @@
 """Regression tests for the Doom/Wolfenstein-style raycast 2.5D view
-(docs/RAYCAST_2_5D_PLAN.md, Phase 1: desktop core, flat-color walls).
+(docs/RAYCAST_2_5D_PLAN.md (deleted), Phase 1: desktop core, flat-color walls).
 
 Covers, in order: the new persistent facing_angle instance state + its
 set_facing_angle action, the enable_raycast_view action (both via the
@@ -37,7 +37,7 @@ import pygame
 pygame.init()
 from runtime.game_runner import GameRoom, GameInstance  # noqa: E402
 # The raycast renderer moved into its extension (Stage B2,
-# docs/RAYCAST_EXTENSION_PLAN.md). These tests exercise it directly, so they
+# docs/RAYCAST_EXTENSION_PLAN.md, deleted). These tests exercise it directly, so they
 # call the moved module-level functions/constants; the enable_raycast_view /
 # set_facing_angle action tests below still target the core ActionExecutor
 # (those actions stay in core through Stage B3).
@@ -58,7 +58,7 @@ ActionExecutor = _action_executor_module.ActionExecutor
 
 
 # set_facing_angle / enable_raycast_view moved out of ActionExecutor into the
-# raycast extension's PluginExecutor (Stage B3, docs/RAYCAST_EXTENSION_PLAN.md).
+# raycast extension's PluginExecutor (Stage B3, docs/RAYCAST_EXTENSION_PLAN.md, deleted).
 # They now run as registered plugin handlers that reach the executor via
 # instance.action_executor, so these tests load the extension onto a real
 # ActionExecutor and dispatch through its action_handlers — the same path the
@@ -230,7 +230,7 @@ def _sprited_instance(name, x, y, color, width=16, height=16):
 class TestBuildRaycastWalls:
     """_build_raycast_walls derives thin wall EDGES (v_walls/h_walls)
     from solid instances, keyed by absolute grid-line index -- not a
-    per-cell occupancy grid. See docs/RAYCAST_2_5D_PLAN.md's
+    per-cell occupancy grid. See docs/RAYCAST_2_5D_PLAN.md's (deleted)
     "Complete rethink" section for why: a coarse per-cell grid can't
     represent a wall thinner than a cell, which is what a real
     Doom/Wolfenstein-style maze needs for corridors wide enough to
@@ -328,7 +328,7 @@ class TestCastRay:
 
     def test_no_walls_at_all_reaches_max_cells(self):
         # No implicit "out of room bounds = wall" anymore (see the
-        # "complete rethink" note in docs/RAYCAST_2_5D_PLAN.md) -- an
+        # "complete rethink" note in docs/RAYCAST_2_5D_PLAN.md, deleted) -- an
         # unenclosed map is a content bug for a real maze, not something
         # the raycaster itself guards against; here it should just march
         # to max_cells and stop cleanly, no crash / no infinite loop.
@@ -1203,7 +1203,7 @@ class TestRaycast1SampleSmoke:
 
     def test_player_can_turn_a_corner_in_the_maze(self):
         """Regression covering the full "complete rethink" fix described
-        in docs/RAYCAST_2_5D_PLAN.md: raycast_1's walls were converted
+        in docs/RAYCAST_2_5D_PLAN.md (deleted): raycast_1's walls were converted
         from full-cell 32px blocks to thin (8px) edge segments (a real
         engine change -- see the raycast extension's build_raycast_walls/cast_ray),
         because the earlier fix (just shrinking the player's collision

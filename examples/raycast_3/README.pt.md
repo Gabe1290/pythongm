@@ -20,8 +20,8 @@ Esse HUD é a razão pela qual esta amostra existe. Até 20/07/2026 o
 motor desenhava a visão em primeira pessoa e depois parava, então a
 pontuação e vidas de um jogo raycast só apareciam no título da janela
 de desktop — invisíveis nas exportações HTML5 e Kivy. Veja
-[`docs/RAYCAST_HUD_PLAN.md`](../../docs/RAYCAST_HUD_PLAN.md) para
-esse trabalho e [`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md)
+[`docs/RAYCAST_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_HUD_PLAN.md) para
+esse trabalho e [`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md)
 para o motor.
 
 Um jogo completo de dois níveis: atravesse cada labirinto em primeira
@@ -89,7 +89,7 @@ vale a pena explorar.
 
 **Não implementado (deliberado):** névoa de guerra, um modo
 rotativo/orientado à direção, e mostrar itens ou inimigos. Veja
-[`docs/RAYCAST_MINIMAP_PLAN.md`](../../docs/RAYCAST_MINIMAP_PLAN.md)
+[`docs/RAYCAST_MINIMAP_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_MINIMAP_PLAN.md)
 para o porquê de cada omissão.
 
 **`obj_hud` é `visible: true`, e isso importa.** O GameMaker não

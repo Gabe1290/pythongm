@@ -3,11 +3,11 @@
 incrementally, context by context, from a reference .ts's structure.
 
 Proven across ~24 commits building pygm2_pt.ts from scratch (see
-docs/I18N_CLEANUP_2026-08-06.md Section H and CLAUDE.md's 2026-08-08
+docs/I18N_CLEANUP_2026-08-06.md (deleted) Section H and CLAUDE.md's 2026-08-08
 session notes) — this is that session-local tool, generalized and
 committed so the next language (ja, zh, ...) doesn't have to reinvent it.
 
-Usage pattern (see docs/JA_ZH_I18N_PLAN.md for the full worked example):
+Usage pattern (see docs/JA_ZH_I18N_PLAN.md (deleted) for the full worked example):
 
     from scripts.gen_translation_ts import TranslationBuilder
 

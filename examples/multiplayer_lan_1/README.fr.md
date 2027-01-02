@@ -35,7 +35,7 @@ appuis sur les flèches ne déplacent rien de façon durable, puisque chaque
 instantané réseau envoyé par l'hôte écrase à nouveau la position de
 l'instance synchronisée dès la trame suivante. Cela correspond exactement
 au périmètre documenté de l'extension (voir la section « Explicitement
-hors périmètre » de `docs/MULTIPLAYER_LAN_PLAN.md`) : il s'agit de « voir
+hors périmètre » de [`docs/MULTIPLAYER_LAN_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/MULTIPLAYER_LAN_PLAN.md)) : il s'agit de « voir
 où se trouve l'autre joueur », pas d'une simulation bidirectionnelle et
 autoritaire — faire du client un second joueur contrôlable est une
 évolution future légitime, pas un raccourci pris ici.
@@ -50,5 +50,5 @@ menu plutôt que de dépendre des options de ligne de commande.
 
 **Ordinateur uniquement.** Le multijoueur LAN n'a pas encore de prise en
 charge pour l'export HTML5 ou Kivy (Android) — voir les notes de
-périmètre de `docs/MULTIPLAYER_LAN_PLAN.md`. Cet exemple n'est donc pas
+périmètre de [`docs/MULTIPLAYER_LAN_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/MULTIPLAYER_LAN_PLAN.md). Cet exemple n'est donc pas
 inclus dans la matrice de tests d'export HTML5/Kivy.

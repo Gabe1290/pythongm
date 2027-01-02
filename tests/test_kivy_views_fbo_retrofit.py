@@ -1,5 +1,5 @@
 """Kivy camera FBO build-time-only fix (Section B,
-docs/REMAINING_WORK_2026-08-15.md).
+docs/REMAINING_WORK_2026-08-15.md, deleted).
 
 Before this fix, the multi-view Fbo render target was only ever built at
 room construction, gated on the room's baked `views_enabled` config --

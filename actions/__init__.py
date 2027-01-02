@@ -17,7 +17,7 @@ What remains in this package:
 
 The Thymio action schemas that used to live here as
 ``actions.thymio_actions`` are the Thymio extension's now
-(``extensions/thymio/actions.py``, docs/THYMIO_EXTENSION_PLAN.md Stage A1).
+(``extensions/thymio/actions.py``, docs/THYMIO_EXTENSION_PLAN.md (deleted) Stage A1).
 """
 
 from actions.core import ActionParameter, ActionDefinition

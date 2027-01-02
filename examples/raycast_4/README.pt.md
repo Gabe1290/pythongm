@@ -17,7 +17,7 @@ uma barra DOOM:
   e um contador de chaves — tudo a partir de comandos de desenho
   comuns, então renderiza igualmente em desktop, HTML5 e nativo (Kivy).
 
-Veja [`docs/RAYCAST_DOOM_HUD_PLAN.md`](../../docs/RAYCAST_DOOM_HUD_PLAN.md)
+Veja [`docs/RAYCAST_DOOM_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_DOOM_HUD_PLAN.md)
 para a engenharia, e [`raycast_3`](../raycast_3/README.md) para a
 alternativa de HUD de canto que este nível deliberadamente não readapta.
 

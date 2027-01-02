@@ -1,5 +1,5 @@
 """Particle system + timeline engine (Tier 5.1,
-docs/DEFERRED_GAPS_2026_PLAN.md). Before this, action_executor.py's
+docs/DEFERRED_GAPS_2026_PLAN.md, deleted). Before this, action_executor.py's
 create_particle_system/create_particle_type/create_emitter/burst_particles/
 stream_particles and set_timeline/set_timeline_position/set_timeline_speed/
 start_timeline/pause_timeline/stop_timeline only ever wrote to

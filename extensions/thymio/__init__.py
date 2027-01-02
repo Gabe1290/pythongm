@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Thymio educational robot, packaged as a folder extension.
 
-Being moved out of core one stage at a time — docs/THYMIO_EXTENSION_PLAN.md
-is the map. What lives here so far:
+Moved out of core one stage at a time (docs/THYMIO_EXTENSION_PLAN.md, deleted:
+see docs/DELETED_DOCS.md; the stages are named below). What lives here:
 
 * ``actions.py`` — ``THYMIO_ACTIONS`` (the GM80-dialog ``ActionDefinition``
   schemas the Thymio panels and the Aseba exporter read) and ``THYMIO_TAB``,
@@ -101,8 +101,8 @@ _context_menu.py`` no longer names Thymio either. G5b.4: ``code_parsing.py``
 ``execute_code`` actions back into real ``thymio_*`` actions right after a
 project loads, through the generic events-data-transform seam —
 ``editors/object_editor/events/_panel.py`` no longer names Thymio either.
-See ``docs/THYMIO_EXTENSION_PLAN.md``'s Stage G5b section for the full
-design; none of the files this sweep touched (``blockly_widget.py``,
+See the Stage G5b section of ``docs/THYMIO_EXTENSION_PLAN.md`` (deleted) for the
+full design; none of the files this sweep touched (``blockly_widget.py``,
 ``_event_crud.py``, ``_context_menu.py``, ``_action_crud.py``,
 ``_panel.py``) carry any Thymio-specific code any more.
 
@@ -406,7 +406,7 @@ def _project_has_playgrounds(widget) -> bool:
     add-event/add-action menu contributions -- moved verbatim out of
     ``editors/object_editor/blockly_widget.py`` and
     ``editors/object_editor/events/_panel.py``, which each had their own
-    byte-identical copy (docs/THYMIO_EXTENSION_PLAN.md, Stage G5b)."""
+    byte-identical copy (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G5b)."""
     parent = widget.parent()
     while parent:
         if hasattr(parent, 'current_project_data'):

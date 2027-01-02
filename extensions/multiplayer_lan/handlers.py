@@ -42,7 +42,7 @@ _DEFAULT_INPUT_NAMES = {
 }
 
 # Env vars run_game.py's --net-host/--net-client/--net-port CLI flags set
-# (docs/MULTIPLAYER_LAN_PLAN.md Phase 2) -- a fallback for when no
+# (docs/MULTIPLAYER_LAN_PLAN.md (deleted) Phase 2) -- a fallback for when no
 # set_network_mode action was ever authored, so a game with zero
 # multiplayer UI still works purely from the command line for quick
 # testing. run_game.py sets these directly; it does NOT import this

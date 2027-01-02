@@ -141,7 +141,7 @@ class GameRoom:
         # have to add attributes to engine classes. Namespace your own key —
         # see runtime/extension_hooks.py. The 2.5D raycast feature keeps ALL of
         # its per-room state (camera config + derived wall-edge caches) under
-        # extension_state['raycast'] (Stage B3b, docs/RAYCAST_EXTENSION_PLAN.md),
+        # extension_state['raycast'] (Stage B3b, docs/RAYCAST_EXTENSION_PLAN.md, deleted),
         # so GameRoom carries nothing raycast-specific.
         self.extension_state: Dict[str, Any] = {}
 
@@ -518,7 +518,7 @@ class GameRoom:
         # instance sprites); the per-instance draw-event pass still runs
         # afterwards, so HUD actions (draw_score, draw_lives, draw_text,
         # draw_health_bar) composite on top in screen space — see
-        # runtime/extension_hooks.py and docs/RAYCAST_HUD_PLAN.md. The 2.5D
+        # runtime/extension_hooks.py and docs/RAYCAST_HUD_PLAN.md (deleted). The 2.5D
         # raycast first-person view (extensions/raycast_2_5d) renders through
         # exactly this seam: its own camera, not compatible with the
         # offset/multi-view system v1; game *logic* (movement, collision,
@@ -568,7 +568,7 @@ class GameRoom:
         The raycast view is its own camera and replaces the normal top-down
         render, which is where draw events would otherwise run (from
         GameInstance.render). Without this pass a raycast game's HUD is
-        invisible on every target — see docs/RAYCAST_HUD_PLAN.md.
+        invisible on every target — see docs/RAYCAST_HUD_PLAN.md (deleted).
 
         Deliberately mirrors the normal path's semantics so a HUD behaves the
         same in both modes:

@@ -13,7 +13,7 @@ QApplication rather than using pytest-qt, so it runs on Python 3.11 too.
 
 (L4 — show_thymio_playground reusing a live window — moved to
 tests/test_thymio_extension.py's Stage G section once that method moved to
-extensions/thymio/tools_menu.py, docs/THYMIO_EXTENSION_PLAN.md.)
+extensions/thymio/tools_menu.py, docs/THYMIO_EXTENSION_PLAN.md (deleted).)
 """
 
 import os

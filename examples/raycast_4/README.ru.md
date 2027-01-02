@@ -17,7 +17,7 @@ DOOM:
   ключей — всё из обычных команд рисования, поэтому рендерится на
   настольном, HTML5 и нативном (Kivy) одинаково.
 
-См. [`docs/RAYCAST_DOOM_HUD_PLAN.md`](../../docs/RAYCAST_DOOM_HUD_PLAN.md)
+См. [`docs/RAYCAST_DOOM_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_DOOM_HUD_PLAN.md)
 об инженерии, и [`raycast_3`](../raycast_3/README.md) об альтернативе
 углового HUD, которую этот образец намеренно не ретроадаптирует.
 

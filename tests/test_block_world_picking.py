@@ -286,7 +286,7 @@ class TestDefaultEyeHeight:
         block_world_state(room)["camera"].pop("eye_height", None)
         # x=1, not further out: a steep enough downward pitch makes the ray
         # dive past a distant column's z=1 span before it gets there --
-        # correct behaviour (docs/VOXEL_WORLD_PLAN.md's "26 degrees" vertical
+        # correct behaviour (docs/VOXEL_WORLD_PLAN.md's (deleted) "26 degrees" vertical
         # FOV note), not a bug, but it means "can stack" is only a fair claim
         # to test close up, where the block's top still subtends the ray at
         # every pitch actually being swept here.
@@ -708,7 +708,7 @@ class TestEyeHeightOverride:
 class TestUnbreakableBlocks:
     """`breakable` is the protection model in full: no modes, no regions,
     one flag consulted in one place. See the edit-mode/play-mode section of
-    docs/VOXEL_WORLD_PLAN.md."""
+    docs/VOXEL_WORLD_PLAN.md (deleted)."""
 
     def test_obsidian_is_the_boundary_material(self):
         from extensions.block_world.state import is_breakable

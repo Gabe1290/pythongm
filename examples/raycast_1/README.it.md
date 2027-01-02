@@ -12,7 +12,7 @@ blocchi. `rooms/room0.json` e `room1.json` sono stati rigenerati dal
 layout originale di `maze_1` tramite una conversione che preserva la
 topologia (stessa connettività/risolvibilità, geometria muri diversa),
 non riprogettati a mano. Vedi
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) nella
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) nella
 radice del repository per il piano ingegneristico completo, inclusa
 la sezione "Complete rethink" sul perché i muri a cella intera non
 funzionavano per uno spazio di svolta reale.

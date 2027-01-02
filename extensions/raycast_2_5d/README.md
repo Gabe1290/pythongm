@@ -159,7 +159,7 @@ scene constructor's first overlay call. Design, decisions, corrections and proof
   references it by name (`set_direction_speed(direction="facing_angle")`). The
   *action* that writes it (`set_facing_angle`) moved here; the attribute did not.
 
-See `docs/RAYCAST_EXTENSION_PLAN.md` for the full staging and the rationale.
+See [`docs/RAYCAST_EXTENSION_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_EXTENSION_PLAN.md) for the full staging and the rationale.
 
 ## Turning it off
 

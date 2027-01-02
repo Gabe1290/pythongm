@@ -11,9 +11,9 @@ Wo `raycast_1` ein kleiner, von maze_1 abgeleiteter Korridor ist, der
 *die Ich-Perspektive-Ansicht selbst* lehrt, ist `raycast_2` ein
 **größeres Labyrinth mit Geschehen in der 3D-Ansicht** — sammelbare
 Edelsteine, ein patrouillierender Gegner und ein edelsteingesperrter
-Ausgang. Siehe [`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md)
+Ausgang. Siehe [`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md)
 für die Engine und
-[`docs/RAYCAST_2_SAMPLE_PLAN.md`](../../docs/RAYCAST_2_SAMPLE_PLAN.md)
+[`docs/RAYCAST_2_SAMPLE_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_SAMPLE_PLAN.md)
 für das Design und den Einheitenplan dieses Beispiels.
 
 Ein vollständiges Zwei-Level-Spiel: navigiere jedes Labyrinth in der

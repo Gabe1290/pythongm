@@ -1,6 +1,6 @@
 """Regression test: fr's 47 previously-unfinished translations.
 
-Part of closing the gap docs/I18N_UNFINISHED_2026-08-10.md scoped after
+Part of closing the gap docs/I18N_UNFINISHED_2026-08-10.md (deleted) scoped after
 the extension-UI translation fix (commit 051de39) found German wasn't
 alone in carrying never-completed `<translation type="unfinished">`
 entries. fr was the smallest of the seven affected languages (47 active

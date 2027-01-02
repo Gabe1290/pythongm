@@ -15,8 +15,8 @@ que destruye muros sobre el movimiento básico en cuadrícula de
 `maze_1..3`. Se retiró en rc.12 por errores de importación GMK y **se
 volvió a añadir tras el endurecimiento del importador** (16/07/2026);
 ver
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-y [`../../docs/maze_4_testing_pass.md`](../../docs/maze_4_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+y [`../../docs/maze_4_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/maze_4_testing_pass.md).
 
 **Sonido y música:** se incluyen 10 efectos de sonido. Una pista
 heredada de la era GM8 (`sound_background`) está en un formato que

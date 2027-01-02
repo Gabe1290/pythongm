@@ -1,12 +1,12 @@
 """Regression tests for Thymio if/else parsing (audit H5).
 
-docs/FULL_AUDIT_2026-06-11.md: _try_parse_thymio_conditional (and its
+docs/FULL_AUDIT_2026-06-11.md (deleted): _try_parse_thymio_conditional (and its
 compare/button helpers) parsed stmt.test and stmt.body into a thymio_if_*
 action but never read stmt.orelse — the entire else branch was silently
 deleted. Amplified by extensions/thymio/code_parsing.py's
 parse_execute_code_actions (formerly ObjectEventsPanel's own
 _parse_execute_code_actions method; moved verbatim,
-docs/THYMIO_EXTENSION_PLAN.md Stage G5b.4), which re-parses any stored
+docs/THYMIO_EXTENSION_PLAN.md (deleted) Stage G5b.4), which re-parses any stored
 execute_code containing 'thymio.' on EVERY load and replaces it whenever
 the parse yields a thymio_ action — so a saved, working project lost its
 else logic just by being opened.

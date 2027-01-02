@@ -13,8 +13,8 @@ trakovi, več vrst sovražnikov, zanko moči za prestrašitev/pojedanje, in
 bombo, ki uniči zidove. Odstranjena je bila v rc.12 zaradi napak pri
 uvozu GMK in **ponovno dodana po utrjevanju uvoznika**
 (16.07.2026); glejte
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-in [`../../docs/maze_4_testing_pass.md`](../../docs/maze_4_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+in [`../../docs/maze_4_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/maze_4_testing_pass.md).
 
 **Zvok in glasba:** priloženih je 10 zvočnih učinkov. Ena starejša
 skladba iz dobe GM8 (`sound_background`) je v formatu, ki ga pygame ne

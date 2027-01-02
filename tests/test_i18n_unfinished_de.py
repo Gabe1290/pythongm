@@ -1,6 +1,6 @@
 """Regression test: de's 151 previously-unfinished translations.
 
-Part of closing the gap docs/I18N_UNFINISHED_2026-08-10.md — the original
+Part of closing the gap docs/I18N_UNFINISHED_2026-08-10.md (deleted) — the original
 finding (this is the language that surfaced the gap, via the Preferences
 dialog's "General" tab rendering in English during the extension-UI fix's
 screenshot spike). Second executed slice after fr; covers the shared

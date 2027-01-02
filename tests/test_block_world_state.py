@@ -1,4 +1,4 @@
-"""Block World is a new extension (Phase 1 of docs/VOXEL_WORLD_PLAN.md).
+"""Block World is a new extension (Phase 1 of docs/VOXEL_WORLD_PLAN.md, deleted).
 
 These pin the Phase 1 deliverable: the extension loads cleanly with no
 actions/renderer yet, and its per-room voxel world data model (state.py)

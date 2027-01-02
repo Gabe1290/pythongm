@@ -1,6 +1,6 @@
 """Regression test: es's 309 previously-unfinished translations.
 
-Part of closing the gap docs/I18N_UNFINISHED_2026-08-10.md — seventh
+Part of closing the gap docs/I18N_UNFINISHED_2026-08-10.md (deleted) — seventh
 and final executed slice (unit 7/7), after fr, de, it, ru, sl, and uk.
 es is the largest and most independent of the seven languages: only
 ~132 of its 309 unfinished entries overlapped the ~148-string list

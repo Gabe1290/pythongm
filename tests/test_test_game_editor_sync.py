@@ -1,6 +1,6 @@
 """Regression test for test_game editor sync (audit M8).
 
-docs/FULL_AUDIT_2026-06-11.md: before launching the game, test_game synced
+docs/FULL_AUDIT_2026-06-11.md (deleted): before launching the game, test_game synced
 every open editor's live data into the project, but it iterated only
 self.editor_tabs. Editors floated out of the tab strip (toolbar 'Floating'
 mode / per-editor float button) live in self.open_editors /

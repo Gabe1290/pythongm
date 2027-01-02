@@ -65,6 +65,6 @@ HTML5, and Kivy (Android/desktop app export). The HTML5 and Kivy renderers
 draw every block face as a flat color (each block type's average texture
 color) rather than the desktop's real per-pixel textures — a deliberate,
 documented scope reduction for the export ports (see
-`docs/VOXEL_WORLD_PLAN.md`'s Phase 6 notes); everything else — the world,
+[`docs/VOXEL_WORLD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/VOXEL_WORLD_PLAN.md)'s Phase 6 notes); everything else — the world,
 the goal, movement, breaking/placing, the hotbar and crosshair HUD — works
 identically on all three.

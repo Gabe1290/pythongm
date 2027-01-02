@@ -1,6 +1,6 @@
 """Regression tests for deleted-instance resurrection in rooms (audit H3).
 
-docs/FULL_AUDIT_2026-06-11.md: the empty-room "preserve existing file
+docs/FULL_AUDIT_2026-06-11.md (deleted): the empty-room "preserve existing file
 instances" heuristic in _save_rooms_to_files is gated on
 _rooms_loaded_this_session, but that set was ONLY populated at project
 load. Rooms whose on-disk file first appears mid-session (new projects,

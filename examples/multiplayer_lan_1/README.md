@@ -33,7 +33,7 @@ a pure spectator in this first version** — its own arrow-key presses don't
 move anything permanently, since every network snapshot from the host
 overwrites the synced instance's position again the very next frame. That
 matches the extension's own documented scope (see
-`docs/MULTIPLAYER_LAN_PLAN.md`'s "Explicitly out of scope"): this is "see
+[`docs/MULTIPLAYER_LAN_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/MULTIPLAYER_LAN_PLAN.md)'s "Explicitly out of scope"): this is "see
 where the other player is," not a two-way authoritative simulation —
 turning the client into a second controllable player is real future scope,
 not a corner cut here.
@@ -46,6 +46,6 @@ own logic instead of relying on the CLI flags.
 ## Engine status
 
 **Desktop only.** LAN multiplayer has no HTML5 or Kivy (Android) export
-support yet — see `docs/MULTIPLAYER_LAN_PLAN.md`'s scope notes. This
+support yet — see [`docs/MULTIPLAYER_LAN_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/MULTIPLAYER_LAN_PLAN.md)'s scope notes. This
 sample is not included in the HTML5/Kivy export test matrix for that
 reason.

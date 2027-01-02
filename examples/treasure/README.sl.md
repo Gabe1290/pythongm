@@ -16,8 +16,8 @@ pošasti na križiščih) in cikel stanj v slogu GM
 **"lov / okrepitev / beg"** skozi svoje objekte. Bila je eden od dveh
 vzorcev, odstranjenih v rc.12 zaradi napak pri uvozu GMK, in
 **ponovno dodana po utrjevanju uvoznika** (16.07.2026); glejte
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-in [`../../docs/treasure_testing_pass.md`](../../docs/treasure_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+in [`../../docs/treasure_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/treasure_testing_pass.md).
 
 **Zvok in glasba:** priloženih je 6 zvočnih učinkov (pobiranje,
 pilula moči, pojedanje pošasti, smrt, …). Starejša skladba iz dobe

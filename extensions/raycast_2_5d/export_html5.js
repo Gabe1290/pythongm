@@ -1,5 +1,5 @@
 // export_html5.js -- the 2.5D raycast renderer's HTML5 port (Stage C1b of
-// docs/RAYCAST_EXTENSION_PLAN.md). The HTML5 exporter concatenates this at
+// docs/RAYCAST_EXTENSION_PLAN.md, deleted). The HTML5 exporter concatenates this at
 // engine.js's __PYGM_EXTENSION_JS__ marker, AFTER all engine classes are
 // defined, so it can augment GameRoom.prototype and register its room renderer.
 // engine.js itself no longer names raycast. Mirrors the desktop

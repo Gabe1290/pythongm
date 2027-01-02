@@ -463,7 +463,7 @@ def test_particles_already_has_real_translations_in_every_language():
 
 
 def test_control_game_views_now_have_real_category_translations():
-    """Superseded 2026-10-18 (docs/BLOCKLY_CONFIG_DIALOG_I18N_2026-10-18.md):
+    """Superseded 2026-10-18 (TODO.md, "Configure Action Blocks dialog"):
     this test used to assert the OPPOSITE -- that "Views" (and, by the same
     part-2 decision, "Game"/"Control") were DELIBERATELY left untranslated
     in the Configure Action Blocks dialog. That decision is reversed: a user

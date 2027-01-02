@@ -1,6 +1,6 @@
 # Block World — texture asset audit
 
-Phase 0 of `docs/VOXEL_WORLD_PLAN.md`. This file is the provenance record —
+Phase 0 of [`docs/VOXEL_WORLD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/VOXEL_WORLD_PLAN.md). This file is the provenance record —
 every texture file under `textures/` must have a line here before it ships.
 
 ## Primary source: Hand Painted Pack Expanded

@@ -2,7 +2,7 @@
 world from a data file (Unit 1) and the committed generator that produces
 one (Unit 2).
 
-docs/VOXEL_WORLD_PLAN.md: state.py has said since Phase 1 that "wiring an
+docs/VOXEL_WORLD_PLAN.md (deleted): state.py has said since Phase 1 that "wiring an
 actual load path is Phase 3+" -- this is that path.
 """
 import json

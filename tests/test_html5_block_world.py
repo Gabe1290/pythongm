@@ -1,5 +1,5 @@
 """HTML5 export -- Block World voxel view port (Phase 6 Unit 8 of
-docs/VOXEL_WORLD_PLAN.md).
+docs/VOXEL_WORLD_PLAN.md, deleted).
 
 Source-level assertions (no JS engine / Playwright in CI -- same standing
 limitation as tests/test_html5_raycast.py). The generic extension-data hook

@@ -1,7 +1,7 @@
 # Block World — a voxel block-building extension (in progress)
 
 **Working name only.** Never call this "Minecraft" anywhere in code, UI
-strings, or docs — see the naming section of `docs/VOXEL_WORLD_PLAN.md`. This
+strings, or docs — see the naming section of [`docs/VOXEL_WORLD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/VOXEL_WORLD_PLAN.md). This
 is "inspired by," the same territory Luanti/Minetest itself occupies, not a
 clone wearing someone else's name.
 
@@ -197,7 +197,7 @@ voxel-specific touches core's `GameRoom`. A room's blocks live under
   have it; Kivy's export silently no-ops the action. See `TODO.md`'s
   Block World section.
 
-See `docs/VOXEL_WORLD_PLAN.md` for the full original staging (itself
+See [`docs/VOXEL_WORLD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/VOXEL_WORLD_PLAN.md) for the full original staging (itself
 stale past Phase 3 — later work is tracked in `docs/BLOCK_WORLD_PERF_PLAN.md`
 and `docs/BLOCK_WORLD_CRAFTING_PLAN.md` instead; `docs/PROJECT_STATUS.md`
 indexes the rest).

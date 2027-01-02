@@ -1,4 +1,4 @@
-"""Clean Project (docs/CLEAN_PROJECT_PLAN.md / DEFERRED_ITEMS_PLAN.md item 11).
+"""Clean Project (docs/CLEAN_PROJECT_PLAN.md (deleted) / DEFERRED_ITEMS_PLAN.md item 11).
 
 Tier 1: sweep orphaned ``*.tmp`` atomic-write siblings. core/project_manager.py's
 ``_atomic_write_json`` writes every JSON file (project.json, rooms/*.json,

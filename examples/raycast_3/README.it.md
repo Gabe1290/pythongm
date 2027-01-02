@@ -21,8 +21,8 @@ Quell'HUD è il motivo per cui esiste questo esempio. Fino al
 fermava, così punteggio e vite di un gioco raycast apparivano solo
 nella didascalia della finestra desktop — invisibili sugli export
 HTML5 e Kivy. Vedi
-[`docs/RAYCAST_HUD_PLAN.md`](../../docs/RAYCAST_HUD_PLAN.md) per quel
-lavoro e [`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md)
+[`docs/RAYCAST_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_HUD_PLAN.md) per quel
+lavoro e [`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md)
 per il motore.
 
 Un gioco completo a due livelli: attraversa ogni labirinto in prima
@@ -90,7 +90,7 @@ pena esplorare.
 
 **Non implementato (deliberato):** nebbia di guerra, una modalità
 rotante/orientata alla direzione, e mostrare oggetti o nemici. Vedi
-[`docs/RAYCAST_MINIMAP_PLAN.md`](../../docs/RAYCAST_MINIMAP_PLAN.md)
+[`docs/RAYCAST_MINIMAP_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_MINIMAP_PLAN.md)
 per il perché di ogni omissione.
 
 **`obj_hud` è `visible: true`, e questo conta.** GameMaker non esegue

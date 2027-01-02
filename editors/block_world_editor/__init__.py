@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""In-IDE visual Block World editor (Tier 7d, docs/BLOCK_WORLD_EDITOR_PLAN.md).
+"""In-IDE visual Block World editor (Tier 7d, docs/BLOCK_WORLD_EDITOR_PLAN.md, deleted).
 
 Paint/place/remove voxel blocks inside the IDE, the same way the Room
 Editor already lets an author place object instances and paint tiles, and

@@ -1,6 +1,6 @@
 """The raycast renderer is an EXTENSION now, not core (Stage B2).
 
-docs/RAYCAST_EXTENSION_PLAN.md. These pin the move itself: the renderer lives in
+docs/RAYCAST_EXTENSION_PLAN.md (deleted). These pin the move itself: the renderer lives in
 extensions/raycast_2_5d, core no longer carries a copy, and the extension is
 discovered, enabled by default, and actually claims raycast rooms through the
 Stage-B1 render hook. The behavioural raycast coverage (real frames rendering

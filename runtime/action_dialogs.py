@@ -169,7 +169,7 @@ class DialogSystemMixin:
         """Show a blocking text message -- reuses the same modal machinery
         show_message/show_info already use, rather than the old placeholder
         that only logged the text and did nothing (see
-        docs/DEFERRED_GAPS_2026_PLAN.md Tier 2.5).
+        docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 2.5).
 
         Parameters:
             text: the message to show

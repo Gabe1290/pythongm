@@ -11,8 +11,8 @@ Kjer je `raycast_1` majhen hodnik, izpeljan iz maze_1, ki uči *pogled
 v prvi osebi sam po sebi*, je `raycast_2` **večji labirint z dogajanjem
 v 3D pogledu** — zbirljivi dragi kamni, patruljni sovražnik, in izhod,
 pogojen z dragimi kamni. Glejte
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) za motor
-in [`docs/RAYCAST_2_SAMPLE_PLAN.md`](../../docs/RAYCAST_2_SAMPLE_PLAN.md)
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) za motor
+in [`docs/RAYCAST_2_SAMPLE_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_SAMPLE_PLAN.md)
 za oblikovanje in načrt enot tega vzorca.
 
 Popolna igra z dvema stopnjama: krmarite skozi vsak labirint v prvi

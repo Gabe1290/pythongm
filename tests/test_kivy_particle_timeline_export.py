@@ -1,6 +1,6 @@
 """Kivy export codegen + real-execution coverage for particles + timelines
-(Tier 5.3, docs/DEFERRED_GAPS_2026_PLAN.md / Section A of
-docs/REMAINING_WORK_2026-08-15.md).
+(Tier 5.3, docs/DEFERRED_GAPS_2026_PLAN.md (deleted) / Section A of
+docs/REMAINING_WORK_2026-08-15.md, deleted).
 
 Codegen unit tests mirror tests/test_kivy_tier3_actions_export.py's own
 `_gen`/`_valid` pattern. The execution tests import the REAL generated

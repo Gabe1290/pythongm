@@ -1,5 +1,5 @@
 """Kivy export -- Block World voxel view port (Phase 6 Unit 9 of
-docs/VOXEL_WORLD_PLAN.md).
+docs/VOXEL_WORLD_PLAN.md, deleted).
 
 Mirrors tests/test_kivy_raycast.py's structure: codegen unit tests, a real
 export of the sample (compiled, not just string-matched), and a stub-kivy

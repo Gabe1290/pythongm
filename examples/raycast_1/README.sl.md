@@ -11,7 +11,7 @@ kockasto postavitev. `rooms/room0.json` in `room1.json` sta bili
 ponovno generirani iz izvirne postavitve `maze_1` s pretvorbo, ki
 ohranja topologijo (enaka povezljivost/rešljivost, drugačna geometrija
 zidov), ne ročno preoblikovani. Glejte
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) v korenu
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) v korenu
 repozitorija za celoten inženirski načrt, vključno z razdelkom
 "Popoln premislek" o tem, zakaj polnocelični zidovi niso delovali za
 pravi prostor obračanja.

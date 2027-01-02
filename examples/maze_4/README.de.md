@@ -14,8 +14,8 @@ zerstörbare-Wand-Bombe auf die grundlegende Gitterbewegung von
 `maze_1..3`. Es wurde in rc.12 wegen GMK-Import-Bugs entfernt und
 **nach der Härtung des Importers wieder hinzugefügt** (16.07.2026);
 siehe
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-und [`../../docs/maze_4_testing_pass.md`](../../docs/maze_4_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+und [`../../docs/maze_4_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/maze_4_testing_pass.md).
 
 **Sound & Musik:** 10 Soundeffekte liegen bei. Ein Legacy-Track aus der
 GM8-Ära (`sound_background`) liegt in einem Format vor, das pygame

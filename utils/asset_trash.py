@@ -1,7 +1,7 @@
 """Soft-delete trash for project assets.
 
-Design decision (2026-08-09, see docs/ASSET_MANAGER_PLAN.md /
-docs/CLEAN_PROJECT_PLAN.md — "the bulk-delete-undo design question"):
+Design decision (2026-08-09, see docs/ASSET_MANAGER_PLAN.md (deleted) /
+docs/CLEAN_PROJECT_PLAN.md (deleted) — "the bulk-delete-undo design question"):
 deliberately NOT a QUndoCommand-based undo/redo. The existing QUndoStack
 usage elsewhere in this codebase (editors/room_undo_commands.py,
 extensions/thymio/editor/playground_undo_commands.py, the sprite editor)
@@ -18,8 +18,8 @@ noticed.
 Instead: move a deleted asset's files into <project>/.trash/ rather than
 unlinking them, with a manifest (.trash/manifest.json) recording enough
 to restore it. This is the one mechanism Asset Manager Tier 3 (bulk
-delete, docs/ASSET_MANAGER_PLAN.md) and Clean Project (deleting unused/
-orphaned assets, docs/CLEAN_PROJECT_PLAN.md) both need — implemented
+delete, docs/ASSET_MANAGER_PLAN.md, deleted) and Clean Project (deleting unused/
+orphaned assets, docs/CLEAN_PROJECT_PLAN.md, deleted) both need — implemented
 once here, called by single-asset delete today and by both of those
 whenever they're picked up, rather than three separate half-answers to
 "what if that was a mistake."

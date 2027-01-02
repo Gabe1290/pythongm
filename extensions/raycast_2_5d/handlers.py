@@ -43,7 +43,7 @@ class PluginExecutor:
 
     def execute_set_facing_angle_action(self, instance, parameters):
         """Set this instance's facing_angle — persistent look direction for a
-        raycast camera (docs/RAYCAST_2_5D_PLAN.md), independent of movement
+        raycast camera (docs/RAYCAST_2_5D_PLAN.md, deleted), independent of movement
         speed. Same GM angle convention as set_direction_speed (0=right, 90=up,
         180=left, 270=down) and the same relative/absolute shape as every other
         set_* action.
@@ -177,7 +177,7 @@ class PluginExecutor:
 
     def execute_enable_raycast_view_action(self, instance, parameters):
         """Switch the current room to a Doom/Wolfenstein-style raycast
-        first-person view (docs/RAYCAST_2_5D_PLAN.md), or back to the normal
+        first-person view (docs/RAYCAST_2_5D_PLAN.md, deleted), or back to the normal
         top-down view. The renderer that actually draws it lives in this
         extension (renderer.py) and claims the room through the extension_hooks
         seam once this sets raycast_camera['enabled'].
@@ -293,7 +293,7 @@ class PluginExecutor:
         A MACRO action: it reads the wall edges the raycast renderer already
         derived for this room and emits ordinary 'rectangle' / 'line' draw-queue
         commands, so no target needed a new renderer — see
-        docs/RAYCAST_MINIMAP_PLAN.md. The geometry lives in
+        docs/RAYCAST_MINIMAP_PLAN.md (deleted). The geometry lives in
         extensions/raycast_2_5d/hud.build_minimap_commands so the export targets
         and the parity test share exactly this maths.
 
@@ -410,7 +410,7 @@ class PluginExecutor:
         (health/score/lives) and the auto-aligned position, then emits ordinary
         rectangle/line/text/sprite/lives commands — no target needs a new
         draw-queue type. Pairs with enable_raycast_view's viewport_height, which
-        reserves the band this bar fills. See docs/RAYCAST_DOOM_HUD_PLAN.md.
+        reserves the band this bar fills. See docs/RAYCAST_DOOM_HUD_PLAN.md (deleted).
         """
         from .hud import build_doom_hud_commands
 

@@ -18,8 +18,8 @@ GM-artige **"Verfolgen/Power-up/Fliehen"**-Zustandsschleife über seine
 Objekte hinweg. Es war eines der beiden Beispiele, die in rc.12 wegen
 GMK-Import-Bugs entfernt und **nach der Härtung des Importers wieder
 hinzugefügt** wurden (16.07.2026); siehe
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-und [`../../docs/treasure_testing_pass.md`](../../docs/treasure_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+und [`../../docs/treasure_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/treasure_testing_pass.md).
 
 **Sound & Musik:** 6 Soundeffekte liegen bei (Aufnahme, Kraftpille,
 Monster-fressen, Tod, …). Ein Legacy-Track aus der GM8-Ära (`music`)

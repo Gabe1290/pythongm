@@ -1,5 +1,5 @@
 """End-to-end smoke test for the multiplayer_lan_1 sample (Phase 3,
-docs/MULTIPLAYER_LAN_PLAN.md), mirroring tests/test_block_world_1_sample.py's
+docs/MULTIPLAYER_LAN_PLAN.md, deleted), mirroring tests/test_block_world_1_sample.py's
 pattern: run the REAL project through the REAL GameRunner loop with
 injected keyboard events, not a hand-built room.
 

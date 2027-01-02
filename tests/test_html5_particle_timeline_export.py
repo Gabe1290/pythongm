@@ -1,6 +1,6 @@
 """HTML5 export structural + parity coverage for particles + timelines
-(Tier 5.3, docs/DEFERRED_GAPS_2026_PLAN.md / Section A of
-docs/REMAINING_WORK_2026-08-15.md).
+(Tier 5.3, docs/DEFERRED_GAPS_2026_PLAN.md (deleted) / Section A of
+docs/REMAINING_WORK_2026-08-15.md, deleted).
 
 No JS engine/Playwright in this environment (same standing limitation as
 every other HTML5 test in this repo) -- source-level structural assertions

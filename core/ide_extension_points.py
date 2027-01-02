@@ -4,7 +4,7 @@
 frame updates). This is the IDE-side one — menus, the toolbar — so a feature
 like the Thymio robot tooling can put its "Thymio Programming" submenu and
 quick-add toolbar button back without ``core/ide/_menu_builder.py`` naming
-it (docs/THYMIO_EXTENSION_PLAN.md, Stage 0.5).
+it (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage 0.5).
 
 Kept separate from ``runtime/extension_hooks`` on purpose: that module is
 dependency-free so the game process can import it; this one is only ever
@@ -247,7 +247,7 @@ def apply_toolbar_contributions(ide, toolbar) -> None:
 # show in the Blockly toolbox when they can't do anything yet (e.g. Thymio
 # blocks in a project with no playground to run them against). Lets a
 # widget stay ignorant of any particular extension while still hiding its
-# blocks conditionally (docs/THYMIO_EXTENSION_PLAN.md, Stage G5b.1).
+# blocks conditionally (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G5b.1).
 #
 #     PLUGIN_TOOLBOX_VISIBILITY_FILTERS = [ToolboxVisibilityFilter(
 #         is_enabled=lambda widget: project_has_robots(widget),
@@ -303,7 +303,7 @@ def apply_toolbox_visibility_filters(enabled_blocks, enabled_categories, widget)
 
 # ---------------------------------------------------------------------------
 # Add-event-menu contributions: an extension's own events submenu in the
-# object editor's "Add Event" menu (docs/THYMIO_EXTENSION_PLAN.md, G5b.2).
+# object editor's "Add Event" menu (docs/THYMIO_EXTENSION_PLAN.md (deleted), G5b.2).
 #
 # ``key`` matches an already-registered ``ObjectEditorPanel.key``, so
 # ``owned_event_names`` can answer "which of these events are mine" from
@@ -369,7 +369,7 @@ def apply_add_event_menu_contributions(menu, panel, available_events) -> None:
 # ---------------------------------------------------------------------------
 # Add-action-menu contributions: an extension's own single entry at the
 # bottom of the events-tree context menu's "Add Action" submenu
-# (docs/THYMIO_EXTENSION_PLAN.md, G5b.3) -- e.g. "Thymio Action..." in a
+# (docs/THYMIO_EXTENSION_PLAN.md (deleted), G5b.3) -- e.g. "Thymio Action..." in a
 # project with a playground. Unlike the add-event-menu seam above (a whole
 # submenu, built by the extension), this one is a single labelled action per
 # contribution, built generically here; the extension supplies only the
@@ -430,7 +430,7 @@ def apply_add_action_menu_contributions(add_action_menu, panel, event_name, sub_
 # events data, for an extension that needs to reinterpret raw action data
 # right after a project loads -- e.g. parsing Thymio's execute_code actions
 # back into real thymio_* actions, so an object edited on a build without
-# the Thymio tab still round-trips correctly (docs/THYMIO_EXTENSION_PLAN.md,
+# the Thymio tab still round-trips correctly (docs/THYMIO_EXTENSION_PLAN.md (deleted),
 # G5b.4).
 #
 #     def transform_events_data(panel) -> None:

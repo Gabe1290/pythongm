@@ -12,8 +12,8 @@ insegna *la vista in prima persona stessa*, `raycast_2` è un
 **labirinto più grande con cose che succedono nella vista 3D** —
 gemme collezionabili, un nemico in pattuglia, e un'uscita bloccata
 dalle gemme. Vedi
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) per il
-motore e [`docs/RAYCAST_2_SAMPLE_PLAN.md`](../../docs/RAYCAST_2_SAMPLE_PLAN.md)
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) per il
+motore e [`docs/RAYCAST_2_SAMPLE_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_SAMPLE_PLAN.md)
 per il design e il piano di unità di questo esempio.
 
 Un gioco completo a due livelli: naviga ogni labirinto in prima

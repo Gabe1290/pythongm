@@ -1,6 +1,6 @@
 """Regression tests for closing the Welcome tab in a translated UI.
 
-Audit H1 (docs/FULL_AUDIT_2026-06-11.md): close_editor_tab guarded the
+Audit H1 (docs/FULL_AUDIT_2026-06-11.md, deleted): close_editor_tab guarded the
 Welcome tab by comparing the tab text against the English literal
 "Welcome", but the tab is titled self.tr("Welcome") — in a French UI
 ("Bienvenue") the guard failed, the welcome tab was deleteLater()'d, and

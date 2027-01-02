@@ -13,8 +13,8 @@ molteplici tipi di nemici, un ciclo power-up spaventa/mangia, e una
 bomba che distrugge muri sul movimento a griglia base di `maze_1..3`.
 È stato rimosso in rc.12 per bug di import GMK e **riaggiunto dopo
 l'irrobustimento dell'importatore** (16/07/2026); vedi
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-e [`../../docs/maze_4_testing_pass.md`](../../docs/maze_4_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+e [`../../docs/maze_4_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/maze_4_testing_pass.md).
 
 **Audio e musica:** 10 effetti sonori sono inclusi. Una traccia legacy
 dell'era GM8 (`sound_background`) è in un formato che pygame non può

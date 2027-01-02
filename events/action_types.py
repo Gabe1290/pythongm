@@ -408,7 +408,7 @@ ACTION_TYPES = {
     # Views / camera. Lets a level be larger than the window and scroll.
     # Works on the desktop runtime (Test Game) and the HTML5 export; the
     # Kivy/Android export's camera is still pending (see
-    # docs/VIEWS_SAMPLES_PLAN.md).
+    # docs/VIEWS_SAMPLES_PLAN.md, deleted).
     "enable_views": ActionType(
         name="enable_views",
         display_name="Enable Views",
@@ -2353,7 +2353,7 @@ ACTION_TYPES = {
     ),
 
     # Runtime: execute_show_video_action. Was functional but unregistered
-    # (invisible in the UI) -- docs/DEFERRED_GAPS_2026_PLAN.md Tier 2.4.
+    # (invisible in the UI) -- docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 2.4.
     "show_video": ActionType(
         name="show_video",
         display_name="Show Video",
@@ -2380,7 +2380,7 @@ ACTION_TYPES = {
 
     # Runtime: execute_splash_show_text_action. Was a placeholder that only
     # logged the text (no dead-end UI, since it wasn't registered before) --
-    # docs/DEFERRED_GAPS_2026_PLAN.md Tier 2.5. Now a real blocking message,
+    # docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 2.5. Now a real blocking message,
     # same modal machinery as show_message/show_info.
     "splash_show_text": ActionType(
         name="splash_show_text",
@@ -2453,7 +2453,7 @@ ACTION_TYPES = {
     ),
 
     # ---------------------------------------------------------------------
-    # Particles + timelines (Tier 5.2, docs/DEFERRED_GAPS_2026_PLAN.md,
+    # Particles + timelines (Tier 5.2, docs/DEFERRED_GAPS_2026_PLAN.md (deleted),
     # 2026-08-15). One of the "deferred buckets" the 2026-06-05 sweep above
     # explicitly left out; Tier 5.1 made the runtime side of both real
     # (game_runner.py's GameInstance.update_particle_system/update_timeline/

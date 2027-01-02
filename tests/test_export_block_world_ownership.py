@@ -1,5 +1,5 @@
 """Completeness guard, block_world edition (Phase 6 Unit 10 of
-docs/VOXEL_WORLD_PLAN.md): the export engines own NO block-world code.
+docs/VOXEL_WORLD_PLAN.md, deleted): the export engines own NO block-world code.
 
 Mirrors tests/test_export_raycast_ownership.py exactly -- the Stage-C
 generic seams (renderExtensionRoom/registerExtensionAction on HTML5,

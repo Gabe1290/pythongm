@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Save/load a room's ``blocks/<room>.json`` sibling file (Phase 3,
-docs/BLOCK_WORLD_EDITOR_PLAN.md).
+docs/BLOCK_WORLD_EDITOR_PLAN.md, deleted).
 
 Treats a room's block data as a per-room sibling file (like room
 instances already are, ``rooms/<name>.json``) rather than inventing a new
@@ -11,7 +11,7 @@ reusable asset multiple rooms would share. This is exactly the shape
 at runtime, so a world saved here is immediately playable with no
 conversion step.
 
-Tier 7e Phase 2 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md) adds a second
+Tier 7e Phase 2 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted) adds a second
 file shape for a room with a seed: ``{"seed": <int>, "blocks": [...]}``,
 where "blocks" is only the TOUCHED chunks (state.to_touched_block_list) --
 everything else regenerates on demand. A room with no seed (every room

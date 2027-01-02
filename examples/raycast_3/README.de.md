@@ -19,8 +19,8 @@ Dieses HUD ist der Grund, warum dieses Beispiel existiert. Bis zum
 20.07.2026 zeichnete die Engine die Ich-Perspektive-Ansicht und hörte
 dann auf, sodass Punkte und Leben eines Raycast-Spiels nur in der
 Desktop-Fenstertitelleiste erschienen — unsichtbar bei den HTML5- und
-Kivy-Exporten. Siehe [`docs/RAYCAST_HUD_PLAN.md`](../../docs/RAYCAST_HUD_PLAN.md)
-für diese Arbeit und [`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md)
+Kivy-Exporten. Siehe [`docs/RAYCAST_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_HUD_PLAN.md)
+für diese Arbeit und [`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md)
 für die Engine.
 
 Ein vollständiges Zwei-Level-Spiel: durchquere jedes Labyrinth in der
@@ -94,7 +94,7 @@ oder Monster — sodass das Labyrinth weiterhin erkundenswert bleibt.
 
 **Nicht implementiert (bewusst):** Kriegsnebel, ein rotierender/
 blickrichtungsorientierter Modus, und das Anzeigen von Gegenständen
-oder Gegnern. Siehe [`docs/RAYCAST_MINIMAP_PLAN.md`](../../docs/RAYCAST_MINIMAP_PLAN.md)
+oder Gegnern. Siehe [`docs/RAYCAST_MINIMAP_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_MINIMAP_PLAN.md)
 dafür, warum jedes davon weggelassen wurde.
 
 **`obj_hud` ist `visible: true`, und das ist wichtig.** GameMaker

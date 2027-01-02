@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression tests for Asset Manager Tier 2 (docs/ASSET_MANAGER_PLAN.md):
+"""Regression tests for Asset Manager Tier 2 (docs/ASSET_MANAGER_PLAN.md, deleted):
 the asset-tree name-substring filter box.
 
 Hand-rolled offscreen QApplication (no qtbot/pytest-qt fixture needed) so

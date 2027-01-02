@@ -306,7 +306,7 @@ class WSLBridge:
         quote, reopen the quote -- '\\'' -- since a single-quoted string
         can't contain an escaped single quote itself. Used for keystore
         passwords/paths, which are untrusted-ish user input reaching a
-        generated shell script (docs/EXPORT_POLISH_PLAN.md item 3).
+        generated shell script (docs/EXPORT_POLISH_PLAN.md (deleted) item 3).
         """
         return "'" + str(value).replace("'", "'\\''") + "'"
 

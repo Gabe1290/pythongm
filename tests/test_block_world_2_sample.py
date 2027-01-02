@@ -1,5 +1,5 @@
 """End-to-end smoke test for the block_world_2 sample (Tier 7e Phase 4,
-docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md), mirroring
+docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted), mirroring
 tests/test_block_world_1_sample.py's pattern: run the REAL project
 through the REAL GameRunner loop with injected keyboard events.
 

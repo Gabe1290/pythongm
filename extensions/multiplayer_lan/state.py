@@ -29,7 +29,7 @@ import re
 MULTIPLAYER_KEY = "multiplayer_lan"
 
 # Matches the stashed 2026-05-02 prototype's own default (see
-# docs/MULTIPLAYER_LAN_PLAN.md) -- an arbitrary-but-fixed port in the
+# docs/MULTIPLAYER_LAN_PLAN.md, deleted) -- an arbitrary-but-fixed port in the
 # unprivileged range, unlikely to collide with common LAN services.
 DEFAULT_PORT = 45782
 

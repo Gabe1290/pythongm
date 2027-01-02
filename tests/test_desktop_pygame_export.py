@@ -412,7 +412,7 @@ def test_exe_spec_carries_the_dpi_manifest(qapp, project, tmp_path):
 def test_exe_spec_carries_a_version_info_file(qapp, project, tmp_path):
     """Explorer's Properties -> Details tab reads this -- previously nothing
     populated it at all, so every exported .exe showed blank version fields
-    regardless of the project's own version (docs/EXPORT_POLISH_PLAN.md 2a)."""
+    regardless of the project's own version (docs/EXPORT_POLISH_PLAN.md (deleted) 2a)."""
     exporter, build_dir = _stage("exe", project, tmp_path)
     exporter.project_data["version"] = "2.3.1"
     spec = exporter._write_spec(build_dir, build_dir / "game_launcher.py")
@@ -439,7 +439,7 @@ def test_exe_version_info_falls_back_to_zeros_without_a_project_version(qapp, pr
 
 def test_macos_spec_uses_the_projects_own_version(qapp, project, tmp_path):
     """Was hardcoded '1.0.0' regardless of the project's actual version
-    (docs/EXPORT_POLISH_PLAN.md 2a) -- every exported .app claimed to be
+    (docs/EXPORT_POLISH_PLAN.md (deleted) 2a) -- every exported .app claimed to be
     version 1.0.0 forever."""
     exporter, build_dir = _stage("macos", project, tmp_path)
     exporter.project_data["version"] = "2.3.1"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Export-time DATA collection for the Block World extension (Phase 6,
-Units 8-9 of docs/VOXEL_WORLD_PLAN.md).
+Units 8-9 of docs/VOXEL_WORLD_PLAN.md, deleted).
 
 Desktop's ``load_block_world`` action (handlers.py) opens a project-relative
 JSON file straight off disk at ``game_start``. A browser export has no
@@ -22,7 +22,7 @@ It also returns ``{"block_textures": {filename: base64_png_bytes}}`` --
 every one of the 32 CC0 block-face textures (extensions/block_world/
 textures/source_hand_painted_expanded/), base64-encoded, so the real
 per-pixel wall/top/bottom rendering added in Phase 6 Tier 4
-(docs/DEFERRED_GAPS_2026_PLAN.md) has real pixels to draw on HTML5 (data
+(docs/DEFERRED_GAPS_2026_PLAN.md, deleted) has real pixels to draw on HTML5 (data
 URIs, no filesystem) and Kivy (decoded back to real files at export time
 by KivyExporter -- see its own docstring). Embedded unconditionally
 (~1.2MB total) rather than scanning which block types a given project

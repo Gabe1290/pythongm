@@ -1,6 +1,6 @@
 """Regression tests for conditional code generation (audit M19).
 
-docs/FULL_AUDIT_2026-06-11.md: _generate_action_code only routed
+docs/FULL_AUDIT_2026-06-11.md (deleted): _generate_action_code only routed
 conditionals through _generate_conditional (which appends 'pass' for empty
 bodies) when sub_actions/then_actions/else_actions/actions_list was
 non-empty. Otherwise it fell through to the bare template, emitting just

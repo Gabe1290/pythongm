@@ -1,6 +1,6 @@
 """Regression tests for Blockly workspace XML caching (audit M16).
 
-docs/FULL_AUDIT_2026-06-11.md: get_workspace_xml registered a
+docs/FULL_AUDIT_2026-06-11.md (deleted): get_workspace_xml registered a
 QWebEnginePage.runJavaScript result callback and immediately returned
 result['xml'] — still the initial '' because the callback fires on a later
 event-loop turn. So ObjectEditor.get_data never stored 'blockly_workspace'

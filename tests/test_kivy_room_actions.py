@@ -4,7 +4,7 @@ set_background_color, set_room_persistent.
 These three actions had working runtime handlers on desktop
 (runtime/action_executor.py) but were "Unknown action type" on the Kivy
 export target — this closes that gap with real, non-stub codegen + scene
-support (see docs/DEFERRED_ITEMS_PLAN.md's room-actions follow-up).
+support (see docs/DEFERRED_ITEMS_PLAN.md's (deleted) room-actions follow-up).
 
 Semantics ported from the desktop runtime, adapted to Kivy's dt-scaled
 movement model (GameObject._process_movement already scales speed by

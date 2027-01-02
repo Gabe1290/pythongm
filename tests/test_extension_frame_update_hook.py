@@ -1,4 +1,4 @@
-"""Generic per-frame extension hook (docs/MULTIPLAYER_LAN_PLAN.md Phase 0).
+"""Generic per-frame extension hook (docs/MULTIPLAYER_LAN_PLAN.md (deleted) Phase 0).
 
 Before this, runtime/extension_hooks.py had exactly one hook kind (room
 renderers, draw-pass only). LAN multiplayer (and Block World's gravity

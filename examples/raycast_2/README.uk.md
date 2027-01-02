@@ -11,9 +11,9 @@
 навчає *самому виду від першої особи*, `raycast_2` — це **більший
 лабіринт з подіями у 3D-виді** — самоцвіти для збору, ворог, що
 патрулює, та вихід, залежний від самоцвітів. Див.
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) щодо
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) щодо
 рушія і
-[`docs/RAYCAST_2_SAMPLE_PLAN.md`](../../docs/RAYCAST_2_SAMPLE_PLAN.md)
+[`docs/RAYCAST_2_SAMPLE_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_SAMPLE_PLAN.md)
 щодо дизайну й плану одиниць цього зразка.
 
 Повна гра з двома рівнями: керуйтеся кожним лабіринтом від першої

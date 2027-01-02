@@ -1,4 +1,4 @@
-"""Kivy export -- Tier 7e Phase 3 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md):
+"""Kivy export -- Tier 7e Phase 3 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted):
 seed-based procedural terrain generation, ported into the Kivy scene
 template. Mirrors tests/test_kivy_block_world.py's structure and reuses
 its stub-kivy execution harness (_stub_kivy_env/_scene_class/_blank_scene/

@@ -1,6 +1,6 @@
 """Project-format-version guard — DEFERRED_ITEMS_PLAN.md Tier 0, item 12.
 
-Task 1 of docs/extension_compat_2_0/PLAN.md: a 1.x-line PyGameMaker build
+Task 1 of docs/extension_compat_2_0/PLAN.md (deleted): a 1.x-line PyGameMaker build
 must refuse (not crash, not silently save-and-corrupt) a project whose
 format_version is newer than it understands. Covers the pure guard
 function, its wiring into ProjectManager.load_project(), and the IDE-layer

@@ -1,4 +1,4 @@
-"""Tier 7d Phase 3 (docs/BLOCK_WORLD_EDITOR_PLAN.md): save/load to
+"""Tier 7d Phase 3 (docs/BLOCK_WORLD_EDITOR_PLAN.md, deleted): save/load to
 blocks/<room>.json (io.py) and the Room Editor toolbar entry that opens
 the voxel editor for a real project room.
 """

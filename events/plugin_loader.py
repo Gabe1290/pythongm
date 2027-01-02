@@ -311,7 +311,7 @@ class PluginLoader:
         """Register an extension's PLUGIN_INSTANCE_OVERLAYS (see
         runtime/extension_hooks). Lets an extension draw on top of individual
         instances in an otherwise ordinary room — what a simulated robot
-        body needs (docs/THYMIO_EXTENSION_PLAN.md, Stage 0.2)."""
+        body needs (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage 0.2)."""
         from runtime.extension_hooks import register_instance_overlay
         count = 0
         for func in (overlays or []):
@@ -323,7 +323,7 @@ class PluginLoader:
         """Register an extension's PLUGIN_INPUT_HANDLERS (see
         runtime/extension_hooks). Lets an extension see raw keyboard/mouse
         input ahead of the engine's own dispatch — what on-screen robot
-        buttons need (docs/THYMIO_EXTENSION_PLAN.md, Stage 0.3).
+        buttons need (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage 0.3).
         ``handlers`` is a list of dicts of optional callables."""
         from runtime.extension_hooks import register_input_handler
         count = 0
@@ -335,7 +335,7 @@ class PluginLoader:
     def _load_instance_created_hooks(self, hooks) -> int:
         """Register an extension's PLUGIN_INSTANCE_CREATED (see
         runtime/extension_hooks). Lets an extension attach per-instance state
-        as a room builds its instances (docs/THYMIO_EXTENSION_PLAN.md, B3)."""
+        as a room builds its instances (docs/THYMIO_EXTENSION_PLAN.md (deleted), B3)."""
         from runtime.extension_hooks import register_instance_created_hook
         count = 0
         for func in (hooks or []):
@@ -346,7 +346,7 @@ class PluginLoader:
     def _load_asset_types(self, specs) -> int:
         """Register an extension's PLUGIN_ASSET_TYPES (see core/asset_types).
         Lets an extension add a new kind of project asset stored as
-        <plural>/<name>.json (docs/THYMIO_EXTENSION_PLAN.md, Stage 0.4)."""
+        <plural>/<name>.json (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage 0.4)."""
         from core.asset_types import register_side_file_asset_type
         count = 0
         for spec in (specs or []):
@@ -360,7 +360,7 @@ class PluginLoader:
         PLUGIN_TOOLBOX_VISIBILITY_FILTERS / PLUGIN_ADD_EVENT_MENU_CONTRIBUTIONS /
         PLUGIN_ADD_ACTION_MENU_CONTRIBUTIONS / PLUGIN_EVENTS_DATA_TRANSFORMS
         (see core/ide_extension_points). Lets an extension add menu entries
-        and toolbar buttons to the IDE window (docs/THYMIO_EXTENSION_PLAN.md,
+        and toolbar buttons to the IDE window (docs/THYMIO_EXTENSION_PLAN.md (deleted),
         Stage 0.5), a new asset type's row, an object-editor tab, hide its
         own Blockly toolbox blocks/categories conditionally (Stage G5b.1),
         contribute its own events submenu to "Add Event" (Stage G5b.2), its
@@ -408,7 +408,7 @@ class PluginLoader:
         """Register an extension's PLUGIN_BLOCK_CATEGORIES /
         PLUGIN_BLOCKLY_PRESETS / PLUGIN_BLOCK_CATEGORY_TRANSLATIONS /
         PLUGIN_BLOCK_TRANSLATIONS (see config/blockly_config and
-        config/blockly_translations; docs/THYMIO_EXTENSION_PLAN.md,
+        config/blockly_translations; docs/THYMIO_EXTENSION_PLAN.md (deleted),
         Stage 0.6). Curated toolbox categories the Blockly config dialogs
         show, distinct from the blocks auto-generated per action."""
         cats = getattr(module, 'PLUGIN_BLOCK_CATEGORIES', None)
@@ -466,7 +466,7 @@ class PluginLoader:
     def _load_event_blockly_map(self, mapping) -> int:
         """Merge an extension's PLUGIN_EVENT_BLOCKLY_MAP ({event: block type})
         into EVENT_TO_BLOCKLY_MAP so its events are gated by the Blockly
-        config like core events (docs/THYMIO_EXTENSION_PLAN.md, Stage A3).
+        config like core events (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage A3).
         First entry wins."""
         from events.event_types import EVENT_TO_BLOCKLY_MAP
         count = 0

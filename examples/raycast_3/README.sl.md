@@ -19,8 +19,8 @@ Ta HUD je razlog, da ta vzorec obstaja. Do 20.07.2026 je motor izrisal
 pogled v prvi osebi in nato prenehal, tako da so se točke in življenja
 igre lansiranja žarkov pojavili samo v naslovu namiznega okna —
 nevidni na izvozih HTML5 in Kivy. Glejte
-[`docs/RAYCAST_HUD_PLAN.md`](../../docs/RAYCAST_HUD_PLAN.md) za to delo
-in [`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) za motor.
+[`docs/RAYCAST_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_HUD_PLAN.md) za to delo
+in [`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) za motor.
 
 Popolna igra z dvema stopnjama: prečkajte vsak labirint v prvi osebi,
 zberite vsak dragi kamen, medtem ko preživite pošasti, in dosezite
@@ -87,7 +87,7 @@ raziskovanja.
 
 **Ni implementirano (namerno):** megla vojne, vrteči se/na smer
 usmerjen način, in prikaz predmetov ali sovražnikov. Glejte
-[`docs/RAYCAST_MINIMAP_PLAN.md`](../../docs/RAYCAST_MINIMAP_PLAN.md)
+[`docs/RAYCAST_MINIMAP_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_MINIMAP_PLAN.md)
 za razloge za vsako izpustitev.
 
 **`obj_hud` je `visible: true`, in to je pomembno.** GameMaker ne

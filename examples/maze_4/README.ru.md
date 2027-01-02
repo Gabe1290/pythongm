@@ -14,8 +14,8 @@ pygm2.
 разрушающую стены, на базовое движение в сетке из `maze_1..3`. Был
 удалён в rc.12 из-за ошибок импорта GMK и **возвращён после
 укрепления импортера** (16.07.2026); см.
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-и [`../../docs/maze_4_testing_pass.md`](../../docs/maze_4_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+и [`../../docs/maze_4_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/maze_4_testing_pass.md).
 
 **Звук и музыка:** добавлены 10 звуковых эффектов. Одна устаревшая
 дорожка эпохи GM8 (`sound_background`) находится в формате, который

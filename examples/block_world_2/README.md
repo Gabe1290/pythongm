@@ -2,7 +2,7 @@
 
 A voxel world with no edges, built on the **Block World** extension's
 procedural terrain generation (Tier 7e,
-`docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md`). There is no map boundary —
+[`docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md)). There is no map boundary —
 walk in any direction and rolling grass-and-dirt hills keep generating
 around you, forever.
 
@@ -47,7 +47,7 @@ simplification `block_world_1`'s guide explains in full.
 
 **Desktop, HTML5, and Kivy (Android/desktop app export) all generate
 real terrain.** One difference between targets, both deliberate and
-documented in `docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md`: only the
+documented in [`docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md): only the
 desktop build forgets far-away untouched terrain to bound memory during a
 long play session — the exported HTML5/Kivy builds keep everything
 they've generated for the lifetime of that browser tab or app session,

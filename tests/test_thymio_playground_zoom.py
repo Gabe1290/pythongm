@@ -1,6 +1,6 @@
 """Regression tests for Thymio Playground zoom-out rendering.
 
-Audit H15 (docs/FULL_AUDIT_2026-06-11.md): for zoom_level < 1.0 the view
+Audit H15 (docs/FULL_AUDIT_2026-06-11.md, deleted): for zoom_level < 1.0 the view
 rect exceeded the world surface, so world_surface.subsurface() raised
 ValueError on every QTimer tick and the simulator view froze after a
 single '-' press.

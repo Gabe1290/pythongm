@@ -1,6 +1,6 @@
 """Regression tests for editor keyboard shortcuts (audit M15).
 
-docs/FULL_AUDIT_2026-06-11.md: BaseEditor registered Ctrl+S twice
+docs/FULL_AUDIT_2026-06-11.md (deleted): BaseEditor registered Ctrl+S twice
 (save_action.setShortcut + a QShortcut) plus the IDE menubar's Ctrl+S, and
 an F5 QShortcut colliding with the IDE's Test Game F5 — all window-context
 in the same window. Qt resolved the duplicates as an 'Ambiguous shortcut

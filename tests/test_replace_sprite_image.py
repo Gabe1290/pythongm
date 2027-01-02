@@ -1,6 +1,6 @@
 ﻿"""Regression tests for replace_sprite_image (audit M2).
 
-docs/FULL_AUDIT_2026-06-11.md: the method unlinked the existing image and
+docs/FULL_AUDIT_2026-06-11.md (deleted): the method unlinked the existing image and
 thumbnail BEFORE copying the new file, so a failed copy (removed media,
 permission error, disk full) destroyed the project's only copy of the
 sprite art and left file_path dangling. The copy now lands in a validated

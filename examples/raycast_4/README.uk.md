@@ -16,7 +16,7 @@
   лічильник ключів — усе зі звичайних команд малювання, тому
   рендериться на настільному, HTML5 і нативному (Kivy) однаково.
 
-Див. [`docs/RAYCAST_DOOM_HUD_PLAN.md`](../../docs/RAYCAST_DOOM_HUD_PLAN.md)
+Див. [`docs/RAYCAST_DOOM_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_DOOM_HUD_PLAN.md)
 щодо інженерії, та [`raycast_3`](../raycast_3/README.md) щодо
 альтернативи кутового HUD, яку цей зразок навмисно не ретроадаптує.
 

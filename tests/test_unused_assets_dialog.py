@@ -1,5 +1,5 @@
 """widgets/asset_tree/asset_dialogs.UnusedAssetsDialog — Tier 4 of
-docs/ASSET_MANAGER_PLAN.md. Real offscreen QApplication + a real
+docs/ASSET_MANAGER_PLAN.md (deleted). Real offscreen QApplication + a real
 AssetManager against a real temp project directory, matching this repo's
 established widget-test convention (see tests/test_trash_dialog.py).
 """

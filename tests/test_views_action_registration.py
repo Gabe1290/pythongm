@@ -4,7 +4,7 @@ They were usable only by hand-authoring JSON / raw execute_code. Registering
 them in events/action_types.py lets them round-trip through the action editor
 and save/load, and gives the exporters a metadata entry to dispatch on. The
 desktop runtime + HTML5 export implement them; Kivy export is pending (see
-docs/VIEWS_SAMPLES_PLAN.md).
+docs/VIEWS_SAMPLES_PLAN.md, deleted).
 """
 import sys
 from pathlib import Path

@@ -4,7 +4,7 @@ transform rewrites saved data on load.
 ObjectEventsPanel.load_events_data calls apply_events_data_transforms,
 which runs Thymio's registered transform (moved to
 extensions/thymio/code_parsing.py's parse_execute_code_actions,
-docs/THYMIO_EXTENSION_PLAN.md Stage G5b.4; formerly the panel's own
+docs/THYMIO_EXTENSION_PLAN.md (deleted) Stage G5b.4; formerly the panel's own
 _parse_execute_code_actions method, same logic, self -> panel) the moment
 an object is opened -- before any user action. It checked
 `'thymio.' in code` as a raw substring against the WHOLE code text

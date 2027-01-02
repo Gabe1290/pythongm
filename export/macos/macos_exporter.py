@@ -166,7 +166,7 @@ app = BUNDLE(
             except (FileNotFoundError, subprocess.TimeoutExpired):
                 logger.warning("Could not strip quarantine from %s", item.name)
 
-    # --- signing (docs/EXPORT_POLISH_PLAN.md item 2b) ---------------------
+    # --- signing (docs/EXPORT_POLISH_PLAN.md (deleted) item 2b) ---------------------
     def _sign_build(self, build_dir: Path) -> Optional[str]:
         """codesign the .app, and optionally notarize + staple it.
 

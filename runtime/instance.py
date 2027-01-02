@@ -301,7 +301,7 @@ class GameInstance:
 
         Write side lives in action_executor.py's create_particle_system/
         create_particle_type/create_emitter/burst_particles/stream_particles
-        actions (Tier 5.1, docs/DEFERRED_GAPS_2026_PLAN.md) — those only
+        actions (Tier 5.1, docs/DEFERRED_GAPS_2026_PLAN.md, deleted) — those only
         ever populated `_particle_system`; nothing previously read it.
         """
         ps = getattr(self, '_particle_system', None)
@@ -504,7 +504,7 @@ class GameInstance:
         Split out of render() so the raycast HUD pass can composite draw
         actions (draw_score / draw_lives / draw_text / draw_health_bar) over
         the finished first-person frame without also blitting sprites — see
-        GameRoom._render_draw_events and docs/RAYCAST_HUD_PLAN.md.
+        GameRoom._render_draw_events and docs/RAYCAST_HUD_PLAN.md (deleted).
 
         Draw commands are emitted in screen space; callers that need a view
         offset apply it inside _process_draw_queue as before.

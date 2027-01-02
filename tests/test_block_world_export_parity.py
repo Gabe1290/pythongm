@@ -1,5 +1,5 @@
 """Block World DDA/shading parity across the desktop and Kivy renderer
-copies (Phase 6 Unit 10 of docs/VOXEL_WORLD_PLAN.md).
+copies (Phase 6 Unit 10 of docs/VOXEL_WORLD_PLAN.md, deleted).
 
 Mirrors tests/test_raycast_export_parity.py's own two-tier approach:
 
@@ -43,7 +43,7 @@ class _DesktopRoom:
     parity test, without needing a real GameRoom.
 
     Buckets the flat {"x,y,z": type} dict into per-chunk sub-dicts (Tier 7e
-    Phase 1's chunked storage, docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md) via
+    Phase 1's chunked storage, docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted) via
     state.py's own _chunk_key, so this stays in sync with CHUNK_SIZE rather
     than duplicating it."""
     def __init__(self, blocks):

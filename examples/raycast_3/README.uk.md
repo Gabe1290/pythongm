@@ -19,9 +19,9 @@
 малював вид від першої особи й потім зупинявся, тому очки та життя
 гри з трасуванням променів з'являлися лише в заголовку настільного
 вікна — невидимі на експортах HTML5 і Kivy. Див.
-[`docs/RAYCAST_HUD_PLAN.md`](../../docs/RAYCAST_HUD_PLAN.md) щодо тієї
+[`docs/RAYCAST_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_HUD_PLAN.md) щодо тієї
 роботи та
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) щодо
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) щодо
 рушія.
 
 Повна гра з двома рівнями: перетніть кожен лабіринт від першої особи,
@@ -92,7 +92,7 @@
 
 **Не реалізовано (навмисно):** туман війни, режим обертання/орієнтації
 за напрямком, та показ предметів чи ворогів. Див.
-[`docs/RAYCAST_MINIMAP_PLAN.md`](../../docs/RAYCAST_MINIMAP_PLAN.md)
+[`docs/RAYCAST_MINIMAP_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_MINIMAP_PLAN.md)
 щодо причин кожного з пропусків.
 
 **`obj_hud` — `visible: true`, і це важливо.** GameMaker не запускає

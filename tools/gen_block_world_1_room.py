@@ -16,7 +16,7 @@ Layout (top-down, GRID x GRID cells):
 
 The sample's whole "win" condition is reaching that gold_block's (x, y) --
 climbable by walking, no precision block-placement puzzle required (see
-docs/VOXEL_WORLD_PLAN.md's Unit 7 notes on why: the picking model targets
+docs/VOXEL_WORLD_PLAN.md's (deleted) Unit 7 notes on why: the picking model targets
 one layer above a level camera's own footing, which makes an "always
 achievable via simple walking" goal a much safer bet for a first sample
 than a build-your-own-bridge puzzle that depends on tricky pitch/distance

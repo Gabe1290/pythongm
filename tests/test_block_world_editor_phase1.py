@@ -1,4 +1,4 @@
-"""Tier 7d Phase 1 (docs/BLOCK_WORLD_EDITOR_PLAN.md): the Block World
+"""Tier 7d Phase 1 (docs/BLOCK_WORLD_EDITOR_PLAN.md, deleted): the Block World
 editor's camera + raw 3D view embedded in a QWidget, no place/break
 editing yet. Per the plan doc's own instruction, this phase needs "a
 dedicated proof... every new interaction model must be proven against a

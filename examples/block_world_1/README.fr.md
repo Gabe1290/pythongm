@@ -72,6 +72,6 @@ HTML5 et Kivy dessinent chaque face de bloc en couleur unie (la couleur
 moyenne de la texture de chaque type de bloc) plutôt qu'avec les vraies
 textures par pixel du bureau — une réduction de portée délibérée et
 documentée pour les exports (voir les notes de la phase 6 dans
-`docs/VOXEL_WORLD_PLAN.md`) ; tout le reste — le monde, le but, le
+[`docs/VOXEL_WORLD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/VOXEL_WORLD_PLAN.md)) ; tout le reste — le monde, le but, le
 déplacement, casser/placer, la barre d'outils et le réticule — fonctionne
 à l'identique sur les trois cibles.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Action SCHEMAS the LAN multiplayer extension contributes to the IDE.
 
-v1 (docs/MULTIPLAYER_LAN_PLAN.md) shipped one action, ``set_network_mode``
+v1 (docs/MULTIPLAYER_LAN_PLAN.md, deleted) shipped one action, ``set_network_mode``
 (kept below for back-compat with the CLI/env-var launch path). v2's Tier A
 (docs/MULTIPLAYER_LAN_V2_PLAN.md Phase 5.2) adds the shared-blackboard API:
 host/join, shared variables, and custom messages. Handlers are in

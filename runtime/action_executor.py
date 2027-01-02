@@ -32,7 +32,7 @@ logger = get_logger(__name__)
 
 # The raycast HUD builders (build_minimap_commands, build_doom_hud_commands,
 # doom_face_frame) + MINIMAP_HEADING_LEN / MINIMAP_MARKER_HALF MOVED to
-# extensions/raycast_2_5d/hud.py (Stage B3, docs/RAYCAST_EXTENSION_PLAN.md).
+# extensions/raycast_2_5d/hud.py (Stage B3, docs/RAYCAST_EXTENSION_PLAN.md, deleted).
 
 
 
@@ -332,7 +332,7 @@ class ActionExecutor(DrawingMixin, MovementMixin, ScoreLivesHealthMixin, RoomMix
         "else_block": "else_action",
         "change_sprite": "set_sprite",
         # Folded into the real (now-registered) actions they duplicated --
-        # docs/DEFERRED_GAPS_2026_PLAN.md Tier 2.4. splash_show_text/
+        # docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 2.4. splash_show_text/
         # splash_show_image are NOT aliased here: they get their own real
         # implementations (Tier 2.5), not a fold into an existing action.
         "splash_show_video": "show_video",
@@ -987,7 +987,7 @@ class ActionExecutor(DrawingMixin, MovementMixin, ScoreLivesHealthMixin, RoomMix
 
     # execute_set_facing_angle_action / execute_enable_raycast_view_action
     # MOVED to extensions/raycast_2_5d/handlers.py (PluginExecutor) in
-    # Stage B3 (docs/RAYCAST_EXTENSION_PLAN.md). They reach game_runner /
+    # Stage B3 (docs/RAYCAST_EXTENSION_PLAN.md, deleted). They reach game_runner /
     # _parse_value via instance.action_executor, the plugin-handler way.
 
     def _parse_color(self, color_str: str) -> tuple:

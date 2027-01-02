@@ -1,4 +1,4 @@
-"""Inventory with counts (Tier 7c, docs/DEFERRED_GAPS_2026_PLAN.md):
+"""Inventory with counts (Tier 7c, docs/DEFERRED_GAPS_2026_PLAN.md, deleted):
 pickup-on-break, consume-on-place, and slot-count rendering in the hotbar
 HUD -- on top of the existing fixed-slot hotbar (state.py's DEFAULT_HOTBAR,
 handlers.py's select_hotbar_slot), which stays a simple slot picker.

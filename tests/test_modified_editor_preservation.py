@@ -1,6 +1,6 @@
 """Regression tests for preserving modified editors (audit M12).
 
-docs/FULL_AUDIT_2026-06-11.md: on_project_loaded tore down every editor
+docs/FULL_AUDIT_2026-06-11.md (deleted): on_project_loaded tore down every editor
 (deleteLater) with no is_modified check, and closeEvent checked only
 project_manager.is_dirty() — which editor-local edits never set
 (on_editor_data_modified only renamed the tab). So switching projects or

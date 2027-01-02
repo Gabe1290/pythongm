@@ -331,7 +331,7 @@ class TestAssetManagerDelete:
             self, asset_manager, sample_sprite_path, temp_project_dir):
         """The file doesn't just vanish — it's moved to .trash/ and
         restorable, per the design decision in utils/asset_trash.py
-        (docs/ASSET_MANAGER_PLAN.md's "bulk-delete-undo" question)."""
+        (docs/ASSET_MANAGER_PLAN.md's (deleted) "bulk-delete-undo" question)."""
         from utils.asset_trash import list_trash, restore_asset
 
         asset_manager.import_asset(sample_sprite_path, "sprites", "to_delete")

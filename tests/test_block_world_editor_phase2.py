@@ -1,4 +1,4 @@
-"""Tier 7d Phase 2 (docs/BLOCK_WORLD_EDITOR_PLAN.md): place/break via
+"""Tier 7d Phase 2 (docs/BLOCK_WORLD_EDITOR_PLAN.md, deleted): place/break via
 mouse, routed through a QUndoStack. Builds on Phase 1's proven
 QWidget/renderer pipeline (tests/test_block_world_editor_phase1.py) --
 this file focuses on the editing behaviour itself: picking, the palette,

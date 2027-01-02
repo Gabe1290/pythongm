@@ -1,6 +1,6 @@
 """Regression test: ru's 153 previously-unfinished translations.
 
-Part of closing the gap docs/I18N_UNFINISHED_2026-08-10.md — fourth
+Part of closing the gap docs/I18N_UNFINISHED_2026-08-10.md (deleted) — fourth
 executed slice (unit 4/7), after fr, de, and it. Covers the shared
 ~148-string gap common to de/it/ru/sl/uk (see the plan doc) plus 2
 ru-specific entries beyond that shared set (BackgroundLayersDialog's

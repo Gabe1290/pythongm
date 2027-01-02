@@ -13,7 +13,7 @@ y `room1.json` se regeneraron desde el trazado original de `maze_1`
 mediante una conversión que preserva la topología (misma
 conectividad/resolubilidad, geometría de muros diferente), no
 rediseñados a mano. Ver
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) en la
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) en la
 raíz del repositorio para el plan de ingeniería completo, incluyendo
 la sección "Complete rethink" sobre por qué los muros de celda
 completa no funcionaban para un espacio de giro real.

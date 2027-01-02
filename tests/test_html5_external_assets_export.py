@@ -1,4 +1,4 @@
-"""HTML5 export — external_assets option (docs/EXPORT_POLISH_PLAN.md item
+"""HTML5 export — external_assets option (docs/EXPORT_POLISH_PLAN.md (deleted) item
 1): opt-in folder export with real sprite/sound files instead of base64
 data URIs, default off. The default (inline, single-file) export must
 stay byte-for-byte the same shape it always was -- these tests pin both

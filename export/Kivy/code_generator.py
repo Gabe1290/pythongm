@@ -2196,7 +2196,7 @@ class ActionCodeGenerator:
             # set_direction_speed (identical params) -- runtime/
             # action_handlers/movement_handlers.py's handle_move_free
             # delegates to execute_set_direction_speed_action directly, so
-            # this codegen can too (docs/DEFERRED_GAPS_2026_PLAN.md Tier 3).
+            # this codegen can too (docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 3).
             direction = _num_code(params.get('direction', 0))
             speed = _num_code(params.get('speed', 4))
             return f"self.direction = {direction}; self.speed = {speed}"

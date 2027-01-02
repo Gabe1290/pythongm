@@ -14,7 +14,7 @@ shows the two engine features built for a DOOM bar:
   face portrait**, score, lives, and a key counter — all from ordinary draw
   commands, so it renders on desktop, HTML5 and native (Kivy) alike.
 
-See [`docs/RAYCAST_DOOM_HUD_PLAN.md`](../../docs/RAYCAST_DOOM_HUD_PLAN.md) for the
+See [`docs/RAYCAST_DOOM_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_DOOM_HUD_PLAN.md) for the
 engineering, and [`raycast_3`](../raycast_3/README.md) for the corner-HUD
 alternative it deliberately doesn't retrofit.
 

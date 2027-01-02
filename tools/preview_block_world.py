@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eyeball the Block World renderer (Phase 2a of docs/VOXEL_WORLD_PLAN.md).
+"""Eyeball the Block World renderer (Phase 2a of docs/VOXEL_WORLD_PLAN.md, deleted).
 
 Every automated check on this renderer so far samples individual pixels
 (tests/test_block_world_renderer.py) -- enough to prove a strip got drawn,
@@ -292,7 +292,7 @@ def walk(size):
     # Every edit records what the cell held before it, so Ctrl+Z can put it
     # back. Building is also OFF until you ask for it -- one stray click
     # should not cost you a wall. Both are demo affordances: the engine has
-    # no undo and no modes, and per docs/VOXEL_WORLD_PLAN.md it should not
+    # no undo and no modes, and per docs/VOXEL_WORLD_PLAN.md (deleted) it should not
     # grow modes; undo belongs to the eventual world editor.
     history = []
 

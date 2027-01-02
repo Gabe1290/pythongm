@@ -38,7 +38,7 @@ pytestmark = skip_without_pyside6
 @pytest.fixture(scope="module", autouse=True)
 def _plugins_loaded():
     # "playgrounds" (extensions/thymio) is registered by the loader now, not
-    # a static ASSET_TYPE_REGISTRY entry (docs/THYMIO_EXTENSION_PLAN.md,
+    # a static ASSET_TYPE_REGISTRY entry (docs/THYMIO_EXTENSION_PLAN.md (deleted),
     # Stage C5) -- every test below assumes it's present, same as the
     # long-standing play_sound/load_all_plugins() landmine.
     from events.plugin_loader import load_all_plugins

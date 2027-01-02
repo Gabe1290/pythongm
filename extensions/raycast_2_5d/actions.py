@@ -2,7 +2,7 @@
 """Action SCHEMAS the raycast extension contributes to the IDE.
 
 Moved out of the static ``ACTION_TYPES`` dict in ``events/action_types.py``
-(Stage B3, docs/RAYCAST_EXTENSION_PLAN.md): an optional feature's actions live
+(Stage B3, docs/RAYCAST_EXTENSION_PLAN.md, deleted): an optional feature's actions live
 with the feature, not in core. The loader merges these into ``ACTION_TYPES`` at
 startup (``events/plugin_loader.load_all_plugins``), so the action picker and
 Blockly still see them — the schemas are byte-for-byte what core used to carry.

@@ -1,5 +1,5 @@
 """Asset usage tracking — DEFERRED_ITEMS_PLAN.md item 10 (Asset Manager),
-Tier 1. See docs/ASSET_MANAGER_PLAN.md for the full scoping.
+Tier 1. See docs/ASSET_MANAGER_PLAN.md (deleted) for the full scoping.
 
 Finds every place a named asset (sprite/sound/background/object/room) is
 referenced across a project: typed action parameters, collision-event
@@ -30,7 +30,7 @@ from events.plugin_loader import load_all_plugins
 
 # ActionParameter.param_type value -> project.json asset category key.
 # "background" has no typed selector in action_types.py (see module
-# docstring / docs/ASSET_MANAGER_PLAN.md) so it's handled separately by
+# docstring / docs/ASSET_MANAGER_PLAN.md, deleted) so it's handled separately by
 # explicit field name, not through this map.
 _PARAM_TYPE_TO_CATEGORY = {
     "sprite": "sprites",

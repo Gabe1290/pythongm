@@ -1,4 +1,4 @@
-"""Regression for docs/DEFERRED_GAPS_2026_PLAN.md Tier 2.4.
+"""Regression for docs/DEFERRED_GAPS_2026_PLAN.md (deleted) Tier 2.4.
 
 show_video (execute_show_video_action, runtime/action_executor.py) already
 worked -- OS default-player shell-out -- but had no ActionType entry, so it

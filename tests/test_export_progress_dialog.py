@@ -1,6 +1,6 @@
 """Regression tests for the export progress dialog (audit M9/M10).
 
-docs/FULL_AUDIT_2026-06-11.md: _run_export_with_progress built a plain
+docs/FULL_AUDIT_2026-06-11.md (deleted): _run_export_with_progress built a plain
 modal QDialog and ran `exec(); export_thread.wait()`. Esc or the window
 close button (QDialog's default reject) returned from exec() while the
 export thread was still building, and wait() then blocked the GUI thread

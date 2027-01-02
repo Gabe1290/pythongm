@@ -105,7 +105,7 @@ def _write_pwa_icons(output_path: Path, icon_source: Optional[Path]) -> list:
 
 def _write_pwa_manifest(output_path: Path, project_name: str, html_filename: str,
                         icon_source: Optional[Path]) -> None:
-    """Write manifest.json for an installable PWA (docs/EXPORT_POLISH_PLAN.md
+    """Write manifest.json for an installable PWA (docs/EXPORT_POLISH_PLAN.md (deleted)
     item 1 Phase 4). Only meaningful alongside external_assets folder mode
     -- the single-file inline export is already fully offline the instant
     it's downloaded, nothing to install/cache in front of it."""
@@ -411,7 +411,7 @@ class HTML5Exporter:
                     engine_code_for_export = self._build_offline_pyodide_engine_code(
                         progress_callback)
 
-                # External-asset export mode (docs/EXPORT_POLISH_PLAN.md item
+                # External-asset export mode (docs/EXPORT_POLISH_PLAN.md (deleted) item
                 # 1): opt-in, default off -- every existing export keeps
                 # producing one self-contained .html file that works via
                 # double-click with no server (a real, load-bearing property:
@@ -521,7 +521,7 @@ class HTML5Exporter:
                 html_content = html_content.replace('{pako_script_tag}', pako_script_tag)
                 html_content = html_content.replace('{engine_script_tag}', engine_script_tag)
 
-                # PWA manifest + service worker (docs/EXPORT_POLISH_PLAN.md
+                # PWA manifest + service worker (docs/EXPORT_POLISH_PLAN.md (deleted)
                 # item 1 Phase 4): opt-in, and only meaningful alongside
                 # external_assets -- the single-file inline export is
                 # already fully offline the instant it's downloaded, so
@@ -899,7 +899,7 @@ class HTML5Exporter:
     def encode_sounds(self, project_path: Path, project_data: Dict,
                       assets_output_dir: Optional[Path] = None) -> Dict[str, str]:
         """Sound name -> either a base64 data URL (default, assets_output_dir
-        omitted -- every existing caller), or (docs/EXPORT_POLISH_PLAN.md
+        omitted -- every existing caller), or (docs/EXPORT_POLISH_PLAN.md (deleted)
         item 1, external_assets export option) a relative URL under
         assets_output_dir/sounds/ when assets_output_dir is given. engine.js
         needs no change either way: `new Audio(src)` accepts a data: URI or
@@ -938,7 +938,7 @@ class HTML5Exporter:
                        assets_output_dir: Optional[Path] = None) -> Dict[str, str]:
         """Sprite/background name -> either a base64 data URL (default,
         assets_output_dir omitted -- every existing caller), or
-        (docs/EXPORT_POLISH_PLAN.md item 1, external_assets export option)
+        (docs/EXPORT_POLISH_PLAN.md (deleted) item 1, external_assets export option)
         a relative URL under assets_output_dir/sprites/ when
         assets_output_dir is given. engine.js needs no change either way:
         `img.src = spritesData[name]` accepts a data: URI or an ordinary

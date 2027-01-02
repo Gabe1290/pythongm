@@ -1,5 +1,5 @@
 """
-Regression test for audit M22 (docs/FULL_AUDIT_2026-06-11.md):
+Regression test for audit M22 (docs/FULL_AUDIT_2026-06-11.md, deleted):
 
 Redo after Undo of "Add Wall" / "Add Robot" never restored the element.
 PlaygroundCanvas.add_wall/add_robot append the element themselves then push an

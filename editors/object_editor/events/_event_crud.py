@@ -15,7 +15,7 @@ that extension active.
 
 ``show_add_event_menu`` no longer names Thymio: its events submenu is a
 registered ``AddEventMenuContribution`` (``core/ide_extension_points``,
-docs/THYMIO_EXTENSION_PLAN.md Stage G5b.2) that
+docs/THYMIO_EXTENSION_PLAN.md (deleted) Stage G5b.2) that
 ``extensions/thymio/panel_menus.py`` contributes, same way any future
 extension with its own events would.
 """

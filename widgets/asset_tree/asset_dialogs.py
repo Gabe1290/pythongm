@@ -109,7 +109,7 @@ class AssetRenameDialog(QDialog):
 
 
 class BatchRenameDialog(QDialog):
-    """Rename several assets at once (docs/ASSET_MANAGER_PLAN.md's
+    """Rename several assets at once (docs/ASSET_MANAGER_PLAN.md's (deleted)
     deliberately-deferred batch rename). Each row gets its own editable
     "New Name" field, pre-filled with the current name, plus an optional
     "Find and replace in names" helper that rewrites every row's New Name
@@ -607,7 +607,7 @@ class TrashDialog(QDialog):
 
 class UnusedAssetsDialog(QDialog):
     """List assets with zero references (utils/asset_usage.find_unused_assets)
-    and delete the checked ones — Tier 4 of docs/ASSET_MANAGER_PLAN.md.
+    and delete the checked ones — Tier 4 of docs/ASSET_MANAGER_PLAN.md (deleted).
 
     Deletion routes through AssetManager.delete_asset, so a checked item
     lands in the Trash (utils/asset_trash.py) like any other delete, not a
@@ -784,7 +784,7 @@ class UnusedAssetsDialog(QDialog):
 class OrphanedFilesDialog(QDialog):
     """Find physical asset files with no project.json entry pointing at
     them (utils.project_cleanup.find_orphaned_physical_files) and manage
-    this feature's own trash store — Tier 3 of docs/CLEAN_PROJECT_PLAN.md.
+    this feature's own trash store — Tier 3 of docs/CLEAN_PROJECT_PLAN.md (deleted).
 
     Deliberately its own trash mechanism (utils/project_cleanup.py's
     trash_orphaned_file/list_orphan_trash/restore_orphaned_file/

@@ -40,7 +40,7 @@ class AndroidExporter(BaseKivyExporter):
         self.export_settings = {}
         self.project_data = None
         self.cancel_requested = False
-        # Debug vs. release build presets (docs/EXPORT_POLISH_PLAN.md item 3).
+        # Debug vs. release build presets (docs/EXPORT_POLISH_PLAN.md (deleted) item 3).
         self._build_type = 'debug'
         self._keystore_path = None
         self._keystore_password = None
@@ -75,7 +75,7 @@ class AndroidExporter(BaseKivyExporter):
         try:
             self._load_project(project_path, output_path, settings)
 
-            # Debug vs. release build preset (docs/EXPORT_POLISH_PLAN.md
+            # Debug vs. release build preset (docs/EXPORT_POLISH_PLAN.md (deleted)
             # item 3). Release needs a signing keystore up front -- fail
             # fast with a clear message rather than letting an unsigned
             # release build silently proceed or buildozer fail deep into
@@ -577,7 +577,7 @@ class AndroidExporter(BaseKivyExporter):
                 env['VIRTUAL_ENV'] = venv_root
 
                 # Release signing: python-for-android's own established
-                # mechanism (docs/EXPORT_POLISH_PLAN.md item 3) -- no need
+                # mechanism (docs/EXPORT_POLISH_PLAN.md (deleted) item 3) -- no need
                 # to reinvent it, just plumb our settings through.
                 if self._build_type == 'release' and self._keystore_path:
                     env['P4A_RELEASE_KEYSTORE'] = str(

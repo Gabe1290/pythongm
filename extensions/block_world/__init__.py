@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Block World: a voxel block-building extension (Phase 2a of docs/VOXEL_WORLD_PLAN.md).
+"""Block World: a voxel block-building extension (Phase 2a of docs/VOXEL_WORLD_PLAN.md, deleted).
 
 Working name only -- never use "Minecraft" anywhere in this extension (see
 the plan doc's naming section): it's a trademark, and the goal is the same

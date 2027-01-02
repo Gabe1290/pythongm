@@ -2,7 +2,7 @@
 
 Protects a 1.0-line PyGameMaker build from crashing or silently corrupting
 a project saved by a newer format it doesn't understand — see
-docs/extension_compat_2_0/PLAN.md, Task 1. A too-new project must be
+docs/extension_compat_2_0/PLAN.md (deleted), Task 1. A too-new project must be
 refused before any code path could load it and later resave over it,
 stripping fields this build doesn't recognize.
 """

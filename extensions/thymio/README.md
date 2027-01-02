@@ -81,7 +81,7 @@ merges in at startup:
 None of this required a new seam — every one of the above already existed in
 `runtime/extension_hooks.py` / `core/ide_extension_points.py` / the plugin
 loader before Thymio's move started, mostly built *for* this move
-(`docs/THYMIO_EXTENSION_PLAN.md`'s Stage 0). Core carries no Thymio-specific
+([`docs/THYMIO_EXTENSION_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/5b90d5e4d52e91c77afd4f00980aa62cbf8bc267/docs/THYMIO_EXTENSION_PLAN.md)'s Stage 0). Core carries no Thymio-specific
 code, only these generic contracts.
 
 ## What this extension reads from core, generically
@@ -119,7 +119,7 @@ Action..." context-menu path, and `python_code_parser.py`'s Python↔action-JSON
 round-trip logic for `thymio.*` method calls — spread across six files under
 `editors/object_editor/`. It predates this plan and was never in scope for
 any of Stages A–F (they only ever touched the *dedicated* Thymio tab). See
-`docs/THYMIO_EXTENSION_PLAN.md`'s Stage G5 for the itemized list; it's sized
+[`docs/THYMIO_EXTENSION_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/5b90d5e4d52e91c77afd4f00980aa62cbf8bc267/docs/THYMIO_EXTENSION_PLAN.md)'s Stage G5 for the itemized list; it's sized
 as its own follow-up, not attempted here.
 
 ## Sending a program straight to a robot
@@ -183,5 +183,5 @@ Config.set('show_thymio_tab', True)
 Flipping it brings the tab, the menu entries and the toolbar button back
 together — a one-line change, no code archaeology needed.
 
-See `docs/THYMIO_EXTENSION_PLAN.md` for the full staging (A through G) and
+See [`docs/THYMIO_EXTENSION_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/5b90d5e4d52e91c77afd4f00980aa62cbf8bc267/docs/THYMIO_EXTENSION_PLAN.md) for the full staging (A through G) and
 the landmines found along the way.

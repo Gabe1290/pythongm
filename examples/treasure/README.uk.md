@@ -16,8 +16,8 @@ JSON pygm2.
 GM **"переслідування / підсилення / втеча"** через свої об'єкти. Він
 був одним з двох зразків, видалених у rc.12 через помилки імпорту
 GMK, і **повернутий після зміцнення імпортера** (16.07.2026); див.
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-і [`../../docs/treasure_testing_pass.md`](../../docs/treasure_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+і [`../../docs/treasure_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/treasure_testing_pass.md).
 
 **Звук і музика:** додано 6 звукових ефектів (підбір, пігулка сили,
 поїдання-монстра, смерть, …). Одна застаріла доріжка епохи GM8

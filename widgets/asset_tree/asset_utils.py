@@ -337,7 +337,7 @@ ASSET_TYPE_REGISTRY = {
     "fonts":       {"singular": "font",       "editor_method": "open_font_editor"},
     # "playgrounds" is no longer a static entry here -- an extension
     # (extensions/thymio) registers it via core/ide_extension_points'
-    # register_asset_tree_category at startup (docs/THYMIO_EXTENSION_PLAN.md,
+    # register_asset_tree_category at startup (docs/THYMIO_EXTENSION_PLAN.md (deleted),
     # Stage C5).
 }
 

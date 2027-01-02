@@ -1,6 +1,6 @@
 """Regression tests for plain-assignment misclassification (audit M18).
 
-docs/FULL_AUDIT_2026-06-11.md: _try_parse_thymio_assignment treated ANY
+docs/FULL_AUDIT_2026-06-11.md (deleted): _try_parse_thymio_assignment treated ANY
 `name = constant` statement as a thymio_set_variable action, with no check
 that the project uses Thymio. The runtime handler then setattr'd
 int(_parse_value(value)), so in a non-robot game `speed_mult = 1.5` stored

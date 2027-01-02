@@ -157,7 +157,7 @@ class WelcomeTab(QWidget):
                 (self.tr("📥  Import GameMaker .gmk..."),    self._on_import_gmk),
                 # Open Roberta import: extensions/thymio attaches
                 # main_window.import_roberta_xml at startup
-                # (docs/THYMIO_EXTENSION_PLAN.md, Stage D3); _on_import_roberta
+                # (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage D3); _on_import_roberta
                 # below no-ops via its own hasattr guard if the extension is
                 # disabled.
                 (self.tr("📥  Import Open Roberta XML..."),  self._on_import_roberta),

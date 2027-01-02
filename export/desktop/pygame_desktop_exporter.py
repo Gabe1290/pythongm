@@ -526,7 +526,7 @@ class BasePygameDesktopExporter(BaseKivyExporter):
 
     # --- signing -----------------------------------------------------------
     def _sign_build(self, build_dir: Path) -> Optional[str]:
-        """Post-build code signing hook (docs/EXPORT_POLISH_PLAN.md item 2b).
+        """Post-build code signing hook (docs/EXPORT_POLISH_PLAN.md (deleted) item 2b).
 
         No-op by default -- every export stays unsigned exactly as before
         unless a subclass overrides this AND the relevant export settings

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Thymio's Blockly toolbox categories, preset and category translations
-(docs/THYMIO_EXTENSION_PLAN.md, Stage F).
+(docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage F).
 
 Moved verbatim out of ``config/blockly_config.py``'s ``BLOCK_REGISTRY`` /
 ``BlocklyConfig.get_thymio()`` / ``PRESETS`` and ``config/blockly_translations.py``'s

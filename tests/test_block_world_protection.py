@@ -1,4 +1,4 @@
-"""Per-type block protection (Tier 7b, docs/DEFERRED_GAPS_2026_PLAN.md,
+"""Per-type block protection (Tier 7b, docs/DEFERRED_GAPS_2026_PLAN.md (deleted),
 option 2 -- a required-key/tool gate, chosen by explicit ask over the two
 alternatives discussed: un-placeable-on and a per-player permission list).
 

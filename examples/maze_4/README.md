@@ -11,8 +11,8 @@ it layers conveyor movement, multiple enemy types, a scare/eat power-up loop,
 and a destructible-wall bomb onto the basic grid movement of `maze_1..3`. It
 was dropped in rc.12 for GMK-import bugs and **re-added after the importer
 hardening** (2026-07-16); see
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-and [`../../docs/maze_4_testing_pass.md`](../../docs/maze_4_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+and [`../../docs/maze_4_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/maze_4_testing_pass.md).
 
 **Sound & music:** 10 sound effects are bundled. One legacy GM8-era track
 (`sound_background`) is in a format pygame can't load and is skipped at runtime

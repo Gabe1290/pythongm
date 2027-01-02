@@ -1,5 +1,5 @@
 """utils/asset_usage.py — DEFERRED_ITEMS_PLAN.md item 10 (Asset Manager)
-Tier 1. See docs/ASSET_MANAGER_PLAN.md.
+Tier 1. See docs/ASSET_MANAGER_PLAN.md (deleted).
 
 Hand-built project dicts for each reference kind the module claims to
 find, plus a real-sample smoke test (examples/plateforme_3) as a sanity

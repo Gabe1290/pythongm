@@ -8,7 +8,7 @@ touches core's GameRoom. A room's block layout lives under
 ``peek_blocks(room)`` (needed once a room renderer exists in Phase 2, so it
 doesn't stamp block-world state onto every room in the game).
 
-Storage is **chunked** (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, Tier 7e
+Storage is **chunked** (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md (deleted), Tier 7e
 Phase 1): ``{(chunk_x, chunk_y): {"x,y,z": block_type}}``, one sparse dict
 per CHUNK_SIZE x CHUNK_SIZE column of (x, y) space, z unbounded within a
 chunk. Absence of a key (chunk missing, or block key missing within a
@@ -139,8 +139,8 @@ BLOCK_TYPES = {
 
 # The hotbar (Phase 3 Unit 3): a small FIXED list of block-type SLOTS, not a
 # full inventory/crafting system -- crafting is still deliberately out of
-# scope, see docs/VOXEL_WORLD_PLAN.md's Phase 3 notes and Tier 7c's own
-# notes in docs/DEFERRED_GAPS_2026_PLAN.md. Real per-block-type COUNTS
+# scope, see docs/VOXEL_WORLD_PLAN.md's (deleted) Phase 3 notes and Tier 7c's own
+# notes in docs/DEFERRED_GAPS_2026_PLAN.md (deleted). Real per-block-type COUNTS
 # (pickup-on-break, consume-on-place) were added on top of this fixed slot
 # list in Tier 7c -- opt-in via enable_block_world_view's `inventory`
 # parameter, stored the same way selection already was: on the PLAYER
@@ -208,7 +208,7 @@ def is_breakable(block_type):
     against. It just does not go away.
 
     This is the whole of the protection model on purpose -- see the
-    edit-mode/play-mode section of docs/VOXEL_WORLD_PLAN.md for why the
+    edit-mode/play-mode section of docs/VOXEL_WORLD_PLAN.md (deleted) for why the
     engine has no modes. An unknown block id counts as breakable; the caller
     validates ids, and a typo should not silently produce indestructible
     scenery."""
@@ -230,7 +230,7 @@ def _key(x, y, z):
 
 # Columns per chunk side (x, y); z is unbounded within a chunk, matching how
 # the world was already column-indexed by (x, y) before chunking. A starting
-# guess per docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, not a tuned constant --
+# guess per docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md (deleted), not a tuned constant --
 # revisit once there's a real generated world to profile against.
 CHUNK_SIZE = 16
 
@@ -248,7 +248,7 @@ def _fresh():
     # "seed": None means no procedural generation -- every room from Phase
     # 0-1 (hand-placed or load_block_world-loaded, no seed ever set) behaves
     # completely unchanged (Tier 7e Phase 2,
-    # docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md). "_touched_chunks" is the
+    # docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted). "_touched_chunks" is the
     # set of chunk keys with at least one PLAYER edit (via set_block/
     # remove_block) since the room was created or loaded -- distinct from
     # "chunks", which also holds purely-generated, never-edited chunks that
@@ -524,7 +524,7 @@ def ground_layer(room, x, y):
 # How many layers a body can step up onto in one move without it reading as
 # a wall rather than a step. 1, not any other value: a wall in this engine
 # is any obstruction taller than this, by construction -- see
-# docs/VOXEL_WORLD_PLAN.md's Phase 2b notes on why a one-block wall reads as
+# docs/VOXEL_WORLD_PLAN.md's (deleted) Phase 2b notes on why a one-block wall reads as
 # a climbable step rather than an obstacle, and world design (both the
 # tools/gen_block_world_demo.py generator and the preview tool's own demo
 # scene) relies on that meaning consistently.
@@ -563,7 +563,7 @@ def cell_of(pixel_value, cell_size):
 
 # ---------------------------------------------------------------------------
 # Procedural generation (Tier 7e Phase 2, desktop only --
-# docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md). Deliberately not required to
+# docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted). Deliberately not required to
 # match the HTML5/Kivy ports byte-for-byte (Phase 3, if/when it lands) --
 # the plan's own recommendation is that generation only needs to be
 # internally consistent per-target (same seed -> same world, on whichever

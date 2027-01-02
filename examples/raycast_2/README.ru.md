@@ -11,9 +11,9 @@
 обучающий *самому виду от первого лица*, `raycast_2` — **больший
 лабиринт с событиями в 3D-виде** — самоцветы для сбора, патрулирующий
 враг, и выход, зависящий от самоцветов. См.
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) о
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) о
 движке и
-[`docs/RAYCAST_2_SAMPLE_PLAN.md`](../../docs/RAYCAST_2_SAMPLE_PLAN.md)
+[`docs/RAYCAST_2_SAMPLE_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_SAMPLE_PLAN.md)
 о дизайне и плане единиц этого образца.
 
 Полная игра с двумя уровнями: перемещайтесь по каждому лабиринту от

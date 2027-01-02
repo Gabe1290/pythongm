@@ -13,8 +13,8 @@ d'ennemis, une boucle « effrayer puis manger » et une bombe qui détruit les m
 au déplacement de base sur grille de `maze_1` à `maze_3`. Il avait été retiré en
 rc.12 à cause de bugs d'import GMK, puis **réintégré après la fiabilisation de
 l'importateur** (16/07/2026) ; voir
-[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](../../docs/GMK_IMPORTER_HARDENING_PLAN.md)
-et [`../../docs/maze_4_testing_pass.md`](../../docs/maze_4_testing_pass.md).
+[`../../docs/GMK_IMPORTER_HARDENING_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/GMK_IMPORTER_HARDENING_PLAN.md)
+et [`../../docs/maze_4_testing_pass.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/maze_4_testing_pass.md).
 
 **Sons et musique :** 10 effets sonores sont fournis. Une ancienne piste d'époque
 GM8 (`sound_background`) est dans un format que pygame ne sait pas charger et est

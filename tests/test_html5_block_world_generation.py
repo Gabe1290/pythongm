@@ -1,4 +1,4 @@
-"""HTML5 export -- Tier 7e Phase 3 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md):
+"""HTML5 export -- Tier 7e Phase 3 (docs/BLOCK_WORLD_INFINITE_TERRAIN_PLAN.md, deleted):
 seed-based procedural terrain generation. No JS engine/Playwright in this
 environment (same standing limitation as every other HTML5 block-world/
 raycast test) -- source-level structural assertions plus a brace/paren

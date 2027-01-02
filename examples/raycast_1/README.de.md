@@ -12,7 +12,7 @@ klobige Layout aufgesetzt wurde. `rooms/room0.json` und `room1.json`
 wurden aus `maze_1`s ursprünglichem Layout über eine
 topologieerhaltende Umwandlung neu erzeugt (gleiche Konnektivität/
 Lösbarkeit, andere Wandgeometrie), nicht von Hand neu gestaltet. Siehe
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) im
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) im
 Repository-Wurzelverzeichnis für den vollständigen technischen Plan,
 einschließlich des Abschnitts "Complete rethink" darüber, warum
 vollzellige Wände keinen echten Wendespielraum boten.

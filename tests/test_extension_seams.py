@@ -1,4 +1,4 @@
-"""The generic core seams extensions plug into (docs/THYMIO_EXTENSION_PLAN.md
+"""The generic core seams extensions plug into (docs/THYMIO_EXTENSION_PLAN.md (deleted)
 Stage 0).
 
 Each Stage-0 unit adds one seam to core and one section here proving it with
@@ -569,7 +569,7 @@ def test_loader_registers_block_categories(clean_blocks):
 
 
 # ---------------------------------------------------------------------------
-# Toolbox visibility filters (docs/THYMIO_EXTENSION_PLAN.md, Stage G5b.1)
+# Toolbox visibility filters (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G5b.1)
 # ---------------------------------------------------------------------------
 
 @pytest.fixture
@@ -639,7 +639,7 @@ def test_loader_registers_plugin_toolbox_visibility_filters(clean_toolbox_filter
 
 
 # ---------------------------------------------------------------------------
-# Add-event-menu contributions (docs/THYMIO_EXTENSION_PLAN.md, Stage G5b.2)
+# Add-event-menu contributions (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G5b.2)
 # ---------------------------------------------------------------------------
 
 @pytest.fixture
@@ -709,7 +709,7 @@ def test_loader_registers_plugin_add_event_menu_contributions(clean_add_event_me
 
 
 # ---------------------------------------------------------------------------
-# Add-action-menu contributions (docs/THYMIO_EXTENSION_PLAN.md, Stage G5b.3)
+# Add-action-menu contributions (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G5b.3)
 # ---------------------------------------------------------------------------
 
 @pytest.fixture
@@ -810,7 +810,7 @@ def test_loader_registers_plugin_add_action_menu_contributions(clean_add_action_
 
 
 # ---------------------------------------------------------------------------
-# Events-data transforms (docs/THYMIO_EXTENSION_PLAN.md, Stage G5b.4)
+# Events-data transforms (docs/THYMIO_EXTENSION_PLAN.md (deleted), Stage G5b.4)
 # ---------------------------------------------------------------------------
 
 @pytest.fixture

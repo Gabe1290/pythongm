@@ -4,7 +4,7 @@ directories -- no more, no less.
 
 Found live: a GitHub Actions "Build Python Package" run failed with
 ``error: package directory 'export/Aseba' does not exist`` -- the Aseba
-exporter moved to extensions/thymio/export/ (docs/THYMIO_EXTENSION_PLAN.md
+exporter moved to extensions/thymio/export/ (docs/THYMIO_EXTENSION_PLAN.md (deleted)
 Stage D) but the old export.Aseba entry was never removed from this list.
 Investigating the same list for other drift (same class of bug, same
 file) found four more real packages that had quietly gone missing across

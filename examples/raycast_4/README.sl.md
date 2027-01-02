@@ -16,7 +16,7 @@ prikaže dve funkciji motorja, zgrajeni za vrstico DOOM:
   števec ključev — vse iz navadnih ukazov risanja, tako da se izriše
   na namizju, HTML5 in nativno (Kivy) enako.
 
-Glejte [`docs/RAYCAST_DOOM_HUD_PLAN.md`](../../docs/RAYCAST_DOOM_HUD_PLAN.md)
+Glejte [`docs/RAYCAST_DOOM_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_DOOM_HUD_PLAN.md)
 za inženiring, in [`raycast_3`](../raycast_3/README.md) za alternativo
 kotnega HUD-a, ki je ta vzorec namerno ne retroadaptira.
 

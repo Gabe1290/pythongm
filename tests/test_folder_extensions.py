@@ -6,7 +6,7 @@ PluginExecutor). Two packagings, one contract: a one-file plugin for something
 small, a folder when a feature needs several modules — which is what the
 raycast move (Stage B) needs.
 
-See docs/RAYCAST_EXTENSION_PLAN.md.
+See docs/RAYCAST_EXTENSION_PLAN.md (deleted).
 """
 import json
 import sys

@@ -1,4 +1,4 @@
-"""HTML5 export — PWA manifest + service worker (docs/EXPORT_POLISH_PLAN.md
+"""HTML5 export — PWA manifest + service worker (docs/EXPORT_POLISH_PLAN.md (deleted)
 item 1 Phase 4). Opt-in (`pwa: True`), only meaningful alongside
 `external_assets` (the single-file inline export is already fully offline
 the instant it downloads -- nothing for a service worker to add). Default

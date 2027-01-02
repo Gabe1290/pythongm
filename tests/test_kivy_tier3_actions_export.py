@@ -1,5 +1,5 @@
 """Regression tests: Kivy codegen for the long-tail actions previously
-missing from export/Kivy/code_generator.py (docs/DEFERRED_GAPS_2026_PLAN.md
+missing from export/Kivy/code_generator.py (docs/DEFERRED_GAPS_2026_PLAN.md (deleted)
 Tier 3) -- move_free, move_towards_point, bounce, stop_sound, check_sound,
 draw_scaled_text, fill_color, set_alpha, set_color, set_image_index,
 set_image_speed, start_animation, stop_animation, set_room_caption,

@@ -1,6 +1,6 @@
 """Regression tests for Room Editor undo/redo correctness.
 
-Audit M23 (docs/FULL_AUDIT_2026-06-11.md): Clear All / Shift All mutated the
+Audit M23 (docs/FULL_AUDIT_2026-06-11.md, deleted): Clear All / Shift All mutated the
 instance list directly, bypassing the undo system — Clear All was unrevertible
 and the stale undo stack would resurrect previously-deleted instances on Ctrl+Z.
 

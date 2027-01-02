@@ -27,7 +27,7 @@ class BuildspecGenerator:
             project_data: Complete project data dictionary
             output_path: Path to the export output directory
             build_type: "debug" (default) or "release"
-                (docs/EXPORT_POLISH_PLAN.md item 3). Only changes what
+                (docs/EXPORT_POLISH_PLAN.md (deleted) item 3). Only changes what
                 buildozer.spec DECLARES (android.release_artifact) --
                 which build command actually runs is the caller's
                 decision (android_exporter.py), not this generator's.
@@ -105,7 +105,7 @@ class BuildspecGenerator:
         # app submissions; a debug build always produces an installable APK
         # regardless of this setting (buildozer only reads it for
         # `buildozer android release`), so it's harmless to declare either
-        # way -- docs/EXPORT_POLISH_PLAN.md item 3.
+        # way -- docs/EXPORT_POLISH_PLAN.md (deleted) item 3.
         release_artifact = "aab" if self.build_type == "release" else "apk"
 
         spec_content = f"""[app]
@@ -376,7 +376,7 @@ android.release_artifact = {release_artifact}
 # installed directly on a test device with no store involved.
 android.debug_artifact = apk
 
-# Release signing (docs/EXPORT_POLISH_PLAN.md item 3): buildozer/
+# Release signing (docs/EXPORT_POLISH_PLAN.md (deleted) item 3): buildozer/
 # python-for-android read the keystore/alias/passwords for a release build
 # from the standard P4A_RELEASE_KEYSTORE / P4A_RELEASE_KEYSTORE_PASSWD /
 # P4A_RELEASE_KEYALIAS / P4A_RELEASE_KEYALIAS_PASSWD environment variables

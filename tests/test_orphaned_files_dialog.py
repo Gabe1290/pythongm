@@ -1,5 +1,5 @@
 """widgets/asset_tree/asset_dialogs.OrphanedFilesDialog — Tier 3 of
-docs/CLEAN_PROJECT_PLAN.md. Real offscreen QApplication + a real
+docs/CLEAN_PROJECT_PLAN.md (deleted). Real offscreen QApplication + a real
 AssetManager against a real temp project directory, matching this repo's
 established widget-test convention (see tests/test_trash_dialog.py and
 tests/test_unused_assets_dialog.py).

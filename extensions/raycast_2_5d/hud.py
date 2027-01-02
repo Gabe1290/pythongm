@@ -79,7 +79,7 @@ def build_minimap_commands(v_walls, h_walls, cell_size, room_width, room_height,
 
     marks: optional [{'color': str, 'points': [(world_x, world_y), ...]}] --
     object positions to dot onto the map. OPT-IN, because
-    docs/RAYCAST_MINIMAP_PLAN.md deliberately showed walls and the player
+    docs/RAYCAST_MINIMAP_PLAN.md (deleted) deliberately showed walls and the player
     only: revealing pickups trivialises a gem-gated maze like raycast_2. But
     raycast_4 is KEY-gated, where finding the keys IS the task and a map that
     hides them is just a worse map. A parameter lets both samples be right.

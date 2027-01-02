@@ -14,7 +14,7 @@ extension active.
 
 The Add-Action submenu's single extra entry (e.g. Thymio's "🤖 Thymio
 Action...") is a registered ``AddActionMenuContribution``
-(``core/ide_extension_points``, docs/THYMIO_EXTENSION_PLAN.md Stage G5b.3)
+(``core/ide_extension_points``, docs/THYMIO_EXTENSION_PLAN.md (deleted) Stage G5b.3)
 at each of the four call sites below -- this file no longer names Thymio
 at all.
 """

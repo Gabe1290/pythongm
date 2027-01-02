@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A Qt widget that displays a pygame surface (docs/THYMIO_EXTENSION_PLAN.md,
+"""A Qt widget that displays a pygame surface (docs/THYMIO_EXTENSION_PLAN.md (deleted),
 Stage C3). Extracted out of ``widgets/thymio_playground.py`` before that file
 moved into ``extensions/thymio/`` — this class has zero Thymio-specific code
 (it's pygame-surface-to-QPixmap plumbing plus Qt input forwarding) and

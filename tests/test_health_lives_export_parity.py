@@ -15,7 +15,7 @@ but the logic half did not:
 
 So health and lives were usable as DISPLAY only on the export targets: the bar
 moved, but every conditional branching on it silently vanished and a "you died"
-handler never fired. Exactly the failure mode docs/RAYCAST_HUD_PLAN.md's risk
+handler never fired. Exactly the failure mode docs/RAYCAST_HUD_PLAN.md's (deleted) risk
 assessment missed, and the class of gap CLAUDE.md's "audits miss absent
 features" note warns about — a static read of the sample sees the actions
 present and concludes it works.

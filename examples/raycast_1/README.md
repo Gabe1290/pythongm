@@ -10,7 +10,7 @@ onto the old blocky layout. `rooms/room0.json` and `room1.json` were
 regenerated from `maze_1`'s original layout via a topology-preserving
 conversion (same connectivity/solvability, different wall geometry), not
 hand-redesigned. See
-[`docs/RAYCAST_2_5D_PLAN.md`](../../docs/RAYCAST_2_5D_PLAN.md) in the repo
+[`docs/RAYCAST_2_5D_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_2_5D_PLAN.md) in the repo
 root for the full engineering plan, including the "Complete rethink"
 section on why full-cell walls didn't work for real turning clearance.
 

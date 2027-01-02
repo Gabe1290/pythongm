@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the precomputed per-block-type average face colors used by the
 Block World extension's HTML5/Kivy export ports (Phase 6, Units 8-9 of
-docs/VOXEL_WORLD_PLAN.md).
+docs/VOXEL_WORLD_PLAN.md, deleted).
 
 Desktop's renderer maps real PNG textures onto every block face. Porting
 that per-pixel texture-cropping pipeline to two more hand-written renderers

@@ -1,7 +1,7 @@
 """Kivy export codegen/execution parity for Block World's jump/gravity
 (Tier 7a), inventory-with-counts (Tier 7c), and per-type protection
 (Tier 7b) -- the "Section A" export-parity units of
-docs/REMAINING_WORK_2026-08-15.md.
+docs/REMAINING_WORK_2026-08-15.md (deleted).
 
 Reuses tests/test_kivy_block_world.py's own stub-kivy execution harness
 (_stub_kivy_env/_scene_class/_blank_scene/_default_cfg/_FakeInst) so the

@@ -1,6 +1,6 @@
 """Regression test for reopening zip projects from Recent (audit M7).
 
-docs/FULL_AUDIT_2026-06-11.md: open_project's zip branch recorded the .zip
+docs/FULL_AUDIT_2026-06-11.md (deleted): open_project's zip branch recorded the .zip
 path in Recent Projects, but reopening via Recent -> open_recent_project
 -> load_project routed straight to project_manager.load_project, which
 only handles folders (it computes <zip>/project.json, finds nothing, and

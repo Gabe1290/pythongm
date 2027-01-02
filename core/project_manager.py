@@ -1132,7 +1132,7 @@ class ProjectManager(QObject):
         # threed actions are still sitting untouched in assets.objects — the
         # dependency record would be silently wiped while the thing it
         # describes survives, exactly the manifest fidelity bug the 2.0
-        # extension-compat plan (docs/extension_compat_2_0/PLAN.md, Task 2)
+        # extension-compat plan (docs/extension_compat_2_0/PLAN.md (deleted), Task 2)
         # exists to prevent. So: only DROP an existing entry this editor can
         # positively verify is stale (the extension IS installed here and
         # recomputation shows its actions are genuinely no longer used);

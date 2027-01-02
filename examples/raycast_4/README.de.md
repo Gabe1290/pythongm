@@ -18,7 +18,7 @@ DOOM-Leiste gebaut wurden:
   Schlüsselzähler — alles aus gewöhnlichen Zeichenbefehlen, sodass es
   gleichermaßen auf Desktop, HTML5 und nativ (Kivy) rendert.
 
-Siehe [`docs/RAYCAST_DOOM_HUD_PLAN.md`](../../docs/RAYCAST_DOOM_HUD_PLAN.md)
+Siehe [`docs/RAYCAST_DOOM_HUD_PLAN.md`](https://github.com/Gabe1290/pythongm/blob/ccc5e15391e149d9e4ecc5764339532833ebe84d/docs/RAYCAST_DOOM_HUD_PLAN.md)
 für die Technik, und [`raycast_3`](../raycast_3/README.md) für die
 Ecken-HUD-Alternative, die dieses Level bewusst nicht nachrüstet.
 

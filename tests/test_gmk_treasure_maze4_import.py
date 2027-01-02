@@ -1,5 +1,5 @@
 """Regression test locking in the current state of GMK import for
-treasure/maze_4 (docs/GMK_IMPORTER_HARDENING_PLAN.md, Tier 3 item 8).
+treasure/maze_4 (docs/GMK_IMPORTER_HARDENING_PLAN.md (deleted), Tier 3 item 8).
 
 Both samples were dropped from the bundled set in rc.12 after user
 testing surfaced action-parameter/mapping bugs; their .gmk sources were
