@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Этап 3: Ещё ряды кирпичей</h1>
+
+    <p>Добавим ещё три ряда цветных кирпичей! Благодаря родительскому объекту
+    блоки мяча менять вообще не нужно.</p>
+
+    <h2>Создайте новые объекты кирпичей</h2>
+    <div class="step">
+        Три спрайта уже есть в вашем проекте. Для каждого нового цвета кирпича:
+        <ol>
+            <li>Нажмите <strong>+</strong> рядом с группой <strong>Объекты</strong> и введите имя из таблицы ниже</li>
+            <li>Нажмите на него в списке слева и выберите его спрайт в списке <strong>Спрайт</strong></li>
+            <li>Выберите <code>obj_brick_parent</code> в списке <span class="ui">Родитель</span></li>
+            <li>Отметьте <span class="ui">Твёрдый</span></li>
+        </ol>
+        <table>
+            <tr><th>Объект</th><th>Спрайт</th><th>Родитель</th></tr>
+            <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        <strong>Программировать ничего не нужно!</strong> Так как у всех кирпичей один и тот же родитель
+        (<code>obj_brick_parent</code>), мяч уже умеет отскакивать от них
+        и разбивать их. В этом и сила родительских объектов!
+    </div>
+
+    <h2>Добавьте ряды кирпичей в комнату</h2>
+    <div class="step">
+        Нажмите на <code>room_breakout</code>, оставьте <span class="ui">Сетка</span> равной <code>16</code> и проведите ряд
+        каждого цвета сразу под предыдущим:
+    </div>
+    <pre>
+Б В В В В В В В В В В В В В В В В В В Б
+Б                                     Б
+Б   [К][К][К][К][К][К][К][К][К][К]    Б
+Б   [О][О][О][О][О][О][О][О][О][О]    Б
+Б   [Ж][Ж][Ж][Ж][Ж][Ж][Ж][Ж][Ж][Ж]    Б
+Б   [З][З][З][З][З][З][З][З][З][З]    Б
+Б                                     Б
+Б                (o)                  Б
+Б            [==РАКЕТКА==]            Б
+С С С С С С С С С С С С С С С С С С С С
+
+К = Красный   О = Оранжевый   Ж = Жёлтый   З = Зелёный</pre>
+    <div class="step">
+        <ul>
+            <li><strong>Первый ряд:</strong> красные кирпичи (<code>obj_brick_red</code>, уже стоят)</li>
+            <li><strong>Второй ряд:</strong> оранжевые кирпичи (<code>obj_brick_orange</code>)</li>
+            <li><strong>Третий ряд:</strong> жёлтые кирпичи (<code>obj_brick_yellow</code>)</li>
+            <li><strong>Четвёртый ряд:</strong> зелёные кирпичи (<code>obj_brick_green</code>)</li>
+        </ul>
+    </div>
+
+    <h2>Проверьте игру!</h2>
+    <div class="success">
+        Нажмите ▶ <span class="ui">Тест игры</span>!
+        <ul>
+            <li>Кирпичи всех четырёх цветов должны разбиваться, когда в них попадает мяч</li>
+            <li>Каждый кирпич стоит 10 очков</li>
+            <li>Попробуйте убрать все ряды!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Задание:</strong> пока каждый кирпич стоит 10 очков. В классическом Breakout
+        верхние ряды стоят больше, потому что до них труднее добраться. Но сначала добавим контроллер
+        игры, который займётся жизнями и покажет счёт!
+    </div>
+
+    <div class="info">
+        Нажмите <span class="ui">Далее</span>, чтобы добавить контроллер игры.
+    </div>
+</body>
+</html>

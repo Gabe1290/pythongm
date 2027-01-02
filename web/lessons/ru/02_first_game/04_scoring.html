@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Этап 3: Ловим и считаем очки</h1>
+
+    <p>Пусть игрок ловит звёзды, получает очки и показывает счёт!</p>
+
+    <h2>Ловите звёзды столкновением</h2>
+    <div class="step">
+        Нажмите на <code>obj_player</code> в списке слева и добавьте этот новый блок события
+        (блоки движения оставьте):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">При столкновении с obj_star</span><br>
+            <span class="block b-variables indent" data-block="score_add">Добавить к счёту <span class="num">10</span></span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Уничтожить другой экземпляр</span>
+        </div>
+        Когда игрок касается звезды:
+        <ul>
+            <li><strong>При столкновении с</strong> (из ящика <span class="cat">События</span>): выберите в блоке
+                <code>obj_star</code></li>
+            <li><strong>Добавить к счёту 10</strong> (из ящика <span class="cat">Переменные</span>) &mdash; вы получаете 10 очков</li>
+            <li><strong>Уничтожить другой экземпляр</strong> (из ящика <span class="cat">Сенсоры</span>) &mdash;
+                исчезает звезда, а не игрок</li>
+        </ul>
+    </div>
+
+    <h2>Покажите счёт</h2>
+    <p>Нам нужен контроллер игры, который покажет счёт на экране.</p>
+    <div class="step">
+        <ol>
+            <li>Нажмите <strong>+</strong> рядом с группой <strong>Объекты</strong> и назовите его <code>obj_game_controller</code></li>
+            <li>Спрайт не нужен</li>
+            <li>Нажмите на него в списке слева и добавьте эти блоки:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Когда создан</span><br>
+            <span class="block b-variables indent" data-block="score_set">Задать счёт <span class="num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">При рисовании</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Показать счёт в x: <span class="num">10</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Задать счёт</strong> и <strong>Показать счёт</strong> находятся в ящике <span class="cat">Переменные</span>.
+    </div>
+
+    <h2>Убирайте пропущенные звёзды</h2>
+    <div class="step">
+        Нажмите на <code>obj_star</code> в списке слева и добавьте это событие (событие
+        <strong>Когда создан</strong> оставьте):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Другое событие: Вне комнаты</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy">Уничтожить этот экземпляр</span>
+        </div>
+        <div class="highlight">
+            <strong>Где найти «Вне комнаты»:</strong> это не отдельный блок. Перетащите блок
+            <strong>Другое событие</strong> из ящика <span class="cat">События</span>, а затем выберите в нём
+            <strong>Вне комнаты</strong>.
+        </div>
+        Звёзды, которые уходят за нижний край экрана, уничтожаются, поэтому они не копятся.
+    </div>
+
+    <h2>Поставьте контроллер игры в комнату</h2>
+    <div class="step">
+        Откройте <code>room_game</code> (нажмите на неё в списке слева) и поставьте
+        <code>obj_game_controller</code> в любое место комнаты.
+    </div>
+
+    <h2>Проверьте игру!</h2>
+    <div class="success">
+        Нажмите ▶ <span class="ui">Тест игры</span>!
+        <ul>
+            <li>Ловите падающие звёзды, чтобы получать очки</li>
+            <li>Счёт виден в левом верхнем углу</li>
+            <li>Пропущенные звёзды уходят за экран и исчезают</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Нажмите <span class="ui">Далее</span>, чтобы перейти к последним штрихам и заданиям.
+    </div>
+</body>
+</html>

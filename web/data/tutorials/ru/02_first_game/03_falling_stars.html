@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -12,105 +12,100 @@
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
-
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-move { background-color: #5C81A6; }
-        .block-instance { background-color: #A65C81; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
     </style>
 </head>
 <body>
-    <h1>Фаза 2: Падающие звёзды</h1>
+    <h1>Этап 2: Падающие звёзды</h1>
 
-    <p>Теперь сделаем так, чтобы наверху экрана появлялись звёзды и падали вниз!</p>
-
-    <h2>Создайте спрайт звезды</h2>
-    <div class="step">
-        <ol>
-            <li>Создайте новый спрайт с именем <code>spr_star</code></li>
-            <li>Нарисуйте звезду или монету (32&times;32 пикселя) и сохраните</li>
-        </ol>
-    </div>
+    <p>Теперь пусть звёзды появляются вверху экрана и падают!</p>
 
     <h2>Создайте объект звезды</h2>
     <div class="step">
         <ol>
-            <li>Создайте новый объект с именем <code>obj_star</code></li>
-            <li>Выберите спрайт <code>spr_star</code></li>
+            <li>Нажмите <strong>+</strong> рядом с группой <strong>Объекты</strong> и назовите его <code>obj_star</code></li>
+            <li>Нажмите на него в списке слева и выберите <code>spr_star</code> в списке <strong>Спрайт</strong></li>
         </ol>
+        (<code>spr_star</code> вы уже добавили и задали ему начало на этапе 1.)
     </div>
 
-    <h2>Заставьте звёзды падать</h2>
+    <h2>Пусть звёзды падают</h2>
     <div class="step">
-        <ol>
-            <li>Дважды щёлкните по <code>obj_star</code> &rarr; вкладка <strong>Blockly</strong></li>
-            <li>Добавьте этот блок:</li>
-        </ol>
+        В блоки <code>obj_star</code> добавьте:
         <div class="blockly-group">
-            <span class="block block-event">Когда создан</span><br>
-            <span class="block block-move block-indent">задать вертикальную скорость <span class="block-num">3</span></span>
+            <span class="block b-events" data-block="event_create">Когда создан</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Задать вертикальную скорость <span class="num">3</span></span>
         </div>
-        <p>Каждая звезда, едва появившись, падает вниз со скоростью 3.</p>
-    </div>
-
-    <div class="step">
+        <strong>Когда создан</strong> находится в ящике <span class="cat">События</span>,
+        <strong>задать вертикальную скорость</strong> — в ящике <span class="cat">Движение</span>.
+        Каждая звезда начинает падать со скоростью 3, как только появляется.
     </div>
 
     <h2>Создайте генератор</h2>
     <p>Нам нужен невидимый объект, который создаёт звёзды в случайных местах.</p>
-
     <div class="step">
         <ol>
-            <li>Создайте новый объект с именем <code>obj_spawner</code></li>
-            <li><strong>Спрайт не нужен</strong> (объект будет невидимым)</li>
+            <li>Нажмите <strong>+</strong> рядом с группой <strong>Объекты</strong> и назовите его <code>obj_spawner</code></li>
+            <li>Спрайт не нужен (объект будет невидимым)</li>
         </ol>
     </div>
 
     <h2>Запрограммируйте генератор</h2>
     <div class="step">
-        <ol>
-            <li>Дважды щёлкните по <code>obj_spawner</code> &rarr; вкладка <strong>Blockly</strong></li>
-            <li>Добавьте эти блоки:</li>
-        </ol>
+        Нажмите на <code>obj_spawner</code> в списке слева и добавьте эти блоки:
         <div class="blockly-group">
-            <span class="block block-event">Когда создан</span><br>
-            <span class="block block-move block-indent">Завести будильник 0 на <span class="block-num">60</span> шагов</span>
+            <span class="block b-events" data-block="event_create">Когда создан</span><br>
+            <span class="block b-control indent" data-block="set_alarm">Завести будильник 0 на <span class="num">60</span> шагов</span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">Когда будильник 0 срабатывает</span><br>
-            <span class="block block-instance block-indent">Создать obj_star в x: случайно y: <span class="block-num">0</span></span><br>
-            <span class="block block-move block-indent">Завести будильник 0 на <span class="block-num">60</span> шагов</span>
+            <span class="block b-events" data-block="event_alarm">Когда будильник 0 срабатывает</span><br>
+            <span class="block b-sensing indent" data-block="instance_create">Создать obj_star в x:
+                <span class="block b-operators" data-block="math_random_int">случайное целое от <span class="num">0</span> до <span class="num">600</span></span>
+                y: <span class="num">0</span></span><br>
+            <span class="block b-control indent" data-block="set_alarm">Завести будильник 0 на <span class="num">60</span> шагов</span>
         </div>
-        <p>Событие «Когда создан» запускает таймер. Когда будильник срабатывает (каждую секунду),
-        он создаёт звезду в случайной позиции x наверху экрана, а затем снова запускает таймер.</p>
-    </div>
-
-    <div class="step">
+        <ul>
+            <li><strong>Завести будильник</strong> находится в ящике <span class="cat">Управление</span>;
+                <strong>Когда будильник 0 срабатывает</strong> — в ящике <span class="cat">События</span></li>
+            <li><strong>Создать obj_star в</strong> находится в ящике <span class="cat">Сенсоры</span>: выберите в блоке
+                <code>obj_star</code></li>
+            <li>Для x перетащите <strong>случайное целое от 0 до 600</strong> из ящика
+                <span class="cat">Операторы</span> в поле x</li>
+        </ul>
+        Событие <strong>Когда создан</strong> заводит таймер. Когда будильник срабатывает (каждую секунду),
+        он создаёт звезду в случайной точке x вверху экрана и снова заводит таймер.
     </div>
 
     <h2>Поставьте генератор в комнату</h2>
     <div class="step">
         <ol>
-            <li>Откройте <code>room_game</code></li>
-            <li>Поставьте <code>obj_spawner</code> куда угодно (он невидим, место не важно)</li>
+            <li>Нажмите на <code>room_game</code> в списке слева</li>
+            <li>Выберите <code>obj_spawner</code> в списке <strong>Объект</strong> и нажмите в любом месте
+                (он невидим, так что место не важно)</li>
         </ol>
     </div>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Испытайте игру!</h1>
+    <h2>Проверьте игру!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+        Нажмите ▶ <span class="ui">Тест игры</span>!
         <ul>
-            <li>Звёзды должны падать из случайных мест наверху</li>
-            <li>Двигайте игрока, чтобы уворачиваться от них или дотягиваться до них</li>
-            <li>Пока звёзды пролетают сквозь игрока &mdash; ловить их мы научимся дальше!</li>
+            <li>Звёзды должны падать из случайных мест вверху</li>
+            <li>Двигайте игрока, чтобы уворачиваться от них или догонять их</li>
+            <li>Пока звёзды пролетают сквозь игрока &mdash; сейчас мы научим его их ловить!</li>
         </ul>
     </div>
 
     <div class="info">
-        Нажмите «Далее», чтобы добавить столкновения и счёт.
+        Нажмите <span class="ui">Далее</span>, чтобы добавить столкновения и счёт.
     </div>
 </body>
 </html>

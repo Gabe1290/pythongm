@@ -158,3 +158,12 @@ speaker has read it.
 lesson titles are the desktop's Portuguese ones). Brazilian Portuguese with "você", because the editor's own
 Portuguese is Brazilian (Salvar, Excluir, Grade). `tests/test_web_lessons.py` runs every check on
 Portuguese as well, plus `test_portuguese_keeps_its_accents`. No native speaker has read it.
+
+## Follow-up: Russian (2027-01-02)
+
+`web/lessons/ru/` holds all four lessons in Russian, made the same way (`toolbox.json` records `ru`; lesson
+titles are the desktop's Russian ones). The formal "вы", as in the desktop lesson titles ("Ваша первая
+игра"); its past tense is not gendered. Button words stay in the nominative (the checks need the editor's exact
+text), so sentences are built around them ("инструментом «Карандаш»", "рядом с группой «Объекты»").
+`tests/test_web_lessons.py` runs every check on Russian as well, plus `test_russian_is_written_in_russian` (no
+prose word in Latin letters outside code and the names that stay English). No native speaker has read it.

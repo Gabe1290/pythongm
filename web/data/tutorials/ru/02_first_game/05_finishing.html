@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,57 +10,77 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
     </style>
 </head>
 <body>
-    <h1>Фаза 4: Последние штрихи</h1>
+    <h1>Этап 4: Последние штрихи</h1>
 
-    <p>Добавим немного шлифовки, чтобы игра казалась законченной!</p>
+    <p>Добавим несколько деталей, чтобы игра выглядела законченной!</p>
 
-    <h2>Не выпускайте игрока за экран</h2>
+    <h2>Удержите игрока на экране</h2>
     <div class="step">
-        <p>Откройте <code>obj_player</code> в редакторе Blockly и добавьте событие <strong>Каждый шаг</strong>
-        с проверками краёв:</p>
+        Нажмите на <code>obj_player</code> в списке слева и добавьте событие
+        <strong>Каждый шаг</strong> (из ящика <span class="cat">События</span>) с двумя проверками:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_step">Каждый шаг</span><br>
+            <span class="block b-control indent" data-block="if_condition">Если моя позиция x &lt; <span class="num">0</span> тогда</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Задать переменную &nbsp;Переменная: x &nbsp;Значение: 0</span><br>
+            <span class="block b-control indent" data-block="if_condition">Если моя позиция x &gt; <span class="num">608</span> тогда</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Задать переменную &nbsp;Переменная: x &nbsp;Значение: 608</span>
+        </div>
         <ul>
-            <li><strong>Если</strong> <em>моя позиция</em>: <em>позиция x</em> &lt; 0 <em>тогда</em> <strong>Задать переменную</strong> x равной 0</li>
-            <li><strong>Если</strong> <em>моя позиция</em>: <em>позиция x</em> &gt; 608 <em>тогда</em> <strong>Задать переменную</strong> x равной 608 (608 = ширина комнаты 640 &minus; ширина спрайта 32)</li>
+            <li>Блок <strong>Если</strong> находится в ящике <span class="cat">Управление</span>. Выберите
+                <strong>моя позиция</strong> в его первом списке, затем <strong>x</strong>, знак
+                (<code>&lt;</code> или <code>&gt;</code>) и число.</li>
+            <li><strong>Задать переменную</strong> находится в ящике <span class="cat">Переменные</span>: введите
+                <code>x</code> как переменную и то же число как значение.</li>
+            <li>608 = ширина комнаты 640 &minus; ширина спрайта 32. Это работает, потому что начало находится
+                в левом верхнем углу (этап 1).</li>
         </ul>
-        <p>Так игрок не сможет уйти за край экрана.</p>
-    </div>
-
-    <div class="step">
+        Так игрок не сможет уйти за экран.
     </div>
 
     <h2>Выберите цвет фона</h2>
     <div class="step">
-        <p>Откройте <code>room_game</code> в редакторе комнат и выберите цвет фона
-        &mdash; красивый небесно-голубой или тёмный космический.</p>
+        Откройте <code>room_game</code> (нажмите на неё в списке слева), нажмите на поле
+        <strong>Цвет фона</strong> на панели <strong>Свойства</strong> и выберите синий цвет ночного неба (например,
+        <code>#101030</code>) или другой цвет, который вам нравится.
     </div>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Поздравляем!</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Ваша первая игра готова!</strong></p>
-        <p>Нажмите <strong>F5</strong>, чтобы сыграть в готовую игру. Поймайте как можно больше звёзд!</p>
+        <strong>Поздравляем!</strong><br>
+        Ваша первая игра готова! Нажмите ▶ <span class="ui">Тест игры</span> и поймайте как можно больше звёзд!
+        Потом сохраните копию кнопкой <span class="ui">Сохранить проект</span>.
     </div>
 
     <h2>Идеи для заданий</h2>
-    <div class="challenge">
-        <strong>Хотите пойти дальше? Попробуйте вот что:</strong>
+    <div class="info">
+        Хотите большего? Попробуйте эти идеи:
         <ul>
-            <li>Добавьте жизни &mdash; игрок теряет жизнь, когда звезда долетает до низа</li>
+            <li>Добавьте жизни &mdash; жизнь теряется, когда звезда долетает до низа</li>
             <li>Пусть звёзды падают быстрее по мере роста счёта</li>
             <li>Добавьте звёзды разных цветов, которые стоят разное число очков</li>
-            <li>Добавьте «плохой» объект (бомбу), который заканчивает игру, если его поймать</li>
-            <li>Добавьте звуковые эффекты, когда игрок ловит звезду</li>
+            <li>Добавьте «злой» объект (бомбу), который заканчивает игру, если его поймать</li>
+            <li>Добавьте звук при поимке звезды (<span class="ui">Импорт изображений или звуков</span>,
+                затем блок из ящика <span class="cat">Звук</span>)</li>
         </ul>
     </div>
 
-    <div class="info">
-        <strong>Что дальше?</strong><br>
-        Загляните в другие уроки, чтобы узнать о прыгающих мячах, головоломках и платформерах!
+    <div class="highlight">
+        <strong>Что дальше?</strong> Выберите <strong>Классический Pong</strong> в списке
+        вверху этой панели.
     </div>
 </body>
 </html>

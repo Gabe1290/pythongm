@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Этап 1: Игрок, который двигается</h1>
+
+    <p>Создадим игрока, поставим его в комнату и сразу заставим двигаться!</p>
+
+    <h2>Создайте новый проект</h2>
+    <div class="step">
+        Нажмите <span class="ui">Новый проект</span> и назовите его <code>CatchTheStar</code>.
+    </div>
+
+    <h2>Добавьте картинки</h2>
+    <div class="step">
+        <ol>
+            <li>Нажмите <span class="ui">Добавить изображения урока</span> вверху этой панели:
+                <code>spr_player</code> и <code>spr_star</code> появятся в группе <strong>Спрайты</strong>.</li>
+            <li>Нажмите на <code>spr_player</code> в списке слева, затем выберите
+                <span class="ui">Левый верхний угол</span> в разделе <span class="ui">Начало</span>, чтобы поместить начало картинки в левый верхний угол.
+                Закройте его вкладку кнопкой <strong>×</strong>.</li>
+            <li>Сделайте то же самое для <code>spr_star</code>.</li>
+        </ol>
+    </div>
+    <div class="info">
+        <strong>Что такое начало?</strong> Это точка картинки, которая находится точно в
+        позиции объекта. Когда начало в левом верхнем углу, игрок с x = 0 касается левого
+        края комнаты. Это понадобится на этапе 4.
+    </div>
+
+    <h2>Создайте объект игрока</h2>
+    <div class="step">
+        <ol>
+            <li>Нажмите <strong>+</strong> рядом с группой <strong>Объекты</strong> и назовите его <code>obj_player</code></li>
+            <li>Нажмите на <code>obj_player</code> в списке слева</li>
+            <li>Выберите <code>spr_player</code> в списке <strong>Спрайт</strong></li>
+        </ol>
+    </div>
+
+    <h2>Подготовьте комнату</h2>
+    <div class="step">
+        <ol>
+            <li>Нажмите на <code>room0</code> в списке слева, затем на <span class="ui">Переименовать</span> на панели <strong>Свойства</strong> справа и назовите её <code>room_game</code></li>
+            <li>Нажмите на <code>room_game</code> в списке слева</li>
+            <li>На панели <strong>Свойства</strong> справа задайте <strong>Ширина</strong> <code>640</code> и <strong>Высота</strong> <code>480</code></li>
+            <li>Выберите <code>obj_player</code> в списке <strong>Объект</strong> и нажмите около
+                <strong>середины нижнего края</strong> комнаты, чтобы поставить его</li>
+        </ol>
+    </div>
+
+    <h2>Добавьте движение игрока</h2>
+    <div class="step">
+        Нажмите на <code>obj_player</code> в списке слева. Под его настройками находится рабочая область
+        блоков, а слева от неё — ящики. Перетаскивайте блоки из ящиков в рабочую область и
+        вставляйте блоки действий в блоки событий.
+    </div>
+
+    <h2>Движение влево</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Клавиатура: Стрелка влево (удержание)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Задать горизонтальную скорость <span class="num">-5</span></span>
+        </div>
+        Найдите блок <strong>Клавиатура (удержание)</strong> в ящике <span class="cat">События</span> и выберите в нём
+        <strong>Стрелка влево</strong>. Вставьте в него <strong>задать горизонтальную скорость</strong> из ящика
+        <span class="cat">Движение</span> и введите <code>-5</code> (отрицательное число = влево).
+    </div>
+
+    <h2>Движение вправо</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Клавиатура: Стрелка вправо (удержание)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Задать горизонтальную скорость <span class="num">5</span></span>
+        </div>
+    </div>
+
+    <h2>Остановка, когда не нажата ни одна клавиша</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Клавиатура: нет клавиши</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Остановить движение</span>
+        </div>
+        <div class="highlight">Теперь у вас должно быть <strong>3 блока событий</strong>.</div>
+    </div>
+
+    <h2>Проверьте игру!</h2>
+    <div class="success">
+        Нажмите ▶ <span class="ui">Тест игры</span>!
+        <ul>
+            <li>Двигайте игрока стрелками <strong>влево</strong> и <strong>вправо</strong>
+                (если ничего не происходит, щёлкните один раз внутри игры)</li>
+            <li>Игрок может уйти за экран &mdash; это мы исправим позже!</li>
+            <li>Когда закончите, нажмите ■ <span class="ui">Стоп</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Нажмите <span class="ui">Далее</span>, чтобы добавить падающие звёзды.
+    </div>
+</body>
+</html>

@@ -1,110 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <style>
         body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
         h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
         h2 { color: #34495e; font-size: 14px; }
-        h3 { color: #7f8c8d; font-size: 13px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
-        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
         ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Фаза 1: создайте комнату &mdash; играем!</h1>
+    <h1>Этап 1: Комната &mdash; играем!</h1>
 
-    <p>Пора построить комнату и проверить игру! Расставим стены по краям,
-    зону гибели внизу, ракетку и мяч.</p>
+    <p>Пора построить комнату и проверить игру! Поставим стены вдоль краёв, зону смерти
+    внизу, ракетку и мяч.</p>
 
-    <h2>Создайте комнату</h2>
+    <h2>Подготовьте комнату</h2>
     <div class="step">
         <ol>
-            <li>Щёлкните правой кнопкой по <strong>Комнаты</strong> и выберите <strong>Создать новую комнату</strong></li>
-            <li>Назовите её <code>room_breakout</code></li>
-            <li>Задайте размер <strong>640&times;480</strong> пикселей</li>
+            <li>Нажмите на <code>room0</code> в списке слева, затем на <span class="ui">Переименовать</span> на панели <strong>Свойства</strong> справа и назовите её <code>room_breakout</code></li>
+            <li>Нажмите на <code>room_breakout</code> в списке слева</li>
+            <li>На панели <strong>Свойства</strong> справа задайте <strong>Ширина</strong> <code>640</code> и <strong>Высота</strong> <code>480</code></li>
         </ol>
     </div>
 
-    <h2>Расположение в комнате</h2>
+    <h2>План комнаты</h2>
     <pre>
-S T T T T T T T T T T T T T T T T T T S
-S                                     S
-S                                     S
-S                                     S
-S                                     S
-S                                     S
-S                                     S
-S                (o)                  S
-S                                     S
-S            [==РАКЕТКА==]             S
-D D D D D D D D D D D D D D D D D D D D
+Б В В В В В В В В В В В В В В В В В В Б
+Б                                     Б
+Б                                     Б
+Б                                     Б
+Б                (o)                  Б
+Б                                     Б
+Б            [==РАКЕТКА==]            Б
+С С С С С С С С С С С С С С С С С С С С
 
-S = Боковая стена (obj_wall_side)
-T = Верхняя стена (obj_wall_top)
-D = Зона гибели (obj_death_zone, невидима)
+Б = Боковая стена (obj_wall_side)
+В = Верхняя стена (obj_wall_top)
+С = Зона смерти (obj_death_zone, невидимая)
 (o) = Мяч</pre>
 
     <h2>Расставьте объекты</h2>
-
-    <h3>1. Боковые стены</h3>
     <div class="step">
-        <p>Расставьте <code>obj_wall_side</code> вдоль <strong>левого и правого</strong> краёв
-        сверху донизу. Ставьте их друг над другом, чтобы получились сплошные колонны.</p>
-    </div>
-
-    <h3>2. Верхняя стена</h3>
-    <div class="step">
-        <p>Расставьте <code>obj_wall_top</code> вдоль <strong>верхнего</strong> края,
-        между боковыми стенами.</p>
-    </div>
-
-    <h3>3. Зона гибели</h3>
-    <div class="step">
-        <p>Расставьте <code>obj_death_zone</code> вдоль <strong>нижнего</strong> края.
-        Во время игры она невидима &mdash; она ловит мяч, когда он падает.</p>
+        Выберите объект в списке <strong>Объект</strong>, затем удерживайте кнопку мыши и ведите:
+        в каждую клетку сетки встанет один экземпляр. Если комната видна не целиком, прокрутите её вбок
+        и продолжайте.
+        <ol>
+            <li><code>obj_wall_side</code>: вдоль <strong>левого</strong> и <strong>правого</strong> краёв,
+                сверху до клетки над нижним рядом</li>
+            <li><code>obj_wall_top</code>: вдоль <strong>верхнего</strong> края, между боковыми стенами</li>
+            <li><code>obj_death_zone</code>: вдоль <strong>нижнего</strong> края</li>
+            <li><code>obj_paddle</code>: нажмите у низа, посередине</li>
+            <li><code>obj_ball</code>: нажмите чуть выше ракетки, около центра комнаты</li>
+        </ol>
+        Если что-то встало не туда, нажмите <span class="ui">Ластик</span>, а затем на этот объект, или щёлкните по нему правой кнопкой мыши.
     </div>
 
     <div class="highlight">
-        <strong>Важно:</strong> внизу НЕТ стены! Через открытый низ мяч может уйти.
-        Невидимая зона гибели замечает, когда это происходит.
+        <strong>Важно:</strong> внизу стены НЕТ! Именно там мяч может улететь,
+        и невидимая зона смерти это замечает.
     </div>
 
-    <h3>4. Ракетка</h3>
-    <div class="step">
-        <p>Поставьте <code>obj_paddle</code> у нижнего края комнаты, по центру по горизонтали.</p>
-    </div>
-
-    <h3>5. Мяч</h3>
-    <div class="step">
-        <p>Поставьте <code>obj_ball</code> прямо над ракеткой, ближе к центру комнаты.</p>
-    </div>
-
-    <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Проверьте свою игру!</h1>
+    <h2>Проверьте игру!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+        Нажмите ▶ <span class="ui">Тест игры</span>!
         <ul>
-            <li>Двигайте ракетку стрелками <strong>влево</strong> и <strong>вправо</strong></li>
+            <li>Двигайте ракетку стрелками <strong>влево</strong> и <strong>вправо</strong>
+                (если ничего не происходит, щёлкните один раз внутри игры)</li>
             <li>Мяч должен отскакивать от стен и ракетки</li>
-            <li>Когда мяч пролетает мимо ракетки, он появляется снова в центре</li>
+            <li>Когда мяч пролетает мимо ракетки, он возвращается ближе к верху</li>
+            <li>Когда закончите, нажмите ■ <span class="ui">Стоп</span></li>
         </ul>
-        <p>Если что-то не работает, вернитесь и проверьте блоки Blockly.
-        Изменения сохраняются автоматически по мере редактирования, так что блоки ракетки и мяча уже работают.</p>
+        Если что-то не работает, вернитесь назад и проверьте свои блоки.
     </div>
 
     <div class="highlight">
-        <strong>Отлично!</strong> У вас уже есть играбельная игра с прыгающим мячом.
-        Теперь сделаем её интереснее, добавив кирпичи, которые можно разбить!
+        <strong>Отлично!</strong> У вас уже есть игра с отскакивающим мячом.
+        Теперь добавим кирпичи, которые нужно разбивать!
     </div>
 
     <div class="info">
-        Нажмите «Далее», чтобы добавить первый ряд кирпичей.
+        Нажмите <span class="ui">Далее</span>, чтобы добавить первый ряд кирпичей.
     </div>
 </body>
 </html>

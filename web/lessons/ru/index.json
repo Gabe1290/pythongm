@@ -1,0 +1,52 @@
+{
+  "tutorials": [
+    {
+      "title": "Начало работы с PyGameMaker",
+      "folder": "01_getting_started",
+      "description": "Изучите основы веб-редактора PyGameMaker",
+      "pages": [
+        "01_welcome.html",
+        "02_interface.html",
+        "03_first_project.html",
+        "04_next_steps.html"
+      ]
+    },
+    {
+      "title": "Ваша первая игра: Поймай звезду",
+      "folder": "02_first_game",
+      "description": "Создайте простую игру, в которой нужно ловить падающие звёзды",
+      "pages": [
+        "01_introduction.html",
+        "02_moving_player.html",
+        "03_falling_stars.html",
+        "04_scoring.html",
+        "05_finishing.html"
+      ]
+    },
+    {
+      "title": "Классический Pong",
+      "folder": "03_pong",
+      "description": "Создайте классическую аркаду Pong для двух игроков",
+      "pages": [
+        "01_introduction.html",
+        "02_paddles_and_ball.html",
+        "03_goals_and_scoring.html",
+        "04_score_display.html"
+      ]
+    },
+    {
+      "title": "Breakout: Игра «Разбей кирпичи»",
+      "folder": "04_breakout",
+      "description": "Соберите классическую аркаду, в которой нужно разбивать кирпичи",
+      "pages": [
+        "01_introduction.html",
+        "02_sprites_basic.html",
+        "03_paddle_and_ball.html",
+        "04_first_room.html",
+        "05_first_bricks.html",
+        "06_more_bricks.html",
+        "07_game_controller.html"
+      ]
+    }
+  ]
+}

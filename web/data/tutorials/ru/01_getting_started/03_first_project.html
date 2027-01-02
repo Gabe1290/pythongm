@@ -1,119 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            line-height: 1.5;
-            padding: 10px;
-            background-color: #f9f9f9;
-        }
-        h1 {
-            color: #2c3e50;
-            font-size: 18px;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
-        }
-        h2 {
-            color: #34495e;
-            font-size: 14px;
-        }
-        .step {
-            background-color: #ffffff;
-            border: 1px solid #dee2e6;
-            border-radius: 5px;
-            padding: 10px;
-            margin: 10px 0;
-        }
-        .step-number {
-            display: inline-block;
-            background-color: #3498db;
-            color: white;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 24px;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-        .step-title {
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        .highlight {
-            background-color: #fff3cd;
-            padding: 10px;
-            border-left: 4px solid #ffc107;
-            margin: 10px 0;
-        }
-        .success {
-            background-color: #d4edda;
-            padding: 10px;
-            border-left: 4px solid #28a745;
-            margin: 10px 0;
-        }
-        code {
-            background-color: #e9ecef;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-family: monospace;
-        }
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .step { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .step-number { display: inline-block; background-color: #3498db; color: white; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; }
+        .step-title { font-weight: bold; color: #2c3e50; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
     </style>
 </head>
 <body>
-    <h1>Создание первого проекта</h1>
+    <h1>Ваш первый проект</h1>
 
-    <p>Давайте создадим простой проект шаг за шагом.</p>
+    <p>Соберём небольшой проект шаг за шагом.</p>
 
     <div class="step">
         <span class="step-number">1</span>
         <span class="step-title">Создайте новый проект</span>
-        <p>Перейдите в <code>Файл &gt; Новый проект</code> (или нажмите <code>Ctrl+N</code>).</p>
-        <p>Введите имя проекта и выберите место для сохранения.</p>
+        <p>Нажмите <span class="ui">Новый проект</span> и введите имя, например
+        <code>first_game</code>. Используйте буквы, цифры и <code>_</code>, без пробелов.</p>
     </div>
 
     <div class="step">
         <span class="step-number">2</span>
-        <span class="step-title">Создайте Спрайт</span>
-        <p>Щёлкните правой кнопкой мыши по <strong>Спрайты</strong> в дереве ресурсов и выберите
-        <code>Создать новый спрайт</code>.</p>
-        <p>Назовите его «spr_player» и импортируйте изображение для персонажа Игрока.</p>
+        <span class="step-title">Добавьте спрайт</span>
+        <p>Спрайт — это картинка. Эта уже готова: нажмите
+        <span class="ui">Добавить изображения урока</span> вверху этой панели:
+        <code>spr_player</code> появится в группе <strong>Спрайты</strong>.</p>
+        <p>Можно взять и свою картинку: <span class="ui">Импорт изображений или звуков</span>
+        или просто перетащите файл на страницу. Спрайт получит имя файла; нажмите на него в списке слева и используйте
+        <span class="ui">Переименовать</span> на панели <strong>Свойства</strong>, чтобы назвать его <code>spr_player</code>.</p>
+        <p><strong>Если хотите, нарисуйте его сами</strong> (не добавляя перед этим картинку урока):
+        нажмите <strong>+</strong> рядом с группой <strong>Спрайты</strong>, выберите
+        <span class="ui">Нарисовать новый спрайт</span> и назовите его <code>spr_player</code>. Рисуйте инструментом
+        <span class="ui">Карандаш</span>, выберите <span class="ui">Цвет</span> и используйте инструмент
+        <span class="ui">Заливка</span>, чтобы закрасить замкнутую фигуру. <span class="ui">Отменить</span> убирает
+        ошибку. Рисунок сохраняется по ходу работы.</p>
     </div>
 
     <div class="step">
         <span class="step-number">3</span>
-        <span class="step-title">Создайте Объект</span>
-        <p>Щёлкните правой кнопкой мыши по <strong>Объекты</strong> и выберите <code>Создать новый объект</code>.</p>
-        <p>Назовите его «obj_player» и назначьте только что созданный Спрайт.</p>
+        <span class="step-title">Создайте объект</span>
+        <p>Нажмите <strong>+</strong> рядом с группой <strong>Объекты</strong> и назовите его
+        <code>obj_player</code>.</p>
+        <p>Нажмите на <code>obj_player</code> в списке слева, затем выберите
+        <code>spr_player</code> в списке <strong>Спрайт</strong> над его блоками.</p>
     </div>
 
     <div class="step">
         <span class="step-number">4</span>
-        <span class="step-title">Создайте комнату</span>
-        <p>Щёлкните правой кнопкой мыши по <strong>Комнаты</strong> и выберите <code>Создать новую комнату</code>.</p>
-        <p>Назовите её «room_game». Это будет ваш первый игровой уровень.</p>
+        <span class="step-title">Переименуйте комнату</span>
+        <p>В каждом новом проекте уже есть комната <code>room0</code>. Нажмите на неё
+        в списке слева, затем на <span class="ui">Переименовать</span> на панели <strong>Свойства</strong> справа и назовите её <code>room_game</code>.
+        Это будет первый уровень вашей игры.</p>
     </div>
 
     <div class="step">
         <span class="step-number">5</span>
-        <span class="step-title">Разместите Объект</span>
-        <p>Дважды щёлкните по Комнате, чтобы открыть редактор Комнат.</p>
-        <p>Выберите Объект из списка и щёлкните в Комнате, чтобы разместить его.</p>
+        <span class="step-title">Поставьте объект</span>
+        <p>Нажмите на <code>room_game</code> в списке слева, чтобы открыть комнату.</p>
+        <p>Выберите <code>obj_player</code> в списке <strong>Объект</strong> над комнатой, затем
+        нажмите в комнате, чтобы поставить его. Попали не туда? Нажмите
+        <span class="ui">Отменить</span> или щёлкните по объекту правой кнопкой мыши, чтобы убрать его.</p>
     </div>
 
     <div class="step">
         <span class="step-number">6</span>
-        <span class="step-title">Протестируйте игру</span>
-        <p>Нажмите <code>F5</code> или перейдите в <code>Сборка &gt; Тестировать игру</code>.</p>
-        <p>Откроется окно с вашей игрой и размещённым Объектом!</p>
+        <span class="step-title">Проверьте игру</span>
+        <p>Нажмите ▶ <span class="ui">Тест игры</span>. Игра появится на странице вместе с поставленным
+        объектом! Когда закончите, нажмите ■ <span class="ui">Стоп</span>.</p>
     </div>
 
+    <div class="highlight"> <strong>Совет:</strong> если потом игра не реагирует на клавиатуру,
+      щёлкните один раз внутри игры. </div>
+
     <div class="success">
-        <strong>Поздравляем!</strong> Вы создали свой первый проект в PyGameMaker!
-        Пока он мало что делает, но в следующих уроках вы научитесь добавлять поведение.
+        <strong>Поздравляем!</strong> Ваш первый проект PyGameMaker готов!
+        Пока он мало что делает, но на следующих уроках вы научитесь добавлять поведение.
     </div>
 </body>
 </html>

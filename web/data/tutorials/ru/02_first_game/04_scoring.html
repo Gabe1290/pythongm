@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -12,106 +12,95 @@
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
-
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-score { background-color: #5CA65C; }
-        .block-instance { background-color: #A65C81; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
     </style>
 </head>
 <body>
-    <h1>Фаза 3: Ловим и считаем очки</h1>
+    <h1>Этап 3: Ловим и считаем очки</h1>
 
-    <p>Научим игрока ловить звёзды, получать очки и показывать счёт!</p>
+    <p>Пусть игрок ловит звёзды, получает очки и показывает счёт!</p>
 
-    <h2>Ловите звёзды при столкновении</h2>
+    <h2>Ловите звёзды столкновением</h2>
     <div class="step">
-        <ol>
-            <li>Дважды щёлкните по <code>obj_player</code> &rarr; вкладка <strong>Blockly</strong></li>
-            <li>Добавьте этот новый блок события (уже имеющиеся блоки движения оставьте):</li>
-        </ol>
+        Нажмите на <code>obj_player</code> в списке слева и добавьте этот новый блок события
+        (блоки движения оставьте):
         <div class="blockly-group">
-            <span class="block block-event">При столкновении с obj_star</span><br>
-            <span class="block block-score block-indent">Добавить к счёту <span class="block-num">10</span></span><br>
-            <span class="block block-instance block-indent">Уничтожить другой экземпляр</span>
+            <span class="block b-events" data-block="event_collision">При столкновении с obj_star</span><br>
+            <span class="block b-variables indent" data-block="score_add">Добавить к счёту <span class="num">10</span></span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Уничтожить другой экземпляр</span>
         </div>
-        <p>Когда игрок касается звезды:</p>
+        Когда игрок касается звезды:
         <ul>
-            <li><strong>Добавить к счёту 10</strong> (из раздела <em>Переменные</em>) &mdash; вы получаете 10 очков</li>
-            <li><strong>Уничтожить другой экземпляр</strong> (из раздела <em>Сенсоры</em>) &mdash; звезда исчезает</li>
+            <li><strong>При столкновении с</strong> (из ящика <span class="cat">События</span>): выберите в блоке
+                <code>obj_star</code></li>
+            <li><strong>Добавить к счёту 10</strong> (из ящика <span class="cat">Переменные</span>) &mdash; вы получаете 10 очков</li>
+            <li><strong>Уничтожить другой экземпляр</strong> (из ящика <span class="cat">Сенсоры</span>) &mdash;
+                исчезает звезда, а не игрок</li>
         </ul>
     </div>
 
-    <div class="step">
-    </div>
-
     <h2>Покажите счёт</h2>
-    <p>Нам нужен игровой контроллер, чтобы показывать счёт на экране.</p>
-
+    <p>Нам нужен контроллер игры, который покажет счёт на экране.</p>
     <div class="step">
         <ol>
-            <li>Создайте новый объект с именем <code>obj_game_controller</code></li>
-            <li><strong>Спрайт не нужен</strong></li>
-        </ol>
-    </div>
-
-    <div class="step">
-        <ol>
-            <li>Дважды щёлкните по <code>obj_game_controller</code> &rarr; вкладка <strong>Blockly</strong></li>
-            <li>Добавьте эти блоки:</li>
+            <li>Нажмите <strong>+</strong> рядом с группой <strong>Объекты</strong> и назовите его <code>obj_game_controller</code></li>
+            <li>Спрайт не нужен</li>
+            <li>Нажмите на него в списке слева и добавьте эти блоки:</li>
         </ol>
         <div class="blockly-group">
-            <span class="block block-event">Когда создан</span><br>
-            <span class="block block-score block-indent">Задать счёт <span class="block-num">0</span></span>
+            <span class="block b-events" data-block="event_create">Когда создан</span><br>
+            <span class="block b-variables indent" data-block="score_set">Задать счёт <span class="num">0</span></span>
         </div>
         <div class="blockly-group">
-            <span class="block block-event">При рисовании</span><br>
-            <span class="block block-score block-indent">Показать счёт в x: <span class="block-num">10</span> y: <span class="block-num">10</span></span>
+            <span class="block b-events" data-block="event_draw">При рисовании</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Показать счёт в x: <span class="num">10</span> y: <span class="num">10</span></span>
         </div>
+        <strong>Задать счёт</strong> и <strong>Показать счёт</strong> находятся в ящике <span class="cat">Переменные</span>.
     </div>
 
-    <h2>Уберите пропущенные звёзды</h2>
+    <h2>Убирайте пропущенные звёзды</h2>
     <div class="step">
-        <ol>
-            <li>Дважды щёлкните по <code>obj_star</code> &rarr; вкладка <strong>Blockly</strong></li>
-            <li>Добавьте это событие (уже имеющееся событие «Когда создан» оставьте):</li>
-        </ol>
+        Нажмите на <code>obj_star</code> в списке слева и добавьте это событие (событие
+        <strong>Когда создан</strong> оставьте):
         <div class="blockly-group">
-            <span class="block block-event">Другое событие: Вне комнаты</span><br>
-            <span class="block block-instance block-indent">Уничтожить этот экземпляр</span>
+            <span class="block b-events" data-block="event_other">Другое событие: Вне комнаты</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy">Уничтожить этот экземпляр</span>
         </div>
-        <div class="info">
-            <strong>Где найти «Вне комнаты»:</strong> это не отдельный блок
-            &mdash; в категории <strong>События</strong> панели блоков
-            перетащите блок <strong>Другое событие:</strong>, а затем выберите
-            «Вне комнаты» в его выпадающем списке.
+        <div class="highlight">
+            <strong>Где найти «Вне комнаты»:</strong> это не отдельный блок. Перетащите блок
+            <strong>Другое событие</strong> из ящика <span class="cat">События</span>, а затем выберите в нём
+            <strong>Вне комнаты</strong>.
         </div>
-        <p>Звёзды, которые падают за нижний край экрана, уничтожаются, чтобы они не копились в памяти.</p>
+        Звёзды, которые уходят за нижний край экрана, уничтожаются, поэтому они не копятся.
     </div>
 
+    <h2>Поставьте контроллер игры в комнату</h2>
     <div class="step">
+        Откройте <code>room_game</code> (нажмите на неё в списке слева) и поставьте
+        <code>obj_game_controller</code> в любое место комнаты.
     </div>
 
-    <h2>Поставьте игровой контроллер</h2>
-    <div class="step">
-        <p>Откройте <code>room_game</code> и поставьте <code>obj_game_controller</code> в любое место комнаты.</p>
-    </div>
-
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Испытайте игру!</h1>
+    <h2>Проверьте игру!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Нажмите F5, чтобы играть!</strong></p>
+        Нажмите ▶ <span class="ui">Тест игры</span>!
         <ul>
             <li>Ловите падающие звёзды, чтобы получать очки</li>
-            <li>Счёт показан в левом верхнем углу</li>
-            <li>Пропущенные звёзды падают за экран и исчезают</li>
+            <li>Счёт виден в левом верхнем углу</li>
+            <li>Пропущенные звёзды уходят за экран и исчезают</li>
         </ul>
     </div>
 
     <div class="info">
-        Нажмите «Далее», чтобы добавить последние штрихи и задания.
+        Нажмите <span class="ui">Далее</span>, чтобы перейти к последним штрихам и заданиям.
     </div>
 </body>
 </html>
