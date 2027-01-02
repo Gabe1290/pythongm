@@ -134,3 +134,11 @@ desktop lessons (their wrong drawer names stay in `TODO.md`).
 titles the desktop's Spanish ones. `tests/test_web_lessons.py` runs every check on Spanish as well, plus
 `test_spanish_keeps_its_accents`. The End Game box is quoted as "Game Over": the HTML5 engine has no Spanish
 game strings, so that is what a Spanish game shows. No native speaker has read it.
+
+## Follow-up: Italian (2027-01-02)
+
+`web/lessons/it/` holds all four lessons in Italian, made the same way: buttons from `web/src/i18n/it.js`,
+drawers and blocks from the Italian block editor (`toolbox.json` records `it`), lesson titles the desktop's
+Italian ones. `tests/test_web_lessons.py` runs every check on Italian as well, plus
+`test_italian_keeps_its_accents` (accents required per lesson, not per page: the short sprite-list page has no
+accented word). The End Game box is quoted as "Game Over", as in Spanish. No native speaker has read it.

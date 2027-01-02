@@ -1,0 +1,52 @@
+{
+    "tutorials": [
+        {
+            "title": "Per Iniziare",
+            "folder": "01_getting_started",
+            "description": "Impara le basi dell'editor web di PyGameMaker",
+            "pages": [
+                "01_welcome.html",
+                "02_interface.html",
+                "03_first_project.html",
+                "04_next_steps.html"
+            ]
+        },
+        {
+            "title": "Il tuo primo gioco",
+            "folder": "02_first_game",
+            "description": "Crea un gioco semplice in cui acchiappi le stelle che cadono",
+            "pages": [
+                "01_introduction.html",
+                "02_moving_player.html",
+                "03_falling_stars.html",
+                "04_scoring.html",
+                "05_finishing.html"
+            ]
+        },
+        {
+            "title": "Pong classico",
+            "folder": "03_pong",
+            "description": "Crea il classico gioco arcade Pong per due giocatori",
+            "pages": [
+                "01_introduction.html",
+                "02_paddles_and_ball.html",
+                "03_goals_and_scoring.html",
+                "04_score_display.html"
+            ]
+        },
+        {
+            "title": "Breakout: Distruggi i Mattoni",
+            "folder": "04_breakout",
+            "description": "Costruisci un classico gioco arcade in cui distruggi i mattoni",
+            "pages": [
+                "01_introduction.html",
+                "02_sprites_basic.html",
+                "03_paddle_and_ball.html",
+                "04_first_room.html",
+                "05_first_bricks.html",
+                "06_more_bricks.html",
+                "07_game_controller.html"
+            ]
+        }
+    ]
+}

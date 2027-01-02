@@ -117,7 +117,7 @@ def test_every_interface_word_is_the_editors_own(lang):
 # category and opened by clicking their name; Rename / Delete live in the Properties pane; there are no Edit / New
 # buttons on the rows any more (the tree's own menu still says Edit, but the lessons never send students there).
 GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau"), "de": ("Bearbeiten", "Neu"),
-        "es": ("Editar", "Nuevo")}
+        "es": ("Editar", "Nuevo"), "it": ("Modifica", "Nuovo")}
 TOOLBAR = ("newProject", "open", "save", "play", "stop", "exportGame", "importFiles", "lessons", "menu", "theme")
 
 
@@ -173,6 +173,7 @@ def test_the_toolbox_record_covers_every_lesson_language():
     assert set(TOOLBOX["fr"]) == _drawers("fr") - {"Mes Blocs"}
     assert set(TOOLBOX["de"]) == _drawers("de") - {"Meine Blöcke"}
     assert set(TOOLBOX["es"]) == _drawers("es") - {"Mis bloques"}
+    assert set(TOOLBOX["it"]) == _drawers("it") - {"I Miei Blocchi"}
 
 
 def test_the_word_checks_catch_a_wrong_word():
@@ -235,6 +236,29 @@ def test_spanish_keeps_its_accents():
         assert re.search("[áéíóúñ¿¡]", html), (folder, page)
 
 
+# Italian written without its accents: più typed as piu, and so on. ("e" / "é", "da" / "dà" are left
+# out: both spellings are words.)
+ITALIAN_STRIPPED = ("piu", "puo", "gia", "cosi", "perche", "giu", "velocita", "proprieta", "citta",
+                    "pero", "finche", "poiche", "affinche", "cioe", "qualita", "attivita", "possibilita",
+                    "difficolta", "quantita", "liberta", "novita", "lunedi")
+
+
+def _italian_stripped(text):
+    return [w for w in ITALIAN_STRIPPED if re.search(rf"(?<!\w){w}(?!\w)", text, re.I)]
+
+
+def test_italian_keeps_its_accents():
+    assert _italian_stripped("Fai clic piu volte, cosi va giu") == ["piu", "cosi", "giu"]
+    assert not _italian_stripped("Fai clic più volte, così va giù")
+    accented = set()
+    for folder, page, html in _pages("it"):
+        text = re.sub(r"<code>.*?</code>", "", re.sub(r"(?s)<style>.*?</style>", "", html))
+        assert not _italian_stripped(text), (folder, page, _italian_stripped(text))
+        if re.search("[àèéìòù]", html):
+            accented.add(folder)
+    assert accented == set(_index("it"))          # a short page may have no accented word; a lesson has
+
+
 def test_the_panel_data_marks_web_lessons():
     index = json.loads((WEB / "data" / "tutorials" / "index.json").read_text(encoding="utf-8"))
     for lang, lessons in index["languages"].items():
@@ -242,7 +266,7 @@ def test_the_panel_data_marks_web_lessons():
         for lesson in lessons:
             assert lesson.get("web", False) == (lesson["folder"] in web), (lang, lesson["folder"])
     # a language without web lessons keeps the desktop text
-    assert not any(lesson.get("web") for lesson in index["languages"]["it"])
+    assert not any(lesson.get("web") for lesson in index["languages"]["ja"])
 
 
 def _browser_ok():

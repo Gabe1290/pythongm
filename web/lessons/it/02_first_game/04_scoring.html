@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Acchiappare e fare punti</h1>
+
+    <p>Facciamo in modo che il giocatore acchiappi le stelle, guadagni punti e mostri il punteggio!</p>
+
+    <h2>Acchiappa le stelle con una collisione</h2>
+    <div class="step">
+        Fai clic su <code>obj_player</code> nell'elenco a sinistra e aggiungi questo nuovo blocco evento
+        (tieni i blocchi del movimento):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_star</span><br>
+            <span class="block b-variables indent" data-block="score_add">Aggiungi al punteggio <span class="num">10</span></span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Distruggi altra istanza</span>
+        </div>
+        Quando il giocatore tocca una stella:
+        <ul>
+            <li><strong>Quando collisione con</strong> (dal cassetto <span class="cat">Eventi</span>): scegli
+                <code>obj_star</code> nel blocco</li>
+            <li><strong>Aggiungi al punteggio 10</strong> (dal cassetto <span class="cat">Variabili</span>) &mdash; guadagni 10 punti</li>
+            <li><strong>Distruggi altra istanza</strong> (dal cassetto <span class="cat">Sensori</span>) &mdash;
+                sparisce la stella, non il giocatore</li>
+        </ul>
+    </div>
+
+    <h2>Mostra il punteggio</h2>
+    <p>Ci serve un controllore del gioco per mostrare il punteggio sullo schermo.</p>
+    <div class="step">
+        <ol>
+            <li>Fai clic sul <strong>+</strong> accanto a <strong>Oggetti</strong> e chiamalo <code>obj_game_controller</code></li>
+            <li>Non serve nessuno sprite</li>
+            <li>Fai clic su di esso nell'elenco a sinistra e aggiungi questi blocchi:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Quando creato</span><br>
+            <span class="block b-variables indent" data-block="score_set">Imposta punteggio a <span class="num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Quando disegnare</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Mostra punteggio a x: <span class="num">10</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Imposta punteggio</strong> e <strong>Mostra punteggio</strong> sono nel cassetto <span class="cat">Variabili</span>.
+    </div>
+
+    <h2>Elimina le stelle mancate</h2>
+    <div class="step">
+        Fai clic su <code>obj_star</code> nell'elenco a sinistra e aggiungi questo evento (tieni l'evento
+        <strong>Quando creato</strong>):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Altro evento: Fuori dalla stanza</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy">Distruggi questa istanza</span>
+        </div>
+        <div class="highlight">
+            <strong>Dove si trova «Fuori dalla stanza»:</strong> non è un blocco a sé. Trascina il blocco
+            <strong>Altro evento</strong> dal cassetto <span class="cat">Eventi</span>, poi scegli
+            <strong>Fuori dalla stanza</strong> nel blocco.
+        </div>
+        Le stelle che escono dal fondo dello schermo vengono distrutte, così non si accumulano.
+    </div>
+
+    <h2>Metti il controllore del gioco nella stanza</h2>
+    <div class="step">
+        Apri <code>room_game</code> (fai clic su di essa nell'elenco a sinistra) e metti
+        <code>obj_game_controller</code> in un punto qualsiasi della stanza.
+    </div>
+
+    <h2>Prova il tuo gioco!</h2>
+    <div class="success">
+        Fai clic su ▶ <span class="ui">Testa gioco</span>!
+        <ul>
+            <li>Acchiappa le stelle che cadono per guadagnare punti</li>
+            <li>Il punteggio compare nell'angolo in alto a sinistra</li>
+            <li>Le stelle che manchi escono dallo schermo e spariscono</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Fai clic su <span class="ui">Avanti</span> per gli ultimi ritocchi e le sfide.
+    </div>
+</body>
+</html>

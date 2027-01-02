@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,142 +10,103 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
-
-        /* Blockly block styles */
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-move { background-color: #5C81A6; }
-        .block-score { background-color: #5CA65C; }
-        .block-instance { background-color: #A65C81; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Fase 2: la prima fila di mattoni</h1>
+    <h1>Fase 2: La prima fila di mattoni</h1>
 
-    <p>Ora aggiungiamo i mattoni che la palla dovrà rompere! Useremo un trucco furbo, l’<strong>oggetto genitore</strong>,
-    così più avanti, quando aggiungeremo altri colori di mattoni,
-    non dovremo riscrivere il codice delle collisioni.</p>
+    <p>Ora aggiungiamo dei mattoni che la pallina possa distruggere! Useremo un trucco intelligente che si chiama
+    <strong>oggetto genitore</strong>, così più avanti, quando aggiungeremo mattoni di altri colori,
+    non dovremo cambiare i blocchi della pallina.</p>
 
-    <!-- ============= SPRITE ============= -->
-    <h2>Crea lo sprite del mattone</h2>
+    <h2>Crea l'oggetto mattone genitore</h2>
+    <p>Un oggetto genitore è un modello. Ogni oggetto che lo ha come genitore conta come lui in una collisione.
+    Così scriviamo i blocchi «la pallina colpisce un mattone» una volta <strong>sola</strong>.</p>
     <div class="step">
         <ol>
-            <li>Crea un nuovo sprite chiamato <code>spr_brick_red</code></li>
-        </ol>
-
-        <h3>Opzione A &mdash; Disegnalo tu</h3>
-        <div class="option-box">
-            <ol>
-                <li>Apri l’editor degli sprite e disegna un rettangolo pieno <strong>rosso</strong></li>
-                <li>Dimensioni: <strong>32&times;16 pixel</strong></li>
-            </ol>
-        </div>
-
-        <h3>Opzione B &mdash; Carica lo sprite di esempio</h3>
-        <div class="option-box">
-            <ol>
-                <li>Fai clic destro su <code>spr_brick_red</code> &rarr; <strong>Importa immagine...</strong></li>
-                <li>Seleziona <code>Tutorials/04_breakout/assets/spr_brick_red.png</code></li>
-            </ol>
-        </div>
-    </div>
-
-    <!-- ============= PARENT OBJECT ============= -->
-    <h2>Crea l’oggetto mattone genitore</h2>
-    <p>Un oggetto genitore è un modello. Ogni oggetto che lo usa come genitore eredita automaticamente
-    il suo comportamento in caso di collisione. In questo modo scriviamo il codice "la palla colpisce il mattone" <strong>una volta sola</strong>.</p>
-
-    <div class="step">
-        <ol>
-            <li>Crea un nuovo oggetto chiamato <code>obj_brick_parent</code></li>
-            <li><strong>Non serve nessuno sprite</strong> &mdash; è solo un modello, non apparirà nel gioco</li>
-            <li>Spunta <strong>Solido</strong></li>
+            <li>Fai clic sul <strong>+</strong> accanto a <strong>Oggetti</strong> e chiamalo <code>obj_brick_parent</code></li>
+            <li><strong>Non serve nessuno sprite</strong> &mdash; è solo un modello, non comparirà nel gioco</li>
+            <li>Fai clic su di esso nell'elenco a sinistra e spunta <span class="ui">Solido</span></li>
         </ol>
     </div>
 
-    <!-- ============= RED BRICK ============= -->
-    <h2>Crea l’oggetto mattone rosso</h2>
+    <h2>Crea l'oggetto mattone rosso</h2>
     <div class="step">
         <ol>
-            <li>Crea un nuovo oggetto chiamato <code>obj_brick_red</code></li>
-            <li>Imposta lo sprite su <code>spr_brick_red</code></li>
-            <li>Imposta <strong>Genitore</strong> su <code>obj_brick_parent</code></li>
-            <li>Spunta <strong>Solido</strong></li>
+            <li>Fai clic sul <strong>+</strong> accanto a <strong>Oggetti</strong> e chiamalo <code>obj_brick_red</code></li>
+            <li>Fai clic su di esso nell'elenco a sinistra e scegli <code>spr_brick_red</code> nell'elenco <strong>Sprite</strong></li>
+            <li>Scegli <code>obj_brick_parent</code> nell'elenco <span class="ui">Genitore</span></li>
+            <li>Spunta <span class="ui">Solido</span></li>
         </ol>
+        (<code>spr_brick_red</code> è già nel tuo progetto: l'hai aggiunto nella Fase 1.)
     </div>
 
     <div class="info">
-        <strong>Cosa fa impostare un genitore?</strong> Quando la palla controlla la collisione con
-        <code>obj_brick_parent</code>, rileva anche le collisioni con <code>obj_brick_red</code>
-        e con qualsiasi altro mattone figlio che aggiungeremo. Un solo evento di collisione copre tutti i colori!
+        <strong>A che cosa serve un genitore?</strong> Quando la pallina controlla una collisione con
+        <code>obj_brick_parent</code>, trova anche <code>obj_brick_red</code> e tutti gli altri mattoni
+        a cui daremo lo stesso genitore più avanti. Un solo evento di collisione vale per tutti i colori di mattoni!
     </div>
 
-    <!-- ============= BALL COLLISION ============= -->
-    <h2>Aggiungi la collisione con i mattoni alla palla</h2>
-    <p>Dobbiamo dire alla palla cosa fare quando colpisce un mattone.</p>
-
+    <h2>Aggiungi la collisione con i mattoni alla pallina</h2>
     <div class="step">
-        <ol>
-            <li>Fai doppio clic su <code>obj_ball</code> per aprire l’editor degli oggetti</li>
-            <li>Fai clic sulla scheda <strong>Blockly</strong> &mdash; dovresti vedere i tuoi 5 blocchi esistenti</li>
-            <li>Aggiungi questo nuovo blocco evento:</li>
-        </ol>
-
+        Fai clic su <code>obj_ball</code> &mdash; dovresti vedere i tuoi 5 blocchi evento &mdash; e aggiungi questo:
         <div class="blockly-group">
-            <span class="block block-event">Quando collisione con obj_brick_parent</span><br>
-            <span class="block block-move block-indent">Inverti movimento verticale</span><br>
-            <span class="block block-instance block-indent">Distruggi altra istanza</span><br>
-            <span class="block block-score block-indent">Aggiungi al punteggio <span class="block-num">10</span></span>
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_brick_parent</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Inverti movimento verticale</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Distruggi altra istanza</span><br>
+            <span class="block b-variables indent" data-block="score_add">Aggiungi al punteggio <span class="num">10</span></span>
         </div>
-
-        <p>Incastra tre blocchi dentro:</p>
         <ul>
-            <li><strong>Inverti movimento verticale</strong> (da <em>Movimento</em>) &mdash; la palla rimbalza</li>
-            <li><strong>Distruggi altra istanza</strong> (da <em>Sensori</em>) &mdash; distrugge il mattone, non la palla!</li>
-            <li><strong>Aggiungi al punteggio 10</strong> (da <em>Variabili</em>) &mdash; guadagni punti</li>
+            <li><strong>Inverti movimento verticale</strong> (nel cassetto <span class="cat">Movimento</span>) &mdash; la pallina rimbalza indietro</li>
+            <li><strong>Distruggi altra istanza</strong> (nel cassetto <span class="cat">Sensori</span>) &mdash; distrugge
+                il mattone, non la pallina!</li>
+            <li><strong>Aggiungi al punteggio</strong> (nel cassetto <span class="cat">Variabili</span>) &mdash; guadagni 10 punti</li>
         </ul>
-    </div>
-
-    <div class="step">
-        <p>Ora dovresti avere <strong>6 blocchi evento</strong> per la palla.</p>
+        <div class="highlight">Ora dovresti avere <strong>6 blocchi evento</strong> per la pallina.</div>
     </div>
 
     <div class="highlight">
         <strong>Punto chiave:</strong> la collisione è con <code>obj_brick_parent</code>, non con
-        <code>obj_brick_red</code>. Quindi funzionerà automaticamente con ogni colore di mattone
-        che aggiungeremo!
+        <code>obj_brick_red</code>. Così funzionerà con tutti i colori di mattoni che aggiungeremo più avanti!
     </div>
 
-    <!-- ============= UPDATE ROOM ============= -->
     <h2>Aggiungi i mattoni alla stanza</h2>
     <div class="step">
         <ol>
-            <li>Apri <code>room_breakout</code></li>
-            <li>Posiziona una fila di <code>obj_brick_red</code> vicino alla parte alta, tra i muri laterali</li>
-            <li>Attiva l’<strong>aggancio alla griglia</strong> (32&times;16) per allineare facilmente</li>
-            <li>Riempi un’intera fila di mattoni rossi</li>
+            <li>Fai clic su <code>room_breakout</code> nell'elenco a sinistra</li>
+            <li>I mattoni sono alti 16 pixel: imposta <span class="ui">Griglia</span>, sopra la stanza, a <code>16</code></li>
+            <li>Scegli <code>obj_brick_red</code> nell'elenco <strong>Oggetto</strong> e trascina una fila due
+                quadretti sotto il muro in alto, lasciando a ogni estremità uno spazio largo quanto un muro. Un mattone va ogni
+                32 pixel: dove c'è già un mattone, non se ne aggiunge un altro</li>
         </ol>
     </div>
 
-    <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Prova il tuo gioco!</h1>
+    <h2>Prova il tuo gioco!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Premi F5 per giocare!</strong></p>
+        Fai clic su ▶ <span class="ui">Testa gioco</span>!
         <ul>
-            <li>La palla deve rimbalzare sui mattoni e distruggerli</li>
-            <li>Ogni mattone aggiunge 10 punti al punteggio</li>
-            <li>Prova a rompere tutti i mattoni!</li>
+            <li>La pallina dovrebbe rimbalzare sui mattoni e distruggerli</li>
+            <li>Ogni mattone aggiunge 10 punti al punteggio (lo vedrai nella Fase 4)</li>
+            <li>Cerca di distruggere tutti i mattoni!</li>
         </ul>
     </div>
 
     <div class="info">
-        Fai clic su "Avanti" per aggiungere altre file colorate di mattoni.
+        Fai clic su <span class="ui">Avanti</span> per aggiungere altre file di mattoni colorati.
     </div>
 </body>
 </html>

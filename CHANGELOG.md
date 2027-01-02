@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Fonts in the web editor.** The asset tree has a **Fonts** category: **+** makes a font, a click opens it with the desktop font editor's fields (font family, size, bold, italic) and a sample line. Renaming a font renames it in *Set Draw Font* too. The web editor used to keep a project's fonts without showing them.
 - **Scripts in the web editor.** The asset tree has a **Scripts** category: **+** makes a script, a click opens its Python code in a text box, as in the desktop's script editor (Tab indents; Esc then Tab leaves the box). Renaming a script renames it in *Execute Script* too, and *Execute Script* (blocks and list) now offers the project's scripts in a drop-down, on the desktop as well.
 - **The web editor's first four lessons in German.** In German, lessons 1–4 are now written for the web editor itself (as in English and French), naming its buttons, drawers and blocks as the German editor shows them; they used to be the desktop lessons with a note.
+- **The web editor's first four lessons in Italian.** In Italian too, lessons 1–4 are now written for the web editor itself, naming its buttons, drawers and blocks as the Italian editor shows them.
 - **The web editor's first four lessons in Spanish.** In Spanish too, lessons 1–4 are now written for the web editor itself, naming its buttons, drawers and blocks as the Spanish editor shows them.
 
 ### Changed

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 3: Altre file di mattoni</h1>
+
+    <p>Aggiungiamo altre tre file di mattoni colorati! Grazie all'oggetto genitore,
+    non dobbiamo cambiare per niente i blocchi della pallina.</p>
+
+    <h2>Crea i nuovi oggetti mattone</h2>
+    <div class="step">
+        I tre sprite sono già nel tuo progetto. Per ogni nuovo colore di mattone:
+        <ol>
+            <li>Fai clic sul <strong>+</strong> accanto a <strong>Oggetti</strong> e scrivi il nome qui sotto</li>
+            <li>Fai clic su di esso nell'elenco a sinistra e scegli il suo sprite nell'elenco <strong>Sprite</strong></li>
+            <li>Scegli <code>obj_brick_parent</code> nell'elenco <span class="ui">Genitore</span></li>
+            <li>Spunta <span class="ui">Solido</span></li>
+        </ol>
+        <table>
+            <tr><th>Oggetto</th><th>Sprite</th><th>Genitore</th></tr>
+            <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        <strong>Non serve programmare niente!</strong> Dato che tutti i mattoni hanno lo stesso genitore
+        (<code>obj_brick_parent</code>), la pallina sa già come rimbalzarci sopra
+        e distruggerli. Ecco la forza degli oggetti genitore!
+    </div>
+
+    <h2>Aggiungi le file di mattoni alla stanza</h2>
+    <div class="step">
+        Fai clic su <code>room_breakout</code>, lascia <span class="ui">Griglia</span> a <code>16</code> e trascina una fila
+        di ogni colore subito sotto la precedente:
+    </div>
+    <pre>
+L A A A A A A A A A A A A A A A A A A L
+L                                     L
+L   [R][R][R][R][R][R][R][R][R][R]    L
+L   [O][O][O][O][O][O][O][O][O][O]    L
+L   [G][G][G][G][G][G][G][G][G][G]    L
+L   [V][V][V][V][V][V][V][V][V][V]    L
+L                                     L
+L                (o)                  L
+L           [==RACCHETTA==]           L
+Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z
+
+R = Rosso   O = Arancione   G = Giallo   V = Verde</pre>
+    <div class="step">
+        <ul>
+            <li><strong>Prima fila:</strong> mattoni rossi (<code>obj_brick_red</code>, già presenti)</li>
+            <li><strong>Seconda fila:</strong> mattoni arancioni (<code>obj_brick_orange</code>)</li>
+            <li><strong>Terza fila:</strong> mattoni gialli (<code>obj_brick_yellow</code>)</li>
+            <li><strong>Quarta fila:</strong> mattoni verdi (<code>obj_brick_green</code>)</li>
+        </ul>
+    </div>
+
+    <h2>Prova il tuo gioco!</h2>
+    <div class="success">
+        Fai clic su ▶ <span class="ui">Testa gioco</span>!
+        <ul>
+            <li>I mattoni di tutti e quattro i colori dovrebbero rompersi quando la pallina li colpisce</li>
+            <li>Ogni mattone vale 10 punti</li>
+            <li>Cerca di eliminare tutte le file!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Sfida:</strong> per ora tutti i mattoni valgono 10 punti. In un Breakout classico,
+        le file in alto valgono di più perché sono più difficili da raggiungere. Ma prima aggiungiamo un controllore
+        del gioco per gestire le vite e mostrare il punteggio!
+    </div>
+
+    <div class="info">
+        Fai clic su <span class="ui">Avanti</span> per aggiungere il controllore del gioco.
+    </div>
+</body>
+</html>

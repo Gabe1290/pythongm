@@ -187,9 +187,9 @@ def test_the_desktop_note_only_shows_on_desktop_lessons(site, browser_page):
     page.wait_for_selector("#tutorial iframe")
     note = page.locator("#tutorial p.desktopNote")
     lessons = json.loads((DATA / "index.json").read_text(encoding="utf-8"))["languages"]
-    for lang in ("en", "it"):
+    for lang in ("en", "ja"):
         page.select_option("#tutorial .language", lang)
         for i, lesson in enumerate(lessons[lang]):
             page.select_option("#tutorial .lesson", str(i))
             assert note.is_hidden() == bool(lesson.get("web")), (lang, lesson["folder"])
-    assert lessons["en"][0].get("web") and lessons["de"][0].get("web") and not lessons["it"][0].get("web")
+    assert lessons["en"][0].get("web") and lessons["de"][0].get("web") and not lessons["ja"][0].get("web")

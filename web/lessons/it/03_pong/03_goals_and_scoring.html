@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 2: Porte e punteggio</h1>
+
+    <p>La pallina esce dai lati, ma nessuno fa punto! Aggiungiamo delle porte invisibili
+    dietro ogni racchetta.</p>
+
+    <h2>Crea gli oggetti porta</h2>
+    <div class="step">
+        <code>spr_goal</code> è già nel tuo progetto: l'hai aggiunto nella Fase 1.
+        <ol>
+            <li>Fai clic sul <strong>+</strong> accanto a <strong>Oggetti</strong> e chiamalo <code>obj_goal_left</code>.
+                Fai clic su di esso nell'elenco a sinistra: Sprite <code>spr_goal</code>, togli la spunta a
+                <span class="ui">Visibile</span>, spunta <span class="ui">Solido</span></li>
+            <li>Crea <code>obj_goal_right</code> allo stesso modo</li>
+        </ol>
+    </div>
+
+    <h2>Aggiungi il punteggio alla pallina</h2>
+    <div class="step">
+        Fai clic su <code>obj_ball</code> e aggiungi due nuovi eventi di collisione:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_goal_left</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Imposta variabile Variabile: p2score Valore: <span class="num">1</span> Ambito: globale Relativo: sì</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Salta alla posizione iniziale</span>
+        </div>
+        Quando la pallina raggiunge la porta sinistra, il Giocatore 2 fa punto e la pallina torna al punto di partenza.
+
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_goal_right</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Imposta variabile Variabile: p1score Valore: <span class="num">1</span> Ambito: globale Relativo: sì</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Salta alla posizione iniziale</span>
+        </div>
+        Quando la pallina raggiunge la porta destra, il Giocatore 1 fa punto.
+        <ul>
+            <li><strong>Imposta variabile</strong> è nel cassetto <span class="cat">Variabili</span>: scrivi il nome
+                della variabile, il valore <code>1</code>, scegli <strong>globale</strong> come ambito e spunta
+                <strong>Relativo</strong> (così 1 viene <em>aggiunto</em> al punteggio)</li>
+            <li><strong>Salta alla posizione iniziale</strong> è nel cassetto <span class="cat">Movimento</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Che cos'è una variabile globale?</strong> È condivisa da tutti gli oggetti. Qualsiasi oggetto può leggere o
+        cambiare <code>global.p1score</code>; il controllore del punteggio la mostrerà nella Fase 3.
+    </div>
+
+    <h2>Metti le porte nella stanza</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic su <code>room_pong</code> nell'elenco a sinistra</li>
+            <li>Scegli <code>obj_goal_left</code> nell'elenco <strong>Oggetto</strong> e trascina lungo il
+                <strong>bordo sinistro</strong>, tra il muro in alto e quello in basso (dietro la racchetta sinistra)</li>
+            <li>Scegli <code>obj_goal_right</code> e trascina allo stesso modo lungo il <strong>bordo destro</strong>
+                (scorri la stanza di lato se non lo vedi)</li>
+        </ol>
+        Le porte sono invisibili, quindi non si vedono mentre giochi.
+    </div>
+
+    <h2>Prova il tuo gioco!</h2>
+    <div class="success">
+        Fai clic su ▶ <span class="ui">Testa gioco</span>!
+        <ul>
+            <li>Quando la pallina supera una racchetta, torna al centro</li>
+            <li>Il punteggio viene tenuto ma non si vede ancora &mdash; adesso lo mostreremo!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Fai clic su <span class="ui">Avanti</span> per mostrare i punteggi sullo schermo.
+    </div>
+</body>
+</html>

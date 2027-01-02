@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 1: Oggetti, racchetta e pallina</h1>
+
+    <p>Creiamo gli oggetti del gioco e programmiamoli, così possiamo provare il gioco presto!</p>
+
+    <h2>Crea gli oggetti</h2>
+    <p>Ci servono due tipi di muro diversi, così la pallina sa da che parte rimbalzare.</p>
+    <div class="step">
+        Fai clic cinque volte sul <strong>+</strong> accanto a <strong>Oggetti</strong> per creare questi oggetti.
+        Poi fai clic su ciascuno nell'elenco a sinistra e impostalo sopra i suoi blocchi:
+        <ol>
+            <li><code>obj_wall_side</code> &mdash; Sprite <code>spr_wall</code>, spunta <span class="ui">Solido</span></li>
+            <li><code>obj_wall_top</code> &mdash; Sprite <code>spr_wall</code>, spunta <span class="ui">Solido</span></li>
+            <li><code>obj_paddle</code> &mdash; Sprite <code>spr_paddle</code>, spunta <span class="ui">Solido</span></li>
+            <li><code>obj_ball</code> &mdash; Sprite <code>spr_ball</code>, lascia <span class="ui">Solido</span> <strong>senza spunta</strong></li>
+            <li><code>obj_death_zone</code> &mdash; Sprite <code>spr_death_zone</code>, togli la spunta a <span class="ui">Visibile</span></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Perché due tipi di muro?</strong> Quando la pallina colpisce un muro laterale, inverte la sua
+        direzione orizzontale. Quando colpisce il muro in alto, inverte la sua direzione verticale.
+        Con due oggetti possiamo programmare i due rimbalzi in modo diverso!
+    </div>
+
+    <h2>Programma la racchetta</h2>
+    <div class="step">
+        Fai clic su <code>obj_paddle</code> nell'elenco a sinistra e aggiungi questi blocchi:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tastiera: Freccia sinistra (tenuto)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Imposta velocità orizzontale a <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tastiera: Freccia destra (tenuto)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Imposta velocità orizzontale a <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Tastiera: Nessun tasto</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Ferma movimento</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Ferma movimento</span>
+        </div>
+        <ul>
+            <li>I blocchi evento sono nel cassetto <span class="cat">Eventi</span>; scegli il tasto o l'oggetto nel blocco</li>
+            <li><strong>imposta velocità orizzontale</strong> e <strong>ferma movimento</strong> sono nel cassetto
+                <span class="cat">Movimento</span> (negativo = a sinistra)</li>
+        </ul>
+        <div class="highlight">Ora dovresti avere <strong>4 blocchi evento</strong>.</div>
+    </div>
+
+    <h2>Programma la pallina</h2>
+    <div class="step">
+        Fai clic su <code>obj_ball</code> e aggiungi questi blocchi:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Quando creato</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Imposta velocità orizzontale a <span class="num">3</span></span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Imposta velocità verticale a <span class="num">-3</span></span>
+        </div>
+        Impostando le due velocità, la pallina si muove in diagonale verso l'alto (velocità verticale negativa = su).
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="reverse_horizontal">Inverti movimento orizzontale</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_wall_top</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Inverti movimento verticale</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_paddle</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Inverti movimento verticale</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_death_zone</span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Salta a x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <ul>
+            <li><strong>Inverti movimento orizzontale</strong>, <strong>Inverti movimento verticale</strong> e
+                <strong>Salta a</strong> sono nel cassetto <span class="cat">Movimento</span></li>
+            <li>Quando la pallina cade nella zona mortale, torna sopra la racchetta. Le vite le aggiungeremo più avanti!</li>
+        </ul>
+        <div class="highlight">Ora dovresti avere <strong>5 blocchi evento</strong>.</div>
+    </div>
+
+    <div class="info">
+        Fai clic su <span class="ui">Avanti</span> per creare la stanza e giocare!
+    </div>
+</body>
+</html>

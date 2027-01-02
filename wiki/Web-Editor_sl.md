@@ -61,7 +61,7 @@ Tablica obdrži postavitev računalnika, z večjimi gumbi. Celo igro je najudobn
 | **Pisave** | **+** ob Pisavah ustvari pisavo; klik jo odpre: *Družina pisav*, *Velikost* (od 4 do 200), *Krepko* in *Ležeče*, z vrstico primera. Pisava imenuje pisavo, nameščeno v računalniku, kot v urejevalniku pisav namizne različice; ob preimenovanju se preimenuje tudi v *Nastavi pisavo risanja*. |
 | **▶ Testiraj igro** | Zažene igro na sredini strani, z vašimi zadnjimi spremembami, tudi neshranjenimi (F5 v urejevalniku naredi isto). *Ustavi* jo konča. |
 | **Izvozi kot HTML5…** | Prenese igro kot eno samo datoteko `.html`: kdorkoli jo lahko odpre v brskalniku in igra, brez PyGameMakerja. To je ista datoteka, kot jo naredi izvoz HTML5 na namizju. |
-| **Vodniki** | Prvi štirje vodniki ob urejevalniku, z gumbom *Dodaj slike te lekcije*. V angleščini, francoščini, nemščini in španščini so napisani za sam spletni urejevalnik: vsak korak imenuje svoje gumbe in predale blokov. V drugih jezikih so lekcije namizne, z opombo, kako se njihovi koraki naredijo tukaj. |
+| **Vodniki** | Prvi štirje vodniki ob urejevalniku, z gumbom *Dodaj slike te lekcije*. V angleščini, francoščini, nemščini, španščini in italijanščini so napisani za sam spletni urejevalnik: vsak korak imenuje svoje gumbe in predale blokov. V drugih jezikih so lekcije namizne, z opombo, kako se njihovi koraki naredijo tukaj. |
 | **Jezik** | V meniju ☰: English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
 | **Tema** | V meniju ☰: *Privzeta*, *Svetla* ali *Temna*, tri teme namizja. Dokler ne izberete nobene, urejevalnik sledi svetli ali temni nastavitvi računalnika; izbira ostane v tem brskalniku. |
 

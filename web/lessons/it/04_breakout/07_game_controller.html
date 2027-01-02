@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Fase 4: Il controllore del gioco</h1>
+
+    <p>L'ultimo passo! Aggiungeremo un controllore del gioco invisibile che gestisce le vite, mostra il punteggio sullo
+    schermo e fa finire il gioco.</p>
+
+    <h2>Crea l'oggetto controllore del gioco</h2>
+    <div class="step">
+        <ol>
+            <li>Fai clic sul <strong>+</strong> accanto a <strong>Oggetti</strong> e chiamalo <code>obj_game_controller</code></li>
+            <li><strong>Non serve nessuno sprite</strong>, e lascia <span class="ui">Solido</span> senza spunta</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Che cos'è un controllore del gioco?</strong> Un oggetto invisibile che si occupa di cose come il
+        punteggio e le vite. Senza sprite non compare nel gioco &mdash; lavora solo dietro le
+        quinte.
+    </div>
+
+    <h2>Fai partire le vite e il punteggio</h2>
+    <div class="step">
+        Fai clic su <code>obj_game_controller</code> nell'elenco a sinistra e aggiungi:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Quando creato</span><br>
+            <span class="block b-variables indent" data-block="lives_set">Imposta vite a <span class="num">3</span></span><br>
+            <span class="block b-variables indent" data-block="score_set">Imposta punteggio a <span class="num">0</span></span>
+        </div>
+        Il giocatore parte con 3 vite e un punteggio di zero. <strong>Imposta vite</strong> e
+        <strong>Imposta punteggio</strong> sono nel cassetto <span class="cat">Variabili</span>.
+    </div>
+
+    <h2>Mostra il punteggio e le vite</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Quando disegnare</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Mostra punteggio a x: <span class="num">10</span> y: <span class="num">10</span></span><br>
+            <span class="block b-variables indent" data-block="draw_lives">Mostra vite a x: <span class="num">200</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Quando disegnare</strong> viene eseguito a ogni fotogramma e disegna il punteggio e le vite sullo schermo.
+    </div>
+
+    <h2>La pallina fa perdere una vita</h2>
+    <div class="step">
+        Fai clic su <code>obj_ball</code>, trova il blocco <strong>Quando collisione con obj_death_zone</strong> e
+        metti un nuovo blocco <strong>sopra</strong> il blocco <strong>Salta a</strong>:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Quando collisione con obj_death_zone</span><br>
+            <span class="block b-variables indent" data-block="lives_add">Aggiungi alle vite <span class="num">-1</span></span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Salta a x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <strong>Aggiungi alle vite</strong> (nel cassetto <span class="cat">Variabili</span>) con <code>-1</code> toglie una
+        vita ogni volta che la pallina cade oltre la racchetta.
+    </div>
+
+    <h2>Metti il controllore del gioco nella stanza</h2>
+    <div class="step">
+        Fai clic su <code>room_breakout</code>, scegli <code>obj_game_controller</code> nell'elenco
+        <strong>Oggetto</strong> e fai clic in un punto qualsiasi (non ha uno sprite, quindi il posto non conta).
+    </div>
+
+    <div class="highlight">
+        <strong>Non dimenticarlo!</strong> Il controllore del gioco deve essere nella stanza perché le vite e il punteggio
+        funzionino.
+    </div>
+
+    <h2>Fine del gioco e record</h2>
+    <p>Per ora, quando il giocatore finisce le vite, la pallina continua a tornare. Mostriamo un
+    messaggio di <strong>fine partita</strong> e il record, poi facciamo finire il gioco.</p>
+    <div class="info">
+        <strong>L'evento Niente più vite</strong> viene eseguito da solo nel momento in cui le vite arrivano a zero. Non devi
+        controllarlo tu &mdash; basta aggiungere l'evento.
+    </div>
+    <div class="step">
+        Fai di nuovo clic su <code>obj_game_controller</code>. Prendi il blocco <strong>Altro evento</strong> dal cassetto
+        <span class="cat">Eventi</span>, scegli <strong>Niente più vite</strong> nel blocco e incastra al suo interno questi tre
+        blocchi, in quest'ordine:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Altro evento: Niente più vite</span><br>
+            <span class="block b-looks indent" data-block="output_message">Mostra messaggio Partita finita!</span><br>
+            <span class="block b-variables indent" data-block="custom_show_highscore">Mostra tabella dei record</span><br>
+            <span class="block b-control indent" data-block="custom_game_end">Termina gioco</span>
+        </div>
+        <ul>
+            <li><strong>Mostra messaggio</strong> (nel cassetto <span class="cat">Aspetto</span>) &mdash; scrivi <code>Partita finita!</code></li>
+            <li><strong>Mostra tabella dei record</strong> (nel cassetto <span class="cat">Variabili</span>) &mdash; mostra il
+                record</li>
+            <li><strong>Termina gioco</strong> (nel cassetto <span class="cat">Controllo</span>) &mdash; ferma il gioco</li>
+        </ul>
+        <div class="highlight">Ora dovresti avere <strong>3 blocchi evento</strong> nel controllore del gioco
+            (Quando creato, Quando disegnare, Niente più vite).</div>
+    </div>
+
+    <div class="highlight">
+        <strong>L'ordine conta!</strong> Metti <em>Mostra tabella dei record</em> <strong>prima di</strong>
+        <em>Termina gioco</em>: quando il gioco è finito, non viene eseguito più niente.
+    </div>
+
+    <h2>Complimenti! Prova il gioco finito!</h2>
+    <div class="success">
+        Fai clic su ▶ <span class="ui">Testa gioco</span>!
+        <ul>
+            <li>Usa le frecce <strong>sinistra</strong> e <strong>destra</strong> per muovere la racchetta</li>
+            <li>Distruggi tutti i mattoni!</li>
+            <li>Non lasciare che la pallina cada oltre la racchetta &mdash; hai solo 3 vite!</li>
+            <li>Il punteggio e le vite sono nell'angolo in alto a sinistra</li>
+            <li>Dopo l'ultima vita compaiono delle finestre una dopo l'altra: il tuo messaggio, poi (se hai fatto
+                punti) una che chiede il tuo nome &mdash; scrivilo &mdash;, la tabella dei record e «Game Over».
+                Fai clic su <strong>OK</strong> in ciascuna</li>
+        </ul>
+        Conserva il tuo gioco: fai clic su <span class="ui">Salva progetto</span>.
+    </div>
+
+    <div class="challenge">
+        <strong>Idee per le sfide:</strong>
+        <ul>
+            <li>Dai a ogni colore i suoi punti (rosso = 40, arancione = 30, giallo = 20, verde = 10)</li>
+            <li>Fai accelerare la pallina man mano che i mattoni vengono distrutti</li>
+            <li>Aggiungi un secondo livello con un'altra disposizione dei mattoni</li>
+            <li>Fai suonare un suono quando il gioco finisce (aggiungilo all'evento <em>Niente più vite</em>)</li>
+        </ul>
+    </div>
+</body>
+</html>
