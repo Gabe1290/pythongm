@@ -1,6 +1,7 @@
 # The web editor as one HTML file (no lessons) — scope
 
-Written 2027-01-02. **Status: scoped, nothing built.** Resume from the unit list at the end.
+Written 2027-01-02. **Status: decisions taken (D1–D5, 2027-01-02, owner accepted every recommendation);
+nothing built yet.** Resume from the unit list at the end; "Picking this up on another computer" says how.
 
 ## What is asked
 
@@ -64,19 +65,18 @@ Everything else works unchanged from a file: projects are kept in IndexedDB betw
 and **Save Project** use a file picker and a download, **Test Game** runs in a sandboxed `srcdoc` frame,
 and **Export as HTML5** produces its single file as today.
 
-## Decisions (recommendation first)
+## Decisions (DECIDED 2027-01-02 — the owner accepted all five recommendations)
 
-- **D1: hand-written Python bundler (recommended)** vs. esbuild. esbuild is more robust but adds a Node
-  binary to the build; the module shapes above are few and fixed, and a test (below) catches drift.
-- **D2: build on demand and attach to the GitHub Release (recommended)** vs. committing the file. A
-  committed 4 MB generated file would churn on every web change. The Release workflow (or the publish
-  workflow) runs the script; a freshness test isn't needed if it is never committed.
-- **D3: all ten languages (recommended, +1.5 MB)** vs. English only. The language menu is a headline
-  feature for this audience.
-- **D4: keep Blockly's sounds and icons as `data:` URLs (recommended, ~60 KB)** vs. `sounds: false`.
-- **D5: no offline Python.** A game that uses Python still loads Pyodide from the internet when the
-  student presses Test Game (as the site does without the opt-in). Embedding 14 MB would quadruple the
-  file for the few projects that use Python.
+- **D1: a hand-written Python bundler**, not esbuild. esbuild is more robust but would add a Node binary
+  to the build; the module shapes above are few and fixed, and S4's refusal plus S5's test catch drift.
+- **D2: built on demand and attached to each GitHub Release**, never committed. A committed 4 MB
+  generated file would churn on every web change. The release workflow runs the script, so no freshness
+  test is needed. Locally: `python3 tools/build_web_single_file.py --out <folder>`.
+- **D3: all ten languages** (+1.5 MB). The language menu matters for this audience.
+- **D4: Blockly's sounds and icons kept, as `data:` URLs** (~60 KB), not `sounds: false`.
+- **D5: no offline Python.** A game that uses Python loads Pyodide from the internet when the student
+  presses Test Game, as the site does without the opt-in. Embedding 14 MB would quadruple the file for the
+  few projects that use Python.
 
 ## What has to be checked first (S0, a throwaway spike)
 
@@ -92,6 +92,26 @@ Firefox with a small hand-made file before building anything:
 5. Keyboard focus moving between the page and the Blockly frame behaves as on the site.
 
 If 1 or 2 fails in a browser, the plan changes (e.g. Blockly moved out of the iframe), so S0 comes first.
+
+## Picking this up on another computer
+
+- `git sync` (or `git pull`) on `main`; this file's checkboxes are the resume state. Nothing lives outside
+  the repo except the browser test tools below.
+- The browser tests use Playwright with Chromium **and Firefox** (S0 and S5 need both). Install them
+  outside the project, in a scratch folder, exactly as the other web tests do:
+  `pip install --target <scratch>/pw playwright`, then
+  `PYTHONPATH=<scratch>/pw python3 -m playwright install chromium firefox`.
+  Windows: use `py -3.12` in place of `python3`.
+- Run web tests with `LANG=en_US.UTF-8 LANGUAGE=en QT_QPA_PLATFORM=offscreen PYTHONPATH=<scratch>/pw`
+  from `tests/`. Without Playwright they **skip silently**: read `-rs`.
+- Node is not needed. `python3 tools/run_web_node_tests.py` runs `web/test/*.test.js` in Chromium after
+  touching `web/src/i18n/` or the words.
+- After any change under `web/`: `python3 tools/gen_web_data.py` (it also refreshes `web/sw.js`), and
+  commit `web/data` + `web/sw.js` with the change.
+- Check S1–S3 against the normal site too: the existing `tests/test_web*.py` browser tests must stay green,
+  because the site and the single file share one source.
+- Publishing (Pages, wiki, releases) needs the owner's explicit go-ahead each time, including S6's
+  release step.
 
 ## Units (one commit each)
 
