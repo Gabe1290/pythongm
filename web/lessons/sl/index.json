@@ -1,0 +1,52 @@
+{
+  "tutorials": [
+    {
+      "title": "Uvod",
+      "folder": "01_getting_started",
+      "description": "Spoznajte osnove spletnega urejevalnika PyGameMaker",
+      "pages": [
+        "01_welcome.html",
+        "02_interface.html",
+        "03_first_project.html",
+        "04_next_steps.html"
+      ]
+    },
+    {
+      "title": "Vaša prva igra: Ujemi zvezdo",
+      "folder": "02_first_game",
+      "description": "Naredite preprosto igro, v kateri lovite padajoče zvezde",
+      "pages": [
+        "01_introduction.html",
+        "02_moving_player.html",
+        "03_falling_stars.html",
+        "04_scoring.html",
+        "05_finishing.html"
+      ]
+    },
+    {
+      "title": "Klasični Pong: igra za dva igralca",
+      "folder": "03_pong",
+      "description": "Naredite klasično arkadno igro Pong za dva igralca",
+      "pages": [
+        "01_introduction.html",
+        "02_paddles_and_ball.html",
+        "03_goals_and_scoring.html",
+        "04_score_display.html"
+      ]
+    },
+    {
+      "title": "Breakout: Razbijač Opek",
+      "folder": "04_breakout",
+      "description": "Sestavite klasično arkadno igro, v kateri razbijate opeke",
+      "pages": [
+        "01_introduction.html",
+        "02_sprites_basic.html",
+        "03_paddle_and_ball.html",
+        "04_first_room.html",
+        "05_first_bricks.html",
+        "06_more_bricks.html",
+        "07_game_controller.html"
+      ]
+    }
+  ]
+}

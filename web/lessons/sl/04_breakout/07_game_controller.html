@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etapa 4: Krmilnik igre</h1>
+
+    <p>Zadnji korak! Dodali bomo neviden krmilnik igre, ki skrbi za življenja, prikazuje rezultat na
+    zaslonu in konča igro.</p>
+
+    <h2>Ustvarite objekt krmilnika igre</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknite <strong>+</strong> ob skupini <strong>Objekti</strong> in ga poimenujte <code>obj_game_controller</code></li>
+            <li><strong>Sprite ni potreben</strong>, polje <span class="ui">Trdno</span> pa pustite neoznačeno</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Kaj je krmilnik igre?</strong> Neviden objekt, ki skrbi za stvari, kot sta
+        rezultat in življenja. Brez sprite-a se v igri ne pojavi &mdash; dela samo v
+        ozadju.
+    </div>
+
+    <h2>Začetna življenja in rezultat</h2>
+    <div class="step">
+        Kliknite <code>obj_game_controller</code> na seznamu levo in dodajte:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Ko je ustvarjen</span><br>
+            <span class="block b-variables indent" data-block="lives_set">Nastavi življenja na <span class="num">3</span></span><br>
+            <span class="block b-variables indent" data-block="score_set">Nastavi rezultat na <span class="num">0</span></span>
+        </div>
+        Igralec začne s 3 življenji in rezultatom nič. <strong>Nastavi življenja</strong> in
+        <strong>Nastavi rezultat</strong> sta v predalu <span class="cat">Spremenljivke</span>.
+    </div>
+
+    <h2>Prikažite rezultat in življenja</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Pri risanju</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Prikaži rezultat na x: <span class="num">10</span> y: <span class="num">10</span></span><br>
+            <span class="block b-variables indent" data-block="draw_lives">Prikaži življenja na x: <span class="num">200</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Pri risanju</strong> se izvede v vsaki sličici in na zaslon nariše rezultat in življenja.
+    </div>
+
+    <h2>Žogica vzame življenje</h2>
+    <div class="step">
+        Kliknite <code>obj_ball</code>, poiščite blok <strong>Ob trku z obj_death_zone</strong> in
+        vstavite nov blok <strong>nad</strong> blok <strong>Skoči na</strong>:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Ob trku z obj_death_zone</span><br>
+            <span class="block b-variables indent" data-block="lives_add">Prištej k življenjem <span class="num">-1</span></span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Skoči na x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <strong>Prištej k življenjem</strong> (v predalu <span class="cat">Spremenljivke</span>) z vrednostjo <code>-1</code> vzame eno
+        življenje vsakič, ko žogica pade mimo loparja.
+    </div>
+
+    <h2>Postavite krmilnik igre v sobo</h2>
+    <div class="step">
+        Kliknite <code>room_breakout</code>, izberite <code>obj_game_controller</code> na seznamu
+        <strong>Objekt</strong> in kliknite kjer koli (nima sprite-a, zato mesto ni pomembno).
+    </div>
+
+    <div class="highlight">
+        <strong>Ne pozabite!</strong> Krmilnik igre mora biti v sobi, sicer življenja in rezultat
+        ne delujejo.
+    </div>
+
+    <h2>Konec igre in rekordi</h2>
+    <p>Zaenkrat se žogica še naprej vrača, ko igralcu zmanjka življenj. Prikažimo sporočilo
+    <strong>konec igre</strong> in rekord, nato pa igro končajmo.</p>
+    <div class="info">
+        <strong>Dogodek Ni več življenj</strong> se izvede sam, ko življenja padejo na nič. Tega ni treba
+        preverjati &mdash; dovolj je, da dodate dogodek.
+    </div>
+    <div class="step">
+        Znova kliknite <code>obj_game_controller</code>. Vzemite blok <strong>Drug dogodek</strong> iz predala
+        <span class="cat">Dogodki</span>, v bloku izberite <strong>Ni več življenj</strong> in vanj vstavite te tri
+        bloke, v tem vrstnem redu:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Drug dogodek: Ni več življenj</span><br>
+            <span class="block b-looks indent" data-block="output_message">Prikaži sporočilo Konec igre!</span><br>
+            <span class="block b-variables indent" data-block="custom_show_highscore">Prikaži tabelo rekordov</span><br>
+            <span class="block b-control indent" data-block="custom_game_end">Končaj igro</span>
+        </div>
+        <ul>
+            <li><strong>Prikaži sporočilo</strong> (v predalu <span class="cat">Videz</span>) &mdash; vpišite <code>Konec igre!</code></li>
+            <li><strong>Prikaži tabelo rekordov</strong> (v predalu <span class="cat">Spremenljivke</span>) &mdash; prikaže
+                rekorde</li>
+            <li><strong>Končaj igro</strong> (v predalu <span class="cat">Krmiljenje</span>) &mdash; ustavi igro</li>
+        </ul>
+        <div class="highlight">Zdaj bi moral krmilnik igre imeti <strong>3 bloke dogodkov</strong>
+            (Ko je ustvarjen, Pri risanju, Ni več življenj).</div>
+    </div>
+
+    <div class="highlight">
+        <strong>Vrstni red je pomemben!</strong> <em>Prikaži tabelo rekordov</em> postavite <strong>pred</strong>
+        <em>Končaj igro</em>: ko je igre konec, se nič več ne izvede.
+    </div>
+
+    <h2>Čestitke! Preizkusite dokončano igro!</h2>
+    <div class="success">
+        Kliknite ▶ <span class="ui">Testiraj igro</span>!
+        <ul>
+            <li>Lopar premikajte s puščicama <strong>levo</strong> in <strong>desno</strong></li>
+            <li>Razbijte vse opeke!</li>
+            <li>Ne pustite, da žogica pade mimo loparja &mdash; imate samo 3 življenja!</li>
+            <li>Rezultat in življenja so v zgornjem levem kotu</li>
+            <li>Po zadnjem življenju se eno za drugim pojavijo okna: vaše sporočilo, nato (če imate
+                točke) okno, ki vpraša za vaše ime &mdash; vpišite ga &mdash;, tabela rekordov in »Game Over«.
+                V vsakem kliknite <strong>OK</strong></li>
+        </ul>
+        Ohranite igro: kliknite <span class="ui">Shrani projekt</span>.
+    </div>
+
+    <div class="challenge">
+        <strong>Ideje za izzive:</strong>
+        <ul>
+            <li>Vsaki barvi dajte svoje točke (rdeča = 40, oranžna = 30, rumena = 20, zelena = 10)</li>
+            <li>Naj žogica pospešuje, ko je opek vse manj</li>
+            <li>Dodajte drugo stopnjo z drugačno razporeditvijo opek</li>
+            <li>Ob koncu igre predvajajte zvok (dodajte ga v dogodek <em>Ni več življenj</em>)</li>
+        </ul>
+    </div>
+</body>
+</html>

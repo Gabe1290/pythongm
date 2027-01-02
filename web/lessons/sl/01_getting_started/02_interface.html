@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        h3 { color: #34495e; font-size: 14px; }
+        .panel { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .panel-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <h2>Urejevalnik</h2>
+    <p>Stran je urejena kot PyGameMaker za računalnik: orodna vrstica zgoraj, vaš projekt
+      levo, urejevalniki na sredini, lastnosti izbranega desno in ta
+      plošča z vodniki čisto na desnem robu. Vrstica stanja spodaj pokaže, kaj se je pravkar zgodilo.</p>
+
+    <div class="panel">
+      <div class="panel-title">1. Orodna vrstica</div>
+      <p>Gumbi zgoraj so majhne sličice. Z miško se postavite na gumb, da vidite njegovo ime.</p>
+      <ul>
+        <li><span class="ui">Nov projekt</span> (prazen list) začne prazen projekt.</li>
+        <li><span class="ui">Odpri projekt</span> (mapa) odpre prej shranjen projekt <code>.zip</code>.</li>
+        <li><span class="ui">Shrani projekt</span> (disketa) prenese vaš projekt kot eno datoteko <code>.zip</code>.</li>
+        <li>▶ <span class="ui">Testiraj igro</span> (zelen trikotnik) zažene igro na strani;
+          ■ <span class="ui">Ustavi</span> (rdeč kvadrat) jo konča.</li>
+        <li><span class="ui">Izvozi kot HTML5…</span> (zelena kljukica) ustvari datoteko, ki jo lahko vsakdo igra v brskalniku.</li>
+        <li><span class="ui">Uvozi slike ali zvoke</span> doda vaše datoteke v projekt.</li>
+        <li><span class="ui">Vodniki</span> (odprta knjiga) odpre to ploščo.</li>
+      </ul>
+      <p><span class="ui">Meni</span> čisto na desni (tri črte) omogoča izbiro jezika
+        (<span class="ui">Jezik</span>) in barvne teme (<span class="ui">Tema</span>: svetle ali temne barve).</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">2. Vaš projekt, levo</div>
+      <p>Seznam levo prikazuje vaš projekt po vrstah: <strong>Sprite-i</strong> (slike),
+        <strong>Zvoki</strong>, <strong>Ozadja</strong>, <strong>Objekti</strong> (stvari v vaši
+        igri, skupaj z njihovim vedenjem) in <strong>Sobe</strong> (stopnje). Majhen trikotnik zapre
+        ali odpre vsako vrsto.</p>
+      <p><strong>+</strong> ob skupini <strong>Objekti</strong> ali <strong>Sobe</strong> ustvari novo
+        stvar; ob skupini <strong>Sprite-i</strong> ali <strong>Ozadja</strong> omogoča, da sliko narišete
+        ali jo uvozite. Kliknite ime, da ga odprete.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">3. Urejevalniki, na sredini</div>
+      <p>Vse, kar odprete, dobi svoj zavihek ob zavihku <span class="ui">Dobrodošli</span>:</p>
+      <ul>
+        <li><strong>Objekt</strong> prikaže svoj sprite in nastavitve, pod njimi pa svoje bloke.
+          <span class="ui">Bloki</span> in <span class="ui">Seznam</span> prikazujeta isto
+          vedenje na dva načina.</li>
+        <li><strong>Soba</strong> prikaže stopnjo: izberite objekt in kliknite, da ga postavite.</li>
+        <li><strong>Sprite</strong> ali <strong>ozadje</strong> prikaže svojo sliko skupaj z orodji
+          za risanje po njej.</li>
+      </ul>
+      <p>Kliknite zavihek, da se vrnete nanj; <strong>×</strong> na zavihku ga zapre.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">4. Lastnosti, desno</div>
+      <p>Plošča <strong>Lastnosti</strong> prikazuje, kar ste izbrali na seznamu: ime in vrsto,
+        predogled ter gumba <span class="ui">Preimenuj</span> in <span class="ui">Izbriši</span>. Ko je soba
+        odprta, tukaj nastavite njeno velikost in barvo ozadja.</p>
+    </div>
+
+    <div class="highlight"> <strong>Vaše delo se ohrani:</strong> med delom projekt
+      ostane v tem brskalniku, tudi če stran zaprete. Za kopijo ali prenos na
+      drug računalnik uporabite <span class="ui">Shrani projekt</span>. </div>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="sl">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,79 +10,90 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
-
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
         .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
         .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
-        .block-event { background-color: #FFD500; color: #333; }
-        .block-score { background-color: #5CA65C; }
-        .block-indent { margin-left: 20px; }
-        .block-num { background-color: #5b67a5; color: white; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Faza 3: Prikaz rezultata</h1>
+    <h1>Etapa 3: Prikaz rezultata</h1>
 
-    <p>Dodajmo krmilnik igre, ki nastavi začetni rezultat in ga prikaže na zaslonu.</p>
+    <p>Dodajmo krmilnik igre, ki začne rezultat pri nič in ga prikazuje na zaslonu.</p>
 
-    <!-- ============= SCORE CONTROLLER ============= -->
     <h2>Ustvarite krmilnik rezultata</h2>
     <div class="step">
         <ol>
-            <li>Ustvarite nov objekt z imenom <code>obj_score</code></li>
-            <li><strong>Sprite ni potreben</strong></li>
+            <li>Kliknite <strong>+</strong> ob skupini <strong>Objekti</strong> in ga poimenujte <code>obj_score</code></li>
+            <li><strong>Sprite ni potreben</strong>: ta objekt samo piše besedilo</li>
         </ol>
     </div>
 
-    <h2>Nastavite začetni rezultat</h2>
+    <h2>Začnite rezultat pri nič</h2>
     <div class="step">
-        <p>Dvokliknite <code>obj_score</code> &rarr; zavihek <strong>Blockly</strong>.</p>
+        Kliknite <code>obj_score</code> na seznamu levo in dodajte:
         <div class="blockly-group">
-            <span class="block block-event">Ko je ustvarjen</span><br>
-            <span class="block block-score block-indent">Nastavi spremenljivko Spremenljivka: p1score Vrednost: <span class="block-num">0</span> Obseg: globalno Relativno: ne</span><br>
-            <span class="block block-score block-indent">Nastavi spremenljivko Spremenljivka: p2score Vrednost: <span class="block-num">0</span> Obseg: globalno Relativno: ne</span>
+            <span class="block b-events" data-block="event_create">Ko je ustvarjen</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Nastavi spremenljivko Spremenljivka: p1score Vrednost: <span class="num">0</span> Obseg: globalno Relativno: ne</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Nastavi spremenljivko Spremenljivka: p2score Vrednost: <span class="num">0</span> Obseg: globalno Relativno: ne</span>
         </div>
+        Tokrat pustite <strong>Relativno</strong> neoznačeno: rezultat se <em>nastavi</em> na 0.
     </div>
 
-    <h2>Rišite rezultat na zaslon</h2>
+    <h2>Napišite rezultat na zaslon</h2>
     <div class="step">
         <div class="blockly-group">
-            <span class="block block-event">Pri risanju</span><br>
-            <span class="block block-score block-indent">Nastavi barvo risanja Barva: <span class="block-text">#ffffff</span></span><br>
-            <span class="block block-score block-indent">Nariši besedilo "Igralec 1:" na x: <span class="block-num">10</span> y: <span class="block-num">40</span></span><br>
-            <span class="block block-score block-indent">Nariši spremenljivko X: <span class="block-num">100</span> Y: <span class="block-num">40</span> Spremenljivka: global.p1score</span><br>
-            <span class="block block-score block-indent">Nariši besedilo "Igralec 2:" na x: <span class="block-num">10</span> y: <span class="block-num">60</span></span><br>
-            <span class="block block-score block-indent">Nariši spremenljivko X: <span class="block-num">100</span> Y: <span class="block-num">60</span> Spremenljivka: global.p2score</span>
+            <span class="block b-events" data-block="event_draw">Pri risanju</span><br>
+            <span class="block b-looks indent" data-block="custom_set_draw_color">Nastavi barvo risanja Barva: #ffffff</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Nariši besedilo Igralec 1: na x: <span class="num">10</span> y: <span class="num">40</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Nariši spremenljivko X: <span class="num">100</span> Y: <span class="num">40</span> Spremenljivka: global.p1score</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Nariši besedilo Igralec 2: na x: <span class="num">10</span> y: <span class="num">60</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Nariši spremenljivko X: <span class="num">100</span> Y: <span class="num">60</span> Spremenljivka: global.p2score</span>
         </div>
+        <ul>
+            <li><strong>Pri risanju</strong> je v predalu <span class="cat">Dogodki</span></li>
+            <li><strong>Nastavi barvo risanja</strong>, <strong>Nariši besedilo</strong> in <strong>Nariši spremenljivko</strong>
+                so v predalu <span class="cat">Videz</span></li>
+            <li>Za barvo vpišite <code>#ffffff</code> (belo): črnega besedila v črni sobi ne bi bilo videti</li>
+            <li>V bloku <strong>Nariši spremenljivko</strong> vpišite celo ime, <code>global.p1score</code></li>
+        </ul>
     </div>
 
-    <!-- ============= PLACE IN ROOM ============= -->
-    <h2>Postavite v sobo</h2>
+    <h2>Postavite ga v sobo</h2>
     <div class="step">
-        <p>Odprite <code>room_pong</code> in postavite <code>obj_score</code> kamorkoli
-        (nima sprite-a, samo riše besedilo).</p>
+        Kliknite <code>room_pong</code>, izberite <code>obj_score</code> na seznamu <strong>Objekt</strong> in
+        kliknite kjer koli (nima sprite-a, samo piše besedilo).
     </div>
 
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Čestitamo! Preizkusite končano igro!</h1>
+    <h2>Čestitke! Preizkusite dokončano igro!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        Kliknite ▶ <span class="ui">Testiraj igro</span>!
         <ul>
             <li><strong>Igralec 1:</strong> W (gor) in S (dol)</li>
             <li><strong>Igralec 2:</strong> puščica gor in puščica dol</li>
             <li>Rezultat je prikazan v zgornjem levem kotu</li>
-            <li>Kdor zgreši žogo, nasprotniku podari točko!</li>
+            <li>Če žogico zgrešite, točko dobi nasprotnik!</li>
         </ul>
+        Ohranite igro: kliknite <span class="ui">Shrani projekt</span>.
     </div>
 
     <div class="challenge">
         <strong>Ideje za izzive:</strong>
         <ul>
-            <li>Naj se žoga po vsaki točki pospeši</li>
-            <li>Končajte igro, ko eden od igralcev doseže 10 točk</li>
-            <li>Za lepši videz dodajte sredinsko črto</li>
-            <li>Naj je kot žoge odvisen od tega, kje je zadela lopar</li>
+            <li>Naj žogica po vsaki izmenjavi udarcev pospeši</li>
+            <li>Končajte igro, ko igralec doseže 10 točk</li>
+            <li>Dodajte sredinsko črto</li>
+            <li>Naj kot žogice zavisi od tega, kje zadene lopar</li>
         </ul>
     </div>
 </body>

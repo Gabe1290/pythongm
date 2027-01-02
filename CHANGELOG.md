@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The web editor's first four lessons in Polish.** Lessons 1–4 are now written for the web editor in Polish too, naming its buttons, drawers and blocks as the Polish editor shows them.
 - **The web editor's first four lessons in Portuguese.** Lessons 1–4 are now written for the web editor in Portuguese too (Brazilian, like the editor's own Portuguese), naming its buttons, drawers and blocks as the Portuguese editor shows them.
 - **The web editor's first four lessons in Russian.** Lessons 1–4 are now written for the web editor in Russian too, naming its buttons, drawers and blocks as the Russian editor shows them.
+- **The web editor's first four lessons in Slovenian.** Lessons 1–4 are now written for the web editor in Slovenian too, naming its buttons, drawers and blocks as the Slovenian editor shows them.
 - **The web editor's first four lessons in Spanish.** In Spanish too, lessons 1–4 are now written for the web editor itself, naming its buttons, drawers and blocks as the Spanish editor shows them.
 
 ### Changed

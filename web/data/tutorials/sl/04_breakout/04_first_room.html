@@ -1,110 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="sl">
 <head>
     <meta charset="UTF-8">
     <style>
         body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
         h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
         h2 { color: #34495e; font-size: 14px; }
-        h3 { color: #7f8c8d; font-size: 13px; }
         .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
-        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
         ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Faza 1: ustvarite sobo &mdash; igrajmo!</h1>
+    <h1>Etapa 1: Soba &mdash; igramo!</h1>
 
-    <p>Čas je, da zgradimo sobo in preizkusimo igro! Postavili bomo zidove ob robovih,
-    območje smrti spodaj, lopar in žogico.</p>
+    <p>Čas je, da zgradimo sobo in preizkusimo igro! Ob robove postavimo zidove, spodaj smrtno
+    območje, lopar in žogico.</p>
 
-    <h2>Ustvarite sobo</h2>
+    <h2>Pripravite sobo</h2>
     <div class="step">
         <ol>
-            <li>Z desnim klikom kliknite <strong>Sobe</strong> in izberite <strong>Ustvari novo sobo</strong></li>
-            <li>Poimenujte jo <code>room_breakout</code></li>
-            <li>Velikost nastavite na <strong>640&times;480</strong> pikslov</li>
+            <li>Kliknite <code>room0</code> na seznamu levo, nato <span class="ui">Preimenuj</span> na plošči <strong>Lastnosti</strong> desno, in jo poimenujte <code>room_breakout</code></li>
+            <li>Kliknite <code>room_breakout</code> na seznamu levo</li>
+            <li>Na plošči <strong>Lastnosti</strong> desno nastavite <strong>Širina</strong> na <code>640</code> in <strong>Višina</strong> na <code>480</code></li>
         </ol>
     </div>
 
-    <h2>Postavitev sobe</h2>
+    <h2>Načrt sobe</h2>
     <pre>
-S T T T T T T T T T T T T T T T T T T S
-S                                     S
-S                                     S
-S                                     S
+S Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z S
 S                                     S
 S                                     S
 S                                     S
 S                (o)                  S
 S                                     S
-S            [==LOPAR==]             S
-D D D D D D D D D D D D D D D D D D D D
+S            [===LOPAR===]            S
+M M M M M M M M M M M M M M M M M M M M
 
 S = Stranski zid (obj_wall_side)
-T = Zgornji zid (obj_wall_top)
-D = Območje smrti (obj_death_zone, nevidno)
+Z = Zgornji zid (obj_wall_top)
+M = Smrtno območje (obj_death_zone, nevidno)
 (o) = Žogica</pre>
 
     <h2>Postavite objekte</h2>
-
-    <h3>1. Stranski zidovi</h3>
     <div class="step">
-        <p>Postavite <code>obj_wall_side</code> ob <strong>levem in desnem</strong> robu,
-        od zgoraj navzdol. Naložite jih navpično, da nastanejo strnjeni stebri.</p>
-    </div>
-
-    <h3>2. Zgornji zid</h3>
-    <div class="step">
-        <p>Postavite <code>obj_wall_top</code> ob <strong>zgornjem</strong> robu,
-        med stranskima zidovoma.</p>
-    </div>
-
-    <h3>3. Območje smrti</h3>
-    <div class="step">
-        <p>Postavite <code>obj_death_zone</code> ob <strong>spodnjem</strong> robu.
-        Med igro bo nevidno &mdash; ujame žogico, ko pade.</p>
+        Izberite objekt na seznamu <strong>Objekt</strong>, nato držite gumb miške in vlecite:
+        v vsak kvadrat mreže pride en primerek. Če sobe ne vidite cele, jo pomaknite vstran
+        in vlecite naprej.
+        <ol>
+            <li><code>obj_wall_side</code>: vzdolž <strong>levega</strong> in <strong>desnega</strong> roba,
+                od vrha do tik nad spodnjo vrsto</li>
+            <li><code>obj_wall_top</code>: vzdolž <strong>zgornjega</strong> roba, med stranskima zidovoma</li>
+            <li><code>obj_death_zone</code>: vzdolž <strong>spodnjega</strong> roba</li>
+            <li><code>obj_paddle</code>: kliknite blizu dna, na sredini</li>
+            <li><code>obj_ball</code>: kliknite malo nad loparjem, blizu sredine sobe</li>
+        </ol>
+        Če kaj pristane na napačnem mestu, kliknite <span class="ui">Radirka</span> in nato to stvar ali pa jo kliknite z desnim gumbom.
     </div>
 
     <div class="highlight">
-        <strong>Pomembno:</strong> spodaj NI zidu! Skozi odprti spodnji rob lahko žogica
-        uide. Nevidno območje smrti zazna, kdaj se to zgodi.
+        <strong>Pomembno:</strong> spodaj NI zidu! Tam lahko žogica uide,
+        nevidno smrtno območje pa to zazna.
     </div>
 
-    <h3>4. Lopar</h3>
-    <div class="step">
-        <p>Postavite <code>obj_paddle</code> blizu dna sobe, vodoravno na sredino.</p>
-    </div>
-
-    <h3>5. Žogica</h3>
-    <div class="step">
-        <p>Postavite <code>obj_ball</code> tik nad lopar, blizu središča sobe.</p>
-    </div>
-
-    <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite svojo igro!</h1>
+    <h2>Preizkusite igro!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        Kliknite ▶ <span class="ui">Testiraj igro</span>!
         <ul>
-            <li>Lopar premikajte s puščicama <strong>levo</strong> in <strong>desno</strong></li>
-            <li>Žogica se mora odbijati od zidov in loparja</li>
-            <li>Ko žogica pade mimo loparja, se ponovno pojavi na sredini</li>
+            <li>Lopar premikajte s puščicama <strong>levo</strong> in <strong>desno</strong>
+                (če se nič ne zgodi, enkrat kliknite v igro)</li>
+            <li>Žogica bi se morala odbijati od zidov in loparja</li>
+            <li>Ko žogica pade mimo loparja, se vrne bližje vrhu</li>
+            <li>Ko končate, kliknite ■ <span class="ui">Ustavi</span></li>
         </ul>
-        <p>Če kaj ne deluje, se vrnite in preverite bloke Blockly.
-        Spremembe se samodejno shranjujejo med urejanjem, zato so bloki loparja in žogice že aktivni.</p>
+        Če kaj ne deluje, se vrnite in preverite svoje bloke.
     </div>
 
     <div class="highlight">
-        <strong>Bravo!</strong> Že imate igro, ki jo lahko igrate, z odbijajočo se žogico.
-        Zdaj jo naredimo bolj zanimivo z opekami, ki jih bo mogoče razbiti!
+        <strong>Odlično!</strong> Imate že igralno igro z odbijajočo se žogico.
+        Zdaj dodajmo opeke za razbijanje!
     </div>
 
     <div class="info">
-        Kliknite »Naprej«, da dodate prvo vrsto opek.
+        Kliknite <span class="ui">Naprej</span>, da dodate prvo vrsto opek.
     </div>
 </body>
 </html>

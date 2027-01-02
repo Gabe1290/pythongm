@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Etapa 1: Igralec, ki se premika</h1>
+
+    <p>Ustvarimo igralca, ga postavimo v sobo in ga takoj spravimo v gibanje!</p>
+
+    <h2>Ustvarite nov projekt</h2>
+    <div class="step">
+        Kliknite <span class="ui">Nov projekt</span> in ga poimenujte <code>CatchTheStar</code>.
+    </div>
+
+    <h2>Dodajte slike</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknite <span class="ui">Dodaj slike te lekcije</span> na vrhu te plošče:
+                <code>spr_player</code> in <code>spr_star</code> se pojavita v skupini <strong>Sprite-i</strong>.</li>
+            <li>Kliknite <code>spr_player</code> na seznamu levo, nato pod <span class="ui">Izhodišče</span> izberite
+                <span class="ui">Zgoraj levo</span>, da postavite izhodišče v zgornji levi kot.
+                Zaprite njegov zavihek z <strong>×</strong>.</li>
+            <li>Enako naredite za <code>spr_star</code>.</li>
+        </ol>
+    </div>
+    <div class="info">
+        <strong>Kaj je izhodišče?</strong> To je točka slike, ki leži natanko na
+        položaju objekta. Ko je izhodišče v zgornjem levem kotu, se igralec pri x = 0 dotika levega
+        roba sobe. To boste potrebovali v etapi 4.
+    </div>
+
+    <h2>Ustvarite objekt igralca</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknite <strong>+</strong> ob skupini <strong>Objekti</strong> in ga poimenujte <code>obj_player</code></li>
+            <li>Kliknite <code>obj_player</code> na seznamu levo</li>
+            <li>Izberite <code>spr_player</code> na seznamu <strong>Sprite</strong></li>
+        </ol>
+    </div>
+
+    <h2>Pripravite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknite <code>room0</code> na seznamu levo, nato <span class="ui">Preimenuj</span> na plošči <strong>Lastnosti</strong> desno, in jo poimenujte <code>room_game</code></li>
+            <li>Kliknite <code>room_game</code> na seznamu levo</li>
+            <li>Na plošči <strong>Lastnosti</strong> desno nastavite <strong>Širina</strong> na <code>640</code> in <strong>Višina</strong> na <code>480</code></li>
+            <li>Izberite <code>obj_player</code> na seznamu <strong>Objekt</strong> in kliknite blizu
+                <strong>sredine spodnjega roba</strong> sobe, da ga postavite</li>
+        </ol>
+    </div>
+
+    <h2>Dodajte gibanje igralca</h2>
+    <div class="step">
+        Kliknite <code>obj_player</code> na seznamu levo. Pod njegovimi nastavitvami je delovna površina
+        blokov, levo od nje pa predali. Bloke vlecite iz predalov na delovno površino in
+        bloke dejanj vstavljajte v bloke dogodkov.
+    </div>
+
+    <h2>Gibanje levo</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tipkovnica: Puščica levo (pridržano)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Nastavi vodoravno hitrost na <span class="num">-5</span></span>
+        </div>
+        Poiščite blok <strong>Tipkovnica (pridržano)</strong> v predalu <span class="cat">Dogodki</span> in v njem izberite
+        <strong>Puščica levo</strong>. Vanj vstavite <strong>nastavi vodoravno hitrost</strong> iz predala
+        <span class="cat">Gibanje</span> in vpišite <code>-5</code> (negativno = levo).
+    </div>
+
+    <h2>Gibanje desno</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tipkovnica: Puščica desno (pridržano)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Nastavi vodoravno hitrost na <span class="num">5</span></span>
+        </div>
+    </div>
+
+    <h2>Ustavitev, ko ni pritisnjena nobena tipka</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Tipkovnica: brez tipke</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Ustavi gibanje</span>
+        </div>
+        <div class="highlight">Zdaj bi morali imeti <strong>3 bloke dogodkov</strong>.</div>
+    </div>
+
+    <h2>Preizkusite igro!</h2>
+    <div class="success">
+        Kliknite ▶ <span class="ui">Testiraj igro</span>!
+        <ul>
+            <li>Igralca premikajte s puščicama <strong>levo</strong> in <strong>desno</strong>
+                (če se nič ne zgodi, enkrat kliknite v igro)</li>
+            <li>Igralec lahko zapusti zaslon &mdash; to bomo popravili pozneje!</li>
+            <li>Ko končate, kliknite ■ <span class="ui">Ustavi</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite <span class="ui">Naprej</span>, da dodate padajoče zvezde.
+    </div>
+</body>
+</html>

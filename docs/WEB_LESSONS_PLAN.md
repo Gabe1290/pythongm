@@ -167,3 +167,12 @@ titles are the desktop's Russian ones). The formal "вы", as in the desktop les
 text), so sentences are built around them ("инструментом «Карандаш»", "рядом с группой «Объекты»").
 `tests/test_web_lessons.py` runs every check on Russian as well, plus `test_russian_is_written_in_russian` (no
 prose word in Latin letters outside code and the names that stay English). No native speaker has read it.
+
+## Follow-up: Slovenian (2027-01-02)
+
+Lessons 1–4 are written for the web editor in Slovenian too (`web/lessons/sl/`, index titles are the desktop's
+Slovenian ones). The formal "vi" ("kliknite"), and passive or present forms where a past tense would be gendered
+("je že dodan"). Button words stay in the nominative, so sentences are built around them ("ob skupini
+<strong>Objekti</strong>", "izberite barvo (Barva)"). `tests/test_web_lessons.py` runs every check on Slovenian as
+well, plus `test_slovenian_keeps_its_letters` (no common word typed without its č, š, ž). No native speaker has
+read it.

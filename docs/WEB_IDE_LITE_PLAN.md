@@ -17,7 +17,7 @@ non-French catalogues has had a native speaker's read.
 Open candidates for the next unit (none decided; ask the owner) -- updated 2026-12-28:
 - W0b (the owner embeds the published editor in a Google Site).
 - ~~Web versions of lessons 1-4 (FR + EN)~~ done 2026-12-16 (`docs/WEB_LESSONS_PLAN.md`, closed; published 2026-12-16);
-  German added 2026-12-28, Spanish 2026-12-30, Italian, Polish, Portuguese and Russian 2027-01-02. The other two languages still show the desktop text + a note.
+  German added 2026-12-28, Spanish 2026-12-30, Italian, Polish, Portuguese, Russian and Slovenian 2027-01-02. The other language (Ukrainian) still shows the desktop text + a note.
 - ~~Wiki `Web-Editor` page in the other seven languages~~ done: the page exists in all nine wiki languages.
 - ~~The Breakout lesson's wrong toolbox categories~~ done 2026-12-18 (`TODO.md` "Tutorials").
 - ~~Phones~~ done 2026-12-28 (`docs/WEB_MOBILE_LAYOUT_PLAN.md`, U0-U9, published the same day).

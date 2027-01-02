@@ -118,7 +118,8 @@ def test_every_interface_word_is_the_editors_own(lang):
 # buttons on the rows any more (the tree's own menu still says Edit, but the lessons never send students there).
 GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau"), "de": ("Bearbeiten", "Neu"),
         "es": ("Editar", "Nuevo"), "it": ("Modifica", "Nuovo"), "pl": ("Edytuj", "Nowy"),
-        "pt": ("Editar", "Novo"), "ru": ("Изменить", "Создать")}
+        "pt": ("Editar", "Novo"), "ru": ("Изменить", "Создать"),
+        "sl": ("Uredi", "Nov")}
 TOOLBAR = ("newProject", "open", "save", "play", "stop", "exportGame", "importFiles", "lessons", "menu", "theme")
 
 
@@ -178,6 +179,7 @@ def test_the_toolbox_record_covers_every_lesson_language():
     assert set(TOOLBOX["pl"]) == _drawers("pl") - {"Moje Bloki"}
     assert set(TOOLBOX["pt"]) == _drawers("pt") - {"Meus blocos"}
     assert set(TOOLBOX["ru"]) == _drawers("ru") - {"Мои блоки"}
+    assert set(TOOLBOX["sl"]) == _drawers("sl") - {"Moji bloki"}
 
 
 def test_the_word_checks_catch_a_wrong_word():
@@ -317,6 +319,26 @@ def test_russian_is_written_in_russian():
         body = re.sub(r"(?s).*?<body>", "", html, count=1)
         assert not _latin_words(body), (folder, page, _latin_words(body))
         assert "ё" in body or len(re.findall("[а-я]", body)) < 400, (folder, page)   # ё kept, as the editor writes it
+
+
+# Slovenian written without its č, š, ž: širina typed as sirina, and so on. Only words that are not also
+# another Slovenian word.
+SLOVENIAN_STRIPPED = ("sirina", "visina", "zelite", "stevilo", "nakljucno", "unici", "prikazi", "narisi",
+                      "izbrisi", "puscica", "puscico", "zivljenja", "zivljenj", "cestitke", "ze", "ce", "zogica",
+                      "zogico", "solsko", "crna")
+
+
+def _slovenian_stripped(text):
+    return [w for w in SLOVENIAN_STRIPPED if re.search(rf"(?<!\w){w}(?!\w)", text, re.I)]
+
+
+def test_slovenian_keeps_its_letters():
+    assert _slovenian_stripped("Ce zogica pade") == ["ce", "zogica"]
+    assert not _slovenian_stripped("Če žogica pade")
+    for folder, page, html in _pages("sl"):
+        text = re.sub(r"<code>.*?</code>", "", re.sub(r"(?s)<style>.*?</style>", "", html))
+        assert not _slovenian_stripped(text), (folder, page, _slovenian_stripped(text))
+        assert re.search("[čšž]", html, re.I), (folder, page)
 
 
 def test_the_panel_data_marks_web_lessons():

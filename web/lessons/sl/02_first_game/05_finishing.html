@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Etapa 4: Zadnji popravki</h1>
+
+    <p>Dodajmo še nekaj podrobnosti, da bo igra videti dokončana!</p>
+
+    <h2>Zadržite igralca na zaslonu</h2>
+    <div class="step">
+        Kliknite <code>obj_player</code> na seznamu levo in dodajte dogodek
+        <strong>Vsak korak</strong> (iz predala <span class="cat">Dogodki</span>) z dvema preverjanjema:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_step">Vsak korak</span><br>
+            <span class="block b-control indent" data-block="if_condition">Če moj položaj x &lt; <span class="num">0</span> potem</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Nastavi spremenljivko &nbsp;Spremenljivka: x &nbsp;Vrednost: 0</span><br>
+            <span class="block b-control indent" data-block="if_condition">Če moj položaj x &gt; <span class="num">608</span> potem</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Nastavi spremenljivko &nbsp;Spremenljivka: x &nbsp;Vrednost: 608</span>
+        </div>
+        <ul>
+            <li>Blok <strong>Če</strong> je v predalu <span class="cat">Krmiljenje</span>. Na njegovem prvem seznamu izberite
+                <strong>moj položaj</strong>, nato <strong>x</strong>, znak
+                (<code>&lt;</code> ali <code>&gt;</code>) in število.</li>
+            <li><strong>Nastavi spremenljivko</strong> je v predalu <span class="cat">Spremenljivke</span>: vpišite
+                <code>x</code> kot spremenljivko in isto število kot vrednost.</li>
+            <li>608 = širina sobe 640 &minus; širina sprite-a 32. To deluje, ker je izhodišče
+                v zgornjem levem kotu (etapa 1).</li>
+        </ul>
+        Tako igralec ne more zapustiti zaslona.
+    </div>
+
+    <h2>Izberite barvo ozadja</h2>
+    <div class="step">
+        Odprite <code>room_game</code> (kliknite jo na seznamu levo), kliknite polje
+        <strong>Barva ozadja</strong> na plošči <strong>Lastnosti</strong> in izberite modro barvo nočnega neba (na primer
+        <code>#101030</code>) ali drugo barvo, ki vam je všeč.
+    </div>
+
+    <div class="success">
+        <strong>Čestitke!</strong><br>
+        Vaša prva igra je pripravljena! Kliknite ▶ <span class="ui">Testiraj igro</span> in ujemite čim več zvezd!
+        Nato shranite kopijo z gumbom <span class="ui">Shrani projekt</span>.
+    </div>
+
+    <h2>Ideje za izzive</h2>
+    <div class="info">
+        Želite več? Preizkusite te ideje:
+        <ul>
+            <li>Dodajte življenja &mdash; izgubite življenje, ko zvezda pade do dna</li>
+            <li>Naj zvezde padajo hitreje, ko rezultat raste</li>
+            <li>Dodajte zvezde različnih barv, ki so vredne različno število točk</li>
+            <li>Dodajte »hudoben« objekt (bombo), ki konča igro, če ga ujamete</li>
+            <li>Dodajte zvok, ko ujamete zvezdo (<span class="ui">Uvozi slike ali zvoke</span>,
+                nato blok iz predala <span class="cat">Zvok</span>)</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>Kaj zdaj?</strong> Izberite <strong>Klasični Pong: igra za dva igralca</strong> na seznamu
+        na vrhu te plošče.
+    </div>
+</body>
+</html>

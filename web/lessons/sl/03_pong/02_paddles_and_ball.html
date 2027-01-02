@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etapa 1: Loparja in odbijajoča se žogica</h1>
+
+    <p>Ustvarimo vse, kar potrebujemo za igralno partijo Ponga!</p>
+
+    <h2>Ustvarite nov projekt</h2>
+    <div class="step">
+        Kliknite <span class="ui">Nov projekt</span> in ga poimenujte <code>Pong</code>.
+    </div>
+
+    <h2>Dodajte slike</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknite <span class="ui">Dodaj slike te lekcije</span> na vrhu te plošče:
+                <code>spr_ball</code>, <code>spr_paddle</code>, <code>spr_wall</code> in
+                <code>spr_goal</code> se pojavijo v skupini <strong>Sprite-i</strong> (<code>spr_goal</code>
+                boste uporabili v etapi 2).</li>
+            <li>Kliknite <code>spr_ball</code> na seznamu levo, nato pod <span class="ui">Izhodišče</span> izberite
+                <span class="ui">Zgoraj levo</span>, da postavite izhodišče v zgornji levi kot.
+                Zaprite njegov zavihek z <strong>×</strong>.</li>
+            <li>Enako naredite za <code>spr_paddle</code>, <code>spr_wall</code> in <code>spr_goal</code>.</li>
+        </ol>
+    </div>
+
+    <h2>Ustvarite objekte</h2>
+    <div class="step">
+        Štirikrat kliknite <strong>+</strong> ob skupini <strong>Objekti</strong>, da ustvarite te objekte.
+        Nato vsakega kliknite na seznamu levo in ga nastavite nad njegovimi bloki:
+        <ol>
+            <li><code>obj_wall</code> &mdash; Sprite <code>spr_wall</code>, označite <span class="ui">Trdno</span></li>
+            <li><code>obj_paddle_left</code> &mdash; Sprite <code>spr_paddle</code>, označite <span class="ui">Trdno</span></li>
+            <li><code>obj_paddle_right</code> &mdash; Sprite <code>spr_paddle</code>, označite <span class="ui">Trdno</span></li>
+            <li><code>obj_ball</code> &mdash; Sprite <code>spr_ball</code>, polje <span class="ui">Trdno</span> pustite <strong>neoznačeno</strong></li>
+        </ol>
+    </div>
+
+    <h2>Sprogramirajte levi lopar (igralec 1: W/S)</h2>
+    <div class="step">
+        Kliknite <code>obj_paddle_left</code> na seznamu levo in dodajte te bloke:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tipkovnica: W (pridržano)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Nastavi navpično hitrost na <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tipkovnica: S (pridržano)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Nastavi navpično hitrost na <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Tipkovnica: brez tipke</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Ustavi gibanje</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Ob trku z obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Ustavi gibanje</span>
+        </div>
+        <ul>
+            <li><strong>Tipkovnica (pridržano)</strong>, <strong>Tipkovnica: brez tipke</strong> in
+                <strong>Ob trku z</strong> so v predalu <span class="cat">Dogodki</span>; tipko
+                ali objekt izberite v bloku</li>
+            <li><strong>nastavi navpično hitrost</strong> in <strong>ustavi gibanje</strong> sta v predalu
+                <span class="cat">Gibanje</span> (negativno = gor)</li>
+        </ul>
+    </div>
+
+    <h2>Sprogramirajte desni lopar (igralec 2: puščice)</h2>
+    <div class="step">
+        Kliknite <code>obj_paddle_right</code> in dodajte enake bloke z drugimi tipkami:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tipkovnica: Puščica gor (pridržano)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Nastavi navpično hitrost na <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Tipkovnica: Puščica dol (pridržano)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Nastavi navpično hitrost na <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Tipkovnica: brez tipke</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Ustavi gibanje</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Ob trku z obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Ustavi gibanje</span>
+        </div>
+    </div>
+
+    <h2>Sprogramirajte žogico</h2>
+    <div class="step">
+        Kliknite <code>obj_ball</code> in dodajte te bloke:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Ko je ustvarjen</span><br>
+            <span class="block b-motion indent" data-block="move_direction">Premikaj se ali kot <span class="num">45</span> s hitrostjo <span class="num">6</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Ob trku z obj_wall</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Odbij se</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Ob trku z obj_paddle_left</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Odbij se</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Ob trku z obj_paddle_right</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Odbij se</span>
+        </div>
+        <ul>
+            <li><strong>Premikaj se</strong> in <strong>Odbij se</strong> sta v predalu <span class="cat">Gibanje</span></li>
+            <li>Blok <strong>Premikaj se</strong> ima mrežo puščic z označeno puščico desno:
+                <strong>odznačite jo</strong>, v polje <strong>ali kot</strong> vpišite <code>45</code> in
+                <code>6</code> za hitrost. 45 pomeni gor in desno.</li>
+        </ul>
+    </div>
+
+    <h2>Pripravite sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknite <code>room0</code> na seznamu levo, nato <span class="ui">Preimenuj</span> na plošči <strong>Lastnosti</strong> desno, in jo poimenujte <code>room_pong</code></li>
+            <li>Kliknite <code>room_pong</code> na seznamu levo</li>
+            <li>Na plošči <strong>Lastnosti</strong> desno nastavite <strong>Širina</strong> na <code>640</code> in <strong>Višina</strong> na <code>480</code></li>
+            <li>Izberite <code>obj_wall</code> na seznamu <strong>Objekt</strong>. Držite gumb miške in
+                vlecite vzdolž <strong>zgornjega roba</strong>, nato vzdolž <strong>spodnjega roba</strong>:
+                v vsak kvadrat mreže pride zid. Če sobe ne vidite cele, jo pomaknite vstran
+                in vlecite vzdolž preostalega roba</li>
+            <li>Izberite <code>obj_paddle_left</code> in kliknite blizu levega roba, na polovici višine</li>
+            <li>Izberite <code>obj_paddle_right</code> in kliknite blizu desnega roba, na polovici višine</li>
+            <li>Izberite <code>obj_ball</code> in kliknite na sredino sobe</li>
+        </ol>
+        Če zid pristane na napačnem mestu, kliknite <span class="ui">Radirka</span> in nato zid ali pa zid kliknite z desnim gumbom.
+    </div>
+
+    <pre>
++--[ZID ZID ZID ZID ZID ZID ZID ZID]--+
+|                                     |
+|  [I1]                        [I2]  |
+|  [  ]         (o)            [  ]  |
+|  [  ]                        [  ]  |
+|                                     |
++--[ZID ZID ZID ZID ZID ZID ZID ZID]--+</pre>
+
+    <h2>Preizkusite igro!</h2>
+    <div class="success">
+        Kliknite ▶ <span class="ui">Testiraj igro</span>!
+        <ul>
+            <li><strong>Igralec 1:</strong> W (gor) in S (dol)</li>
+            <li><strong>Igralec 2:</strong> puščica gor in puščica dol
+                (če se nič ne zgodi, enkrat kliknite v igro)</li>
+            <li>Žogica se odbija od zidov in loparjev</li>
+            <li>Žogica uide ob straneh &mdash; zdaj bomo dodali gola!</li>
+            <li>Ko končate, kliknite ■ <span class="ui">Ustavi</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite <span class="ui">Naprej</span>, da dodate gola in točke.
+    </div>
+</body>
+</html>

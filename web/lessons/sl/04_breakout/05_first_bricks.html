@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etapa 2: Prva vrsta opek</h1>
+
+    <p>Zdaj dodajmo opeke, ki jih žogica lahko razbije! Uporabili bomo pameten trik, imenovan
+    <strong>starševski objekt</strong>, da pozneje, ko dodamo opeke drugih barv,
+    blokov žogice ne bo treba spreminjati.</p>
+
+    <h2>Ustvarite starševski objekt opeke</h2>
+    <p>Starševski objekt je predloga. Vsak objekt, ki ga ima za starša, pri trku šteje kot on.
+    Tako bloke »žogica zadene opeko« napišemo <strong>samo enkrat</strong>.</p>
+    <div class="step">
+        <ol>
+            <li>Kliknite <strong>+</strong> ob skupini <strong>Objekti</strong> in ga poimenujte <code>obj_brick_parent</code></li>
+            <li><strong>Sprite ni potreben</strong> &mdash; to je samo predloga in se v igri ne pojavi</li>
+            <li>Kliknite ga na seznamu levo in označite <span class="ui">Trdno</span></li>
+        </ol>
+    </div>
+
+    <h2>Ustvarite objekt rdeče opeke</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknite <strong>+</strong> ob skupini <strong>Objekti</strong> in ga poimenujte <code>obj_brick_red</code></li>
+            <li>Kliknite ga na seznamu levo in izberite <code>spr_brick_red</code> na seznamu <strong>Sprite</strong></li>
+            <li>Izberite <code>obj_brick_parent</code> na seznamu <span class="ui">Starš</span></li>
+            <li>Označite <span class="ui">Trdno</span></li>
+        </ol>
+        (<code>spr_brick_red</code> je že v vašem projektu: dodan je bil v etapi 1.)
+    </div>
+
+    <div class="info">
+        <strong>Čemu služi starš?</strong> Ko žogica preverja trk z
+        <code>obj_brick_parent</code>, najde tudi <code>obj_brick_red</code> in vse druge opeke,
+        ki jim bomo pozneje dali istega starša. En sam dogodek trka velja za vse barve opek!
+    </div>
+
+    <h2>Žogici dodajte trk z opekami</h2>
+    <div class="step">
+        Kliknite <code>obj_ball</code> &mdash; videti bi morali svojih 5 blokov dogodkov &mdash; in dodajte tole:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Ob trku z obj_brick_parent</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Obrni navpično gibanje</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Uniči drugo instanco</span><br>
+            <span class="block b-variables indent" data-block="score_add">Prištej k rezultatu <span class="num">10</span></span>
+        </div>
+        <ul>
+            <li><strong>Obrni navpično gibanje</strong> (v predalu <span class="cat">Gibanje</span>) &mdash; žogica se odbije nazaj</li>
+            <li><strong>Uniči drugo instanco</strong> (v predalu <span class="cat">Zaznavanje</span>) &mdash; uniči
+                opeko, ne žogice!</li>
+            <li><strong>Prištej k rezultatu</strong> (v predalu <span class="cat">Spremenljivke</span>) &mdash; dobite 10 točk</li>
+        </ul>
+        <div class="highlight">Zdaj bi morala žogica imeti <strong>6 blokov dogodkov</strong>.</div>
+    </div>
+
+    <div class="highlight">
+        <strong>Bistvo:</strong> trk je z <code>obj_brick_parent</code>, ne z
+        <code>obj_brick_red</code>. Zato bo deloval za vse barve opek, ki jih dodamo pozneje!
+    </div>
+
+    <h2>Dodajte opeke v sobo</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknite <code>room_breakout</code> na seznamu levo</li>
+            <li>Opeke so visoke 16 slikovnih pik: <span class="ui">Mreža</span> nad sobo nastavite na <code>16</code></li>
+            <li>Izberite <code>obj_brick_red</code> na seznamu <strong>Objekt</strong> in povlecite vrsto dva
+                kvadrata pod zgornjim zidom, na obeh koncih pa pustite presledek širine enega zidu. Opeka pride na vsakih
+                32 slikovnih pik: kjer opeka že je, druga ni dodana</li>
+        </ol>
+    </div>
+
+    <h2>Preizkusite igro!</h2>
+    <div class="success">
+        Kliknite ▶ <span class="ui">Testiraj igro</span>!
+        <ul>
+            <li>Žogica bi se morala odbijati od opek in jih uničevati</li>
+            <li>Vsaka opeka prinese 10 točk (rezultat boste videli v etapi 4)</li>
+            <li>Poskusite razbiti vse opeke!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknite <span class="ui">Naprej</span>, da dodate več vrst barvnih opek.
+    </div>
+</body>
+</html>

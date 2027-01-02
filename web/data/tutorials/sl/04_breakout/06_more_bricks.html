@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="sl">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,57 +10,36 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .option-box { background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin: 8px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
-        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
         ol li { margin-bottom: 8px; }
-        table { border-collapse: collapse; margin: 8px 0; }
-        td, th { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
-        th { background-color: #eee; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
     </style>
 </head>
 <body>
-    <h1>Faza 3: več vrst opek</h1>
+    <h1>Etapa 3: Več vrst opek</h1>
 
-    <p>Dodajmo še tri vrste pisanih opek! Zaradi nadrejenega objekta
-    kode žogice sploh ni treba spreminjati &mdash; vsaka nova barva opeke
-    samodejno podeduje obnašanje ob trku.</p>
+    <p>Dodajmo še tri vrste barvnih opek! Zaradi starševskega objekta
+    blokov žogice sploh ni treba spreminjati.</p>
 
-    <!-- ============= SPRITES ============= -->
-    <h2>Ustvarite nove sprite-e opek</h2>
-    <p>Ustvarite tri nove sprite-e. Za vsakega narišite poln pravokotnik ali uvozite vzorčno sliko:</p>
-
-    <div class="step">
-        <table>
-            <tr><th>Sprite</th><th>Velikost</th><th>Barva</th><th>Vzorčna datoteka</th></tr>
-            <tr><td><code>spr_brick_orange</code></td><td>32&times;16</td><td>Oranžna</td><td><code>spr_brick_orange.png</code></td></tr>
-            <tr><td><code>spr_brick_yellow</code></td><td>32&times;16</td><td>Rumena</td><td><code>spr_brick_yellow.png</code></td></tr>
-            <tr><td><code>spr_brick_green</code></td><td>32&times;16</td><td>Zelena</td><td><code>spr_brick_green.png</code></td></tr>
-        </table>
-
-        <h3>Možnost A &mdash; Narišite jih sami</h3>
-        <div class="option-box">
-            <p>Za vsak sprite odprite urejevalnik spritov in narišite poln pravokotnik
-            ustrezne barve. Velikost: <strong>32&times;16 pikslov</strong>.</p>
-        </div>
-
-        <h3>Možnost B &mdash; Naložite vzorčne sprite-e</h3>
-        <div class="option-box">
-            <p>Za vsak sprite z desnim klikom izberite &rarr; <strong>Uvozi sliko...</strong> in izberite
-            ustrezno datoteko iz <code>Tutorials/04_breakout/assets/</code>.</p>
-        </div>
-    </div>
-
-    <!-- ============= OBJECTS ============= -->
     <h2>Ustvarite nove objekte opek</h2>
-    <p>Vse opeke uporabljajo istega nadrejenega, zato koda za trk žogice deluje za vse.</p>
-
     <div class="step">
-        <p>Za vsako novo barvo opeke:</p>
+        Trije sprite-i so že v vašem projektu. Za vsako novo barvo opeke:
         <ol>
-            <li>Ustvarite objekt z imenom in spritom, navedenima spodaj</li>
-            <li>Za <strong>Starš</strong> nastavite <code>obj_brick_parent</code></li>
-            <li>Obkljukajte <strong>Trdno</strong></li>
+            <li>Kliknite <strong>+</strong> ob skupini <strong>Objekti</strong> in vpišite ime iz spodnje tabele</li>
+            <li>Kliknite ga na seznamu levo in izberite njegov sprite na seznamu <strong>Sprite</strong></li>
+            <li>Izberite <code>obj_brick_parent</code> na seznamu <span class="ui">Starš</span></li>
+            <li>Označite <span class="ui">Trdno</span></li>
         </ol>
         <table>
             <tr><th>Objekt</th><th>Sprite</th><th>Starš</th></tr>
@@ -71,70 +50,56 @@
     </div>
 
     <div class="highlight">
-        <strong>Programiranje ni potrebno!</strong> Ker imajo vse opeke istega nadrejenega
-        (<code>obj_brick_parent</code>), žogica že ve, kako se od njih odbiti
-        in kako jih uničiti. V tem je moč nadrejenih objektov!
+        <strong>Programirati ni treba ničesar!</strong> Ker imajo vse opeke istega starša
+        (<code>obj_brick_parent</code>), žogica že zna odbijati se od njih
+        in jih uničevati. To je moč starševskih objektov!
     </div>
 
-    <!-- ============= UPDATE ROOM ============= -->
     <h2>Dodajte vrste opek v sobo</h2>
     <div class="step">
-        <ol>
-            <li>Odprite <code>room_breakout</code></li>
-            <li>Opeke razporedite v 4 vrste blizu vrha sobe:</li>
-        </ol>
+        Kliknite <code>room_breakout</code>, pustite <span class="ui">Mreža</span> na <code>16</code> in povlecite vrsto
+        vsake barve tik pod prejšnjo:
     </div>
-
     <pre>
-S T T T T T T T T T T T T T T T T T T S
+S Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z Z S
 S                                     S
 S   [R][R][R][R][R][R][R][R][R][R]    S
 S   [O][O][O][O][O][O][O][O][O][O]    S
-S   [Y][Y][Y][Y][Y][Y][Y][Y][Y][Y]    S
-S   [G][G][G][G][G][G][G][G][G][G]    S
-S                                     S
+S   [Ru][Ru][Ru][Ru][Ru][Ru][Ru][Ru]  S
+S   [E][E][E][E][E][E][E][E][E][E]    S
 S                                     S
 S                (o)                  S
-S                                     S
-S            [==LOPAR==]             S
-D D D D D D D D D D D D D D D D D D D D
+S            [===LOPAR===]            S
+M M M M M M M M M M M M M M M M M M M M
 
-R = Rdeča   O = Oranžna   Y = Rumena   G = Zelena</pre>
-
+R = Rdeča   O = Oranžna   Ru = Rumena   E = Zelena</pre>
     <div class="step">
         <ul>
-            <li><strong>Zgornja vrsta:</strong> rdeče opeke (<code>obj_brick_red</code>)</li>
+            <li><strong>Prva vrsta:</strong> rdeče opeke (<code>obj_brick_red</code>, že stojijo)</li>
             <li><strong>Druga vrsta:</strong> oranžne opeke (<code>obj_brick_orange</code>)</li>
             <li><strong>Tretja vrsta:</strong> rumene opeke (<code>obj_brick_yellow</code>)</li>
             <li><strong>Četrta vrsta:</strong> zelene opeke (<code>obj_brick_green</code>)</li>
         </ul>
-        <p>Za lažjo poravnavo uporabite <strong>pripenjanje na mrežo</strong> (32&times;16).</p>
     </div>
 
-    <div class="highlight">
-        <strong>Nasvet:</strong> opeke naj bodo enako velike (32&times;16), da se lepo poravnajo v vrste!
-    </div>
-
-    <!-- ============= TEST ============= -->
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Preizkusite svojo igro!</h1>
+    <h2>Preizkusite igro!</h2>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Pritisnite F5 za igranje!</strong></p>
+        Kliknite ▶ <span class="ui">Testiraj igro</span>!
         <ul>
-            <li>Opeke vseh štirih barv se morajo razbiti, ko jih zadene žogica</li>
-            <li>Vsaka opeka prinese 10 točk</li>
+            <li>Opeke vseh štirih barv bi se morale razbiti, ko jih zadene žogica</li>
+            <li>Vsaka opeka je vredna 10 točk</li>
             <li>Poskusite odstraniti vse vrste!</li>
         </ul>
     </div>
 
     <div class="info">
-        <strong>Izziv:</strong> zaenkrat vse opeke prinesejo 10 točk. V klasičnem Breakoutu
-        so zgornje vrste vredne več, ker so težje dosegljive. Vsaki barvi bi lahko dali
-        drugačno število točk &mdash; toda najprej dodajmo pravi krmilnik igre,
-        ki bo upravljal življenja in prikazoval rezultat!
+        <strong>Izziv:</strong> zaenkrat je vsaka opeka vredna 10 točk. V klasičnem Breakoutu
+        so zgornje vrste vredne več, ker jih je težje doseči. A najprej dodajmo krmilnik
+        igre, ki bo skrbel za življenja in prikazal rezultat!
     </div>
 
     <div class="info">
-        Kliknite »Naprej«, da dodate krmilnik igre.
+        Kliknite <span class="ui">Naprej</span>, da dodate krmilnik igre.
     </div>
 </body>
 </html>

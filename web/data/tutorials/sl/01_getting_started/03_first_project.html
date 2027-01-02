@@ -1,119 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="sl">
 <head>
     <meta charset="UTF-8">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            line-height: 1.5;
-            padding: 10px;
-            background-color: #f9f9f9;
-        }
-        h1 {
-            color: #2c3e50;
-            font-size: 18px;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
-        }
-        h2 {
-            color: #34495e;
-            font-size: 14px;
-        }
-        .step {
-            background-color: #ffffff;
-            border: 1px solid #dee2e6;
-            border-radius: 5px;
-            padding: 10px;
-            margin: 10px 0;
-        }
-        .step-number {
-            display: inline-block;
-            background-color: #3498db;
-            color: white;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 24px;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-        .step-title {
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        .highlight {
-            background-color: #fff3cd;
-            padding: 10px;
-            border-left: 4px solid #ffc107;
-            margin: 10px 0;
-        }
-        .success {
-            background-color: #d4edda;
-            padding: 10px;
-            border-left: 4px solid #28a745;
-            margin: 10px 0;
-        }
-        code {
-            background-color: #e9ecef;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-family: monospace;
-        }
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .step { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .step-number { display: inline-block; background-color: #3498db; color: white; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; }
+        .step-title { font-weight: bold; color: #2c3e50; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
     </style>
 </head>
 <body>
-    <h1>Ustvarjanje vašega prvega projekta</h1>
+    <h1>Vaš prvi projekt</h1>
 
-    <p>Ustvarimo preprost projekt korak za korakom.</p>
+    <p>Sestavimo korak za korakom majhen projekt.</p>
 
     <div class="step">
         <span class="step-number">1</span>
-        <span class="step-title">Ustvari nov projekt</span>
-        <p>Pojdite na <code>Datoteka &gt; Nov projekt</code> (ali pritisnite <code>Ctrl+N</code>).</p>
-        <p>Vnesite ime za svoj projekt in izberite, kam ga želite shraniti.</p>
+        <span class="step-title">Ustvarite nov projekt</span>
+        <p>Kliknite <span class="ui">Nov projekt</span> in vpišite ime, na primer
+        <code>first_game</code>. Uporabite črke, številke in <code>_</code>, brez presledkov.</p>
     </div>
 
     <div class="step">
         <span class="step-number">2</span>
-        <span class="step-title">Ustvari sprite</span>
-        <p>Z desnim klikom na <strong>Spriti</strong> v drevesu sredstev izberite
-        <code>Ustvari sprite</code>.</p>
-        <p>Poimenujte ga "spr_player" in uvozite slikovno datoteko za vaš igralni lik.</p>
+        <span class="step-title">Dodajte sprite</span>
+        <p>Sprite je slika. Ta je že pripravljena: kliknite
+        <span class="ui">Dodaj slike te lekcije</span> na vrhu te plošče:
+        <code>spr_player</code> se pojavi v skupini <strong>Sprite-i</strong>.</p>
+        <p>Uporabite lahko tudi svojo sliko: <span class="ui">Uvozi slike ali zvoke</span>
+        ali pa datoteko povlecite na stran. Sprite dobi ime datoteke; kliknite ga na seznamu levo in uporabite
+        <span class="ui">Preimenuj</span> na plošči <strong>Lastnosti</strong>, da ga poimenujete <code>spr_player</code>.</p>
+        <p><strong>Če želite, ga narišite sami</strong> (ne da bi prej dodali sliko lekcije):
+        kliknite <strong>+</strong> ob skupini <strong>Sprite-i</strong>, izberite
+        <span class="ui">Nariši nov sprite</span> in ga poimenujte <code>spr_player</code>. Rišite z orodjem
+        <span class="ui">Svinčnik</span>, izberite barvo (<span class="ui">Barva</span>) in z orodjem
+        <span class="ui">Polni</span> pobarvajte zaprto obliko. <span class="ui">Razveljavi</span> odpravi
+        napako. Risba se shranjuje med delom.</p>
     </div>
 
     <div class="step">
         <span class="step-number">3</span>
-        <span class="step-title">Ustvari objekt</span>
-        <p>Z desnim klikom na <strong>Objekti</strong> izberite <code>Ustvari objekt</code>.</p>
-        <p>Poimenujte ga "obj_player" in mu dodelite pravkar ustvarjen sprite.</p>
+        <span class="step-title">Ustvarite objekt</span>
+        <p>Kliknite <strong>+</strong> ob skupini <strong>Objekti</strong> in ga poimenujte
+        <code>obj_player</code>.</p>
+        <p>Kliknite <code>obj_player</code> na seznamu levo, nato izberite
+        <code>spr_player</code> na seznamu <strong>Sprite</strong> nad njegovimi bloki.</p>
     </div>
 
     <div class="step">
         <span class="step-number">4</span>
-        <span class="step-title">Ustvari sobo</span>
-        <p>Z desnim klikom na <strong>Sobe</strong> izberite <code>Ustvari sobo</code>.</p>
-        <p>Poimenujte jo "room_game". To bo vaša prva igralna stopnja.</p>
+        <span class="step-title">Preimenujte sobo</span>
+        <p>Vsak nov projekt že ima sobo z imenom <code>room0</code>. Kliknite jo
+        na seznamu levo, nato <span class="ui">Preimenuj</span> na plošči <strong>Lastnosti</strong> desno, in jo poimenujte <code>room_game</code>.
+        To bo prva stopnja vaše igre.</p>
     </div>
 
     <div class="step">
         <span class="step-number">5</span>
-        <span class="step-title">Postavi svoj objekt</span>
-        <p>Dvokliknite svojo sobo, da odprete urejevalnik sob.</p>
-        <p>Izberite svoj objekt s seznama in kliknite v sobo, da ga postavite.</p>
+        <span class="step-title">Postavite svoj objekt</span>
+        <p>Kliknite <code>room_game</code> na seznamu levo, da odprete sobo.</p>
+        <p>Izberite <code>obj_player</code> na seznamu <strong>Objekt</strong> nad sobo, nato
+        kliknite v sobo, da ga postavite. Napačno mesto? Kliknite
+        <span class="ui">Razveljavi</span> ali pa objekt kliknite z desnim gumbom miške, da ga odstranite.</p>
     </div>
 
     <div class="step">
         <span class="step-number">6</span>
-        <span class="step-title">Testiraj svojo igro</span>
-        <p>Pritisnite <code>F5</code> ali pojdite na <code>Gradnja &gt; Testiraj igro</code>.</p>
-        <p>Odprlo se bo okno, ki prikazuje vašo igro s postavljenim objektom!</p>
+        <span class="step-title">Preizkusite igro</span>
+        <p>Kliknite ▶ <span class="ui">Testiraj igro</span>. Igra se pojavi na strani skupaj s postavljenim
+        objektom! Ko končate, kliknite ■ <span class="ui">Ustavi</span>.</p>
     </div>
 
+    <div class="highlight"> <strong>Namig:</strong> če se igra pozneje ne odziva na tipkovnico,
+      enkrat kliknite v igro. </div>
+
     <div class="success">
-        <strong>Čestitke!</strong> Ustvarili ste svoj prvi PyGameMaker projekt!
-        Zaenkrat ne počne veliko, vendar se boste v naslednjih vodičih naučili, kako dodati vedenja.
+        <strong>Čestitke!</strong> Vaš prvi projekt PyGameMaker je pripravljen!
+        Zaenkrat ne počne veliko, v naslednjih lekcijah pa se boste naučili dodajati vedenje.
     </div>
 </body>
 </html>
