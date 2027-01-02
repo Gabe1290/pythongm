@@ -145,7 +145,7 @@ def test_the_hosting_guide_names_real_files_and_the_editors_languages():
 
 
 def test_the_web_folder_size_quoted_in_the_guide_is_about_right():
-    """The guide says "about 5.5 MB": keep it honest as the folder grows (git-tracked files only)."""
+    """The guide says "about 7 MB": keep it honest as the folder grows (git-tracked files only)."""
     files = subprocess.run(["git", "ls-files", "web"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     size_mb = sum((ROOT / f).stat().st_size for f in files) / 1e6
     quoted = float(re.search(r"about ([\d.]+) MB", HOSTING.read_text(encoding="utf-8")).group(1))

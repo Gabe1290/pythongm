@@ -6,7 +6,7 @@ Design and history: `docs/WEB_IDE_LITE_PLAN.md`; working without internet and in
 
 ## What there is to host
 
-The `web/` folder of this repository, about 5.5 MB of ordinary files: HTML, JavaScript modules, JSON,
+The `web/` folder of this repository, about 7 MB of ordinary files: HTML, JavaScript modules, JSON,
 pictures and sounds. **There is no server program and no database.** Any web server that hands out files works.
 
 - **Nothing a student makes is sent anywhere.** Projects stay in the student's browser (an autosaved draft)
