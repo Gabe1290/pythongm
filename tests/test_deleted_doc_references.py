@@ -19,7 +19,8 @@ INDEX = ROOT / "docs" / "DELETED_DOCS.md"
 # local file.
 NOT_REFERENCES = ("docs/handouts/01_x/", "docs/junior/student.md")
 SKIP_DIRS = ("docs/", "wiki/")  # history and its own pages, kept as written
-SKIP_FILES = {"CLAUDE.md", "TODO.md", "CHANGELOG.md", ".gitignore"}
+SKIP_FILES = {"CLAUDE.md", "TODO.md", "CHANGELOG.md", ".gitignore",
+              "tests/test_deleted_doc_references.py"}  # names one on purpose
 REF = re.compile(r"(?<![\w/:^.])(?:\.\./)*(docs/[A-Za-z0-9_./-]+?\.md)(?![\w/])")
 MARK = re.compile(r"^(?:`)?(?:'s)?`?(?: \(deleted|, deleted| deleted)")
 
