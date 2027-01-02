@@ -413,6 +413,9 @@ owner kept the no-numpy decision on 2027-01-02, so this stays closed) · `POLISH
 2026-12-25) ·
 `WIKI_TUTORIAL_SCREENSHOTS_PLAN.md`.
 
+**Open:** `WEB_SINGLE_FILE_PLAN.md` (2027-01-02) — the web editor as one HTML
+file, lessons left out; scoped only, S0 (a `file://` spike) first.
+
 **Closed, stale boxes:**
 - `TUTORIAL_15_FRUIT_FUSION_PLAN.md` — U1 is unticked "in progress", but
   `build_t15` is in `tools/tutorial_reference_projects.py`, covered by

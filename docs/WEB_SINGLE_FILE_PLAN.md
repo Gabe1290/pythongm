@@ -1,0 +1,124 @@
+# The web editor as one HTML file (no lessons) — scope
+
+Written 2027-01-02. **Status: scoped, nothing built.** Resume from the unit list at the end.
+
+## What is asked
+
+One file, `pygamemaker-web.html`, that a teacher can copy onto a USB stick or a shared drive. A student
+double-clicks it and gets the web editor, with no server, no install, and no internet. The lessons panel
+is left out on purpose.
+
+## What the editor is today (measured 2027-01-02)
+
+`web/` holds about 600 tracked files (7.2 MB). The page cannot run from `file://`: Chromium refuses to
+load its 60 JavaScript modules from disk, and `fetch()` of the JSON data fails in every browser. It loads
+the following at run time:
+
+| Part | How it is loaded now | Size | Needed in the single file? |
+|---|---|---|---|
+| `index.html` (page + all CSS) | the page | 33 KB | yes |
+| `src/*.js` + `src/i18n/*.js` (60 modules, no cycles, no dynamic `import()`, all reached from `app.js`) | `<script type="module" src>` + `import` | 503 KB | yes |
+| `data/actions.json`, `events.json`, `editions.json`, `blank_project.json` | `fetch` | 144 KB | yes |
+| `data/i18n/<lang>.json` (action/event names for Blockly, 9 languages) | `fetch` on language change | 860 KB | yes (or English only, see D3) |
+| `data/runtime/` (engine.js, template.html, pako, notices) — **Test Game** and **Export as HTML5** | `fetch` | 401 KB | yes |
+| `data/blockly/` — `blockly_workspace.html` (an iframe; the editor calls `frame.contentWindow.blocklyApi` directly) + Blockly library + our block files | iframe `src=` + `<script src>` | 1.87 MB | yes |
+| `data/blockly/lib/msg/<lang>.js` (Blockly's own words) | `<script src>` injected into the iframe | 346 KB | yes (or English only, D3) |
+| `data/blockly/lib/media/` (Blockly click/delete sounds, icons) | URLs inside Blockly | 46 KB | optional (D4) |
+| `lessons/`, `data/tutorials/` | `fetch` | 3.9 MB | **no** (asked) |
+| `sw.js`, `manifest.webmanifest`, `icons/`, `data/offline.json` (offline cache, install) | service worker | — | **no**: a service worker cannot run from `file://`; the file is already offline |
+| `data/pyodide/` (opt-in offline Python, ~14 MB, not in git) | `fetch` | — | **no** (D5) |
+
+**Estimated size of the single file: about 4.2 MB** with every language, about 2.7 MB English-only.
+Either opens quickly; the existing HTML5 game export is the same kind of file.
+
+## How it would work
+
+A new build script, `tools/build_web_single_file.py`, reads `web/` and writes one file. No Node, no npm,
+no new dependency (the repo has none for the web editor, and CI's publish job is the only place Node runs).
+
+1. **Modules → one inline `<script type="module">`.** Each of the 60 modules is wrapped in its own
+   function scope (so private helpers named `t`, `isObj`… in different files cannot collide), emitted in
+   dependency order, and its `import { a, b as c } from './x.js'` lines become `const { a, b: c } = __m_x;`.
+   This is safe here because the code uses only a small set of forms, all checked on 2027-01-02:
+   named imports (95), default imports of the ten i18n catalogues (10), `export function/const/class/
+   async/default`, and one `export { ProjectTooNewError }` in `project.js`; **no** import cycles, **no**
+   dynamic `import()`, **no** `import.meta`, **no** `export let` (so losing live bindings changes nothing),
+   **no** top-level `await`. The script must refuse to build (not guess) if any other form appears later.
+   An inline module (no `src`) runs fine from `file://`.
+2. **Data → one embedded table.** The JSON and text files become entries in a
+   `<script type="application/json" id="pygm-files">` block, and a tiny `loadFile(path)` shim answers
+   the handful of `fetch()` call sites (`app.js` ×5, `play.js`, the Blockly message files). Only those
+   sites change, and only to call the shim; in the normal site the shim falls back to `fetch`, so one
+   source serves both builds.
+3. **The Blockly iframe → `srcdoc`.** `blockly_workspace.html` is inlined with its `<script src>` files
+   pasted in, and the iframe gets `srcdoc` instead of `src`. A `srcdoc` frame has the parent's origin, so
+   `frame.contentWindow.blocklyApi` keeps working. The language file (`lib/msg/<lang>.js`) is injected as
+   inline text instead of a `src`. The `?lang=…&junior=1&compact=1` query the frame reads today has to
+   arrive another way (a `data-` attribute or a global set before the scripts run).
+4. **Left out:** the lessons panel and its toolbar button (`tutorial_panel.js` stays, but the build sets a
+   flag that hides the button and never loads lesson data), the service worker and install code
+   (`offline.js` registers nothing on `file://`; the Offline mark and the ☰ status line are hidden), and
+   the offline-Python download.
+
+Everything else works unchanged from a file: projects are kept in IndexedDB between visits, **Open**
+and **Save Project** use a file picker and a download, **Test Game** runs in a sandboxed `srcdoc` frame,
+and **Export as HTML5** produces its single file as today.
+
+## Decisions (recommendation first)
+
+- **D1: hand-written Python bundler (recommended)** vs. esbuild. esbuild is more robust but adds a Node
+  binary to the build; the module shapes above are few and fixed, and a test (below) catches drift.
+- **D2: build on demand and attach to the GitHub Release (recommended)** vs. committing the file. A
+  committed 4 MB generated file would churn on every web change. The Release workflow (or the publish
+  workflow) runs the script; a freshness test isn't needed if it is never committed.
+- **D3: all ten languages (recommended, +1.5 MB)** vs. English only. The language menu is a headline
+  feature for this audience.
+- **D4: keep Blockly's sounds and icons as `data:` URLs (recommended, ~60 KB)** vs. `sounds: false`.
+- **D5: no offline Python.** A game that uses Python still loads Pyodide from the internet when the
+  student presses Test Game (as the site does without the opt-in). Embedding 14 MB would quadruple the
+  file for the few projects that use Python.
+
+## What has to be checked first (S0, a throwaway spike)
+
+These are browser behaviours on `file://` that the design rests on. Check each in Chromium **and**
+Firefox with a small hand-made file before building anything:
+
+1. IndexedDB opens and keeps data between visits. Chromium stores it under the `file://` origin. Firefox
+   gives each file its own origin: drafts will be kept per file path, so a copy of the file on another
+   drive starts empty. That is acceptable but must be said in the guide.
+2. A `srcdoc` iframe created by a `file://` page can be reached through `contentWindow` in both browsers.
+3. The sandboxed Test Game `srcdoc` frame can load Pyodide from the CDN (origin `null`).
+4. Downloads (`a[download]` + blob URL) and `<input type=file>` work from `file://`.
+5. Keyboard focus moving between the page and the Blockly frame behaves as on the site.
+
+If 1 or 2 fails in a browser, the plan changes (e.g. Blockly moved out of the iframe), so S0 comes first.
+
+## Units (one commit each)
+
+- [ ] **S0** Spike the five `file://` checks above; record results here.
+- [ ] **S1** `loadFile()` shim + change the `fetch` call sites to use it (site behaviour unchanged;
+      existing browser tests must pass).
+- [ ] **S2** A build-time flag (`window.PYGM_SINGLE_FILE`) that hides the lessons button, the Offline
+      mark and the install/status lines, and never registers the service worker.
+- [ ] **S3** Blockly frame: accept its settings without a query string and load its language from text;
+      `object_editor.js` uses `srcdoc` when the flag is set.
+- [ ] **S4** `tools/build_web_single_file.py`: module wrapping, data table, inlined Blockly frame;
+      refuses unknown module forms. Unit tests on the transform (named/default imports, `export {}`,
+      collision of private names, refusal).
+- [ ] **S5** Browser test: build the file into a temp folder, open it **as `file://`** in Chromium and
+      Firefox (Playwright, already used by the web tests), and run the core path — new project, draw a
+      sprite, add an object with a block, place it in a room, Test Game, Save Project, reload and find
+      the draft again, switch language. Mutation-check it (e.g. break one import rewrite).
+- [ ] **S6** Attach the file to releases (workflow step), short section in `docs/WEB_HOSTING.md` and the
+      Web-Editor wiki page (EN + FR, then the other languages), CHANGELOG.
+
+**Effort:** S0 is short; S1–S3 are small edits to existing code; S4–S5 are the bulk (the bundler and the
+file:// browser test). About one working session for S1–S5 if S0 comes back clean.
+
+## Risks
+
+- Every future web change must keep to the module shapes the bundler accepts; S4's refusal and S5's test
+  make a violation fail loudly rather than ship a broken file.
+- Browsers tighten `file://` rules from time to time; S5 running in CI notices when one does.
+- Drafts are per browser and (in Firefox) per file location; a student moving between computers must use
+  **Save Project**, as on the site.
