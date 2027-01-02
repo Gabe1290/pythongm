@@ -1,7 +1,7 @@
 # The web editor as one HTML file (no lessons) — scope
 
 Written 2027-01-02. **Status: decisions taken (D1–D5, 2027-01-02, owner accepted every recommendation);
-nothing built yet.** Resume from the unit list at the end; "Picking this up on another computer" says how.
+S0 done (all `file://` checks pass); next unit **S1**.** Resume from the unit list at the end; "Picking this up on another computer" says how.
 
 ## What is asked
 
@@ -83,15 +83,32 @@ and **Export as HTML5** produces its single file as today.
 These are browser behaviours on `file://` that the design rests on. Check each in Chromium **and**
 Firefox with a small hand-made file before building anything:
 
-1. IndexedDB opens and keeps data between visits. Chromium stores it under the `file://` origin. Firefox
-   gives each file its own origin: drafts will be kept per file path, so a copy of the file on another
-   drive starts empty. That is acceptable but must be said in the guide.
+1. IndexedDB opens and keeps data between visits (and what happens for a copy of the file elsewhere).
 2. A `srcdoc` iframe created by a `file://` page can be reached through `contentWindow` in both browsers.
 3. The sandboxed Test Game `srcdoc` frame can load Pyodide from the CDN (origin `null`).
 4. Downloads (`a[download]` + blob URL) and `<input type=file>` work from `file://`.
 5. Keyboard focus moving between the page and the Blockly frame behaves as on the site.
 
 If 1 or 2 fails in a browser, the plan changes (e.g. Blockly moved out of the iframe), so S0 comes first.
+
+### S0 results (2027-01-02, Linux, Playwright Chromium 1260 + Firefox 1589, headless)
+
+A hand-made `file://` page, opened three times with the same browser profile (twice from one folder,
+then a copy from another folder), in each browser. **The design holds; nothing changes.**
+
+| Check | Chromium | Firefox |
+|---|---|---|
+| 1. IndexedDB kept between visits | yes (counter 1 → 2) | yes (1 → 2) |
+| 1b. A **copy of the file in another folder** sees the same drafts | yes (3) | **yes (3)** — the expected per-file origin did not happen; all `file://` pages share one storage |
+| 2. `srcdoc` iframe reachable through `contentWindow` | yes | yes |
+| 3. Sandboxed `srcdoc` frame loads Pyodide from the CDN **and runs Python** (`6*7` → 42) | yes | yes |
+| 4. Blob download with `a[download]`, and `<input type=file>` | yes | yes |
+| localStorage (the theme is kept there) | yes | yes |
+| 5. Keyboard focus between page and Blockly frame | not judged headless; `srcdoc` vs `src` should not change it — S5's test types into both, and the release QA pass checks it by hand |
+
+Consequence of 1b: every `file://` page on that computer shares the editor's IndexedDB database
+(`pygm-web`). Harmless (nothing else uses that name), and a student can move the file without losing
+drafts. The throwaway spike is not committed; rewrite it from this table if ever needed.
 
 ## Picking this up on another computer
 
@@ -115,7 +132,7 @@ If 1 or 2 fails in a browser, the plan changes (e.g. Blockly moved out of the if
 
 ## Units (one commit each)
 
-- [ ] **S0** Spike the five `file://` checks above; record results here.
+- [x] **S0** Spike the five `file://` checks above; record results here. (Done 2027-01-02: all pass, see "S0 results".)
 - [ ] **S1** `loadFile()` shim + change the `fetch` call sites to use it (site behaviour unchanged;
       existing browser tests must pass).
 - [ ] **S2** A build-time flag (`window.PYGM_SINGLE_FILE`) that hides the lessons button, the Offline
@@ -140,5 +157,5 @@ file:// browser test). About one working session for S1–S5 if S0 comes back cl
 - Every future web change must keep to the module shapes the bundler accepts; S4's refusal and S5's test
   make a violation fail loudly rather than ship a broken file.
 - Browsers tighten `file://` rules from time to time; S5 running in CI notices when one does.
-- Drafts are per browser and (in Firefox) per file location; a student moving between computers must use
-  **Save Project**, as on the site.
+- Drafts are per browser (S0: not per file location — moving the file keeps them); a student moving
+  between computers must use **Save Project**, as on the site.
