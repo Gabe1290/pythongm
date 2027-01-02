@@ -475,7 +475,8 @@ def test_lesson_4_breakout(site, tmp_path, browser_page):
 
     # Play: score and lives, then the last life: the message, the high score and Game Over, and the game stops
     dialogs = []
-    page.on("dialog", lambda d: (dialogs.append(d.message), d.accept()))
+    # The high-score table asks for a name (engine.js show_highscore, 2027-01-01): type one in
+    page.on("dialog", lambda d: (dialogs.append(d.message), d.accept("Ada" if d.type == "prompt" else None)))
     page.click("#play")
     page.wait_for_selector("#game iframe")
     game = page.locator("#game iframe").element_handle().content_frame()
@@ -484,7 +485,7 @@ def test_lesson_4_breakout(site, tmp_path, browser_page):
         const ball = game.currentRoom.instances.find((i) => i.objectName === 'obj_ball' || i.name === 'obj_ball');
         ball.x = 100; ball.y = 452; }""")
     game.wait_for_function("game.running === false", timeout=10000)
-    assert dialogs == ["Game Over!", "High Score: 40", "Game Over"], dialogs
+    assert dialogs == ["Game Over!", "Enter your name:", "High Scores\n\n1. Ada - 40  <", "Game Over"], dialogs
     assert page.locator("#console li[data-level=error]").all_inner_texts() == []
     page.click("#stop")
 
