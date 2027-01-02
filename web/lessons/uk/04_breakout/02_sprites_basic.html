@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 1: Зображення</h1>
+
+    <p>Почнімо новий проєкт і додаймо в нього зображення уроку.</p>
+
+    <h2>Створіть новий проєкт</h2>
+    <div class="step">
+        Натисніть <span class="ui">Новий проєкт</span> і назвіть його <code>Breakout</code>.
+    </div>
+
+    <h2>Додайте зображення</h2>
+    <div class="step">
+        Натисніть <span class="ui">Додати зображення уроку</span> вгорі цієї панелі. У групі
+        <strong>Спрайти</strong> з'являться вісім спрайтів:
+        <table>
+            <tr><th>Спрайт</th><th>Розмір</th><th>Для чого</th></tr>
+            <tr><td><code>spr_ball</code></td><td>16&times;16</td><td>М'яч</td></tr>
+            <tr><td><code>spr_paddle</code></td><td>64&times;16</td><td>Ракетка</td></tr>
+            <tr><td><code>spr_wall</code></td><td>32&times;32</td><td>Стіни</td></tr>
+            <tr><td><code>spr_death_zone</code></td><td>32&times;32</td><td>Зона під ракеткою (у грі невидима)</td></tr>
+            <tr><td><code>spr_brick_red</code>, <code>spr_brick_orange</code>,
+                <code>spr_brick_yellow</code>, <code>spr_brick_green</code></td><td>32&times;16</td><td>Цеглини (етапи 2 і 3)</td></tr>
+        </table>
+    </div>
+
+    <div class="info">
+        <strong>Ваші зображення:</strong> <span class="ui">Імпорт зображень або звуків</span> додає як спрайт будь-який файл PNG,
+        GIF або BMP. Спрайт можна й намалювати тут: <strong>+</strong> біля групи
+        <strong>Спрайти</strong>, потім <span class="ui">Намалювати новий спрайт</span>.
+    </div>
+
+    <div class="info">
+        Натисніть <span class="ui">Далі</span>, щоб створити об'єкти й запрограмувати ракетку та м'яч.
+    </div>
+</body>
+</html>

@@ -119,7 +119,7 @@ def test_every_interface_word_is_the_editors_own(lang):
 GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau"), "de": ("Bearbeiten", "Neu"),
         "es": ("Editar", "Nuevo"), "it": ("Modifica", "Nuovo"), "pl": ("Edytuj", "Nowy"),
         "pt": ("Editar", "Novo"), "ru": ("Изменить", "Создать"),
-        "sl": ("Uredi", "Nov")}
+        "sl": ("Uredi", "Nov"), "uk": ("Змінити", "Створити")}
 TOOLBAR = ("newProject", "open", "save", "play", "stop", "exportGame", "importFiles", "lessons", "menu", "theme")
 
 
@@ -180,6 +180,7 @@ def test_the_toolbox_record_covers_every_lesson_language():
     assert set(TOOLBOX["pt"]) == _drawers("pt") - {"Meus blocos"}
     assert set(TOOLBOX["ru"]) == _drawers("ru") - {"Мои блоки"}
     assert set(TOOLBOX["sl"]) == _drawers("sl") - {"Moji bloki"}
+    assert set(TOOLBOX["uk"]) == _drawers("uk") - {"Мої Блоки"}
 
 
 def test_the_word_checks_catch_a_wrong_word():
@@ -339,6 +340,15 @@ def test_slovenian_keeps_its_letters():
         text = re.sub(r"<code>.*?</code>", "", re.sub(r"(?s)<style>.*?</style>", "", html))
         assert not _slovenian_stripped(text), (folder, page, _slovenian_stripped(text))
         assert re.search("[čšž]", html, re.I), (folder, page)
+
+
+def test_ukrainian_is_written_in_ukrainian():
+    assert _latin_words("<p>Натисніть <code>obj_ball</code> Save</p>") == ["Save"]
+    for folder, page, html in _pages("uk"):
+        body = re.sub(r"(?s).*?<body>", "", html, count=1)
+        assert not _latin_words(body), (folder, page, _latin_words(body))
+        assert not re.findall("[ыэъёЫЭЪЁ]", body), (folder, page)   # Russian letters: text left untranslated
+        assert re.search("[іїєІЇЄ]", body), (folder, page)
 
 
 def test_the_panel_data_marks_web_lessons():

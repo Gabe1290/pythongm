@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 1: Об'єкти, ракетка й м'яч</h1>
+
+    <p>Створімо об'єкти гри й запрограмуймо їх, щоб незабаром перевірити гру!</p>
+
+    <h2>Створіть об'єкти</h2>
+    <p>Нам потрібні два різні види стін, щоб м'яч знав, у який бік відскакувати.</p>
+    <div class="step">
+        Натисніть п'ять разів <strong>+</strong> біля групи <strong>Об'єкти</strong>, щоб створити ці об'єкти.
+        Потім натисніть на кожен у списку ліворуч і налаштуйте його над його блоками:
+        <ol>
+            <li><code>obj_wall_side</code> &mdash; Спрайт <code>spr_wall</code>, позначте <span class="ui">Твердий</span></li>
+            <li><code>obj_wall_top</code> &mdash; Спрайт <code>spr_wall</code>, позначте <span class="ui">Твердий</span></li>
+            <li><code>obj_paddle</code> &mdash; Спрайт <code>spr_paddle</code>, позначте <span class="ui">Твердий</span></li>
+            <li><code>obj_ball</code> &mdash; Спрайт <code>spr_ball</code>, прапорець <span class="ui">Твердий</span> залиште <strong>знятим</strong></li>
+            <li><code>obj_death_zone</code> &mdash; Спрайт <code>spr_death_zone</code>, зніміть позначку <span class="ui">Видимий</span></li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Навіщо два види стін?</strong> Коли м'яч влучає в бічну стіну, він обертає свій
+        горизонтальний напрямок. Коли влучає у верхню стіну, обертає вертикальний напрямок.
+        Із двома об'єктами ми можемо запрограмувати ці відскоки по-різному!
+    </div>
+
+    <h2>Запрограмуйте ракетку</h2>
+    <div class="step">
+        Натисніть на <code>obj_paddle</code> у списку ліворуч і додайте ці блоки:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Клавіатура: Стрілка вліво (утримується)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Встановити горизонтальну швидкість на <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Клавіатура: Стрілка вправо (утримується)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Встановити горизонтальну швидкість на <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Клавіатура: Жодної клавіші</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Зупинити рух</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Зупинити рух</span>
+        </div>
+        <ul>
+            <li>Блоки подій є в шухляді <span class="cat">Події</span>; клавішу або об'єкт виберіть у блоці</li>
+            <li><strong>встановити горизонтальну швидкість</strong> і <strong>зупинити рух</strong> є в шухляді
+                <span class="cat">Рух</span> (від'ємне число = ліворуч)</li>
+        </ul>
+        <div class="highlight">Тепер у вас має бути <strong>4 блоки подій</strong>.</div>
+    </div>
+
+    <h2>Запрограмуйте м'яч</h2>
+    <div class="step">
+        Натисніть на <code>obj_ball</code> і додайте ці блоки:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Коли створено</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Встановити горизонтальну швидкість на <span class="num">3</span></span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Встановити вертикальну швидкість на <span class="num">-3</span></span>
+        </div>
+        Коли задано обидві швидкості, м'яч рухається навскоси вгору (від'ємна вертикальна швидкість = вгору).
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_wall_side</span><br>
+            <span class="block b-motion indent" data-block="reverse_horizontal">Обернути горизонтальний рух</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_wall_top</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Обернути вертикальний рух</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_paddle</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Обернути вертикальний рух</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_death_zone</span><br>
+            <span class="block b-motion indent" data-block="move_jump_to">Стрибнути до x: <span class="num">320</span> y: <span class="num">100</span></span>
+        </div>
+        <ul>
+            <li><strong>Обернути горизонтальний рух</strong>, <strong>Обернути вертикальний рух</strong> і
+                <strong>Стрибнути до</strong> є в шухляді <span class="cat">Рух</span></li>
+            <li>Коли м'яч падає в зону смерті, він повертається над ракетку. Життя ми додамо пізніше!</li>
+        </ul>
+        <div class="highlight">Тепер у вас має бути <strong>5 блоків подій</strong>.</div>
+    </div>
+
+    <div class="info">
+        Натисніть <span class="ui">Далі</span>, щоб створити кімнату й зіграти!
+    </div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 1: Ракетки й м'яч, що відскакує</h1>
+
+    <p>Створімо все, що потрібно для справжньої партії в Pong!</p>
+
+    <h2>Створіть новий проєкт</h2>
+    <div class="step">
+        Натисніть <span class="ui">Новий проєкт</span> і назвіть його <code>Pong</code>.
+    </div>
+
+    <h2>Додайте зображення</h2>
+    <div class="step">
+        <ol>
+            <li>Натисніть <span class="ui">Додати зображення уроку</span> вгорі цієї панелі:
+                <code>spr_ball</code>, <code>spr_paddle</code>, <code>spr_wall</code> і
+                <code>spr_goal</code> з'являться в групі <strong>Спрайти</strong> (<code>spr_goal</code>
+                знадобиться на етапі 2).</li>
+            <li>Натисніть на <code>spr_ball</code> у списку ліворуч, потім виберіть
+                <span class="ui">Лівий верхній кут</span> у розділі <span class="ui">Початок</span>, щоб помістити початок зображення в лівий верхній кут.
+                Закрийте його вкладку кнопкою <strong>×</strong>.</li>
+            <li>Зробіть те саме для <code>spr_paddle</code>, <code>spr_wall</code> і <code>spr_goal</code>.</li>
+        </ol>
+    </div>
+
+    <h2>Створіть об'єкти</h2>
+    <div class="step">
+        Натисніть чотири рази <strong>+</strong> біля групи <strong>Об'єкти</strong>, щоб створити ці об'єкти.
+        Потім натисніть на кожен у списку ліворуч і налаштуйте його над його блоками:
+        <ol>
+            <li><code>obj_wall</code> &mdash; Спрайт <code>spr_wall</code>, позначте <span class="ui">Твердий</span></li>
+            <li><code>obj_paddle_left</code> &mdash; Спрайт <code>spr_paddle</code>, позначте <span class="ui">Твердий</span></li>
+            <li><code>obj_paddle_right</code> &mdash; Спрайт <code>spr_paddle</code>, позначте <span class="ui">Твердий</span></li>
+            <li><code>obj_ball</code> &mdash; Спрайт <code>spr_ball</code>, прапорець <span class="ui">Твердий</span> залиште <strong>знятим</strong></li>
+        </ol>
+    </div>
+
+    <h2>Запрограмуйте ліву ракетку (гравець 1: W/S)</h2>
+    <div class="step">
+        Натисніть на <code>obj_paddle_left</code> у списку ліворуч і додайте ці блоки:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Клавіатура: W (утримується)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Встановити вертикальну швидкість на <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Клавіатура: S (утримується)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Встановити вертикальну швидкість на <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Клавіатура: Жодної клавіші</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Зупинити рух</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Зупинити рух</span>
+        </div>
+        <ul>
+            <li><strong>Клавіатура (утримується)</strong>, <strong>Клавіатура: Жодної клавіші</strong> і
+                <strong>Коли зіткнення з</strong> є в шухляді <span class="cat">Події</span>; клавішу
+                або об'єкт виберіть у блоці</li>
+            <li><strong>встановити вертикальну швидкість</strong> і <strong>зупинити рух</strong> є в шухляді
+                <span class="cat">Рух</span> (від'ємне число = вгору)</li>
+        </ul>
+    </div>
+
+    <h2>Запрограмуйте праву ракетку (гравець 2: стрілки)</h2>
+    <div class="step">
+        Натисніть на <code>obj_paddle_right</code> і додайте ті самі блоки з іншими клавішами:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Клавіатура: Стрілка вгору (утримується)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Встановити вертикальну швидкість на <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Клавіатура: Стрілка вниз (утримується)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Встановити вертикальну швидкість на <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Клавіатура: Жодної клавіші</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Зупинити рух</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Зупинити рух</span>
+        </div>
+    </div>
+
+    <h2>Запрограмуйте м'яч</h2>
+    <div class="step">
+        Натисніть на <code>obj_ball</code> і додайте ці блоки:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Коли створено</span><br>
+            <span class="block b-motion indent" data-block="move_direction">Рухатись або кут <span class="num">45</span> зі швидкістю <span class="num">6</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_wall</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Відскок</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_paddle_left</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Відскок</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_paddle_right</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Відскок</span>
+        </div>
+        <ul>
+            <li><strong>Рухатись</strong> і <strong>Відскок</strong> є в шухляді <span class="cat">Рух</span></li>
+            <li>Блок <strong>Рухатись</strong> має сітку стрілок з позначеною стрілкою вправо:
+                <strong>зніміть позначку</strong>, введіть <code>45</code> у поле <strong>або кут</strong> і
+                <code>6</code> як швидкість. 45 означає вгору й праворуч.</li>
+        </ul>
+    </div>
+
+    <h2>Підготуйте кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Натисніть на <code>room0</code> у списку ліворуч, потім на <span class="ui">Перейменувати</span> на панелі <strong>Властивості</strong> праворуч і назвіть її <code>room_pong</code></li>
+            <li>Натисніть на <code>room_pong</code> у списку ліворуч</li>
+            <li>На панелі <strong>Властивості</strong> праворуч задайте <strong>Ширина</strong> <code>640</code> і <strong>Висота</strong> <code>480</code></li>
+            <li>Виберіть <code>obj_wall</code> у списку <strong>Об'єкт</strong>. Утримуючи кнопку миші,
+                проведіть уздовж <strong>верхнього краю</strong>, потім уздовж <strong>нижнього краю</strong>:
+                у кожну клітинку сітки стане стіна. Якщо кімнату видно не повністю, прокрутіть її вбік
+                і проведіть уздовж решти краю</li>
+            <li>Виберіть <code>obj_paddle_left</code> і натисніть біля лівого краю, на середині висоти</li>
+            <li>Виберіть <code>obj_paddle_right</code> і натисніть біля правого краю, на середині висоти</li>
+            <li>Виберіть <code>obj_ball</code> і натисніть у центрі кімнати</li>
+        </ol>
+        Якщо стіна стала не туди, натисніть <span class="ui">Гумка</span>, а потім на стіну, або клацніть по стіні правою кнопкою миші.
+    </div>
+
+    <pre>
++--[СТІНА СТІНА СТІНА СТІНА СТІНА]--+
+|                                    |
+|  [Г1]                       [Г2]  |
+|  [  ]         (o)           [  ]  |
+|  [  ]                       [  ]  |
+|                                    |
++--[СТІНА СТІНА СТІНА СТІНА СТІНА]--+</pre>
+
+    <h2>Перевірте гру!</h2>
+    <div class="success">
+        Натисніть ▶ <span class="ui">Тестувати гру</span>!
+        <ul>
+            <li><strong>Гравець 1:</strong> W (вгору) і S (вниз)</li>
+            <li><strong>Гравець 2:</strong> стрілка вгору і стрілка вниз
+                (якщо нічого не відбувається, клацніть один раз усередині гри)</li>
+            <li>М'яч відскакує від стін і ракеток</li>
+            <li>М'яч вилітає за бічні краї &mdash; зараз додамо ворота!</li>
+            <li>Коли закінчите, натисніть ■ <span class="ui">Стоп</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть <span class="ui">Далі</span>, щоб додати ворота й очки.
+    </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Етап 4: Останні штрихи</h1>
+
+    <p>Додаймо кілька деталей, щоб гра виглядала завершеною!</p>
+
+    <h2>Утримайте гравця на екрані</h2>
+    <div class="step">
+        Натисніть на <code>obj_player</code> у списку ліворуч і додайте подію
+        <strong>Кожен крок</strong> (із шухляди <span class="cat">Події</span>) з двома перевірками:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_step">Кожен крок</span><br>
+            <span class="block b-control indent" data-block="if_condition">Якщо моя позиція x &lt; <span class="num">0</span> тоді</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Задати змінну &nbsp;Змінна: x &nbsp;Значення: 0</span><br>
+            <span class="block b-control indent" data-block="if_condition">Якщо моя позиція x &gt; <span class="num">608</span> тоді</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Задати змінну &nbsp;Змінна: x &nbsp;Значення: 608</span>
+        </div>
+        <ul>
+            <li>Блок <strong>Якщо</strong> є в шухляді <span class="cat">Керування</span>. Виберіть
+                <strong>моя позиція</strong> у його першому списку, потім <strong>x</strong>, знак
+                (<code>&lt;</code> або <code>&gt;</code>) і число.</li>
+            <li><strong>Задати змінну</strong> є в шухляді <span class="cat">Змінні</span>: введіть
+                <code>x</code> як змінну і те саме число як значення.</li>
+            <li>608 = ширина кімнати 640 &minus; ширина спрайта 32. Це працює, тому що початок перебуває
+                в лівому верхньому куті (етап 1).</li>
+        </ul>
+        Так гравець не зможе вийти за екран.
+    </div>
+
+    <h2>Виберіть колір фону</h2>
+    <div class="step">
+        Відкрийте <code>room_game</code> (натисніть на неї в списку ліворуч), натисніть на поле
+        <strong>Колір фону</strong> на панелі <strong>Властивості</strong> і виберіть синій колір нічного неба (наприклад,
+        <code>#101030</code>) або інший колір, який вам подобається.
+    </div>
+
+    <div class="success">
+        <strong>Вітаємо!</strong><br>
+        Ваша перша гра готова! Натисніть ▶ <span class="ui">Тестувати гру</span> і спіймайте якомога більше зірок!
+        Потім збережіть копію кнопкою <span class="ui">Зберегти проєкт</span>.
+    </div>
+
+    <h2>Ідеї для завдань</h2>
+    <div class="info">
+        Хочете більшого? Спробуйте ці ідеї:
+        <ul>
+            <li>Додайте життя &mdash; життя втрачається, коли зірка долітає донизу</li>
+            <li>Нехай зірки падають швидше, коли рахунок зростає</li>
+            <li>Додайте зірки різних кольорів, які коштують різну кількість очок</li>
+            <li>Додайте «злий» об'єкт (бомбу), який завершує гру, якщо його спіймати</li>
+            <li>Додайте звук, коли зірку спіймано (<span class="ui">Імпорт зображень або звуків</span>,
+                потім блок із шухляди <span class="cat">Звук</span>)</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>Що далі?</strong> Виберіть <strong>Класичний Pong</strong> у списку
+        вгорі цієї панелі.
+    </div>
+</body>
+</html>

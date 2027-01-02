@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 3: Показ рахунку</h1>
+
+    <p>Додаймо контролер гри, який починає рахунок з нуля і показує його на екрані.</p>
+
+    <h2>Створіть контролер рахунку</h2>
+    <div class="step">
+        <ol>
+            <li>Натисніть <strong>+</strong> біля групи <strong>Об'єкти</strong> і назвіть його <code>obj_score</code></li>
+            <li><strong>Спрайт не потрібен</strong>: цей об'єкт лише виводить текст</li>
+        </ol>
+    </div>
+
+    <h2>Почніть рахунок з нуля</h2>
+    <div class="step">
+        Натисніть на <code>obj_score</code> у списку ліворуч і додайте:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Коли створено</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Задати змінну Змінна: p1score Значення: <span class="num">0</span> Область: глобальна Відносно: ні</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Задати змінну Змінна: p2score Значення: <span class="num">0</span> Область: глобальна Відносно: ні</span>
+        </div>
+        Цього разу залиште <strong>Відносно</strong> без позначки: рахунок <em>встановлюється</em> на 0.
+    </div>
+
+    <h2>Виведіть рахунок на екран</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Коли малювати</span><br>
+            <span class="block b-looks indent" data-block="custom_set_draw_color">Задати колір малювання Колір: #ffffff</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Малювати текст Гравець 1: в x: <span class="num">10</span> y: <span class="num">40</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Намалювати змінну X: <span class="num">100</span> Y: <span class="num">40</span> Змінна: global.p1score</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Малювати текст Гравець 2: в x: <span class="num">10</span> y: <span class="num">60</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Намалювати змінну X: <span class="num">100</span> Y: <span class="num">60</span> Змінна: global.p2score</span>
+        </div>
+        <ul>
+            <li><strong>Коли малювати</strong> є в шухляді <span class="cat">Події</span></li>
+            <li><strong>Задати колір малювання</strong>, <strong>Малювати текст</strong> і <strong>Намалювати змінну</strong>
+                є в шухляді <span class="cat">Вигляд</span></li>
+            <li>Як колір введіть <code>#ffffff</code> (білий): чорного тексту в чорній кімнаті не було б видно</li>
+            <li>У блоці <strong>Намалювати змінну</strong> введіть повну назву, <code>global.p1score</code></li>
+        </ul>
+    </div>
+
+    <h2>Поставте його в кімнату</h2>
+    <div class="step">
+        Натисніть на <code>room_pong</code>, виберіть <code>obj_score</code> у списку <strong>Об'єкт</strong> і
+        натисніть будь-де (у нього немає спрайта, він лише виводить текст).
+    </div>
+
+    <h2>Вітаємо! Перевірте готову гру!</h2>
+    <div class="success">
+        Натисніть ▶ <span class="ui">Тестувати гру</span>!
+        <ul>
+            <li><strong>Гравець 1:</strong> W (вгору) і S (вниз)</li>
+            <li><strong>Гравець 2:</strong> стрілка вгору і стрілка вниз</li>
+            <li>Рахунок показано в лівому верхньому куті</li>
+            <li>Якщо ви пропустите м'яч, очко отримає суперник!</li>
+        </ul>
+        Збережіть гру: натисніть <span class="ui">Зберегти проєкт</span>.
+    </div>
+
+    <div class="challenge">
+        <strong>Ідеї для завдань:</strong>
+        <ul>
+            <li>Нехай м'яч прискорюється після кожного обміну ударами</li>
+            <li>Завершіть гру, коли гравець набере 10 очок</li>
+            <li>Додайте центральну лінію</li>
+            <li>Нехай кут м'яча залежить від того, де він влучає в ракетку</li>
+        </ul>
+    </div>
+</body>
+</html>

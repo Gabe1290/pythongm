@@ -61,7 +61,7 @@ Um tablet mantém o layout do computador, com botões maiores. Construir um jogo
 | **Fontes** | O **+** ao lado de Fontes cria uma fonte; um clique abre uma: *Família da fonte*, *Tamanho* (de 4 a 200), *Negrito* e *Itálico*, com uma linha de exemplo. Uma fonte indica uma fonte instalada no computador, como no editor de fontes do desktop; renomeá-la também a renomeia em *Definir fonte de desenho*. |
 | **▶ Testar Jogo** | Roda o jogo no meio da página, com suas últimas alterações, mesmo as não salvas (F5 dentro de um editor faz o mesmo). *Parar* o encerra. |
 | **Exportar como HTML5…** | Baixa o jogo como um único arquivo `.html`: qualquer pessoa pode abri-lo em um navegador para jogar, sem PyGameMaker. É o mesmo arquivo que a exportação HTML5 do desktop cria. |
-| **Tutoriais** | Os quatro primeiros tutoriais, ao lado do editor, com um botão *Adicionar as imagens desta lição*. Em inglês, francês, alemão, espanhol, italiano, polonês, português, russo e esloveno eles são escritos para o próprio editor web: cada passo diz seus botões e as gavetas de blocos. Nos outros idiomas as lições são as do desktop, com uma nota que diz como os seus passos são feitos aqui. |
+| **Tutoriais** | Os quatro primeiros tutoriais, ao lado do editor, com um botão *Adicionar as imagens desta lição*. Nos dez idiomas do editor eles são escritos para o próprio editor web: cada passo diz seus botões e as gavetas de blocos. |
 | **Idioma** | No menu ☰: English, Français, Deutsch, Español, Italiano, Polski, Português, Русский, Slovenščina, Українська. |
 | **Tema** | No menu ☰: *Padrão*, *Claro* ou *Escuro*, os três do desktop. Enquanto nenhum for escolhido, o editor segue a configuração clara ou escura do computador; a escolha fica guardada neste navegador. |
 

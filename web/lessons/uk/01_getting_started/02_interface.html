@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        h3 { color: #34495e; font-size: 14px; }
+        .panel { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .panel-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <h2>Редактор</h2>
+    <p>Сторінка влаштована так само, як PyGameMaker для комп'ютера: панель інструментів угорі, ваш проєкт
+      ліворуч, редактори посередині, властивості вибраного праворуч і ця
+      панель посібників біля самого правого краю. Рядок стану внизу показує, що щойно відбулося.</p>
+
+    <div class="panel">
+      <div class="panel-title">1. Панель інструментів</div>
+      <p>Кнопки вгорі — це маленькі зображення. Наведіть на кнопку мишу, щоб побачити її назву.</p>
+      <ul>
+        <li><span class="ui">Новий проєкт</span> (чистий аркуш) починає порожній проєкт.</li>
+        <li><span class="ui">Відкрити проєкт</span> (тека) відкриває проєкт <code>.zip</code>, збережений раніше.</li>
+        <li><span class="ui">Зберегти проєкт</span> (дискета) завантажує ваш проєкт одним файлом <code>.zip</code>.</li>
+        <li>▶ <span class="ui">Тестувати гру</span> (зелений трикутник) запускає гру на сторінці;
+          ■ <span class="ui">Стоп</span> (червоний квадрат) її зупиняє.</li>
+        <li><span class="ui">Експорт у HTML5…</span> (зелена галочка) створює файл, у який будь-хто може грати в браузері.</li>
+        <li><span class="ui">Імпорт зображень або звуків</span> додає ваші файли до проєкту.</li>
+        <li><span class="ui">Посібники</span> (розгорнута книга) відкриває цю панель.</li>
+      </ul>
+      <p><span class="ui">Меню</span> біля самого правого краю (три смужки) дає змогу вибрати мову
+        (<span class="ui">Мова</span>) і колірну тему (<span class="ui">Тема</span>: світлі або темні кольори).</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">2. Ваш проєкт, ліворуч</div>
+      <p>Список ліворуч показує ваш проєкт за видами: <strong>Спрайти</strong> (зображення),
+        <strong>Звуки</strong>, <strong>Фони</strong>, <strong>Об'єкти</strong> (предмети й персонажі
+        гри разом з їхньою поведінкою) та <strong>Кімнати</strong> (рівні). Маленький трикутник згортає
+        або розгортає кожен вид.</p>
+      <p><strong>+</strong> біля групи <strong>Об'єкти</strong> або <strong>Кімнати</strong> створює новий
+        елемент; біля групи <strong>Спрайти</strong> або <strong>Фони</strong> дає змогу намалювати зображення
+        або імпортувати його. Натисніть на назву, щоб відкрити елемент.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">3. Редактори, посередині</div>
+      <p>Усе, що ви відкриваєте, отримує вкладку поруч із вкладкою <span class="ui">Ласкаво просимо</span>:</p>
+      <ul>
+        <li><strong>Об'єкт</strong> показує свій спрайт і налаштування, а під ними — свої блоки.
+          <span class="ui">Блоки</span> і <span class="ui">Список</span> показують ту саму
+          поведінку двома способами.</li>
+        <li><strong>Кімната</strong> показує рівень: виберіть об'єкт і натисніть, щоб поставити його.</li>
+        <li><strong>Спрайт</strong> або <strong>фон</strong> показує своє зображення разом з інструментами
+          малювання.</li>
+      </ul>
+      <p>Натисніть на вкладку, щоб повернутися до неї; <strong>×</strong> на вкладці закриває її.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">4. Властивості, праворуч</div>
+      <p>Панель <strong>Властивості</strong> показує те, що ви вибрали в списку: назву й вид,
+        попередній перегляд і кнопки <span class="ui">Перейменувати</span> та <span class="ui">Видалити</span>. Поки кімната
+        відкрита, тут задаються її розмір і колір фону.</p>
+    </div>
+
+    <div class="highlight"> <strong>Ваша робота зберігається:</strong> поки ви працюєте, проєкт
+      залишається в цьому браузері, навіть якщо закрити сторінку. Щоб зробити копію або перенести його на
+      інший комп'ютер, використовуйте <span class="ui">Зберегти проєкт</span>. </div>
+</body>
+</html>

@@ -541,41 +541,44 @@
    {
     "folder": "01_getting_started",
     "title": "Початок роботи",
-    "description": "Вивчіть основи IDE PyGameMaker",
+    "description": "Ознайомтеся з основами веб-редактора PyGameMaker",
     "pages": [
      "01_welcome.html",
      "02_interface.html",
      "03_first_project.html",
      "04_next_steps.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "02_first_game",
     "title": "Ваша перша гра",
-    "description": "Створіть просту гру, у якій ви ловите зірки, що падають",
+    "description": "Створіть просту гру, у якій треба ловити зірки, що падають",
     "pages": [
      "01_introduction.html",
      "02_moving_player.html",
      "03_falling_stars.html",
      "04_scoring.html",
      "05_finishing.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "03_pong",
     "title": "Класичний Pong",
-    "description": "Створіть класичну гру Pong для двох гравців",
+    "description": "Створіть класичну аркадну гру Pong для двох гравців",
     "pages": [
      "01_introduction.html",
      "02_paddles_and_ball.html",
      "03_goals_and_scoring.html",
      "04_score_display.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "04_breakout",
     "title": "Breakout: Розбивач Цегли",
-    "description": "Створіть класичну аркадну гру з розбиванням цегли",
+    "description": "Зберіть класичну аркадну гру, у якій треба розбивати цеглини",
     "pages": [
      "01_introduction.html",
      "02_sprites_basic.html",
@@ -584,7 +587,8 @@
      "05_first_bricks.html",
      "06_more_bricks.html",
      "07_game_controller.html"
-    ]
+    ],
+    "web": true
    }
   ],
   "zh": [

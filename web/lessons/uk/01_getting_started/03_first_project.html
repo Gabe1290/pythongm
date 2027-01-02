@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .step { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .step-number { display: inline-block; background-color: #3498db; color: white; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; }
+        .step-title { font-weight: bold; color: #2c3e50; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <h1>Ваш перший проєкт</h1>
+
+    <p>Зберімо невеликий проєкт крок за кроком.</p>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <span class="step-title">Створіть новий проєкт</span>
+        <p>Натисніть <span class="ui">Новий проєкт</span> і введіть назву, наприклад
+        <code>first_game</code>. Використовуйте літери, цифри та <code>_</code>, без пробілів.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <span class="step-title">Додайте спрайт</span>
+        <p>Спрайт — це зображення. Це вже готове: натисніть
+        <span class="ui">Додати зображення уроку</span> вгорі цієї панелі:
+        <code>spr_player</code> з'явиться в групі <strong>Спрайти</strong>.</p>
+        <p>Можна взяти й своє зображення: <span class="ui">Імпорт зображень або звуків</span>
+        або просто перетягніть файл на сторінку. Спрайт отримає назву файлу; натисніть на нього в списку ліворуч і скористайтеся
+        кнопкою <span class="ui">Перейменувати</span> на панелі <strong>Властивості</strong>, щоб назвати його <code>spr_player</code>.</p>
+        <p><strong>Якщо хочете, намалюйте його самі</strong> (не додаючи перед цим зображення уроку):
+        натисніть <strong>+</strong> біля групи <strong>Спрайти</strong>, виберіть
+        <span class="ui">Намалювати новий спрайт</span> і назвіть його <code>spr_player</code>. Малюйте інструментом
+        <span class="ui">Олівець</span>, виберіть колір (<span class="ui">Колір</span>) і використовуйте інструмент
+        <span class="ui">Заливка</span>, щоб зафарбувати замкнену фігуру. <span class="ui">Скасувати</span> прибирає
+        помилку. Малюнок зберігається під час роботи.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <span class="step-title">Створіть об'єкт</span>
+        <p>Натисніть <strong>+</strong> біля групи <strong>Об'єкти</strong> і назвіть його
+        <code>obj_player</code>.</p>
+        <p>Натисніть на <code>obj_player</code> у списку ліворуч, потім виберіть
+        <code>spr_player</code> у списку <strong>Спрайт</strong> над його блоками.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <span class="step-title">Перейменуйте кімнату</span>
+        <p>У кожному новому проєкті вже є кімната <code>room0</code>. Натисніть на неї
+        в списку ліворуч, потім на <span class="ui">Перейменувати</span> на панелі <strong>Властивості</strong> праворуч і назвіть її <code>room_game</code>.
+        Це буде перший рівень вашої гри.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <span class="step-title">Поставте об'єкт</span>
+        <p>Натисніть на <code>room_game</code> у списку ліворуч, щоб відкрити кімнату.</p>
+        <p>Виберіть <code>obj_player</code> у списку <strong>Об'єкт</strong> над кімнатою, потім
+        натисніть у кімнаті, щоб поставити його. Поставили не туди? Натисніть
+        <span class="ui">Скасувати</span> або клацніть по об'єкту правою кнопкою миші, щоб прибрати його.</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">6</span>
+        <span class="step-title">Перевірте гру</span>
+        <p>Натисніть ▶ <span class="ui">Тестувати гру</span>. Гра з'явиться на сторінці разом з поставленим
+        об'єктом! Коли закінчите, натисніть ■ <span class="ui">Стоп</span>.</p>
+    </div>
+
+    <div class="highlight"> <strong>Порада:</strong> якщо згодом гра не реагує на клавіатуру,
+      клацніть один раз усередині гри. </div>
+
+    <div class="success">
+        <strong>Вітаємо!</strong> Ваш перший проєкт PyGameMaker готовий!
+        Поки він мало що робить, але на наступних уроках ви навчитеся додавати поведінку.
+    </div>
+</body>
+</html>

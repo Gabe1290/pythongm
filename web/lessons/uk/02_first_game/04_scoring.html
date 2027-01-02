@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Етап 3: Ловимо й рахуємо очки</h1>
+
+    <p>Нехай гравець ловить зірки, отримує очки й показує рахунок!</p>
+
+    <h2>Ловіть зірки зіткненням</h2>
+    <div class="step">
+        Натисніть на <code>obj_player</code> у списку ліворуч і додайте цей новий блок події
+        (блоки руху залиште):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_star</span><br>
+            <span class="block b-variables indent" data-block="score_add">Додати до рахунку <span class="num">10</span></span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Знищити інший екземпляр</span>
+        </div>
+        Коли гравець торкається зірки:
+        <ul>
+            <li><strong>Коли зіткнення з</strong> (із шухляди <span class="cat">Події</span>): виберіть у блоці
+                <code>obj_star</code></li>
+            <li><strong>Додати до рахунку 10</strong> (із шухляди <span class="cat">Змінні</span>) &mdash; ви отримуєте 10 очок</li>
+            <li><strong>Знищити інший екземпляр</strong> (із шухляди <span class="cat">Сенсори</span>) &mdash;
+                зникає зірка, а не гравець</li>
+        </ul>
+    </div>
+
+    <h2>Покажіть рахунок</h2>
+    <p>Нам потрібен контролер гри, який покаже рахунок на екрані.</p>
+    <div class="step">
+        <ol>
+            <li>Натисніть <strong>+</strong> біля групи <strong>Об'єкти</strong> і назвіть його <code>obj_game_controller</code></li>
+            <li>Спрайт не потрібен</li>
+            <li>Натисніть на нього в списку ліворуч і додайте ці блоки:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Коли створено</span><br>
+            <span class="block b-variables indent" data-block="score_set">Встановити рахунок на <span class="num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Коли малювати</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Показати рахунок в x: <span class="num">10</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Встановити рахунок</strong> і <strong>Показати рахунок</strong> є в шухляді <span class="cat">Змінні</span>.
+    </div>
+
+    <h2>Прибирайте пропущені зірки</h2>
+    <div class="step">
+        Натисніть на <code>obj_star</code> у списку ліворуч і додайте цю подію (подію
+        <strong>Коли створено</strong> залиште):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Інша подія: За межами кімнати</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy">Знищити цей екземпляр</span>
+        </div>
+        <div class="highlight">
+            <strong>Де знайти «За межами кімнати»:</strong> це не окремий блок. Перетягніть блок
+            <strong>Інша подія</strong> із шухляди <span class="cat">Події</span>, а потім виберіть у ньому
+            <strong>За межами кімнати</strong>.
+        </div>
+        Зірки, які виходять за нижній край екрана, знищуються, тому вони не накопичуються.
+    </div>
+
+    <h2>Поставте контролер гри в кімнату</h2>
+    <div class="step">
+        Відкрийте <code>room_game</code> (натисніть на неї в списку ліворуч) і поставте
+        <code>obj_game_controller</code> будь-де в кімнаті.
+    </div>
+
+    <h2>Перевірте гру!</h2>
+    <div class="success">
+        Натисніть ▶ <span class="ui">Тестувати гру</span>!
+        <ul>
+            <li>Ловіть зірки, що падають, щоб отримувати очки</li>
+            <li>Рахунок видно в лівому верхньому куті</li>
+            <li>Пропущені зірки виходять за екран і зникають</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть <span class="ui">Далі</span>, щоб перейти до останніх штрихів і завдань.
+    </div>
+</body>
+</html>

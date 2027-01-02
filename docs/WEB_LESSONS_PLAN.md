@@ -176,3 +176,12 @@ Slovenian ones). The formal "vi" ("kliknite"), and passive or present forms wher
 <strong>Objekti</strong>", "izberite barvo (Barva)"). `tests/test_web_lessons.py` runs every check on Slovenian as
 well, plus `test_slovenian_keeps_its_letters` (no common word typed without its č, š, ž). No native speaker has
 read it.
+
+## Follow-up: Ukrainian (2027-01-02)
+
+Lessons 1–4 are written for the web editor in Ukrainian too (`web/lessons/uk/`, index titles are the desktop's
+Ukrainian ones), so all ten interface languages have them. Formal "ви"; button words in the nominative, with the
+sentence built around them ("біля групи <strong>Об'єкти</strong>", "виберіть колір (Колір)"); drawers are
+"шухляди", as on the wiki. `tests/test_web_lessons.py` runs every check on Ukrainian as well, plus
+`test_ukrainian_is_written_in_ukrainian` (no prose word in Latin letters, none of ы/э/ъ/ё, which would mean
+Russian text was left in). No native speaker has read it.

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 2: Ворота й очки</h1>
+
+    <p>М'яч вилітає за бічні краї, але ніхто не отримує очка! Додаймо невидимі ворота за кожною
+    ракеткою.</p>
+
+    <h2>Створіть об'єкти воріт</h2>
+    <div class="step">
+        <code>spr_goal</code> уже є у вашому проєкті: його додано на етапі 1.
+        <ol>
+            <li>Натисніть <strong>+</strong> біля групи <strong>Об'єкти</strong> і назвіть його <code>obj_goal_left</code>.
+                Натисніть на нього в списку ліворуч: Спрайт <code>spr_goal</code>, зніміть позначку
+                <span class="ui">Видимий</span>, позначте <span class="ui">Твердий</span></li>
+            <li>Так само створіть <code>obj_goal_right</code></li>
+        </ol>
+    </div>
+
+    <h2>Додайте м'ячу підрахунок очок</h2>
+    <div class="step">
+        Натисніть на <code>obj_ball</code> і додайте дві нові події зіткнення:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_goal_left</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Задати змінну Змінна: p2score Значення: <span class="num">1</span> Область: глобальна Відносно: так</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Перейти до стартової позиції</span>
+        </div>
+        Коли м'яч потрапляє в ліві ворота, гравець 2 отримує очко, а м'яч повертається на старт.
+
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_goal_right</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Задати змінну Змінна: p1score Значення: <span class="num">1</span> Область: глобальна Відносно: так</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Перейти до стартової позиції</span>
+        </div>
+        Коли м'яч потрапляє в праві ворота, очко отримує гравець 1.
+        <ul>
+            <li><strong>Задати змінну</strong> є в шухляді <span class="cat">Змінні</span>: введіть назву
+                змінної, значення <code>1</code>, як область виберіть <strong>глобальна</strong> і позначте
+                <strong>Відносно</strong> (так 1 <em>додається</em> до рахунку)</li>
+            <li><strong>Перейти до стартової позиції</strong> є в шухляді <span class="cat">Рух</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Що таке глобальна змінна?</strong> Вона спільна для всіх об'єктів. Будь-який об'єкт може читати
+        або змінювати <code>global.p1score</code>; контролер рахунку покаже її на етапі 3.
+    </div>
+
+    <h2>Поставте ворота в кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Натисніть на <code>room_pong</code> у списку ліворуч</li>
+            <li>Виберіть <code>obj_goal_left</code> у списку <strong>Об'єкт</strong> і проведіть уздовж
+                <strong>лівого краю</strong>, між верхньою і нижньою стінами (за лівою ракеткою)</li>
+            <li>Виберіть <code>obj_goal_right</code> і так само проведіть уздовж <strong>правого краю</strong>
+                (прокрутіть кімнату вбік, якщо його не видно)</li>
+        </ol>
+        Ворота невидимі, тому під час гри ви їх не бачите.
+    </div>
+
+    <h2>Перевірте гру!</h2>
+    <div class="success">
+        Натисніть ▶ <span class="ui">Тестувати гру</span>!
+        <ul>
+            <li>Коли м'яч пролітає повз ракетку, він повертається в центр</li>
+            <li>Очки рахуються, але їх ще не видно &mdash; зараз ми їх покажемо!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть <span class="ui">Далі</span>, щоб показати рахунок на екрані.
+    </div>
+</body>
+</html>

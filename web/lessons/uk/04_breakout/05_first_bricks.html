@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Етап 2: Перший ряд цеглин</h1>
+
+    <p>Тепер додаймо цеглини, які м'яч може розбивати! Скористаємося хитрим прийомом —
+    <strong>батьківським об'єктом</strong>, щоб пізніше, коли ми додамо цеглини інших кольорів,
+    не довелося змінювати блоки м'яча.</p>
+
+    <h2>Створіть батьківський об'єкт цеглини</h2>
+    <p>Батьківський об'єкт — це шаблон. Кожен об'єкт, у якого він є предком, під час зіткнення вважається ним.
+    Тож блоки «м'яч влучає в цеглину» ми пишемо <strong>лише один раз</strong>.</p>
+    <div class="step">
+        <ol>
+            <li>Натисніть <strong>+</strong> біля групи <strong>Об'єкти</strong> і назвіть його <code>obj_brick_parent</code></li>
+            <li><strong>Спрайт не потрібен</strong> &mdash; це лише шаблон, у грі він не з'являється</li>
+            <li>Натисніть на нього в списку ліворуч і позначте <span class="ui">Твердий</span></li>
+        </ol>
+    </div>
+
+    <h2>Створіть об'єкт червоної цеглини</h2>
+    <div class="step">
+        <ol>
+            <li>Натисніть <strong>+</strong> біля групи <strong>Об'єкти</strong> і назвіть його <code>obj_brick_red</code></li>
+            <li>Натисніть на нього в списку ліворуч і виберіть <code>spr_brick_red</code> у списку <strong>Спрайт</strong></li>
+            <li>Виберіть <code>obj_brick_parent</code> у списку <span class="ui">Предок</span></li>
+            <li>Позначте <span class="ui">Твердий</span></li>
+        </ol>
+        (<code>spr_brick_red</code> уже є у вашому проєкті: його додано на етапі 1.)
+    </div>
+
+    <div class="info">
+        <strong>Навіщо потрібен предок?</strong> Коли м'яч перевіряє зіткнення з
+        <code>obj_brick_parent</code>, він знаходить і <code>obj_brick_red</code>, і всі інші цеглини,
+        яким ми пізніше дамо того самого предка. Одна подія зіткнення діє для всіх кольорів цеглин!
+    </div>
+
+    <h2>Додайте м'ячу зіткнення з цеглинами</h2>
+    <div class="step">
+        Натисніть на <code>obj_ball</code> &mdash; ви маєте бачити свої 5 блоків подій &mdash; і додайте:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Коли зіткнення з obj_brick_parent</span><br>
+            <span class="block b-motion indent" data-block="reverse_vertical">Обернути вертикальний рух</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Знищити інший екземпляр</span><br>
+            <span class="block b-variables indent" data-block="score_add">Додати до рахунку <span class="num">10</span></span>
+        </div>
+        <ul>
+            <li><strong>Обернути вертикальний рух</strong> (у шухляді <span class="cat">Рух</span>) &mdash; м'яч відскакує назад</li>
+            <li><strong>Знищити інший екземпляр</strong> (у шухляді <span class="cat">Сенсори</span>) &mdash; знищує
+                цеглину, а не м'яч!</li>
+            <li><strong>Додати до рахунку</strong> (у шухляді <span class="cat">Змінні</span>) &mdash; ви отримуєте 10 очок</li>
+        </ul>
+        <div class="highlight">Тепер у м'яча має бути <strong>6 блоків подій</strong>.</div>
+    </div>
+
+    <div class="highlight">
+        <strong>Головне:</strong> зіткнення — з <code>obj_brick_parent</code>, а не з
+        <code>obj_brick_red</code>. Тому воно діятиме для всіх кольорів цеглин, які ми додамо пізніше!
+    </div>
+
+    <h2>Додайте цеглини в кімнату</h2>
+    <div class="step">
+        <ol>
+            <li>Натисніть на <code>room_breakout</code> у списку ліворуч</li>
+            <li>Цеглини мають висоту 16 пікселів: задайте <span class="ui">Сітка</span> над кімнатою <code>16</code></li>
+            <li>Виберіть <code>obj_brick_red</code> у списку <strong>Об'єкт</strong> і проведіть ряд на дві
+                клітинки нижче верхньої стіни, залишивши з обох кінців проміжок завширшки зі стіну. Цеглина стає
+                через кожні 32 пікселі: там, де цеглина вже є, друга не додається</li>
+        </ol>
+    </div>
+
+    <h2>Перевірте гру!</h2>
+    <div class="success">
+        Натисніть ▶ <span class="ui">Тестувати гру</span>!
+        <ul>
+            <li>М'яч має відскакувати від цеглин і знищувати їх</li>
+            <li>Кожна цеглина дає 10 очок (рахунок ви побачите на етапі 4)</li>
+            <li>Спробуйте розбити всі цеглини!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Натисніть <span class="ui">Далі</span>, щоб додати більше рядів кольорових цеглин.
+    </div>
+</body>
+</html>
