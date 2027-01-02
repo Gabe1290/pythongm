@@ -408,7 +408,8 @@ in `TODO.md`) · `MAZE_2_5D_TUTORIAL_PLAN.md` · `MAZE_3_COURSE_PLAN.md` ·
 `TUTORIAL_16_FRUIT_BASKET_PLAN.md` · `TUTORIAL_HANDOUTS_PLAN.md` ·
 `OPEN_WORK_2026-11-22.md` (all ticked) · `BLOCK_WORLD_PERF_PLAN.md` and its follow-up
 `BLOCK_WORLD_SPEED_PLAN_2026-12.md` (closed 2026-12-30: frame reuse shipped, far-away detail and
-Phase 3 measured and rejected; block_world_1 and 3 at 10 / 160, block_world_2 at 8 / 128) · `POLISH_I18N_PLAN.md` (P2.4 done
+Phase 3 measured and rejected; block_world_1 and 3 at 10 / 160, block_world_2 at 8 / 128; the
+owner kept the no-numpy decision on 2027-01-02, so this stays closed) · `POLISH_I18N_PLAN.md` (P2.4 done
 2026-12-25) ·
 `WIKI_TUTORIAL_SCREENSHOTS_PLAN.md`.
 

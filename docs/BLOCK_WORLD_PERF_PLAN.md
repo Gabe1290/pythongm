@@ -246,8 +246,10 @@ earlier passes already took the per-call overhead, and nothing cheap and pixel-i
 Only if Phases 1–2 both land and it is still short, and with a decision taken
 first, because **this is the expensive one**.
 
-- **DECIDED 2026-09-06: numpy is not going in.** The user's call, asked and
-  answered — so the "numpy-vectorised column compositing" idea carried in
+- **DECIDED 2026-09-06, REAFFIRMED 2027-01-02: numpy is not going in.** The user's
+  call, asked and answered, and asked again after the December speed plan
+  (`BLOCK_WORLD_SPEED_PLAN_2026-12.md`) found no other route to block_world_2 at
+  10 / 160: the owner kept the decision, so block_world_2 stays at 8 / 128 — so the "numpy-vectorised column compositing" idea carried in
   `TODO.md` since August is now closed, not deferred. Do not re-propose it.
   The reasoning, for anyone who meets the idea again: numpy is not installed
   here and appears nowhere in the project — not in `requirements*.txt`, not in

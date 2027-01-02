@@ -221,6 +221,14 @@ before that machine was reformatted. They apply on every machine.
   ungated and auto-generates its Blockly blocks into an always-visible
   "Audio" category; the legacy `sound_play`/`music_play`/`music_stop` block
   defs exist only to load old saved workspaces).
+- **numpy is not a dependency (decided 2026-09-06, reaffirmed 2027-01-02).** Don't
+  add it, and don't propose it again, for Block World speed or anything else
+  (`pygame.surfarray`/`sndarray` need it too). It would be a hard dependency for the IDE
+  and every exported desktop game (~15-20 MB per bundle, `PyGameMaker.spec` excludes
+  it), against the export-dependency decision below, and it would speed up only the
+  desktop while HTML5 and Kivy must stay alike. Consequence accepted: block_world_2
+  stays at view distance 8 / 128 columns. Reasoning and measurements:
+  `docs/BLOCK_WORLD_PERF_PLAN.md` ("DECIDED") and `docs/BLOCK_WORLD_SPEED_PLAN_2026-12.md` (S3, S5).
 - **Export dependency strategy (decided 2026-06-26): keep pip-based deps.**
   Native desktop/mobile export needs kivy + pyinstaller + pillow in the same
   Python that runs the IDE. A second "everything bundled" download was
