@@ -142,3 +142,12 @@ drawers and blocks from the Italian block editor (`toolbox.json` records `it`), 
 Italian ones. `tests/test_web_lessons.py` runs every check on Italian as well, plus
 `test_italian_keeps_its_accents` (accents required per lesson, not per page: the short sprite-list page has no
 accented word). The End Game box is quoted as "Game Over", as in Spanish. No native speaker has read it.
+
+## Follow-up: Polish (2027-01-02)
+
+`web/lessons/pl/` holds all four lessons in Polish, made the same way (`toolbox.json` records `pl`; lesson
+titles are the desktop's Polish ones). `tests/test_web_lessons.py` runs every check on Polish as well, plus
+`test_polish_keeps_its_diacritics` (no word with its diacritics dropped, and Polish letters on every page).
+Pages address the student with the informal "ty" and avoid gendered past-tense forms. The editor's own words
+are used even where they are unusual (rooms are "Sale" in the tree, "poziom" in the blocks). No native
+speaker has read it.

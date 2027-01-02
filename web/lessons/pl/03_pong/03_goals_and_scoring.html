@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 2: Bramki i punkty</h1>
+
+    <p>Piłka wylatuje bokami, ale nikt nie zdobywa punktu! Dodajmy niewidoczne bramki
+    za każdą paletką.</p>
+
+    <h2>Utwórz obiekty bramek</h2>
+    <div class="step">
+        <code>spr_goal</code> jest już w twoim projekcie: został dodany w etapie 1.
+        <ol>
+            <li>Kliknij <strong>+</strong> obok <strong>Obiekty</strong> i nazwij go <code>obj_goal_left</code>.
+                Kliknij go na liście po lewej: Sprite <code>spr_goal</code>, odznacz
+                <span class="ui">Widoczny</span>, zaznacz <span class="ui">Solidny</span></li>
+            <li>Tak samo utwórz <code>obj_goal_right</code></li>
+        </ol>
+    </div>
+
+    <h2>Dodaj punkty do piłki</h2>
+    <div class="step">
+        Kliknij <code>obj_ball</code> i dodaj dwa nowe zdarzenia kolizji:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Gdy kolizja z obj_goal_left</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Ustaw zmienną Zmienna: p2score Wartość: <span class="num">1</span> Zakres: globalna Względnie: tak</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Skocz do pozycji startowej</span>
+        </div>
+        Gdy piłka dotrze do lewej bramki, gracz 2 zdobywa punkt, a piłka wraca na start.
+
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Gdy kolizja z obj_goal_right</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Ustaw zmienną Zmienna: p1score Wartość: <span class="num">1</span> Zakres: globalna Względnie: tak</span><br>
+            <span class="block b-motion indent" data-block="custom_jump_to_start">Skocz do pozycji startowej</span>
+        </div>
+        Gdy piłka dotrze do prawej bramki, punkt zdobywa gracz 1.
+        <ul>
+            <li><strong>Ustaw zmienną</strong> jest w szufladzie <span class="cat">Zmienne</span>: wpisz nazwę
+                zmiennej, wartość <code>1</code>, wybierz <strong>globalna</strong> jako zakres i zaznacz
+                <strong>Względnie</strong> (wtedy 1 zostaje <em>dodane</em> do wyniku)</li>
+            <li><strong>Skocz do pozycji startowej</strong> jest w szufladzie <span class="cat">Ruch</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Czym jest zmienna globalna?</strong> Jest wspólna dla wszystkich obiektów. Każdy obiekt może odczytać lub
+        zmienić <code>global.p1score</code>; kontroler wyniku pokaże ją w etapie 3.
+    </div>
+
+    <h2>Postaw bramki w sali</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <code>room_pong</code> na liście po lewej</li>
+            <li>Wybierz <code>obj_goal_left</code> na liście <strong>Obiekt</strong> i przeciągnij wzdłuż
+                <strong>lewej krawędzi</strong>, między górną a dolną ścianą (za lewą paletką)</li>
+            <li>Wybierz <code>obj_goal_right</code> i przeciągnij tak samo wzdłuż <strong>prawej krawędzi</strong>
+                (przewiń salę w bok, jeśli jej nie widać)</li>
+        </ol>
+        Bramki są niewidoczne, więc w trakcie gry ich nie widać.
+    </div>
+
+    <h2>Przetestuj grę!</h2>
+    <div class="success">
+        Kliknij ▶ <span class="ui">Testuj grę</span>!
+        <ul>
+            <li>Gdy piłka minie paletkę, wraca na środek</li>
+            <li>Punkty są liczone, ale jeszcze ich nie widać &mdash; zaraz je pokażemy!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknij <span class="ui">Dalej</span>, aby pokazać wyniki na ekranie.
+    </div>
+</body>
+</html>

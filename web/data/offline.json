@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": "f6a1e8092566aa5c",
- "bytes": 5736031,
+ "version": "ff9bac7028f10ae1",
+ "bytes": 5742167,
  "files": [
   {
    "path": "THIRD_PARTY_NOTICES.txt",
@@ -695,8 +695,8 @@
   },
   {
    "path": "data/tutorials/index.json",
-   "size": 17087,
-   "sha256": "54011055af73f30fb2b2bb18a387b43d403f45be9c1d57ae720c98f117083991"
+   "size": 17172,
+   "sha256": "70ee40b6e97360091f54b97c08f20853a321720ad98440b2ce665db7cbf90434"
   },
   {
    "path": "data/tutorials/it/01_getting_started/01_welcome.html",
@@ -975,103 +975,103 @@
   },
   {
    "path": "data/tutorials/pl/01_getting_started/01_welcome.html",
-   "size": 2691,
-   "sha256": "7e3471280b029dfd9c084af6e7af951cfc8663c7ad69ad0c996c55ea5286d21f"
+   "size": 2242,
+   "sha256": "b05ad442b2a6a4a135fa9e87783df4a779b5611629203fbd86c7d4fb698db63c"
   },
   {
    "path": "data/tutorials/pl/01_getting_started/02_interface.html",
-   "size": 3573,
-   "sha256": "698af5037ba6333a69060914bedf417017592bec2b62d375029743be0bfd6259"
+   "size": 4581,
+   "sha256": "dc8b191baa522b8f05c4272f485e7f41cc8969dddb235e1b48e29f83d08c8123"
   },
   {
    "path": "data/tutorials/pl/01_getting_started/03_first_project.html",
-   "size": 4078,
-   "sha256": "1b9934a6b95ea509e44ab7a94491f0cacafff89d07d82a7495e4fd1a2a6a8ce2"
+   "size": 4922,
+   "sha256": "913ea9a4e9c45311377a22dbf7d528171109ce433726ad7ebf5f2a19004b9123"
   },
   {
    "path": "data/tutorials/pl/01_getting_started/04_next_steps.html",
-   "size": 3541,
-   "sha256": "b1e75250c4f4fe945ea43d2e7103b4a3b9bd07c8e948b549c927ed9f71cef7c1"
+   "size": 3421,
+   "sha256": "0296b017cc4974a614927ce3f5efbfc5ea650b6a5dbdefbeed6b615d1f4c9653"
   },
   {
    "path": "data/tutorials/pl/02_first_game/01_introduction.html",
-   "size": 2850,
-   "sha256": "8d3c618fbb71ea7ff99daeacb0d8c388712cf5feeb2098d7cf1fa642d9c86aa6"
+   "size": 2846,
+   "sha256": "a14ae141fe716788b1d1307cd66788f51f34b3f967733b8283c8fff6e400ff66"
   },
   {
    "path": "data/tutorials/pl/02_first_game/02_moving_player.html",
-   "size": 4928,
-   "sha256": "d306880d915d5f4326c680ee9e439afb03a52fb0ce3a515bcb8740575d017002"
+   "size": 6732,
+   "sha256": "4e035a495a1e37742d071cbeea0f238b91f515087a6367b8f7bc921f33d3182e"
   },
   {
    "path": "data/tutorials/pl/02_first_game/03_falling_stars.html",
-   "size": 5123,
-   "sha256": "d5880bf5e5757794974815eafd4fe1b83b4431afcc7eb9f3c45dfb4485ba4527"
+   "size": 6173,
+   "sha256": "c54ab8c5e605c098a68181df8dd1f99817c577fffe7e0e98b2bad264c29d9be7"
   },
   {
    "path": "data/tutorials/pl/02_first_game/04_scoring.html",
-   "size": 5122,
-   "sha256": "a6d5966b28a32db1b9e6addbf43ebbd78b193af0b60abd0bcc6f80e504797467"
+   "size": 5808,
+   "sha256": "3a77314f70791c486e801a9fcec308608e6e8b98ef63d4847c8b485ccb3d1818"
   },
   {
    "path": "data/tutorials/pl/02_first_game/05_finishing.html",
-   "size": 3241,
-   "sha256": "ffc0951c046303ee47b1ea01bf60ff728672facfb400b2ed8454fffe927e93e4"
+   "size": 5281,
+   "sha256": "6b35c0b180de1c29b364db6ee101e0a11db88036227191acf3976c44515a7b7d"
   },
   {
    "path": "data/tutorials/pl/03_pong/01_introduction.html",
-   "size": 2420,
-   "sha256": "7140ce8456ef9feb7b85e235af2fa3c5f1b9e77e7b522c3060ecae506f475dc1"
+   "size": 2574,
+   "sha256": "80536ed9256ed6506bf07dc4d58f3c3ef1be870884c4a4a174de06b5402c2453"
   },
   {
    "path": "data/tutorials/pl/03_pong/02_paddles_and_ball.html",
-   "size": 8414,
-   "sha256": "748c258fd4f78a3ce133b5120ef9c0ec99e595b42b012054bafc7b8f46e934e3"
+   "size": 11296,
+   "sha256": "0627a8d5e0115a9a2593ba7060eca484f22256c29a007d9a5bfce221f59bca43"
   },
   {
    "path": "data/tutorials/pl/03_pong/03_goals_and_scoring.html",
-   "size": 5053,
-   "sha256": "8850ae0d79b898b7f79f23ccb9d9923769c859ab3a85d4e5f600418f938cd808"
+   "size": 5875,
+   "sha256": "8005334f4f02ae49c5ea8111bd974f00aeb5d25010a7238cce2088d908134f72"
   },
   {
    "path": "data/tutorials/pl/03_pong/04_score_display.html",
-   "size": 4873,
-   "sha256": "21533e406ed886daa060bcb6a70d63a38bd4a9e5f796ade889de6fffaacb0cf5"
+   "size": 6150,
+   "sha256": "221a80c141df4b20f781be1f43818a5fc837903bba1b03a216dab785c92c9a04"
   },
   {
    "path": "data/tutorials/pl/04_breakout/01_introduction.html",
-   "size": 3119,
-   "sha256": "2808576035f1bb9d74ccbc22d5f9178f1a260d3aa4406f50b84c29d7ac18eb6e"
+   "size": 2893,
+   "sha256": "e6691b830c64a380e3050b7a9c0fadd762358e22ec053b084da1689dadce80ac"
   },
   {
    "path": "data/tutorials/pl/04_breakout/02_sprites_basic.html",
-   "size": 6778,
-   "sha256": "265b72f3a696047a8b200f3b695cd0a016d8b0e5480b07adb67b68e222186fa8"
+   "size": 3828,
+   "sha256": "78f95f10d534b7021c4ce8e282be0970cfa204ebc2b41ee4ca53260a6c524576"
   },
   {
    "path": "data/tutorials/pl/04_breakout/03_paddle_and_ball.html",
-   "size": 8850,
-   "sha256": "78f1af33cae9b849550c4442e6b53c5d7e4e0a1d21e1d11979b2f3aaeca1b708"
+   "size": 7724,
+   "sha256": "81e9e43027c7e9a2aa0662296beb798d2e68fe23bf91b1334a8790eded31cda9"
   },
   {
    "path": "data/tutorials/pl/04_breakout/04_first_room.html",
-   "size": 4622,
-   "sha256": "6f1f793ca82bbdd2995532164c5c391ce6ca0b8c1cf9244652e81c08ef192b61"
+   "size": 5506,
+   "sha256": "a17bec8d98d54882c5864c605513254049f356c4b316106ca637e86718ab7ed7"
   },
   {
    "path": "data/tutorials/pl/04_breakout/05_first_bricks.html",
-   "size": 7295,
-   "sha256": "6ab0e3dd41c1f2ff3df0f0e9aa33e930a1b05b68ba1fca4402042210ae812af2"
+   "size": 6672,
+   "sha256": "13ad6623738f7e63966ec00b04858e454a371b842d7baaf3f84c6e5b0da8cde1"
   },
   {
    "path": "data/tutorials/pl/04_breakout/06_more_bricks.html",
-   "size": 6954,
-   "sha256": "1733755eececbfd7937f308772d0c7bcd2d86bfb9da3fbfac1ad01bf0a9f6be4"
+   "size": 5697,
+   "sha256": "c1cff52695555995e482eabcbb3a83bd061512dbb6cb6c05ed4eaed962f7e8b4"
   },
   {
    "path": "data/tutorials/pl/04_breakout/07_game_controller.html",
-   "size": 9671,
-   "sha256": "23a9f93cb07cd218e8409190329f47bd3087a5ee178f56a9d6e36a9a729dd694"
+   "size": 9026,
+   "sha256": "fa8f5fed465d85bca1673a4bec11e0c66dccb4382dc943280e0e8dfc7483572b"
   },
   {
    "path": "data/tutorials/pt/01_getting_started/01_welcome.html",

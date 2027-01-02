@@ -13,7 +13,7 @@
 //
 // VERSION is written by tools/web_offline.py (run tools/gen_web_data.py): the browser installs a new worker
 // only when this file changes, so the version of the list must be in it. Do not edit that line by hand.
-const VERSION = 'f6a1e8092566aa5c';
+const VERSION = 'ff9bac7028f10ae1';
 const PREFIX = 'pygm-web-';
 const CACHE = PREFIX + VERSION;
 const LIST = 'data/offline.json';

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Etap 1: Gracz, który się porusza</h1>
+
+    <p>Utwórzmy gracza, postawmy go w sali i od razu wprawmy go w ruch!</p>
+
+    <h2>Utwórz nowy projekt</h2>
+    <div class="step">
+        Kliknij <span class="ui">Nowy projekt</span> i nazwij go <code>CatchTheStar</code>.
+    </div>
+
+    <h2>Dodaj obrazki</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <span class="ui">Dodaj obrazy tej lekcji</span> u góry tego panelu:
+                <code>spr_player</code> i <code>spr_star</code> pojawią się w grupie <strong>Sprite'y</strong>.</li>
+            <li>Kliknij <code>spr_player</code> na liście po lewej, a potem wybierz
+                <span class="ui">Lewy górny róg</span> w sekcji <span class="ui">Punkt zaczepienia</span>, aby umieścić punkt zaczepienia w lewym górnym rogu.
+                Zamknij jego kartę przyciskiem <strong>×</strong>.</li>
+            <li>Zrób to samo dla <code>spr_star</code>.</li>
+        </ol>
+    </div>
+    <div class="info">
+        <strong>Czym jest punkt zaczepienia?</strong> To punkt obrazka, który leży dokładnie w
+        pozycji obiektu. Gdy punkt zaczepienia jest w lewym górnym rogu, gracz na x = 0 dotyka lewej
+        krawędzi sali. Przyda się to w etapie 4.
+    </div>
+
+    <h2>Utwórz obiekt gracza</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <strong>+</strong> obok <strong>Obiekty</strong> i nazwij go <code>obj_player</code></li>
+            <li>Kliknij <code>obj_player</code> na liście po lewej</li>
+            <li>Wybierz <code>spr_player</code> na liście <strong>Sprite</strong></li>
+        </ol>
+    </div>
+
+    <h2>Przygotuj salę</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <code>room0</code> na liście po lewej, potem <span class="ui">Zmień nazwę</span> w panelu <strong>Właściwości</strong> po prawej, i nazwij ją <code>room_game</code></li>
+            <li>Kliknij <code>room_game</code> na liście po lewej</li>
+            <li>W panelu <strong>Właściwości</strong> po prawej ustaw <strong>Szerokość</strong> na <code>640</code> i <strong>Wysokość</strong> na <code>480</code></li>
+            <li>Wybierz <code>obj_player</code> na liście <strong>Obiekt</strong> i kliknij w pobliżu
+                <strong>środka dolnej krawędzi</strong> sali, aby go postawić</li>
+        </ol>
+    </div>
+
+    <h2>Dodaj ruch gracza</h2>
+    <div class="step">
+        Kliknij <code>obj_player</code> na liście po lewej. Pod jego ustawieniami jest obszar
+        roboczy bloków, a po jego lewej stronie szuflady. Przeciągaj bloki z szuflad na obszar roboczy i
+        wstawiaj bloki akcji do bloków zdarzeń.
+    </div>
+
+    <h2>Ruch w lewo</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Klawiatura: Strzałka w lewo (przytrzymany)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Ustaw prędkość horyzontalną na <span class="num">-5</span></span>
+        </div>
+        Znajdź blok <strong>Klawiatura (przytrzymany)</strong> w szufladzie <span class="cat">Zdarzenia</span> i wybierz w nim
+        <strong>Strzałka w lewo</strong>. Wstaw do niego <strong>ustaw prędkość horyzontalną</strong> z szuflady
+        <span class="cat">Ruch</span> i wpisz <code>-5</code> (ujemna = w lewo).
+    </div>
+
+    <h2>Ruch w prawo</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Klawiatura: Strzałka w prawo (przytrzymany)</span><br>
+            <span class="block b-motion indent" data-block="move_set_hspeed">Ustaw prędkość horyzontalną na <span class="num">5</span></span>
+        </div>
+    </div>
+
+    <h2>Zatrzymanie, gdy żaden klawisz nie jest wciśnięty</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Klawiatura: Brak klawisza</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Zatrzymaj ruch</span>
+        </div>
+        <div class="highlight">Teraz powinny być <strong>3 bloki zdarzeń</strong>.</div>
+    </div>
+
+    <h2>Przetestuj grę!</h2>
+    <div class="success">
+        Kliknij ▶ <span class="ui">Testuj grę</span>!
+        <ul>
+            <li>Steruj graczem strzałkami <strong>w lewo</strong> i <strong>w prawo</strong>
+                (jeśli nic się nie dzieje, kliknij raz wewnątrz gry)</li>
+            <li>Gracz może wyjść poza ekran &mdash; naprawimy to później!</li>
+            <li>Gdy skończysz, kliknij ■ <span class="ui">Stop</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknij <span class="ui">Dalej</span>, aby dodać spadające gwiazdy.
+    </div>
+</body>
+</html>

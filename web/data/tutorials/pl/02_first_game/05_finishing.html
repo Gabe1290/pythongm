@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <style>
@@ -10,57 +10,77 @@
         .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
         .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
         .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
-        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
         code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
         ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
     </style>
 </head>
 <body>
-    <h1>Etap 4: Ostatnie szlify</h1>
+    <h1>Etap 4: Ostatnie poprawki</h1>
 
-    <p>Dodajmy ostatnie poprawki, aby twoja gra wydawała się kompletna!</p>
+    <p>Dodajmy kilka szlifów, aby gra wyglądała na skończoną!</p>
 
-    <h2>Zadbaj, by gracz nie wychodził poza ekran</h2>
+    <h2>Utrzymaj gracza na ekranie</h2>
     <div class="step">
-        <p>Otwórz <code>obj_player</code> w edytorze Blockly i dodaj zdarzenie <strong>Przy każdym kroku</strong>
-        ze sprawdzaniem granic:</p>
+        Kliknij <code>obj_player</code> na liście po lewej i dodaj zdarzenie
+        <strong>Przy każdym kroku</strong> (z szuflady <span class="cat">Zdarzenia</span>) z dwoma sprawdzeniami:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_step">Przy każdym kroku</span><br>
+            <span class="block b-control indent" data-block="if_condition">Jeśli moja pozycja x &lt; <span class="num">0</span> to</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Ustaw zmienną &nbsp;Zmienna: x &nbsp;Wartość: 0</span><br>
+            <span class="block b-control indent" data-block="if_condition">Jeśli moja pozycja x &gt; <span class="num">608</span> to</span><br>
+            <span class="block b-variables indent" style="margin-left: 40px;" data-block="custom_set_variable">Ustaw zmienną &nbsp;Zmienna: x &nbsp;Wartość: 608</span>
+        </div>
         <ul>
-            <li><strong>If</strong> <em>my position</em>: <em>x position</em> &lt; 0 <em>then</em> <strong>Set variable</strong> x na 0</li>
-            <li><strong>If</strong> <em>my position</em>: <em>x position</em> &gt; 608 <em>then</em> <strong>Set variable</strong> x na 608 (608 = szerokość sali 640 &minus; szerokość sprite'a 32; te bloki pozostają po angielsku)</li>
+            <li>Blok <strong>Jeśli</strong> jest w szufladzie <span class="cat">Sterowanie</span>. Wybierz
+                <strong>moja pozycja</strong> na jego pierwszej liście, potem <strong>x</strong>, znak
+                (<code>&lt;</code> lub <code>&gt;</code>) i liczbę.</li>
+            <li><strong>Ustaw zmienną</strong> jest w szufladzie <span class="cat">Zmienne</span>: wpisz
+                <code>x</code> jako zmienną i tę samą liczbę jako wartość.</li>
+            <li>608 = szerokość sali 640 &minus; szerokość sprite'a 32. To działa, bo punkt zaczepienia jest
+                w lewym górnym rogu (etap 1).</li>
         </ul>
-        <p>To zapobiega wyjściu gracza poza ekran.</p>
+        Dzięki temu gracz nie może wyjść poza ekran.
     </div>
 
+    <h2>Wybierz kolor tła</h2>
     <div class="step">
+        Otwórz <code>room_game</code> (kliknij ją na liście po lewej), kliknij pole
+        <strong>Kolor tła</strong> w panelu <strong>Właściwości</strong> i wybierz granat nocnego nieba (na przykład
+        <code>#101030</code>) albo inny kolor, który ci się podoba.
     </div>
 
-    <h2>Ustaw kolor tła</h2>
-    <div class="step">
-        <p>Otwórz <code>room_game</code> w Edytorze sali i ustaw kolor tła
-        na przyjemny błękit nieba albo ciemny kosmiczny kolor.</p>
-    </div>
-
-    <h1 style="color: #28a745; border-bottom-color: #28a745;">Gratulacje!</h1>
     <div class="success">
-        <p style="font-size: 16px; text-align: center;"><strong>Twoja pierwsza gra jest gotowa!</strong></p>
-        <p>Naciśnij <strong>F5</strong>, aby zagrać w ukończoną grę. Złap tyle gwiazd, ile zdołasz!</p>
+        <strong>Brawo!</strong><br>
+        Twoja pierwsza gra jest gotowa! Kliknij ▶ <span class="ui">Testuj grę</span> i złap jak najwięcej gwiazd!
+        Potem zachowaj kopię przyciskiem <span class="ui">Zapisz projekt</span>.
     </div>
 
     <h2>Pomysły na wyzwania</h2>
-    <div class="challenge">
-        <strong>Chcesz pójść dalej? Wypróbuj to:</strong>
+    <div class="info">
+        Chcesz pójść dalej? Wypróbuj te pomysły:
         <ul>
-            <li>Dodaj życia &mdash; trać życie, gdy gwiazda dotrze do dołu</li>
-            <li>Spraw, by gwiazdy spadały szybciej wraz ze wzrostem wyniku</li>
+            <li>Dodaj życia &mdash; tracisz życie, gdy gwiazda dotrze na dół</li>
+            <li>Niech gwiazdy spadają coraz szybciej, gdy wynik rośnie</li>
             <li>Dodaj gwiazdy w różnych kolorach, warte różną liczbę punktów</li>
-            <li>Dodaj „zły” obiekt (bombę), który kończy grę po złapaniu</li>
-            <li>Dodaj efekty dźwiękowe przy łapaniu gwiazd</li>
+            <li>Dodaj „złośliwy” obiekt (bombę), który kończy grę, gdy go złapiesz</li>
+            <li>Dodaj dźwięk przy złapaniu gwiazdy (<span class="ui">Importuj obrazy lub dźwięki</span>,
+                a potem blok z szuflady <span class="cat">Dźwięk</span>)</li>
         </ul>
     </div>
 
-    <div class="info">
-        <strong>Co dalej?</strong><br>
-        Odkryj kolejne tutoriale, aby poznać odbijające się piłki, łamigłówki i platformówki!
+    <div class="highlight">
+        <strong>Co teraz?</strong> Wybierz <strong>Klasyczny Pong: Gra dla dwóch graczy</strong> na liście
+        u góry tego panelu.
     </div>
 </body>
 </html>

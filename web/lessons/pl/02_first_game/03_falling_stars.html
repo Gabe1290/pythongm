@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Etap 2: Spadające gwiazdy</h1>
+
+    <p>Teraz niech gwiazdy pojawiają się u góry ekranu i spadają!</p>
+
+    <h2>Utwórz obiekt gwiazdy</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <strong>+</strong> obok <strong>Obiekty</strong> i nazwij go <code>obj_star</code></li>
+            <li>Kliknij go na liście po lewej i wybierz <code>spr_star</code> na liście <strong>Sprite</strong></li>
+        </ol>
+        (<code>spr_star</code> jest już dodany, a jego punkt zaczepienia ustawiony w etapie 1.)
+    </div>
+
+    <h2>Niech gwiazdy spadają</h2>
+    <div class="step">
+        W blokach <code>obj_star</code> dodaj:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Gdy utworzony</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Ustaw prędkość wertykalną na <span class="num">3</span></span>
+        </div>
+        <strong>Gdy utworzony</strong> jest w szufladzie <span class="cat">Zdarzenia</span>,
+        <strong>ustaw prędkość wertykalną</strong> w szufladzie <span class="cat">Ruch</span>.
+        Każda gwiazda zaczyna spadać z prędkością 3, gdy tylko się pojawi.
+    </div>
+
+    <h2>Utwórz generator</h2>
+    <p>Potrzebujemy niewidocznego obiektu, który tworzy gwiazdy w losowych miejscach.</p>
+    <div class="step">
+        <ol>
+            <li>Kliknij <strong>+</strong> obok <strong>Obiekty</strong> i nazwij go <code>obj_spawner</code></li>
+            <li>Sprite nie jest potrzebny (obiekt będzie niewidoczny)</li>
+        </ol>
+    </div>
+
+    <h2>Zaprogramuj generator</h2>
+    <div class="step">
+        Kliknij <code>obj_spawner</code> na liście po lewej i dodaj te bloki:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Gdy utworzony</span><br>
+            <span class="block b-control indent" data-block="set_alarm">Ustaw alarm 0 na <span class="num">60</span> kroków</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_alarm">Gdy alarm 0 uruchomi się</span><br>
+            <span class="block b-sensing indent" data-block="instance_create">Utwórz obj_star na x:
+                <span class="block b-operators" data-block="math_random_int">losowa liczba całkowita od <span class="num">0</span> do <span class="num">600</span></span>
+                y: <span class="num">0</span></span><br>
+            <span class="block b-control indent" data-block="set_alarm">Ustaw alarm 0 na <span class="num">60</span> kroków</span>
+        </div>
+        <ul>
+            <li><strong>Ustaw alarm</strong> jest w szufladzie <span class="cat">Sterowanie</span>;
+                <strong>Gdy alarm 0 uruchomi się</strong> w szufladzie <span class="cat">Zdarzenia</span></li>
+            <li><strong>Utwórz obj_star na</strong> jest w szufladzie <span class="cat">Czujniki</span>: wybierz w bloku
+                <code>obj_star</code></li>
+            <li>Jako x przeciągnij <strong>losowa liczba całkowita od 0 do 600</strong> z szuflady
+                <span class="cat">Operatory</span> w miejsce x</li>
+        </ul>
+        Zdarzenie <strong>Gdy utworzony</strong> uruchamia licznik czasu. Gdy alarm się włączy (co sekundę),
+        tworzy gwiazdę w losowym miejscu x u góry ekranu, a potem znowu uruchamia licznik.
+    </div>
+
+    <h2>Postaw generator w sali</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <code>room_game</code> na liście po lewej</li>
+            <li>Wybierz <code>obj_spawner</code> na liście <strong>Obiekt</strong> i kliknij w dowolnym miejscu
+                (jest niewidoczny, więc miejsce nie ma znaczenia)</li>
+        </ol>
+    </div>
+
+    <h2>Przetestuj grę!</h2>
+    <div class="success">
+        Kliknij ▶ <span class="ui">Testuj grę</span>!
+        <ul>
+            <li>Gwiazdy powinny spadać z losowych miejsc u góry</li>
+            <li>Poruszaj graczem, aby ich unikać albo je dogonić</li>
+            <li>Na razie gwiazdy przelatują przez gracza &mdash; zaraz dodamy łapanie!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknij <span class="ui">Dalej</span>, aby dodać kolizje i punkty.
+    </div>
+</body>
+</html>

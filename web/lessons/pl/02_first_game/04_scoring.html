@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+    </style>
+</head>
+<body>
+    <h1>Etap 3: Łapanie i punkty</h1>
+
+    <p>Niech gracz łapie gwiazdy, zdobywa punkty i pokazuje wynik!</p>
+
+    <h2>Łapanie gwiazd przez kolizję</h2>
+    <div class="step">
+        Kliknij <code>obj_player</code> na liście po lewej i dodaj ten nowy blok zdarzenia
+        (bloki ruchu zostaw):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Gdy kolizja z obj_star</span><br>
+            <span class="block b-variables indent" data-block="score_add">Dodaj do wyniku <span class="num">10</span></span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy_other">Zniszcz inną instancję</span>
+        </div>
+        Gdy gracz dotknie gwiazdy:
+        <ul>
+            <li><strong>Gdy kolizja z</strong> (z szuflady <span class="cat">Zdarzenia</span>): wybierz w bloku
+                <code>obj_star</code></li>
+            <li><strong>Dodaj do wyniku 10</strong> (z szuflady <span class="cat">Zmienne</span>) &mdash; zdobywasz 10 punktów</li>
+            <li><strong>Zniszcz inną instancję</strong> (z szuflady <span class="cat">Czujniki</span>) &mdash;
+                znika gwiazda, a nie gracz</li>
+        </ul>
+    </div>
+
+    <h2>Pokaż wynik</h2>
+    <p>Potrzebujemy kontrolera gry, który pokaże wynik na ekranie.</p>
+    <div class="step">
+        <ol>
+            <li>Kliknij <strong>+</strong> obok <strong>Obiekty</strong> i nazwij go <code>obj_game_controller</code></li>
+            <li>Sprite nie jest potrzebny</li>
+            <li>Kliknij go na liście po lewej i dodaj te bloki:</li>
+        </ol>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Gdy utworzony</span><br>
+            <span class="block b-variables indent" data-block="score_set">Ustaw wynik na <span class="num">0</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Gdy rysowanie</span><br>
+            <span class="block b-variables indent" data-block="draw_score">Wyświetl wynik na x: <span class="num">10</span> y: <span class="num">10</span></span>
+        </div>
+        <strong>Ustaw wynik</strong> i <strong>Wyświetl wynik</strong> są w szufladzie <span class="cat">Zmienne</span>.
+    </div>
+
+    <h2>Usuń nie złapane gwiazdy</h2>
+    <div class="step">
+        Kliknij <code>obj_star</code> na liście po lewej i dodaj to zdarzenie (zdarzenie
+        <strong>Gdy utworzony</strong> zostaw):
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_other">Inne zdarzenie: Poza poziomem</span><br>
+            <span class="block b-sensing indent" data-block="instance_destroy">Zniszcz tę instancję</span>
+        </div>
+        <div class="highlight">
+            <strong>Gdzie jest „Poza poziomem”:</strong> to nie jest osobny blok. Przeciągnij blok
+            <strong>Inne zdarzenie</strong> z szuflady <span class="cat">Zdarzenia</span>, a potem wybierz w bloku
+            <strong>Poza poziomem</strong>.
+        </div>
+        Gwiazdy, które wypadną dołem ekranu, zostają zniszczone, więc się nie gromadzą.
+    </div>
+
+    <h2>Postaw kontroler gry w sali</h2>
+    <div class="step">
+        Otwórz <code>room_game</code> (kliknij ją na liście po lewej) i postaw
+        <code>obj_game_controller</code> w dowolnym miejscu sali.
+    </div>
+
+    <h2>Przetestuj grę!</h2>
+    <div class="success">
+        Kliknij ▶ <span class="ui">Testuj grę</span>!
+        <ul>
+            <li>Łap spadające gwiazdy, aby zdobywać punkty</li>
+            <li>Wynik widać w lewym górnym rogu</li>
+            <li>Nie złapane gwiazdy wypadają z ekranu i znikają</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknij <span class="ui">Dalej</span>, aby przejść do ostatnich poprawek i wyzwań.
+    </div>
+</body>
+</html>

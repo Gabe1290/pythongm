@@ -117,7 +117,7 @@ def test_every_interface_word_is_the_editors_own(lang):
 # category and opened by clicking their name; Rename / Delete live in the Properties pane; there are no Edit / New
 # buttons on the rows any more (the tree's own menu still says Edit, but the lessons never send students there).
 GONE = {"en": ("Edit", "New"), "fr": ("Modifier", "Nouveau"), "de": ("Bearbeiten", "Neu"),
-        "es": ("Editar", "Nuevo"), "it": ("Modifica", "Nuovo")}
+        "es": ("Editar", "Nuevo"), "it": ("Modifica", "Nuovo"), "pl": ("Edytuj", "Nowy")}
 TOOLBAR = ("newProject", "open", "save", "play", "stop", "exportGame", "importFiles", "lessons", "menu", "theme")
 
 
@@ -174,6 +174,7 @@ def test_the_toolbox_record_covers_every_lesson_language():
     assert set(TOOLBOX["de"]) == _drawers("de") - {"Meine Blöcke"}
     assert set(TOOLBOX["es"]) == _drawers("es") - {"Mis bloques"}
     assert set(TOOLBOX["it"]) == _drawers("it") - {"I Miei Blocchi"}
+    assert set(TOOLBOX["pl"]) == _drawers("pl") - {"Moje Bloki"}
 
 
 def test_the_word_checks_catch_a_wrong_word():
@@ -257,6 +258,26 @@ def test_italian_keeps_its_accents():
         if re.search("[àèéìòù]", html):
             accented.add(folder)
     assert accented == set(_index("it"))          # a short page may have no accented word; a lesson has
+
+
+# Polish written without its diacritics: się typed as sie, and so on. Only words that are not also
+# another Polish word ("ze", "za", "los" are left out).
+POLISH_STRIPPED = ("sie", "gre", "moze", "mozesz", "juz", "pilka", "pilke", "sciana", "sciany", "zycia",
+                   "zycie", "wiecej", "jesli", "wyswietl", "zmien", "usun", "otworz", "przesun", "ktory",
+                   "ktore", "nastepny", "wczesniej", "krawedzi", "gore", "zolty", "zrob")
+
+
+def _polish_stripped(text):
+    return [w for w in POLISH_STRIPPED if re.search(rf"(?<!\w){w}(?!\w)", text, re.I)]
+
+
+def test_polish_keeps_its_diacritics():
+    assert _polish_stripped("Kliknij, jesli pilka odbije sie") == ["sie", "pilka", "jesli"]
+    assert not _polish_stripped("Kliknij, jeśli piłka odbije się")
+    for folder, page, html in _pages("pl"):
+        text = re.sub(r"<code>.*?</code>", "", re.sub(r"(?s)<style>.*?</style>", "", html))
+        assert not _polish_stripped(text), (folder, page, _polish_stripped(text))
+        assert re.search("[ąćęłńóśźż]", html, re.I), (folder, page)
 
 
 def test_the_panel_data_marks_web_lessons():

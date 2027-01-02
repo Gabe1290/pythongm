@@ -325,41 +325,44 @@
    {
     "folder": "01_getting_started",
     "title": "Pierwsze kroki z PyGameMaker",
-    "description": "Poznaj podstawy środowiska PyGameMaker IDE",
+    "description": "Poznaj podstawy edytora internetowego PyGameMaker",
     "pages": [
      "01_welcome.html",
      "02_interface.html",
      "03_first_project.html",
      "04_next_steps.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "02_first_game",
     "title": "Twoja pierwsza gra: Złap gwiazdę",
-    "description": "Stwórz prostą grę, w której łapiesz spadające gwiazdy",
+    "description": "Zbuduj prostą grę, w której łapiesz spadające gwiazdy",
     "pages": [
      "01_introduction.html",
      "02_moving_player.html",
      "03_falling_stars.html",
      "04_scoring.html",
      "05_finishing.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "03_pong",
     "title": "Klasyczny Pong: Gra dla dwóch graczy",
-    "description": "Stwórz klasyczną grę arcade Pong dla dwóch graczy",
+    "description": "Zbuduj klasyczną grę zręcznościową Pong dla dwóch graczy",
     "pages": [
      "01_introduction.html",
      "02_paddles_and_ball.html",
      "03_goals_and_scoring.html",
      "04_score_display.html"
-    ]
+    ],
+    "web": true
    },
    {
     "folder": "04_breakout",
     "title": "Breakout: Niszczyciel cegieł",
-    "description": "Zbuduj klasyczną grę arcade polegającą na niszczeniu cegieł",
+    "description": "Zbuduj klasyczną grę zręcznościową, w której rozbijasz cegły",
     "pages": [
      "01_introduction.html",
      "02_sprites_basic.html",
@@ -368,7 +371,8 @@
      "05_first_bricks.html",
      "06_more_bricks.html",
      "07_game_controller.html"
-    ]
+    ],
+    "web": true
    }
   ],
   "pt": [

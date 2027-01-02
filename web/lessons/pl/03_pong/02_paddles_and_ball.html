@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 1: Paletki i odbijająca się piłka</h1>
+
+    <p>Utwórzmy wszystko, czego potrzeba do grywalnej partii Ponga!</p>
+
+    <h2>Utwórz nowy projekt</h2>
+    <div class="step">
+        Kliknij <span class="ui">Nowy projekt</span> i nazwij go <code>Pong</code>.
+    </div>
+
+    <h2>Dodaj obrazki</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <span class="ui">Dodaj obrazy tej lekcji</span> u góry tego panelu:
+                <code>spr_ball</code>, <code>spr_paddle</code>, <code>spr_wall</code> i
+                <code>spr_goal</code> pojawią się w grupie <strong>Sprite'y</strong> (<code>spr_goal</code>
+                przyda się w etapie 2).</li>
+            <li>Kliknij <code>spr_ball</code> na liście po lewej, a potem wybierz
+                <span class="ui">Lewy górny róg</span> w sekcji <span class="ui">Punkt zaczepienia</span>, aby umieścić punkt zaczepienia w lewym górnym rogu.
+                Zamknij jego kartę przyciskiem <strong>×</strong>.</li>
+            <li>Zrób to samo dla <code>spr_paddle</code>, <code>spr_wall</code> i <code>spr_goal</code>.</li>
+        </ol>
+    </div>
+
+    <h2>Utwórz obiekty</h2>
+    <div class="step">
+        Kliknij cztery razy <strong>+</strong> obok <strong>Obiekty</strong>, aby utworzyć te obiekty.
+        Potem kliknij każdy z nich na liście po lewej i ustaw go nad jego blokami:
+        <ol>
+            <li><code>obj_wall</code> &mdash; Sprite <code>spr_wall</code>, zaznacz <span class="ui">Solidny</span></li>
+            <li><code>obj_paddle_left</code> &mdash; Sprite <code>spr_paddle</code>, zaznacz <span class="ui">Solidny</span></li>
+            <li><code>obj_paddle_right</code> &mdash; Sprite <code>spr_paddle</code>, zaznacz <span class="ui">Solidny</span></li>
+            <li><code>obj_ball</code> &mdash; Sprite <code>spr_ball</code>, pole <span class="ui">Solidny</span> zostaw <strong>niezaznaczone</strong></li>
+        </ol>
+    </div>
+
+    <h2>Zaprogramuj lewą paletkę (gracz 1: W/S)</h2>
+    <div class="step">
+        Kliknij <code>obj_paddle_left</code> na liście po lewej i dodaj te bloki:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Klawiatura: W (przytrzymany)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Ustaw prędkość wertykalną na <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Klawiatura: S (przytrzymany)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Ustaw prędkość wertykalną na <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Klawiatura: Brak klawisza</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Zatrzymaj ruch</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Gdy kolizja z obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Zatrzymaj ruch</span>
+        </div>
+        <ul>
+            <li><strong>Klawiatura (przytrzymany)</strong>, <strong>Klawiatura: Brak klawisza</strong> i
+                <strong>Gdy kolizja z</strong> są w szufladzie <span class="cat">Zdarzenia</span>; klawisz
+                lub obiekt wybierz w bloku</li>
+            <li><strong>ustaw prędkość wertykalną</strong> i <strong>zatrzymaj ruch</strong> są w szufladzie
+                <span class="cat">Ruch</span> (ujemna = w górę)</li>
+        </ul>
+    </div>
+
+    <h2>Zaprogramuj prawą paletkę (gracz 2: strzałki)</h2>
+    <div class="step">
+        Kliknij <code>obj_paddle_right</code> i dodaj te same bloki, z innymi klawiszami:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Klawiatura: Strzałka w górę (przytrzymany)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Ustaw prędkość wertykalną na <span class="num">-8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_held">Klawiatura: Strzałka w dół (przytrzymany)</span><br>
+            <span class="block b-motion indent" data-block="move_set_vspeed">Ustaw prędkość wertykalną na <span class="num">8</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_keyboard_nokey">Klawiatura: Brak klawisza</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Zatrzymaj ruch</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Gdy kolizja z obj_wall</span><br>
+            <span class="block b-motion indent" data-block="move_stop">Zatrzymaj ruch</span>
+        </div>
+    </div>
+
+    <h2>Zaprogramuj piłkę</h2>
+    <div class="step">
+        Kliknij <code>obj_ball</code> i dodaj te bloki:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Gdy utworzony</span><br>
+            <span class="block b-motion indent" data-block="move_direction">Przesuń lub kąt <span class="num">45</span> z prędkością <span class="num">6</span></span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Gdy kolizja z obj_wall</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Odbij się</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Gdy kolizja z obj_paddle_left</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Odbij się</span>
+        </div>
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_collision">Gdy kolizja z obj_paddle_right</span><br>
+            <span class="block b-motion indent" data-block="custom_bounce">Odbij się</span>
+        </div>
+        <ul>
+            <li><strong>Przesuń</strong> i <strong>Odbij się</strong> są w szufladzie <span class="cat">Ruch</span></li>
+            <li>Blok <strong>Przesuń</strong> ma siatkę strzałek z zaznaczoną strzałką w prawo:
+                <strong>odznacz ją</strong>, wpisz <code>45</code> w pole <strong>lub kąt</strong> i
+                <code>6</code> jako prędkość. 45 oznacza w górę i w prawo.</li>
+        </ul>
+    </div>
+
+    <h2>Przygotuj salę</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <code>room0</code> na liście po lewej, potem <span class="ui">Zmień nazwę</span> w panelu <strong>Właściwości</strong> po prawej, i nazwij ją <code>room_pong</code></li>
+            <li>Kliknij <code>room_pong</code> na liście po lewej</li>
+            <li>W panelu <strong>Właściwości</strong> po prawej ustaw <strong>Szerokość</strong> na <code>640</code> i <strong>Wysokość</strong> na <code>480</code></li>
+            <li>Wybierz <code>obj_wall</code> na liście <strong>Obiekt</strong>. Przytrzymaj przycisk myszy i
+                przeciągnij wzdłuż <strong>górnej krawędzi</strong>, a potem wzdłuż <strong>dolnej krawędzi</strong>:
+                w każdym kwadracie siatki stanie ściana. Jeśli nie widać całej sali, przewiń ją w bok
+                i przeciągnij wzdłuż reszty krawędzi</li>
+            <li>Wybierz <code>obj_paddle_left</code> i kliknij przy lewej krawędzi, w połowie wysokości</li>
+            <li>Wybierz <code>obj_paddle_right</code> i kliknij przy prawej krawędzi, w połowie wysokości</li>
+            <li>Wybierz <code>obj_ball</code> i kliknij na środku sali</li>
+        </ol>
+        Jeśli ściana stanie w złym miejscu, kliknij <span class="ui">Gumka</span>, a potem ścianę, albo kliknij ścianę prawym przyciskiem myszy.
+    </div>
+
+    <pre>
++--[ŚCIANA ŚCIANA ŚCIANA ŚCIANA ŚCIANA]--+
+|                                        |
+|  [G1]                           [G2]  |
+|  [  ]           (o)             [  ]  |
+|  [  ]                           [  ]  |
+|                                        |
++--[ŚCIANA ŚCIANA ŚCIANA ŚCIANA ŚCIANA]--+</pre>
+
+    <h2>Przetestuj grę!</h2>
+    <div class="success">
+        Kliknij ▶ <span class="ui">Testuj grę</span>!
+        <ul>
+            <li><strong>Gracz 1:</strong> W (w górę) i S (w dół)</li>
+            <li><strong>Gracz 2:</strong> strzałka w górę i strzałka w dół
+                (jeśli nic się nie dzieje, kliknij raz wewnątrz gry)</li>
+            <li>Piłka odbija się od ścian i paletek</li>
+            <li>Piłka wylatuje bokami &mdash; zaraz dodamy bramki!</li>
+            <li>Gdy skończysz, kliknij ■ <span class="ui">Stop</span></li>
+        </ul>
+    </div>
+
+    <div class="info">
+        Kliknij <span class="ui">Dalej</span>, aby dodać bramki i punkty.
+    </div>
+</body>
+</html>

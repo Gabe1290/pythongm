@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 3: Wyświetlanie wyniku</h1>
+
+    <p>Dodajmy kontroler gry, który zaczyna liczenie od zera i pokazuje wyniki na ekranie.</p>
+
+    <h2>Utwórz kontroler wyniku</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <strong>+</strong> obok <strong>Obiekty</strong> i nazwij go <code>obj_score</code></li>
+            <li><strong>Sprite nie jest potrzebny</strong>: ten obiekt tylko pisze tekst</li>
+        </ol>
+    </div>
+
+    <h2>Zacznij wyniki od zera</h2>
+    <div class="step">
+        Kliknij <code>obj_score</code> na liście po lewej i dodaj:
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_create">Gdy utworzony</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Ustaw zmienną Zmienna: p1score Wartość: <span class="num">0</span> Zakres: globalna Względnie: nie</span><br>
+            <span class="block b-variables indent" data-block="custom_set_variable">Ustaw zmienną Zmienna: p2score Wartość: <span class="num">0</span> Zakres: globalna Względnie: nie</span>
+        </div>
+        Tym razem zostaw <strong>Względnie</strong> niezaznaczone: wynik zostaje <em>ustawiony</em> na 0.
+    </div>
+
+    <h2>Napisz wyniki na ekranie</h2>
+    <div class="step">
+        <div class="blockly-group">
+            <span class="block b-events" data-block="event_draw">Gdy rysowanie</span><br>
+            <span class="block b-looks indent" data-block="custom_set_draw_color">Ustaw kolor rysowania Kolor: #ffffff</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Rysuj tekst Gracz 1: na x: <span class="num">10</span> y: <span class="num">40</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Rysuj zmienną X: <span class="num">100</span> Y: <span class="num">40</span> Zmienna: global.p1score</span><br>
+            <span class="block b-looks indent" data-block="draw_text">Rysuj tekst Gracz 2: na x: <span class="num">10</span> y: <span class="num">60</span></span><br>
+            <span class="block b-looks indent" data-block="custom_draw_variable">Rysuj zmienną X: <span class="num">100</span> Y: <span class="num">60</span> Zmienna: global.p2score</span>
+        </div>
+        <ul>
+            <li><strong>Gdy rysowanie</strong> jest w szufladzie <span class="cat">Zdarzenia</span></li>
+            <li><strong>Ustaw kolor rysowania</strong>, <strong>Rysuj tekst</strong> i <strong>Rysuj zmienną</strong>
+                są w szufladzie <span class="cat">Wygląd</span></li>
+            <li>Jako kolor wpisz <code>#ffffff</code> (biały): czarnego tekstu nie byłoby widać w czarnej sali</li>
+            <li>W bloku <strong>Rysuj zmienną</strong> wpisz pełną nazwę, <code>global.p1score</code></li>
+        </ul>
+    </div>
+
+    <h2>Postaw go w sali</h2>
+    <div class="step">
+        Kliknij <code>room_pong</code>, wybierz <code>obj_score</code> na liście <strong>Obiekt</strong> i
+        kliknij w dowolnym miejscu (nie ma sprite'a, tylko pisze tekst).
+    </div>
+
+    <h2>Brawo! Przetestuj gotową grę!</h2>
+    <div class="success">
+        Kliknij ▶ <span class="ui">Testuj grę</span>!
+        <ul>
+            <li><strong>Gracz 1:</strong> W (w górę) i S (w dół)</li>
+            <li><strong>Gracz 2:</strong> strzałka w górę i strzałka w dół</li>
+            <li>Wyniki widać w lewym górnym rogu</li>
+            <li>Kto nie odbije piłki, daje punkt przeciwnikowi!</li>
+        </ul>
+        Zachowaj swoją grę: kliknij <span class="ui">Zapisz projekt</span>.
+    </div>
+
+    <div class="challenge">
+        <strong>Pomysły na wyzwania:</strong>
+        <ul>
+            <li>Niech piłka przyspiesza po każdej wymianie</li>
+            <li>Zakończ grę, gdy gracz zdobędzie 10 punktów</li>
+            <li>Dodaj linię środkową</li>
+            <li>Niech kąt piłki zależy od miejsca, w które trafi w paletkę</li>
+        </ul>
+    </div>
+</body>
+</html>

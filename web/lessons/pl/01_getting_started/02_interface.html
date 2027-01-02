@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1, h2 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        h3 { color: #34495e; font-size: 14px; }
+        .panel { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .panel-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <h2>Edytor</h2>
+    <p>Strona jest ułożona tak jak PyGameMaker na komputer: pasek narzędzi u góry, twój projekt
+      po lewej, edytory pośrodku, właściwości zaznaczonego elementu po prawej, a ten
+      panel samouczków na samym prawym brzegu. Pasek stanu na dole pokazuje, co się właśnie stało.</p>
+
+    <div class="panel">
+      <div class="panel-title">1. Pasek narzędzi</div>
+      <p>Przyciski u góry to małe obrazki. Najedź myszą na przycisk, aby zobaczyć jego nazwę.</p>
+      <ul>
+        <li><span class="ui">Nowy projekt</span> (czysta kartka) zaczyna pusty projekt.</li>
+        <li><span class="ui">Otwórz projekt</span> (folder) otwiera zapisany wcześniej projekt <code>.zip</code>.</li>
+        <li><span class="ui">Zapisz projekt</span> (dyskietka) pobiera twój projekt jako jeden plik <code>.zip</code>.</li>
+        <li>▶ <span class="ui">Testuj grę</span> (zielony trójkąt) uruchamia grę na stronie;
+          ■ <span class="ui">Stop</span> (czerwony kwadrat) ją kończy.</li>
+        <li><span class="ui">Eksportuj jako HTML5…</span> (zielony znaczek) tworzy plik, w który każdy może zagrać w przeglądarce.</li>
+        <li><span class="ui">Importuj obrazy lub dźwięki</span> dodaje twoje pliki do projektu.</li>
+        <li><span class="ui">Samouczki</span> (otwarta książka) otwiera ten panel.</li>
+      </ul>
+      <p><span class="ui">Menu</span> na samym prawym brzegu (trzy kreski) pozwala wybrać
+        <span class="ui">Język</span> i <span class="ui">Motyw</span> (jasne lub ciemne kolory).</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">2. Twój projekt, po lewej</div>
+      <p>Lista po lewej pokazuje twój projekt podzielony według rodzaju: <strong>Sprite'y</strong> (obrazki),
+        <strong>Dźwięki</strong>, <strong>Tła</strong>, <strong>Obiekty</strong> (rzeczy w twojej
+        grze, razem z ich zachowaniem) i <strong>Sale</strong> (poziomy). Mały trójkąt zwija
+        lub rozwija każdy rodzaj.</p>
+      <p><strong>+</strong> obok <strong>Obiekty</strong> lub <strong>Sale</strong> tworzy nowy
+        element; obok <strong>Sprite'y</strong> lub <strong>Tła</strong> pozwala narysować obrazek
+        albo go zaimportować. Kliknij nazwę, aby ją otworzyć.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">3. Edytory, pośrodku</div>
+      <p>Wszystko, co otworzysz, dostaje własną kartę obok karty <span class="ui">Witamy</span>:</p>
+      <ul>
+        <li><strong>Obiekt</strong> pokazuje swój sprite i ustawienia, a pod nimi swoje bloki.
+          <span class="ui">Bloki</span> i <span class="ui">Lista</span> pokazują to samo
+          zachowanie na dwa sposoby.</li>
+        <li><strong>Sala</strong> pokazuje poziom: wybierz obiekt i kliknij, aby go postawić.</li>
+        <li><strong>Sprite</strong> lub <strong>tło</strong> pokazuje swój obrazek razem z narzędziami
+          do rysowania po nim.</li>
+      </ul>
+      <p>Kliknij kartę, aby do niej wrócić; <strong>×</strong> na karcie ją zamyka.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">4. Właściwości, po prawej</div>
+      <p>Panel <strong>Właściwości</strong> pokazuje to, co zaznaczysz na liście: nazwę i rodzaj,
+        podgląd oraz przyciski <span class="ui">Zmień nazwę</span> i <span class="ui">Usuń</span>. Gdy sala
+        jest otwarta, ustawiasz tu jej rozmiar i kolor tła.</p>
+    </div>
+
+    <div class="highlight"> <strong>Twoja praca jest zachowywana:</strong> podczas pracy projekt
+      zostaje w tej przeglądarce, nawet gdy zamkniesz stronę. Aby mieć kopię albo przenieść go na
+      inny komputer, użyj <span class="ui">Zapisz projekt</span>. </div>
+</body>
+</html>

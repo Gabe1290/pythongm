@@ -1,111 +1,67 @@
 <!DOCTYPE html>
-<html>
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            line-height: 1.5;
-            padding: 10px;
-            background-color: #f9f9f9;
-        }
-        h1 {
-            color: #2c3e50;
-            font-size: 18px;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
-        }
-        h2 {
-            color: #34495e;
-            font-size: 14px;
-        }
-        .topic {
-            background-color: #ffffff;
-            border: 1px solid #dee2e6;
-            border-radius: 5px;
-            padding: 10px;
-            margin: 10px 0;
-        }
-        .topic-title {
-            font-weight: bold;
-            color: #3498db;
-            margin-bottom: 5px;
-        }
-        .highlight {
-            background-color: #fff3cd;
-            padding: 10px;
-            border-left: 4px solid #ffc107;
-            margin: 10px 0;
-        }
-        .info {
-            background-color: #d1ecf1;
-            padding: 10px;
-            border-left: 4px solid #17a2b8;
-            margin: 10px 0;
-        }
-        code {
-            background-color: #e9ecef;
-            padding: 2px 5px;
-            border-radius: 3px;
-            font-family: monospace;
-        }
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+        .topic { background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 5px; padding: 10px; margin: 10px 0; }
+        .topic-title { font-weight: bold; color: #3498db; margin-bottom: 5px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
     </style>
 </head>
 <body>
     <h1>Co dalej</h1>
 
-    <p>Teraz, gdy znasz podstawy, oto kilka tematów do odkrycia:</p>
+    <p>Znasz już podstawy. Oto kilka rzeczy do odkrycia:</p>
 
     <div class="topic">
-        <div class="topic-title">Dodawanie ruchu</div>
-        <p>Otwórz swój obiekt i dodaj zdarzenie <strong>Klawiatura</strong>.
-        Użyj akcji takich jak „Przesuń w kierunku” lub „Ustaw prędkość”,
-        aby twój obiekt reagował na naciśnięcia klawiszy.</p>
+        <div class="topic-title">Zachowaj swoją pracę</div>
+        <p><span class="ui">Zapisz projekt</span> pobiera twój projekt. Później
+        <span class="ui">Otwórz projekt</span> otworzy go znowu, na dowolnym komputerze. Ten sam
+        plik otwiera się też w PyGameMaker na komputer.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Wykrywanie kolizji</div>
-        <p>Utwórz kolejny obiekt (np. mur) i dodaj zdarzenie
-        <strong>Kolizja</strong> do swojego gracza. Użyj akcji, aby
-        zatrzymać ruch lub zmienić kierunek, gdy obiekty się zderzą.</p>
+        <div class="topic-title">Dodaj ruch</div>
+        <p>Otwórz obiekt, klikając go na liście po lewej. Z szuflady <span class="cat">Zdarzenia</span>
+        przeciągnij blok <strong>Klawiatura (przytrzymany)</strong> na obszar roboczy, a potem wstaw do niego
+        <strong>ustaw prędkość horyzontalną</strong> z szuflady <span class="cat">Ruch</span>.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Programowanie wizualne z Blockly</div>
-        <p>PyGameMaker wspiera programowanie wizualne Blockly.
-        W Edytorze obiektów przełącz się na <strong>tryb Blockly</strong>,
-        aby tworzyć zachowania, łącząc bloki, a nie pisząc kod.</p>
+        <div class="topic-title">Kolizje</div>
+        <p>Utwórz drugi obiekt (na przykład ścianę) i daj graczowi zdarzenie
+        <strong>Gdy kolizja z</strong> z szuflady <span class="cat">Zdarzenia</span>. Wstaw do niego
+        bloki, które zatrzymają gracza lub zawrócą go, gdy oba obiekty się zetkną.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Wiele sal</div>
-        <p>Twórz kolejne sale dla różnych poziomów. Użyj akcji
-        „Przejdź do sali”, aby przełączać się między nimi, gdy gracz
-        dotrze do celu lub drzwi.</p>
+        <div class="topic-title">Bloki czy lista</div>
+        <p>Zachowanie obiektu można pokazać jako <span class="ui">Bloki</span> albo jako
+        <span class="ui">Lista</span>. Oba widoki pokazują te same zdarzenia; lekcje używają bloków.</p>
     </div>
 
     <div class="topic">
-        <div class="topic-title">Eksportowanie gry</div>
-        <p>Gdy twoja gra jest gotowa, przejdź do <code>Plik &gt; Eksportuj jako HTML5</code>,
-        aby stworzyć wersję internetową, którą można zagrać w każdej przeglądarce!</p>
+        <div class="topic-title">Więcej sal</div>
+        <p>Kliknij <strong>+</strong> obok <strong>Sale</strong>, aby utworzyć kolejne poziomy. Blok
+        <strong>Przejdź do następnego poziomu</strong> w szufladzie <span class="cat">Sterowanie</span> przenosi
+        gracza dalej. Gra zaczyna się w pierwszej sali na liście.</p>
+    </div>
+
+    <div class="topic">
+        <div class="topic-title">Udostępnij swoją grę</div>
+        <p>Gdy gra jest gotowa, kliknij <span class="ui">Eksportuj jako HTML5…</span>. Dostaniesz jeden
+        plik, w który można zagrać w każdej przeglądarce: wyślij go koledze lub koleżance!</p>
     </div>
 
     <div class="info">
-        <strong>Więcej tutoriali wkrótce!</strong><br>
-        Zaglądaj tutaj, by zobaczyć tutoriale o:
-        <ul>
-            <li>Tworzeniu animacji</li>
-            <li>Dodawaniu dźwięków i muzyki</li>
-            <li>Systemach wyniku i żyć</li>
-            <li>Wzorcach AI wrogów</li>
-        </ul>
-    </div>
-
-    <div class="highlight">
-        <strong>Potrzebujesz pomocy?</strong> Naciśnij <code>F1</code>,
-        aby zobaczyć dokumentację, albo odwiedź stronę PyGameMaker na
-        GitHubie, aby znaleźć więcej materiałów.
+        <strong>Następna lekcja:</strong> wybierz <strong>Twoja pierwsza gra: Złap gwiazdę</strong> na liście
+        u góry tego panelu i zbuduj prawdziwą grę.
     </div>
 </body>
 </html>

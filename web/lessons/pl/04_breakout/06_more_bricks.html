@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 3: Więcej rzędów cegieł</h1>
+
+    <p>Dodajmy jeszcze trzy rzędy kolorowych cegieł! Dzięki obiektowi-rodzicowi
+    nie musimy w ogóle zmieniać bloków piłki.</p>
+
+    <h2>Utwórz nowe obiekty cegieł</h2>
+    <div class="step">
+        Trzy sprite'y są już w twoim projekcie. Dla każdego nowego koloru cegły:
+        <ol>
+            <li>Kliknij <strong>+</strong> obok <strong>Obiekty</strong> i wpisz nazwę z tabeli poniżej</li>
+            <li>Kliknij go na liście po lewej i wybierz jego sprite na liście <strong>Sprite</strong></li>
+            <li>Wybierz <code>obj_brick_parent</code> na liście <span class="ui">Rodzic</span></li>
+            <li>Zaznacz <span class="ui">Solidny</span></li>
+        </ol>
+        <table>
+            <tr><th>Obiekt</th><th>Sprite</th><th>Rodzic</th></tr>
+            <tr><td><code>obj_brick_orange</code></td><td><code>spr_brick_orange</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_yellow</code></td><td><code>spr_brick_yellow</code></td><td><code>obj_brick_parent</code></td></tr>
+            <tr><td><code>obj_brick_green</code></td><td><code>spr_brick_green</code></td><td><code>obj_brick_parent</code></td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        <strong>Nic nie trzeba programować!</strong> Ponieważ wszystkie cegły mają tego samego rodzica
+        (<code>obj_brick_parent</code>), piłka już wie, jak się od nich odbijać
+        i jak je niszczyć. Na tym polega siła obiektów-rodziców!
+    </div>
+
+    <h2>Dodaj rzędy cegieł do sali</h2>
+    <div class="step">
+        Kliknij <code>room_breakout</code>, zostaw <span class="ui">Siatka</span> na <code>16</code> i przeciągnij rząd
+        każdego koloru tuż pod poprzednim:
+    </div>
+    <pre>
+B G G G G G G G G G G G G G G G G G G B
+B                                     B
+B   [C][C][C][C][C][C][C][C][C][C]    B
+B   [P][P][P][P][P][P][P][P][P][P]    B
+B   [Ż][Ż][Ż][Ż][Ż][Ż][Ż][Ż][Ż][Ż]    B
+B   [Z][Z][Z][Z][Z][Z][Z][Z][Z][Z]    B
+B                                     B
+B                (o)                  B
+B            [==PALETKA==]            B
+S S S S S S S S S S S S S S S S S S S S
+
+C = Czerwony   P = Pomarańczowy   Ż = Żółty   Z = Zielony</pre>
+    <div class="step">
+        <ul>
+            <li><strong>Pierwszy rząd:</strong> czerwone cegły (<code>obj_brick_red</code>, już są)</li>
+            <li><strong>Drugi rząd:</strong> pomarańczowe cegły (<code>obj_brick_orange</code>)</li>
+            <li><strong>Trzeci rząd:</strong> żółte cegły (<code>obj_brick_yellow</code>)</li>
+            <li><strong>Czwarty rząd:</strong> zielone cegły (<code>obj_brick_green</code>)</li>
+        </ul>
+    </div>
+
+    <h2>Przetestuj grę!</h2>
+    <div class="success">
+        Kliknij ▶ <span class="ui">Testuj grę</span>!
+        <ul>
+            <li>Cegły we wszystkich czterech kolorach powinny pękać, gdy trafi w nie piłka</li>
+            <li>Każda cegła jest warta 10 punktów</li>
+            <li>Spróbuj usunąć wszystkie rzędy!</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <strong>Wyzwanie:</strong> na razie każda cegła jest warta 10 punktów. W klasycznym Breakoucie
+        górne rzędy są warte więcej, bo trudniej do nich dotrzeć. Ale najpierw dodajmy kontroler
+        gry, który zajmie się życiami i pokaże wynik!
+    </div>
+
+    <div class="info">
+        Kliknij <span class="ui">Dalej</span>, aby dodać kontroler gry.
+    </div>
+</body>
+</html>

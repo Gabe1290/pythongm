@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; line-height: 1.5; padding: 10px; background-color: #f9f9f9; }
+        h1 { color: #2c3e50; font-size: 18px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        h2 { color: #34495e; font-size: 14px; }
+        .highlight { background-color: #fff3cd; padding: 10px; border-left: 4px solid #ffc107; margin: 10px 0; }
+        .info { background-color: #d1ecf1; padding: 10px; border-left: 4px solid #17a2b8; margin: 10px 0; }
+        .success { background-color: #d4edda; padding: 10px; border-left: 4px solid #28a745; margin: 10px 0; }
+        .step { background-color: #e8f5e9; padding: 10px; border-left: 4px solid #4caf50; margin: 10px 0; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+        ol li { margin-bottom: 8px; }
+        .ui { border: 1px solid #5b6b99; border-radius: 4px; padding: 0 4px; background: #fff; white-space: nowrap; }
+        .cat { font-weight: bold; color: #2c3e50; }
+        .blockly-group { background-color: #f5f5f5; padding: 10px; border-radius: 6px; margin: 8px 0; }
+        .block { display: inline-block; padding: 4px 10px; border-radius: 4px; color: white; font-weight: bold; font-size: 11px; margin: 2px 0; }
+        .indent { margin-left: 20px; }
+        .num { background-color: #fff; color: #333; padding: 1px 6px; border-radius: 10px; font-size: 10px; }
+        .b-events { background-color: #FFBF00; color: #333; } .b-motion { background-color: #4C97FF; }
+        .b-looks { background-color: #9966FF; } .b-control { background-color: #FFAB19; color: #333; }
+        .b-sensing { background-color: #5CB1D6; } .b-operators { background-color: #59C059; }
+        .b-variables { background-color: #FF8C1A; }
+        .challenge { background-color: #f8d7da; padding: 10px; border-left: 4px solid #dc3545; margin: 10px 0; }
+        pre { background-color: #2c3e50; color: #ecf0f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <h1>Etap 1: Sala &mdash; gramy!</h1>
+
+    <p>Czas zbudować salę i przetestować grę! Postawimy ściany wzdłuż krawędzi, strefę śmierci
+    na dole, paletkę i piłkę.</p>
+
+    <h2>Przygotuj salę</h2>
+    <div class="step">
+        <ol>
+            <li>Kliknij <code>room0</code> na liście po lewej, potem <span class="ui">Zmień nazwę</span> w panelu <strong>Właściwości</strong> po prawej, i nazwij ją <code>room_breakout</code></li>
+            <li>Kliknij <code>room_breakout</code> na liście po lewej</li>
+            <li>W panelu <strong>Właściwości</strong> po prawej ustaw <strong>Szerokość</strong> na <code>640</code> i <strong>Wysokość</strong> na <code>480</code></li>
+        </ol>
+    </div>
+
+    <h2>Plan sali</h2>
+    <pre>
+B G G G G G G G G G G G G G G G G G G B
+B                                     B
+B                                     B
+B                                     B
+B                (o)                  B
+B                                     B
+B            [==PALETKA==]            B
+S S S S S S S S S S S S S S S S S S S S
+
+B = Ściana boczna (obj_wall_side)
+G = Ściana górna (obj_wall_top)
+S = Strefa śmierci (obj_death_zone, niewidoczna)
+(o) = Piłka</pre>
+
+    <h2>Postaw obiekty</h2>
+    <div class="step">
+        Wybierz obiekt na liście <strong>Obiekt</strong>, a potem przytrzymaj przycisk myszy i przeciągnij:
+        w każdym kwadracie siatki stanie jedna instancja. Jeśli nie widać całej sali, przewiń ją w bok
+        i przeciągnij dalej.
+        <ol>
+            <li><code>obj_wall_side</code>: wzdłuż <strong>lewej</strong> i <strong>prawej</strong> krawędzi,
+                od góry aż tuż nad dolny rząd</li>
+            <li><code>obj_wall_top</code>: wzdłuż <strong>górnej</strong> krawędzi, między ścianami bocznymi</li>
+            <li><code>obj_death_zone</code>: wzdłuż <strong>dolnej</strong> krawędzi</li>
+            <li><code>obj_paddle</code>: kliknij przy dole, pośrodku</li>
+            <li><code>obj_ball</code>: kliknij trochę nad paletką, w pobliżu środka sali</li>
+        </ol>
+        Jeśli coś stanie w złym miejscu, kliknij <span class="ui">Gumka</span>, a potem ten element, albo kliknij go prawym przyciskiem myszy.
+    </div>
+
+    <div class="highlight">
+        <strong>Ważne:</strong> na dole NIE ma ściany! Tamtędy piłka może uciec,
+        a niewidoczna strefa śmierci to wykrywa.
+    </div>
+
+    <h2>Przetestuj grę!</h2>
+    <div class="success">
+        Kliknij ▶ <span class="ui">Testuj grę</span>!
+        <ul>
+            <li>Steruj paletką strzałkami <strong>w lewo</strong> i <strong>w prawo</strong>
+                (jeśli nic się nie dzieje, kliknij raz wewnątrz gry)</li>
+            <li>Piłka powinna odbijać się od ścian i paletki</li>
+            <li>Gdy piłka spadnie za paletkę, wraca w pobliże górnej części</li>
+            <li>Gdy skończysz, kliknij ■ <span class="ui">Stop</span></li>
+        </ul>
+        Jeśli coś nie działa, wróć i sprawdź swoje bloki.
+    </div>
+
+    <div class="highlight">
+        <strong>Świetnie!</strong> Masz już grywalną grę z odbijającą się piłką.
+        Teraz dodajmy cegły do rozbicia!
+    </div>
+
+    <div class="info">
+        Kliknij <span class="ui">Dalej</span>, aby dodać pierwszy rząd cegieł.
+    </div>
+</body>
+</html>
